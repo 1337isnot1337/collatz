@@ -452,6 +452,8 @@ On the linked residual family, a short opening followed by a long root repetitio
 
 For linked starts $(x,3^d x-1)$, fixed opposite targets admit only finitely many inputs when both odd budgets after the initial forced segment are bounded, even with independent unbounded clocks. A concrete merged family shows why opposite labels matter at small valuations. [Joint bound and counterexample](../research/left-to-solve-hypotheses.md#joint-fixed-target-finiteness-with-bounded-residual-odd-ranks).
 
+For linked starts with fixed targets and bounded residual odd ranks, every infinite family comes from an equal-slope simultaneous merger before both arrivals. One balanced witness lifts to infinitely many; finite inverse congruences decide whether such a witness exists. Forward-incomparable targets therefore admit only finitely many starts, even in the same basin. [Classification and decision procedure](../research/left-to-solve-hypotheses.md#a-finite-criterion-for-infinite-bounded-rank-fixed-target-families).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

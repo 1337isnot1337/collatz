@@ -316,6 +316,8 @@ The [repeated-root comparison](inverse-orbits-and-sufficient-sets.md#binary-loga
 
 The [joint residual-rank comparison](inverse-orbits-and-sufficient-sets.md#joint-residual-rank-finiteness-for-linked-fixed-targets) separates a coupled $S$-unit count from marginals and from same-basin mergers.
 
+The [fixed-target merger classification](inverse-orbits-and-sufficient-sets.md#balanced-mergers-and-infinitude-at-fixed-targets) separates the published affine and finiteness inputs, the derived finite inverse decision, and Armstrong's now-merged replacement reduction.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
