@@ -1,14 +1,6 @@
 PYTHON ?= python3
-LAKE ?= lake
 
-.PHONY: verify verify-python verify-lean
+.PHONY: verify
 
-verify: verify-python verify-lean
-
-verify-python:
+verify:
 	$(PYTHON) -m unittest discover -s tests -v
-
-verify-lean:
-	$(LAKE) build
-	$(LAKE) env lean -DwarningAsError=true scripts/Audit.lean
-	$(LAKE) env leanchecker Collatz

@@ -1,7 +1,9 @@
 # Research instructions
 
-Use `main` as the only long-lived branch. Any other branch is temporary. See [Contributing](CONTRIBUTING.md) for the branch lifecycle and verification commands.
+Use `main` as the only long-lived branch. Every other branch is temporary. See the [contribution guide](CONTRIBUTING.md) for the branch lifecycle.
 
-Read [the research state](docs/STATE.md) and [source guide](docs/SOURCES.md) before extending a result. Use ordinary or shortcut step counts consistently. Preserve quantifiers, especially the dependence of a stopping time on its start and the density measure used by a cited theorem.
+**Lean is banned until there is an initial proof or disproof of the full Collatz conjecture.** Develop the mathematical argument on paper and keep it in `research/`. This rule also applies to partial lemmas, experiments, and CI.
 
-Place written arguments in `research/`, deterministic generators in `scripts/`, replayable outputs in `results/`, and Lean theorems in the root library. Include new headline theorems in the axiom audit. Record a failed approach with its counterexample or missing lemma when it constrains future work.
+Read the [research state](docs/STATE.md) and [source guide](docs/SOURCES.md) before extending a result. Specify the map and preserve the quantifiers, especially the dependence of a stopping time on its start and the density measure in a cited theorem. State which step of a proposed proof remains open. Record a failed implication with a counterexample or an explanation of the gap.
+
+Use targeted Python experiments to test specific claims. Put deterministic scripts in `scripts/` and replayable outputs in `results/`. Record the command, inputs, stopping rule, and the claim the experiment tests.

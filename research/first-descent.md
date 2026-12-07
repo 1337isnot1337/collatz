@@ -2,7 +2,9 @@
 
 For a positive integer $n$, let $C(n)=n/2$ when $n$ is even and $C(n)=3n+1$ when $n$ is odd. The conjecture asks whether every positive start reaches $1$ under $C$. The shortcut map $T$ divides by two on every step, so its odd branch is $T(n)=(3n+1)/2$. All depths below count shortcut steps.
 
-A shortcut step groups an odd ordinary step with its forced halving. The skipped value $3n+1$ is at least $4$, so this grouping preserves whether the orbit reaches $1$. For $n>1$, define a **strict descent** to be an iterate $T^j(n)<n$. If every orbit reaches $1$, then every $n>1$ has a strict descent. Conversely, suppose every $n>1$ has a strict descent. By strong induction, the smaller positive value reached from $n$ has a path to $1$. Concatenating the two paths proves convergence from $n$. The statements in Lean are `reachesOne_iff_shortcut` and `conjecture_iff_strictDescent`. [Lean source](../Collatz.lean)
+## Reduction to strict descent
+
+A shortcut step groups an odd ordinary step with its forced halving. The skipped value $3n+1$ is at least $4$, so this grouping preserves whether the orbit reaches $1$. For $n>1$, define a **strict descent** to be an iterate $T^j(n)<n$. If every orbit reaches $1$, then every $n>1$ has a strict descent. Conversely, suppose every $n>1$ has a strict descent. The base case $n=1$ reaches $1$ in zero steps. In the induction step, the strictly smaller positive value reached from $n$ has a path to $1$ by the strong induction hypothesis. Concatenating the two paths proves convergence from $n$.
 
 ## Why the descent time must depend on the start
 
@@ -12,7 +14,7 @@ $$
 T^j(n)+1=3^j 2^{k-j}q.
 $$
 
-Taking $q=4$ gives $n=4\cdot 2^k-1>1$ for every $k\ge0$. Its first $k$ iterates all satisfy $T^j(n)\ge n$. This supplies a witness against any proposed common descent horizon. The Lean theorems are `odd_prefix` and `no_uniform_descent_depth`. [Lean source](../Collatz.lean)
+Taking $q=4$ gives $n=4\cdot 2^k-1>1$ for every $k\ge0$. Its first $k$ iterates all satisfy $T^j(n)\ge n$. Indeed, $T^j(n)+1=(3/2)^j(n+1)$ throughout this prefix. Thus for every proposed horizon there is a positive start greater than $1$ whose first strict descent would have to occur later.
 
 ## Exact residue classes at depth twelve
 
