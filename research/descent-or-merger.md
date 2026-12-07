@@ -3799,3 +3799,30 @@ eligible exponents. This covers varying preceding grades within the same equalit
 For example, when $E=o(\log K)$, $H_0$ is of order $K$, and $W_0\le H_0/4$, one can take $P=\lfloor\sqrt K\rfloor$. Then $S=K^{1/2+o(1)}$ and $D_{\max}\le H_0+W_0+E$, so the stated separation from the binary cutoff holds. To obtain a subpolynomial population for the whole band, one can instead take $P=\lfloor H_0/[100(1+c)^E]\rfloor$ for sufficiently large $K$: $S\le H_0/50$, $2P\le H_0/50$, and $\alpha(5/4)<0.79$, so both hypotheses hold. Then $(W_0+S)/P=\exp(O(E))$ and the group contains only $\exp(O(E))$ selected exponents. This is a population bound, not a bound on the union of their translated fall intervals. A single surviving exponent with a large odd clock may still block a long range of fall lengths. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## Dominant terminal jumps leave gaps in translated fall lengths
+
+Use the shortcut Collatz map $T(x)=x/2$ for positive even values and $T(x)=(3x+1)/2$ for positive odd values. Consider only the zero-free inverse words from shadow $1-2^{-u}$ that may start with $t$ copies of $F(U)=2U-1$, then use the two-odd type-I entrance $G^2F$ from $1-2^{-v}$ with $v=u-t\equiv0\bmod6$, where $G(U)=2U/3$ is legal on numerator multiples of three. Assume $v_3(Z_v)=0$ at the reflected root $Z_v=(2^v+8)/(9\cdot2^v)$. After the entrance, restrict to paths whose terminal *record grade* $q$ is in a common band $[Q,(1+\epsilon)Q]$ and whose grade immediately before that last record is at most $\eta Q$, for fixed $0\le\eta<1$ and $\epsilon\ge0$. Here the reflected grade starts at zero at $Z_v$, and exhausting the last odd run attains $q$. Take an integer total even budget $E\ge1$ and write $\gamma=\log_2(3/2)$.
+
+Put
+$$
+ \Delta=(Q-\lfloor\eta Q\rfloor)\log_2 3-E-\log_2(10/9),
+ \qquad
+ L=\gamma((1+\epsilon)Q+2)+\lfloor\eta Q\rfloor+2E+1 .
+$$
+When $\Delta>0$, the integer fall lengths $k$ excluded by the strict-slope test for any of these record paths can be covered by intervals of length at most $L$, with successive left endpoints more than $\Delta$ apart. In any integer interval of length $X$, this covers at most
+$$ (\lfloor L\rfloor+1)(1+(X+L)/\Delta) $$
+integers. Here only the designated class of terminal records is excluded; other inverse paths may still succeed on any of the uncovered lengths.
+
+To see this, discard the initial copies of $F$ temporarily and apply the [short-interval gap bound](#large-terminal-jumps-at-a-common-cut-are-spaced-in-short-intervals) with $H_0=0$, $W=\lfloor\eta Q\rfloor$, $J=Q$. Select one eligible path per eligible $v$; the covering will use the common upper bound on $q$, so the choice cannot miss a larger width at that exponent. The resulting groups have $v$-diameter at most $\lfloor\eta Q\rfloor+E-1$ and gaps greater than $\Delta$. The left endpoints chosen as the least $v$ in each group also have gaps greater than $\Delta$.
+
+Restore the initial even maps: $0\le u-v=t\le E$. The original odd count is $q+2$, hence the [strict-slope width](#grouping-the-upper-depth-exclusions-into-phase-intervals) $\gamma(q+2)-e$ is at most $\gamma((1+\epsilon)Q+2)$. The same bound covers any stopping point with fewer odds on that path. Since the excluded interval starts at $u$, it lies to the right of the group's least $v$ and ends within length $L$ of it. There is at most one group endpoint per interval of length $\Delta$ in the packing sense, including if the counted interval is translated. This proves the bound, allowing intervals to overlap.
+
+For example, take $\eta=\epsilon=1/20$, let $Q\to\infty$, $E=o(Q)$ and $Q=o(X)$. Then $L/\Delta$ tends to
+$$
+ \frac{(21/20)\log_2(3/2)+1/20}{(19/20)\log_2 3}<0.45 .
+$$
+At least $0.55X-o(X)$ lengths in every interval of length $X$ avoid this class. This is a deterministic bound in the physical fall-length variable, not a ternary density over a full period. It does not control the union over multiple terminal bands, other entrances, or chains whose odd counts accumulated before the terminal jump. A large clock can still give a long obstruction outside this class. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
