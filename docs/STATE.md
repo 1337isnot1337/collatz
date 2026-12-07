@@ -60,6 +60,8 @@ A dyadic shadow supplies a uniform result for the retained 927 parent: for each 
 
 After that protected tail, the following halving run gives direct descent on explicit subprogressions. Its exact relative density at fixed tail length depends on the halving threshold; it tends to zero for longer tails. [First-fall criterion](../research/bounded-merger-obstruction.md#direct-descent-immediately-after-the-protected-tail)
 
+Two deeper binary lifts of the shrinking-run construction first descend at clocks 43 and 45. On the ternary class modulo $3^7$, the first smaller merger with at most seven extra odd departures occurs exactly at that descent; on a sublift modulo $3^{29}$ the same result holds for 29 extra. This does not exclude visitors outside the stated budgets. [Exact lifts, proof, and replay](../research/bounded-merger-obstruction.md#two-long-shrinking-run-lifts-with-a-sharp-first-merger-clock)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
