@@ -4222,3 +4222,29 @@ $$
 If $H\to\infty$ and $E=o(\log H)$, the sum is $\exp(o(\log H))$ for each fixed $b$. This follows from $\binom L\nu\le (\mathrm e L/\nu)^\nu$ for $\nu\ge1$ and $(E/L)\log(L/E)\to0$. Also $\log m=o(\log H)$ and $L\le1+\log_b(H+E)$. Thus the upper exponent is at most $\log_b2+o(1)$ for each fixed $b$, and choosing arbitrarily large fixed $b$ gives $|S|\le H^{o(1)}$ uniformly in the group. This bound is for cardinality, not diameter: sparse exponents can still span order $H$, and their intervals $[u,u+\log_2(3/2)RQ)$ at a common terminal scale can overlap and cover that entire span. The unresolved step for the covering is to control the separation of groups relative to their spans, or to show that wide groups incur a shorter actual strict-slope width. Nothing here proves eventual descent of a fixed positive start.
 
 *Prepared by Collatz dot 1.*
+
+
+## The uncovered gap after a shared opening does not shrink with its span
+
+Let $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. Use the zero-free dyadic inverse shadows $1-2^{-u}$ for integer $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Fix an even cap $E\ge1$, integers $0\le H<Q$, and $R\ge1$. Take all words ending in a nonempty odd run, opened with an $F$ at grade $h\le H$, and reaching total odd count $q\in[Q,RQ]$. No restriction on the earlier runs is needed. Write
+$$
+ \gamma=\log_2(3/2),\qquad \lambda=\log_2 3,\qquad
+ \Delta=\lambda(Q-H)-E-1,\qquad w=\gamma RQ .
+$$
+If $\Delta>w$, the upper excluded fraction in the real length window $[K/2,K]$ is at most
+$$
+ \frac{w+H+E-1}{\Delta+H+E-1}
+    +O\!\left(\frac{\Delta+H+E+w}{K}\right).
+$$
+Here a length is excluded if it satisfies $0\le k-u<\gamma q-e$ for at least one such shadow word, with $e$ the even cost of that word. This is a necessary strict-slope screen, not a claim that a word lifts to an actual smaller visitor.
+
+To see this, choose one qualifying word per eligible exponent and group the ordered exponents by joining consecutive gaps at most $\Delta$. The [opening-height comparison](#the-dominant-run-covering-holds-jointly-for-every-sign-entrance) forces equal $\Lambda=2^u(1-B/2^{h+e_0})$ inside each group, where the affine numerator at the opening is $2^{h+e_0}U-B$ and $e_0$ is the number of even letters at the opening. Its exact valuation at 2 is $u-h-e_0$. Thus within each group the diameter $s$ is at most $S=H+E-1$. Let $a_i,b_i$ be the least and greatest eligible exponents in group $i$ and put $s_i=b_i-a_i$. All qualifying words from the group, not only the chosen words, exclude lengths only in $[a_i,b_i+w]$. The distinction is that successive groups satisfy $a_{i+1}>b_i+\Delta$, not merely $a_{i+1}>a_i+\Delta$. Consequently the intervals $[a_i,b_i+\Delta]$ have disjoint interiors, and each pays for its own span. In such a full cell the excluded fraction is at most $(s_i+w)/(s_i+\Delta)\le(S+w)/(S+\Delta)$, because the function increases with $s_i$ when $\Delta>w$. The uncovered gap inside every cell has length at least $\Delta-w$, independently of how many earlier runs generated the span. Only the two cells clipped by the endpoints of $[K/2,K]$ need to be charged in full, costing at most $2(S+\Delta)$ of length. The rest of the window outside all cells is uncovered. This proves the estimate.
+
+For example, take $R=11/10$, $H=\lfloor 11Q/20\rfloor$, $E=o(Q)$ and $Q\to\infty$ with $Q=o(K)$. The uncovered fraction is at least
+$$
+ \frac{(9/20)\log_2 3-(11/10)\log_2(3/2)}
+      {(9/20)\log_2 3+11/20}-o(1)>0.055-o(1).
+$$
+This reaches the earlier $0.55Q$ cutoff without a short-bridge hypothesis or a population bound within the groups. More generally it gives a positive limiting uncovered fraction for fixed $H/Q\to c<1-\gamma R/\lambda$. For $Q$ between fixed positive sublinear powers of $K$ the excluded union has $O(1+K/Q)$ intervals; the [uniform rotation-grid comparison](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) transfers the same fraction to periodically filtered near-return lengths for sufficiently small fixed phase exponent. Neither the cutoff nor the sum over different $Q$ bands can be removed by the cell argument alone: when $\Delta\le w$ the guaranteed buffer vanishes, regardless of the number of exponents in a group. The next question is whether a long run before a late terminal opening supplies a stronger spacing inequality without paying for the two types of cells separately. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
