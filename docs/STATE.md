@@ -1,5 +1,7 @@
 # Research state
 
+The offset above one has a height-dependent exclusion window. Moving finitely many odds out of the initial run still requires a positive start of height $2^{q-o(q)}$ at near-critical weight; the grouped bound allows a linear moved count when the initial run dominates its cost. Dispersed words remain. [Displaced odd steps](../research/first-descent.md#displaced-odds-and-the-least-start-floor-above-offset-one)
+
 A long structured packet later in the inverse path inherits the signed restart penalty unless the arbitrary prefix has an affine subtraction large enough to pay. The exact alternative is a maximum over prefix even departures. [Late signed packet](../research/descent-or-merger.md#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays)
 
 The signed restart penalty survives boundedly many switches between contracting inverse motifs with short interruptions, even when the total even count grows. On otherwise unrestricted paths, a structured suffix carrying more than $(2-\log_2 3)\ell$ odds cannot occur in an asymptotically subunit arrival. [Signed switched-motif bound](../research/descent-or-merger.md#the-signed-restart-penalty-survives-motif-switches)

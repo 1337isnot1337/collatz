@@ -2703,8 +2703,44 @@ More generally take $1\le \ell\le p$ and a cutoff $G>1-D$ with $G\le 1+\Lambda((
 $$
  \sum_{i=0}^{R-1}\Gamma_i\ \ge\ R(1-D)+\lfloor R/2\rfloor\big(G-(1-D)\big).
 $$
-The same pairing gives this bound with $G=1$ and $\ell=p-1$ using the exact classification, which is stronger there than using (37). If all landing heights, including the last, are at most $X$, the actual logarithmic correction on bridge $i$ is
+The same pairing gives this bound with $G=1$ and $\ell=p-1$ using the exact classification, which is stronger there than using the displayed lower bound. If all landing heights, including the last, are at most $X$, the actual logarithmic correction on bridge $i$ is
 $\log(y_{i+1}/(\Lambda y_i))\ge \beta_i/y_{i+1}\ge(\Gamma_i+\Lambda-1)/X$,
 so this also raises the pointwise floor on the correction budget.
 
 This is an exclusion of consecutive near-minimal offsets in a specified height range. It does not force an escaping orbit to have those offsets, synchronized clocks, or even short bridges. To turn it into a contradiction requires an upper bound on the actual correction budget low enough to force adjacent near-minimal offsets, or a new obstruction for larger offsets.
+
+### Displaced odds and the least-start floor above offset one
+
+Keep the positive shortcut map $T$ and the shifted endpoint $\Lambda U+\Gamma$ of the [subunit classification](#near-minimum-offsets-force-shared-initial-odd-steps): $q>p\ge2$, $\Lambda=3^p/2^q>1$, and $U=x+1$. Put $\theta=\log_3 2$, $\mu=1-\theta=\log_3(3/2)$, $D=2^{p-q}$, and $\delta=|\Gamma-1|$. Write $m$ for the number of initial odds, $k=p-m$, $n=q-m$, and $U=2^m t$. In the remaining suffix let $s_j$ be the position, numbered from one, of its $j$th odd. Then
+$$
+ C=2^n(\Gamma-1)=-3^k+\sum_{j=1}^k 2^{s_j-1}3^{k-j},
+ \qquad 3^p t+C\equiv0\pmod {2^n}.
+$$
+Indeed the suffix starts at $3^m t$ in shifted coordinates; expanding its unshifted endpoint gives $(3^p t+C)/2^n$. If $k>0$ the suffix begins even, so $s_1\ge2$ and $C$ is odd; for $k=0$ one has $C=-1$.
+
+**A height-dependent window.** For every $\epsilon>0$, all sufficiently large $q$ and every such positive realization satisfy
+$$
+ U\delta^{1/\mu}>2^{-\epsilon q}.
+$$
+To see this, the first-even bound gives $\Gamma-1\ge\Lambda(2/3)^m-2D$ if $m<p$. If $m\le p-2$, this is at least $D/4$. If $m=p$ the absolute difference is $D$; for $m=p-1$ the exact one-odd delay formula gives absolute difference at least $D/2$. Thus always $\delta\ge D/4$ and $\Lambda(2/3)^m\le \delta+2D\le9\delta$ (also for $m=p$). In particular $t\delta=U2^{-m}\delta\ll U\delta^{1/\mu}$. The value $D/4$ occurs exactly on $O^{p-2}EOOE^{q-p-1}$, since equality in the first-even bound requires both remaining odds to be delayed by exactly one.
+
+On $(3^p t,C)$ use coordinate forms at $\infty,3$ and $(X,X+Y)$ at $2$. The product of all form values is at most $t|C|2^{-n}=t\delta$. Dividing out the common integer gcd cannot increase a product over these places. If the claimed bound fails along an infinite sequence, $\delta$ is exponentially small and $U\le 4^{1/\mu}2^{(q-p)/\mu}$ by $\delta\ge D/4$, so the height is $\exp(O(q))$. The [rational $p$-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) confines the directions to finitely many rational lines, whereas $|3^p t/C|=\Lambda U/\delta\to\infty$ with both coordinates nonzero. This contradiction gives the window. In particular at $p/q\to\theta$, if $U\le2^{(1-\epsilon)q}$ for fixed $\epsilon>0$, the subunit shapes have already been excluded and $\Gamma-1\ge U^{-\mu}2^{-o(q)}$. Equivalently if $\delta\le2^{-\kappa q+o(q)}$, then $\log_2 U\ge(\kappa/\mu-o(1))q$; $\kappa>\mu$ is impossible at near-critical weight by $\delta\ge D/4$.
+
+**Moving a few odds anywhere.** The same least-start floor can apply when $\Gamma$ stays away from one. Partition the clock list $(0,s_1-1,\ldots,s_k-1)$ into a bounded number of consecutive groups; let $W$ be the sum of their spans. Along any such family with $p/q\to\theta$, if $\liminf (m-k\log_2(3/2))/q>0$, then
+$$
+ \log_2 U\ \ge\ q-W-k\log_2(3/2)-o(q).
+$$
+In particular if $k=o(q)$ this is $q-W-o(q)$, and any bounded number of displaced odds gives the full exponent $q-o(q)$ regardless of the length of their delays. For example $O^{p-1}E^{q-p}O$ has shifted offset tending to $3/2$ as $q-p\to\infty$.
+
+For the proof write $X=3^p t$ and split $C$ into group sums $G_0,\ldots,G_b$, assigning $-3^k$ the clock and odd index zero. From a group with initial clock $c_f$ and final odd index $j_l$, factor $2^{c_f}3^{k-j_l}$. The product of the factor's norms at the three places is one. If the group has final clock $c_l$, then the magnitude of each remaining term has binary logarithm
+$$
+ (c_j-c_f)+(j_l-j)\log_2 3\ \le\
+ (c_l-c_f)+(j_l-j)\log_2(3/2).
+$$
+Here $c_l-c_j\ge j_l-j$ because the clocks increase by at least one, including the initial anchor. The sum of odd-index spans is at most $k$. At $\infty,3$ use coordinate forms; at $2$ replace $G_0$ by $X+\sum G_i$, which has valuation at least $n$. The binary clock factor of $G_0$ is one, and any factored ternary power has binary norm one. The whole product is therefore at most
+$$
+ (k+1)^{b+1}t\,2^{W-n}(3/2)^k.
+$$
+An exponential violation of the bound gives a fixed-dimensional Subspace Theorem countersequence with height $\exp(O(q))$, after making the vectors primitive as above. To rule out a fixed rational relation, $X\ge3^p>2^q$ dominates all the $G_i$: each unsigned term of $C$ is at most $2^n(3/2)^k$, since there must be $k-j$ more odd positions after $s_j$, and this also covers the initial anchor. Our margin assumption makes the dominance exponential. Thus the coefficient of $X$ must vanish. Pass to limits of the normalized group endpoints and merge adjacent groups separated by $o(q)$, increasing $W$ only by $o(q)$ and preserving the violation. The other coefficients cannot cancel because the $G_i$ now have pairwise separated binary valuations exactly at their first clocks. This proves the bound.
+
+The project background review independently derived the offset window and the grouped bound for $k=o(q)$; the estimate above improves the group's real cost to $(3/2)^k$, allowing a linear number of displaced odds under the stated separation. Neither criterion supplies a reason an actual escaping orbit must enter the near-unit window or have substantial gaps between the displaced odd clocks.
