@@ -4080,3 +4080,37 @@ $$
 This is a joint bound, not a sum of two separate domination estimates. It includes both a single odd run from very early grade through $Q$ and two long runs separated by a short odd-count interval around $Q/2$. If $Q$ lies between fixed positive sublinear powers of $K$, the covering has $O(1+K/Q)$ components, so the [uniform rotation-grid estimate](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) gives the same fraction among filtered near-return lengths for sufficiently small fixed phase exponent. An initial pure odd run cannot cover either marked window in this parameter regime: from $1-2^{-u}$, $u\le K$, it has length at most $1+\log_3 K$ by the [sign-cut valuation](#the-exact-entry-from-a-falling-shadow-into-the-negative-branch). Paths that change odd runs inside either marker, or accumulate large grades with many medium runs, are not controlled. The next gap is to handle variable marker positions without summing the separate covering fractions. Fixed-start first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## A moving split cannot widen a shared terminal opening
+
+Use the shortcut Collatz map on positive integers, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. For integers $1\le u\le K$ work with the zero-free dyadic fall shadow $1-2^{-u}$ and inverse letters $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade means the number of odd letters used so far. An opening is a prefix ending in $F$ immediately before a nonempty odd run.
+
+Fix an integer even cap $E\ge2$ and grade bounds $a,G_0,H,Q$ with $0\le a\le H<Q$ and $G_0\ge0$. Consider words ending in an odd run reaching grade $q\in[Q,RQ]$, $R\ge1$, opened at grade $h\le H$. Require either $h\le a$, or an earlier run opened by grade $a$ which reaches at least $h-G_0$ before the terminal opening. The intervening word can have arbitrary shape within the even and odd budgets. In the second case the earlier and terminal openings are distinct; the earlier run need not be exhausted. This permits a moving split without fixing two marked windows.
+
+Write $\lambda=\log_2 3$, $\gamma=\log_2(3/2)$, and
+$$
+ B=\frac{\lambda(a+G_0+E)+E+1}{\lambda-1},\qquad
+ \Delta=\lambda(Q-H)-E-1.
+$$
+Any two of these exponents with the same terminal opening value have distance at most $\max(B,a+E)$. Accordingly, for $\Delta>0$, the strict-slope exclusions can be covered with lengths at most $\gamma RQ+\max(B,a+E)$ whose successive left endpoints are more than $\Delta$ apart.
+
+For the diameter bound order the exponents $u_1<u_2$ and put $r=u_2-u_1$. Let $e_i$ denote the even counts at their respective terminal openings at odd grades $h_i$. Equality of their arithmetic values forces
+$$
+ r=(h_2+e_2)-(h_1+e_1)
+$$
+by the exact dyadic denominator; see the [opening-height comparison](#the-dominant-run-covering-holds-jointly-for-every-sign-entrance). In particular $h_2\ge h_1+r-E$. If $h_2\le a$, then $r\le a+E$. Otherwise the second word has a distinct earlier run from grade at most $a$ through at least $h_2-G_0$. Compare that earlier opening with the **terminal** opening of the first word, through grade $h_2-G_0$ (which is below $Q$). The larger of the two opening grades is at most $\max(a,h_1)$. Their common comparison window has length at least $r-E-G_0-a$. If $r>B$, then
+$$
+ r<\lambda(r-E-G_0-a)-E-1 .
+$$
+The comparison window is then positive, and the opening-height comparison forces these two arithmetic values to agree. Since the terminal values already agree, this forces equality of two distinct openings on the second word. That is impossible because every $F$ strictly decreases the arithmetic value and every $G$ preserves it. This proves the diameter assertion without a chosen midpoint or a cost for shifting it.
+
+For the cover, choose one admissible word per eligible exponent. Comparing their terminal runs, with openings at most $H$ and terminal grades at least $Q$, forces equality whenever the exponent gap is at most $\Delta$. Join such consecutive gaps. Equality propagates to every pair within each group, so the preceding argument bounds its diameter. Put a length-$\gamma RQ+\max(B,a+E)$ interval at the least exponent of each group, covering all strict-slope depths because $k-u<\gamma q-e\le\gamma RQ$. The number of intervals meeting $[K/2,K]$ is $O(1+K/\Delta)$ when the length is $O(\Delta)$.
+
+For example, take $H=\lfloor 11Q/20\rfloor$, $R=11/10$, and $a+G_0+E=o(Q)$, with $Q\to\infty$ and $Q=o(K)$. The excluded length fraction in $[K/2,K]$ is at most
+$$
+ \frac{(11/10)\log_2(3/2)}{(9/20)\log_2 3}+o(1)<0.91+o(1).
+$$
+This includes every split grade up to $0.55Q$ after an early uninterrupted run and a short bridge, instead of a fixed narrow window around $Q/2$. If $Q$ lies between fixed positive sublinear powers of $K$, the [rotation-grid count](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) preserves the same bound after the periodic and real-phase filters for sufficiently small fixed $\delta$. Splits later than this cutoff, or paths with many medium odd runs before the terminal opening, are not covered. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
