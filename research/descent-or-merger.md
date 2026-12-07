@@ -4000,3 +4000,27 @@ $$
 The number of intervals is $O(1+K/Q)$. If $K^{\theta_-}\le Q\le K^{\theta_+}$ for fixed $0<\theta_-\le\theta_+<1$, this ratio also holds after the shrinking real phase and periodic filters, by the [uniform interval-grid argument](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) with sufficiently small fixed phase exponent $\delta>0$. Hence more than $18\%-o(1)$ of the filtered phase lengths avoid this entire class across all sign entrances and across a factor-two range of terminal odd counts. This only covers paths whose last uninterrupted odd run starts by $Q/20$ odds. It neither bounds paths whose long odd segments occur earlier nor controls additional grade scales simultaneously. Pointwise first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Two marked odd-grade windows give one joint covering
+
+Use the shortcut Collatz map $T(x)=x/2$ for positive even $x$ and $(3x+1)/2$ for positive odd $x$. For $1\le u\le K$ take the zero-free dyadic inverse shadow $1-2^{-u}$ with $F(U)=2U-1$ and $G(U)=2U/3$ legal when its numerator is divisible by three. The odd grade of a prefix is its number of $G$ letters. An uninterrupted odd run covers a grade interval $[a,b]$ if it starts at some grade at most $a$ and runs through grade $b$.
+
+Fix $0\le a_1<b_1<a_2<b_2=Q$ all integers, an integer even budget $E\ge2$, and a terminal grade cap $RQ$ with $R\ge1$. Consider words of even cost at most $E$ with at most $RQ$ odds such that each marked window $[a_i,b_i]$ is covered by an uninterrupted odd run whose opening prefix ends with $F$. The two windows may use the same run or different runs, and no restrictions are imposed on intervening letters within the budget. Write
+$$
+ \Delta=\min_i(b_i-a_i)\log_2 3-E-1,\qquad
+ L=\log_2(3/2)\, RQ+a_1+E .
+$$
+For $\Delta>0$, the excluded strict-slope fall lengths for this entire class have a joint covering of interval lengths at most $L$ and successive left endpoint gaps greater than $\Delta$.
+
+**Synchronize both openings at once.** For each eligible $u$, choose one realizing word and write $\Lambda_i$ for its opening value at the run covering $[a_i,b_i]$. For any other eligible exponent at distance at most $\Delta$, the [opening-height comparison](#the-dominant-run-covering-holds-jointly-for-every-sign-entrance), with $H=a_i$, $Q=b_i$, forces equality of the corresponding $\Lambda_i$ for each $i$. Thus joining consecutive exponent gaps at most $\Delta$ produces groups of constant ordered pairs $(\Lambda_1,\Lambda_2)$. A group cannot mix a word with one common run and a word with two distinct runs, since distinct runs are separated by an $F$ which strictly decreases $\Lambda$.
+
+If the group uses distinct openings, the [two-shared-opening theorem](#two-shared-openings-force-exponents-within-the-even-budget) bounds its diameter by $E-2$. If it uses the same opening, the exact reduced denominator of the first opening gives $u_2-u_1=n_2-n_1$ for any pair, where $1\le n_i\le a_1+E$. The diameter in either case is at most $a_1+E-1$. Across all words from each exponent, the strict-slope width is at most $\log_2(3/2)RQ$ since the odd count never exceeds $RQ$. This proves the union cover by enlarging from the least exponent in each group. It applies to both sign entrances because the comparison is done in the original shadow.
+
+For instance, choose the windows with integer endpoints obtained from $(Q/100,49Q/100,51Q/100,Q)$ by flooring, and $R=11/10$. As $Q\to\infty$ with $E=o(Q)$ and $Q=o(K)$, the length fraction covered in $[K/2,K]$ is at most
+$$
+ \frac{(11/10)\log_2(3/2)+1/100}{(48/100)\log_2 3}+o(1)<0.86+o(1).
+$$
+This is a joint bound, not a sum of two separate domination estimates. It includes both a single odd run from very early grade through $Q$ and two long runs separated by a short odd-count interval around $Q/2$. If $Q$ lies between fixed positive sublinear powers of $K$, the covering has $O(1+K/Q)$ components, so the [uniform rotation-grid estimate](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) gives the same fraction among filtered near-return lengths for sufficiently small fixed phase exponent. An initial pure odd run cannot cover either marked window in this parameter regime: from $1-2^{-u}$, $u\le K$, it has length at most $1+\log_3 K$ by the [sign-cut valuation](#the-exact-entry-from-a-falling-shadow-into-the-negative-branch). Paths that change odd runs inside either marker, or accumulate large grades with many medium runs, are not controlled. The next gap is to handle variable marker positions without summing the separate covering fractions. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
