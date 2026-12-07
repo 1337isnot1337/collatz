@@ -1,5 +1,7 @@
 # Research state
 
+The signed restart penalty survives boundedly many switches between contracting inverse motifs with short interruptions, even when the total even count grows. On otherwise unrestricted paths, a structured suffix carrying more than $(2-\log_2 3)\ell$ odds cannot occur in an asymptotically subunit arrival. [Signed switched-motif bound](../research/descent-or-merger.md#the-signed-restart-penalty-survives-motif-switches)
+
 A synchronized expanding word with shifted affine offset below one is one of exactly two shapes. At near-critical weight its least positive start has binary logarithm $q-o(q)$, and two adjacent near-minimum bridges also need enough height for their common initial odd digits. Larger offsets remain open. [Near-minimum offsets](../research/first-descent.md#near-minimum-offsets-force-shared-initial-odd-steps)
 
 Weak crossover gaps cannot occur consecutively. Pairing each with its successor improves the mean-gap bound and widens the joint terminal band to $[Q,1.0825Q]$ with the same $0.255Q$ first-switch cutoff. [Consecutive gap bound](../research/descent-or-merger.md#a-weak-crossover-gap-cannot-be-followed-by-another-weak-gap)

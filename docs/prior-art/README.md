@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [signed fold comparison](mergers-and-sieves.md#signed-folding-at-an-initial-boundary) separates bounded perturbations from repetitions in continued fractions and exact forward words.
+
 The [lower offset edge](exceptional-paths.md#the-lower-edge-of-the-synchronized-affine-offset) distinguishes the least starts of two fixed cylinders from typical offsets of rational rotations.
 
 The [interrupted-pattern comparison](mergers-and-sieves.md#short-interruptions-of-a-repeated-inverse-motif) distinguishes exact forward repetitions from reverse words with short perturbations.

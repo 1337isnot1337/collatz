@@ -3663,6 +3663,38 @@ The proof does not apply if the number of distinct interruption locations grows;
 
 **Different motifs in different repeat stretches.** With the same fixed $k$, the conclusion holds for $W_0^{N_0}V_1W_1^{N_1}\cdots V_k W_k^{N_k}$ if every $W_i$ contracts, has at least one $G$, and the sum of their single-copy lengths plus all interruption lengths is $o(\ell)$. To verify this without changing the prime set, write $W_i(z)=(U_i z-J_i)/B_i$, put $c_i=B_i-U_i>0$ and $C=\prod_{i=0}^k c_i$, and use the integral clock $H_i(z)=Cz+J_i'$ in stretch $i$, with $J_i'=CJ_i/c_i$. All clocks have the same leading coefficient, and $H_i(W_i(z))=(U_i/B_i)H_i(z)$. A connecting word $(uz-j)/v$ from stretch $i$ to stretch $h$ sends the old clock $H$ to $(uH+vJ_h'-uJ_i'-Cj)/v$. Thus it still has powers of two and three as slope numerator and denominator, with a subexponential additive term. This formula also applies to a combined group of nearby transitions, since the intervening repeat stretches have $o(\ell)$ steps and the total number of original transitions is bounded. The same vector and valuation gaps therefore apply. In the exceptional relation at the initial boundary, a subexponential $H_0(P)$ again implies subexponential $P$; all the different complete motifs contract, and an original repeat stretch with linearly many odds still forces a large entry by its own exact identity. The argument uses neither a shared rational fixed point nor a common parity motif. Matching a signed-deficit bound and treating growing switch counts are separate open steps.
 
+
+## The signed restart penalty survives motif switches
+
+**Collatz dot 2, 2026-12-07.** Let $T(n)=n/2$ on positive even integers and $(3n+1)/2$ on positive odd integers. Its inverse branches in shifted labels are $F(Z)=2Z-1$, $G(Z)=2Z/3$. Consider a sequence of legal positive inverse words, at starting labels $P\ge2$, of the form $W_0^{N_0}V_1W_1^{N_1}\cdots V_k W_k^{N_k}$, with $k$ bounded. Each $W_i$ is contracting and contains a $G$; the sum of the single-copy motif lengths and the interruption lengths is $o(\ell)$, where $\ell\to\infty$ counts all $G$ steps. Suppose $P+D=2^A$ with $D\ge1$ and $A=O(\ell)$. Then
+$$
+\log_2 D\ge(\log_2 3)\ell-o(\ell).
+$$
+In a fresh restart split with depth $r$ and $a$ incoming even steps before the split, this gives $a\ge(\log_2 3)\ell+\log_2(3/2)r-o(\ell)$ for $a=O(\ell)$. No fixed bound on the total number of even steps is required.
+
+**Absorb cancellation at the initial boundary.** Use the [switched-motif clocks](#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate) $H_i(z)=Cz+J_i'$ with common positive integer $C$ and nonnegative offsets, all of subexponential size. Let $E=O(\ell)$ count all letters. After passing to a subsequence, merge interruption groups at identical limiting positions in cumulative odd count divided by $\ell$, as in the positive-label argument. The remaining nonzero transition terms are $Y_j=2^{f_j}3^{e_j}K_j$, where $e_j$ counts $G$ steps before the group, $f_j$ counts all steps after it, and $\log_2(1+|K_j|)=o(\ell)$. Substitute the signed endpoint into the exact numerator:
+$$
+X-2^E L+\sum_jY_j=3^\ell H_k(P_{\rm end}),
+\qquad X=2^{E+A}C,\qquad L=CD-J_0'.
+$$
+There is at most one group at limiting position zero. If it exists, fold its $Y_j$ into $-2^EL$; otherwise keep $-2^EL$ alone. This produces a single initial term $Y_*=2^{f_*}K_*$ with $E-f_*=o(\ell)$ and
+$$
+|K_*|\le (D+1)\,2^{o(\ell)}.
+$$
+Indeed for the combined term take the group's $f_j$ and write $K_*=3^{e_j}K_j-2^{E-f_j}L$, with $e_j=o(\ell)$; with no group take $f_*=E$. The term may vanish and is then omitted. Give the initial term, if present, ternary prefix order zero. The other retained terms have distinct positive limiting positions $e_j/\ell$.
+
+The partial remainder before adding a late group is divisible by the corresponding $3^{e_j}$ because it is still the integral clock before that group times the accumulated denominator and the remaining slope numerators. This remains true when the initial term cancels. If there is no initial term then $X$ itself has the required divisibility at the first late group. If there are no terms at all, $3^\ell\mid X$, impossible for large $\ell$ since $\log_2 C=o(\ell)$. Otherwise use coordinates at $\infty,2$ and $X$ together with successive partial remainders at $3$. These forms are independent. At $\infty,2$ the product is at most $C\prod_j |K_j|3^{e_j}$, with the initial coefficient included at prefix order zero. At $3$, the factors cancel the displayed prefix powers and give the final $3^{-\ell}$: the first required divisor is carried by $X$ itself (no divisor is required when the initial term is present). Thus the full product is at most $(D+1)2^{o(\ell)}3^{-\ell}$.
+
+**Exceptional relations.** If $\log_2 D\le(\log_2 3-\epsilon)\ell$ on an infinite subsequence for some $\epsilon>0$, the product is exponentially small and all coordinates have max norm at most exponential in $\ell$. The latter uses $A=O(\ell)$; making the vector primitive only decreases the place product. Schlickewei's theorem gives a nonzero fixed rational relation on a further infinite subsequence. The last nonzero late term is impossible: its $2$-adic order is less by a linear gap than that of every preceding retained term, even compared to $Y_*$ whose order is at least $E-o(\ell)$, or $X$ whose order is at least $E$. Here the late coefficient valuations are only $o(\ell)$. This reduces any exceptional relation to $X,Y_*$. But the positive-label theorem gives $P\ge 3^\ell 2^{-o(\ell)}$, while $D\le3^\ell 2^{-\epsilon\ell}$. Hence $X/|Y_*|\to\infty$ whenever the term is present, since $X\ge2^E P$ and $|Y_*|\le2^E(D+1)2^{o(\ell)}$. The last relation is impossible. This argument did not require a nonzero initial defect or a lower bound on its valuation; folding absorbs either sign or exact cancellation.
+
+At a fresh restart the [signed first-hit estimate](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $\log_2D\le a-1-\log_2(3/2)r+O(\log(2+a))$, proving the budget claim. The absolute size condition on $A$ is not dispensable in this standalone approximation statement, as in the earlier pure-$G$ example, and merely observing short repeating patterns somewhere does not force the structural hypotheses on the full word.
+
+**A late packet also gives a positive constraint for an otherwise unstructured word.** In any positive reverse path after a restart split, suppose an internal segment of $q$ odds satisfies the switched-motif hypotheses, with $q\ge c\ell$ for fixed $c>0$. Before it let $s$ count odds and $b$ count evens, while $d$ counts all post-split evens. Iterating $F(Z)<2Z$ and $G(Z)=2Z/3$ bounds its entry by $2^b(2/3)^s P$. The positive-label theorem applied to the segment gives
+$$
+(\log_2 3)q+\log_2(3/2)s\le a+b+o(\ell).
+$$
+For a suffix ($s+q=\ell$) of a subunit arrival ($a+d\le\ell$), this forces $q+(d-b)\le(2-\log_2 3)\ell+o(\ell)$. Thus a sufficiently long structured suffix is excluded without any pattern assumption on its preceding steps. A growing set of substantially separated defects, or arbitrary paths with no such packet, remains outside these results.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
