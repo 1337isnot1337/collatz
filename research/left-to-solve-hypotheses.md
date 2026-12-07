@@ -401,6 +401,36 @@ This gate can compress an infinite family of next-odd choices. On the higher arm
 
 Separately, no no-return infinite history with infinitely many odd predecessors is eventually periodic in its own steps. A repeated block of length $t$ with $j>0$ odds has inverse affine action $(2^t z-A)/3^j$ with integer $A$. The fixed point is $r=A/(2^t-3^j)$, with denominator prime to three. After $k$ blocks the discrepancy is $(2^t/3^j)^k(z-r)$. Integrality of the iterates implies $\nu_3(z-r)\ge kj$ for all $k$, so $z=r$. Repetition of that node contradicts the no-return condition. Consequently a bounded-period continuation search cannot find a matching pair. The next step is to control genuinely nonperiodic continuations with infinitely many parity mismatches; this arithmetic gate does not supply that estimate or prove the conjecture. [Source comparison](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#signed-lattice-gates-and-shared-inverse-words)
 
+### A discounted rank identity and the direction of parity slips
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ be the shortcut map on positive integers, with $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For a paired inverse history at $(a,9a-1)$, write $z_{i,j}$ for the state at depth $j$ on arm $i=L,R$ and $q_i(j)$ for its number of odd predecessors. The first open implication remains whether two such permitted unit histories at a disagreement seed can have positive real limits with $\Lambda_R=9\Lambda_L$. The relative ranks constrain which arm can close the gap.
+
+**An exact clock identity.** Put $V_i(j)=3^{q_i(j)}/2^j$ and $\widetilde L_i(j)=V_i(j)(z_{i,j}+1/4)$. In the coordinate $4z+1$, either inverse step is $M\mapsto 2M/3^\epsilon-1$, with $\epsilon=0$ for an even predecessor and $\epsilon=1$ for an odd one. Thus in both cases
+$$
+\widetilde L_i(j+1)=\widetilde L_i(j)-\tfrac14 V_i(j+1).
+$$
+On any infinite permitted history the states are eventually distinct after its allowed laps, hence tend to infinity. Its ordinary normalized value $L_i(j)=V_i(j)z_{i,j}$ is bounded, and therefore $V_i(j)\to0$. Consequently the shifted normalization has the same limit $\Lambda_i$ and the positive series $\sum_{j>d}V_i(j)=4(\widetilde L_i(d)-\Lambda_i)$ converges. This proves absolute convergence of the difference series without a new density assumption.
+
+Let $r(j)=q_R(j)-q_L(j)-2$ and $G_j=\widetilde L_R(j)-9\widetilde L_L(j)$. For every $e\ge d$,
+$$
+G_d-G_e=\frac14\sum_{j=d+1}^{e}
+       \bigl(V_R(j)-9V_L(j)\bigr)
+ =\frac94\sum_{j=d+1}^{e}V_L(j)(3^{r(j)}-1).
+$$
+For exact finite synchronized hits of clock $H$ and odd count $P$ on each arm, $G_0=-3$ and $G_H=-3c$, where $c=3^P/2^H$. In particular the difference series through $H$ equals $-12(1-c)$. A matching infinite pair would instead require the full difference series to equal $-12$. This is a signed identity, not a sum of absolute corrections.
+
+**One-sided rank constraints.** For a matching pair, if $G_d>0$, there must be a later $j$ with $r(j)>0$, and if $G_d<0$, there must be a later $j$ with $r(j)<0$. In fact the total discounted contribution of the required sign after $d$ is at least $4|G_d|$ when measured using the summands $V_R-9V_L$. When $r(d)=0$, the sign of $G_d$ is exactly the sign of $z_{R,d}-z_{L,d}$ (it is nonzero for opposite basin colors). More generally, if a finite table supplies an upper bound on the required-sign contribution after a proposed deadline $e$, and that bound is strictly smaller than $4|G_d|$, the necessary lead must occur by $e$. For instance, for $G_d>0$ it is enough to bound $\sum_{j>e}V_R(j)$. After a unit no-return prefix has exited the forward-closed table through $2^M$, this sum is at most $4L_R(e)u_M+V_R(e)$ by the first-exit tail bound and the shifted identity. For negative $G_d$ the corresponding upper bound is nine times the analogous left quantity.
+
+There is also a guard-free restriction conditional on a rank band. If integers $m\le M$ satisfy $m\le r(j)\le M$ for every $j>d$, then a common limit $\lambda=\Lambda_L=\Lambda_R/9$ must satisfy
+$$
+3^m\bigl(\widetilde L_L(d)-\lambda\bigr)
+ \ \le\ \widetilde L_R(d)/9-\lambda
+ \ \le\ 3^M\bigl(\widetilde L_L(d)-\lambda\bigr).
+$$
+This follows by summing $3^m\le V_R(j)/(9V_L(j))\le3^M$ with positive weights. Each bound is strict unless all later ranks equal that boundary, already impossible for matching opposite-color histories by the shared-word argument. For example, if $q_R(j)-q_L(j)$ stays in $\{0,1\}$ for all $j\ge1$, then at $d=0$ the inequality requires $1/8<a-\lambda<1/4$. This restricts the compatible interval only in that specified band; no universal band is claimed.
+
+**What bounded rank alone does not do.** The previously proved expanding-return family based at $x=1465$ has all forward left-minus-right counts in $[0,4]$: taking prefix counts in the two displayed 13-bit words gives successive differences $0,1,1,2,3,3,4,4,3,2,1,1,0,0$. Inserting the simultaneous odd run at clock ten leaves this range unchanged. Since the complete forward counts are equal, its right-minus-left reverse counts take the same values in reverse order. Hence these are actual synchronized returns in the fixed rank corridor $-2\le r\le2$, with unbounded coefficient $(243/8192)(3/2)^t$. Their anchors vary; they neither give an infinite disagreement cone at one seed nor refute a fixed-seed estimate. They do rule out using a width-four rank corridor by itself to uniformly bound return coefficients across seeds. A next step is to bound the signed contribution in a rank corridor using branch arithmetic at a fixed anchor, rather than using the width by itself. No computation or external replay is needed for these identities. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#discounted-ranks-versus-single-arm-ballot-bounds)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

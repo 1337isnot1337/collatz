@@ -102,6 +102,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Normalized inverse limits and paired compactness](inverse-orbits-and-sufficient-sets.md#normalized-inverse-limits-and-the-paired-compactness-gap): single-anchor correction laws, pinned landing-code scope, and the missing two-anchor separation.
 - [First-exit covers](inverse-orbits-and-sufficient-sets.md#first-exit-covers-and-fixed-depth-tree-counts): forward closure and real interval tails versus fixed-depth inverse-tree counts and landing code.
 - [Signed lattice gates](inverse-orbits-and-sufficient-sets.md#signed-lattice-gates-and-shared-inverse-schedules): a two-node congruence specialization, not a density or landing theorem.
+- [Discounted parity ranks](inverse-orbits-and-sufficient-sets.md#discounted-ranks-versus-single-arm-ballot-bounds): a real two-anchor identity versus single-arm ballot and modular results.
 
 ## Search scope and replays
 

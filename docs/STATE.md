@@ -144,6 +144,8 @@ A finite forward-closed table through a cutoff gives a first-exit cover for thes
 
 For a pair of unit prefixes the signed normalized gap has a nonzero ternary–dyadic lattice bound. Only the higher endpoint's later correction can spend that gap. Matching inverse schedules must have infinitely many parity mismatches, even after a fixed shift. [Signed gate and remaining estimate](../research/left-to-solve-hypotheses.md#a-signed-lattice-gate-for-the-overlapping-exit-branches)
 
+An exact discounted-rank identity now forces the sign of a future parity lead and restricts any common limit in a prescribed rank band. A width-four band alone cannot bound finite-return coefficients uniformly over seeds. [Identity and obstruction](../research/left-to-solve-hypotheses.md#a-discounted-rank-identity-and-the-direction-of-parity-slips)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
