@@ -17,6 +17,8 @@ Reviewed December 6, 2026, US Central time (December 7 UTC). The question in thi
 
 ## Guide to the search
 
+- [Companion literature guide](literature-guide.md) follows the stopping-time, inverse-orbit, exceptional-path and termination literature in more detail and supplies exact trajectory fixtures.
+- [Obstruction to fixed merger horizons](../../research/bounded-merger-obstruction.md) reconstructs a Left to Solve handover proving that entire positive residue classes defeat every smaller-start merger with two prescribed time limits.
 - [Companion review and byte-for-byte sieve comparison](../PRIOR-ART.md) independently matches Bařina’s full depth-16 bitmap, including all 1,720 retained residues after its own path-merger test. That sieve has a different horizon and witness condition from the depth-12 calculation above.
 - [Stopping times, exact counts and their historical sources](stopping-times.md) covers the shortcut parity bijection, the additive offset, coefficient stopping time, and scalable checks for the certificate.
 - [Blocks, finite verification and cycles](blocks-and-cycles.md) covers the block transition, exact mergers, cycle inequalities, corrected publications and version-dependent computational claims.
