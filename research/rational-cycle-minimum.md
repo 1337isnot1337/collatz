@@ -118,3 +118,35 @@ Consequently, for each fixed window length bound $H$, all sufficiently large mem
 Even allowing a coherent positive integer segment with phase-specific *relative* accuracy on each window does not suffice at short horizons. Fix $0<\eta<2$ and take $H_r=\lfloor(2-\eta)\log_3 r\rfloor$. For every cyclic window of $L\le H_r$ odd returns, choose the closest integer in the prescribed future class to its rational initial value. The initial absolute error is at most $2^{K_L}$, half the class modulus. Along the word the error at cut $j$ is that error times $3^j/2^{K_j}<2$, by the rotated prefix estimate. Since $2^{K_L}<2\cdot 3^L e^{L\Lambda/r}\le4\cdot3^L$ once $H_r\le r$, every absolute error is less than $8\cdot3^L$. Relative to each rational state this is at most $96(\log2)r^{-\eta}$. All integer states are positive for sufficiently large $r$ and form an actual segment with the exact window valuations. The positive segment may differ for each window. There is no single cyclic choice of these integers: a shared choice with all the prescribed transitions would be the unique rational orbit fixed by that same word.
 
 The remaining gap is an integer-specific compatibility condition *across* windows, or an exclusion valid with a horizon that grows sufficiently fast with the period. Independent short-window realizability, even on scales logarithmic in the period with vanishing relative error, does not supply either. This argument does not address escaping integer orbits.
+
+## Overlap defects of nearest integer windows
+
+Use the odd-return map, cycle, labels, and common reduced denominator $b$ defined above, with indices read modulo $r$. This section distinguishes close independent integer windows from windows that agree at every overlap. Nearest representatives are allowed to be signed in the identities below; whenever all window representatives are positive, the same identities apply to actual positive integer segments.
+
+Fix any integer horizon $H\ge1$. Put $K_i=\sum_{t=0}^{H-1} a_{i+t}$. Let $y_i$ be the nearest integer to $x_i$ in the exact future class of $H$ odd returns from phase $i$, and put $m_i=2^{K_i+1}$. This is a class modulo $m_i$ by the future congruence above. It has no nearest-integer tie: any midpoint between consecutive representatives is an even integer, whereas $x_i$ is odd in $\mathbb Z_2$. Write
+$
+u_i=\frac{b y_i-z_i}{m_i},\qquad e_i=\frac{y_i-x_i}{2^{K_i}}=\frac{2u_i}{b}.
+$
+The fixed point $x_i$ itself is in the prescribed class over $\mathbb Z_2$, so $u_i$ is an integer. Nearest choice gives $|u_i|\le(b-1)/2$, using oddness of $b$. Moreover $u_i$ is exactly the centered residue
+$
+u_i\equiv -z_{i+H}(2\cdot3^H)^{-1}\pmod b.
+$
+Indeed the affine $H$-step identity gives $2^{K_i}z_{i+H}\equiv3^H z_i\pmod b$, and directly $m_i u_i\equiv-z_i\pmod b$. If $b>1$, every $u_i\ne0$, since $z_i$ is coprime to $b$.
+
+The successor of $y_i$ along its prescribed first step and the next representative $y_{i+1}$ both have the same $H-1$ subsequent valuations (for $H=1$, both are just odd). Thus their difference is an integer multiple of $2^{K_i-a_i+1}$. Its exact value is
+$
+y_{i+1}-\frac{3y_i+1}{2^{a_i}}
+=2^{K_i-a_i+1}q_i,\qquad
+q_i=\frac{2^{a_{i+H}}u_{i+1}-3u_i}{b}\in\mathbb Z .
+$
+For the formula, substitute $y_i=x_i+m_i u_i/b$, cancel the rational transition, and use $K_{i+1}=K_i-a_i+a_{i+H}$. In particular, if $b>1$ and $q_i=\cdots=q_{i+\ell-1}=0$ for $\ell\ge1$, then
+$
+ 2^J u_{i+\ell}=3^\ell u_i,\qquad J=\sum_{t=0}^{\ell-1} a_{i+H+t}.
+$
+Coprimality implies $2^J\mid u_i$ and $3^\ell\mid u_{i+\ell}$. Neither endpoint error is zero, so $\max(2^J,3^\ell)\le(b-1)/2$. Consequently at every horizon, every cyclic block of $L=1+\lfloor\log_3((b-1)/2)\rfloor$ overlaps includes a disagreement. The number of disagreements in one period is at least $\lceil r/L\rceil$: consecutive disagreement positions have distance at most $L$ and the distances sum to $r$. Every disagreement has absolute size at least $2^{K_i-a_i+1}$. Also, with $B=\max_i a_i$, a disagreement forces $\max_i|e_i|\ge 2/(3+2^B)$, by $2q_i=2^{a_{i+H}}e_{i+1}-3e_i$. For $b=1$ the nearest representative is $x_i$ itself and all overlaps agree. These bounds quantify a failure of synchronization even when the windows have tiny relative errors as in the preceding section. They do not use an assumption that the residue sequence is random.
+
+**Exact replay.** The [generator](../scripts/cycle_window_overlap.py) checks the modular identity against actual nearest representatives and their successors, over the two-letter control $(1,3)$, $x=(5/7,11/7)$, and the fixed 306-letter control above. It stops after the six horizons 1 through 6 on the former and the ten listed horizons on the latter. The two-letter example has one disagreement at $H=1$, two at $H=2,3$, and one again at $H=4$. In particular, the number of disagreements need not grow monotonically with horizon. On the 306-letter word at $H=14$ there are 207 disagreements and the longest agreeing run is 5. Counts refer to the nearest signed representatives, not to a search for a positive counterexample. [Exact output](../results/cycle-window-overlap.txt)
+
+    python3 scripts/cycle_window_overlap.py | cmp - results/cycle-window-overlap.txt
+
+**Remaining gap.** These tests assume the reduced denominator, and $b=1$ makes every defect vanish. A sufficient independent statement for excluding nontrivial positive integer cycles is: for every primitive word $a_i\ge1$, other than $(2)$, with $D=2^s-3^r>0$, exhibit a phase and an $H\ge1$ whose nearest-window discrepancy is nonzero without assuming $D\nmid N_0$. This would exclude cycles, not escaping integer orbits. A concrete next approach is to seek a phase-specific real interval, controlled by the original valuation word alone, that provably misses its prescribed dyadic class; simply using the signed residue formula with $b$ already known cannot prove the required implication. [Relation to prior work](../docs/prior-art/blocks-and-cycles.md#rounding-overlaps-of-finite-valuation-windows)

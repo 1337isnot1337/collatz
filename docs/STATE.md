@@ -80,6 +80,8 @@ In an odd-return cycle, repeated valuation factors give a necessary lattice-spac
 
 Absolute past and future residues exclude the 306-letter rational control in a fourteen-return window. For infinitely many other rational cycles, every window up to a length logarithmic in the period can be matched independently by a positive integer segment with vanishing relative error. The missing step is compatibility across windows. [Two-sided residues and window limit](../research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
 
+Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
+
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
 
 Janik’s proposed one-step squared-norm mixing bound fails on eight residues. Iterating the operator over one complete modular period gives an exact scalar on mean-zero inputs. The calculation concerns the auxiliary operator. A link to drift along every individual Collatz orbit remains open. [Finite counterexample and full-period identity](../research/transfer-operator.md)
