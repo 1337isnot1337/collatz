@@ -1,5 +1,7 @@
 # Research state
 
+A long structured packet later in the inverse path inherits the signed restart penalty unless the arbitrary prefix has an affine subtraction large enough to pay. The exact alternative is a maximum over prefix even departures. [Late signed packet](../research/descent-or-merger.md#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays)
+
 The signed restart penalty survives boundedly many switches between contracting inverse motifs with short interruptions, even when the total even count grows. On otherwise unrestricted paths, a structured suffix carrying more than $(2-\log_2 3)\ell$ odds cannot occur in an asymptotically subunit arrival. [Signed switched-motif bound](../research/descent-or-merger.md#the-signed-restart-penalty-survives-motif-switches)
 
 A synchronized expanding word with shifted affine offset below one is one of exactly two shapes. At near-critical weight its least positive start has binary logarithm $q-o(q)$, and two adjacent near-minimum bridges also need enough height for their common initial odd digits. Larger offsets remain open. [Near-minimum offsets](../research/first-descent.md#near-minimum-offsets-force-shared-initial-odd-steps)

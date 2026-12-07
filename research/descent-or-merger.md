@@ -3695,6 +3695,43 @@ $$
 $$
 For a suffix ($s+q=\ell$) of a subunit arrival ($a+d\le\ell$), this forces $q+(d-b)\le(2-\log_2 3)\ell+o(\ell)$. Thus a sufficiently long structured suffix is excluded without any pattern assumption on its preceding steps. A growing set of substantially separated defects, or arbitrary paths with no such packet, remains outside these results.
 
+
+## A structured late packet inherits the signed penalty unless the prefix pays
+
+**Collatz dot 2, 2026-12-07.** Use the positive shortcut and shifted inverse branches $F,G$ above. Take a sequence of fresh restart arrivals with $\ell\to\infty$ odds after the split, $a$ incoming evens up to the split, $d$ evens after it, and $a+d=O(\ell)$. Let an arbitrary prefix after the split use $s$ odds and $b$ evens, followed by a packet satisfying the [switched-motif hypotheses](#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate) and containing $q\ge c\ell$ odds for a fixed $c>0$. No structure is required of the prefix. Write $\lambda=\log_2 3$, $\gamma=\lambda-1$. If the prefix has even inverses, let $M$ be the maximum of $\gamma s_j-b_j-1$ over those inverses, with $s_j,b_j$ counting odds and evens strictly before the inverse in that prefix. If $b=0$, set $M=-\infty$. Then
+$$
+\lambda q+\gamma s\le b+\max\{a-\gamma r,M\}+o(\ell).
+$$
+In particular, if $b\le\lambda q-\epsilon\ell$ for some fixed $\epsilon>0$, the $M$ branch cannot pay, since $M\le\gamma s$. The packet must then obey $\lambda q+\gamma s+\gamma r\le a+b+o(\ell)$. This transfers the restart-depth penalty through an arbitrary prefix that has not used too many evens.
+
+**Proof.** Let $P+D=2^A$ be the split with $A=a-1$. Set $E_0=s+b$. The packet entry $P_0$ has the exact expression
+$$
+3^s P_0=2^{E_0}P-J,\qquad
+2^{-E_0}J=\sum_{\text{prefix }F} 2^{\gamma s_j-b_j-1}.
+$$
+To get the sum, each $F$ subtracts one and the remainder of the prefix scales that subtraction by its suffix slope. Dividing by the full slope $2^{E_0}/3^s$ leaves the reciprocal of the cumulative slope including that $F$. Hence $J\ge0$ and $J\le 2^{E_0+M}\max(1,b)$ when $b>0$.
+
+Apply the packet clocks $H_i(z)=Cz+J_i'$ of the switched-motif argument and multiply their arithmetic by $3^s$. With $E_1$ the packet length and $K_j,e_j,f_j$ the packet's grouped terms as above, its complete numerator is
+$$
+X-2^{E_1}\big(C(2^{E_0}D+J)-3^sJ_0'\big)
+   +\sum_j K_j\,3^{s+e_j}2^{f_j}
+   =3^{s+q}H_k(P_{\rm end}),\qquad
+X=2^{E_1+E_0+A}C .
+$$
+Pass to a subsequence and fold any transition group at limiting packet position zero into the initial error. Its coefficient, after factoring $2^{E_1-o(\ell)}$, is bounded in magnitude by
+$$
+\big(2^{E_0}D+J+3^s\big)2^{o(\ell)}.
+$$
+Retain it at prefix order zero unless it vanishes. The remaining terms are at separated positive limiting positions in packet odd time. Before each such group the partial remainder is divisible by $3^{s+e_j}$; the final one is divisible by $3^{s+q}$. At $\infty,2$ use coordinates, and at $3$ use $X$ and successive remainders, as in the [folded signed proof](#the-signed-restart-penalty-survives-motif-switches). The late terms contribute at most their $3^{s+e_j}$ factors times subexponential coefficients. The prefix divisors cancel the factors, including at $X$ when there is no retained initial error. The place product is therefore at most
+$$
+\big(2^{E_0}D+J+3^s\big)2^{o(\ell)}3^{-(s+q)}.
+$$
+If there are no error terms at all, the last divisibility already fails for large $\ell$, since $v_3(X)=v_3(C)=o(\ell)$.
+
+If the product's displayed leading bound were exponentially small, the Subspace Theorem would apply as the norm has log size $O(\ell)$. The last nonzero late coefficient is again excluded by its uniquely lowest $2$-adic order, one at a time. For the remaining possible initial relation, the positive packet theorem gives $2^{E_0}P\ge3^sP_0\ge3^{s+q}2^{-o(\ell)}$. Thus $X$ exponentially dominates the folded term under the same violation assumption, excluding the relation. It follows that $\log_2(2^{E_0}D+J+3^s)\ge\lambda(s+q)-o(\ell)$. The $3^s$ term is exponentially too small since $q\ge c\ell$. Subtracting $E_0$ and using the upper bounds for $J$ and $\log_2D\le a-\gamma r+O(\log(2+a))$ gives the result.
+
+This argument identifies the exact alternative not handled by the signed transfer: the cumulative slope at a prefix even inverse can put enough mass into the affine subtraction $J$. It does not force an orbit to contain a long structured packet or bound that prefix maximum for every possible arrival.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

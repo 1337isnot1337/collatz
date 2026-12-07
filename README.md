@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Late signed packet](research/descent-or-merger.md#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays): a large prefix affine subtraction is needed to avoid the restart-depth penalty at a structured late packet.
+
 [Signed switched-motif bound](research/descent-or-merger.md#the-signed-restart-penalty-survives-motif-switches): the restart-depth penalty survives short interruptions and different contracting repeat stretches.
 
 [Near-minimum offsets](research/first-descent.md#near-minimum-offsets-force-shared-initial-odd-steps): only two words have shifted offset below one, and at critical weight they require starts of exponential rate $2^q$.
