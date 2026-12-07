@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [moving-shadow gluing comparison](exceptional-paths.md#moving-rational-shadows-and-a-two-place-gluing-bound) distinguishes separate parity-cylinder realizations from joint compatibility at the physical height.
+
 The [later rebound search comparison](mergers-and-sieves.md#later-rebound-offset-matches-in-the-canonical-exponential-lifts) distinguishes discovering a matched suffix from transporting a supplied history.
 
 The [negative-cycle mass comparison](exceptional-paths.md#local-ternary-mass-at-negative-rational-cycles) distinguishes the phase-specific asymptotic from a global maximum-density rate and from inverse-minimal cylinders.

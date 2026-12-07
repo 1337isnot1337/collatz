@@ -12,6 +12,8 @@ For a supercritical orbit, any proportional ternary match to a fixed signed rati
 
 For the biased ternary law, any fixed negative rational cycle gives an exact cylinder-mass exponent and a periodic leading constant. All other fixed rational centers have exponential rate at most the transient bound. This is a fixed-depth limiting law, not a growing-depth statistic of one orbit. [Cycle trace and prefactor](../research/first-descent.md#the-biased-ternary-law-detects-negative-rational-cycles)
 
+Moving negative rational cycles of arbitrarily slowly growing height can match proportional windows on a Bernoulli-generic word with separately realizable positive stages. A mixed 2-adic/3-adic Subspace Theorem bound forbids joining two such stages at the predicted height when their combined precision exceeds that height budget. An actual-orbit trigger for that excess is open. [Moving-shadow control and mixed-place gluing bound](../research/first-descent.md#slowly-moving-cycle-shadows-can-pass-all-separate-stage-checks-but-not-glue)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
