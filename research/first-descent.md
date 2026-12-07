@@ -34,3 +34,66 @@ At $d=12$, exactly **226 of 4096** residue classes survive in full. Every $n\ge2
 ## Open step
 
 Even starts descend immediately. For odd starts, write $n=2^a u-1$ with $u$ odd and $a\ge1$. The first $a$ shortcut steps reach the even integer $3^a u-1$. Let $b$ be the exponent of $2$ dividing that integer. After the following $b$ halvings, the orbit is at $(3^a u-1)/2^b$. Thus one such block gives strict descent precisely when $3^a u-1<2^b n$. For $n>1$, Rozier and Terracol’s Lemma A.1 lets us test the coefficient alone for this block. A coefficient $3^a/2^{a+b}<1$ implies descent, and the nonnegative offset gives the converse. For $n=27$, the first block ends at $31$ and the criterion fails. A route through these blocks must account for several successive blocks and prove a drop below the original start at some finite time depending on that start. [Block transition and prior work](../docs/SOURCES.md#odd-runs-followed-by-halvings)
+
+## A sharp 29-step bound when two residue visits count
+
+Hiroyuki Nashida's Theorem 8.2(c) establishes that every positive orbit that never reaches 1 visits **$7\bmod8$ or $4089\bmod4096$**. Applying the theorem to each tail gives infinitely many visits to the union. The theorem allows those visits to be exclusively to the second class. Theorem 8.3 classifies the single extra words that work within Nashida's staged valuation method and identifies the maximal word for this case. The manuscript supplies certificates for seven weakened visitation statements. The bound below is a separate exact calculation for (c). [Nashida, Part II, §8](https://doi.org/10.5281/zenodo.23081491) · [Dichotomy for the staged certificates](https://doi.org/10.5281/zenodo.23081447)
+
+**For every $n\ge1$, within 29 shortcut steps the orbit reaches 1, visits one of the two classes, or falls strictly below $n$. The constant 29 is optimal.** Strong induction on the starting integer eliminates the descent alternative and recovers Nashida's visitation conclusion. The 29-step bound applies to the first event, which can be a descent.
+
+To reproduce the calculation, encode an odd input as 1 and an even input as 0. The length-$k$ parity word of a start determines its residue modulo $2^k$. Indeed, starts $m+2^kq$ sharing $k$ input parities have $T^k(m+2^kq)=T^k(m)+3^a q$, where $a$ is the number of odd inputs. Since $3^a$ is odd, the two lifts modulo $2^{k+1}$ have opposite next bits. The words of the two marked classes are exactly `111` and `101101101101`. A branch stops as soon as one of these appears as a suffix. The corresponding visit starts at the beginning of that suffix.
+
+Start with all $n\ge2$. In a surviving class at depth $k$ let $m$ be its smallest member, $y=T^k(m)$, and $p=3^a$. If $y<m$ and $p\le2^k$, every member descends at that clock because $y+pq<m+2^kq$ for all $q\ge0$. The two representatives $m,m+2^k$ start the next two classes. The replay below obtains each affine increment from direct trajectories of two representatives one period apart. Every stage splits both lifts of every class still alive.
+
+There are two survivors at depths 11, 12, 19 and 20, one at every other depth through 28, and zero at depth 29. The depth-12 survivors are $3067,4091\bmod4096$. Of the 226 unrestricted survivors in the repository's `results/descent-depth-12.json`, the other 224 already show `111` within the 12 bits. Those 224 still satisfy the original strict-descent sieve. The only depth-28 survivor is $163470331\bmod 2^{28}$. Its second member $431905787$ first descends to $311674835$ at clock 29 with neither residue visited earlier. The omitted start $n=1$ meets its event at clock zero.
+
+[Certificate](../results/residue-visits.json) · [Replay script](../scripts/replay_residue_visits.py) · [Scope and related visitation results](../docs/prior-art/finite-ranking-obstructions.md#which-residue-visits-can-force-descent)
+
+```sh
+python3 scripts/replay_residue_visits.py | cmp - results/residue-visits.json
+```
+
+## First descent for starts with nine ones in binary
+
+Every positive odd integer with exactly nine ones in its ordinary binary representation strictly descends within **634 shortcut steps**. Exactly one start takes 634 steps. Its set-bit positions, numbered from zero, are $0,1,2,6,39,47,98,339,440$. Here $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, and $\sigma(n)$ denotes the first $j\ge1$ with $T^j(n)<n$. An even start greater than one descends in one step. Consequently any least positive counterexample to Collatz has at least ten ones. The conclusion concerns the initial descent. The smaller value reached may have larger binary weight.
+
+Cassian Mahler's Theorems 1.2, 1.4 and 2.1 cover the same family through eight ones. Their maximum first-descent times for weights two through eight are $4,7,59,137,214,365,552$. The paper counts precisely 11,713,071 possible weight-nine children and explicitly says that it computed zero of their trajectories. The extension here evaluates that published frontier. [Paper 282 v1](https://rstation.ai/problems/collatz/papers/282/v1) · [Published certificate](https://rstation.ai/api/v1/papers/collatz_282/versions/1/supplement)
+
+### Why this finite search covers every bit length
+
+If $s=\sigma(y)<\infty$ and there are $a$ odd steps in this prefix, the affine formula $2^sT^s(y)=3^ay+c$ with $c\ge0$ implies $3^a<2^s$. For any $b\ge s$ and positive $m$, the first $s$ parities of $y+2^b m$ agree with those of $y$. Its gap at time $s$ is
+
+$$T^s(y+2^b m)-(y+2^b m)=T^s(y)-y+(3^a-2^s)2^{b-s}m<0.$$
+
+Thus, on reading a start's set bits from low to high, a parent $y$ needs a child only for a next bit $\operatorname{bitlength}(y)\le b<s$. The first excluded bit prunes the entire higher suffix, since any suffix starting there is $2^b m$ for some positive $m$. At the root $y=1$, $T^2(1)=1$ has slope $3/4$, which strictly decreases the gap of every lift with $b\ge2$. This leaves the single weight-two child 3. Each generated node has a unique parent obtained by removing its highest bit. Recomputing all parent levels gives maximum 552 through weight eight. Hence every weight-nine start outside the generated list descends by step 552, and all starts attaining 634 must appear on the list.
+
+### Finite certificate
+
+The Python program streams the tree in depth-first order with ascending new-bit positions. At every level it hashes ASCII `lowercase_hex_start:decimal_first_descent\n` rows using SHA-256. The JSON records per-level counts, checksums, first-descent maxima, multiplicities, least attaining starts and unresolved nodes. All 11,713,071 weight-nine nodes resolved before the 12,000-step cap. Their maximum bit length was 552. The weight-nine SHA-256 is `e414d5b3c8557f88da60f034c90bdd4dfe11c5725fc47e90989f74fc2be63dd8`.
+
+For speed, Python tabulates the 12-step trajectories of residues $r<2^{12}$. If $x=2^{12}q+r$, then $T^i(x)=A_i q+T^i(r)$ throughout the block, with $A_i=2^{12-i}3^{a_i}$. The stored minimum of the $A_i$ times $q$ is a lower bound for all states in the block. The code skips only blocks certified to remain at least the start. It otherwise executes each shortcut step until the first descent. An independent C++ implementation with GMP executes each step for every candidate. The two programs agreed on all eight level digests, all counts and every extremal field including multiplicity. They ran sequentially in 97 and 39 seconds respectively on the review machine. A separate direct trace of the extremizer gives 400 odd steps among the first 634.
+
+A third single-step GMP calculation gave a total of 1,702,657,468 first-descent steps across the weight-nine frontier. The compressed output is sufficient to compare all per-level digests without storing millions of trajectories. From the repository root, run the following commands. The C++ program prints one line per weight with the count, maximum, multiplicity, least maximizer and digest. It requires GMP and OpenSSL. [Integer-arithmetic replay](../scripts/replay_weight_nine.py) · [Single-step implementation](../scripts/verify_weight_nine.cpp) · [Counts and digests](../results/weight-nine.json)
+
+```sh
+python3 scripts/replay_weight_nine.py | cmp - results/weight-nine.json
+c++ -std=c++17 -O2 scripts/verify_weight_nine.cpp -lgmpxx -lgmp -lcrypto -o /tmp/collatz-weight-nine
+/tmp/collatz-weight-nine
+```
+
+### Translating the maximum to two other clocks
+
+For an odd start, write $t$ for the first strict shortcut descent and $q$ for the number of odd inputs in that prefix. Its first ordinary descent occurs after $t+q$ steps. Each extra intermediate value $3x+1$ exceeds the start because $x$ has not yet descended. Its first odd-to-odd Syracuse descent takes $q$ steps. The last such step completes the remaining forced halvings to the odd part, which stays below the start. The inequality $3^q<2^t$ and the exact comparisons $2^{633}<3^{400}<2^{634}<3^{401}$ give $q\le 400$, and $q=400$ forces $t=634$. The unique shortcut maximizer has 400 odd inputs by direct iteration. Thus the maxima are **1,034 ordinary steps** and **400 odd-to-odd steps**, attained by the same unique odd start. [Map definitions](../docs/SOURCES.md) · [Literature and priority search](../docs/prior-art/stopping-times.md#the-weight-nine-frontier)
+
+The same integer comparisons hold in each lower-weight row. Writing $t_*$ and $q_*$ for the shortcut maximum and its odd count gives $2^{t_*-1}<3^{q_*}<2^{t_*}<3^{q_*+1}$, so every other maximizer under either clock would also maximize the shortcut clock. The earlier maximum in every lower weight is strictly smaller, which excludes pruned lifts from attaining any of these maxima.
+
+| Starting one-bits | Maximum $T$ steps | Maximum $C$ steps | Maximum $S$ steps | Bit length of least champion |
+|---:|---:|---:|---:|---:|
+| 2 | 4 | 6 | 2 | 2 |
+| 3 | 7 | 11 | 4 | 3 |
+| 4 | 59 | 96 | 37 | 5 |
+| 5 | 137 | 223 | 86 | 40 |
+| 6 | 214 | 349 | 135 | 50 |
+| 7 | 365 | 595 | 230 | 99 |
+| 8 | 552 | 900 | 348 | 340 |
+| 9 | **634** | **1,034** | **400** | **441** |
