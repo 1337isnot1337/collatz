@@ -209,4 +209,4 @@ If you use this review or a certificate, please cite Cinna Davis’s site and th
 
 A [bounded-run inverse search](research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs) rules out all pre-descent visitors with at most five odd runs on the opposite-phase reference, without imposing a step budget.
 
-On explicit [27 lifts](research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor), a pre-descent merger always exists at clock one but its minimum incoming odd-run count grows without bound. The concrete 927 mixed witness separately has a minimum of six or seven by exact search.
+On explicit [27 lifts](research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor), a pre-descent merger always exists at clock one but its minimum incoming odd-run count grows without bound. A 9-lift version already has first descent at clock two. The concrete 927 mixed witness separately has a minimum of six or seven by exact search.
