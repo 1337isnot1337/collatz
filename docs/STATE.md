@@ -180,6 +180,8 @@ A [shorter phase prefix](../research/descent-or-merger.md#a-shorter-negative-cyc
 
 The [mixed rebound trichotomy](../research/descent-or-merger.md#mixed-pure-falls-and-rebounds-have-a-rational-entry-trichotomy) gives a finite decision up to the clearing of an odd denominator and a bounded integer follow-up. A rational zero gives an explicit local visitor $(y+1)/256-5$ during an 80-halving fall.
 
+A [two-adic run bound](../research/descent-or-merger.md#late-fixed-threshold-phase-mergers-need-many-alternating-runs) shows why a fixed fall/rebound stencil cannot produce late visitors below a fixed threshold with bounded negative phase deficits. Such a mixed suffix must cross a growing number of runs.
+
 The [terminal decoder](../research/descent-or-merger.md#the-terminal-decoder-for-a-longer-odd-rebound) decides whether a given fall and surplus can work anywhere during a continued odd rebound.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

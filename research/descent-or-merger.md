@@ -1023,6 +1023,48 @@ python3 scripts/merger_mixed_pure_fall.py | cmp - results/merger-mixed-pure-fall
 ~~~
 The replay checks the rational zero and both complete positive trajectories at the canonical representative. Independently it compares the terminal predicate against direct offset decoding for $\Delta\in\{0,4,6,16\}$, $1\le k\le40$, $1\le h\le80$, $0\le r\le4$. The proof is not restricted to those finite comparison windows.
 
+## Late fixed-threshold phase mergers need many alternating runs
+
+**Proved (Collatz dot 2, using a two-logarithm bound).** Use the positive shortcut map and shifted affine word notation. Fix a comparison threshold $n_0>1$ and a bound $D_0$ for the integer negative starting deficit in the [phase template](#other-negative-cycle-phases-give-fixed-gap-visitors). From a positive local start $y=2^K u-1$ ($u$ positive odd), suppose the actual path is $O^K v$, with $v$ any finite word beginning E. The phase template uses a negative word $Q$ of length $\ell$ with $q$ odd departures from shifted $-D$, $1\le D\le D_0$. It then pairs $v$ with an equal-length, even-starting alternate with $k=K-q$ extra odds. Its smaller source is required to satisfy
+\[
+ m+1=2^\ell u-D,\qquad 0<m<n_0.
+\]
+The argument applies to arbitrary such phase words, not just repetitions of known negative cycles. If the template succeeds at arbitrarily large $K$, the number of maximal constant-parity runs met by $v$ is
+\[
+ \gg_{n_0,D_0}\frac{\log K}{\log\log(K+2)} .
+\]
+In particular, a fixed number of post-crest runs cannot give arbitrarily late witnesses on any one nonperiodic positive orbit at that fixed threshold. This is a bound on the specified template, not a theorem about all mixed paths.
+
+**Why many even departures are necessary.** The source inequality gives $2^\ell u=m+1+D\le n_0+D_0$. Thus $u$ lies in a fixed finite set and $q\le\ell\le\log_2(n_0+D_0)$. Since the alternate starts E, its even count $e(v)-k$ is at least 1. Consequently $v$ spends at least $K-\log_2(n_0+D_0)+1$ even departures, and for large $K$ its clock must reach $K/2$.
+
+**A post-crest run bound, uniform in the actual word.** Put $x_j=T^j(3^K u-1)$, now unshifted, and write
+\[
+ x_j=(3^{K+p_j}u+d_j)/2^j,\qquad d_0=-1.
+\]
+On E the numerator correction $d_j$ is unchanged, on O it goes to $3d_j+2^j$, and $p_j$ counts the post-crest odds. The crest departs even, so $d_j$ remains odd; also $|d_j|\le 2\cdot6^j$ by the elementary recurrence. At the start of a maximal even run its length is
+$v_2(3^{K+p_j}u+d_j)-j$. At an odd run it is
+$v_2(3^{K+p_j}u+d_j+2^j)-j$, using $T(x)+1=A(x+1)$ on odds. In the odd case $j\ge1$, so both needed corrections are nonzero odd integers of magnitude $O(6^j)$.
+
+Here is the uniform arithmetic bound used in both cases. For odd nonzero $u,V$, $M\ge1$, and $3^M u+V\ne0$,
+\[
+ v_2(3^M u+V)\ll
+ (1+\log\max(|u|,|V|))\,(1+\log(M+1))^2 .
+\]
+Use [Bugeaud–Laurent, Theorem 3 and Corollary 1](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf#page=4) with the two rational 2-adic units $9$ and $(V/u)^2$, exponents $M,1$. The field and residue degrees are one, the first height is constant, the second is at most $2\log\max(|u|,|V|)$, and the logarithmic exponent parameter is $O(\log(M+1))$. The valuation of their power difference majorizes that of $3^M+V/u$ by factorization. The dependent case has $V/u=\pm3^b$ for an integer $b$ of size $O(1+\log\max(|u|,|V|))$. It follows directly from the valuations of $3^c-1$ and $3^c+1$, after removing any negative exponent by multiplying by a 2-adic unit. A squared zero is in the dependent case: the allowed nonzero sum then has valuation 1. No independence of the dynamically produced corrections is assumed.
+
+For $j\le K$, bounded $u$ and $M=K+p_j\le K+j$, each such run therefore ends by a clock $j'$ with
+\[
+ 1+j'\le C_{n_0,D_0}(1+j)(\log(K+2))^2 .
+\]
+Iterating through the run that first crosses clock $K/2$ yields
+\[
+ \lfloor K/2\rfloor+1\le
+ \big(C_{n_0,D_0}(\log(K+2))^2\big)^R
+\]
+if $R$ runs have been met. This proves the claim. In particular the first fixed $R$ runs off a crest with bounded $u$ have combined length $O_{u,R}((\log K)^{2R})$. One cannot replace this by a constant independent of $K$: already $u=1,K=2^t$, $t\ge1$, gives first fall length $t+2$ by LTE.
+
+On a nonperiodic positive orbit the values tend to infinity. For successful comparisons to a fixed $n_0$, $u$ is bounded, so their local $K$ then tend to infinity. This rules out repeated late use of a bounded-run stencil such as the [pure fall/rebound trichotomy](#mixed-pure-falls-and-rebounds-have-a-rational-entry-trichotomy), even though it yields strong exact visitors in finite cylinders. The remaining constructive inequality is to produce a mixed companion whose suffix spans the growing number of actual runs, or to leave this phase template. No conclusion about periodic candidates or global convergence follows.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
