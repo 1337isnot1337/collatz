@@ -228,6 +228,8 @@ The [long absorbing EEEEO criterion](../research/descent-or-merger.md#the-long-a
 
 The [short-lock fifth-site classification](../research/descent-or-merger.md#exact-short-clock-fifth-site-merger-costs) gives exact capped merger minima on all 1,200 short clock/suffix cells: 286 whole-class, 29 cofactor-dependent, and 885 excluded. The two formal fractional tags fail actual third-power divisibility and do not transfer.
 
+The [forced sixth even predecessors](../research/descent-or-merger.md#transport-to-the-forced-sixth-even-predecessors) transfer exact costs on 775 short cells; the remaining 425 have an odd alternative parent.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
