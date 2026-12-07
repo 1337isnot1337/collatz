@@ -244,6 +244,9 @@ The [fractional positive-landing count](../research/descent-or-merger.md#a-power
 
 The [integer power-seed cost bound](../research/descent-or-merger.md#integer-power-seeds-must-pay-an-unbounded-extra-even-cost) proves a growing toll beyond the smallest height-based even count. An exponent entropy estimate bounds early-rank hits only, not all hits of zero.
 
+The [bounded-depth signed synchronization obstruction](../research/descent-or-merger.md#bounded-depth-synchronization-cannot-propagate-to-infinitely-many-power-seeds) forces equal clocks and bounded exponent spread in every deep power-seed component. Chaining shallow mergers from any finite collection of known outcomes cannot prove infinitely many outcomes.
+
+
 
 
 

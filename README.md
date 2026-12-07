@@ -496,3 +496,5 @@ The [signed denominator-clearance lemma](research/descent-or-merger.md#unbounded
 The [fractional landing count](research/descent-or-merger.md#a-power-saving-count-for-positive-fractional-landings) gives a power-saving upper bound for positive first integers in the absorbing-clock problem.
 
 The [integer power-seed toll](research/descent-or-merger.md#integer-power-seeds-must-pay-an-unbounded-extra-even-cost) gives a lower bound on absorbing-clock rank and a sparse count near its earliest possible values.
+
+The [power-seed synchronization obstruction](research/descent-or-merger.md#bounded-depth-synchronization-cannot-propagate-to-infinitely-many-power-seeds) bounds connected components of the signed seed merger graph at fixed depth.

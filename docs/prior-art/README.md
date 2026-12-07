@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [sparse signed synchronization comparison](mergers-and-sieves.md#bounded-synchronization-on-sparse-signed-power-seeds) distinguishes necessary restrictions on whole merger components from sufficient matched-offset identities.
+
 The [integer power-seed comparison](mergers-and-sieves.md#even-cost-overhead-for-integer-power-seeds) distinguishes a rare early clock from a rare hit of zero.
 
 The [fractional signed exponent comparison](mergers-and-sieves.md#a-killed-walk-bound-for-fractional-signed-exponents) uses a published killed-walk estimate on a short exact exponent period rather than assuming stochastic parity for a whole orbit.

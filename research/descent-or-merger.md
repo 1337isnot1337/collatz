@@ -2004,6 +2004,29 @@ In particular $X_i+1\ge(3^\ell+1)2^{-i}$. For any prefix of length $L\le\frac12\
 **Limit and next step.** The sign-survival barrier of the fractional argument cannot give a global count here: nonnegativity is invariant for integer starts, and the growing initial height makes that barrier vacuous on the accessible short periods. The present argument instead charges the *actual* odd steps to the even budget of a hypothetical hit. It leaves open whether infinitely many powers hit zero with larger rank. A more targeted next question is whether a growing family can be forced into a known negative-integer cycle or into the zero basin using arithmetic of the long prefix beyond the exact modular period.
 
 
+
+### Bounded-depth synchronization cannot propagate to infinitely many power seeds
+
+**Proved (Collatz dot 2).** On $\mathbb Z[1/3]$ let the reflected shortcut $D$ send $X$ to $3X/2$ on even reduced numerator and $(X-1)/2$ on odd reduced numerator. Fix an integer depth $L\ge1$. Consider either the integer-power family $3^k$, $k>L$, or the fractional family $A+3^{-k}$, $k>L$, $A\in\{4,6,9\}$. Join two seeds if their actual trajectories coincide at some possibly unequal clocks $i,j\le L$. Every edge uses equal clocks. In each connected component the exponent spread is at most $L$, so the component contains at most $L+1$ integer-power seeds or $3(L+1)$ fractional seeds. These conclusions need no periodicity assumption and allow arbitrarily many edges in a proposed chain. There are also no mixed fractional/integer edges: before clock $L$ the fractional denominator still has a factor of 3.
+
+**Separate the scaled terms.** For the actual $i$-prefix of a seed $X$, let $q_i$ count its $O$ letters and write
+\[
+ 2^iD^i(X)=3^{q_i}X-B_i,\qquad
+ B_i=\sum_{\substack{u<i\\\text{letter at }u=E}}2^u3^{q_i-q_u}.
+\]
+Here $q_u$ counts the odds before $u$ (there is no odd at an $E$). The expression follows by the update $B\mapsto3B$ at $O$ and $B\mapsto B+2^i$ at $E$. Since $q_i-q_u\le i-1-u$ in each summand, $0\le B_i\le 3^i-2^i$. In particular $2^{L-i}B_i\le3^L$.
+
+For two integer powers, multiply equality at clocks $i,j$ by $2^L$. The correction difference is at most $3^L$ in absolute value, but is divisible by $3^{\min(k,k')}>3^L$, since the two leading terms are $2^{L-i}3^{k+q_i}$ and $2^{L-j}3^{k'+q_j'}$. Thus the corrections and the leading terms agree separately. Unique factorization gives $i=j$ and $k+q_i=k'+q_i'$.
+
+For fractional seeds the scaled center $2^{L-i}(3^{q_i}A-B_i)$ is integral, and the scaled perturbation $2^{L-i}3^{q_i-k}$ lies between 0 and $3^{L-k}\le1/3$. Equality therefore forces separate equality of the centers and perturbations. Unique factorization in the rational numbers gives $i=j$ and $q_i-k=q_i'-k'$. Equivalently on this branch the remaining power of 3 in the denominator is equal at the meeting.
+
+**Chains and an explicit example.** Every equal-clock agreement persists at the common clock $L$. Hence every seed in a connected component has the same actual value at that clock; comparing there by the same split forces either $k+q_L$ or $k-q_L$ to be constant on the whole component. Since $0\le q_L\le L$, the component bounds follow. Even if a proposed bounded-depth construction allows the finitely many seeds with $k\le L$, each such seed has only finitely many outgoing edges to deeper seeds: it offers only $L+1$ endpoint values. At a fixed endpoint and fixed arrival clock $j$, there are finitely many possible prefixes, and each corresponding affine map is injective in the seed. Thus adjoining these exceptional seeds still yields only finite components.
+
+Short synchronized families do exist. For every $k\equiv211\bmod512$ with $k\ge211$, the fractional seeds $6+3^{-k}$ and $9+3^{-k}$ meet at clock 11 at the positive label $(165+3^{6-k})/2048$. Indeed $3^{-211}\equiv851\bmod2048$ (reduce the inverse exponent modulo 512); iterating the residues $857$ and $860$ gives words $EOOEEOOOOEE$ and $OOEEEEOOOEO$. Both have six $O$ letters and the integer numerator center $3^6A-B_{11}=165$. This collision alone does not imply a zero hit. On $k\equiv723\bmod1024$, $3^{6-k}\equiv1883\bmod4096$, so the common value is odd in the reduced numerator and below 1, and its very next $E$ makes it negative. Such seeds provably never hit zero in this signed map.
+
+**Scope.** Transport from a known zero-hitting seed or a known cycle by chaining a fixed finite depth of such mergers can cover only finitely many seed exponents, even when some relations themselves hold on infinite progressions of pairs. To prove an infinite zero-hit or cycle family by transport, the clock depth must be unbounded, or one needs an additional argument certifying infinitely many different bounded-depth components. The latter is still open; this is a limitation of the transport strategy, not a result about the positive Collatz conjecture itself.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
