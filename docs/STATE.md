@@ -246,6 +246,8 @@ For a Haar-binary affine pair $(x,9x-1)$, the count-gap-two merger has a square-
 
 The full paired inverse mass over all generations has ternary fractional moments of every order below $6/5$, with a decaying long-clock tail in those norms. The improved residue-average estimate still does not control a fixed integer. [Moment proof and gap](../research/left-to-solve-hypotheses.md#fractional-moments-of-the-full-paired-return-mass)
 
+The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](../research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
+
 Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all first-balanced-return branches through shortcut clock nine generate reciprocal mass less than $6/a$ from a fixed seed $a$, even though one generation can expand. Longer branches and the unrestricted disagreement sum remain open. [Lift theorem and exact replay](../research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has shortcut clock at most $4p(p+1)$. The full all-clock palette with $p\le2$ is uniformly contracting. The pointwise reciprocal contribution from higher odd budgets remains open. [Gap bound and classification](../research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)

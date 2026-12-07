@@ -403,6 +403,40 @@ The stationary ternary Syracuse density $\rho$ for $Z_\infty$ belongs to $L^r(\m
 In the clock block $K\le h<2K$ there are at most $2K$ grades. Its $L^r$ norm is $O_r(K)$ and its $L^1$ norm is $O(K^{-1/2})$. Interpolate with $\vartheta=(1-1/s)/(1-1/r)$ to bound its $L^s$ norm by $O_r(K^{-1/2+3\vartheta/2})$. For $s<6/5$, choose $r<2$ so that $\vartheta<1/3$ (for $s=1$ use the existing tail). Summing dyadic clock blocks proves the claimed norm with $\eta_s=1/2-3\vartheta/2$. On a coset mod $3^m$, the conditional mean of this tail is now $O_s(3^{m/s}H^{-\eta_s})$ by Hölder, rather than a full $3^m$ amplification. Letting $m\to\infty$ at a fixed seed is still unsupported. In particular the required fixed-seed tail or a pointwise arithmetic trace for the stopped return law does not follow from Syracuse regularity of a single unrestricted arm.
 
 
+
+### The single-arm integer trace and the projection obstruction
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ be the shortcut map and $F(x)=9x-1$. Denote by $W_p(a)$ the coefficient mass of all enlarged ternary-legal return chains ending at $a$ with total odd count $p$ on each arm. This includes all generations but excludes the empty chain. Let $\rho_p(z)$ be the density of the original Syracuse law modulo $3^p$, spread uniformly over each coset. The fixed-grade argument above gives the pointwise bound
+$$
+W_p(a)\le 2\min\{\rho_p(a),\,\rho_p(F(a))\}\qquad(a\in\mathbb Z_3,\ p\ge1).
+$$
+On the left this follows because the dominating measure $\sum_{e\ge0} 2^{-e}\operatorname{Law}(2^{-e}R_p)$ is **exactly** twice the depth-$p$ Syracuse law: adding one to the trailing zero count gives the first independent geometric exponent in its defining series. On the right, the initial binary source $F(x)$ is Haar, since 9 is a binary unit, and the same argument applies. On a paired cylinder, the ternary right output has the finer legality condition $F(a)\equiv F(s)\bmod 3^{p+2}$, which implies the ordinary right requirement mod $3^p$. Forget the two extra trits; the enlarged right congruence is still a valid upper bound with the same coefficient per word. Distinct source cylinders on the left give distinct source cylinders on the right under the binary bijection $F$.
+
+Valbuena's integer trace theorem gives a finite value $H(z)$ for every positive integer $z$ and $\frac1N\sum_{p\le N}\rho_p(z)\to H(z)$. In particular the paired cumulative mass is bounded pointwise by
+$$
+\limsup_{P\to\infty}\ \frac1P\sum_{p=1}^P W_p(a)
+\ \le\ 2\min\{H(a),H(F(a))\}.
+$$
+There is also a uniform-in-$p$ bound with the same trace dependence (up to a constant). The cited canonical floor is $H(z)\ge\alpha>0$ on positive units, with $H=0$ on multiples of three. Iterating the shortcut harmonic equation along doubling, with $2^{-m}H(2^m z)\to0$ by the fixed-root boundary theorem, gives
+$$
+H(z)=\sum_{\substack{e\ge1\\x_e=(2^ez-1)/3\text{ integral}}}(3/2^e)H(x_e).
+$$
+This works also for even $z$; all the parents $x_e$ are positive odd. The same operator iterates the literal depth densities from $\rho_1$, which vanishes on multiples of three and is at most $2$ on units by summing the first geometric exponent by parity. Hence $\rho_p(z)\le(2/\alpha)H(z)$ by positivity and induction. These bounds give an arithmetic majorant at each grade, but summing a constant over unbounded grades does not control the total mass.
+
+**Why a single-arm stopping bound does not immediately sum the grades.** Project a first balanced return backwards to either one of its two arms. Although the set of complete **paired** first-return words is prefix-free when reversed together, neither single-arm projection has to be prefix-free. For example, the following three starts all first return to $(5,44)$; the values within each row are consecutive shortcut iterates.
+$$
+\begin{array}{c|l|l}
+x&\text{left}&\text{right}\\ \hline
+13&13,20,10,5&116,58,29,44\\
+17&17,26,13,20,10,5&152,76,38,19,29,44\\
+15&15,23,35,53,80,40,20,10,5&134,67,101,152,76,38,19,29,44
+\end{array}
+$$
+Their clock and odd counts are $(3,1),(5,2),(8,4)$. Before each listed end the two accumulated odd counts differ at every positive clock, so the returns are first. The first row's left word backwards is a strict prefix of the second row's left word, and the second row's right word backwards is a strict prefix of the third row's right word. In fact both overlaps hold at every paired root $a=5+81j$, $j\ge0$, with starts $13+216j,17+288j,15+256j$ respectively. The increments are integer multiples of the three original cylinder moduli $8,32,256$, so the affine parity words and firstness persist. The left two-step image of the second start is the first, and the right three-step image of the third start is the right arm of the second, by the same affine slopes. This is an arithmetic obstruction, not a claim that any root in this progression has opposite basin labels. It rules out an antichain argument based solely on firstness of the paired words.
+
+For a fixed positive root $a$, this identifies a sharper probabilistic gap on the right, which is always a ternary unit. Under the canonical shortcut inverse law from $F(a)$, the probabilities of the positive unit predecessors $z$ of $y$ are their coefficients ($1/2$ for $2y$ and $3/2$ for $(2y-1)/3$ when integral) times $H(z)/H(y)$. The harmonic equation makes these probabilities sum to one. A reverse word of length $h$ and odd count $p$ ending at $y=F(x)$ has probability $3^p2^{-h}H(y)/H(F(a))$ by telescoping. Distinct paired words give distinct right words, since that word determines $y$ and hence $x$. The expected number of qualifying prefixes on this one ray therefore equals the sum of these probabilities, and finite expectation would bound the full **actual** coefficient mass by the floor $\alpha$. One-arm harmonicity only bounds a prefix-free union, not this occupation expectation. The exact next step is to bound how often qualifying paired prefixes can occur along that canonical right ray, or to find a valid joint inverse coupling with such a bound. No inference depends on a finite search or formal build.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

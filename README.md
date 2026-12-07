@@ -194,6 +194,8 @@ For a Haar-binary affine pair $(x,9x-1)$, the count-gap-two merger has a square-
 
 The full paired inverse mass over all generations has ternary fractional moments of every order below $6/5$, with a decaying long-clock tail in those norms. The improved residue-average estimate still does not control a fixed integer. [Moment proof and gap](research/left-to-solve-hypotheses.md#fractional-moments-of-the-full-paired-return-mass)
 
+The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)

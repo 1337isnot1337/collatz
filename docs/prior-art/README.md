@@ -120,6 +120,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Stopped paired return moments](inverse-orbits-and-sufficient-sets.md#fractional-moments-for-stopped-paired-returns) distinguish one-arm stationary regularity from the two-arm clock restriction.
 
+[Arithmetic traces and projected stops](inverse-orbits-and-sufficient-sets.md#arithmetic-trace-versus-a-single-arm-stopping-rule) distinguish true inverse antichains from paired stops projected onto one arm.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
