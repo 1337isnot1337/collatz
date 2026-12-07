@@ -118,6 +118,8 @@ For any fixed modulus coprime to six, primitive rational cycles can pass raw num
 
 For equal-clock halves, a word-dependent factor of the denominator survives under explicit local offset bounds. Distinct halves alone do not suffice: an exact rational collision cancels the entire factor. [Proof, collision and remaining gap](../research/rational-cycle-minimum.md#a-denominator-factor-from-matching-the-two-half-period-clocks)
 
+Unequal clocks sometimes expose a surviving factor, but at every split the sign-cut rule can miss a prime power in the reduced denominator of arbitrarily high rational cycles. [Unequal-clock identity and obstruction](../research/rational-cycle-minimum.md#unequal-clock-sign-cuts-can-miss-a-surviving-prime-power)
+
 Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
 
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
