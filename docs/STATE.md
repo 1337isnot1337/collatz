@@ -477,3 +477,5 @@ The falling shadow has exactly two types of entry into the negative branch; its 
 For a prescribed packet between two reflected odd runs, a long continuation forces a unique length of the preceding run, even with intermediate short runs. Exact dyadic examples rule out always exhausting the preceding run for that packet. [Packet lemma and counterexamples](../research/descent-or-merger.md#a-long-reflected-run-fixes-where-the-preceding-run-stopped)
 
 Among packets with bounded internal odd and even counts, all sufficiently long reflected continuations from a common normalized state share one rational center and one normalized endpoint. [Center separation and quotient](../research/descent-or-merger.md#long-continuations-share-one-rational-center-and-one-normalized-endpoint)
+
+Every positive gain on the projected odd clock is a rational-center cancellation, but a packet with only two reflected even letters can have arbitrarily large internal odd count and effective denominator exponent. [Exact gain and obstruction](../research/descent-or-merger.md#positive-odd-clock-gains-and-an-obstruction-to-charging-packets-to-evens)
