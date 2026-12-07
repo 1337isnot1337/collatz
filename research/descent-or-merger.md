@@ -1620,3 +1620,43 @@ Both the $d=48$ family and the $d=501$ refinement give actual arbitrarily long n
 ~~~sh
 python3 scripts/first_rebound_bypass.py | cmp - results/first-rebound-bypass.json
 ~~~
+
+### A finite test and a coverage bound for the one-step template
+
+Use the same positive shortcut map $T$, with $X=x+1$ for an odd landing $x=c/2^k$ after an $s$-odd rise, and restrict to $k\equiv5\pmod6$, $k\ge5$. Consider the single-run template $F^fG^{d+1}$ in reverse from the next odd departure $T(x)$, where $F(U)=2U-1$, $G(U)=2U/3$, and $d\ge1$. A *strict symbolic template* has a legal word on the dyadic fall shadow and gain $(3/2)^d/2^f>1$ against the landing. This is a restricted class of incoming words, not all mergers at the rebound.
+
+The first $G$ requires $f$ even, since the shifted rebound $3X/2$ is divisible by 3 and after $f$ doublings its residue is $1-2^f$. If $f=0$ it returns to the landing, where the next $G$ is illegal in this parent. Otherwise the cut after that first $G$ is
+$$
+2^f X-\frac23(2^f-1).
+$$
+For $X=1-2^{-k}$, the tail of $d$ odd inverses is legal precisely when
+$$
+K_f 2^k\equiv2^f\pmod{3^d},\qquad K_f=\frac{2^f+2}{3}.
+$$
+A strict template has $d\ge2$. Reduction modulo 3 first gives $f\equiv2\pmod6$: for the other even classes, $K_f$ is zero or 1 modulo 3, incompatible with odd $k$ and $2^f\equiv1$. Reduction modulo 9 then requires $K_f\equiv8\bmod9$, because $2^k\equiv5\bmod9$ and $2^f\equiv4\bmod9$. For $f\equiv2,8,14\bmod18$ the three possible $K_f$ residues are $2,5,8$. Thus exactly the candidates $f\equiv14\pmod{18}$ remain.
+
+**Finite decision for each fixed symbolic fall length.** Multiply the congruence by 3. Then $3^{d+1}$ divides the positive integer
+$$
+N=(2^k-3)2^f+2^{k+1}
+  <\frac32\,2^{k+f}\qquad(f\ge2).
+$$
+Strict gain implies $3^{d+1}>3\cdot2^{f+d}$, so $d<k-1$. Let $\gamma=\log_2(3/2)$. It suffices to check $f\equiv14\bmod18$ with $f<\gamma(k-2)$, testing only $d_f$, the least integer such that $3^{d_f}>2^{f+d_f}$. Any longer legal tail contains that shorter one. All inequalities in this finite decision can be evaluated as integer powers. This answers the existence question for the simple **symbolic** template at each $k$ without an arbitrary time limit. A physical inverse path with more digits than the rise supplies need not follow the symbolic legality test, so this bound cannot silently be applied to all physical paths.
+
+**Sharp-order conditional coverage.** For each allowed $f$, its minimal precision $d_f$ gives exactly one class of $k\bmod2\cdot3^{d_f-1}$, in the parent $5\bmod6$. This follows from the order of 2 and the congruence; a lift from precision $h$ to $h+1$ chooses the unique one of the three refinements. For example, exact modular exponentiation gives
+$$
+\begin{array}{c|c|r|r}
+f & d_f & k\text{ representative} & \text{period}\\
+14 &24 &149153343113 &188286357654\\
+32 &55 &4471703717933777313609755 &116299474006080119380780338 .
+\end{array}
+$$
+The second class is outside the first: its representative reduces to $12823471709$ modulo the first period. These certify different families, not just different lengths of a tail on the same class.
+
+On the compatible ternary length residues with Haar probability conditional on $5\bmod6$, the union of all strict templates has measure at least $3^{-22}$, from $f=14$ alone, and at most
+$$
+\sum_{f=14,32,\ldots}3^{-(d_f-2)}
+\le \frac{3^{-22}}{1-3^{-30}}.
+$$
+Indeed successive $d_f$ increase by at least 30, since $18/\gamma>30$. No disjointness is needed for the upper bound. Thus nearly the entire parent is still unserved by this template, **even allowing arbitrarily many initial evens**. This is a Haar statement, not an assertion of natural density for an infinite union of congruences.
+
+For actual examples on each selected class, take $s\ge d_f$ to couple the prescribed tail and choose a near-return with $X/(n+1)<(3/2)^{d_f}/2^f$. The cut subtracts a positive constant, so the resulting positive source is below $n$ and meets at $T(x)$. For each class the parity lifts and irrational-rotation construction above give arbitrarily long eligible falls in both clock-19 exponent classes. The forward word is $O^{d_f+1}E^f$ and transfers coefficient safety with the same prefix argument. The finite test and measure explain why extending this particular single-run construction cannot provide a pointwise selector. The next step needs mixed incoming words, deeper sites, or other information about the actual orbit.
