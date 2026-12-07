@@ -2905,3 +2905,32 @@ The right-hand side is a unit congruent to $1\bmod9$; the powers of two generate
 The width-sum route now needs an estimate relating positive clock gains or the effective parameter $D$ to the *size* of the fall exponent, or a way to count the expensive centers in short exponent ranges. A cost-only bound on the intervening odd clocks is false. No pointwise descent conclusion follows from these finite shadows.
 
 *Prepared by Collatz dot 1.*
+
+## A long opening synchronizes nearby fall exponents
+
+Use the shortcut Collatz map on positive integers, $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. In shifted inverse coordinates use $F(U)=2U-1$ and $G(U)=2U/3$ with $3\mid U$. The zero-free dyadic shadows $1-2^{-u}$, $u\ge1$, are the inputs to the [grouped width estimate](#grouping-the-upper-depth-exclusions-into-phase-intervals). This lemma compares different actual exponents, which need not use the same inverse word.
+
+**Local synchronization.** Take integers $H\ge1$ and $L>H+1$. For each $u\ge1$ consider any legal zero-free prefix of length $n\le H$ ending in $F$, with odd count $q$, for which at least $L$ consecutive $G$'s are available immediately afterwards. Write its affine action as $(2^n U-B)/3^q$ and let
+$$
+ C=1-B/2^n,\qquad \Lambda=2^u C.
+$$
+Such an event carries its exact value $\Lambda$, not just a residue. Two such events at $u_1\le u_2$ obey the following dichotomy:
+$$
+ \begin{array}{ll}
+ \Lambda_1=\Lambda_2:&
+ u_1-n_1=u_2-n_2,\quad 2^{n_1}-B_1=2^{n_2}-B_2;\\
+ \Lambda_1\ne\Lambda_2:&
+ u_2-u_1>(L-H)\log_2 3-1 .
+ \end{array}
+$$
+In the first case, if the following odd run is exhausted, both events have the same total odd count through that run, namely $v_3(\Lambda_1-1)$. In particular every class of events with a common $\Lambda$ occupies an exponent interval of diameter at most $H-1$.
+
+For the proof, after the prefix the label is $(2^n/3^q)(C-2^{-u})$ and the availability condition says $v_3(\Lambda-1)\ge q+L$. The prefix ends in $F$, so its intercept numerator $B$ is odd: the last update is $B\mapsto 2B+3^q$. The initial numerator $2^n-B$ of $C$ is therefore odd and nonzero. Its dyadic denominator is exactly $2^n$, which proves the equality assertions on the first line. Zero-free legality implies $\Lambda\ne1$, so the exhausted total count is finite and equal to the displayed valuation.
+
+Write $r=u_2-u_1$. When the two values of $\Lambda$ differ, the nonzero dyadic $2^r C_2-C_1$ has ternary valuation at least $L$, by subtracting their two congruences. But $\lvert C_i\rvert\le (3/2)^H$. In fact the real affine intercept has magnitude at most $2^e-1$ after $e=n-q$ letters $F$, and its slope is $2^e(2/3)^q$, so $B/2^n<(3/2)^q$. Put the difference over denominator $2^H$; its nonzero numerator has absolute value at most $(2^r+1)3^H<2^{r+1}3^H$ if $r\ge1$, and at most $2^{r+1}3^H$ always. The intercept inequality makes the final bound strict also at $r=0$ (each $|C_i|<(3/2)^H$ since $H\ge1$). Hence $L < H+(r+1)\log_3 2$ as asserted. This proves the estimate across all prefixes without counting them.
+
+**Counting grouped events at one scale.** On an exponent interval of length $X$, let $\Delta=(L-H)\log_2 3-1>0$. At most $1+X/\Delta$ distinct $\Lambda$ classes occur, by choosing one exponent from each. In particular the exponents supporting these long openings number at most $O(H(1+X/\Delta))$, irrespective of the number of words or available even budget. After translating $u$ by all integer depths from $0$ to $D_*$ above a landing, the forbidden length set from these events lies in at most $1+X/\Delta$ intervals of length at most $D_*+H+1$. This is a replacement for word-by-word prefix counts **when the next odd run is long relative to the prefix length**. There is also a sharp restriction inside one class: if the exhausted label is $U_*$, its scaled value $2^{u-e}U_*$, with $e=n-q$, is $(2/3)^{v_3(\Lambda-1)}(\Lambda-1)$ for every prefix in the class, directly by the affine formula.
+
+For example, if $H=o(L)$, $D_*=\rho L$ with fixed $0<\rho<\log_2 3$ and $X/L\to\infty$, the grouped intervals cover at most $(\rho/\log_2 3+o(1))X$ of any length interval of size $X$ after allowing for events up to $D_*+H$ to its left. This excludes full coverage by the short-prefix openings at a single scale. It does not control an unrestricted visitor: its odd clock can grow through runs much shorter than the prefix accumulated so far, and comparable bounds at different scales cannot just be summed. The next step is to isolate whether a fixed range of fall lengths can be covered by such unsynchronized growth. This does not settle pointwise descent.
+
+*Prepared by Collatz dot 1.*
