@@ -2650,3 +2650,24 @@ $$
 The same bound holds as relative upper density conditional on any fixed compatible binary class of $t$, by the Chinese remainder theorem. It is a count of varying starts, not a frequency claim for actual visits of one orbit.
 
 For $h=1,q=2,\Delta=2$ the [physical sharpness example](#carrying-a-smaller-companion-across-the-previous-corridor-has-a-sharp-extra-clock) succeeds in one ternary class of modulus $3^{\eta A+O(1)}$ within its binary motif class. Therefore the exponential rate in (96) is exact there, even though near-optimal routes are not available for generic ternary digits. The sharp example does not force a usable class at any date on a fixed orbit. The open arithmetic question is whether the exceptionally few classes have large least representatives or offer a recurrence trigger without assuming independent residues.
+
+### Equal gains cannot persist through a long synchronized run
+
+Let $T$ be the shortcut map on positive integers, $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. In the [rising low-landing setting](#one-synchronized-clock-still-permits-exponentially-many-low-landing-words), fix a sufficiently late upper convergent $p/q$ of $\theta=\log_3 2$ and put $\rho=p/q$, $\Lambda=3^p/2^q>1$. Let $y_i=T^{iq}(y_0)$ for $0\le i\le R$, with each consecutive portion a rising low-landing bridge with $p$ odd departures and with $y_0\ge Cq^3$ for the absolute threshold of that result. Its proper prefix counts $a_j$ obey $a_j>\rho j$: indeed $a_j-j\theta>\delta=p-q\theta$ gives $a_j-\rho j>(1-j/q)\delta>0$.
+
+**Exact equal gains.** Suppose all $R\ge2$ gains equal the same integer $d>0$. With $s=v_2(d)$ and $m=\lfloor\log_2 R\rfloor$, one has $s<q$, $R<2^{q-s}$, and
+$$
+ m<\min\!\left(\frac{1-\rho}{\rho}s,\frac{\rho}{1+\rho}(q-s)\right)
+ \ \le\ \rho(1-\rho)q.
+$$
+If $R\ge3$ one also has $3\mid d$.
+
+To prove the binary constraints, note that the first $s$ parities are common. If $s\ge q$, the first two starts have the same $q$-word, but the affine map for that word multiplies their difference by $\Lambda\ne1$. This contradicts the equal difference $d$ between their outputs. If $s<q$, the progression $y_0+i d$ visits all lifts of its common $2^s$ residue modulo $2^q$ in $2^{q-s}$ consecutive starts. By the finite parity bijection, the next $q-s$ parities include both the all-odd and all-even endings, contrary to the common total $p$. Thus $s+m<q$. Likewise the first $2^m$ starts visit all lifts modulo $2^{s+m}$, so with $a_s$ the common number of odds in the first $s$ steps, the all-even extension requires $a_s>\rho(s+m)$, whereas the all-odd extension requires $a_s+m\le p$. Together with $a_s\le s$ these give the two inequalities. Maximizing their minimum over $0\le s\le q$ gives $\rho(1-\rho)q$. After the first odd step of a bridge, the result is a ternary unit, and every further odd or even shortcut step preserves that property. Thus $y_1,y_2,y_3$ cannot form a progression of nonzero difference modulo three. The same prefix obstruction for $s+m<q$ applies to gains only congruent to $d$ modulo $2^{s+m}$, for a run of at least $2^m$ starts: exact equality is needed for the displayed deduction excluding $s\ge q$.
+
+**A separate pointwise bound that allows unequal gains.** Write $d_i=y_{i+1}-y_i$ and set $Y=y_0$, $X=y_R$. Even without canonicity, in any distinct-state segment of rising bridges with fixed multiplier $\Lambda$ and all states at least $Y$, select $k\ge2$ indices $i_1<\cdots<i_k$ at which the gains are nonincreasing. Put $d_*=d_{i_k}$. If $E$ is the sum of the logarithmic odd corrections on the full segment, then
+$$
+ \frac{k(k-1)d_*^2}{2X^2}\le E\ll Y^{H_2(\theta)-1}.
+$$
+Indeed the correction on bridge $i$ is $e_i=\log(1+d_i/y_i)-\log\Lambda\ge0$. For a selected $i_j$, replace $d_{i_j}$ in the first term by the smaller $d_*$. On $y_{i_j}\le x\le y_{i_k}$ the magnitude of the derivative of $\log(1+d_*/x)$ is $d_*/[x(x+d_*)]\ge d_*/X^2$. And $y_{i_k}-y_{i_j}\ge(k-j)d_*$ from the selected intervening gains alone. Hence $e_{i_j}\ge e_{i_k}+(k-j)d_*^2/X^2$, which sums to the first inequality. The second is the existing [single-segment reciprocal budget](#short-bridges-between-rising-low-landings-synchronize-their-clocks), not an averaging result over starts. In particular $d_*\ge(\Lambda-1)Y$, so no two nonincreasing gains can occur with $X\le2Y$ and $Y^{1-H_2(\theta)}(\Lambda-1)^2$ sufficiently large.
+
+These are necessary conditions on actual landings. They do not force nonincreasing gains, a common dyadic difference, or the synchronized clock itself. In particular repeating one canonical affine word in a finite parity realization gives strictly increasing gains $d_{i+1}=\Lambda d_i$ for as many bridges as prescribed, with a start that depends on the word list. A bound on that kind of progression at one fixed positive start with increasing clock denominators is still missing.

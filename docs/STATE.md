@@ -1,5 +1,7 @@
 # Research state
 
+At one primitive rising clock $p/q$, an equal-gain run of $R$ low-landing bridges has $\lfloor\log_2 R\rfloor<(p/q)(1-p/q)q$ by forcing odd and even prefix extensions. A separate reciprocal-budget bound applies to subsequences of nonincreasing gains on a single distinct-state segment; neither premise is forced by escape. [Synchronized gains](../research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run)
+
 Combining both directional elimination bounds handles three-run first switches down to $0.255Q$ under a tighter second-switch window and leaves over $0.0018-o(1)$ of filtered lengths uncovered in the $[Q,1.08Q]$ joint band. [Elimination crossover](../research/descent-or-merger.md#switching-elimination-directions-at-the-crossover)
 
 A contracting repeated inverse motif forces $3^{Nq}$ to divide an explicit positive affine expression in the split label. This excludes the equally dispersed symbolic obstruction from subunit arrivals for $m\ge3$, but does not cover small irregular changes to the repeated motif. [Repeated-motif divisibility](../research/descent-or-merger.md#repeated-inverse-motifs-recover-the-lost-ternary-divisibility)

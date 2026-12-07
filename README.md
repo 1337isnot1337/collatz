@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Synchronized gains](research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run): dyadic residues constrain equal gains; a pointwise reciprocal bound also constrains nonincreasing gains.
+
 [Repeated inverse motifs](research/descent-or-merger.md#repeated-inverse-motifs-recover-the-lost-ternary-divisibility): repeating a contracting motif restores the ternary gain lost by grouping.
 
 [Separated run bound](research/descent-or-merger.md#separated-large-odd-runs-contribute-to-the-signed-split-bound): finitely many separated large odd runs constrain the budget even at a growing total even count.
