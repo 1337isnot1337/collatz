@@ -297,3 +297,5 @@ A third incoming even step adds exactly two landing classes among the odd length
 For fall lengths equal to 5 modulo 6, a fourth even step opens one class modulo 1458, and a fifth opens five additional classes modulo 13122. [Proof, exact census and scope](../research/descent-or-merger.md#the-5-mod-6-branch-at-four-and-five-incoming-evens)
 
 Within the 5 modulo 6 fall branch, at least 311/320 of length residues block smaller arrivals at any fixed even budget once the rise and landing are large enough. This does not assert integer density for the uncapped obstruction. [First-passage bound](../research/descent-or-merger.md#most-of-the-5-mod-6-branch-is-blocked-at-every-fixed-even-budget)
+
+On one explicit class of arbitrarily long near-returns, the first odd rebound admits a 14-even smaller visitor even though 28 evens do not suffice at the landing. A refinement also gives a 293-even landing witness. [Proof and exact shadow census](../research/descent-or-merger.md#a-first-rebound-can-beat-a-much-larger-landing-budget)
