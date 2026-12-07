@@ -128,6 +128,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Arithmetic traces and projected stops](inverse-orbits-and-sufficient-sets.md#arithmetic-trace-versus-a-single-arm-stopping-rule) distinguish true inverse antichains from paired stops projected onto one arm.
 
+[Projected doubling blocks](inverse-orbits-and-sufficient-sets.md#pure-doubling-blocks-in-projected-paired-returns) distinguish exact same-grade compression from nesting across odd inverse steps.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
