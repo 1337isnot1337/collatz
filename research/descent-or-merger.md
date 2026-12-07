@@ -5505,7 +5505,7 @@ $$
 $$
 Earlier sections incorrectly asserted that $3^L\mid Z,D_2$ and $3^J\mid Z_{\rm term}$ imply $3^{J-L}\mid \Xi/3^L$. They only imply divisibility of $\Xi/3^L$ by $3^{\min(J-L,L)}$. The stronger implication is valid if $2L\ge J$, or if separately $\nu_3(Z)+\nu_3(D_2)\ge J$. Crucially, one cannot first assume $\Xi=0$ to derive the latter condition.
 
-**Legal counterexample to the divisibility step.** From $u_1=57$ use $FGF$, and from $u_2=85$ use $FGFF$, reading letters in chronological order. The first openings are the initial $F$ and both permit $G$ since their first centers are $1/2$ and the exponents are odd. The later centers are respectively $1/8$ and $-1/16$, so $D_1=3/8$ and $D_2=9/16$. Their later opening values are $2^{54}$ and $-2^{81}$. They permit at least four more grades counting from the start through grade $J=4$: $2^{54}-1$ and $-2^{81}-1$ are divisible by $3^4$ (by the elementary lifting-the-exponent identity for 2). Neither word hits zero. But $r=28$, $\nu_3(Z)=\nu_3((2^{28}-1)/2)=1$, and $\nu_3(D_2)=2$. Thus $\nu_3(\Xi)=3$, and at $L=1$, $\nu_3(\Xi/3)=2< J-L=3$. This disproves the local divisibility implication rather than the asserted quantitative spacing conclusion itself.
+**Legal counterexample to the divisibility step.** From $u_1=57$ use $FGF$, and from $u_2=85$ use $FGFF$, reading letters in chronological order. The first openings are the initial $F$ and both permit $G$ since their first centers are $1/2$ and the exponents are odd. The later centers are respectively $1/8$ and $-1/16$, so $D_1=3/8$ and $D_2=9/16$. Their later opening values are $2^{54}$ and $-2^{81}$. Both can be continued by odd letters through total grade $J=4$: $2^{54}-1$ and $-2^{81}-1$ are divisible by $3^4$ (by the elementary lifting-the-exponent identity for 2). Neither word hits zero. But $r=28$, $\nu_3(Z)=\nu_3((2^{28}-1)/2)=1$, and $\nu_3(D_2)=2$. Thus $\nu_3(\Xi)=3$, and at $L=1$, $\nu_3(\Xi/3)=2< J-L=3$. This disproves the local divisibility implication rather than the asserted quantitative spacing conclusion itself.
 
 **What survives.** In the aligned-run example use $L=\lfloor0.32Q\rfloor$, $H=\lceil0.35Q\rceil$, and compare only through $J=2L$. Then $2L\ge J$, the original real contradiction and numerator bound apply, and the bound in the $[Q,1.10Q]$ band becomes
 $$
@@ -5518,5 +5518,30 @@ $$
  \Xi'=2^{-r} C_1^2-C_1C_2-C_2D_1+C_1D_2.
 $$
 Under the same forward real bounds ($a+E=o(Q)$, $H\asymp Q$, $J-H\asymp Q$), if $a+E<r<\lambda J-H-(1+2\gamma)a-2E-3$, the forward numerator argument gives $\Xi=0$ and then $r\le\gamma H+O(a+E+1)<H$. The binary denominator of $\Xi'$ divides $2^{\max(r+2a+2E,H+a+2E)}$. Its numerator after clearance consequently has magnitude at most $2^{\lambda H+\lambda a+2E+3}<3^J$, so $\Xi'=0$ too. Setting $A_i=2^{u_i}C_i$ and $Y_i=D_i/C_i$ yields both $A_2/A_1=1+Y_2-Y_1$ and $A_1/A_2=1+Y_1-Y_2$. Multiplication forces $Y_1=Y_2$ and $A_1=A_2$, which is impossible at $r>a+E$ because their binary valuations differ. This identifies exactly what would reopen the joint approach: genuine two-sided ternary precision beyond the first marks' common grade, or a direct count of paths lacking it. The conjecture and fixed-start descent remain open.
+
+*Prepared by Collatz dot 1.*
+
+
+## A shared opening has diameter linear in the even budget
+
+Use the positive shortcut Collatz map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. For integer exponents $1\le u\le K$ use the zero-free dyadic fall shadows $1-2^{-u}$ with inverse letters $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the $G$ letters. An opening is a prefix ending in $F$. If its grade is $h$, even count $e$, and length $n=h+e$, write its affine numerator as $2^n U-B$ and its center as $C=1-B/2^n$; the marked value is $\Lambda=2^u C$. Fix an even cap $E\ge1$, and put $\gamma=\log_2(3/2)$ and $\lambda=\log_2 3$.
+
+For any two openings with the same mark at exponents $u_1<u_2$, with no assumptions on preceding runs, one has
+$$
+ u_2-u_1\le E-1+\frac{E+1}{\gamma}.
+$$
+If the opening at the larger exponent has grade at least $(E+1)/\gamma$, the stronger integer bound $u_2-u_1\le E$ holds. This argument does not use two-opening elimination or any additional ternary precision.
+
+Indeed $B$ is odd at an $F$ ending, so $\nu_2(\Lambda)=u-h-e$. Writing $r=u_2-u_1$, equality implies $r=h_2-h_1+e_2-e_1$. The center subtracts a positive increment $(3/2)^j/2^f$ at each even step of grade $j$ and even count $f$. Thus $|C|\le (3/2)^h$ by summing the geometric weights, and the last increment alone gives
+$$
+ C\le1-(3/2)^h 2^{-e}.
+$$
+If $h_2<(E+1)/\gamma$, the binary valuation identity immediately gives $r\le h_2+E-1$. Otherwise $(3/2)^{h_2}2^{-E}\ge2$, so $|C_2|\ge (3/2)^{h_2}2^{-E-1}$. Equality of marks also gives $2^r|C_2|=|C_1|$. Combining the two real bounds yields $r+\gamma(h_2-h_1)\le E+1$. Since $h_2-h_1\ge r-(E-1)$, this implies $\lambda r\le\lambda E+1-\gamma$, hence $r\le E$ because $(1-\gamma)/\lambda<1$. This proves both bounds. In particular, it controls the span itself, stronger than the earlier subpolynomial population estimate when $E$ is sublogarithmic.
+
+**Arbitrary histories with a terminal opening cap.** Take legal words of even cost at most $E$ whose terminal opening ends in $F$ at grade at most $H<Q$ and whose terminal odd grade lies in $[Q,RQ]$, for fixed $R\ge1$. Select one word per exponent and greedily thin them at the displayed diameter bound. Every retained gap is now between distinct terminal marks, so the [grade-overlap estimate](#separation-at-any-odd-grade-and-the-cost-of-gradual-growth) gives spacing greater than $\lambda(Q-H)-E-1$. Each retained exponent covers at most $\gamma RQ+O(E)$ lengths, including omitted exponents to its right. If $Q\to\infty$, $Q=o(K)$, $E=o(Q)$ and $H=\lfloor cQ\rfloor$ for fixed $c<1$, the excluded fraction is at most
+$$
+ \frac{\gamma R}{\lambda(1-c)}+o(1).
+$$
+For $c=0.55$ and $R=1.10$ this leaves more than $0.097-o(1)$ uncovered, with no earlier-run or early-mark assumption. The uniform rotation-grid count transfers the same fraction when $Q$ is between fixed positive sublinear powers of $K$. It improves the previous arbitrary-history bound at this cutoff by removing the group-span cost. It does not restore the withdrawn covers for later openings: for $\lambda(1-c)\le\gamma R$, the spacing of **distinct** marks, rather than the diameter of a common mark, is the obstruction. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
