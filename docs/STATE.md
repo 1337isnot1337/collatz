@@ -190,6 +190,8 @@ If a positive orbit avoids 1, almost every ray in every dyadic interval meets in
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)
 
+Either orientation of actual mixed triples, by itself, must cover almost every ray in every dyadic interval if there is an exception. One strict one-sided coverage deficit would suffice for Collatz. [Oriented proof and finite-depth bound](../research/left-to-solve-hypotheses.md#one-orientation-alone-must-cover-every-interval)
+
 Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all first-balanced-return branches through shortcut clock nine generate reciprocal mass less than $6/a$ from a fixed seed $a$, even though one generation can expand. Longer branches and the unrestricted disagreement sum remain open. [Lift theorem and exact replay](../research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has shortcut clock at most $4p(p+1)$. The full all-clock palette with $p\le2$ is uniformly contracting. The pointwise reciprocal contribution from higher odd budgets remains open. [Gap bound and classification](../research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)

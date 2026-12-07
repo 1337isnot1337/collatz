@@ -74,6 +74,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Repeated dyadic-ray nonmeeting](inverse-orbits-and-sufficient-sets.md#repeated-nonmeeting-on-dyadic-rays) separates the fork residue, the first common state 8, and the independent-clock bound.
 
+[Orientation-specific dyadic covers](inverse-orbits-and-sufficient-sets.md#orientation-specific-dyadic-covers) compare directed affine separation, an unmerged tripling replacement, and the fixed-shift nonfusion estimate.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
