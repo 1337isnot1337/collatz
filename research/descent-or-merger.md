@@ -2948,6 +2948,65 @@ All reverse letters are legal and positive. The coefficient against $X$ is $2^{t
 This fills the missing congruence of the *chosen* second-fall lengths with a different arrival, not all ternary phases or all values of the earlier fall. The pointwise question still asks for an actual smaller visitor (or direct descent) on an arbitrary fixed unresolved orbit. One possible next step is to track the exact branching of the inverse words when the short restart instead has three or more odd departures before its single halving.
 
 
+
+## The same first restart opening follows a rise of arbitrary length
+
+Use the same two sets of ordinary bottom phases as in the preceding sections: the nine classes modulo $3^9$ with $16(x+1)\equiv5\bmod3^7$ and even budget $E=5$, or the three displayed classes modulo $3^{12}$ with $128(x+1)\equiv43\bmod3^{11}$ and budget $E=7$. Now prescribe $O^\ell E O$ with **any** integer $\ell\ge2$, rather than just $\ell=2$. Before the first odd after the isolated halving, no site admits a relative slope below one within budget $E$. At the new site its unique first-passage word is
+$$
+FFG^\ell FFGFG^7 \quad(E=5),\qquad
+FFG^\ell F^4G^2FG^{10}\quad(E=7).
+$$
+Both have the same relative slopes as in the length-two calculation. In either family pick the deeper phase with one extra terminal odd inverse; then at any fixed $\ell\ge2$ the tuned canonical realizations give no smaller arrival through the halving with budget $E$, and a budget-$E$ (but no smaller budget) arrival at the next odd step. This is relative to the positive original start $n$, and only within the displayed window.
+
+**Why the old rise needs only finitely many depths.** Put $A=3/2$, $X=x+1$. At a site on the old odd rise, strip any reverse $G$'s that retrace its actual terminal odds. A new branch begins with $F$ at some old-rise depth $d\ge1$; the anchor $d=0$ is separately included. It starts at shifted $A^d X$. To achieve slope below one relative to $X$ the branch must take more than $d$ odds. The first $d$ odd inverses of this branch would also be legal on the shifted reference zero, since the difference initially has ternary valuation at least $d$ and each odd inverse loses one digit. But that shadow becomes $-1$ on the first $F$, stays negative integral, and at $d$ odds has magnitude at most $3^{E-1} A^{-d}$. Hence $d\le(E-1)\log_A3$. It is enough to check depths $0\le d\le13$ for $E=5$ and $0\le d\le18$ for $E=7$, generous integer cutoffs. At the isolated halving the only inverse is the matching $F$ (the old crest is $2\bmod3$ and its half is $1\bmod3$); removing it preserves the relative slope.
+
+**Why a single finite rise bound is enough at the new site.** Its shifted target is $Z=(A^{\ell+1}X)/2+3/4$. A reverse $G$ first returns to the already protected halving. Otherwise there must be $f\ge2$ initial $F$'s before an odd inverse, with $f$ even because $Z\equiv0\bmod3$. If $f\ge4$, writing $X=2^\ell u$ gives
+$$
+F^f(Z)=2^{f-2}3^{\ell+1}u + 1-2^{f-2}.
+$$
+A strict slope improvement requires at least $\ell+1$ odds, since its relative multiplier with $e\ge f$ evens and $q$ odds is $2^{e-1}A^{\ell+1-q}$. The path through the first $\ell+1$ odds couples to the negative integer $1-2^{f-2}$. At that cut the shadow has magnitude at most $3^{E-f}(2^{f-2}-1)A^{-(\ell+1)}\le81A^{-(\ell+1)}<1$ when $\ell\ge13$, impossible for a negative integer.
+
+If $f=2$, then $F^2(Z)=2A^{\ell+1}X$. The initial $G$ chain can take up to $\ell+1$ odds since $3\nmid X$, and cannot improve slope on its own. If it uses $q$ odds before another $F$, set $d=\ell+1-q\ge0$. The remaining state is $2A^dX$, with relative multiplier $2A^d$ and remaining even budget $E-2$. As with the old rise, a success forces the shadow from zero through $d$ odds after a first $F$, so $d\le(E-3)\log_A3\le 11$. Thus every possibly useful value of $d$ is available for $\ell=13$ and for every larger $\ell$, and the state, slope, and remaining budget at that cut are identical. The full set of first-passage suffixes is therefore unchanged except for the length of the initial $G$ chain. This reduces the new-site check to $\ell=2,\ldots,13$.
+
+**Finite certificate.** The computation gave no strict relative prefix at the indicated old-rise depths in any of the 12 phases. At each new test site it gave exactly the one displayed word. The following standalone python3 stdin replay uses shifted dyadic labels represented by a numerator with fixed power-of-two denominator. Check odd inverses on the numerator modulo three; this preserves ternary legality even when the chosen phase representative has a different binary itinerary. The exact cutoff is $q=p+L$ with $L=9$ or $12$, as before. Replace a phase representative by any actual compatible bottom: the site differences have valuation at least $p+L$, making these decisions identical until the cutoff.
+
+~~~python
+phases5 = [19819+34992*j for j in range(9)]
+phases7 = [1570795,4405147,7239499]
+def prefixes(num, den, p, d, E, L):
+    stack, hits = [(num, 0, 0, "")], []
+    while stack:
+        z, e, q, w = stack.pop()
+        if 2**(e+q)*3**p < 3**q*2**(p+d):
+            hits.append(w)
+            continue
+        if q == p+L:
+            continue
+        if e < E:
+            stack.append((2*z-den, e+1, q, w+"F"))
+        if z%3 == 0:
+            stack.append((2*(z//3), e, q+1, w+"G"))
+    return hits
+for E,L,D,phases,tail in (
+    (5,9,13,phases5,"FFGF"+"G"*7),
+    (7,12,18,phases7,"FFFFGGF"+"G"*10)
+):
+    old_bad, new_bad = [], []
+    for r in phases:
+        for j in range(D+1):
+            if prefixes(3**j*(r+1),2**j,j,0,E,L):
+                old_bad.append((r,j))
+        for ell in range(2,14):
+            words = prefixes(3**(ell+1)*(r+1)+3*2**ell,
+                             2**(ell+2),ell+1,1,E,L)
+            if words != ["FF"+"G"*ell+tail]:
+                new_bad.append((r,ell,words))
+    print(E,old_bad,new_bad)
+~~~
+
+The exact integer recurrence gives both discrepancy lists empty in each case. Finally $X-E>n+1$ for large enough tuned canonical lifts; the normalized affine-loss bound promotes the blocked relative slopes to actual no-arrival statements. On the successful branch $F^2G^\ell$ reaches exactly $3X$, so the extra terminal odd inverse and the smaller seed formula are unchanged for all $\ell$. The original sites remain above $n$ since $A^\ell/2>1$ for $\ell\ge2$. No part of the finite verification or the depth reduction forces such a ternary phase to occur at an arbitrary fixed positive orbit. The next gap is whether the remaining ternary phases can be handled by a later meeting site without presupposing the occurrence of one of these selected phases.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

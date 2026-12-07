@@ -588,3 +588,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Five-even short-restart opening](research/descent-or-merger.md#five-incoming-halvings-open-the-first-odd-step-of-a-short-restart) constructs a smaller visitor immediately after an isolated halving and exhausts the relevant ternary phases under the stated budget.
 
 [Seven-even opening](research/descent-or-merger.md#seven-incoming-halvings-open-the-missing-odd-fall-phase) supplies a smaller visitor in the remaining odd-length phase of the short restart.
+
+[Arbitrary-rise restarts](research/descent-or-merger.md#the-same-first-restart-opening-follows-a-rise-of-arbitrary-length) preserve the five- and seven-even openings on the selected ternary classes, with a finite cutoff for all earlier reverse deviations.
