@@ -140,6 +140,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Bounded-gap first returns](inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector): a paired graph with exact unit residues versus single-tree counts and finite landing laws.
 - [Odd-budget section cuts](inverse-orbits-and-sufficient-sets.md#odd-budget-cuts-with-unbounded-return-lengths): unbounded return overshoots, paired cut counts and the failure of ordinary inverse closure.
 - [Binary past cuts](inverse-orbits-and-sufficient-sets.md#binary-past-cuts-and-ternary-futures): exact clock classes and record bounds versus forward parity renewal counts.
+- [Finite past/future joins](inverse-orbits-and-sufficient-sets.md#finite-joins-versus-a-common-integer-root): compatibility at both places does not imply a common integer.
 
 ## Search scope and replays
 

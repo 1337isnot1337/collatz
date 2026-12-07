@@ -234,6 +234,8 @@ The full return graph has unique incoming edges and a finite power bound on root
 
 Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
 
+Finite past–future compatibility does not produce a common integer root; the broader harmonic-disagreement estimate remains open. [Two-place obstruction](research/left-to-solve-hypotheses.md#joining-a-binary-past-to-a-ternary-future-what-the-finite-cuts-do-not-see)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)
