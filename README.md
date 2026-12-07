@@ -502,6 +502,8 @@ The full return graph has unique incoming edges and a finite power bound on root
 
 Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
 
+A short-age birth loses incoming ternary depth, but can retain arbitrarily large forward binary budget arithmetically. [Ternary reset](research/left-to-solve-hypotheses.md#short-age-births-reset-the-incoming-ternary-depth)
+
 The full-age cutoff can follow the inverse growth rate rather than the whole chain length. The remaining early boundary births need genuine color information. [Growth-rate cutoff](research/left-to-solve-hypotheses.md#the-full-age-cutoff-can-follow-the-inverse-growth-rate)
 
 A joint estimate now covers five fast-chain exit types by full boundary age, including paths with left steps. The short-age cases remain open. [Full-age estimate](research/left-to-solve-hypotheses.md#full-boundary-age-replaces-right-suffix-depth-in-the-harmonic-charge)

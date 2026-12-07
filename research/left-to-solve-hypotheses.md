@@ -578,6 +578,30 @@ For the explicit policy the cost is therefore at most $117/224$ of total mark ma
 
 **Obstruction below the inverse-growth slope.** If $\beta k-F(k)$ tends to infinity along a sequence, the arithmetic per-source ratio can be unbounded even for the small-transfer endpoint alone. For each such $k$ let $d=F(k)$, choose positive odd $y$ as large as desired with $9^{k+1}y-2\equiv4\cdot2^d+1\pmod{2^{d+3}}$, and set $q=9^{k+1}y-1$, $m=\lfloor(q-1)/2^d\rfloor$. The odd coefficient gives the indicated odd residue class for $y$. The endpoint $q$ is an arithmetic depth-$d$ descendant of $m\equiv4\pmod8$, so even the recipient's elementary mark parity does not rule the example out. Taking $y$ sufficiently large gives $m/(N+3)\gg\lambda^k2^{-F(k)}$ for $N+3=8^{k+1}y$, unbounded along the sequence. These are arithmetic candidates only. No such marks or boundary strands are asserted to occur for actual basin labels. Controlling the residual below the growth-rate cutoff requires information about genuine births; simply lowering the age slope in the ratio estimate is not enough.
 
+### Short-age births reset the incoming ternary depth
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ be the positive shortcut map ($n/2$ for even $n$, $(3n+1)/2$ for odd $n$), with a binary invariant labeling. Keep the five actual boundary choices in the full-age table. A source with chain length $k\ge0$ has terminal parameter $2^\ell a$, where $a=9^k y$ with $y$ positive odd. Write the chosen boundary right endpoint as $q=(Aa+B)/D$ and its birth index as $m$. The triples $(A,B,D)$ in table order are
+$$
+ (9,-1,1),\quad (36,-4,1),\quad(9,-1,2),\quad (27,-5,2),\quad(27,-1,1).
+$$
+If its birth age is $d\ge1$, then for a unique integer $0\le h<2^d$,
+$$
+ q=2^d(m+1)-h,\qquad
+ D2^d(m+3)=Aa+B+D(h+2^{d+1}).
+$$
+The first formula follows by induction under the two boundary child maps $q\mapsto2q-1,2q$, starting at the birth's right endpoint $m+1$.
+
+Set $C=B+D(h+2^{d+1})$. It satisfies $0\le C<6\cdot2^d$. The only possible zero is the valuation-one case $d=1,h=0$, where the birth is $m=18a-3\equiv3$ or $7\bmod8$, outside the fast class. Otherwise, whenever $6\cdot2^d\le9^{k+1}$, the equality gives
+$$
+ v_3(m+3)=v_3(C),\qquad
+ \left\lfloor v_3(m+3)/2\right\rfloor<\log_9 6+d\log_9 2.
+$$
+Indeed $9^{k+1}\mid Aa$ in all five cases and the positive $C$ is smaller than $9^{k+1}$. The denominator $D2^d$ is a power of two. In particular this applies at all short residual ages $d<F(k)$ for $k\ge2$ in the preceding cutoff, since $F(k)\le k+5$ and $6\cdot2^{k+4}<9^{k+1}$ for $k\ge2$.
+
+Thus, apart from the explicit outside-class exception, a shallow recipient cannot be the arithmetic end of an incoming fast chain as deep as the original one once $k$ is sufficiently large and $d<F(k)$. The quantitative depth bound is $\log_9 6+d\log_9 2$, not a bound on the outgoing chain. In the exceptional valuation-one age-one case, the source of weight $1/(N+3)$ charges directly to the outside-class odd mark $m$ with ratio to $1/(m+1)$ at most $(9/8)^{k+1}$; this is uniform for fixed $k$ only.
+
+**The reset does not bound outgoing length.** Already on the arithmetic small-transfer family with $d=1$, its potential birth is $m=(9^{k+1}y-3)/2$. Then $v_3(m+3)=1$, yet for every fixed $k\ge0$ and every integer $L\ge3$ one can pick positive odd $y$ with $9^{k+1}y\equiv-3\pmod{2^{L+1}}$. This makes $m\equiv5\pmod8$ and $v_2(m+3)\ge L$. Thus the recipe can place the recipient at the beginning of an arithmetically long forward fast chain even though its incoming ternary depth is zero. These are candidate indices satisfying the transfer and birth geometry; no genuine marks are asserted. An argument iterating through recipients still needs control of the actual outgoing edge or another quantity that decreases across such a reset.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
