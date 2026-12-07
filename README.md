@@ -160,6 +160,8 @@ Distinct dyadic values force essentially disjoint odd-grade intervals even after
 
 Nearby fall exponents reaching a large odd clock must share many openings. Well-separated exponents pay at least five even steps across their two paths between shared openings, giving a local spacing restriction. [Shared-opening cost](research/descent-or-merger.md#nearby-high-capacity-shadows-must-spend-more-between-shared-openings)
 
+A positive real bound now shows that two shared openings force the exponents within $E-2$, with a sharp example. Outside this distance, two high-capacity shadows must be separated on the order of their odd clock divided by $(E+1)\log K$, once that exceeds the low-clock terms. [Quantitative isolation](research/descent-or-merger.md#two-shared-openings-force-exponents-within-the-even-budget)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
