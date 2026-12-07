@@ -3453,3 +3453,37 @@ For a fixed total $F$ and packet it is exactly $D-F+f-d$. So even a very large c
 The number of packet sequences searched is still at most $\exp(O(E))$, since total packet length is $O(E)$, but no guess over possible odd lengths enters the feasibility check. This narrows the arithmetic question for actual falling shadows: for enough fall exponents in the near-return phase, exclude modular candidates whose denominator-determined cut has a feasible prefix and whose terminal grade is large enough to cover the target window. The lemma neither controls that set of exponents nor proves pointwise first descent.
 
 *Prepared by Collatz dot 1.*
+
+
+## A long preceding gain lets the center be decoded in two bases
+
+Use the shortcut Collatz map on positive integers, $T(x)=x/2$ on even $x$ and $T(x)=(3x+1)/2$ on odd $x$. This concerns its reflected positive dyadic fall shadows, using $F_+(V)=2V+1$ and $G(V)=2V/3$ when $v_3(V)\ge1$. Let $Z=G^{v_3(V)}V$ initially, and count projected grades relative to that exhaustion.
+
+Fix an even budget $E\ge1$, and a proposed nonzero aggregate center $C$ in lowest terms $N/2^D$ with $N$ odd. Suppose a legal positive-gain [record chain](#record-odd-grades-use-only-packets-legal-from-zero) of cost at most $E$ ends at $C$. Use $h$ for the previous projected grade and $U$ for the previous center, with $h=0$ and $U=0$ if the chain has just one packet. Write its last packet's center in lowest terms as $m/2^d$, and let $F'$ be the preceding even cost. The [denominator formula](#the-reduced-denominator-recovers-the-last-record-cut) gives
+$$
+ L:=\max(0,D-E)\le h\le D-1,\quad
+ D=h+F'+d,\qquad
+ N=m3^h+2^D U .
+$$
+Here $m$ is prime to three, since it is the packet's intercept numerator divided by its entire power of three.
+
+**A long preceding gain removes the choice of cut.** If there is more than one packet, let $h'$ be the grade immediately before reaching $(h,U)$ and assume $g:=h-h'>E\log_{3/2}3$. (The one-packet case needs no such hypothesis.) Then
+$$
+ h=L+v_3\!\left(\left\lfloor N/3^L\right\rfloor\right),\qquad
+ m=\frac{\lfloor N/3^L\rfloor}{3^{h-L}},\qquad
+ U=\frac{N\bmod 3^L}{2^D}.
+$$
+Indeed put $A=3/2$. The [aggregate-center bound](#a-single-modular-candidate-for-a-jump-over-an-odd-grade-cut) gives $0<U<A^{h'}=A^{h-g}$ for a nonempty preceding chain. With $t=F'+d=D-h$, one has $t+h-L=D-L\le E$. Consequently
+$$
+ 0<\frac{2^D U}{3^L}
+ <2^t3^{h-L}A^{-g}\le3^E A^{-g}<1 .
+$$
+For the one-packet case the remainder is zero. In both cases $\lfloor N/3^L\rfloor=m3^{h-L}>0$; taking its ternary valuation gives the claimed identities. Every realization with the large preceding gain necessarily has the same $h,m,U$, even if its even costs and last packet differ.
+
+There is also a necessary binary restriction on the ternary remainder. The denominator exponent of $U$ is at most $h'+F'$, so $2^D U$ is a positive multiple of $2^{g+d}$ in the multi-packet case. Thus if $r=N\bmod 3^L\ne0$, any such realization must satisfy
+$$
+ E\log_{3/2}3<g\le v_2(r)-d\le v_2(r)-1.
+$$
+It must also have $v_3(Z+U)=h$. Thus a candidate with nonzero remainder and $v_2(r)\le E\log_{3/2}3+1$ cannot arise immediately after a preceding gain of the specified size. It may still arise with a smaller preceding gain, and a passing remainder is not a certificate of legality. In particular the formula is not a replacement for the full backward recursion. It supplies a deterministic mixed-base restriction on the subset of large jumps preceded by large jumps. The remaining counting question is whether sufficiently many near-return exponents have no feasible centers, including histories where short gains separate the large ones. No fixed-start descent follows.
+
+*Prepared by Collatz dot 1.*
