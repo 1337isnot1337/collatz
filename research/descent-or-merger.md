@@ -2470,6 +2470,95 @@ PY
 For $s=16,17,18$ and $26\le k\le30$, this opens the displayed continuation; it does not force that continuation at a given rebound. The next obstacle is to handle the other continuations, or to derive a relation that chooses a usable offset along every surviving trajectory.
 
 
+## The six-odd shared tail has exactly nine fresh fall pairs
+
+Use the positive shortcut $T$ and the canonical two-rebound lifts of the [shared-tail construction](#a-shared-tail-supplies-thirty-five-delayed-smaller-start-mergers). Keep its seven rise words $P_s$, defect target $3^{s-4}+880286\cdot2^s$, and require a tail with exactly six $O$ letters after $P_s$. Among **all** integers $k,b\ge1$ the compatible pairs are the nine finite rows below and $k=31$ with arbitrary $b\ge1$. In the latter case the smaller start already meets at the **first** rebound; adding the second falling run and its exit just continues that meeting. The classification concerns this split and six-odd tail, not arbitrary smaller starts.
+
+| $k$ | $b$ | Six $O$ positions in the tail (zero-based) |
+|---:|---:|---|
+|19|11|0,2,3,4,9,10|
+|22|11|2,3,5,10,12,13|
+|23|15|2,9,11,15,17,18|
+|25|9|2,4,7,11,13,14|
+|26|5|2,4,6,7,8,11|
+|27|5|2,4,6,8,11,12|
+|28|5|2,4,6,10,12,13|
+|29|3|2,4,6,9,11,12|
+|30|1|2,4,6,9,10,11|
+|31|any positive $b$|2,4,6,9,10,$13+b$|
+
+To prove exhaustiveness, the defect recurrence for a six-odd tail with positions $t_1<\cdots<t_6$ gives $F=\sum_{i=1}^6 3^{6-i}2^{t_i}$. Matching endpoints requires
+$$
+2^{20}(612+F)=2^{k+1}(3+2^{b+1}),
+$$
+since $18+3^6\cdot880286=612\cdot2^{20}$. Unique factorization implies $k\ge19$; with $K=k-19$ and $L=K+b+1$ the equation becomes
+$$
+612+\sum_{i=1}^6 3^{6-i}2^{t_i} = 3\cdot2^K+2^L,\qquad 0\le t_1<\cdots<t_6\le L .
+$$
+(The tail has length $L+1$.)
+
+**A bound on $K$.** At a positive partial sum of valuation $v$, the next term must start at $t=v$ to increase that valuation before the end. If $t>v$, that and every subsequent term are divisible by $2^{v+1}$; if $t<v$, the valuation becomes $t$ and all subsequent terms have larger positions. The unique sequence that keeps increasing the valuation from 612 therefore uses positions $(2,4,6,9,10,12)$, attaining successive valuations $4,6,9,10,12,14$. Any deviation attains at most 14, so the target valuation gives $0\le K\le14$.
+
+**A finite cutoff on $L$ with one explicit continuation.** For fixed $K,L$, start the residual at $R=3\cdot2^K+2^L-612$. If it is positive, the next position is forced to be $v_2(R)$: the next coefficient is odd and all later positions are larger. Subtract its weighted power and continue, rejecting a nonpositive intermediate residual and a position that does not increase or exceeds $L$. After six moves the residual must be zero. For all $L\ge21$ this can be checked with a symbolic high term. Start the low residual at $D=3\cdot2^K-612$, and as long as it is nonzero subtract $3^{6-i}2^{v_2(D)}$ at stage $i$. The signed low sequences for $K=0,\ldots,14$ have $|D|\le2^{20}$ until the sixth subtraction or a low zero, as verified by the finite replay. Hence the presence of $2^L$ does not change any forced position while $D\ne0$. If $D$ never vanishes, the final residual cannot be $0$; if a low zero occurs, the next position is $L$ and must be the sixth and last position (its coefficient 1). The only low zero is for $K=12$ after five moves. Its positions are $2,4,6,9,10$. For this $K$ the same decomposition works directly at every $b\ge1$, with last position $L=13+b$. The remaining $L\le20$ are finite and give exactly the nine rows and the low part of the $k=31$ family.
+
+For the nine rows the alternative tail ends in $E$, hence enters the second rebound by the predecessor not taken by the original orbit. The shared-offset proof supplies $m=Y/2^d-1$ in each of the seven rise classes. For a common physical height condition take the first rise $a\ge60$: $s\ge11$ and $k+b+1\le39$ in the nine finite cases, giving $(3/2)^{a+s}>2^{k+b+1}$. Thus no original strict descent occurs through these meetings. For $k=31$, its last odd position is $13+b$ and there are only $E$ letters in positions $13,\ldots,12+b$. Delete that common suffix $E^bO$ from both formal paths (the suffix is injective); the shorter words then already agree at the first rebound. That first landing stays above $n$ under the same $a\ge60$ condition, independently of the next falling length. All specified actual positive itineraries have binary realizations in both canonical exponent classes by the preceding transport argument. This new visit is not claimed to be the earliest possible visit by any smaller start. Prefix coefficient safety for the nine finite rows and the shortened first-rebound row is checked at $a=60$ below and is preserved at larger $a$; no such claim is needed beyond the shortened meeting for arbitrarily large $b$.
+
+~~~sh
+python3 - <<'PY'
+from functools import cache
+def v(x):
+    return (abs(x)&-abs(x)).bit_length()-1
+ws=(243,81,27,9,3,1)
+def positions(K,L):
+    r=(3<<K)+(1<<L)-612
+    ts=[]
+    for w in ws:
+        if r<=0: return
+        t=v(r)
+        if t>L or (ts and t<=ts[-1]): return
+        ts.append(t)
+        r-=w<<t
+    if r==0: return ts
+rows=[]
+for K in range(15):
+    d=(3<<K)-612
+    for i,w in enumerate(ws):
+        if d==0:
+            assert (K,i)==(12,5)
+            break
+        assert abs(d)<=2**20
+        d-=w<<v(d)
+    assert abs(d)<=2**20 and (d==0)==(K==12)
+    for L in range(K+2,21):
+        ts=positions(K,L)
+        if ts is not None:
+            print(K+19,L-K-1,ts)
+            if K!=12: rows.append((L+1,ts))
+rows.append((13,[2,4,6,9,10]))  # strip the common E^b O at k=31
+@cache
+def best(N,j):
+    if j==0: return (0,'') if N==0 else None
+    if not 0<N<=3**(j-1): return None
+    u=best(N-2**(j-1),j-1)
+    v_=best(N//3,j-1) if N%3==0 else None
+    opts=[(u[0],u[1]+'E')] if u is not None else []
+    if v_ is not None: opts.append((v_[0]+1,v_[1]+'O'))
+    return max(opts,key=lambda t:t[0],default=None)
+for s in (11,12,15,16,17,18,24):
+    best.cache_clear()
+    q,p=best(3**(s-4)+1928862*2**s,s+20)
+    d=q-s+4
+    for L,ts in rows:
+        a=i=60-d
+        for c in p+''.join('O' if t in ts else 'E' for t in range(L)):
+            a+=c=='O'; i+=1
+            assert 3**a>2**i
+PY
+~~~
+
+This exhausts one six-odd mechanism. The next step is to let the splitting defect vary or admit tails with different odd counts, rather than increasing $k$ or $b$ blindly in the exhausted fixed-defect search.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

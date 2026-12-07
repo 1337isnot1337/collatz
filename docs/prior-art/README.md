@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [six-odd tail comparison](mergers-and-sieves.md#forced-binary-positions-for-a-six-odd-delayed-tail) separates forced binary residuals from supplied offset matches.
+
 The [moving-shadow packing comparison](exceptional-paths.md#packing-moving-cycle-shadows-across-macroscopic-gaps) separates arithmetic overlap and occupation on one orbit from periodic-word identities and symbolic splicing.
 
 The [delayed-rebound split comparison](mergers-and-sieves.md#separating-the-rise-prefix-from-the-delayed-rebound-tail) distinguishes a finite offset search from a supplied-word transport or low-landing statistic.
