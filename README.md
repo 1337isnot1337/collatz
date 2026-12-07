@@ -600,3 +600,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Bounded-counterexample projection](research/descent-or-merger.md#near-minimal-later-entrances-would-force-a-bounded-counterexample) applies the published verified range to sharpen the additive part of the later-arrival budget.
 
 [Checkpoint](research/descent-or-merger.md#the-second-restart-budget-is-governed-by-terminating-odd-to-even-ratios) identifies the exact asymptotic budget at the second restart with an infinite terminating-trajectory statistic.
+
+[Checkpoint](research/descent-or-merger.md#the-third-restart-odd-step-selects-the-inverse-tree-of-11) identifies the unique clearance at the third restart odd site and shows why bounded depths do not avoid the terminating-ratio barrier.
