@@ -36,7 +36,7 @@ A [27-lift construction](research/bounded-merger-obstruction.md#unbounded-even-c
 
 An [unequal-clock obstruction](research/bounded-merger-obstruction.md#unequal-clock-delay-for-all-fourteen-ladder-sources) delays all fourteen designated ladder sources, and on one explicit subsequence reduces their continuations to three, without excluding other smaller starts.
 
-The [three-path remainder](research/bounded-merger-obstruction.md#actual-digits-of-the-three-continuations) has exact early merger classes but does not coalesce within any uniform deadline along the entire sequence.
+The [three-path remainder](research/bounded-merger-obstruction.md#actual-digits-of-the-three-continuations) has exact early merger classes but does not coalesce within any uniform deadline along the entire sequence. A [separate non-ladder source](research/bounded-merger-obstruction.md#another-one-halving-family-has-sharp-one-even-cost) gives a sharp one-even witness at clock 48 on different lifts.
 
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 

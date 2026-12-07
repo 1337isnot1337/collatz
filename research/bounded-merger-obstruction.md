@@ -751,3 +751,33 @@ python3 scripts/merger_927_third_stage.py | cmp - results/merger-927-third-stage
 ```
 
 The replay runs the 16-clock census and rational extremal checks, and follows only the specified small reference triples to determine their conserved cycle counts. The remaining problem is to control a later climb to the original pre-descent window or to use a smaller source **outside** this bank. An arbitrarily long failure of bank coalescence is not a nonconverging Collatz orbit.
+
+### Another one-halving family has sharp one-even cost
+
+The designated ladder obstruction does not exclude different smaller sources. On the protected depth-18 child 48, take the reference $n_0=1289946015=927+4096\cdot729\cdot432$. The exact original odd tail has length 9, the crest $79433364338$ has exactly one halving, and all four balanced ladder rungs miss within 16 restart steps. Nevertheless a **different** source uses exactly one incoming even departure, reaching an original pre-descent site:
+$$
+\begin{aligned}
+N&=1289946015+2^{54}t,\\
+M&=994038207+2^{14}3^{25}t,\\
+T^{48}(N)&=T^8(M)=8492037347+2^6 3^{32}t,\qquad t\ge0.
+\end{aligned}
+$$
+The visitor word is `OOOOOOEO`, and the true arrival at clock 48 is even versus the visitor's odd arrival. The two base endpoint evaluations and the parity-preserving strides prove the identities on all positive lifts. The relative slope $3^{25}/2^{40}<1$ makes $M<N$. It is not a ladder seed: at the base $m_2<M<m_1$, and their three slopes in the same order are $3^8/2^{15}<3^{25}/2^{40}<3^8/2^{13}$. All other ladder seeds are smaller than $m_2$. The original word has all coefficients at least one through clock 53 and coefficient $3^{34}/2^{54}<1$ at 54, where the base endpoint is $1194192752$. This makes the first descent clock 54 throughout. The restart and each ladder arm retain 16 bits under the displayed stride, and a balanced equality would have equal slopes in $t$, hence would also hold at the base. None does.
+
+**Sharp cost and clock on the entire binary class.** For $N\equiv0,1,3,6,7\bmod9$, no smaller positive visitor exists before descent with zero incoming even departures. With one incoming even departure, clock 48 is the earliest possible original meeting. In the complementary ternary cases the exact minima are already decided at clock zero: if $N\equiv2\pmod3$ the odd predecessor is smaller, and if $N\equiv4\bmod9$ a doubling followed by two odd inverses gives $(8N-5)/9<N$. For $N\equiv1\bmod3$ the first odd inverse requires an initial doubling, and its immediate result $(4N-1)/3$ is larger than $N$. A second odd inverse is legal precisely at residue 4 modulo nine. Multiples of three have only doublings. This proves the exhaustive clock-zero statement for the two small budgets.
+
+For the positive original clocks cut any common suffix first. If the true predecessor is odd, a fresh path needs at least two doublings before it can go down, so the two capped checks only consider true even predecessors at sites of residue 2 modulo three. On the reference, following every fresh path uses just six nodes for the zero-even exclusion through clock 53, and seven for the one-even exclusion through clock 47. All reached source heights are at least $n_0$, and every relative slope is at least one. No extra ternary precision is required: at every searched node $q+1\le p_a$, where $q$ is the inverse odd count and $p_a$ the original odd count, so the original clock-$a$ stride is itself divisible by enough ternary digits to carry over even the first failed odd decision. The height exclusions therefore hold on the whole binary progression for fresh paths. Cutting any shared suffix never adds an even step, proving the timed statements after accounting for clock zero. The finite search is not an incoming time truncation: with at most one doubling, shifted-height positivity bounds the total possible odd inverses.
+
+The discovery scan used the 927 progression up to index 19,999 and the eleven depth-18 residual children, excluding old clock-ten hits, requiring exact tail length at least six, one crest halving and no balanced ladder hit by restart step 16. It stopped reference paths at their first descent (skipping those not seen by clock 500), rejected any with a zero-even pre-descent visitor, and inspected fresh branches at clocks at least 19 with at most nine evens and 64 odds. It first found this witness at index 432. The focused certificate below checks exact slopes, exact parity bits and the sharper budget statements, without the discovery search caps.
+
+```sh
+python3 scripts/merger_927_one_even_clock48.py | cmp - results/merger-927-one-even-clock48.json
+```
+
+**Contrasting opposite-phase lift.** The earlier reference $10573308525478815$ still has no smaller pre-descent visitor at incoming even cap **24**, without an incoming clock cap. Collatz dot 1's signed pruning, as used in the original twenty-even proof, visits 21,698,802 nodes and gives exact signed cap 24 and required ternary precision 131. The same certified affine slope gap transports the exclusion to $10573308525478815+2^{165}3^{131}t$ for every integer $t\ge0$. Its first descent remains 165. This does not imply no smaller visitor at a greater budget, but rules out applying the one-even or any fixed short recipe across these protected examples.
+
+```sh
+python3 scripts/merger_927_even_obstruction.py --budget 24 | cmp - results/merger-927-even-obstruction-24.json
+```
+
+The contrast leaves a concrete pointwise gap: given a start in the one-halving branch on which the ladder fails, which actual ternary doors and matching inverse words can guarantee a smaller source, or must one instead prove direct descent?

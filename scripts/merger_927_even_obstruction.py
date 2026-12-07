@@ -63,9 +63,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--phase-witness", type=Path,
                         default=Path("results/merger-927-restart-pairs.json"))
+    parser.add_argument("--budget", type=int, default=20)
     args = parser.parse_args()
     n = json.loads(args.phase_witness.read_text())["unequal_phase"]["start"]
-    emax, horizon = 20, 165
+    emax, horizon = args.budget, 165
     caps = signed_caps(emax)
     x, p, A, B, D = n, 0, 1, 0, 1
     precision, nodes, theta = 0, 0, Fraction(0)
