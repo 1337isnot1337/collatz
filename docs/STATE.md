@@ -426,6 +426,8 @@ On a fixed left dyadic ray, only finitely many right arms can hit a fixed target
 
 For the residual family $A3^k-1$, the exact binary law gives a logarithmic odd-rank requirement for most exponents before any small fixed-target arrival. It also proves a typical polynomial-factor descent in the exponent cutoff, but only through a logarithmic shortcut clock. [Word count and horizon](../research/left-to-solve-hypotheses.md#exact-binary-sampling-of-the-linked-residual-starts).
 
+A bounded inverse word forces any unit target residue modulo $3^r$ on the linked residual family while preserving early polynomial-factor descent. For the root 1 the word costs only two steps per ternary digit. The endpoints still lie exponentially above the modulus. [Construction and exact remaining gap](../research/left-to-solve-hypotheses.md#target-congruences-with-descent-on-the-linked-residual-family).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

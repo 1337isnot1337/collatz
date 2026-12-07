@@ -292,6 +292,8 @@ The [residual odd-rank comparison](inverse-orbits-and-sufficient-sets.md#residua
 
 The [exponent sampling comparison](inverse-orbits-and-sufficient-sets.md#exponent-sampling-and-the-binary-modulus-horizon) distinguishes exact short binary word statistics from long-time arrival in the exponentially sparse family.
 
+The [prescribed suffix comparison](inverse-orbits-and-sufficient-sets.md#prescribed-ternary-congruence-under-a-sampled-binary-suffix) distinguishes descent with a forced ternary residue from contraction down to its modulus scale.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

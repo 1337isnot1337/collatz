@@ -358,3 +358,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Exponent sampling and the binary modulus horizon
 
 [Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) gives the parity-to-residue bijection, also proved by the two-lift induction here. Sampling powers of 3 visits exactly two binary classes, rather than all positive starts as in the classical density theorem. The resulting initial-block law is exact over full exponent periods, not a joint law at independently sampled later clocks and not the replacement statement of [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`. [Proof and remaining horizon](../../research/left-to-solve-hypotheses.md#exact-binary-sampling-of-the-linked-residual-starts).
+
+### Prescribed ternary congruence under a sampled binary suffix
+
+[Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) provides the finite parity-to-residue comparison. [Tao's Syracuse random-walk paper](https://arxiv.org/abs/1909.03562) uses distribution and approximate transport for logarithmically sampled natural starts; this result is instead a single prescribed finite suffix on an exponent-sampled family. It is not a fixed-integer arrival or a merger of the kind sought in [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`. [Written proof](../../research/left-to-solve-hypotheses.md#target-congruences-with-descent-on-the-linked-residual-family).

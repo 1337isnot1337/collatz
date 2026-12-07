@@ -1058,6 +1058,27 @@ T^h(z_k)=z_k K^{-\kappa+o(1)},\qquad \kappa=1-\tfrac12\log_2 3>0.
 $$
 This is a relative descent during one prefix, not entry into any fixed target set: for exponents comparable to $K$ the starting height is exponential in $K$ and the reduction is only a power of $K$. The exact remaining step is a law along the actual residual orbit beyond the logarithmic modulus horizon, or a different construction coupling the two fixed targets. Later blocks cannot be assumed independent by reusing this exact first-word law.
 
+
+### Target congruences with descent on the linked residual family
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T(2n)=n$, $T(2n+1)=3n+2$ on the positive integers and $z_k=A3^k-1$ for a fixed positive $A=2^a A_0$ with $A_0$ odd. Fix $0<\varepsilon<1/4$ and write $h=a+2+\lfloor\log_2 K\rfloor$. For every sufficiently large $K$ (depending on $A,\varepsilon$), every block of $K$ consecutive exponents in $[K,\infty)$, every integer $1\le r\le(1/4-\varepsilon)h$, and every positive $b$ prime to three, there is a suffix length $\ell\le4r$ such that at least $K2^{-\ell}/4$ exponents in the block satisfy
+$$
+T^h(z_k)\equiv b\pmod{3^r},\qquad T^h(z_k)\le K^{-c_*}z_k,
+$$
+where one may take $c_*=(1-\tfrac58\log_2 3)/2>0$. The lift count and descent bound are uniform in $b$ within these quantifiers.
+
+**Force a suffix.** For each positive ternary unit $b_0$, the parity of $e$ needed for $2^e b_0\equiv1\bmod3$ is fixed. Of the two choices in $\{1,3\}$ or $\{2,4\}$ of that parity, at most one gives $2^e b_0\equiv1\bmod9$: the two residues differ by a factor of $4$ modulo 9. Choose the other and set $b_1=(2^e b_0-1)/3$. It is an odd positive integer and prime to three. Its shortcut word of length $e$ is one odd step followed by $e-1$ even steps, taking it back to $b_0$. Starting at $b_0=b$, iterate this construction $r$ times. Reading the words from the last inverse predecessor back to $b$ gives a word $w$ with exactly $r$ odds and length $r\le\ell\le4r$. On all positive inputs with word $w$, the affine formula is $T^\ell(y)=(3^r y+C)/2^\ell$ with a fixed $C$. Subtracting the equation for the constructed predecessor shows that all such outputs are $b\bmod3^r$, since $2^\ell$ is a ternary unit.
+
+**Place it at the end of a sampled prefix.** The previous exact word law applies over a full exponent period $D=2^{h-a-2}$ in the block, where $K/2<D\le K$. For sufficiently large $K$, the forced suffix fits after the first $a+3$ bits since $\ell\le4r\le(1-4\varepsilon)h$. Exactly $D2^{-\ell}$ exponents in the period have suffix $w$. Conditional on either parity prefix of length $a+3$ and on the suffix, the $h-\ell-a-3$ bits between them are uniform. At least half of these words have at most the rounded-up mean number of odd bits there (by complementing each middle word). Thus at least $D2^{-\ell}/2\ge K2^{-\ell}/4$ have total odd count
+$$
+p\le (h-\ell)/2+r+O_A(1)\le h/2+r/2+O_A(1)\le 5h/8+O_A(1).
+$$
+The inequality uses $\ell\ge r$. The affine step product gives $\log_2(T^h(z_k)/z_k)=p\log_2 3-h+O(h2^h/z_k)$, since every state through step $h$ is at least $2^{-h}z_k$. The last error is uniformly $o(1)$ for $k\ge K$. This proves the claimed contraction and count.
+
+**Cheaper suffix for the root.** For target $b=1$, use $e=2$ on every inverse step, since the predecessor is again one; the word is $10$ repeated $r$ times, with $\ell=2r$. On its parity class $T^{2r}(y)=1+(3/4)^r(y-1)$. The same argument allows $r\le(1/2-\varepsilon)h$, gives at least $K4^{-r}/4$ exponents, and bounds $p\le h/2+O_A(1)$, so one may take any fixed $c_*<1-\tfrac12\log_2 3$ for sufficiently large $K$. In particular forcing more ternary digits does not require giving up the usual relative descent rate in this case.
+
+**Where the implication stops.** At the proved clock, the size lower bound $T^h(z_k)\ge 2^{-h}(A3^k-1)$ is exponential in $K$, whereas $3^r$ is at most a power of $K$. For any fixed target $b$, none of these sufficiently high exponents hits $b$ by this clock, despite the exact target congruence. A proof using this comparison still needs landing-height control down to the ternary modulus scale, or a later exact merge covering these realized endpoints. Inverse residue forcing and first-word statistics alone do not give either step.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.
