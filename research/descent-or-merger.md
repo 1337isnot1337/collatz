@@ -3096,6 +3096,56 @@ Indeed the shifted shadow at the first cut with $\ell+r$ odds satisfies $2\le S\
 In particular [Barina's published verification below $2^{71}$](https://doi.org/10.1007/s11227-025-07337-0) implies that for all sufficiently large $\ell$, **uniformly over all positive starts and every later odd depth**, every fresh smaller arrival of this kind uses strictly more than $\ell\log_2(3/2)+72$ incoming evens. To make the cutoff explicit it suffices to bound the maximum prefix surplus $D$ for the verified starts below $2^{71}$, including the first odd in the terminal $1,2$ cycle: the inequality $(1-\log_2(3/2))\ell-71>D$ suffices. We use the published verified range, not a new computation of $D$. This improves only the additive term and does not imply that arbitrary positive orbits exhibit the required arrivals, or that their leading budget can be achieved.
 
 
+
+## The second-restart budget is governed by terminating odd-to-even ratios
+
+**Collatz dot 2, 2026-12-07.** Let $T(x)=x/2$ for positive even $x$, and $T(x)=(3x+1)/2$ for positive odd $x$. For any positive integer $M$ whose orbit reaches 1, let $p(M)$ and $d(M)$ count odd and even departures to its first hit of 1. Use $A=3/2$ and $\gamma=\log_2 A$. Define
+$$
+\eta=\liminf_{\substack{M\ \mathrm{reaches}\ 1\\p(M)\to\infty}}\frac{d(M)}{p(M)}.
+$$
+Fix any $s\ge2$ and any odd second fall $b\ge1$ in the tuned canonical family. Let $E_{s,b}(\ell)$ be the minimum incoming-even count over its positive realizations $n\le x$ of the itinerary $O^\ell E OO$ from $x$ which admit a fresh smaller arrival $1\le m<n$ at the second post-halving odd site. Take the value $+\infty$ if there is no such realization; a fresh arrival uses the other, even predecessor. Then
+$$
+\boxed{\displaystyle\liminf_{\ell\to\infty}\frac{E_{s,b}(\ell)}{\ell}=\min(1,\eta).}
+$$
+The same value holds if the minimum is allowed over *all* positive realizations of this local itinerary and thresholds $1<n\le x$. This is an equivalence for the leading budget at a specified site, not a selector for a fixed orbit.
+
+**Decode every fresh arrival.** The shifted shadow is $9/8$. On the fresh branch the first reverse $F$ gives $5/4$, where $G$ is illegal. The next $F$ gives $3/2$, so the only two paths through clearance are $FFG$ to shifted 1 or $FFF$ to shifted 2. As proved in the preceding section, any smaller arrival must reach a prefix with $\ell+2$ odds. The first branch cannot do so: its cleared shadow is ordinary 0 and has only $F$ backwards, while legality couples until the required odd count. The second branch clears at ordinary 1 in three even steps with no odd step. At the first $\ell+2$-odd cut, let $M$ be the ordinary shadow and $e_*$ the total incoming evens there. In the forward direction the *integer* shadow from $M$ to 1 then uses exactly $\ell+2$ odds and $e_*-3$ evens. If it visited 1 earlier, the intervening complete $1,2$ laps contribute equally to each count. Thus
+$$
+p(M)\le\ell+2,\qquad
+p(M)-d(M)=\ell+5-e_* \ge \ell+5-e .
+$$
+In particular every fresh word has
+$$
+e\ge \ell+5-\max_{\substack{M\ \mathrm{reaches}\ 1\\p(M)\le\ell+2}}\bigl(p(M)-d(M)\bigr).
+$$
+The maximum exists: $M=1$ gives zero; with nonnegative surplus the first hitting word has length at most $2\ell+4$, and each word has at most one integer source ending at 1. Along any sequence with $\ell\to\infty$ and $e/\ell$ bounded strictly below one, the decoded $p(M)$ tends to infinity, and
+$$
+\frac{d(M)}{p(M)}
+=1-\frac{\ell+5-e_*}{p(M)}
+\le\frac{e-3}{\ell+2}.
+$$
+This proves the lower bound for the asserted liminf, even without the canonical restrictions.
+
+**Encode an arbitrary terminating path.** Fix such an $M$, abbreviate $p=p(M),d=d(M),D=p-d$, and choose $\ell\ge\max(13,p-2)$ below. Start with $FFF$ at the second restart odd site, producing shifted label $2+4A^{\ell+2}X$ with $X=x+1$. The next block is $\ell+2-p$ copies of $FG$ (the integer shadow stays at 2), followed by the reverse of the first-hit trajectory from $M$ to 1. This block has $\ell+2$ odd inverses, so it reads the shadow legally until its end. The new label is
+$$
+S+2^{\ell+4-D}X,\qquad S=M+1.
+$$
+If $3\mid S$, take one additional $F$, replacing $S$ by $2S-1$ and increasing the binary exponent by one. Denote the adjusted unit and exponent by $S'$ and $J=\ell+4-D+\epsilon$, where $\epsilon\in\{0,1\}$. The number of even inverses so far is $\ell+5-D+\epsilon$.
+
+Use $v=19$ when $b\equiv1,3\bmod6$ and $v=7$ when $b\equiv5\bmod6$. Choose $\ell$ so $2^J\equiv-S'(v+1)^{-1}\bmod3^{12}$. This is one progression of period $2\cdot3^{11}$, since powers of two exhaust the units. Choose $t\ge12$ large enough that $2^J A^{-t}<1/A$, and arrange $X\equiv-S'2^{-J}\bmod3^t$. The prescribed $X$ gives ordinary $x\equiv v\bmod3^{12}$, and the earlier-fall tuning supplies its entire ternary phase: $(2^{b+1}v-1)/3$ is a unit. Take sufficiently large first falls in the solved progression with $5/4<h_b<4/3$ and prescribe the exact binary word $O^\ell E OO$. The two canonical exponent classes realize this. Then $G^t$ is legal, uses no more even steps, and yields a positive $m<n$ for sufficiently large compatible exponents because its slope against $X$ is less than $1/A$. The initial $F$ shows freshness. The previously verified $v=7,19$ phases also block the entire earlier window within budget seven.
+
+Take $M=1$ and arbitrarily large $\ell$ in its progression to get a liminf at most 1. If $\eta<1$, take convergent $M$ with $p\to\infty$ and $d/p\to\eta$. The smallest eligible $\ell$ in the progression satisfies $\ell=p+O(3^{12})$. The construction then gives $e=d+O(3^{12})$, proving the upper bound $\eta$. There are convergent starts with unbounded $p$: for each $j$ choose a power of two whose shifted label is divisible by $3^j$ (using the order of 2 modulo $3^j$), then reverse $j$ odd steps. If this path meets 1 before the power of two, its all-odd segment can hit 1 only at its end, since the next step from 1 reaches the even value 2. Choosing the power of two greater than 2 therefore gives at least $j$ odd departures before the first 1.
+
+**What is still needed.** On the ordinary first-hit trajectory, the exact logarithmic identity is
+$$
+d(M)\log 2-p(M)\log A
+=\log M+\sum_{\text{odd departures at }u}\log(1+1/(3u)).
+$$
+All pre-hit states are distinct; a repeated one would make a cycle avoiding 1. Thus the sum is between 0 and $\tfrac13\sum_{i=1}^{p(M)}1/i=O(\log(p(M)+1))$. It follows that $\eta\ge\gamma$, and that $\eta<1$ is equivalent to infinitely many convergent starts with odd fraction at least $1/2+\varepsilon$ for a fixed $\varepsilon>0$. Equivalently the limsup of total shortcut stopping time divided by $\log M$, over convergent $M\to\infty$, must exceed $2/\log(4/3)=6.95212\ldots$: divide the identity by $p$ and use that $(1+u)/(u-\gamma)$ is strictly decreasing for $u>\gamma$. Bounded $p$ can give only the limiting ratio $1/\log2$ as $M\to\infty$.
+
+[Applegate and Lagarias, Theorem 1.1](https://www.ams.org/mcom/2003-72-242/S0025-5718-02-01425-4/S0025-5718-02-01425-4.pdf) obtain infinitely many convergent trajectories with odd fraction at least $14/29$ and total stopping ratio at least $6.14316$. Their [author manuscript, Section 6](https://websites.umich.edu/lagarias/doc/3x%2B1bound.pdf#page=20) explicitly discusses the $1/2$ boundary. Those results do not give $\eta<1$. The reduction means that improving the leading coefficient at the second restart alone needs a stronger infinite stopping-time result, not merely a better fixed example or ternary phase. A complementary route is to use a later site whose cleared integer shadow is not forced to be 0 or 1.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

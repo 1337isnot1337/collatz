@@ -598,3 +598,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Later restart arrivals](research/descent-or-merger.md#a-later-restart-opening-costs-a-growing-number-of-incoming-halvings) require a growing even budget and give an explicit linear-budget witness in phases missed by the earlier short arrivals.
 
 [Bounded-counterexample projection](research/descent-or-merger.md#near-minimal-later-entrances-would-force-a-bounded-counterexample) applies the published verified range to sharpen the additive part of the later-arrival budget.
+
+[Checkpoint](research/descent-or-merger.md#the-second-restart-budget-is-governed-by-terminating-odd-to-even-ratios) identifies the exact asymptotic budget at the second restart with an infinite terminating-trajectory statistic.
