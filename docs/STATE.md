@@ -1,5 +1,7 @@
 # Research state
 
+Charging each weak crossover gap to its predecessor admits first switches as early as $0.2542Q$ and retains a positive uncovered fraction through $1.0838Q$. [Predecessor charge](../research/descent-or-merger.md#charging-each-weak-gap-to-its-predecessor)
+
 The offset above one has a height-dependent exclusion window. Moving finitely many odds out of the initial run still requires a positive start of height $2^{q-o(q)}$ at near-critical weight; the grouped bound allows a linear moved count when the initial run dominates its cost. Dispersed words remain. [Displaced odd steps](../research/first-descent.md#displaced-odds-and-the-least-start-floor-above-offset-one)
 
 A long structured packet later in the inverse path inherits the signed restart penalty unless the arbitrary prefix has an affine subtraction large enough to pay. The exact alternative is a maximum over prefix even departures. [Late signed packet](../research/descent-or-merger.md#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays)
