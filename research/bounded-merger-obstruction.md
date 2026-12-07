@@ -575,3 +575,21 @@ python3 scripts/merger_927_clock38_exact.py | cmp - results/merger-927-clock38-e
 ```
 
 The first-detour reduction does not force a site congruent to 2 modulo 3 at a helpful height. A precise next question on the other one-halving, ladder-negative starts is whether before descent a true even step ever lands at some $y\equiv2\pmod3$ with $2y-1<3n$, or whether mixed reverse words are essential on an explicit family.
+
+### An entire mixed-visitor cylinder has no odd-only visitor before descent
+
+The clock-38 example raises a natural question: whenever a protected one-halving lift has a smaller visitor before descent, can one choose a visitor whose entire incoming word is odd? **No.** Take the earlier mixed-exit reference $n_1=180500631575004063$, which has exact $H=28$ and one halving and misses all balanced ladder arms through restart clock 16. For each integer $t\ge0$ put
+$$N=n_1+2^{111}3^{12}t,\qquad M=178071159596635807+2^{130}t.$$
+The earlier mixed certificate gives $0<M<N$ and $T^{42}(N)=T^{61}(M)$ (specialize its lift parameter to $2^{53}t$). However, **no** positive $m<N$ reaches any site $T^a(N)$ with $0\le a<111$ using zero even departures. The first descent is at clock 111 on this entire progression.
+
+Indeed for each $a\le110$ write $y_a=T^a(n_1)$ and $p_a$ for its original odd count. The shifted odd inverse path from $y_a+1$ is unique, and its possible lengths are exactly $0\le q\le v_3(y_a+1)$. The recorded 111 reference sites all satisfy
+$$v_3(y_a+1)\le p_a,\qquad
+2^{q-a}3^{p_a-q}\ge1,\qquad
+(2/3)^q(y_a+1)-1\ge n_1$$
+for every allowable $q$ (the first inequality does not depend on $q$). The longest legal chain has 29 odd inverses. On lifting, the shifted site changes by a multiple of $3^{p_a+12}$, so the admissible lengths are identical. For each fixed length the affine slope relative to $N$ is the middle expression, which is at least one; the last inequality therefore transfers to all lifts. The original word is fixed through clock 111; all earlier slopes are at least one, and the time-111 endpoint is $174035176297383011$ at the base with slope $3^{70}/2^{111}<1$. Hence these are all the pre-descent sites. This includes incoming length zero, and rules out one-step odd witnesses as well as arbitrarily long odd-only ones. In fact the minimum incoming even count over the entire pre-descent window is **ten**. The shared-suffix reduction of the mixed word gives $T^{10}(N)=T^{29}(M)=385502813725130750+2^{101}3^{19}t$, with 19 incoming odds and therefore ten incoming evens. To exclude all paths with at most nine evens, apply the clock-38 first-departure rule at each reference site through clock 110. The replay visits 6,159 fresh nodes. Every reached reference source is at least $n_1$, all their relative slopes are at least one, and the maximum ternary precision requirement $q+1-p_a$ is eight. The stride $2^{111}3^{12}$ preserves each decision including the next failed odd test. Clock zero has only doubling predecessors since $3\mid N$. This exclusion needs no imposed incoming time cap; shifted-height positivity bounds the odd count at every reference root.
+
+```sh
+python3 scripts/merger_927_no_odd_only.py | cmp - results/merger-927-no-odd-only.json
+```
+
+The check uses that one reference and stops at its exact first descent. For the odd-only question each inverse chain stops at the first nondivisible numerator; in the nine-even tree we also stop sterile multiple-of-three branches and forbid further doublings once the cap is used. This resolves the odd-only implication negatively, not the original conjecture. Mixed paths cannot be discarded even when retrospectively one knows that an original orbit descends.

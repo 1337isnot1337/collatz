@@ -96,6 +96,8 @@ For the 927 parent, clock 11 only carries forward clock-10 witnesses. The genuin
 
 A one-halving 927 lift that defeats the short balanced ladder has a fresh odd predecessor at clock 38, two steps before its first descent. Its entire binary cylinder inherits the merger, and on a narrower ternary lift no earlier visitor uses at most twenty incoming evens. [First-departure rule and exact class](../research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38)
 
+In contrast, a second one-halving cylinder has an exact minimum of ten incoming evens for a smaller visitor anywhere before its first descent at clock 111. [Odd-only obstruction](../research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
