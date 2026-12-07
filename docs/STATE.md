@@ -198,6 +198,8 @@ On the minus-seven residual class, the [twelve-rebound extension](../research/de
 
 The [all-length terminal classification](../research/descent-or-merger.md#the-two-cycle-terminals-are-the-only-ones-at-any-rebound-length) shows that no new cycle or zero tag appears at later rebounds. Signed first hits reduce the proof to 724 seeds. For a positive start it protects every site of an arbitrarily prescribed finite rebound window under the stated cofactor congruences and even cap.
 
+At the forced negative-five break, the [first switched-step classification](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks) gives two exceptional clocks, 2 and 17. For the other clocks, [one more departure](../research/descent-or-merger.md#one-more-departure-preserves-the-residual-exit-obstruction) stays above the start and introduces no smaller visitor at the budget enlarged by the actual added even count. The new inverse words at clocks 8 and 9 reach an already protected root. Higher budgets and later departures remain open.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.

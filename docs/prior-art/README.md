@@ -332,3 +332,5 @@ The [low-return comparison](exceptional-paths.md#chronological-low-returns-throu
 The [strip occupation moment comparison](exceptional-paths.md#strip-occupation-moments-and-the-quadratic-return-penalty) credits the probabilistic antecedent and separates the sharper deterministic cluster count from a missing recurrence theorem.
 
 The [bridge synchronization comparison](exceptional-paths.md#arithmetic-synchronization-of-short-bridges-between-rising-landings) separates global contraction-clock counts and single-word rotations from collinearity of short returns on one segment.
+
+The [two-departure negative-cycle comparison](mergers-and-sieves.md#a-second-departure-after-the-negative-cycle-break) distinguishes pointwise capped arrival exclusion from density and supplied word lifts.

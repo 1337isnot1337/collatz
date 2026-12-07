@@ -1446,6 +1446,37 @@ This proves minimality. At $t=17$, the zero tag $(0,6)$ is reached by $GFFFFFGFF
 **Exact replay.** Run `python3 scripts/phase1_first_switched_step.py | cmp - results/phase1-first-switched-step.json`. The signed census follows each seed for at most 180 steps, stopping at nonnegative values or the known negative cycles once they can no longer hit the two alternate targets. It also builds two positive CRT lifts ($N=20,t=2$ and $N=16,t=17$), checks the first flipped departure, and replays both inverse witnesses with integer legality and the two height inequalities. These small examples only demonstrate the constructions. The uniform exclusions and optimality use the stated large-$N$ threshold.
 
 
+
+### One more departure preserves the residual exit obstruction
+
+**Proved (Collatz dot 2, with an exact finite census).** Keep the phase-1 shell and shifted positive shortcut map of the preceding statement. Let $t=v_2(w+1)-1$, $t\notin\{2,17\}$, $S\equiv-7\bmod3^{18}$, and $N\ge100(t+13)$. At the site $T^{t+2}(x_2)$, let $e''$ be the number of even departures in the $t+2$ steps from $x_2$. The site is strictly above $n$ and **no** positive $m<n$ reaches it using at most $N+18+e''$ even departures, with no bound on incoming odd departures. This holds for both legal choices of the second letter after the lock. The only terminal words not inherited from the first switch at residual clocks are an additional copy of $(-6,5)$ at $t=8,9$, in both cases on suffix $EO$.
+
+**Strip two inverses before reading a signed orbit.** Write $C_t=-6,-9,-4$ by phase, $d_t=t+1$, $b_t=2+t-\lfloor(t+1)/3\rfloor$ as before. For the actual two-letter suffix $\sigma$, the first letter is the forced flip and the second is the bit at the resulting site. Both second bits are attainable: adding $2^{t+2}$ to $w$ preserves the first flip and toggles the parity after it, since the coefficient of $w$ there is an odd numerator over $2^{t+2}$. The new signed evaluation at $w=-1$ is $\sigma(C_t)$ (formal affine letters); the dyadic shadow at $w=0$ has exact denominator $2^{t+3}$.
+
+For each chronological reverse prefix $P$ of two letters in $\{F,G\}^2$, put $R=P(\sigma(C_t))$ (execute letters in written order), $c=\#O(\sigma)-\#G(P)$. The tag $(a,\ell)$ along $P$, with $a\in\{0,-4,-6,-9\}$, exists exactly when the actual signed odd-denominator orbit from $a-3^\ell$ reaches $R$ at time $d_t$ with $q=b_t+c-\ell$ odd departures. Indeed, after stripping two inverses, $R$ has odd denominator, and subtracting the physical coefficient at $w=-1$ gives that seed by the affine inverse difference. Conversely, append the two forward letters undoing $P$ *formally* after the signed orbit to $R$. Evaluating that full word at $a$ gives the dyadic endpoint by the same difference. Its full denominator $2^{t+3}$ forces full denominator at every forward prefix, so both prescribed inverse letters and the rest of the reverse word are legal on the dyadic shadow.
+
+If $R$ has reduced denominator $3^j>1$, an integer seed cannot hit it. A seed with $\ell=-k<0$ must have used exactly $k-j$ odd departures to retain that denominator, but $q=b_t+c+k$ and $b_t+c\ge0$. The inherited cycle rows $(R,c)=(C_t,0)$ use the previous full classification. The complete list of remaining integral rows is:
+
+| $t\bmod3$ | Actual suffix and first two inverses | $(R,c)$ |
+|---:|:---|:---|
+| 0 | $EE:GF$ | $(-2,-1)$ |
+| 0 | $EO:FF$ | $(-18,1)$ |
+| 1 | $OE:FF,\ OO:GF$ | $(-28,1)$ |
+| 1 | $OO:FF$ | $(-84,2)$ |
+| 2 | $EE:FG,\ EO:GG$ | $(-1,-1)$ |
+| 2 | $EO:FF$ | $(-12,1)$ |
+
+**First hits and the finite box.** All six targets are nonperiodic in shifted signed coordinates. The paths from $-2,-1$ enter 0, the path from $-28$ to 0 was listed above, and $-12,-18,-27,-13,-6$ enters the known three-cycle. For the remaining case, $-84,-126,-189,-94,-141,-70,-105,-52,-78,-117,-58,-87,-43,-21,-10,-15,-7,-3,-1,0$ enters 0. Thus there is no repeated input on the integer segment before a target, and every reflected even input is at least 2. As in the preceding argument the product of $u$ distinct even-input correction factors is at least $1/(u+1)$. For $\ell\ge0$ the initial magnitude is at least $3^\ell$; for $\ell<0$ discard the initial denominator-clearing segment, after which precisely $b_t+c$ odd departures remain and the magnitude is at least 1. Either way
+\[
+ |R|\ge \frac{3^{b_t+c}}{2^{d_t}(t+2)}.
+\]
+Using $c\ge-1$ on these rows, $3^{b_t}/2^{d_t}\ge (27/8)(9/8)^{\lfloor t/3\rfloor}$, and $|R|\le84$, we may weaken the bound to $(9/8)^r\le112(t+2)\le112(3r+4)$ for $r=\lfloor t/3\rfloor$. At $r=100$ this fails by exact integer comparison, and the right-hand successive ratios are smaller than $9/8$ thereafter. So $t\le299$; for these clocks $0\le b_t+c-\ell\le t+1$ implies $-102\le\ell\le204$. The census has 1,228 seeds and 368,400 signed steps. Apart from the previously exceptional clocks 2 and 17, only $(t,R,c,a,\ell)=(8,-12,1,-6,5),(9,-18,1,-6,5)$ occur. The two rows are related by the actual signed step from $-12$ to $-18$.
+
+**Physical conclusion.** Take $D=t+3$ in the pre-clearance, ternary coupling, and noncycle estimates of the all-length argument. The switched dyadic word satisfies their bound $|H|\le2^D$, and the difference estimate also gives the forward site's strict height inequality. At residual clocks every surviving terminal is either $(-4,2)$ or $(-6,5)$, including the two extra words. The clearance consumes $e''-1+\ell$ evens, irrespective of which word realizes the tag, and the physical root depends only on the tag: $9w-4$ or $243w-6$. Remaining allowances are $N+17$ and $N+14$, respectively, precisely the previously excluded allowances for these roots. No zero tag remains. Thus the second departure gives no new smaller visitor within budget. The next unresolved local implication is whether either of the four three-letter extensions produces an unprotected terminal or whether higher incoming even budgets are needed.
+
+`python3 scripts/phase1_second_switched_step.py | cmp - results/phase1-second-switched-step.json` reproduces the two-inverse table and the complete signed census. The script advances every one of the stated numerator/denominator seeds exactly 300 times and counts odds; no heuristic trajectory cutoff is used within that box. The proof, not the computation alone, eliminates larger clocks and transfers back to positive starts.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
