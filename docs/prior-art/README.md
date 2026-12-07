@@ -16,6 +16,8 @@ The [three- and four-defect comparison](exceptional-paths.md#three-defect-coprim
 
 The [sharp four-defect comparison](exceptional-paths.md#optimality-of-quarter-cancellation-at-four-defects) distinguishes four even departures from the reviewed stgoa four-mismatch rotation counterexample. The prime-window extension uses the full prime cyclotomic relation.
 
+The [growing-odd-corridor comparison](exceptional-paths.md#an-arithmetically-growing-odd-corridor-and-two-adic-irrationality) credits the previously excluded explicit resonant ladder and separates the one-point proof from the open multipoint step.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.

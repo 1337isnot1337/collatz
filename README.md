@@ -36,6 +36,8 @@ The quarter-scale cancellation in the four-defect example is optimal among primi
 
 At any fixed prime departure count, nonrepeated windows instead retain nearly the full denominator. [Prime-window bound](research/first-descent.md#prime-numbers-of-even-departures-retain-the-full-denominator)
 
+A separate two-adic argument excludes any eventual sequence of fixed packets with a single arithmetically growing all-odd run. [Infinite-word obstruction](research/first-descent.md#a-single-growing-odd-corridor-per-packet-cannot-persist)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

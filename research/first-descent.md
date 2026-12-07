@@ -828,3 +828,43 @@ At a common component $x=\xi$ group the $\ell$ terms in $G$ first by their free-
 On a rank-one line choose $n\to+\infty$ and write $a_i=m_i n+c_i$ with $m_i\ge0$. All consecutive differences of first-coordinate suffix exponents must be multiples of $N$, so $m_i/N$ are nonnegative integers summing to $\ell$. The cumulative suffix exponents modulo $\ell$ must occupy all $\ell$ distinct classes. No increment can be zero, including the omitted first run's increment (otherwise the last cumulative exponent is $\ell$, duplicating zero). Thus every increment is one. The coefficients in the vanishing relation are now the successive suffix products of the positive rationals $(\rho^{c_i}/2)R$, starting with the coefficient one for the empty suffix. They are equal, so all these individual factors are one, including the omitted first factor by $\prod t_i=1$. It follows that all $c_i$ are equal as well. This line consists entirely of repeated words and cannot supply the nonconstant counterexamples. Equivalently on every remaining rank-one line the restrictions are coprime, with a fixed Bézout bound on the outside gcd. This completes the proof for fixed prime $\ell$.
 
 The argument depends on the prime cyclotomic relation, not on the size of the prime alone. For composite departure counts multiple vanishing groups can share a common component; the exact four-departure cancellation shows this is a real obstruction. To use these finite classifications for the fixed-start problem one would still need control of the growth of the constants in the prime length and a theorem linking the resulting high-denominator windows to actual descent or a contradiction to escape.
+
+### A single growing odd corridor per packet cannot persist
+
+Let $T(x)=x/2$ at positive even integers and $T(x)=(3x+1)/2$ at positive odd integers. Fix any finite shortcut parity word $W$, any integer $a\ge0$, and any integer $d\ge1$. No positive integer orbit can have an eventual shortcut parity tail
+$$
+W O^a,\quad W O^{a+d},\quad W O^{a+2d},\quad\ldots .
+$$
+No hypothesis about record gaps or prior growth is needed. One may start the tail at any iterate of the original positive orbit. In particular no actual orbit has eventually arithmetically increasing run lengths between every successive even departure, or has only one arithmetically growing odd run per fixed packet with all the other parities fixed. Every prescribed finite prefix still has positive integer realizers by the parity-class correspondence.
+
+**Exact packet recurrence.** Use the shifted value $u=x+1$, so $O$ acts by $u\mapsto(3/2)u$ and $E$ by $u\mapsto(u+1)/2$. Write $W$ in these coordinates as $u\mapsto B u+C$, where $B=3^s/2^h$ for word length $h$ and odd count $s$, and $C$ is a nonnegative integer divided by $2^h$, positive if $W$ contains an even input. Let $u_j$ be the shifted value before packet $j$, and put $c=C/B$, $q=(3/2)^d$, and $M=B(3/2)^a$. Exact iteration gives
+$$
+u_{j+1}=M q^j(u_j+c),\qquad
+P_N=M^N q^{N(N-1)/2},\qquad
+u_N/P_N=u_0+c\sum_{j=0}^{N-1}P_j^{-1}.
+$$
+All $u_j$ are integers on an actual trajectory, and $v_2(P_N^{-1})=N(h+a)+dN(N-1)/2\to\infty$. Thus in $\mathbb Q_2$,
+$$
+u_0=-c\,T_q(M^{-1}),\qquad T_q(z)=\sum_{j\ge0}z^j q^{-j(j-1)/2}.
+$$
+If $C=0$ this would give $u_0=0$, impossible. Otherwise $c$ is a nonzero rational, and the series value is irrational in $\mathbb Q_2$ by the following published single-point estimate.
+
+**The numerical hypothesis is satisfied for every $d$.** Use Väänänen–Wallisser (1989), pp. 200–201, with one argument, derivative order zero, and place 2. Their function is $f_q(z)=\sum_{j\ge0}q^{-j(j+1)/2}z^j$, so $T_q(M^{-1})=f_q(q/M)$ and $q/M$ is nonzero rational. For $q=3^d/2^d$, the paper's height is $3^d$, and its cutoff parameter is $\gamma=1-\log 2/\log 3<(3-\sqrt5)/2$. For an exact strict check, $2^8>3^5$ gives $\gamma<3/8$, and $9^2>16\cdot5$ gives $3/8<(3-\sqrt5)/2$. The condition excluding ratios of distinct arguments is vacuous. The resulting $\mathbb Q$-linear independence of $1$ and $f_q(q/M)$ contradicts the displayed identity with integer $u_0$.
+
+**Effective finite shadow bound for fixed packet parameters.** If a positive start $x$ realizes just the first $N$ packets, the same finite affine identity shows
+$$
+v_2\big((x+1)+c\,T_q(M^{-1})\big)
+\ \ge\ N(h+a)+dN(N-1)/2.
+$$
+Indeed the finite partial-sum expression equals $u_N/P_N$, and each omitted term also has at least this valuation, because $c\in\mathbb Z[1/3]$ and the packet lengths are nonnegative. Clear the fixed odd denominator of $c$. The quantitative linear-form estimate in the same theorem gives
+$$
+N(h+a)+dN(N-1)/2\ \le\ K_{W,a,d}\log_2(x+1)+O_{W,a,d}(1)
+$$
+with effectively computable constants. Here the integer coefficients in the linear form are the denominator times $x+1$ and the fixed numerator of $c$; their maximum is $O_W(x+1)$. If $c=0$, use $v_2(x+1)\le\log_2(x+1)$ directly. Thus for fixed packet parameters, $O_{W,a,d}(\sqrt{\log(2+x)})$ packets are possible from an individual start. This does not contradict the existence of finite prefix lifts with varying and growing starts.
+
+**What fails for more than one growing slot.** For the even-departure recurrence $X_{j+1}=3^{a_j}X_j/2^{a_j+1}+1$ above, suppose a period of $k$ run slots has $a_{kn+r}=b_r+d_r n$ with $d_r\ge0$ and $D=\sum_r d_r>0$. Write $B_r=\sum_{s<r}b_s$, $D_r=\sum_{s<r}d_s$, $B=\sum_r b_r$. The same normalization gives the necessary identity
+$$
+1-X_0=\sum_{r=0}^{k-1} 2^r(2/3)^{B_r}\, T_{(3/2)^D}\big(2^k(2/3)^{B+D_r}\big)
+\qquad\text{in }\mathbb Q_2 .
+$$
+This comes from grouping the sum of reciprocals of prefix multipliers by $j=kn+r$, and does not assert that any such schedule has an integer realizer. One growing slot can be rotated to the last position, making every $D_r=0$ so all arguments collapse to one, in agreement with the packet result. With two or more growing slots, generally there are several argument classes modulo powers of the base. The cited 1989 theorem does **not** cover two inequivalent points here: already at two points and derivative order zero its cutoff is $(5-\sqrt{17})/4<1/4$, while $\gamma>1/3$ by $2^3<3^2$. A stronger multipoint result, a special functional identity, or some separate dynamical restriction is needed. In particular the proof does not rule out general run lengths tending to infinity.
