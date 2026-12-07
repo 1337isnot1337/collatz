@@ -26,6 +26,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Unrestricted inverse slope](mergers-and-sieves.md#unrestricted-inverse-slope-and-finite-ternary-precision) separates finite-grade optimization, generic inverse paths, and the strict relative slope test on a fixed forward orbit.
 
+[Pulling back a crest companion](mergers-and-sieves.md#pulling-a-crest-companion-through-an-earlier-word) compares local half-start coalescence with a signed test for replaying the full original prefix.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.

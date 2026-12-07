@@ -1029,3 +1029,45 @@ $$
 The estimate for one run is sharp as a height estimate, with $m=2^\ell-1$ and $y=3^\ell-1$. For a fixed escaping $n$, though, any strict witness at arbitrarily late sites would need an unbounded number of incoming odd runs, at least of order $\log\log y$ by this bound. This applies to all words with bounded run count, not just the $E^sO^k$ inverse family in the construction. It does not rule out an early witness, nor a late mixed witness with increasing run count.
 
 **Exact remaining implication.** On an escaping class use the [asymptotic normalized height $K$](#a-minimum-asymptotic-height-in-an-escaping-coalescence-class). The minimum of $K$ among the ancestors of $y$ is $K(y)V(y)$ by the rational ratio identity, and this quantity is nonincreasing as $y$ moves forward (the ancestor sets increase). On any orbit in the class it eventually equals the class minimum, once a class minimizer has joined. Along a minimizer's orbit $y=T^a(n)$, $V(y)=1/c_a(n)$ tends to zero while $(y+1)V(y)$ tends to the positive value $K(n)$. Thus small inverse slope by itself is compatible with a hypothetical escaping minimum; one must force $V(T^a(n))<1/c_a(n)$ at some finite $a$, not just $V(T^a(n))\to0$. The construction above controls targets one can choose in a residue class, and gives no such strict relative bound on an actual fixed orbit.
+
+## When a crest's half-start can be pulled through the original prefix
+
+**Collatz dot 5, 2026-12-07.** Let $T$ be the shortcut map $x\mapsto x/2$ for even $x$ and $x\mapsto(3x+1)/2$ for odd $x$. Its domain is positive integers except for the explicitly indicated signed computation. Suppose $n>0$ follows a prefix word $P$ of length $t$, with $q$ odd departures, to an odd anchor $x\ge3$. Its next steps are exactly $k\ge1$ odds followed by at least two halvings. Put $m=(x-1)/2$. This is the local companion in [Hercher's Lemma 9](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf). If the original crest is $C$, then the first $k-1$ odd shortcuts from $m$ reach $(C-2)/3$; one halving and one odd shortcut reach $C/4$. Thus the words $O^kEE$ from $x$ and $O^{k-1}EO$ from $m$ have equal odd counts, and the latter takes one fewer step. Its slope is twice the original local slope.
+
+**Exact prefix pullback.** The same word $P$ can take a positive source $s$ to $m$ if and only if
+$$
+3^q\mid x+1.
+$$
+Indeed, the positive origins in one length-$t$ parity cylinder are spaced by $2^t$ and their images by $3^q$. An image congruent to $x\bmod3^q$ has the same legal backwards word: even inverses preserve ternary precision, and each of the $q$ odd inverses consumes one digit. Positivity is automatic at every legal inverse starting from $m>0$. Here $x-m=(x+1)/2$ and $3^q$ is odd. Equivalently, the backwards word from $-1$ is legal on negative integers. (All legal inverse operations preserve negativity there.) Let $v=P^{-1}(-1)\le-1$ in this case. Since $m=(x+(-1))/2$ and $P$ is affine on its cylinder, the lifted source is $s=(n+v)/2$, so $0<s<n/2$. The two concatenated words from $n$ and $s$ again have the same odd count and one less step on the lifted path. Therefore this is a strict slope witness from $n$ on the scale of the **whole** prefix, independently of how high $x$ is.
+
+**A complete local rising block cannot simply be bypassed in this way.** Suppose the last part of $P$ is a complete block $O^A E^b$, with $A,b\ge1$. In shifted coordinate $x+1$, the backward signed calculation starts at zero, changes it to $1-2^b$ after the halvings are reversed, and then divides by $3^A$ while multiplying by $2^A$. Thus compatibility requires $3^A\mid 2^b-1$. The order of 2 modulo $3^A$ is $2\cdot3^{A-1}$, so $b\ge2\cdot3^{A-1}\ge A+1$. A block with that many halvings always descends relative to its own initial positive value $z$: its terminal shifted-affine formula is $(3/2)^A(z+1)/2^b-2^{-b}< (z+1)/2\le z$. In particular the whole-prefix pullback is impossible across a last complete block that did not itself descend. This remains true even if a larger excursion was built up before it.
+
+For an explicit failure, take $n=1775$ and $P=O^4E$. The first part is
+$$
+1775\to2663\to3995\to5993\to8990\to4495,
+$$
+and the next block is $O^4EE$, ending at $5690$. The companion $2247$ reaches $5690$ in five steps, but is above $1775$ and its slope is smaller than that of the full original word: the original prefix slope $81/32$ exceeds the local gain of two. The same-prefix replay is impossible since $4495+1\not\equiv0\bmod3$. More generally every positive realization of $O^A E O^k EE$ with $A,k\ge4$ has both complete block slopes above one and the same obstruction at the second anchor. The relative anchor height grows without bound as $A$ grows. This is a counterexample to the proposed use of the **same** prefix, not to the existence of some other visitor.
+
+### A signed first-hit barrier to the full replay
+
+Assume $t>0$, $P$ ends in an even departure, and every nonempty prefix of $P$ has coefficient strictly above one. If the backwards word from $-1$ is legal, write $w=-v\ge2$ and reflect it to the positive subtractive map $S(z)=z/2$ for even $z$ and $(3z-1)/2$ for odd $z$. The reflected path starts at $w$ and first reaches 1 at time $t$: the last step is from 2, and an earlier 1 could not leave its fixed point. Hence the states before the hit are distinct. The parity word is still $P$. With $c=3^q/2^t$ the exact product formula gives
+$$
+1=cw\prod_{z\ {\rm an\ odd\ input}}(1-1/(3z)).
+$$
+The inputs are at least 2, and at most one odd input is divisible by three, because every odd image is 1 modulo three and even steps preserve the property of being a unit. The remaining odd inputs are distinct and prime to three. Listed in increasing order, their $j$-th value is at least $3j+1$ (their candidates start $5,7,11,13,\ldots$). The exceptional odd input costs at most $1/8$ in the log product, and the others cost at most $\sum_{j=1}^q1/(9j)\le(1+\log q)/9$, using $-\log(1-u)\le u/(1-u)$. Thus
+$$
+cw\le e^{17/72}q^{1/9}.
+$$
+In particular $c>1$ implies $w^9<9q$, since $e^{17/8}<9$. On the original positive orbit $x+1=c(n+w)$, so even without a census the full replay at a genuine block start requires $x+1\le e^{17/72}q^{1/9}(1+n/w)$.
+
+**Finite arithmetic check.** Among signed magnitudes $2\le w\le50{,}000$, none first hits 1 with every prefix coefficient greater than one. The deterministic replay follows each start until coefficients first drop below one, a qualifying hit occurs, or shortcut clock 200. It then follows only the two capped seeds $5,17$ for at most 200 further steps from their starts, verifying the cycles of lengths 3 and 11, neither containing 1. The latest first coefficient crossing is clock 126 at $21657$. An independent direct integer loop gave the same two capped seeds and no qualifying hit. The checked statement plus $w^9<9q$ proves that a full same-prefix replay of this form, if possible after an even departure in an all-prefix-expanding original history, requires
+$$
+q>50{,}001^9/9>2\cdot10^{41}
+$$
+odd departures. This is a barrier to this proof method, not a bound on actual first descent or a statement about larger signed seeds.
+
+~~~sh
+python3 scripts/half_start_signed_replay.py | cmp - results/half-start-signed-replay.json
+~~~
+
+**Remaining step.** A high anchor with two halvings always has the local half-start. When $c_t(n)\ge2$ and the exact signed pullback fails, a strict whole-orbit slope witness needs a *different* incoming prefix to that companion (one with terminal coefficient greater than $c_t(n)/2$), or another excursion site. Neither the local identity nor closeness to a future minimum supplies that prefix.
