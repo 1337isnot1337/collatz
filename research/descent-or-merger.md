@@ -1107,6 +1107,14 @@ python3 scripts/merger_small_even_deficits.py | cmp - results/merger-small-even-
 ~~~
 The independent finite check enumerates preceding-odd positions for up to 14 original odds and one to five original evens, without bounding the number of positions in the proof. For each alternate odd count it keeps the greatest numerator in each residue class; this detects whether any alternate gives a positive integer deficit. The case analysis, not the finite window, proves the bounds.
 
+### The negative-five deficit has an optimal trit-clearing cost
+
+At a physical shifted cut $Z=3^b u-4\ge2$, with $u$ a positive integer and $b\ge1$, every inverse path through its first $b$ odd inverses couples to the reflected negative-five label $D=4$. The reflected rules are $F:D\mapsto2D+1$ and $G:D\mapsto D/A$ when $3\mid D$. The initial trit difference between the physical cut and the signed shadow $-4$ is divisible by $3^b$, so the coupling holds through precisely the required odd count.
+
+Every reflected endpoint has $D\ge4$: the labels 1, 2, and 3 are the shifted versions of $-2,-3,-4$, which reach $-1$ and not $-5$. On this domain $2D+1\le(9/4)D=A^2D$, with equality only at 4. Hence at counts $f,q$ the reflected label is at most $4A^{2f-q}$, and $q\le2f$. In particular the minimum even cost to consume the first $b$ odd inverses is $\lceil b/2\rceil$. It is attained by the appropriate prefix of $(FGG)^\infty$ and is uniquely attained. For $b=2r$ the equality forces every F to act at label 4, so the word is $(FGG)^r$. For $b=2r+1$ at the minimum even cost the endpoint satisfies $4\le D\le6$; 5 (shifted $-6$) reaches $-1$, and an endpoint of 4 would be a return along complete laps with an even odd count. Thus it ends at 6 on the negative-five cycle. A reverse path ending on that cycle cannot have left it because its forward orbit is deterministic. The word is $(FGG)^rFG$. This proof is an elementary shifted-coordinate comparison with the negative-five slope argument in [paper 178 v1, Theorem 5](https://rstation.ai/problems/collatz/papers/178/v1).
+
+The physical endpoint at minimum cost is therefore $2^{3r}u-4$ for $b=2r$ or $2^{3r+2}u-6$ for $b=2r+1$. In the latter case, for $r\ge1$, stopping one odd inverse earlier at the end of the $r$th lap already gives the **smaller** shifted value $3\cdot2^{3r}u-4$. Thus minimizing the cost to exhaust matching trits is not the same as minimizing the physical ancestor. The precise next problem is to combine such stop rules with mixed suffix realizability or find a witness that leaves the negative-five phase. This comparison neither bounds arbitrary paths after the trit margin is exhausted nor asserts that every smaller visitor has to consume that margin.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 

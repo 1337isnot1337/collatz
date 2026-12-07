@@ -184,6 +184,8 @@ A [two-adic run bound](../research/descent-or-merger.md#late-fixed-threshold-pha
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
+The [negative-five trit cost](../research/descent-or-merger.md#the-negative-five-deficit-has-an-optimal-trit-clearing-cost) is exactly one doubling per two odd inverses; in the odd case the smaller source can occur before the matching trits are exhausted.
+
 The [terminal decoder](../research/descent-or-merger.md#the-terminal-decoder-for-a-longer-odd-rebound) decides whether a given fall and surplus can work anywhere during a continued odd rebound.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
