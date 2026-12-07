@@ -628,6 +628,8 @@ Even with arbitrary earlier runs, one shared terminal opening occurs at only $H^
 
 Successive shared-opening groups leave an uncovered gap measured from the end of each span. This gives an all-earlier-runs covering bound through the stated terminal-opening cutoff, without charging the span twice. [Span-paid covering](../research/descent-or-merger.md#the-uncovered-gap-after-a-shared-opening-does-not-shrink-with-its-span)
 
+At a shared target grade, a synchronized earlier run can replace a late terminal run using fewer evens. This gives one cover for early openings and a specified late class with a long earlier run. [Common-target replacement](../research/descent-or-merger.md#a-late-terminal-run-can-be-replaced-when-its-earlier-opening-synchronizes)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 Six and eight consecutive signed power seeds can first share a common endpoint at every clock from 59 and 86 respectively. Deep lifts from a finite reference catalog have finite components even with added bounded-clock bridges, at sufficient precision. The common tails remain uncertified. [Constructions and bridge bound](../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks)
