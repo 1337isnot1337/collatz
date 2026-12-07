@@ -2056,6 +2056,75 @@ To check first meeting, for any coincidence of the two power seeds with $i,j\le 
 **Scope and remaining gap.** At a simultaneous meeting here the first path has four fewer $E$'s than the second, because their leading powers must agree. If the common tail ever hits zero then both seeds have the same $J=e_0-k$, using their respective exponents. The two reference orbits do not certify that the common tail hits zero: it starts at an unbounded positive label instead of zero. Also, the construction only pairs $k\equiv4\bmod8$ with $k+4\equiv0\bmod8$, as reduction modulo 32 shows. Its own edges therefore form disjoint pairs, even with unbounded clocks. To transport a zero hit to infinitely many exponents, one still needs additional joining mechanisms forming an infinite connected component containing a certified zero-hit seed, or an independent argument certifying infinitely many of the common tails. This is a signed auxiliary result, not a proof of positive Collatz descent.
 
 
+## Six and eight consecutive signed power seeds can merge at growing clocks
+
+Use the reflected map $D$ on nonnegative integers and the letters $E,O$ as in the preceding section. There are infinitely many blocks of eight consecutive exponents whose eight power seeds first share a simultaneous endpoint at each prescribed clock $86+r$, $r\ge0$. There are infinitely many six-consecutive-exponent blocks at each clock $59+r$. Some seeds inside a block meet earlier; the assertion is about the first common endpoint of the whole block.
+
+Here are the two reference lifts. For each row take the starts $a3^d$ in displayed order; $h$ and $e$ denote their first-zero clocks and $E$-counts. Pad each original path at zero to clock $L$.
+ 
+| $a$ | $d$ | $h$ | $e$ | $L$ | $c$ |
+|---|---|---|---|---|---|
+| 227 | 3 to 10 | 49,49,49,49,68,68,68,68 | 26,27,28,29,37,38,39,40 | 68 | 38 |
+| 337 | 0 to 5 | 21,21,40,40,29,29 | 13,14,22,23,20,21 | 40 | 20 |
+ 
+For each $r\ge0$, put $m=18$ and $z=92769$ for the first row, or $m=19$ and $z=185697$ for the second. Choose any $k>L+r+m$ satisfying
+$$
+3^k\equiv a+2^{L+r}(z3^{-c-r})\pmod{2^{L+r+m}}.
+$$
+The inverse is interpreted in the odd units modulo $2^m$. There is exactly one exponent class modulo $2^{L+r+m-2}$ by the power-of-three order calculation above, since $a\bmod8$ is 3 or 1. Write $\Delta=3^k-a$. The lift $3^{k+d}$ has label $3^{L-e+d}\Delta/2^L$ at clock $L$, because the congruence preserves all parities up to $L$ and the reference endpoint is zero. The valuation of $\Delta$ is exactly $L+r$, so all lifts take $r$ further $O$ steps. At the resulting clock $L+r$, put $x=3^{c+r}\Delta/2^{L+r}$. The distinct labels are $3^g x$ where $g=L-e+d-c$. They are $x,3^7x$ for the eight-seed block and $x,3^4x,3^7x$ for the six-seed block. Also $x\equiv z\bmod2^m$.
+
+| $m$ | $g$ | word from $3^g z$ | $q$ | $B$ |
+|---|---|---|---|---|
+|18|0|EOOOOEEOOOOEOEEOEE|10|417801|
+|18|7|EEOEEEEEEEEEEOEEEO|3|417801|
+|19|0|EOOOOEEOEOOEOOEEOEE|10|787209|
+|19|4|EOOOEOOEEEEEEEEEEEO|6|787209|
+|19|7|EEOEEEEEOEEEEEEEEEO|3|787209|
+ 
+Each group has a common $q+g=10$ and a common $B$, so the endpoint is $(3^{10}x-B)/2^m$. The small representatives in each row first have an all-label coincidence at $m$. The finite calculations in both tables can be reproduced by the following command, which stops at the first zero (or step 68) for references, and uses only $m+1$ labels per suffix. It establishes nothing about future visits to zero.
+ 
+~~~
+python3 - <<'PY'
+def step(x):
+    return (x-1)//2 if x%2 else 3*x//2
+for a, ds in ((227, range(3,11)), (337, range(6))):
+    for d in ds:
+        x, h, e = a*3**d, 0, 0
+        while x and h < 68:
+            e += x%2
+            x, h = step(x), h+1
+        print(a, d, h, e, x)
+for z, gs, m in ((92769, (0,7), 18), (185697, (0,4,7), 19)):
+    labels = []
+    for g in gs:
+        x, B, q, word, hist = 3**g*z, 0, 0, '', []
+        for j in range(m):
+            hist.append(x)
+            if x%2:
+                B += 2**j
+                word += 'E'
+            else:
+                B *= 3
+                q += 1
+                word += 'O'
+            x = step(x)
+        labels.append(hist + [x])
+        print(z, g, word, q, B, x)
+    print('first common clock', next(j for j,t in enumerate(zip(*labels)) if len(set(t))==1))
+PY
+~~~
+ 
+For an all-seed meeting earlier than $L+r+m$, the scaled-offset bound in the preceding section forces pairwise simultaneous clocks, equal leading powers, and equal full offsets: each starting exponent is larger than the bound on the clocks. A simultaneous meeting before $L+r$ would persist there, contrary to the unequal labels there. At clock $L+r+u$ with $u<m$, equality of the full leading powers would force the local affine slopes on $x$ for the different groups to agree. Equality at $x$ would then force the local offsets to agree. Substituting $z$ would give an earlier all-label meeting for the small representatives, contrary to the table calculation. This proves the exact first common clocks. If the common tail hits zero, all members have the same rank $J=e_0-(k+d)$ by the equality of leading powers.
+
+### Deep lifts and bounded-clock bridges still have finite components
+
+Fix any finite catalog of positive integer reference labels and an integer $B\ge0$. Let $A$ denote the largest label. Allow two kinds of edges between positive exponent vertices: actual mergers with both clocks at most $B$; and arbitrarily late edges inside reference lifts whose vertex $j$ has assigned label $a_j$ from the catalog, satisfying $3^j\equiv a_j\bmod2^L$ for a precision $L$ with $2^L>3^B A$. Inside each such lift suppose $3^j/a_j$ is a single constant, as it is for the assignments $a_j=a3^d$, $j=k+d$ above.
+ 
+Delete for the moment the finitely many exponents $j\le B$. By the bounded-clock proof above, each component of just the first kind of edge has exponent spread at most $B$. If two lifted vertices $j\le j'$ belong to such a component, assign them the reference labels $a,b$ from their respective lifts. Then $b\equiv 3^{j'-j}a$ modulo any common precision, and both positive quantities are at most $3^B A$. Hence $b=3^{j'-j}a$ and the two lift constants agree. This works also when $j=j'$. The ratio is therefore constant throughout any mixed component containing a deep lift. At that ratio, each reference label corresponds to at most one lifted vertex. At most $B+1$ vertices of a bounded-clock component can be attached per lifted vertex. Thus the mixed component has at most $(B+1)$ times the catalog size. Reinsert the finitely many small exponents. Each has finite degree in the bounded-clock graph by finite affine prefixes, and in the reference-lift graph because any fixed reference label on that vertex specifies the ratio and all possible neighbors have catalog labels. The reinserted vertices cannot create an infinite component.
+ 
+The two new families alone cannot overlap one another: their precision is more than enough to distinguish the finitely many labels involved, and $227/337$ is not a power of 3. More generally, even adding a separately fixed clock budget of extra bridges cannot connect infinitely many exponents through sufficiently deep lifts from a finite catalog. The depth threshold depends on the bridge budget; this does not cover all less-deep lifts by simultaneously raising that budget. To propagate a certified zero hit, additional bridges across the reference labels (or a proof of the common tails themselves) remain necessary. No inference about universal positive descent follows from these signed examples.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

@@ -508,3 +508,5 @@ The [integer power-seed toll](research/descent-or-merger.md#integer-power-seeds-
 The [power-seed synchronization obstruction](research/descent-or-merger.md#bounded-depth-synchronization-cannot-propagate-to-infinitely-many-power-seeds) bounds connected components of the signed seed merger graph at fixed depth.
 
 In the signed auxiliary map, an explicit construction produces power seeds that first merge after an arbitrarily long wait, but does not certify their common tail. [Growing-clock merger](research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
+
+[Six- and eight-seed constructions](research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) extend the signed example, but deep lifts and bounded-clock bridges still give only finite components for each finite reference catalog.

@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [multi-reference extension](../../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) includes a finite-component bound for deep lifts with bounded-clock bridges.
+
 The [growing-clock comparison](mergers-and-sieves.md#growing-clock-mergers-versus-fixed-history-cells) separates an explicit variable first merger for signed powers from transport of supplied fixed positive valuation words.
 
 The [sparse signed synchronization comparison](mergers-and-sieves.md#bounded-synchronization-on-sparse-signed-power-seeds) distinguishes necessary restrictions on whole merger components from sufficient matched-offset identities.
