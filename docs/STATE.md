@@ -447,3 +447,5 @@ Counting only an early inverse prefix at the deeper sites raises the whole-fall 
 Separating the budgets excludes paths with up to (log k)^p incoming evens when their odd inverses occur in at most c log k / log log k runs, for c below 1/p (with the precise interval parameter in the statement). [Two-budget proof](../research/descent-or-merger.md#polylogarithmic-even-budgets-for-visitors-with-limited-odd-runs)
 
 At a logarithmic incoming even budget, certain finite near-returns force any smaller visitor to arrive above a logarithmic bottom window and to use many separate polynomial-length odd runs. [Depth and long-run bounds](../research/descent-or-merger.md#a-logarithmic-even-budget-forces-many-polynomial-length-odd-runs)
+
+The last $\lfloor K^\theta\rfloor$ halvings of suitable near-returns are protected at a logarithmic even budget for each fixed $\theta<1$, without a run cap. Any smaller visitor at that budget has simultaneous lower bounds on its long runs at every length threshold. [Polynomial window and proof](../research/descent-or-merger.md#polynomial-bottom-windows-without-an-odd-run-cap)
