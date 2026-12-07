@@ -136,7 +136,7 @@ The sharp nine-even detour can produce arbitrarily small visitors on refinements
 
 The repeatable calibration has a finite height range on any escaping orbit; its all-odd transport forces the signed-cycle word OEO. [Height barrier](research/descent-or-merger.md#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit)
 
-An infinite fixed disagreement cone forces matching real inverse limits on two unit histories. Compact separation would give a finite rational-interval certificate, once the latest-hit bounds are certified. [Proof and gap](research/left-to-solve-hypotheses.md#compact-inverse-limits-for-an-infinite-disagreement-cone)
+An infinite fixed disagreement cone forces matching real inverse limits on two unit histories. A finite forward-closed table can supply a rational-interval cover, but separation remains open, and the convex hulls overlap in five unit classes modulo 9. [Proof and gap](research/left-to-solve-hypotheses.md#a-finite-first-exit-table-for-inverse-limit-separation)
 
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 

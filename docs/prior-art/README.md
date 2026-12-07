@@ -90,6 +90,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Simple-segment corrections and fixed-seed matching](inverse-orbits-and-sufficient-sets.md#simple-segment-corrections-and-fixed-seed-matching): Weaver’s packing bound, fixed-anchor collision counts, and pinned public-repository limits.
 
 - [Normalized inverse limits and paired compactness](inverse-orbits-and-sufficient-sets.md#normalized-inverse-limits-and-the-paired-compactness-gap): single-anchor correction laws, pinned landing-code scope, and the missing two-anchor separation.
+- [First-exit covers](inverse-orbits-and-sufficient-sets.md#first-exit-covers-and-fixed-depth-tree-counts): forward closure and real interval tails versus fixed-depth inverse-tree counts and landing code.
 
 ## Search scope and replays
 
