@@ -100,6 +100,8 @@ The convergent arm first hits any disagreement anchor at the synchronized clock.
 
 When both synchronized prefixes are simple, their disjoint odd inputs give a stronger distortion bound with exponent $1/18$. [Two-arm bound](research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
 
+The odd one-step visitor criterion has a valuation gate, and both the delay to the first visitor and its lead over descent can be arbitrarily long. [Word construction](research/descent-or-merger.md#the-one-step-visitor-requires-the-right-odd-return-valuation)
+
 ## Repository layout
 
 | Path | Contents |

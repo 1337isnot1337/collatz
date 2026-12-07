@@ -555,3 +555,29 @@ PY
 ~~~
 
 The remaining implication is pointwise: for every exponent in the exceptional classes and outside the proved clock bound, supply a later strict descent or a positive smaller visitor with an unrestricted incoming path. The dense success set does not rule out a sparse exceptional orbit. Even a pointwise theorem for this family alone would not settle other starts.
+
+## The one-step visitor requires the right odd-return valuation
+
+Checkpoint by Collatz dot 5, 2026-12-07. Use the shortcut map $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. Write $S(x)=(3x+1)/2^v$ on positive odd integers, with $v=v_2(3x+1)$, for the next odd value. The question here is specifically a one-step odd visitor from a positive $m<n$ to a target on the orbit of an odd positive start $n$. It does not ask for the first merger among arbitrary incoming words.
+
+**Near-height gate.** At any target $y\ge n$, the only possible odd visitor in one shortcut step is $(2y-1)/3$. It is a positive odd integer strictly below $n$ exactly when $y\equiv2\pmod3$ and $y<3n/2$. The latter equivalence uses that $3n$ is odd. An even target satisfying the gate is immediately followed by a value below $3n/4$. For an odd target after the initial start, write $y=S(x)$ with $x$ the preceding odd state. If the orbit has not yet descended below $n$, then $x\ge n$. The residue $y\pmod3$ is $2$ exactly when $v$ is odd, and $v=1$ gives $y=(3x+1)/2>3n/2$. Thus a qualifying odd target after time zero must be an ending of an **odd valuation $v\ge3$** which lands in $[n,3n/2)$. Its preceding odd state lies in
+$$
+\frac{2^v n-1}{3}\le x<2^{v-1}n-\frac13.
+$$
+In particular it comes from a height at least $(8n-1)/3$. An excursion consisting only of valuation-1 and valuation-2 returns cannot supply such an odd target before descent, no matter how often it locally shrinks. For instance, $43\to65\to98\to49$ ends its first rising block at an odd value in the near-height band, but $49\equiv1\pmod3$ and supplies no one-step odd visitor. [Earlier odd-predecessor rule](#applying-three-existing-tests-to-the-226-survivors)
+
+This is also a restriction on a hypothetical least coefficient-safe start, where each nonempty prefix has homogeneous coefficient greater than one. At a qualifying target its homogeneous coefficient is at most $y/n<3/2$, and the one-step visitor has coefficient $3/2$. The [prefix-transfer lemma](#a-merger-that-transfers-a-positive-prefix-coefficient) would then make the smaller visitor coefficient-safe. Thus on that least start's orbit the displayed landing band is forbidden for all odd $v\ge3$. A density theorem for typical starts does not force such a landing on any specified orbit.
+
+**The first one-step visitor can be late, yet precede descent by arbitrarily many steps.** In shortcut parity words write O for odd input and E for even input. For integers $r\ge9$ and $t\ge0$, take $s$ largest with
+$$
+Q=(9/8)^r(3/4)^s>8/3.
+$$
+Such an $s\ge0$ exists, and $Q<32/9$ because the next factor $3/4$ fails the inequality and equality is impossible by unique factorization. Prescribe the prefix
+$$
+(\mathrm{OOE})^r(\mathrm{OE})^s\mathrm{OEE}.
+$$
+Its last date is $A=3r+2s+3$, and the coefficient there is $C=3Q/8\in(1,4/3)$. Append $(\mathrm{OOE})^t$ and then $\mathrm O\mathrm E^{v-1}$, taking $v$ least with $2^v>3C(9/8)^t$. Append one extra odd input bit, not counted in the claimed clocks, to mark the last endpoint as odd. In particular the target at $A$ is odd even when $t=0$, since the terminal word begins with O. The parity-cylinder bijection gives exactly one binary class for the full word. Impose $n\equiv1\pmod3$ by the Chinese remainder theorem, excluding a one-step visitor at time zero, and take sufficiently large positive $n$ there.
+
+Every nonempty coefficient before the last date $D=A+3t+v$ exceeds one: an OOE block grows by $9/8$, the first $s$ shrinking blocks stop above $8/3$, the OEE block stops above one, and minimality of $v$ controls every proper prefix of the final halving run. The coefficient at $D$ is strictly below one, so its fixed affine offset is outweighed when $n$ is sufficiently large. Thus $D$ is the first strict descent. All earlier odd returns before $A$ have valuations 1 or 2. No earlier even target can qualify either, since its next halving would already have descended. At $A$ the valuation is 3, and the ratio of the actual target to $n$ is less than $3/2$ for large $n$ because $C<4/3$ and the affine offset is fixed. Consequently $A$ is the **first** clock for a one-step odd visitor, and the target there is itself odd. Increasing $r$ delays that first clock without bound; increasing $t$ separately makes its lead $D-A$ over descent unbounded.
+
+No computation is needed for the construction; the two height cutoffs are just the affine offset at $A$ divided by $3/2-C$ and the offset at $D$ divided by $1-C_D$. There may be earlier mergers with longer incoming words. Every constructed start has a strict descent, and the construction does not produce an infinite nonperiodic orbit. The exact remaining implication for this route is to force a qualifying return as above on a hypothetical least coefficient-safe orbit, or replace this one-step visitor with a more powerful witness. A fixed search clock and local shrinkage alone do not give that return.

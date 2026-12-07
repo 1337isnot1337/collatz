@@ -66,6 +66,8 @@ Two neighboring shrinking-run lifts instead have smaller visitors at clocks 68 a
 
 For the protected 927 corridor, two or more post-tail halvings always give a smaller-start merger by Hercher's local identity. The one-halving obstruction survives the next odd departure, but a later paired-word screen certifies 6,882 of 65,536 binary subclasses of that branch. An exact protected lift rules out universal equal-clock synchronization of this restart pair. [Argument and reproducible coverage](../research/bounded-merger-obstruction.md#smaller-sources-after-the-first-falling-run-of-the-927-corridor)
 
+An odd near-height target with a one-step smaller visitor can only follow an odd Syracuse valuation at least three. Explicit parity words force the first such visitor arbitrarily late while making it precede strict descent by an independently unbounded number of steps. Thus neither a fixed clock nor local shrinking alone forces the useful return. [Valuation gate and exact construction](../research/descent-or-merger.md#the-one-step-visitor-requires-the-right-odd-return-valuation)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
