@@ -1766,3 +1766,14 @@ Thus \(L(e)\le ((e-1)\log2+\tfrac12H_{e-1})/\log(3/2)\), with \(H_0=0\). The sha
 
 
 The paired-E compression also improves the worst case bound on the number of recursive **entrances**, independent of the root and threshold. At budget \(e\), after forming the maximal pure-odd string there is at most one surviving single-E transition (the endpoint of residue 2 in shifted coordinates). There are at most \(L(e)\) proper-prefix transitions, each of which must use two E's. Thus with \(F(0)=1,\ F(1)\le2\), the worst entrance count satisfies \(F(e)\le1+F(e-1)+L(e)F(e-2)\). The elementary bound \(L(e)\le3e\) follows already from each signed E after the first growing its positive input by at most 3 and each O shrinking by \(2/3\). Induction then gives \(F(e)\le4^e\sqrt{e!}\): divide the recurrence by this claimed bound and use \(1/(4\sqrt e)+3\sqrt{e/(e-1)}/16+1/(4^e\sqrt{e!})<1\) for \(e\ge2\). This counts recursive entrances, not bit operations inside an odd run. It makes the parameter dependence explicit without asserting that a sufficient budget is bounded by any fixed function smaller than what an actual orbit needs.
+
+### Extension to forty-nine even departures
+
+The same exact recurrence, partitioning only the independent original landing sites across local CPU threads, rules out cap **49**: 23,083,331,119 recursive entrances, no smaller visitor before clock 165. The 128-bit implementation and its per-site witness verification are unchanged; parallel workers only return exact per-site counts and results, which are summed and ordered deterministically. This certifies all lower budgets by inclusion, irrespective of where a lower-budget witness would have appeared in the traversal. The reference even satisfies \(2^{470}<n_*^9<2^{480}\), so \(\lfloor0.9\log_2 n_*\rfloor=47\); the early-merger budget with this numerical fraction is absent throughout its entire pre-descent path, despite its actual descent. This comparison is only about the finite reference, not its unbounded lifts.
+
+The first-hit trit replay at 49 gives \(B=84\), with the same largest contraction and positive affine gap. Thus the cap-49 exclusion holds on the progression \(n_*+2^{165}3^{84}t\), \(t\ge0\). Exact arithmetic:
+```sh
+g++ -std=c++17 -O3 -pthread scripts/merger_927_fresh_parallel.cpp -o /tmp/merger_927_fresh_parallel
+/tmp/merger_927_fresh_parallel 49 49 7 | cmp - results/merger-927-fresh-budget-49.jsonl
+python3 scripts/merger_927_fresh_budget_lift.py 49
+```

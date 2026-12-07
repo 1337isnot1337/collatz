@@ -138,7 +138,7 @@ A [minimum-even transfer lemma](../research/bounded-merger-obstruction.md#from-a
 
 [Early sublog-budget mergers](../research/bounded-merger-obstruction.md#early-sublog-budget-mergers-suffice-without-a-landing-height-bound) transfer coefficient safety at large starts without a landing-height hypothesis; a pointwise supply of these witnesses remains open.
 
-The [opposite 927 phase](../research/bounded-merger-obstruction.md#the-protected-927-path-excludes-forty-six-incoming-evens) excludes 46 incoming evens at every pre-descent clock. Fresh-branch compression and a first-hit trit bound give a sharper lift certificate.
+The [opposite 927 phase](../research/bounded-merger-obstruction.md#the-protected-927-path-excludes-forty-six-incoming-evens) excludes 49 incoming evens at every pre-descent clock. Fresh-branch compression and a first-hit trit bound give a sharper lift certificate.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
