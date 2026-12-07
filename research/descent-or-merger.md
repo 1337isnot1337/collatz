@@ -1763,6 +1763,31 @@ At $t=302$, the previously constructed cost 142 is minimal. Here $r=100$, $e=105
 Run `python3 scripts/phase1_fifth_nonzero_census.py | cmp - results/phase1-fifth-nonzero-census.json` for the decoder, every retained signed hit, the finite first-hit paths, and the exact 303-step comparison at clock 302. The unresolved case is the full set of clocks for the absorbing target and their physical minima, plus the short-clock nonzero tails not yet compared. Neither these infinite parameter families nor their exact finite cutoff give a global orbit-specific merger implication for every positive $n$.
 
 
+
+### Negative exponents pay at absorbing-target clocks 107 and 110
+
+**Proved (Collatz dot 2).** In the same phase-1 shell with $S\equiv-7\bmod3^{18}$, take the actual fifth-letter suffix $EEEEO$ at $t=107$ or $110$, with $N\ge100(t+16)$. The exact minimum even cost of a smaller-start merger at $T^{t+5}(x_2)$ is $N-202$ or $N-201$, respectively. Incoming odd count is unrestricted. These two cases use a nonzero physical terminal with a *negative* difference exponent, unlike the zero-label route at clock 302.
+
+The signed seed $-9-3^{-21}$ first hits 0 at step 37 with 15 even departures. Its qualifying inverse prefix has $c=-1$ at $r=35$, and $c=0$ at $r=36$: in both cases $r=e_0+c-\ell$. In fact the only signed-zero-target tag in each cell is $(a,\ell)=(-9,-21)$. At $t=3r+2$, check the finite interval $-r-1\le\ell\le2r+3$ forced by $0\le q\le3r+3$. The following signed rational replay checks every candidate (it prints the tuples $t,a,\ell,c$; exactly the two stated tuples occur):
+    
+    from fractions import Fraction
+    for t in (107, 110):
+        r = (t-2)//3
+        for ell in range(-r-1, 2*r+4):
+            for a in (0, -4, -6, -9):
+                x, q = a-Fraction(3)**ell, 0
+                for _ in range(t+1):
+                    if x.numerator % 2:
+                        x = (x+1)/2
+                    else:
+                        x, q = 3*x/2, q+1
+                for c in (-1, 0):
+                    if x == 0 and q == 2*r+3+c-ell:
+                        print(t, a, ell, c)
+
+Clearance therefore uses $e-1+\ell=r-17$ evens and leaves the physical root $3^{-21}w-9$. The tail $GG(FGG)^{N-220}$ is legal: its odd count $2N-438$ is below the available $2N-20$ trits. It ends at shifted source $4(9/8)^{220}8^Nz/3^{23}-4<S$. With $f\le N-221$ further evens, $q\le2f+2$ prevents trit exhaustion, and the same reflected-cycle estimate gives shifted height at least $4(9/8)^{221}8^Nz/3^{23}-4>S$. The strict comparisons are $4\cdot9^{220}<8^{221}3^{23}$ and $4\cdot9^{221}>8^{222}3^{23}$. The two inherited roots stay protected; all other terminal paths are excluded as in the long-lock classification. Adding clearance proves the claimed costs. This leaves the set of absorbing-target clocks unsettled; checking finitely many negative exponents cannot itself rule out arbitrarily late first zero hits.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
