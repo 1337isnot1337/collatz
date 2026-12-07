@@ -578,3 +578,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Two-even near-return arrivals](research/descent-or-merger.md#a-second-incoming-halving-adds-an-exact-share-of-near-returns) give a larger exact length density and a finite census for any fixed even budget.
 
 [Growing incoming-even budget](research/descent-or-merger.md#a-logarithmically-growing-incoming-budget-leaves-a-near-return-gap) leaves a positive lower density of near-return lengths protected at the bottom and, on a separate subset, throughout the next odd rise.
+
+[Tuned first falls](research/descent-or-merger.md#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) block an arbitrary prescribed incoming-even budget for any odd second-fall length, by controlling the earlier fall.

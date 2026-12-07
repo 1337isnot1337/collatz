@@ -2838,6 +2838,28 @@ provided $a+s+1\ge L$. This condition fails for at most $O(\log N)$ lengths beca
 The budget is $\gamma\log_3 b-O(\log\log b)$, with its leading coefficient obtained by using almost an entire residue period across the first $N$ lengths. It is not an uncapped obstruction on any one actual start. The first remaining arithmetic gap is protection for a budget above this logarithmic scale, where ternary cylinders are finer than the interval of tested lengths, or a construction reaching an earlier or later site from a smaller positive integer despite these gaps.
 
 
+
+## Tuning the first fall protects every prescribed odd second fall
+
+**Collatz dot 2, 2026-12-07.** Use the same positive shortcut and canonical starts as in the preceding section. Fix any $s\ge2$, any odd $b\ge1$, and any integer incoming-even budget $e\ge0$. Unlike the preceding count, vary the first fall length $k$. There are infinitely many $k$ for which the two-fall near-return word can be realized in both canonical exponent classes and, on every sufficiently large such $k$ and every compatible canonical realization, there is no positive $m<n$ reaching the bottom $x$ or either of its first two odd successors with at most $e$ even departures. If $b\equiv5\bmod6$, a third odd successor can be included. In particular one may prescribe $e$ as any finite function of the chosen odd $b$ when the earlier fall is free to grow. This does not improve a bound with the *earlier* fall fixed.
+
+**Finite reference paths.** If $b\equiv1,3\bmod6$, take $r=19$, whose first two odd successors are 29 and 44. The forward images of all $m<19$ stay in the closed set $\{1,\dots,18\}\cup\{20,23,26,35,40,53,80\}$, disjoint from $19,29,44$. If $b\equiv5\bmod6$, take $r=7$, whose first three odd successors are 11, 17 and 26. The forward images of all $m<7$ stay in the closed set $\{1,\dots,6,8\}$. Closure in each case follows by applying $T$ to the listed labels. Consequently, at the reference site after $j$ of these odds, no legal inverse prefix has relative slope $A^j\lambda<1$, where $A=3/2$ and $\lambda$ is the incoming inverse slope. Indeed such a prefix applied to its shifted reference label $A^j(r+1)$ yields a positive integral endpoint at most $\lambda A^j(r+1)<r+1$, since all shifted inverse offsets are nonpositive. This would be a path from a smaller positive integer into the reference set of sites.
+
+**Arrange enough shared digits.** Choose $L=\lfloor e/\log_2 A\rfloor+2$. With $H=s+k+1$, $F_s=3^s-2^{s+1}$, and $a$ the least initial rise giving $h_b>1$ for this $k$, the actual bottom satisfies
+$$
+x\equiv (2^H+3F_s)2^{-(H+1+b)}\pmod{3^L}
+$$
+once $a+s+1\ge L$. To obtain $x\equiv r\bmod3^L$, write $D=(2^{b+1}r-1)/3$. This is a ternary unit: modulo 9 the product $2^{b+1}r$ is 4, 7 or 7 on $b\equiv1,3,5\bmod6$, respectively. Also $3\nmid F_s$. The condition is precisely
+$$
+2^H\equiv F_sD^{-1}\pmod{3^{L-1}}.
+$$
+Powers of 2 exhaust the units, so this fixes one progression of $k$ of period $2\cdot3^{L-2}$. Along that progression, the rounding phase of $h_b$ is uniform when $k$ varies with $b$ fixed: its unrounded argument has irrational increment equal to the period times $\log_A 2$. In particular infinitely many $k$ have $5/4<h_b<3/2$, and $a$ tends to infinity. We prescribe two or three successive odds at $x$ as appropriate; this is a finite additional binary refinement of each canonical class.
+
+**Upgrade the reference obstruction.** The shifted actual and reference labels after $j$ odd departures differ by a multiple of $3^{L+j}$ in the ternary integers. Hence reverse prefixes with up to $j+L$ odd inverses are legal at the actual site only if they are legal at the reference site. If an inverse path with even budget $e$ had at least $j+L$ odd inverses, its prefix reaching that count would have relative slope at most $2^e A^{-L}<1$, contrary to the reference obstruction. All prefixes of any remaining path therefore have relative slope at least one. As in the preceding section, the shifted terminal value is at least $X-e$, for $X=x+1$. Since $X>(5/4)(n+1)$ and $n$ grows at least as a constant times $2^a$, this is above $n+1$ for all sufficiently large admissible $k$, independently of the compatible exponent $B$. The original trajectory remains at or above $n$ through the displayed sites. This is exclusion of a finite window and a prescribed budget, not disproof of Collatz.
+
+This construction complements [the finite-precision slope-minimum obstruction](#inverse-slope-minima-are-not-controlled-by-finite-ternary-precision), which varies a free target. Here the target lies on the specified positive orbit and the earlier fall length provides the needed ternary control. It leaves open whether one can obtain this protection when both fall lengths must stay comparable, or force an arrival at an actual later site instead of choosing the falls.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
