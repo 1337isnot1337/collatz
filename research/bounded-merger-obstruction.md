@@ -723,3 +723,31 @@ python3 scripts/merger_927_second_shadow.py | cmp - results/merger-927-second-sh
 ```
 
 The replay checks the first reference stage and the actual $D=418,t=1$ endpoint, then follows each finite anchor to 1 (rejecting any unresolved trace at 20,000 steps), recording its odd count. The valuation identity and affine comparison supply all larger exponents; they are not inferred by sampling giant starts.
+
+#### Actual digits of the three continuations
+
+For the sparse 927 lift, use $h\ge1718$, $s=h+2$, and $r=1$ for even $h$ or $r=2$ for odd $h$. Write
+$$U_h=3^{\lceil s/2\rceil+203}A_h,\qquad A_h=(3^{2^h}-1)/2^{h+2}.$$
+The three actual remaining starts are $r+3^dU_h$ for $d=0,20,22$. This checkpoint compares those incoming continuations with one another. Even when two of them meet, it does **not** show that either reaches the original orbit before its first descent.
+
+**Exact support, without replacing the cofactor by a random integer.** For any $m\ge3$, the recurrence for $A_h$ shows that $A_h\bmod2^m$ is constant once $h\ge m-1$, and $A_h\equiv5\bmod8$ for $h\ge2$. Put $h=2j+\epsilon$ with $\epsilon=r-1$. The exponent in $U_h$ is $j+204+\epsilon$. The order of 3 modulo $2^m$ is $2^{m-2}$: the earlier squaring calculation gives $v_2(3^{2^i}-1)=i+2$ for $i\ge1$, and odd powers already fail to be one modulo eight. The powers therefore exhaust the residues congruent to 1 or 3 modulo eight. Multiplication by the fixed odd cofactor gives exactly the residues 5 and 7 modulo eight, each once in a complete $j$ period. This same support holds for $z=3^{20}U_h$, which describes the upper pair $(r+z,r+9z)$.
+
+For comparisons through any fixed clock bound $B$, a large $U_h$ cannot give a coincidence of two distinct affine slopes. In unshifted coordinates the numerator difference, after clearing the larger $2^b$ denominator, is an integer coefficient times $U_h$ plus a constant of magnitude at most $(r+1)3^B$. Indeed any word of length $b\le B$ has nonnegative intercept numerator at most $3^b-2^b$, bounded by taking all odd branches, and the common initial constant is $r$. Thus if $U_h>(r+1)3^B$ unequal slopes cannot meet. Equal slopes force the same clock by unique factorization, and force the lower-exponent arm to have exactly the exponent gap in additional odd departures.
+
+**Exact early upper-pair selector.** Through clock 16 the only possible meeting among the three is between the upper two. Comparing their forced equal-clock words on the entire residue support gives **772 of 16,384** even-$h$ classes and **222 of 16,384** odd-$h$ classes (period $2^{15}$ in $h$ for each parity's classes). This is an exact finite count on the actual exponent sequence for $h\ge1718$, not a statistical approximation. Earliest examples are:
+- $h\equiv154\bmod256$: at $r=1$, $z\equiv199\bmod512$, the representative pair $(200,1792)$ meets at 11 at clock nine, with odd counts 3 and 1.
+- $h\equiv65\bmod1024$: at $r=2$, $z\equiv695\bmod2048$, the representative pair $(697,6257)$ meets at 83 at clock eleven, with odd counts 5 and 3.
+
+The matching slopes lift these identities to the actual starts; the replay checks all 16 binary bits for every class and stops at the first counted equality.
+
+**A later floor for the lowest arm.** In shifted coordinates $Y=4x+1$ write $S(w)=\sum_{i<b}2^i/3^{p_i}$ for a length-$b$ word with prefix odd counts $p_i$. For a balanced meeting of $r+U_h$ and $r+3^dU_h$, one must have
+$$S_{\rm high}-3^d S_{\rm low}=(3^d-1)(4r+1).$$
+Their first $\ell=v_2(3^d-1)$ parities agree and their next bits differ. Enumerate these $\ell+1$ bits on the two supported residue classes. For any given remaining odd totals, putting odds as early as possible minimizes $S$ and putting them as late as possible maximizes $S$: swapping adjacent odd-even into even-odd raises only the intervening summand. Using independent maximum on the high arm and minimum on the low arm bounds the left side from above, even if the extrema cannot occur together. The first clocks **not ruled out** are respectively 39 and 41 for $(r,d)=(1,20),(1,22)$, and 40 and 43 for $(2,20),(2,22)$. None of these four numbers is claimed to be attainable. Different clocks within the corresponding square are also impossible by the unequal-slope bound (here $U_h>3\cdot3^{43}$).
+
+**No uniform coalescence deadline for the three paths.** For either phase and every integer $B\ge0$, there are infinitely many actual $h$ for which all three continuations are pairwise disjoint through both clocks $B$. Choose $h$ in the supported residue with $U_h\equiv5\bmod2^{\max(3,B)}$ and sufficiently large that $U_h>(r+1)3^B$. The reference arms are then $r+5\cdot3^d$ for $d=0,20,22$. If the reference for exponent $d$ first reaches 1 at clock $b$ with $p$ odd departures, put $I=2(d+p)-b$. This integer is unchanged at all later visits to 1, which add two shortcut steps and one odd step per lap. A counted equal-clock meeting between two arms would give a later common visit to 1 with equal $d+p$, forcing their values of $I$ to agree. The exact values in increasing $d$ are $(-2,26,66)$ at phase 1 and $(-1,26,66)$ at phase 2, all distinct. The reference computations stop at 1, within 264 steps. So no matching-slope equality is possible at any reference clock; the other slopes are excluded at both clocks up to $B$ on every sufficiently large actual lift. This proves that the reduction from three to one cannot be forced by a uniform prefix length, even on the actual arithmetically constrained supports.
+
+```sh
+python3 scripts/merger_927_third_stage.py | cmp - results/merger-927-third-stage.json
+```
+
+The replay runs the 16-clock census and rational extremal checks, and follows only the specified small reference triples to determine their conserved cycle counts. The remaining problem is to control a later climb to the original pre-descent window or to use a smaller source **outside** this bank. An arbitrarily long failure of bank coalescence is not a nonconverging Collatz orbit.

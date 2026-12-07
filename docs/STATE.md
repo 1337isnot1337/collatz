@@ -76,6 +76,8 @@ The one-halving 927 branch also has a ladder of smaller affine sources. Three su
 
 On a protected 927 progression, none of the fourteen ladder sources can enter the entire pre-descent window within a growing incoming delay, even with unequal clocks. The bound comes from an exact crossing check followed by a long alternating shadow. A second exact shadow reduces fourteen actual continuations to three along a sparse sequence. [Unequal-clock bound](../research/bounded-merger-obstruction.md#unequal-clock-delay-for-all-fourteen-ladder-sources)
 
+For the resulting three-path bank, the actual exponent residues give an exact early selector for the upper pair, and every fixed deadline misses infinitely many starts even when the paths may meet at different clocks. [Actual-digit selector and obstruction](../research/bounded-merger-obstruction.md#actual-digits-of-the-three-continuations)
+
 Changing only the odd cofactor of a ladder seed cannot repair the balanced restart within the uniform before-descent window: every nonzero shift exceeds the largest possible parity-offset correction. [Exact obstruction](../research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
 
 The low-valuation detour bound strengthens to **nine** inverse doublings on the protected ternary class. The exact affine closure includes paths that reach the original-start boundary; a positive parity cylinder realizes nine doublings, and its forced-halving target realizes ten. No incoming clock cap is needed for the lower bound. [Proof, exact replay, and sharp family](../research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)
