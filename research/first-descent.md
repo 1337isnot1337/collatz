@@ -1096,3 +1096,49 @@ $$
 Hence $x_t\to\infty$, so all orbit states are distinct, and $X=O((N+1)^{\max(1,d)}\log(2N))$ by summing $j^{-d}$. In particular $L=O(\log(2N))$ and the selected times number $N/k-O(\log(2N))$. Under (14) the bound on their distinct states is $o(N)$, a contradiction.
 
 No claim is made at or above the threshold, or when merely $o_t-\theta t=O(\log t)$: the proof needs exact block counts from this reference and thus does not reduce critical drift to a pointwise descent. In contrast to the earlier state-machine result, this argument permits the order in every block to be freely and independently chosen.
+
+### Entropy loss in a narrow height interval on one orbit
+
+Let $x_j=T^j(n)$ be an unbounded orbit of a positive integer under the shortcut map. All states are distinct. Set $\theta=\log_3 2$, $h=H_2(\theta)$, and $\lambda=\log(\theta/(1-\theta))>0$. Here $H_2$ is binary entropy in bits, and all other unmarked logarithms are natural.
+
+**Consecutive interval bound.** Suppose $Y\le x_{s+j}\le X$ for $0\le j\le N+L-1$, where $Y\ge1$, $N,L\ge1$ are integers, and $X-Y<2^L$. Write $W=\log(X/Y)$ and $B=(W+L/(3Y))/\log3$. There are absolute constants $c_1,C_1>0$ such that
+$$
+\log N\le hL\log2-c_1\frac{L}{(1+B)^2}
+ + C_1+\frac{\lambda L}{\log3}\left(\frac{W}{N}+\frac1{3Y}\right).
+\tag{15}
+$$
+The word-count argument uses an auxiliary Bernoulli measure, not a stochastic hypothesis on the orbit.
+
+Indeed let $o_j$ be the number of odd departures before time $j$. For any subsegment $[i,j)$ inside the interval the logarithmic identity is
+$$
+(o_j-o_i)-\theta(j-i)
+=\frac{\log(x_j/x_i)-\sum_{i\le v<j,\ x_v\ {\rm odd}}\log(1+1/(3x_v))}{\log 3}.
+$$
+The length-$L$ parity words starting at $s,\ldots,s+N-1$ are distinct: identical words give initial states congruent modulo $2^L$, while the states are distinct in a width less than $2^L$. Each observed word is in the set $E$ whose running count deviation from $\theta$ stays in $[-B,B]$ at all prefix lengths.
+
+Equip all binary words of length $L$ with the independent Bernoulli$(\theta)$ law $P$. For its centered increments, write $\sigma^2=\theta(1-\theta)>0$. A sum $Z$ of $K$ such increments has $\mathbb E Z^2=K\sigma^2$ and $\mathbb E Z^4\le 3(K\sigma^2)^2+K$ by expanding the fourth power. Choose $K=\lceil 8(B+1)^2/\sigma^2\rceil$. Cauchy–Schwarz gives
+$$
+P\{Z^2>\tfrac12K\sigma^2\}
+\ \ge\ \frac{(K\sigma^2)^2}{4\mathbb E Z^4}
+\ \gg 1 .
+$$
+On this event $|Z|>2B$. A word in $E$ cannot have such an increment across any complete $K$-block, since both block endpoints are in $[-B,B]$. Independence of disjoint blocks proves $\log P(E)\le C_1-c_1 L/(B+1)^2$ after choosing constants.
+
+Let $Q$ be uniform on the $N$ observed words. The inequality $D(Q\|P)\ge-\log P(E)$ follows by conditioning $P$ on $E$ and using nonnegativity of relative entropy. For a word with $u$ odd inputs its negative log probability under $P$ is $hL\log2-\lambda(u-\theta L)$. Average the centered counts over consecutive starts by changing summation order:
+$$
+\mathbb E_Q(u-\theta L)=\frac1N\sum_{r=0}^{L-1}(o_{s+N+r}-o_{s+r}-\theta N)
+\ge-\frac{L}{\log3}\left(\frac WN+\frac1{3Y}\right).
+$$
+The estimate uses the displayed identity along the $N$-step interval starting at $s+r$ and $\log(1+1/(3x_v))\le1/(3Y)$. Substitution into $D(Q\|P)=\mathbb E_Q[-\log P]-\log N$ gives (15). In particular the endpoint rate is averaged over the actual consecutive windows; bounding it separately in each window would cost an additional term of order $W$.
+
+**Consequence at nearly minimal polynomial height.** Fix $A\ge0$. On any sequence of integer epochs $[M,2M]$ with maximum height $X_M\le C M^{1/h}(\log(2M))^A$, the logarithm of the ratio of maximum to minimum in the epoch satisfies
+$$
+\log(X_M/Y_M)\gg_{A,C}\sqrt{\log M/\log\log M}
+\qquad(M\to\infty).
+\tag{16}
+$$
+For the proof take $L=\lceil\log_2(X_M+1)\rceil$ and $N=M-L+1$, so the interval $0\le j\le N+L-1$ uses exactly the $M+1$ stated times. Distinctness gives $X_M\ge M+1$, and the height hypothesis gives $L=O(\log M)$. If $Y_M<L$, then $W\ge\log(X_M/L)\gg\log M$ already. Otherwise $L/Y_M\le1$, $W\le \log X_M=O(\log M)$, and $LW/N=o(1)$. Thus (15) implies $c_2 L/(1+W)^2\le h\log X_M-\log N+O(1)=O_{A,C}(\log\log M)$, proving (16). For example, an orbit whose heights were all between $t^{1/h}(\log t)^{-A}$ and $t^{1/h}(\log t)^A$ at all large times would violate (16). This does not bound the maxima of an arbitrary unbounded orbit.
+
+**A separate rigidity implication at the entropy exponent.** Set $M_N=\max_{0\le j<N}x_j$ and assume $M_N=N^{1/h+o(1)}$ along some infinite sequence of $N$. On that sequence the empirical distribution of every fixed-length parity word over starting times $0,\ldots,N-1$ tends to the independent Bernoulli$(\theta)$ law. To prove it take $L=\lceil\log_2(M_N+1)\rceil$ and use the uniform law $Q_N$ on the $N$ distinct length-$L$ words. For every $0\le r<L$, the endpoint $x_{N+r}$ is at most $(M_N+1)(3/2)^{r+1}$ by iterating $T(x)+1\le(3/2)(x+1)$. The sum of reciprocal heights on the orbit is finite by the earlier García–Tal argument. The logarithmic identity from time $r$ to $N+r$ therefore gives $o_{N+r}-o_r-\theta N=O(\log N)$ uniformly for these $r$. In particular $D(Q_N\|P)=hL\log2-\log N+o(1)=o(L)$. Partition the $L$ coordinates into disjoint blocks of any fixed size $d$ and a remainder. The relative entropy to the product law is at least the sum of the relative entropies of the block marginals, by the entropy chain rule. Each block marginal differs in total variation from the empirical length-$d$ law at starts $0,\ldots,N-1$ by at most $L/N$ (a shift of the averaging range). Since the alphabet is finite and the Bernoulli reference has full support, relative entropy is continuous there. Dividing the sum by the number of full blocks shows that the common empirical law has relative entropy tending to zero, so it converges to the Bernoulli law.
+
+Neither of these conclusions proves escape impossible. The unresolved point is whether near-minimal maxima and the necessary spread or pattern law can coexist on **one** positive integer orbit indefinitely, and whether any argument extends beyond near-minimal growth.

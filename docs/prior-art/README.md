@@ -292,3 +292,5 @@ The [smooth critical parity comparison](exceptional-paths.md#exact-mechanical-wo
 The [bounded-memory edit comparison](exceptional-paths.md#bounded-memory-edits-of-critical-parity) distinguishes finite-state recodings of curved critical profiles from exact mechanical words and finite word or residue audits.
 
 The [free block edit comparison](exceptional-paths.md#free-block-edits-at-logarithmic-critical-growth) distinguishes the logarithmic curved reference and arbitrary block permutations from exact mechanical words, finite substitutions, and adjacent-survivor counts.
+
+The [height confinement comparison](exceptional-paths.md#consecutive-height-confinement-versus-interval-compression) separates arbitrary-source interval compression from the extra entropy cost of consecutive narrow-height confinement on one orbit.
