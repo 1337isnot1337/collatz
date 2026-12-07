@@ -568,3 +568,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Split-free second-rebound classification](research/descent-or-merger.md#a-split-free-classifier-for-the-second-rebound-at-fixed-odd-count) gives at most one fresh fall length per odd count and excludes low-grade fresh words on many large pre-descent cylinders.
 
 [Unbounded-grade rebound obstruction](research/descent-or-merger.md#most-fall-lengths-miss-even-unbounded-grade-improved-words-at-the-rebounds) excludes improved equal-offset words at both rebounds for many prescribed fall lengths, with no cap on the visitor word's odd count.
+
+[Short mixed arrivals](research/descent-or-merger.md#short-mixed-arrivals-cover-gaps-of-the-two-rebound-offset-method) reach the second-fall bottom in many cases missed at both equal-offset rebound sites.

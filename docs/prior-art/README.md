@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [mixed arrivals comparison](mergers-and-sieves.md#short-mixed-arrivals-between-the-two-rebounds) separates the induced fall-length census from a ternary measure over climb sources.
+
 The [common-lag shadow comparison](exceptional-paths.md#common-lag-counting-for-small-moving-cycle-phases) separates one-orbit occupation from finite balanced-word cycle constructions.
 
 The [split-free binary selector comparison](mergers-and-sieves.md#one-second-fall-per-fixed-odd-count) separates discovery at variable second-fall length from transport of supplied histories.

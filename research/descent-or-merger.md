@@ -2722,6 +2722,65 @@ Fix any sufficiently large $k$ outside that set, in particular large enough for 
 In particular, for each fixed $s\ge2$, a set of first-fall lengths of lower density at least $1-\beta>0.68$ misses this template at the first rebound. For each sufficiently large such first fall, a set of second-fall lengths of lower density at least $1-\beta$ misses it at both rebounds. These are densities **of lengths**, not densities of integer starts or claims about one infinite orbit. Each pair from those sets can be realized before descent in either canonical exponential class by choosing the initial rise $a$ large enough that $(3/2)^a/2>1$ and $(3/2)^{a+s}>2^{k+b+1}$ and then applying the binary refinement construction. An actual smaller-start path can still have unequal offsets, a different incoming prefix, or a different meeting site. The remaining pointwise implication is unchanged. Since unbounded grades now have provable gaps in this route, the next step is to look for a different offset or an intermediate-site witness in those gaps.
 
 
+
+## Short mixed arrivals cover gaps of the two-rebound offset method
+
+**Collatz dot 2, 2026-12-07.** Use the shortcut map $T$ on positive integers, halving an even input and taking $(3x+1)/2$ at an odd input. Fix integers $s\ge2$ and $k\ge1$. For each sufficiently large integer $b$, choose the smallest positive integer $a$ such that
+$$
+h_b=\frac{3^{14}}{2^{21}}\frac{(3/2)^{a+s}}{2^{k+b}}>1.
+$$
+In either canonical exponent class $B\bmod32\in\{17,25\}$, prescribe $O^aEO^sE^kOE^bO$ from clock 19 of $n=27+4096\cdot3^B$. The binary refinement property gives arbitrarily large compatible $B$. Write $c$ for the unshifted first rebound, $x=c/2^b$ for the next fall bottom, and $X=x+1$. The coefficient from $n$ to $x$ is $h_b$, so $X/(n+1)\to h_b$ along each fixed compatible class as $B\to\infty$. We have $1<h_b<3/2$ by minimality for large $b$; neither threshold equality can hold by unique factorization. The shifted affine intercepts are nonnegative. The earlier first-fall bottom before $c$ has an even larger coefficient than $h_b$, because the intervening factor is $(3/2)/2^b<1$. The first, single-halving bottom after clock 19 also has coefficient above one for large $b$, since $a\to\infty$. With the known clock-19 prefix and monotonicity within the runs, no strict descent occurs through $x$.
+
+**Exactly which $b$ have arrivals with at most one incoming even departure?** All statements about a fixed $b$ below hold for all sufficiently large compatible $B$. The shifted reverse maps are $F(X)=2X-1$, and $G(X)=2X/3$ when $3\mid X$. The first rebound $c$ is the output of an odd step, so $c\equiv2\bmod3$. If $b$ is even, $x\equiv2\bmod3$ and $G$ alone gives a smaller start, since $X/(n+1)<3/2$. This reaches $x$ from a different predecessor: the original path entered via a halving.
+
+For odd $b$, $x\equiv1\bmod3$, so an incoming reverse path cannot start with $G$. With at most one $F$ the only nonempty options are an $F$ followed by at most $q=v_3(2x+1)$ copies of $G$. The smallest candidate other than $x$ is the last one, of shifted size $(2/3)^q(2X-1)$. The classification for fixed $b$ is:
+- If $q\ge3$, the prefix $FG^3$ already works, since its slope $16/27$ times $h_b<3/2$ is less than one.
+- If $q=2$, it works exactly when $h_b<9/8$. The opposite strict inequality eventually rules it out. Equality with $9/8$ is impossible because the power of 3 in $h_b$ is $14+a+s>2$.
+- If $q=1$, $(4X-2)/3>X$ for $X>2$, so no smaller arrival is possible with one even departure.
+
+All the legal reversed shifted labels are integers at least 2, hence give actual positive starts. For any successful inverse word its forward itinerary ends at $x$ and has coefficient larger than $h_b$; all its own prefix coefficients exceed one. It therefore also transfers coefficient safety whenever the original orbit has that property. No offset equality between the two crest words was used.
+
+**Density in the chosen fall lengths.** Let $H=s+k+1$ and $F_s=3^s-2^{s+1}$. The unshifted first rebound satisfies
+$$
+c=\frac{3^{a+s+1}u+2^H+3F_s}{2^{H+1}},
+\qquad T^{19}(n)+1=2^a u,
+$$
+by the crest defect calculation. Thus $c\bmod27$ is a fixed unit $C=(2^H+3F_s)2^{-(H+1)}\bmod27$, independent of the large compatible $B$ and of $a$ once $a+s+1\ge3$. At odd $b$, the condition $q\ge j$ for $j=2,3$ is exactly $2^{b-1}\equiv-C\bmod3^j$. Powers of 2 exhaust the units: 4 has order $3^{j-1}$ by $v_3(4^{3^r}-1)=r+1$, seen by iterated cubing, and the other coset comes from odd powers of 2. Hence each condition gives one odd class modulo $2\cdot3^{j-1}$. Grades $q\ge3$ give density $1/18$, and $q=2$ gives two classes modulo 18, of total density $1/9$.
+
+Along each fixed progression, $\log_{3/2}h_b$ is the positive rounding excess for $\log_{3/2}(2^{21+k+b}/(3^{14}(3/2)^s))$. This is uniformly distributed in $(0,1)$: $\log_{3/2}2$ is irrational by unique factorization, hence all nonconstant Fourier averages of the progression are geometric sums divided by their lengths and tend to zero. The density of successful $b$ is therefore exactly
+$$
+\rho=\frac12+\frac1{18}+\frac19\frac{\log(9/8)}{\log(3/2)}
+=0.587832\ldots
+$$
+for this landing and incoming-even budget. This is a density of lengths with eventual success as $B\to\infty$ on each length, not a uniform exponent cutoff.
+
+Now restrict to any sufficiently large $k$ with no improved equal-offset word at the first rebound, as furnished by the preceding section. At most $\beta=1/(2\log_2 3)$ in upper density of second falls admit any improved equal-offset word at the second rebound. Subtracting this from $\rho$ shows that a set of second falls of lower density at least $\rho-\beta=0.272367\ldots$ misses the equal-offset method at **both** rebounds and has an actual smaller visitor at the intervening bottom $x$. This intersection uses no independence assumption.
+
+**An explicit odd-fall case.** Take $(s,k,b,a)=(2,6,19,39)$. The two zero defects are $515$ and $2^{29}+1545$. The minimum-defect bound leaves grades $4,5$ for an improvement at the first rebound and grades $5$ through $18$ at the second. None works. At the bottom $x\equiv13\bmod27$ because $c\equiv26\bmod27$, so $q\ge3$. The smaller start $m=(16x-19)/27$ reaches $x$ in four steps: $OOOE$. Here $h_b=3^{55}/2^{87}$, strictly between $9/8$ and $3/2$, so two odds after the one even in reverse would not have sufficed.
+
+For exact replay, run the following with python3 on stdin. It peels at most $q$ binary positions per candidate at the two indicated clocks and checks the first inadmissible grade against the strictly increasing minimum defect. It is a certificate for this case only.
+
+~~~python
+def valid(D, J, q):
+    R, last = D + 3**q, -1
+    for j in range(q-1, -1, -1):
+        if R <= 0:
+            return False
+        t = (R & -R).bit_length()-1
+        if not last < t <= J:
+            return False
+        last, R = t, R - 3**j * 2**t
+    return R == 0
+for D, J, q0, q1 in ((515,9,4,5), (2**29+1545,29,5,18)):
+    print([q for q in range(q0,q1+1) if valid(D,J,q)],
+          3**(q1+1)-2**(q1+2) > D)
+print((515*pow(2,-29,27)) % 27, 9*2**87 < 8*3**55,
+      2*3**55 < 3*2**87)
+~~~
+
+The outputs are two empty lists with true grade cutoffs, and then $13$, True, True. This does not force near-return height on a fixed unresolved orbit. The next arithmetic question is what a second incoming even departure adds in the odd-fall classes excluded by the exact one-even classification.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
