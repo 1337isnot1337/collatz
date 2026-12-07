@@ -120,6 +120,8 @@ A ladder of smaller sources improves finite coverage after the 927 restart; an e
 
 A parity-offset bound rules out repairing the fixed-window restart by changing only the smaller seed's odd cofactor. [Proof and limits](research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
 
+For a protected low-valuation prefix, the exact detour lower bound is nine inverse doublings, with a positive parity cylinder attaining it. [Sharp closure and boundary proof](research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)
+
 ## Repository layout
 
 | Path | Contents |
