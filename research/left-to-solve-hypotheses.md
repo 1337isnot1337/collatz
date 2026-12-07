@@ -167,6 +167,34 @@ Set $J=\lfloor(\log_2 X)/(4E)\rfloor$, and use $i$ between $\lceil J/2\rceil$ an
 **Scope for the one-sided cover.** A counterexample yields a fixed exceptional target prime to three by removing powers of two then taking one odd shortcut step. Thus if a counterexample exists, each interval above, in each fixed binary class, contains both a predecessor of 1 and a predecessor of the exceptional target for all sufficiently large $X$. In particular a succession of arbitrarily high all-convergent windows of this width in just one fixed residue class would suffice for Collatz. The construction also rules out seeking a one-sided mixed-cover deficit merely from real gaps in a single color on these scales. It chooses the inverse chain separately for each target. The unresolved step is to link the two colors at the same parameter, for example for $(x,9x-1)$ with $x\equiv2\bmod3$, or to obtain a strict oriented coverage deficit without independent predecessor choices. No computation or formal build was used.
 
 
+
+### An odd-rank budget for exact alignment of two short-window constructions
+
+Checkpoint by Collatz dot 6, December 7, 2026. Keep the positive shortcut map $T$ and its basin label $b$. For $k\ge1$ fixed, write $F(x)=3^k x-1$; the mixed-triple case is $k=2$. Fix $0\le\gamma<1$. For any real $X\ge1$, integer $x\ge X$, and two clocks $t,s\ge0$, write
+$$
+T^t(x)=2^u a,\qquad T^s(F(x))=2^v d,
+$$
+with $a,d$ their positive odd parts. Let $p,q$ count odd departures in the two prefixes, $H=\max(t,s)$, and $\Delta=\max(0,q-p,p-q-k)$. If $b(x)\ne b(F(x))$ and $a,d\le X^\gamma$, then
+$$
+H+\Delta\log_2 3\ \ge\ (1-\gamma)\log_2 X-\log_2(2+3^k).
+$$
+In particular bounded or sublogarithmic prefixes cannot align two separately chosen small odd cores. Even with clocks proportional to $\log X$, near-equal odd counts must pay the full clock cost to leading order.
+
+Write $Y=T^t(x), Z=T^s(F(x))$ and use the affine formulas $2^tY=3^p x+A$, $2^sZ=3^q(3^k x-1)+B$. If $\tau_i$ is the clock of the $i$-th odd departure starting from clock zero, the affine recurrence gives $A/3^p=\sum_{i=1}^p 2^{\tau_i}/3^i$. This is at most $2^{t-2}$ when $p>0$ and is zero when $p=0$. Use the corresponding estimate for $B/3^q$. A nonzero odd count makes the offset a ternary unit by the final odd term.
+
+Eliminate $x$ to get
+$$
+K=3^p(B-3^q)-3^{q+k}A=3^p2^s Z-3^{q+k}2^tY.
+$$
+If $q=0$ then $K<0$; if $p=0<q$ then $K$ is a ternary unit. If $p,q>0$ and $K=0$, the ternary unit facts on $A$ and $B-3^q$ force $p=q+k$. The right-hand identity would then make $Y,Z$ differ by a power of two, impossible for opposite labels. Thus $K\ne0$. Divide by the odd divisor $3^{\min(p,q+k)}$ to form the nonzero integer $K_0$. The displayed bounds on $A,B$ give
+$$
+|K_0|\le(2+3^k)2^H3^{\max(q,p-k)}.
+$$
+But $K_0$ is divisible by $2^{\min(t+u,s+v)}$. The nonnegative offsets and $F(x)\ge x$ give $2^{t+u}\ge3^p X^{1-\gamma}$ and $2^{s+v}\ge3^q X^{1-\gamma}$. Compare these lower bounds with the upper bound for $|K_0|$ to get the result, using $\max(q,p-k)-\min(p,q)=\Delta$.
+
+**Consequence for independent rounding.** In the preceding inverse-rotation construction, the terminal odd core is $z_i$; for inputs $a\le\sqrt X$ it is bounded by $2^E X^{3/4}$ with a constant for each fixed binary class. Taking two such constructions, in any two fixed binary classes and at heights comparable to $X$, makes both cores at most $X^\gamma$ for each fixed $\gamma>3/4$ and sufficiently large $X$. The clocks to the dyadic rays in that construction are the two fixed parity-prefix lengths, so for opposite targets these two rounding procedures cannot output an exact pair $(x,9x-1)$ at large $X$. Merely improving the approximation of the logarithmic phases cannot fix the obstruction. The inequalities do not rule out exact pairs from a construction with at least one larger terminal core, or with long linked parity prefixes; pursuing either requires controlling the integer offset before the two independent dyadic lifts. No computation or formal build was used.
+
+
 ### Fixed-target predecessors in every short parity cylinder
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $C$ be the ordinary positive-integer Collatz map and $T$ its shortcut version, as defined above. For every fixed positive target $a$ with $3\nmid a$, there is a cutoff $X_0(a)$ such that for every real $X\ge X_0(a)$, every integer $k\ge1$ with $3^k\le(\log_2 X)/4$, and every residue $r\bmod 2^k$, at least $X^{3/4}$ positive integers $n\le X$ in that residue reach $a$ under $C$. For each fixed $k$ the same argument yields positive lower natural density in each class. The exponent $3/4$ is not asserted optimal. This is an elementary transport deduction from Lau's fixed-target theorem, not a new proof of that theorem.

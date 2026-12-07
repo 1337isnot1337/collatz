@@ -88,6 +88,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Short predecessor windows](inverse-orbits-and-sufficient-sets.md#short-real-windows-from-inverse-logarithmic-rotation) compare fixed-residue routing, octave counts, and the two-logarithm bound.
 
+[Simultaneous small odd cores](inverse-orbits-and-sufficient-sets.md#clock-cost-of-simultaneous-small-odd-cores) compare affine word cells, pure tripling replacement, and common-clock ancestor counts.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

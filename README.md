@@ -174,6 +174,8 @@ Either orientation of actual mixed triples, by itself, must cover almost every r
 
 An inverse logarithmic rotation places a predecessor of any unit target up to $\sqrt X$ in every fixed binary class within $O(X(\log X)^{-1/14})$ of $X$. This locates each color separately, not jointly. [Construction and gap](research/left-to-solve-hypotheses.md#constructive-short-window-predecessors-in-every-fixed-binary-class)
 
+For an exact opposite-label pair $(x,9x-1)$, two polynomially smaller odd cores require a logarithmic budget in the larger clock and the odd-count gap. Independent short-window rounding cannot produce that pair. [Determinant bound and scope](research/left-to-solve-hypotheses.md#an-odd-rank-budget-for-exact-alignment-of-two-short-window-constructions)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
