@@ -176,6 +176,8 @@ In the two-odd reflected entrance, the split gives an explicit exponential savin
 
 On actual short intervals of fall exponents, large terminal jumps from a common cut window split into small groups spaced proportionally to the jump size. The estimate does not yet sum over varying cuts. [Short-interval gap proof](research/descent-or-merger.md#large-terminal-jumps-at-a-common-cut-are-spaced-in-short-intervals)
 
+If two terminal centers give equality and their decoded prefixes leave small enough remainders at a common ternary scale, the equality transports to an earlier opening. Their fall exponents are then within $E-1$, with $E$ the reflected even budget. [Prefix transport](research/descent-or-merger.md#a-decoded-prefix-splits-terminal-equality-groups)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
