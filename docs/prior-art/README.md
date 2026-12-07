@@ -394,3 +394,5 @@ The [zero-drift comparison](exceptional-paths.md#the-zero-drift-boundary-of-the-
 The [marked jump comparison](exceptional-paths.md#quantile-restrictions-on-retained-marked-jumps) identifies the standard quantile optimization and the separate orbit-specific domination premise.
 
 The [induced minima comparison](exceptional-paths.md#induced-law-at-consecutive-future-minima) separates the stationary tower theorem from the physical empirical retention and zero-drift long-interval conclusions.
+
+The [long-clock height comparison](exceptional-paths.md#finite-height-above-the-future-minimum-on-long-clocks) distinguishes stationary cocycle restrictions from the long-interval sampling step on one hypothetical orbit.
