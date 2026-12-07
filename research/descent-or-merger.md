@@ -4677,3 +4677,45 @@ For all $x,y\in[0,1]$, $d(x,y)\ge t+\phi(y)-\phi(x)$. Here are the cases.
 Summing the inequalities over consecutive selected exponents telescopes the $\phi$ terms. For $N$ representatives meeting the length window after padding, their extent is at most $K/2+O(Q)$ and at least $(N-1)(\lambda t Q-O(a+G_0+E+1))-O(Q)$. The exclusion intervals per representative have length at most $1.005\gamma Q+M$, giving the stated fraction. If $Q$ is between fixed positive sublinear powers of $K$, the same estimate applies after the near-return phase and periodic filters by the [uniform rotation-grid count](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters): the cover has $O(1+K/Q)$ component intervals. The small positive margin is for one narrow band only. Many medium runs or bridges of length comparable with $Q$ are not handled, and no fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## Capping the grade potential widens the all-split band
+
+Use the positive shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Work in the zero-free dyadic fall shadows $1-2^{-u}$ for integers $1\le u\le K$ with $F(U)=2U-1$ and legal odd inverse $G(U)=2U/3$. Retain the hypotheses of the [all-split covering](#a-grade-potential-covers-all-short-bridge-two-run-splits-in-one-narrow-band), except allow a final grade $q\in[Q,RQ]$ for fixed $R$. In particular the prefix before the early run, the bridge in odd grade, and the even budget together are $o(Q)$. Write $\alpha=1/\log_2 3$. Define
+$$
+ A_*=\frac{1-\alpha/3}{2},\quad B_*=\frac{2}{3(1+\alpha)},\quad
+ t=\frac{A_*+B_*+1/3}{3},\quad c=t-\frac13,\quad p=\frac{A_*-t}{c}.
+$$
+Then $t>0.3789$, $0<p<1$, and the fraction of lengths left uncovered by this class is at least
+$$
+ 1-\frac{R(1-\alpha)}{t}-o(1)
+$$
+whenever $R<t/(1-\alpha)$. For example, at $R=1.02$ it exceeds $0.006-o(1)$. The claim concerns a single arbitrary grade band and all split locations in it. For polynomial sublinear $Q$ it also holds among the periodically filtered near-return phase lengths by the same interval-grid count.
+
+To prove this, keep the normalized directed separation
+$$
+ d(x,y)=
+ \begin{cases}
+ \max(x,1-y,y-\alpha x), & x\le y,\\
+ \max(y,1-x,x-y), & x\ge y ,
+ \end{cases}
+$$
+for split fractions $x,y\in[0,1]$. Use
+$$
+ \phi(z)=-p\min(c,(t-z)_+)+(1-p)\min(c,(z-(1-t))_+).
+$$
+Then $d(x,y)\ge t+\phi(y)-\phi(x)$. The improvement is that for a decreasing transition $x\ge y$, the three entries of the maximum sum to one, so $d\ge1/3$. If $d<t$, the potential drop need only cover
+$$
+ t-d\le\min\{c,\ t-y,\ x-(1-t)\}.
+$$
+Here $y<t$ and $x>1-t$, and the stated minimum is at most the weighted sum of the two capped deficits, which is exactly the potential drop. When $d\ge t$ a decreasing transition is automatic from monotonicity.
+
+For increasing transitions, use the low, middle and high intervals separated at $t$ and $1-t$. If both endpoints are low or both high, $d\ge1-t>t+c$; if both are middle, $d\ge t$ and the potential is constant. Low to middle uses $d\ge(1-\alpha x)/2$. This dominates $t+p\min(c,t-x)$ at $x=0,1/3,t$, and hence everywhere in the low interval by piecewise affinity. Indeed equality holds at $1/3$ by definition of $p$, the bound at zero follows by monotonicity, and the bound at $t$ uses $(2+\alpha)t<1$. Middle to high uses $d\ge y/(1+\alpha)$; the same check at $y=1-t,2/3,1$ follows from the same strict inequality and from $t+(1-p)c=B_*$. Finally low to high gives
+$$
+ d\ge 1-(1+\alpha)t+(y-(1-t))+\alpha(t-x).
+$$
+It dominates the required expression because $(2+\alpha)t<1$, $1\ge1-p$, and $\alpha>p$. The inequalities on these constants, and the numerical lower fraction above, follow already from $0.63092<\alpha<0.63094$. Telescoping over the same greedy representatives as before gives the stated cover estimate.
+
+**Ceiling of the directed-gap comparison.** No real potential $\psi$ on $[0,1]$ can satisfy $d(x,y)\ge s+\psi(y)-\psi(x)$ for every pair if $s>s_0=1/(2+\alpha)$. Indeed $d(s_0,1-s_0)=d(1-s_0,s_0)=s_0$, since $s_0>1/3$; sum the two required inequalities. Thus an argument using this directed lower bound alone to certify an average gap cannot justify a band ratio at or above $s_0/(1-\alpha)<1.030$. This is a two-cycle of the bound on split grades, not an exhibited cycle of legal shadows or of positive Collatz integers. Widening substantially requires extra arithmetic excluding or strengthening transitions near that split pair, or a different bound on the union of lengths. Three substantial runs and fixed-start first descent also remain open.
+
+*Prepared by Collatz dot 1.*
