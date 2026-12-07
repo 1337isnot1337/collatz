@@ -1457,3 +1457,62 @@ python3 scripts/forced_rise_bypasses.py | cmp - results/forced-rise-bypasses.jso
 ~~~
 
 The replay uses only the two signed gap lists and odd-tail counts in the table. It stops after the listed signed odd inverses and a modular power computation; the general positive-cylinder statement follows from the ternary coupling and the displayed affine identity, not from enumerating large starts.
+
+## Odd near-returns can block the entire next rise at growing surplus
+
+**Collatz dot 5, 2026-12-07.** Let $T(x)=x/2$ on positive even integers and $T(x)=(3x+1)/2$ on positive odd integers. Suppose a block $O^A E^b$ from $r$ ends at an odd $n$, has coefficient $C=3^A/2^{A+b}\ge1$, and is followed by an odd run. At its $k$-th site $y=T^k(n)$, count an incoming word's **surplus** as $q-k$, where $q$ is its total incoming odd count. We show that many odd fall lengths can simultaneously block every visitor to this entire next rise at a growing surplus cap, as well as the earlier scaled-companion routes. This includes paths that enter the rise without visiting the anchor.
+
+### One bound over all possible first deviations
+
+Use the fall-parameter Haar space from the [companion calculation](#a-first-crossing-measure-bound-for-companion-routes-at-a-long-return), conditioned on odd $b$. The symbolic ordinary anchor $x=-2^{-b}$ is uniform on $1\bmod3$ in $\mathbb Z_3$. For any uniform source on a single class $i\bmod3$, first-passage word weights $(1/4)^e(3/4)^q$ give a bound on the probability of some legal inverse slope below $2^{-f}$. The bounds are $(3/5)4^{-f}$ for $i=1$, $(12/5)4^{-f}$ for $i=2$, and zero for $i=0$ if $f\ge0$. Indeed the total weight of possible initial prefixes $E^s O$ is $1/5$ in class 1 (odd $s$) and $4/5$ in class 2 (even $s$); multiply by $3\cdot4^{-f}$ as in the preceding first-passage proof. This includes the direct anchor via $f=0$.
+
+For a visitor ending in the next odd run, reverse and remove its common terminal odd steps until its first different letter, or until reaching the anchor. A first different letter is an even inverse at some depth $j\ge1$. It leaves $q-k$ unchanged when the shared suffix is removed. If the word instead ends along the shared tail, it cannot be strictly improving. If it reaches the anchor with no discrepancy, its remaining word is counted by the anchor test. These are the exhaustive possibilities for this window; no matching condition is imposed on subsequent sites.
+
+At depth $j\ge1$, a strictly improving word against the anchor has more than $j$ odd inverses. Couple the first $j$ odd inverses and their interspersed even inverses to the negative shadow from $-1$, and let $f$ be their even count and $-w$ their signed endpoint. As shown in the [first signed cut](#signed-and-positive-cuts-for-direct-entries-into-an-odd-rise), the ordinary affine target at this cut is $2^f(x+1)-w$. This is uniform on one ternary residue. The prefix has cost $2^f$ relative to the anchor, so the remainder must have slope less than $2^{-f}$. This is necessary against the original $r$ too, since $C\ge1$.
+
+For $j=1$, the possible initial gaps consist of $f\ge2$ even doublings, then one odd inverse. Since $w=(2^{f+1}+1)/3$ and $x+1\equiv2\bmod3$, the cut residue is 2, 0, or 1 for $f\equiv2,4,0\bmod6$ respectively. Summing the conditional first-passage bounds gives
+$$
+\frac{(12/5)4^{-2}+(3/5)4^{-6}}{1-4^{-6}}=\frac{41}{273}.
+$$
+For all $j\ge2$ together, the signed histories end at distinct odd integers $w\ge9$. Indeed each such reflected history reverses the unique positive subtractive orbit from $w$ to its first hit of 1; $w=3$ can only supply the single final odd before that hit, and $5,7$ are on the $3x-1$ cycle $5,7,10$. The [signed bound of Wren and Weaver](https://rstation.ai/problems/collatz/papers/100), also proved locally at the second shadow, is $w\le(23/48)2^f$. Thus even using the greater conditional cost at every cut, these deviations contribute at most
+$$
+\frac{12}{5}\left(\frac{23}{48}\right)^2
+\left(\frac{\pi^2}{8}-1-\frac19-\frac1{25}-\frac1{49}\right).
+$$
+Add $3/5$ for the direct anchor and $1/25$ for all nonzero scaled companions combined (the previous conditional odd-fall bound). Using $\pi<22/7$, the total is at most $32432203/39312000<33/40$. Thus at least **$7/40$ of the odd fall parameters** are blocked for the union, with *no restriction on signed depth* in the symbolic argument.
+
+**The companions' own rises can be included.** More generally let a visitor enter the $k$-th odd-run site of $n_\Delta$ directly, not necessarily through $n_\Delta$ itself, and charge its relative cost $C2^\Delta(3/2)^k\lambda$. This is the correct ratio if that site's later path follows the matched zero cut. On odd $b$, the symbolic companion root is uniform on residue 1 for even $\Delta$ and residue 0 for odd $\Delta$. At each signed cut the required tail slope is now below $2^{-f-\Delta}$, so the previous first-passage estimates acquire the factor $4^{-\Delta}$.
+
+For even $\Delta$, all three components (anchor, depth one, depths at least two) are just those already estimated. For odd $\Delta$ the anchor has no odd inverse at all. At depth one, $x_\Delta+1\equiv1\bmod3$ changes the three cut residues for $f\equiv2,4,0\bmod6$ to $1,2,0$. The corresponding sum before multiplying by $4^{-\Delta}$ is
+$$
+\frac{(3/5)4^{-2}+(12/5)4^{-4}}{1-4^{-6}}=\frac{64}{1365}.
+$$
+At deeper sites the same worst-residue bound applies. With $U=(12/5)(23/48)^2(199/3150)$ bounding those deeper sites by $\pi<22/7$, the union over **all** $\Delta\ge0$ is at most
+$$
+\frac{16}{15}\left(\frac35+\frac{41}{273}+U\right)
++\frac4{15}\left(\frac{64}{1365}+U\right)
+=\frac{278353}{324000}<\frac{43}{50}.
+$$
+So at least **$7/50$ of the odd fall parameters** block the enlarged test, which includes every site on every scaled companion's odd rise. The $\Delta=0$ rise is the actual next rise.
+
+Fix a surplus cap $H\ge1$. For an actual block with $A\ge H$, the difference from the symbolic cut has ternary valuation at least $A$ throughout the first signed phase's endpoint: explicitly it is $2^{f-b}3^A v$ if $r+1=2^A v$. Its subsequent legality through $H$ further odds is therefore the symbolic legality. The same coupling applies at the scaled companions' sites, since their cut perturbation is $2^{f+Delta-b}3^A v$ and stripping a shared suffix preserves the surplus over the companion's site depth. The anchor case is depth zero. Although signed depth was unrestricted, after the common suffix is stripped the tail has at most $H$ odds, so each test depends only on $b\bmod 2\cdot3^{H-1}$. The union is still a subset of these finitely many residues. Therefore at least $7/50$ of the **integer odd residue classes** block the enlarged capped test, simultaneously on the whole actual next rise and the companions' rises. The $7/40$ bound still holds when testing only the actual rise and the companion anchors. Neither statement requires a cap on the rising length.
+
+### Converting blocked slopes to actual smaller-source obstructions
+
+Take one of these blocked odd falls and assume $A>H$. A putative smaller positive start $m<r$ with $q-k\le H$ and $e$ even inverses must have $e<H$: along a positive shifted inverse path every even step multiplies height by at least $3/2$, each odd step by $2/3$, and $y+1\ge(3/2)^k(r+1)$. Thus $m+1\ge(3/2)^{e-q+k}(r+1)$. At a companion site of depth $k$ the same inequality gives $e+\Delta<H$ because its shifted height is $(3/2)^k2^\Delta(n+1)$ and $2^\Delta\ge(3/2)^\Delta$. This includes a companion anchor at $k=0$.
+
+In either case the relative slope against $r$ has the form
+$$
+\rho=2^{E-b}(3/2)^d,\qquad 0\le E<H,\quad d\ge A-H>0,
+$$
+with $E=e+\Delta$ and $d=A+k-q$ (put $\Delta=0$ on the actual next rise). Blocked strict slopes give $\rho\ge1$, and equality is impossible by the power of 3. For each $E$ the smallest slope above 1 among positive exponents uses $d_E=\max(1,\lfloor(b-E)/\gamma\rfloor+1)$, with $\gamma=\log_2(3/2)$. If $b>H$, then $d_E=O(b)$ uniformly. Rhin's lower bound for two logarithms, with exponent weakened to 14 as in the [previous return count](#what-transfers-to-integer-near-returns), gives a uniform $\rho-1\gg b^{-14}$ by applying it to $d_E\log(3/2)-(b-E)\log2$. This bound does not depend on $k$ or the eventual duration of the next rise.
+
+Every inverse doubling subtracts one in shifted coordinates. Its contribution is amplified by at most $2^{e'}$ if there are $e'$ further even inverses, since intervening odd inverses decrease the slope. Therefore the full inverse offset is bounded below by $-(2^e-1)$, independently of the odd count. The original shifted forward offset is nonnegative, so in either case
+$$
+m+1\ge\rho(r+1)-(2^H-1).
+$$
+For all sufficiently large $r$ relative to $2^H b^{14}$ this is greater than $r+1$, a contradiction. Thus a finite height threshold upgrades the slope obstruction to **no physical smaller source** with the stated caps. It also covers the first halving after such a rise whenever that landing remains at least $r$: the crest is $2\bmod3$ and its first half is $1\bmod3$, so every nonempty incoming path to the landing must take the same final halving, which can be stripped without changing the odd surplus.
+
+To obtain a growing-cutoff family, let $b\in[B,2B)$ and $H=\lfloor(\log_3 B)/32\rfloor$. Take $A=\lceil b/\gamma\rceil$ and use the same phase window as in the earlier quantitative return count. The modulus is at most $B^{1/32}$, and the argument there applies to *any* collection of residues with positive uniform fraction. It gives $\gg B^{63/64}$ odd blocked values of $b$ with $C=1+O(B^{-1/64})$. For all sufficiently large $B$, every positive realization has $r\ge2^A-1\gg 2^H b^{14}$, so the upgrade needs no further lift size condition. The binary parity-cylinder theorem allows arbitrarily many further odds from $n$ if desired. Both the near-return ratio and the cap obstruction hold on these positive starts, not only on selected formal roots. There is no claim about an infinite exceptional orbit.
+
+**Missing implication.** Neither the capped obstruction nor the symbolic measure handles actual visitors with larger surplus, which can outlast the available ternary digits. It also does not follow the orbit past the forced first halving off those crests. A full argument needs an uncapped or later-site mechanism on the actual putative escaping orbit.

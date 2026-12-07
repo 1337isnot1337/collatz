@@ -36,6 +36,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Direct rise entries](mergers-and-sieves.md#direct-entries-into-a-rise-and-two-successive-shadows) credits the prior signed shadow and distinguishes the positive second cut and constructive bypass.
 
+[Odd falls and the whole next rise](mergers-and-sieves.md#odd-fall-parameters-and-the-whole-following-rise) compares the capped physical obstruction with the earlier pure-climb measure and explicit passing falls.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.

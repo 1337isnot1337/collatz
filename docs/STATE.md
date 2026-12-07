@@ -266,6 +266,8 @@ A direct even entry into a sufficiently deep odd rise requires growing even cost
 
 Two odd fall classes force a direct bypass into the next rise with a fixed 15 or 20 incoming odds and no separate ternary cofactor selection. Both miss the three-even landing selectors, and each admits arbitrarily high close returns. [Forced fall classes](../research/descent-or-merger.md#two-odd-fall-classes-force-the-direct-bypass-without-a-ternary-choice)
 
+Conversely, at least $7/50$ of odd fall residues block the capped strict-slope test across the entire next rise and every scaled companion rise. A two-log slope gap upgrades the obstruction to actual smaller starts on close-return families with a growing odd-surplus cutoff. [Whole-rise obstruction and scope](../research/descent-or-merger.md#odd-near-returns-can-block-the-entire-next-rise-at-growing-surplus)
+
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
 
 Three explicit fall-length classes give small-budget mergers at near-return landings, including odd lengths congruent to 3 modulo 54. An exact two-even obstruction covers the other stated odd length classes. [Arithmetic criteria and scope](../research/descent-or-merger.md#exact-shallow-inverse-paths-at-a-near-return-landing)

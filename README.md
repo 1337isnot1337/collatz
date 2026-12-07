@@ -38,6 +38,8 @@ A different mixed path can enter the second rise directly after any preceding fa
 
 Two specified odd fall classes even force a fixed-word direct bypass without an extra ternary condition on the start. It is not known whether an escaping orbit must hit a qualifying fall. [Forced bypasses](research/descent-or-merger.md#two-odd-fall-classes-force-the-direct-bypass-without-a-ternary-choice)
 
+A complementary obstruction covers the entire next rise and all scaled companion rises. It excludes actual smaller visitors on close returns under a growing odd-surplus cap, not unrestricted visitors. [Whole-rise bound](research/descent-or-merger.md#odd-near-returns-can-block-the-entire-next-rise-at-growing-surplus)
+
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.
