@@ -228,6 +228,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Centered shell discrepancy and reciprocal rotation sums](inverse-orbits-and-sufficient-sets.md#centered-shell-discrepancy-and-reciprocal-rotation-sums) records the Fourier input and shell-centered criterion.
 
+[Haar detail and predictable disagreement clocks](inverse-orbits-and-sufficient-sets.md#haar-detail-and-predictable-disagreement-clocks) records the exact energy balance and signed criterion.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

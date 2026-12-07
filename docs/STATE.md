@@ -344,6 +344,8 @@ The exact odd rule conserves signed jump counts across boundary clusters. With b
 
 Both discrepancy bounds now use each shell’s own mean. The Fourier upper bound and the exception-conditional lower bound remain far apart. [Two-sided shell bounds and local proportions](../research/left-to-solve-hypotheses.md#shell-centered-bounds-and-local-proportions-from-rotation-visits)
 
+The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

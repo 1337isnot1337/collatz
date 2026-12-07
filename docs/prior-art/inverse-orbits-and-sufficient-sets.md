@@ -318,3 +318,7 @@ The [pinned Left to Solve H3 reduction](https://github.com/lefttosolve2/open-mat
 ### Centered shell discrepancy and reciprocal rotation sums
 
 [Bondareva–Luchin–Salikhov, Theorem 1](https://www.mathnet.ru/eng/cheb619) give the linear-form exponent, used here with constant term zero. [Borda, Theorem 4](https://arxiv.org/html/2305.07394) and [Beresnevich–Haynes–Velani](https://arxiv.org/abs/1511.06862) treat reciprocal rotation sums; the argument rederives the needed upper estimate. Fixed-target shell transport, not an assumed rate for natural-density convergence, supplies the positive proportions for the lower bound. [Proof and gap](../../research/left-to-solve-hypotheses.md#shell-centered-bounds-and-local-proportions-from-rotation-visits).
+
+### Haar detail and predictable disagreement clocks
+
+[Research Station 212](https://rstation.ai/problems/collatz/papers/212/v1) relates dyadic sibling disagreement to density, while [Leen](https://doi.org/10.5281/zenodo.23268751) controls balanced nonfusion. Neither assumes a random walk for fixed-depth basin labels. The independence here comes from sampling the next bit at predictable disagreement opportunities; [Erdős, (0.4)](https://www.renyi.hu/~p_erdos/1942-04.pdf) records the classical iterated-logarithm law used after that time change. [Exact identity and scope](../../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities).

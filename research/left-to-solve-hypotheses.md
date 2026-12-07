@@ -274,6 +274,26 @@ $$\left|\frac{|J\cap\{g_s=c\}|}{\ell}-\int \mathbf1_{\{g_s=c\}}\right|
 \le(q-1)e_s+\frac C{q\ell}\quad(q\ell>C).$$
 For all shells this gives the same local mixing threshold $\ell\gg s^{-1/(2\rho)}$ as the Fourier bound after division by length. Its advantage is at specific denominators: along any scale sequence with $q/\sqrt{s}\to0$ and $q\ell\to\infty$, the relative error tends to zero directly. For example, let $q$ range over convergents and $s=\lceil q^2 L(q)\rceil$ with $L(q)\to\infty$ slowly; arcs larger than $1/q$ by an unbounded factor are mixed up to the shell mean. This is still a near-macroscopic scale in the original integer variable, far above the sub-stretched-exponential absolute windows. Substantially stronger use of the exact odd equation is needed to close the two-sided gap.
 
+### Exact Haar energy reinjection and a random walk at disagreement opportunities
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut $T(2n)=n$, $T(2n+1)=3n+2$, and basin label $b(n)$ for arrival at 1. For $x$ uniform on $I=[1,2)$ let $\mathcal F_j$ be the dyadic filtration of the first $j$ fractional bits, $n_j=\lfloor2^j x\rfloor$, $f_j=b(n_j)$, $h_j=b(3n_j+2)$, and $a_j=h_j-f_j$, an $\mathcal F_j$-measurable signed indicator. Call $a_j\ne0$ a disagreement opportunity, and write $Q_N=\sum_{j<N}|a_j|$ and $S_N=\sum_{j<N}a_j$.
+
+**Exact one-step energy balance.** With $\psi_{j+1}=+1$ on each parent cell's left half and $-1$ on the right half, the two exact shortcut rules give
+$$f_{j+1}=(f_j+h_j)/2+\psi_{j+1}(f_j-h_j)/2.$$
+The first term is the conditional expectation onto $\mathcal F_j$; the second has zero conditional mean, so they are orthogonal in $L^2$. If $D_j=\int_I|f_j-h_j|$, the new Haar detail has squared $L^2$ norm $D_j/4$. The loss from averaging the two coarse inputs is exactly the same number:
+$$\frac{\|f_j\|_2^2+\|h_j\|_2^2}{2}
+       -\|(f_j+h_j)/2\|_2^2=D_j/4.$$
+Thus an argument that retains only the averaging contraction discards an exactly compensating term.
+
+**Infinite opportunities under an exception, without assuming a density limit.** Under a positive exception the fixed-target shell lower bounds give $\eta\le p_s\le1-\eta$ for all large $s$. The shell-centered Fourier bound above implies $\int_A f_s=p_s|A|+o(1)$ for every fixed measurable $A\subset I$: first use bounded absolute discrepancy for each finite union of intervals, then approximate $A$ in measure and use $0\le f_s\le1$. On the set where $f_s$ is eventually a fixed color, the integral of the opposite color instead tends to zero by bounded convergence. This set must have measure zero for both colors. Almost every ray therefore switches infinitely often, and each switch requires an opportunity.
+
+**Opportunity-clock law.** Let $\tau_k$ be the $k$th opportunity index; each $\tau_k$ is a stopping time for $\mathcal F_j$ and is finite almost surely under the exception hypothesis. Conditional on $\mathcal F_{\tau_k}$, the next bit is fair: for each fixed $j$, the event $\{\tau_k=j\}$ lies in $\mathcal F_j$ and its next bit is independent of $\mathcal F_j$. Since the two child labels at an opportunity are opposite, the post-opportunity color $f_{\tau_k+1}$ is fair conditional on the entire past, and the post-opportunity colors form an independent Bernoulli sequence. No other index changes the color. Hence for $k\ge2$ the sign $a_{\tau_k}=1-2f_{\tau_{k-1}+1}$ is an independent symmetric sign. The first sign contributes at most one. The classical simple random-walk law of the iterated logarithm (see [Erdős, equation (0.4)](https://www.renyi.hu/~p_erdos/1942-04.pdf)) now gives, almost everywhere,
+$$\limsup_{N\to\infty}\frac{S_N}{\sqrt{2Q_N\log\log Q_N}}=1,\qquad
+\liminf_{N\to\infty}\frac{S_N}{\sqrt{2Q_N\log\log Q_N}}=-1,$$
+with the ratio considered after $Q_N$ is large enough. Passing from the opportunity index to $N$ loses no subsequence because the unbounded count $Q_N$ advances by one. This is independence **at opportunity indices**, not at deterministic depths. The balanced nonfusion estimate still gives only $\int_I Q_N=O(\sqrt N)$; it does not localize the random clock from below.
+
+In particular, an upper bound $S_N=o(\sqrt{Q_N\log\log Q_N})$ on any positive-measure set of rays with infinitely many opportunities would contradict a positive exception. This is a signed criterion at a different clock from the unsigned harmonic bound. The exact odd rule must do more than transfer energy into new Haar detail: the next unresolved implication is a deterministic signed cancellation estimate at the opportunity-clock scale, or a different exact mechanism that prevents infinite opportunities.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in
