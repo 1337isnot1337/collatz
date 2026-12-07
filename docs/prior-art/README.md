@@ -344,3 +344,5 @@ The [clock-word comparison](exceptional-paths.md#rational-catalan-multiplicity-a
 The [three-departure signed-cycle comparison](mergers-and-sieves.md#a-periodic-signed-target-at-the-third-negative-cycle-departure) distinguishes a periodic target in a finite census from earlier paired-cycle sources and fixed-odd-clock minima.
 
 The [canonical offset comparison](exceptional-paths.md#additive-offsets-of-a-canonical-return-word) separates conditioned-walk estimates and finite residue censuses from the count of positive rising landings at one contracting clock.
+
+The [post-agreement cut comparison](mergers-and-sieves.md#removing-signed-loops-before-a-physical-trit-cut) separates finite cofactor eligibility at a moving cut from stationary finite-window policies and matched-depth minima.

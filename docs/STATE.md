@@ -202,6 +202,8 @@ At the forced negative-five break, the [first switched-step classification](../r
 
 A [third departure](../research/descent-or-merger.md#the-third-departure-gives-sharp-mergers-at-clocks-six-and-sixteen) does give smaller starts on two new suffixes: clock 6 with EEO needs exactly 7 incoming evens, and clock 16 with OEE needs exactly 12. Removing eleven-step signed loops reduces the alternate-tag classification to a finite search. Other physical terminal roots remain to be checked.
 
+For residual nonzero cycle tags with exponents 3–8, the [post-agreement cut predicate](../research/descent-or-merger.md#a-finite-cut-predicate-after-the-signed-cycle-loses-agreement) reduces the full remaining inverse cap to a finite normalized residue problem, uniformly in large (N). Removing repeatable signed loops bounds the entrance description; at most 80 odd inverses after the cut suffice. The predicate has not yet been evaluated.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
