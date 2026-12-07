@@ -28,7 +28,7 @@ A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-wit
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.
 
-A [27-lift construction](research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent) proves that the first meeting can stay at clock one while the minimum incoming-even cost before descent grows without bound.
+A [27-lift construction](research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent) proves that the first meeting can stay at clock one while the minimum incoming-even cost before descent grows without bound; an exact inverse-block calculation shortens the witnessing progression.
 
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 

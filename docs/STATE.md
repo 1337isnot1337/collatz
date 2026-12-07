@@ -100,7 +100,7 @@ A one-halving 927 lift that defeats the short balanced ladder has a fresh odd pr
 
 In contrast, a second one-halving cylinder has an exact minimum of ten incoming evens for a smaller visitor anywhere before its first descent at clock 111. [Odd-only obstruction](../research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent)
 
-In the 27 binary cylinder the minimum incoming even count for any pre-descent visitor is unbounded, even on explicit progressions with first meeting at clock one and first descent at clock 59. On the constructed representatives that minimum grows logarithmically with the start. [Unbounded cost construction](../research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent)
+In the 27 binary cylinder the minimum incoming even count for any pre-descent visitor is unbounded, even on explicit progressions with first meeting at clock one and first descent at clock 59. On the constructed representatives that minimum grows logarithmically with the start. An exact eight-odd bridge shortens the ternary refinement. [Unbounded cost construction](../research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent)
 
 ## Binary weight of a least counterexample
 

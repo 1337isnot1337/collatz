@@ -631,3 +631,26 @@ python3 scripts/collatz_27_unbounded_even_budget.py | cmp - results/collatz-27-u
 ```
 
 The replay enumerates just the 27 reference prefix and the 29 finite source orbits to repetition. It also constructs and replays the full two words for budgets 0, 1, 9 and 20 on the least positive representatives. The proof above, not the four examples, supplies arbitrary $E$.
+
+#### Using exact eight-odd bridges to shorten the refinement
+
+The unit bridge above can be shortened uniformly, without a density assumption. For a unit root $r$ modulo $3^{k+1}$, let $C_k(r)$ be the least number of doublings to take exactly $k$ legal odd inverses and finish at a unit. Put $C_0=0$ on units and $C_k=+\infty$ on multiples of three, including for $k=0$. The first odd inverse gives the exact recurrence
+$$
+C_k(r)=\min_{\substack{0\le d\le3k\\2^d r\equiv2\ (3)}}
+\left(d+C_{k-1}\left(\frac{2^{d+1}r-1}{3}\bmod3^k\right)\right).
+$$
+Induction gives the required precision: the odd division drops one ternary digit and doublings do not drop any. The elementary three-doubling rule guarantees a valid path with cost at most $3k$, so no larger initial $d$ can minimize it. Any word counted for a residue is legal at every positive member and reaches a positive unit; conversely every finite minimizer starts with one of the stated $d$.
+
+The exact maxima for $k=1,\ldots,8$ are $3,5,7,8,9,11,12,13$. In particular the eight-odd block takes at most 13 doublings for every unit. This costs 13 in the worst case (for example $r=1654\bmod3^9$) even if the eight-odd word is chosen optimally. This exact small-block check is not a claim about the best asymptotic average; the Markov-window results cited by rStation paper 229 address that different limit.
+
+For the 27 shadow take $q$ to be the least multiple of eight with $q\ge2E+8$, set $B=q-1$, and consume the $q$ available target digits using $q/8$ successive unit bridges. At the end choose the same linear congruence with $L=2q$ rather than $6q$. The relative slope of the resulting clock-one visitor is at most
+$$
+\frac32\left(2^{13}(2/3)^{24}\right)^{q/8}<\frac34,
+$$
+since $2^{38}<3^{24}$. This gives a representative below $27+2^{59}3^{6E+44}$ (use $q\le2E+15$). The visitor costs at most $13q/8$ evens; every pre-descent visitor on the whole progression still costs more than $E$ by the all-window obstruction. The improvement concerns representative sizes and the upper cost only, not a new proof of descent or merger for a prescribed exceptional start.
+
+```sh
+python3 scripts/collatz_27_uniform_inverse_blocks.py | cmp - results/collatz-27-uniform-inverse-blocks.json
+```
+
+This replay scans the full unit residue tables through $3^9$ and reconstructs four explicit positive witnesses. The next issue is pointwise: fitting the final $2q$ odd inverses uses freely chosen new ternary digits. For a given positive start those digits are already fixed, so this construction cannot substitute for a selector based on its actual later orbit.
