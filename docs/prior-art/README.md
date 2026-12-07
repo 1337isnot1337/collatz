@@ -156,6 +156,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Recovery after rejection](inverse-orbits-and-sufficient-sets.md#recovery-after-a-rejected-projected-prefix) gives a uniform family in which the right-only rejection rule fails under extension.
 
+[Odd adjacency recovery dictionary](inverse-orbits-and-sufficient-sets.md#odd-adjacency-after-a-recovered-merger-window) separates a summable family from the new even-index gate.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
