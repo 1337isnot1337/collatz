@@ -34,6 +34,8 @@ The nearly-full denominator bound extends to nonrepeated three-defect windows, b
 
 The quarter-scale cancellation in the four-defect example is optimal among primitive four-defect words. [Sharp bound](research/first-descent.md#sharp-cancellation-bound-for-primitive-four-defect-windows)
 
+At any fixed prime departure count, nonrepeated windows instead retain nearly the full denominator. [Prime-window bound](research/first-descent.md#prime-numbers-of-even-departures-retain-the-full-denominator)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

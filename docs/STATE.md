@@ -48,6 +48,8 @@ With exactly three even departures, the three-clock proxy denominator is nearly 
 
 One quarter is optimal on the logarithmic scale at exactly four even departures: every primitive four-departure window has reduced denominator $\gg_\epsilon 3^{(3/4-\epsilon)B}$ for each $\epsilon>0$, where $B$ counts odd inputs. This does not bound the occurrence of such windows along a single orbit. [Sharp four-defect bound](../research/first-descent.md#sharp-cancellation-bound-for-primitive-four-defect-windows)
 
+For any fixed prime number of even departures, every nonrepeated window has nearly full rational denominator, $\gg_{\ell,\epsilon}3^{(1-\epsilon)B}$. The proof uses the prime cyclotomic relation, not a bound uniform in window size. [Prime-window bound](../research/first-descent.md#prime-numbers-of-even-departures-retain-the-full-denominator)
+
 For genuine successive tail minima of an escaping orbit, a two-log bound and disjoint block budgets give a power saving in the count of excursions confined below a fixed multiple of their starting height. Mismatch bands pay a stronger cost from the correction alone. Close endpoints do not imply such confinement for a finite segment, even with a logarithmically long rising continuation after the return. [Clock bounds and excursion control](../research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 ## A smaller-start merger as an induction witness
