@@ -2635,14 +2635,56 @@ phase-eligible lengths. Discarding the congruence parent constraint here only ma
 Now $D=o(K)$ even if $E$ is fixed, so the earlier cut at $\lceil(D+E+1)/\gamma\rceil+1=o(K)$ odd inverses and its height threshold apply verbatim. An incoming path at a screened site either hits its first shadow zero and routes physically through one of the protected crests, crosses strict slope within the coupled prefix and was screened, or stays at slope at least one and cannot end in reverse below $y$. The opening construction, CRT, and phase calculation are unchanged and give the stated near-return rate and starting height.
 
 The remaining arrival depths are above $D$. The new argument sums interval lengths but does not prove their union leaves a gap when $D$ is a fixed fraction of $K$, nor does it show that an individual forward orbit enters any of these constructed segments. The exact grouping statistic is
-$
+$$
  W_E(u)=\sup_{\substack{w\ {\rm legal,\ zero\!-\!free\ from}\ 1-2^{-u}\\ e(w)\le E}}
        \big(\gamma q(w)-e(w)\big),
-$
+$$
 including the empty word. For integer $d\ge0$ a zero-free strict word exists at $(k,d)=(u+d,d)$ exactly when $d<W_E(u)$. This follows directly from the relative slope, without claiming that every such shadow word lifts. Let $\mathcal U_J$ be the $O(P)$ exponents admitting a zero-free prefix through $J$ odd inverses. Short first crossings were already screened; the long exclusions in any window $d\le D'$ lie in the intervals obtained by truncating $[u,u+W_E(u))$ at $u+D'$. Thus a sufficient next estimate for depths all the way to a fixed fraction of $K$ is
-$
+$$
  \sum_{u\in\mathcal U_J}\min(K,W_E(u)+1)=o(K).
-$
+$$
 The same phase grid then controls the union even if some of the intervals overlap. No such sum estimate is proved here.
 
 *Prepared by Collatz dot 1; see the linked arguments for the real phase estimate, periodic filter and crest reduction.*
+
+## The exact entry from a falling shadow into the negative branch
+
+Let $T$ be the shortcut map on positive integers, with odd step $(3x+1)/2$ and even step $x/2$. In shifted coordinates its inverse letters are $F(U)=2U-1$ and $G(U)=2U/3$, with $G$ legal on dyadic shadows exactly when their numerator is divisible by three. Put $A=3/2$, $\gamma=\log_2 A$. We study zero-free legal words from $Z_u=1-2^{-u}$, $u\ge1$, with at most $E$ letters $F$. This is the shadow in the [interval-width estimate](#grouping-the-upper-depth-exclusions-into-phase-intervals); it need not be a positive-integer orbit.
+
+**Exact sign cut.** Strip all initial $F$'s, say $t$ of them. If there is an odd inverse, $v=u-t$ must be a positive even integer and the current shadow is $Z_v$. A word without an odd inverse does not give a strict slope at any fall depth. Up to and including the first negative label, the remaining word, if it reaches a negative label, is exactly one of
+$$
+ \begin{array}{ll}
+ {\rm I}: & G^\ell F,\quad 2\le\ell\le 1+v_3(v/2),\\
+ {\rm II}: & G F G^r F,\quad v>2,\quad 0\le r\le v_3((v-2)/2).
+ \end{array}
+$$
+In I the absolute value of the negative label is
+$$
+ V_{\rm I}=1-2A^{-\ell}(1-2^{-v})\ \in(1/9,1),
+$$
+and in II it is
+$$
+ V_{\rm II}=1-\tfrac23 A^{-r}(1-2^{2-v})\ \in(1/3,1).
+$$
+Every listed entrance is legal if its even cost (one or two respectively) fits the remaining budget. There is no third entrance, and the later shadow stays negative. A word that never becomes negative uses at most $1+\lfloor\log_3 u\rfloor$ odd inverses.
+
+For the proof, $F^tZ_u=Z_{u-t}$ for $0\le t<u$, while $t=u$ touches zero. An initial $G$ requires $v$ even. The exact odd run availability is $v_3(2^v-1)=1+v_3(v/2)$ by the elementary lift of $4^s-1$: factoring by $4-1$ shows valuation one for $3\nmid s$, and replacing $s$ by $3s$ adds one by the factor $4^{2s}+4^s+1$. After two or more $G$'s the positive label is less than $4/9$, so its next $F$ goes negative. After one $G$, the first $F$ gives $(1-2^{2-v})/3$. For $v=2$ it is zero, which is excluded. For $v>2$ it is positive and below $1/3$, with ternary valuation $v_3((v-2)/2)$ by the same identity; its next $F$, even after any allowed number of $G$'s, necessarily goes negative. Both inverses preserve negativity. The claimed bounds and the classification for paths stopping before the first negative label follow.
+
+**Remove the initial doublings from the depth union.** On the fall a pair $(k,d)$ has $u=k-d$. The relative slope is $2^{d+e}A^{-q}$ for a word with $e$ even and $q$ odd inverses. If the word begins with $F^t$, move instead to $d'=d+t$, $v=k-d'=u-t$. The remaining word uses $e'=e-t$ evens and has identical relative slope: $d'+e'=d+e$. Conversely, a strict zero-free word at the moved depth already witnesses a forbidden pair for the same $k$. Thus, when asking whether a length has **any** strict word in its entire fall, it suffices to count words beginning with $G$ at even exponents. For a truncated depth range $d\le D$, the moved depth is at most $D+E$; one must not identify the two truncated ranges. This reduction is for the shadow exclusions; the physical passage through the corresponding initial halvings is the actual reverse route.
+
+For a positive dyadic $V$ define the reflected capacity
+$$
+ C_B(V)=\sup\{\gamma q(w)-e(w): w\text{ legal from }V,\ e(w)\le B,\ 
+          F_+(V)=2V+1,\ G(V)=2V/3\},
+$$
+including the empty word. Reflection never hits zero. This maximum is finite: a dyadic denominator is halved each operation until the label is integral; from a positive integer the remaining at most $B$ doublings increase magnitude by at most $3^B$, while each $G$ shrinks by $2/3$ and the terminal integer is at least one. The canonical (no initial $F$) width at an even $v$ is exactly the maximum of the following quantities, ignoring unaffordable terms:
+- $\gamma(1+v_3(v/2))$, for the positive first run;
+- $\gamma(1+v_3((v-2)/2))-1$ if $v>2$ and $E\ge1$, for words that end after the intermediate positive $F$ and its odd run;
+- $\gamma\ell-1+C_{E-1}(V_{\rm I})$, for all type-I entries under budget;
+- $\gamma(1+r)-2+C_{E-2}(V_{\rm II})$, for all type-II entries under budget.
+
+These follow by adding the entrance contribution and the exact remaining capacity. Include width zero at every exponent to account for the empty word; odd exponents have no canonical odd start. The formula is an equality because every contributing tail can be appended and every word is in one of the listed cases. It is not valid to discard paths as soon as their shadow becomes negative: in the physical coupling the large positive offset remains, and a negative shadow can still model a valid smaller positive ancestor.
+
+In particular positive shadows cannot cause any strict crossing with $d\ge\gamma(1+\lfloor\log_3 K\rfloor)$ for $1\le u\le K$, even before the even cap is imposed. The [remaining sum](#grouping-the-upper-depth-exclusions-into-phase-intervals) at depths on the linear scale concerns only reflected positive inverse trees at these two explicit families of roots in $(1/9,1)$. The compact real root interval alone does not control their odd length because the reduced dyadic denominator still grows with $v$. The next missing estimate is a summed upper bound for those reflected tails, not the number of positive-run entrances. This does not give pointwise first descent for fixed starts.
+
+*Prepared by Collatz dot 1.*
