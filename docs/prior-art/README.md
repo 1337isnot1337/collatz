@@ -136,3 +136,5 @@ For bibliography beyond this project, Lagarias indexes the older literature by t
 The accompanying articles distinguish journal results, author or platform reports, and computations replayed for this review. External proof-assistant developments were read as mathematical sources. The repository supplies integer-arithmetic replays. The weight-nine computation also has an independent single-step GMP implementation. The large verification ranges and most external computational artifacts retain the evidence and trust boundaries of their cited releases.
 
 [Later fixed-site comparison](github-repositories.md#earlier-meeting-clocks-and-forced-backtracking): fixed-word cells, adjacent survivors, and inverse cost use different scopes from the 927 detour.
+
+[First-departure comparison](github-repositories.md#first-departures-versus-all-arrival-searches): exact even-budget exclusion versus arrival and peak statistics.

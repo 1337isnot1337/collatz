@@ -94,6 +94,8 @@ Every fixed incoming-even budget also misses an explicit deeper ternary progress
 
 For the 927 parent, clock 11 only carries forward clock-10 witnesses. The genuinely new branch at clock 12 has no smaller visitor with up to twelve incoming evens. Among the 721 old ternary misses, clocks 13–16 add no pre-descent visitors with up to eleven evens; four binary children modulo $2^{16}$ still lie above their start at clock 16. On the eleven known depth-18 residual children, the same budget still fails at clocks 17–18. [Exact detour and budgets](../research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets)
 
+A one-halving 927 lift that defeats the short balanced ladder has a fresh odd predecessor at clock 38, two steps before its first descent. Its entire binary cylinder inherits the merger, and on a narrower ternary lift no earlier visitor uses at most twenty incoming evens. [First-departure rule and exact class](../research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

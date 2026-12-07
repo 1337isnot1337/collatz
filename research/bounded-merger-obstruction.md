@@ -545,3 +545,33 @@ Restrict to the eleven binary children `12,16,24,26,28,32,42,44,48,56,58` at pre
 ```sh
 python3 scripts/merger_927_clocks13_16.py --clocks17-18 | cmp - results/merger-927-clocks17-18.json
 ```
+
+### A fresh zero-even merger at clock 38
+
+On positive integers let $T(x)=x/2$ for $x$ even and $(3x+1)/2$ for $x$ odd. A smaller-source merger is a witness because $T^a(n)=T^b(m)$ with $1\le m<n$ transfers convergence from $m$ to $n$ in a strong induction. The outstanding implication is still to supply such a witness or strict descent for every residual start, not just a cylinder.
+
+A reverse path to a site before first descent can retrace some true predecessors. Cut this shared suffix until the first inverse branch differing from the original path. If the path ends during retracing, its source was not smaller. Otherwise the cut gives a witness at an earlier original site, with no greater even cost. At a site $y\equiv2\bmod3$ its predecessors are exactly $2y$ and $(2y-1)/3$. If the true predecessor is even, the other root is $(2y-1)/3$. If the true predecessor is odd, the other root is $2y\equiv1\bmod3$, so the next inverse must double to $4y$ before any possible decrease. When $y\not\equiv2\bmod3$, there is no fresh branch. This counts actual departures, not witnesses propagated along a common suffix.
+
+Take $n_0=334431135=927+4096\cdot729\cdot112$, depth-18 child 48. It misses the old ternary selectors, has exact odd-tail length $H=6$ and exactly one even departure immediately after the crest. The three balanced restart-ladder arms fail to meet by 16 restart steps. Nevertheless for every integer $t\ge0$,
+$$
+\begin{aligned}
+ N&=334431135+2^{40}t,\\
+ M&=229079235+8\cdot3^{23}t,\\
+ T^{38}(N)&=T(M)=343618853+4\cdot3^{24}t.
+\end{aligned}
+$$
+For the original use the recorded shortcut word `OOOOOEOOEEEOOOOOOOEOEOOEOEOOOEEOOOEEEEOE` through its first descent. There are 24 odds through clock 38; the last departure into it is even, so the odd predecessor is genuinely distinct. The original word is fixed by the stride $2^{40}$, and $M$ is always odd. The affine equalities follow by checking the base and comparing slopes; $8\cdot3^{23}<2^{40}$ and $229079235<334431135$ give $M<N$. Each nonempty prefix through clock 39 has slope greater than one, and $T^{40}(N)=257714140+3^{25}t<N$. Thus clock 38 precedes the first strict descent at clock 40 on the whole cylinder.
+
+The tail and ladder checks also lift. The stride of $x_0=T^{12}(N)$ has binary valuation 28; that of the crest after the six odd departures has valuation 22, preserving the exact one-halving case. Thus the restart target and all three ladder arms have stride divisible by $2^{20}$ and retain their first 16 restart parity bits. At a balanced clock the arm and the restart target have equal slopes relative to $t$ (the arm has $2k$ extra odds and starts at ternary scale $3^{-2k}$). Any such equality on the cylinder would therefore hold at the base, where the replay checks none. The base arm values are $508490804,56498978,6277664$ and the restart target is $4576417238$.
+
+**Sharp original clock at even cap 20.** On the narrower progression $N=n_0+2^{40}3^{25}t$ with $t\ge0$, no smaller source can arrive at any original clock $0\le a<38$ using at most 20 incoming even departures. At clock 38 one arrives with none. The proof is an exact first-departure census at $n_0$ and a lift, not a bound on incoming clock. Clock zero is excluded because $3\mid N$, so its entire inverse tree is doublings. At each earlier positive clock with a fresh branch, start at the other predecessor, including its forced second doubling when needed. Follow all legal inverse words within the even cap. In shifted height $X=x+1$, inverse odd multiplies by $2/3$ and a doubling is $2X-1$. Consequently each positive inverse word from shifted height $Y$ has $2\le 2^{20}(2/3)^qY$ if it uses $q$ inverse odd steps. This bounds $q$ for every reference root. At a multiple of three the only continuing branch is all doublings, which cannot help after a node already above threshold with slope at least one.
+
+The replay finds no smaller reference source and no relative slope $2^{q+e-a}3^{p-q}<1$ in 190,645 visits, where $p$ is the original odd count and $q,e$ count the inverse word. It records at each site the largest $q+1-p$ over the nodes visited; its maximum is 25. Before every potentially legal odd inverse, including checks that fail at the reference, the lifted site's difference is divisible by three after consuming the previous $q$ powers, since it began with $p+25$ powers. Root decisions and branch decisions are therefore identical by induction. All their relative slopes stay at least one, and an equal-slope branch never improves on its reference height gap. This proves the timed exclusion on the full narrowed progression. Cutting any retraced suffix reduces even cost, so the fresh-departure check is sufficient.
+
+The discovery scan used $n=927+4096\cdot729i$ for $0\le i<20000$, in increasing $i$; it kept the eleven depth-18 residual children, excluded the eight older clock-ten positives and required exact $H\ge6$, a single crest halving and no balanced ladder meeting by restart clock 16. It checked original clocks from $H+15$ through 60 before descent, and fresh inverse words of at most 12 even and 32 odd departures until the first smaller visitor. The first was at $i=112$. Those discovery bounds are not used for the exclusion: the focused replay below follows all positive inverse words within the even cap, with the positivity bound in place of a clock cap.
+
+```sh
+python3 scripts/merger_927_clock38_exact.py | cmp - results/merger-927-clock38-exact.json
+```
+
+The first-detour reduction does not force a site congruent to 2 modulo 3 at a helpful height. A precise next question on the other one-halving, ladder-negative starts is whether before descent a true even step ever lands at some $y\equiv2\pmod3$ with $2y-1<3n$, or whether mixed reverse words are essential on an explicit family.
