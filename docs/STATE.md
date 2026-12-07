@@ -1,5 +1,7 @@
 # Research state
 
+The signed split deficit has the same ternary exponential lower rate as the positive label when the power-of-two exponent is linear in the rise length. This raises the fixed-count incoming even budget by $\log_2(3/2)r$ up to sublinear error. It also constrains concentration of odd steps in any fixed number of initial blocks even if the total block count grows. [Signed deficit bound](../research/descent-or-merger.md#the-signed-deficit-also-needs-full-ternary-exponential-size)
+
 Reverse two-opening elimination reduces the opening-grade penalty from $H$ to $\log_2(3/2)H$ when the common ternary precision and binary-denominator margins hold. The enlarged joint cover admits first switches down to $0.28Q$ and leaves over $0.0036-o(1)$ of filtered lengths uncovered in $[Q,1.08Q]$. [Reverse elimination](../research/descent-or-merger.md#reverse-elimination-widens-the-first-switch-range)
 
 For every fixed number of post-split even inverses, the positive split label has sharp exponential lower rate $3^{(1-o(1))\ell}$; hence the incoming even budget has asymptotic lower ratio $\log_2 3$ to the preceding rise length, uniformly in restart depth. The $p$-adic Subspace Theorem handles all simultaneous remainders without $abc$. A numerical cutoff and a bound for a growing number of even inverses remain open. [Fixed-count Subspace Theorem bound](../research/descent-or-merger.md#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count)

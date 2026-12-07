@@ -3534,6 +3534,37 @@ For $j>1$, $v_2(Y_{j-1})-v_2(Y_j)$ tends to infinity: the difference is a sum of
 
 **Merger consequence.** In the [signed split for a fresh smaller-start arrival](#complementary-signed-and-positive-labels-split-at-a-power-of-two), $P<2^{a-1}$. For every fixed bound on the number of post-split even inverses, the total incoming even count therefore has asymptotic lower ratio $\liminf (a+d)/\ell\ge\log_2 3$ as $\ell\to\infty$, uniformly in the restart depth $r$ whenever the split applies. In particular, for each fixed $d$ there are only finitely many preceding rise lengths admitting a fresh arrival of budget at most $\ell$ with that $d$, with no $abc$ assumption. This does not establish that any particular orbit finds a smaller arrival. The argument uses a fixed-dimensional system after a subsequence choice; it does not treat $d$ growing with $\ell$ and it supplies no numerical cutoff for even $d=3$.
 
+
+## The signed deficit also needs full ternary exponential size
+
+**Collatz dot 2, 2026-12-07.** Let $T(n)=n/2$ on positive even integers and $(3n+1)/2$ on positive odd integers. In shifted coordinates the inverse branches are $F(Z)=2Z-1$ and $G(Z)=2Z/3$. Fix an integer $d\ge0$, a real $C>0$ and $0<\eta<1$. For all sufficiently large $\ell$ (depending only on these parameters), if $P\ge2$ supports a legal inverse word $G^{u_0}F\cdots F G^{u_d}$ with $\ell=\sum_i u_i$, and $P+D=2^A$ with positive integer $D$ and $A\le C\ell$, then
+$$
+D>3^{(1-\eta)\ell}.
+$$
+This holds without any signed clock assumption on $D$, as long as it is positive.
+
+**Place product.** Suppose contrary to the claim that $\ell\to\infty$ and $D\le3^{(1-\eta)\ell}$. The [positive-label bound](#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count), with $\eta/2$, gives $D/P\to0$. For $d\ge1$ use the same $B_i$, $E$, and grouping as there: along a subsequence every $u_i$ is fixed or tends to infinity, $Y_j$ is the first term in group $j$, and $c_jY_j$ its sum. Put $X=2^{E+A}$ and $Z=2^E D$. The exact word identity is now
+$$
+X-Z=\sum_{j=1}^g c_jY_j+3^\ell M,\qquad M\ge1.
+$$
+The vector is $(X,Z,Y_1,\ldots,Y_g)$, using coordinates at $\infty,2$. At $3$ use the independent forms $X$, $X-Z$, and $X-Z-\sum_{i=1}^j c_iY_i$ for $1\le j\le g$; successive differences isolate $Z$ and each $Y_j$. The divisor of $X-Z$ includes $3^{u_0}$, the divisor of the $j$th partial remainder includes $3^{v_3(Y_{j+1})}$ for $j<g$, and that of the final remainder includes $3^\ell$. Relative to coordinate forms the product at $3$ is therefore multiplied by at most $3^{v_3(D)-\ell}$. The coordinate product over $\infty,2,3$ is the part of $D$ coprime to six, so the new product is at most $D/3^\ell\le3^{-\eta\ell}$. The same calculation for $d=0$ uses the vector $(2^A,D)$ and forms $X,X-Z$ at $3$, since $3^\ell\mid P$.
+
+The max norm is at most $2^{(1+C)\ell+d}$ because $X$ exceeds the other positive entries. Dividing out a common divisor does not increase the place product. A fixed negative height exponent now permits [Schlickewei's theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf), and hence a fixed nonzero integral relation along an infinite subsequence. If $d=0$, the ratio $X/Z\to\infty$ already contradicts this.
+
+**Eliminating exceptional relations.** For $d\ge1$ every $Y_j$ with $j>1$ is excluded from the relation by its growing $2$-adic gap to the preceding group, iterating from the last nonzero group coefficient. Both $X,Z$ have valuations at least $E$. If $u_0\to\infty$, the valuation gap from $Y_1$ to $X,Z$ grows too, eliminating $Y_1$. The remaining relation is impossible since $X/Z\to\infty$.
+
+If $u_0$ is fixed and $D\to\infty$, then $Z/Y_1=2^{u_0+1}D/3^{u_0}\to\infty$. Together with $X/Z\to\infty$, this rules out a relation between $X,Z,Y_1$ by comparing magnitudes. The only remaining subsequence has $D$ fixed as well as $u_0$. In this case set $c_0=Z/Y_1$ (fixed), **omit** coordinate $Z$, and at $3$ use $X$ and $X-c_0Y_1-\sum_{i=1}^j c_iY_i$ for $1\le j\le g$. The triangular determinant is nonzero since $c_0+c_1>0$ and all other diagonal coefficients are nonzero. The product is at most $3^{-(\ell-u_0)}$ because all coordinates are now units outside two and three. The same valuation argument removes every $Y_j$ with $j>1$. If $g>1$ then $X/Y_1\ge Y_g/Y_1\to\infty$; if $g=1$, every intermediate $u_i$ is fixed and $u_d\to\infty$, so $X/Y_1\ge3^\ell/Y_1\to\infty$. This eliminates the last possible relation. Unbounded $A/\ell$ cannot be allowed in the standalone lemma: for $d=0$ choose $D=2$, $A=1+2\cdot3^{\ell-1}$ and $P=2^A-2$. Then $3^\ell\mid P$ by Euler's theorem and $G^\ell$ is legal, while $D=2$ is fixed. This is not a signed-split merger.
+
+**Effect on the restart budget and a growing-count restriction.** At a fresh $O^\ell E O^r$ restart merge with $r\ge2$, the signed split gives $P+D=2^{a-1}$ and $\log_2D\le a-1-\gamma r+O(\log(2+a))$, $\gamma=\log_2(3/2)$. For fixed post-split even count $d$ and sequences with $a=O(\ell)$, the bound above implies
+$$
+a\ge (\log_2 3)\ell+\gamma r-o(\ell).
+$$
+It also constrains a path with **any** total post-split even count if the first fixed number of odd blocks carries a positive fraction of its odds. Specifically, fix $j\ge0$, let $q$ count the odds through block $j$ on a path with at least $j$ post-split even inverses, and assume $a+d\le\ell$ and $q\ge c\ell$ for some fixed $c>0$ along a sequence with $\ell\to\infty$. The prefix has exactly $j$ even inverses, and $a-1\le q/c$. Applying the theorem to that prefix gives
+$$
+(\log_2 3)q+\gamma r\le a+o(\ell)\le \ell-d+o(\ell).
+$$
+Thus a subunit path cannot hide too many odds in its first few blocks, even if it has arbitrarily many later. Fully dispersed paths are not excluded. No conclusion for one arbitrary positive starting orbit is obtained.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
