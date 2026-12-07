@@ -16,7 +16,7 @@ Count the forced halving after an odd step as part of the same step. For any $k 
 
 For a hypothetical nonperiodic orbit, the suffix minima of the coefficient are also suffix minima of the height. The thresholds where the two classifications disagree have a power-saving bound in logarithmic height measure. This is a necessary condition, not a proof that an orbit descends. [Tail-minimum comparison](research/first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima)
 
-A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints alone cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
+A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)
 
