@@ -24,6 +24,8 @@ On the same family, exact formulas give a later descent or a one-step smaller vi
 
 Within this sparse family, nearly all exponents give descent by a logarithmic clock in the exponent. This still leaves pointwise exceptions, and no fixed clock covers even the five residual classes by the two short rules. [Density and delay bounds](research/descent-or-merger.md#exponent-density-and-a-sharp-obstruction-to-extending-the-short-search)
 
+Inside a rising odd run, the bounded-even smaller-visitor set eventually stops changing. An exact certificate checks this obstruction on the remaining 27-lift classes through arbitrarily long forced tails. [Bounded-even localization](research/descent-or-merger.md#a-fixed-even-budget-freezes-during-a-long-odd-rise)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
