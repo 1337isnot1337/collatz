@@ -1825,3 +1825,37 @@ python3 scripts/merger_crt_protected_restarts.py 6 3
 python3 scripts/merger_crt_protected_restarts.py 9 5
 ```
 The verified original horizons are 34, 123, and 295. The proof, not these three finite samples, gives every positive \(E,r\). See [prior-art scope](../docs/prior-art/mergers-and-sieves.md#explicit-rays-and-iterated-protected-restarts).
+
+## A shortened final rise protects the second halving too
+
+**Proved (Collatz dot 2).** The explicit restart family can be modified to have \(r\ge1\) full one-halving blocks, followed by a shorter odd rise and **two** halvings, with no smaller source at any of those actual sites within an arbitrary prescribed even budget \(E\ge1\). Take \(K=6E+10\), \(J=E\) and prescribe the shortcut word \((O^K E)^r O^J EE\), with one additional O to certify that the last two-halving fall is exact. Prescribe \(n\equiv0\bmod3^B\), with \(B\) as above. The binary class of this finite word is constructed by lifting one input bit at a time: after a fixed prefix of length \(a\), increasing the start by \(2^a\) increments its current value by an odd integer \(3^p\), so the next parity can always be chosen. Then use the Chinese remainder theorem with \(3^B\) and a positive representative. The prior induction applies to the \(r\) full blocks, and to the final short rise itself. Its first halving is forced in reverse, and all forward states in the stated prefix remain at least \(n\) because the multiplier after two halvings is still \(>1\).
+
+Here is the exact second-halving step. Let \(X\) be the shifted anchor of the last long rise, \(C=A^K X\) its shifted crest, and \(A=3/2\). Its one-halving restart is \((C+1)/2\). After the \(J\) short-rise odds and two halvings, the shifted target is
+\[
+       \frac{A^{K+J}X}{8}+H,\qquad
+       H=\frac{A^J+6}{8}=\frac{3^J+6\cdot2^J}{2^{J+3}}.
+\]
+A smaller visitor must have at least \(q_0=K+J-5\) reverse O's, since with at most \(K+J-6\) the real multiplicative lower bound is \(A^6 X/8>X\ge n+1\). Its first \(q_0\) odd decisions couple to the dyadic shadow \(H\), the difference initially being divisible by \(3^{K+J}\). If the shadow does not hit zero, it clears its exact denominator at \(J+3\) inverse operations and becomes a nonzero integer. Its absolute value at the cut would then be at most \(2\cdot3^E A^{J-K+8}<1\) (use \(H+1\le2 A^J\) and \(K=6E+10,\ J=E\)). This is impossible. Thus there must be a first zero exactly at the denominator-clearing step.
+
+**Exactly two zero-cut words, for every \(J\ge1\).** If the first inverse at \(H\) is F, a second F is forced (the new reduced numerator \(3^J+2^{J+1}\) is prime to 3). The resulting shadow is \(A^J/2\), for which the maximum argument from the restart proof gives exactly \(EO^J\) and \(EEO^{J-1}\) in forward order. If the first inverse is G, its resulting numerator \(3^{J-1}+2^{J+1}\) is prime to 3, including \(J=1\), so F is then forced, leaving \(A^{J-1}/4\).
+
+No formal forward word of length \(h+2\) from zero reaches \(A^h/4\), for any integer \(h\ge0\). The denominator is exact, so its first letter must be E. Let \(p\) be its odd count. In the offset numerator (over \(2^{h+2}\)), the first E contributes \(3^p\), so \(p\le h\). Moving E before O can only increase the final label (the local difference is \(1/4\) before composing the common suffix), so the maximum for fixed \(p\) is less than \(A^p\). This forces \(d=h-p\le3\). After dividing the desired offset numerator \(3^h\) by \(3^p\), the first E contributes 1 and each subsequent E at zero-based index \(t\) contributes \(2^t/3^{t-j}\), where \(j\) is the number of earlier E's. The 2-adic valuation of the remaining normalized offset is exactly the index of the next E, because the powers of two of these terms are distinct. Decoding from \(3^d\) gives:
+
+| \(d\) | Forced E positions | Obstruction |
+| ---: | --- | --- |
+| 0 | 0 | Offset already filled, but another E is required. |
+| 1 | 0, 1 | Offset already filled, but a third E is required. |
+| 2 | 0, 3, 6, 9 | All four E's spent; residual \(4096/729>0\). |
+| 3 | 0, 1, 3, 6, 9 | All five E's spent; residual \(4096/243>0\). |
+
+A position beyond the word length is also impossible. This excludes the G-first case. The only forward zero-cut words are therefore \(EO^JEE\) and \(EEO^{J-1}EE\). Removing them from the physical target exposes respectively the shifted crests \(A^K X\) and \(3A^K X\), both on the two protected rays of the preceding anchor. The original smaller visitor would reach one of those crests with no larger even budget, a contradiction. This avoids assuming any protection for a downward ray.
+
+**Why the usual half-start does not supply a shortcut here.** After a restart by one halving the odd anchor \(w\equiv1\bmod3\). Its usual half-companion \(u=(w-1)/2\) is divisible by three and is above \(n\) in these long-restarter families. Every positive ancestor of \(u\) is an even doubling chain: an odd departure gives \(2\bmod3\), and forward halving of a unit stays a unit. Thus even an unrestricted pullback through that specific half-companion cannot supply a smaller ancestor. The two-cut proof is stronger: it covers all other potential lower-cost entrances to the second halving as well. A third halving or the next new odd departure is not certified here.
+
+Exact arithmetic reproduction:
+```sh
+python3 scripts/merger_crt_protected_second_halving.py 2 2
+python3 scripts/merger_crt_protected_second_halving.py 6 3
+python3 scripts/merger_crt_protected_second_halving.py 9 5
+```
+The checked original horizons are 50, 149, 336. The script verifies the actual parity, coefficient and complete finite-budget fresh search; the proof above is independent of these three examples.

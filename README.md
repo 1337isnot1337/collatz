@@ -332,4 +332,6 @@ The [opposite 927 phase](research/bounded-merger-obstruction.md#the-protected-92
 
 An [explicit CRT family](research/bounded-merger-obstruction.md#explicit-growing-prefixes-with-arbitrarily-many-protected-restarts) protects any prescribed finite number of growing one-halving restarts. The odd-run length and excluded even budget grow together; the infinite periodic parity limit is negative.
 
+A [shortened final rise](research/bounded-merger-obstruction.md#a-shortened-final-rise-protects-the-second-halving-too) preserves the obstruction even across a terminal second halving; exactly two old crests can occur at the signed cut.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
