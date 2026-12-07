@@ -80,6 +80,8 @@ For the resulting three-path bank, the actual exponent residues give an exact ea
 
 A non-ladder source on a different protected 927 lift has sharp one-even cost, first meeting at clock 48 on the residual ternary classes. In contrast, the opposite-phase reference has no pre-descent merger even at incoming cap 24. [One-even witness and stronger exclusion](../research/bounded-merger-obstruction.md#another-one-halving-family-has-sharp-one-even-cost)
 
+A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
+
 Changing only the odd cofactor of a ladder seed cannot repair the balanced restart within the uniform before-descent window: every nonzero shift exceeds the largest possible parity-offset correction. [Exact obstruction](../research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
 
 The low-valuation detour bound strengthens to **nine** inverse doublings on the protected ternary class. The exact affine closure includes paths that reach the original-start boundary; a positive parity cylinder realizes nine doublings, and its forced-halving target realizes ten. No incoming clock cap is needed for the lower bound. [Proof, exact replay, and sharp family](../research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)

@@ -202,3 +202,5 @@ Lean and test suites are deferred until there is an initial written proof or dis
 If you use this review or a certificate, please cite Cinna Davis’s site and the exact repository file or revision you used. Credit the original authors of the relevant theorem, computation, or data. The profiles below provide author context when helpful. [Author site](https://itsdavis.com/) · [Repository](https://github.com/1337isnot1337/collatz) · [Citation metadata](CITATION.cff) · [GitHub](https://github.com/1337isnot1337) · [X](https://x.com/1337isnot1337)
 
 </details>
+
+A [bounded-run inverse search](research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs) rules out all pre-descent visitors with at most five odd runs on the opposite-phase reference, without imposing a step budget.
