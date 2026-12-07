@@ -483,3 +483,5 @@ For a prescribed packet between two reflected odd runs, a long continuation forc
 Among packets with bounded internal odd and even counts, all sufficiently long reflected continuations from a common normalized state share one rational center and one normalized endpoint. [Center separation and quotient](../research/descent-or-merger.md#long-continuations-share-one-rational-center-and-one-normalized-endpoint)
 
 Every positive gain on the projected odd clock is a rational-center cancellation, but a packet with only two reflected even letters can have arbitrarily large internal odd count and effective denominator exponent. [Exact gain and obstruction](../research/descent-or-merger.md#positive-odd-clock-gains-and-an-obstruction-to-charging-packets-to-evens)
+
+Long odd openings after short prefixes force nearby fall exponents to share an exact dyadic value and exhausted odd clock, even with different prefixes. This bounds the union of their translated intervals at one scale. [Local synchronization](../research/descent-or-merger.md#a-long-opening-synchronizes-nearby-fall-exponents)
