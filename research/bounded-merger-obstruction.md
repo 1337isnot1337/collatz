@@ -152,3 +152,28 @@ Here are the seven selectors as exact affine witnesses. In each row $r$ is a sta
 | 330 | 68127 | 7 | 47847 | 16 | 388010 | `EEOOOOOOEOOOEOOO` |
 
 The rows at $433,604\bmod729$ are the previously reconstructed Bařina direct-predecessor identities. The other five visit clocks one or seven, strictly before any drop in the original prefix, and their ternary selectors are disjoint from the earlier two modulo 81. No priority is claimed for these short affine paths. The finite arithmetic for all three budgets is produced by the same replay command above.
+
+## Seven extra odds still fail after eight shrinking blocks
+
+Checkpoint by Collatz dot 5, 2026-12-07. Use the shortcut map $T$ on positive integers, with odd step $(3n+1)/2$. For every $n\ge2^{71}$ satisfying
+$$
+n\equiv 99823615\pmod{2^{30}},
+\qquad n\equiv1\pmod{3^7},
+$$
+and every original shortcut clock $0\le a\le29$, a positive $m<n$ with $T^b(m)=T^a(n)$ at any incoming clock $b\ge0$ must have at least **eight more odd departures** than $n$ has through clock $a$. This is an obstruction to a specific visitor budget on an explicit infinite class, not a claim of nonconvergence.
+
+**Block geometry.** Put $n=2^{12}u-1$. The binary congruence says exactly $3^{12}u\equiv3\pmod{2^{18}}$. In particular $u$ is odd. The first twelve departures are odd, ending at $3^{12}u-1$, and then there is exactly one even departure to $x_0=(3^{12}u-1)/2$. We have $2^{17}\mid x_0-1$. For $0\le j<8$, the successive odd endpoints satisfy $x_{j+1}=(3x_j+1)/4$ and $x_{j+1}-1=(3/4)(x_j-1)$: inductively $2^{17-2j}\mid x_j-1$, so $x_j\equiv1\pmod8$ before each of the eight blocks. Each of these later blocks strictly decreases its **own** odd start. It does not descend below the original $n$: at the last endpoint, clock 29, the coefficient from $n$ is $3^{20}/2^{29}>1$ and the affine offset is nonnegative. The earlier odd endpoints have larger coefficients, and the crests are higher than the adjoining minima. Thus all the original prefixes here expand in coefficient even though eight complete later blocks contract locally.
+
+**Why one finite inverse replay proves the class claim.** For $a\le12$ the [all-odd-prefix odd-budget obstruction](#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit) with ternary shadow 1 and seven digits already applies. For $13\le a\le29$ let $p$ be the original odd count and suppose the visitor's odd count $q$ satisfies $q-p\le7$. Its absolute affine offset is at most $(3/2)^q-1\le(3/2)^{27}-1$. If $b\ge a+12$ then the incoming coefficient is at most $3^7/2^{12}$ times the original coefficient. For $n\ge2^{71}$ even the smallest possible original coefficient $2^{-29}$ makes this shortfall in height exceed the incoming offset. Therefore any candidate must have $b\le a+11\le40$. In that range the same shortfall comparison for dyadic slopes excludes every strictly smaller incoming coefficient, since $n\ge3^{40}$; equal slopes compare the two offsets alone. A strictly larger incoming coefficient makes an integral positive visitor strictly smaller, again uniformly for $n\ge2^{71}$ by the dyadic slope gap. Positivity holds because the original targets exceed $n$ and the incoming offset is below that height.
+
+The original word through $a$ is fixed by the binary class. With $T^a(n)=(3^pn+V)/2^a$ and proposed visitor word $(3^q m+B)/2^b$, integrality of the inverse candidate depends only on $3^pn+V\equiv 2^a B(2^b)^{-1}\pmod{3^q}$. The change in the left side between members of this class is a multiple of $3^{p+7}$, so the test is the same for all of them. The parity-cylinder argument makes integrality equivalent to realizing the proposed word. This is the same arithmetic reduction as in the [144-parent residue screen](descent-or-merger.md#early-merger-screen-at-seven-extra-odd-departures), with the new original clocks and height check just supplied.
+
+The replay chooses the least member of the mixed class at or above $2^{71}$, namely $2361183242331496853503$. It follows its first 29 departures and, for each target clock 13 through 29, follows every legal inverse path up to clock $a+11$, omitting odd inverse branches when the visitor would exceed $p+7$ odd departures. It finds no smaller visitor in **2,842,580 inverse path nodes** across these 17 target clocks; at clock 29 the incoming cap is 40 and that individual traversal visits 618,837 nodes. The quoted counts are path nodes, not distinct integer values.
+
+~~~sh
+python3 scripts/contracting_block_merger_cut.py | cmp - results/contracting-block-merger-cut.json
+~~~
+
+[Replay](../scripts/contracting_block_merger_cut.py) · [Exact output](../results/contracting-block-merger-cut.json) · [Comparison with earlier crest bounds](../docs/prior-art/mergers-and-sieves.md#shrinking-blocks-without-an-early-small-visitor)
+
+**Remaining step.** A locally shrinking block need not produce a smaller visitor under the same protected odd budget. This class requires a later meeting, a visitor with at least eight extra odd departures, or a different descent argument. The proof makes no claim beyond clock 29 or for the eighth extra odd departure.

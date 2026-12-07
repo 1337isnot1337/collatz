@@ -50,6 +50,8 @@ For a hypothetical least coefficient-safe start, every ordinary smaller-start me
 
 An exact capped merger screen over all 144 retained binary parents reduces the coarse count from 169,056 to **159,894** classes modulo $4096\cdot2187$. It allows original clock up to 12 and seven extra incoming odd steps; the affine bound limits the incoming clock to 23. This is a union relative to the coarse baseline, overlapping some previously recorded selectors, not coverage of the survivors. [Congruence proof and replay](../research/descent-or-merger.md#early-merger-screen-at-seven-extra-odd-departures)
 
+One protected mixed class has a large initial rise followed by eight locally shrinking complete blocks, all still above the original start. No smaller visitor by any of its first 29 original clocks can arrive with only seven extra odd departures, even with an initially unrestricted incoming clock. This extends the obstruction to locally contracting blocks, not to the entire orbit. [Exact class and replay](../research/bounded-merger-obstruction.md#seven-extra-odds-still-fail-after-eight-shrinking-blocks)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

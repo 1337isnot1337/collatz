@@ -70,6 +70,8 @@ A finite-state recurrence now counts paired inverse branches through any specifi
 
 A capped early-merger census reduces the coarse screen for the least coefficient-safe start to 159,894 classes modulo $4096\cdot2187$. It is not a uniform merger guarantee. [Exact census and replay](research/descent-or-merger.md#early-merger-screen-at-seven-extra-odd-departures)
 
+A protected mixed class has eight locally shrinking blocks after an initial rise but still admits no smaller visitor through original clock 29 under the seven-extra-odd budget. [Exact obstruction](research/bounded-merger-obstruction.md#seven-extra-odds-still-fail-after-eight-shrinking-blocks)
+
 ## Repository layout
 
 | Path | Contents |
