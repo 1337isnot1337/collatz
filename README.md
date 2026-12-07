@@ -186,6 +186,8 @@ For an exact opposite-label pair $(x,9x-1)$, two polynomially smaller odd cores 
 
 Across all clocks the paired inverse return operator contracts ternary Haar mean by at least $1/64$ per generation. Finite odd budgets transfer to ordinary seed counts; a bound at every fixed integer seed is still open. [Full return operator and scope](research/left-to-solve-hypotheses.md#the-full-return-operator-contracts-in-ternary-mean)
 
+For a Haar-binary affine pair $(x,9x-1)$, the count-gap-two merger has a square-root clock tail. Long first-return branches therefore have ternary mean weight $O(t^{-1/2})$, not a fixed-seed tail bound. [Clock proof and scope](research/left-to-solve-hypotheses.md#square-root-clock-tail-for-the-affine-pair)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)

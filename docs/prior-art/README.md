@@ -106,6 +106,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Full paired return mean](inverse-orbits-and-sufficient-sets.md#ternary-mean-of-the-full-paired-return-operator) compares one-arm inverse laws, cylinder histories, and fixed-shift synchronization.
 
+[Unequal affine slopes](inverse-orbits-and-sufficient-sets.md#the-clock-of-coalescence-from-unequal-affine-slopes) compare all-state qualitative absorption and the quantitative fixed-translation inputs.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
