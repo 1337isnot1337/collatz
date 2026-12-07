@@ -4312,3 +4312,35 @@ $$
 This reaches the earlier $0.55Q$ cutoff without a short-bridge hypothesis or a population bound within the groups. More generally it gives a positive limiting uncovered fraction for fixed $H/Q\to c<1-\gamma R/\lambda$. For $Q$ between fixed positive sublinear powers of $K$ the excluded union has $O(1+K/Q)$ intervals; the [uniform rotation-grid comparison](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) transfers the same fraction to periodically filtered near-return lengths for sufficiently small fixed phase exponent. Neither the cutoff nor the sum over different $Q$ bands can be removed by the cell argument alone: when $\Delta\le w$ the guaranteed buffer vanishes, regardless of the number of exponents in a group. The next question is whether a long run before a late terminal opening supplies a stronger spacing inequality without paying for the two types of cells separately. Fixed-start first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## A late terminal run can be replaced when its earlier opening synchronizes
+
+Use the shortcut map on positive integers, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. For integer fall exponents $1\le u\le K$ use the zero-free shadows $1-2^{-u}$ and inverse letters $F(U)=2U-1$, $G(U)=2U/3$ legal when $3$ divides the numerator. Grade means the number of odd letters $G$. Write $\lambda=\log_2 3$ and $\gamma=\lambda-1$. Fix an integer even cap $E\ge1$, nonnegative integers $a\le H<J<Q$, and $R\ge1$. Consider words stopping in a nonempty odd run at grade $q\in[Q,RQ]$. Use the union of two classes:
+- early: the terminal run has an opening ending in $F$ at grade at most $H$;
+- late: the terminal opening starts after grade $J$, and a distinct earlier run, with an opening ending in $F$ by grade $a$, reaches at least grade $J$.
+
+The strict-slope intervals for this entire union admit the [span-paid covering](#the-uncovered-gap-after-a-shared-opening-does-not-shrink-with-its-span) with
+$$
+ \Delta=\lambda(J-H)-E-1,\quad S=H+E-1,\quad w=\gamma RQ .
+$$
+In particular if $\Delta>w$ the uncovered fraction of $[K/2,K]$ is at least $(\Delta-w)/(\Delta+S)-O((Q+E)/K)$ for fixed $R$. A late opening's own grade need not be bounded away from $Q$.
+
+At an opening with $f$ even letters and grade $h$, write $n=h+f$ and the affine numerator as $2^n U-B$. Its value is $\Lambda=2^u(1-B/2^n)$. On a whole band, selecting a maximum-width word does not directly justify replacement: a shared mark with another word may only be known to continue to that other word's lower final grade. Use the common target $Q$ instead.
+
+**Common-target cover with padding.** Choose at each exponent a qualifying word through grade $Q$ minimizing its even count through that grade, among the early and late classes defined above (now truncate at $Q$). Mark the terminal opening of an early choice and the earlier opening reaching $J$ of a late choice. If two exponents have distance at most $\Delta$, their marks agree by the [grade-overlap estimate](#separation-at-any-odd-grade-and-the-cost-of-gradual-growth), since both marked runs span $[H,J]$. A mixed pair cannot have equal marks: the early mark has $v_3(\Lambda-1)\ge Q$, so on the late word one can instead continue the marked earlier run through grade $Q$. This gives a qualifying early word with strictly fewer evens, contradicting minimality. Apply the same grouping to these selected witnesses. Every group is homogeneous, the common value at 2 fixes $u-h-f$, and its span is at most $S$. Every strict-slope length from the original union, including words that were not selected and run beyond $Q$, lies within $[u,u+w]$ at its exponent. All such exponents are included, because truncating any original word at $Q$ preserves the early or late condition and can only decrease its even cost. Thus the group span and spacing prove the asserted common cover for the original band. The common-target selection, not the maximum-width selection, is what makes the band statement valid.
+
+For example take $H=\lfloor 0.17Q\rfloor$, $J=\lfloor 0.60Q\rfloor$, $a\le H$, $R=11/10$, $E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$. The guaranteed uncovered fraction is
+$$
+ \frac{0.43\lambda-1.1\gamma}{0.43\lambda+0.17}-o(1)>0.04-o(1).
+$$
+For polynomial sublinear $Q$ this transfers to the periodically filtered near-return phase lengths by the same uniform interval count, since the number of groups is $O(1+K/Q)$.
+
+There is also a directional saving for a mixed pair. If its earlier-terminal word is at the smaller exponent, its terminal opening grade is $h_1$, and the other exponent's marked grade is $h_2\le a$, then a distinct pair of marks requires
+$$
+ \lambda J<\max(h_1,h_2)+E+1+\max(\gamma h_1,r+\gamma h_2),
+ \qquad r=u_2-u_1>0.
+$$
+Indeed after dividing by $2^{u_1}$ the difference of the marks is $2^r C_2-C_1$, with $C_i=1-B_i/2^{n_i}$ of magnitude at most $(3/2)^{h_i}$. Clearing denominators by $2^{\max(n_1,n_2)}$ bounds its nonzero integer numerator by the displayed power of two, strictly because the marks end with $F$. That numerator is divisible by $3^J$. This costs less than the symmetric overlap estimate when the larger exponent has the smaller opening grade. It is directional: the gain does not automatically hold for the reversed mixed pair. Opening grades in the middle not covered by the two classes, late words without the long earlier run, and the joint accounting of both mixed orientations remain open. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
