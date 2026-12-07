@@ -4,4 +4,4 @@
 
 ## Verification
 
-<!-- For a proof, identify the step to check, its hypotheses, and any open cases. For a computation, give the inputs, stopping rule, and reproduction command. Include the result of make verify. -->
+<!-- For a proof, identify the step to check, its hypotheses, and any open cases. For a computation, give the inputs, stopping rule, and reproduction command. For a changed generator or output, include the replay command and its result. -->

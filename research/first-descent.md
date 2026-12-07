@@ -29,7 +29,7 @@ A start survives through depth $d$ if each of these iterates is at least $n$. A 
 
 For example, $3\mapsto5\mapsto8\mapsto4\mapsto2$ under $T$. Every $n\equiv3\pmod{16}$ follows these same four parities and has $T^4(n)=(9n+5)/16<n$. The start $27$ survives twelve steps, ending at $137$. The certificate shows that every start congruent to $27$ modulo $4096$ also survives twelve steps.
 
-At $d=12$, exactly **226 of 4096** residue classes survive in full. Every $n\ge2$ in the other **3870** classes has a strict descent by step twelve. There are no partially surviving classes at this depth. The generator computes the coefficient bounds above. A second calculation iterates the ordinary map from the two smallest eligible members of each class. Those two trajectories determine the affine difference $T^j(n)-n$ on the whole class at each step. [Certificate](../results/descent-depth-12.json) · [Generator](../scripts/descent.py) · [Replay tests](../tests/test_descent.py)
+At $d=12$, exactly **226 of 4096** residue classes survive in full. Every $n\ge2$ in the other **3870** classes has a strict descent by step twelve. There are no partially surviving classes at this depth. The generator computes the coefficient bounds above. During review, a second calculation iterated the ordinary map from the two smallest eligible members of each class. Those two trajectories determine the affine difference $T^j(n)-n$ on the whole class at each step, and they agreed with the certificate. [Certificate](../results/descent-depth-12.json) · [Generator](../scripts/descent.py) · [Review check at revision ccfe39f](https://github.com/1337isnot1337/collatz/blob/ccfe39f1f29e0b5e98b44a3a6d2e86708cf9069c/tests/test_descent.py)
 
 ## Open step
 

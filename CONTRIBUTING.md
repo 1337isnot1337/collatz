@@ -2,7 +2,7 @@
 
 The goal is a written proof or disproof of the Collatz conjecture. Contributions can settle a lemma, identify a failed inference, reproduce a certificate, or correct an attribution. The current approach asks whether every integer greater than 1 eventually reaches a smaller value. [Research state](docs/STATE.md) · [First-descent argument](research/first-descent.md) · [Sources](docs/SOURCES.md)
 
-**Lean is banned until there is an initial proof or disproof of the full Collatz conjecture.** This applies to partial lemmas, experiments, and CI.
+**Lean and tests are banned until there is an initial proof or disproof of the full Collatz conjecture.** This applies to partial lemmas, experiments, and CI. Do not add test suites or CI jobs that run them. The replay commands in the notes reproduce each committed output.
 
 ## Mathematical contributions
 
@@ -20,10 +20,10 @@ Use the mathematical issue form for a specific statement or gap. An approach sti
 
 Give the map, inputs or residue classes, stopping rule, and exact command. If a replay differs, report the first differing iterate or certificate entry. For a change to a generator, include its regenerated output and state the mathematical claim the check supports. [Depth-12 certificate](results/descent-depth-12.json) · [Reproduction issue](https://github.com/1337isnot1337/collatz/issues/new?template=reproduction.yml)
 
-Run the Python checks from the repository root and report the result in the pull request or checkpoint.
+If you change a generator or a committed output, regenerate the output from the repository root and compare it byte for byte. Report the command and its result in the pull request or checkpoint.
 
 ```sh
-make verify
+python3 scripts/merger_sieve.py | cmp - results/merger-depth-12.json
 ```
 
 ## Landing a contribution

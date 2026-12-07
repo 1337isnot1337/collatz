@@ -2,7 +2,7 @@
 
 Write $C$ for the ordinary map, with odd step $3n+1$, and $T$ for the shortcut map, with odd step $(3n+1)/2$. Both halve an even input. The conjecture asks whether for every positive integer $n$ there exists $k\geq 0$ with $C^k(n)=1$.
 
-The extended review includes a byte-for-byte replay of Barina’s depth-16 sieve, smaller-start mergers among the depth-12 survivors, a counterexample at a complete block endpoint, and source checks on sufficient sets and density bounds. [Extended prior-art findings](PRIOR-ART.md)
+The extended review includes a byte-for-byte replay of Barina’s depth-16 sieve, smaller-start mergers among the depth-12 survivors, a counterexample at a complete block endpoint, and source checks on sufficient sets and density bounds. [Extended prior-art findings](prior-art/first-descent-review.md)
 
 ## First descent and parity classes
 

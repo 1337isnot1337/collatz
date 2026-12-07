@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 title: Collatz first-descent research
 type: software
+license: MIT
 authors:
   - given-names: Cinna
     family-names: Davis

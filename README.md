@@ -14,10 +14,10 @@ Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of 
 
 For example, every start $16q+3$ has fourth shortcut iterate $9q+2$, which is smaller. The smallest representative in the survivor list is 27. Its first descent occurs at step 59, when it reaches 23.
 
-With Python 3.10 or newer and Make, run the following command from the repository root to regenerate and cross-check the certificate against ordinary-map trajectories.
+With Python 3.10 or newer, run the following command from the repository root. It regenerates the certificate and compares it byte for byte with the committed file. No output means they agree.
 
 ```sh
-make verify
+python3 scripts/descent.py --depth 12 | cmp - results/descent-depth-12.json
 ```
 
 Generate a table at another depth with the command below. The generator enumerates $2^d$ classes at depth $d$ and uses Python's standard library.
@@ -30,9 +30,19 @@ python3 scripts/descent.py --depth 8
 
 A smaller positive start can settle an induction case when its orbit joins the original orbit. Applying published merger tests to the depth-12 certificate gives such a witness for **82 of the 226** surviving binary classes. A further modulo-9 test leaves 720 candidate classes modulo 36,864 for a least counterexample. The review also traces the fixed-target density theorem behind one Left to Solve reduction and compares two results about descent at the first coefficient crossing. [Proof and replay](research/descent-or-merger.md) · [Literature and agent-research review](docs/prior-art/README.md)
 
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| [`research/`](research/) | Written arguments. Each states its claim, its map and the step still open. |
+| [`docs/STATE.md`](docs/STATE.md) | The current open step and the notes that bear on it |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Map conventions and the core sources behind the certificate and the block transition |
+| [`docs/prior-art/`](docs/prior-art/README.md) | Literature and agent-research review, indexed by its README |
+| [`scripts/`](scripts/) and [`results/`](results/) | Deterministic generators and their committed outputs. The note citing an output gives the command that regenerates it. |
+
 ## Working conventions
 
-Lean is deferred until there is an initial written proof or disproof of the full Collatz conjecture. Work lands on `main`, the sole long-lived branch. All other branches are temporary.
+Lean and test suites are deferred until there is an initial written proof or disproof of the full Collatz conjecture. Work lands on `main`, the sole long-lived branch. All other branches are temporary.
 
 [Sources and prior work](docs/SOURCES.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
