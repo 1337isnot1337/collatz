@@ -150,6 +150,8 @@ For a pair of unit prefixes the signed normalized gap has a nonzero ternary–dy
 
 An exact discounted-rank identity now forces the sign of a future parity lead and restricts any common limit in a prescribed rank band. A width-four band alone cannot bound finite-return coefficients uniformly over seeds. [Identity and obstruction](../research/left-to-solve-hypotheses.md#a-discounted-rank-identity-and-the-direction-of-parity-slips)
 
+A matching pair with bounded parity-rank difference cannot eventually space out all joint odd events. At rank zero, nonadjacent future events have a positive lattice deficit. Any abstract exclusive-event order is nevertheless realizable with sufficiently long even waits. [Spacing bound and timing gap](../research/left-to-solve-hypotheses.md#a-spacing-obstruction-for-paired-inverse-odd-events)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
