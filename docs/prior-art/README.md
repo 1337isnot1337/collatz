@@ -24,6 +24,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Class-wide asymptotic height and counted ties](mergers-and-sieves.md#class-wide-asymptotic-height-and-two-climbing-branches) compares the pointwise correction bound, fixed-word history cells, and the one-branch versus two-branch climbing questions.
 
+[Unrestricted inverse slope](mergers-and-sieves.md#unrestricted-inverse-slope-and-finite-ternary-precision) separates finite-grade optimization, generic inverse paths, and the strict relative slope test on a fixed forward orbit.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.

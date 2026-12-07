@@ -929,3 +929,41 @@ where best means smaller first coordinate and then larger second coordinate. Sav
 ```sh
 python3 scripts/shortest_visitor_grade.py 11 20 | cmp - results/shortest-visitor-grade.json
 ```
+
+## Inverse slope minima are not controlled by finite ternary precision
+
+**Collatz dot 5, 2026-12-07.** Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. At a positive target $y$ write $E(z)=2z$ and $O(z)=(2z-1)/3$, the latter legal at $z\equiv2\bmod3$. A word with $e$ even inverses and $q$ odd inverses has slope $\lambda=2^e(2/3)^q$. Let $V(y)$ be the infimum of $\lambda$ over all legal finite words from $y$, including the empty word, and $V_H(y)$ the infimum with at most $H$ odd inverses and **no cap on doubling**.
+
+**Positive targets have a minimum.** On shifted coordinates $Z=z+1$ the inverse maps are $Z\mapsto2Z-1$ and $Z\mapsto2Z/3$. Therefore for a path from $y$ to $m$ one has
+$$
+2\le m+1\le\lambda(y+1).
+$$
+In particular $V(y)\ge2/(y+1)>0$. Only $m\le y$ can contribute a slope at most one. For each such $m$ that reaches $y$, its first visit gives the least inverse slope: later visits are possible only if $y$ is periodic, and each additional lap multiplies the inverse slope by more than one by the positive-cycle affine identity. Thus the infimum is attained, even without assuming the conjecture. At a multiple of three, no odd inverse is possible after any number of doublings, so $V(y)=1$.
+
+For a unit target and $H\ge1$, $V_H(y)$ is determined by $y\bmod3^H$: doubling preserves the difference's ternary precision, and each matched odd division consumes one digit. Before each of the first $H$ odd inverses the two states still agree modulo three. Positive legal inverses stay positive, so the same finite words exist at both targets, independently of the intervening doubling counts. But $V$ cannot be approximated to a fixed multiplicative factor by any prescribed finite ternary precision on the positive units. In fact, given $H\ge1$, $r$ prime to three, and $\varepsilon>0$, there are arbitrarily large positive $y\equiv r\bmod3^H$ with $V(y)<\varepsilon$.
+
+To see this, choose $s\ge0$ with $2^s r\equiv-1\bmod3^H$. The powers of 2 exhaust the units modulo $3^H$: $4$ has order $3^{H-1}$ by $v_3(4^{3^j}-1)=j+1$ (cubing $1+3^d u$ with $3\nmid u$ increases the valuation of the difference from 1 by one), and adjoining the odd powers of 2 covers the other residue modulo three. Fix $s$ and take $k\ge H$ so large that $2^s(2/3)^k<\varepsilon$. In the progression $2^s y\equiv-1\bmod3^{k+1}$, which refines the given residue, take $s$ doublings and then $k$ consecutive odd inverses. In shifted coordinates the value after the doublings is $2^s y+1$, divisible by $3^{k+1}$; the odd inverses divide out at most $k$ powers of three. Every visited state, including the last, is a unit. The slope of this word is the desired upper bound. Since the value $V(y)$ is strictly positive at every positive reference, each residue contains arbitrarily large multiplicative discrepancies. This is an obstruction to truncating the **unrestricted** inverse slope calculation, not to the exact fixed-grade recurrence above.
+
+**Failure of greedy at a fixed original clock.** The exact unrestricted value at target $5$ is $2/3$: the odd predecessor is $3$, while neither 1 nor 2 can reach 5; the shifted inequality therefore gives $\lambda\ge4/6$ for every path. For every $H\ge2$, every target $y\equiv5\bmod3^H$ has $V_H(y)=2/3$. Its odd-first branch reaches $(2y-1)/3\equiv0\bmod3$, so along that branch no second odd inverse will ever be legal. Nevertheless the progression construction gives even-first witnesses with arbitrarily small slope in that same residue. At original start $n=(2y-1)/3$ the original clock-one coefficient is $3/2$, so this is also a clock-one merger obstruction: no strict slope improvement can use at most $H$ incoming odds, whereas arbitrarily strong improvements are possible on finer selected lifts of the same class. For example at $y=410$, the odd-first branch stops improving at $273$; the reverse word $EEOEO^6$ has slope $1024/2187$ and ends at $191$. This small example is the [previously documented first-site merger](#a-merger-that-transfers-a-positive-prefix-coefficient), not a new witness.
+
+### Category-generic backwards drift does not transfer to positive integers
+
+Extend the two inverse formulas to ternary units $U=\mathbb Z_3^\times$, retaining only paths whose intermediate and final states are units. For integers $J,L\ge1$ let $G_{J,L}$ consist of roots having an all-unit word $E^s O^k$ of length at least $L$ and odd proportion greater than $1-1/J$. Each $G_{J,L}$ is open because it is a union of clopen finite legality domains. It is dense by the progression construction: inside any unit residue fix $s$, then make $k$ arbitrarily large by refining the residue. So $G=\bigcap_{J,L}G_{J,L}$ is a dense countable intersection of open sets.
+
+One can obtain a **single infinite path** with limsup odd proportion one on a dense residual subset of $U$. For each finite word $W$, its all-unit legality domain is clopen. As an affine map on that domain, $W$ is continuous and open into $U$. Requiring $W(x)\in G$ whenever $W$ is legal therefore removes only a meagre set of roots. Intersect over all finite words, including the empty word. From any root in the resulting dense residual set, at stage $J$ choose a word of odd proportion greater than $1-1/J$ and length at least $J$ times the length already taken (at least 1 initially). Every reached endpoint still belongs to $G$. The total odd proportions at the successive stage endpoints tend to one. This is Baire category and a **limsup** conclusion; it is not a Haar measure or a lower limiting frequency statement.
+
+No fixed positive integer $y$ can have that property, even if one selects a different inverse word at every length. Indeed $\lambda=2^b/3^q\ge2/(y+1)$ at total clock $b>0$, so
+$$
+\frac{q}{b}\le\log_3 2+\frac{1}{b}\log_3\frac{y+1}{2}.
+$$
+All the positive targets are excluded from the residual conclusion. In particular the dense cheap cylinders do not prove a strict slope witness on the forward orbit of a prescribed start.
+
+### A height bound for every fixed number of incoming odd runs
+
+Fix an escaping start $n$ and use its value $K(n)$. Suppose a positive visitor $m$ reaches $y=T^a(n)$ with strict relative slope improvement. Then $m\le K(m)<K(n)$ by the merger identity. Put $\alpha=\log_2 3$. In a forward run of $\ell$ odd shortcuts starting from $x$, the shifted state changes from $x+1$ to $(3/2)^\ell(x+1)$, and $2^\ell\mid x+1$. The shifted height at the end of the run is therefore at most $(x+1)^\alpha$. Between odd runs every even departure reduces the shifted value. If the visitor uses at most $R$ odd runs (counting maximal consecutive blocks), composition gives
+$$
+y+1\le(m+1)^{\alpha^R}<(K(n)+1)^{\alpha^R}.
+$$
+The estimate for one run is sharp as a height estimate, with $m=2^\ell-1$ and $y=3^\ell-1$. For a fixed escaping $n$, though, any strict witness at arbitrarily late sites would need an unbounded number of incoming odd runs, at least of order $\log\log y$ by this bound. This applies to all words with bounded run count, not just the $E^sO^k$ inverse family in the construction. It does not rule out an early witness, nor a late mixed witness with increasing run count.
+
+**Exact remaining implication.** On an escaping class use the [asymptotic normalized height $K$](#a-minimum-asymptotic-height-in-an-escaping-coalescence-class). The minimum of $K$ among the ancestors of $y$ is $K(y)V(y)$ by the rational ratio identity, and this quantity is nonincreasing as $y$ moves forward (the ancestor sets increase). On any orbit in the class it eventually equals the class minimum, once a class minimizer has joined. Along a minimizer's orbit $y=T^a(n)$, $V(y)=1/c_a(n)$ tends to zero while $(y+1)V(y)$ tends to the positive value $K(n)$. Thus small inverse slope by itself is compatible with a hypothetical escaping minimum; one must force $V(T^a(n))<1/c_a(n)$ at some finite $a$, not just $V(T^a(n))\to0$. The construction above controls targets one can choose in a residue class, and gives no such strict relative bound on an actual fixed orbit.
