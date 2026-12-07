@@ -278,3 +278,7 @@ The pinned affine-history survey and merger comparisons above address the genera
 ### Ternary exclusions in the reversal graph
 
 The published affine coalescence framework [Petojević–Tamura, arXiv:2611.39424v1, §11](https://arxiv.org/html/2611.39424v1) provides background for coupled parity states, but not this fixed-reversal weight bound. Deleting a graph state whose left arm is divisible by three after an odd departure is an exact orbit invariant; it rules out a positive local inverse ray as a continuation of the prescribed initial line. [Proof and remaining prefix targets](../../research/left-to-solve-hypotheses.md#ternary-exclusion-removes-the-unbounded-inverse-ray-before-a-shallow-reversal).
+
+### Terminal predecessors of shallow entrance lines
+
+[Armstrong’s pinned R81 affine history cells](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) and [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) concern affine parity histories and forward replacement, not these seven paired predecessor families. The exact inverse menu here follows directly from the signed recurrence and the unit constraints, independently of external code. [Witnesses and inverse menu](../../research/left-to-solve-hypotheses.md#finite-terminal-reductions-on-all-three-shallow-entrance-lines).

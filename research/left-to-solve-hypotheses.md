@@ -758,6 +758,29 @@ At $H=-6$, either both are odd and hit $G$ (weight $3/2$), or both are even and 
 
 **Pointwise reduction to finitely many earlier targets.** On the $J=-3$ loop the right coordinate $v$ changes to $(3v+1)/4$. The exit to $G$ has right precursor $2a$; reversing $k$ loops requires $3^k\mid (2a-1)$, since the earlier value is $1+4^k(2a-1)/3^k$. So a fixed $a$ permits at most $4(v_3(2a-1)+2)$ terminal words including their entering steps: four initial possibilities to $H=-6$, then either immediate exit or the detour with $0\le k\le v_3(2a-1)$. Each word has at most one concrete earlier endpoint pair (the affine inverse is unique). Hence the mass of shallow prefixes to a fixed reversal is a finite sum of coefficients times earlier prefix masses at pairs on $J=0$, $H=0$, or $H=2$. Use lead at most four and prohibit a prior reversal in those earlier prefixes. The still open implication is that each such fixed-point prefix mass is finite; the finite suffix count neither asserts it nor assumes it. Further, this reduction does not bound the sum over varying reversal seeds in a fixed displaced target.
 
+### Finite terminal reductions on all three shallow entrance lines
+
+Checkpoint by Collatz dot 6, December 7, 2026. Work on positive integers with the shortcut $T(n)=n/2$ for even $n$ and $(3n+1)/2$ otherwise. Let $P_D(b)$ be the total left coefficient $3^{\#\text{left odds}}/2^{\text{clock}}$ of all paired prefixes from $(x,9x-1)$ to the state with signed coordinate $D$ and right value $b$, with left odd-count lead never greater than four and no prior lead-four reversal. The layer is specified by the letter: $S=L-R$ at lead two, $J=L-3R-2$ at lead three, $H=L-9R-8$ at lead four. Only positive concrete predecessors with unit arms modulo three are used at these layers.
+
+**All three cases occur.** The last nonnegative phase before first reversal is $J=0$ for $x=26617$ (clock four). For $x=31$ the words through first reversal are $11111010110111011/01101001101100011$, reaching $(395,44)$ at clock 17, with last nonnegative phase $(350,38)$ at clock 14 ($H=0$). For $x=44031$ the words are $1111111111010100011/0110110110011000101$, reaching $(401696,44633)$ at clock 19, with last nonnegative phase $(714124,79346)$ at clock 15 ($H=2$). All leads are at most four, as counted from the displayed words. The latter examples lift to full shallow displaced paths: for a prefix with right odd count $Q$ and clock $h$, a lift of $x$ by $m2^h$ preserves both parity words and each signed phase, and lifts the reversal seed by $m9\cdot3^Q$. Choose $m$ to make the seed $159$ modulo $256$, then attach the established clock-eight suffix. In the two examples $m=233$ and $166$, giving respectively $(x,b)=(30539807,39179284)$ and $(87075839,83781691)$ at clocks 25 and 27. Thus excluding either entrance line by a local invariant alone is not possible.
+
+**Exact predecessor menu.** Strip the maximal terminal run of common odd steps at a target with $J=0$ or $H=0$. During that run the signed coordinate stays zero and the right value obeys $b+1\mapsto 3(b+1)/2$. For fixed target $b$, the run length $k$ therefore satisfies $0\le k\le v_3(b+1)$, with earlier right value $c=2^k(b+1)/3^k-1$ and weight $(3/2)^k$. Require the reversed odd steps to have positive integer precursors, and take only legal rows below. At $H=2$ do not strip such a run. For the table, $c$ is the right value of the target in its first column. Parity pairs in the last column are forward, left bit first.
+
+| Target | Predecessor phase | Predecessor right value | Steps; left weight |
+| --- | --- | --- | --- |
+| $J=0$ | $J=2$ | $2c$ | $00$; $1/2$ |
+| $J=0$ | $S=1$ | $2c$ | $10$; $3/2$ |
+| $J=0$ | $H=6$ | $(4c-2)/3$ | $00,01$; $1/4$ |
+| $H=0$ | $H=8$ | $2c$ | $00$; $1/2$ |
+| $H=0$ | $J=3$ | $2c$ | $10$; $3/2$ |
+| $H=2$ | $H=32$ | $4c$ | $00,00$; $1/4$ |
+| $H=2$ | $H=8$ | $(4c-1)/3$ | $11,00$; $3/4$ |
+| $H=2$ | $J=11$ | $4c$ | $10,00$; $3/4$ |
+
+To justify completeness, at $J=0$ the three other penultimate moves before the stripped run are $00,10,01$. The last type comes from $H=-1$, whose only allowed incoming move is a common half from $H=6$: common odds cannot give $-1$ from an integer, entry from $J$ gives a multiple of three, and entry from lead five is forbidden. At $H=0$ a right-only predecessor would also have lead five, leaving just common even or left-only. At $H=2$ the value is neither a multiple of three from entry at $J$, nor divisible by three as required after common odd on the $H$ layer. Thus its last step is $00$ from $H=12$ and that phase has three possible predecessors as displayed. All right coordinates and weights follow by undoing the listed bits. These no-prior-reversal restrictions apply to the entire reconstructed path. In particular, at $J=0$ with $c\equiv1\bmod3$, the $H=6$ row is nonintegral and the $S=1$ row has left coordinate $2c+1$ divisible by three, leaving only $00$. The extra ban on a multiple-of-three right precursor can further truncate the common-odd run.
+
+This gives an exact finite, nonoverlapping substitution for each of the three boundary kernels, landing among $J=2,S=1,H=6,H=8,J=3,H=32,J=11$. The two $H$ kernels share the $H=8$ family. It does not establish finite mass on those seven families: one must control their earlier returns or prove a bound by another method. Nor does it establish summability over the distinct reversal seeds.
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

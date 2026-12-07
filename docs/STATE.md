@@ -335,6 +335,8 @@ Split at the first reversal: the shallow paths start at grade eight, with exactl
 
 A modulo-three exclusion removes the unbounded inverse ray before a shallow reversal. At a fixed reversal seed there are only finitely many terminal words to three earlier signed target lines. [Exact reduction](../research/left-to-solve-hypotheses.md#ternary-exclusion-removes-the-unbounded-inverse-ray-before-a-shallow-reversal)
 
+The three entrance lines all occur in shallow displaced paths. At fixed targets, stripping common odd endings gives a finite exact menu of seven earlier state families. [Predecessor menu](../research/left-to-solve-hypotheses.md#finite-terminal-reductions-on-all-three-shallow-entrance-lines)
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

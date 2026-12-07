@@ -184,6 +184,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Ternary exclusions in the reversal graph](inverse-orbits-and-sufficient-sets.md#ternary-exclusions-in-the-reversal-graph) removes the unbounded local ray and identifies the three earlier target lines.
 
+[Terminal predecessors of shallow entrance lines](inverse-orbits-and-sufficient-sets.md#terminal-predecessors-of-shallow-entrance-lines) records the finite substitution and its remaining fixed-target gap.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
