@@ -28,6 +28,8 @@ On an unbounded orbit, the number of even shortcut steps grows faster than $\log
 
 Growing windows can be handled when they repeat a bounded-length template; arbitrary growing windows remain uncontrolled. [Repeated-window bound](research/first-descent.md#growing-windows-with-a-repeated-run-template) The same control holds for arbitrary windows with a sufficiently small reduced rational fixed point. [Precise compression criterion](research/first-descent.md#compression-by-the-reduced-rational-fixed-point)
 
+Enough binary and ternary overlap forces two small-denominator record windows to have the same negative rational cycle. A positive orbit cannot follow a glued chain forever. [Exact gluing obstruction](research/first-descent.md#gluing-bounded-gap-record-windows-by-their-rational-fixed-points)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

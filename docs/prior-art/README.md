@@ -10,6 +10,8 @@ The [two-run S-part comparison](exceptional-paths.md#two-adjacent-odd-runs-and-s
 
 The [repeated-window comparison](exceptional-paths.md#repeated-windows-and-mixed-congruences) distinguishes the input congruence for fixed-word repetitions from a simultaneous bound involving the next run.
 
+The [rational proxy overlap comparison](exceptional-paths.md#comparing-rational-proxies-on-a-common-positive-history) distinguishes gluing two nearby rational proxies from rounding a single prescribed cycle.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.
