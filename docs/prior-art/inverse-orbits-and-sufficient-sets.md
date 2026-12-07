@@ -17,6 +17,21 @@ There is a useful strengthening of the density implication. If an exceptional ta
 
 Two public numerical extensions of the classical difference inequalities are also relevant when reusing that method. M. Sharpe's August 2026 manuscript reports exponent $0.895$. Simon DeDeo's project reports all fixed exponents below $\log_2(18783127/10^7)$, approximately $0.90943726$, at level 19. The latter records a correction to the printed equality (2.1) in Krasikov–Lagarias and a replacement for a step in their pruning proof. Its largest coefficient array is stored separately. These are repository claims. This search inspected the written statements and reported dependencies. [Sharpe, pinned manuscript](https://github.com/msharpe248/collatz/blob/e42b309c38ff04b66d10f9d185e9c12d8506a432/paper/klbound.tex) · [DeDeo, pinned results, audit, and available artifacts](https://github.com/simon-dedeo/collatz-program/blob/4f53a384204f01e7761ce9ee47b7d7ed6272fc46/experiments/kl/RESULT.md)
 
+## Counting by exact inverse depth
+
+Applegate and Lagarias count $n_k(a)=\#\{n>0:T^k(n)=a\}$ for a fixed positive target $a$ coprime to 3. Their Theorem 1.1 gives $1.302^k\le n_k(a)\le1.359^k$ for all sufficiently large $k$, using the conservative rounding in their abstract. Their proof enumerates pruned trees to depth 30. The cutoff here concerns the number of steps. There is no upper limit on the sizes of the starts, and hitting $a$ earlier is permitted. For example $T^2(1)=1$ although the first visit is at time zero. The entire two-step predecessor set of 7 is $\{9,28\}$, since only 14 maps to 7. Both predecessors exceed 7. To exclude a proposed least nonconvergent target by an inverse search, one needs a predecessor below it. [Applegate and Lagarias (1995), Theorem 1.1, equation (1.4) and published abstract](https://doi.org/10.1090/S0025-5718-1995-1270612-0) · [Authors' full text](https://websites.umich.edu/~lagarias/doc/applegateI.pdf#page=3)
+
+Their companion paper averages the number of depth-$k$ leaves **coprime to 3** over invertible root classes modulo $3^{k+1}$. For a root restricted to $1$ or $2\bmod3$, the limiting multiples of $(4/3)^k$ are $6/7$ and $8/7$, respectively. These are means over the specified roots. [Applegate and Lagarias, *The Distribution of 3x+1 Trees*, Theorem 6.1 and equation (34)](https://doi.org/10.1080/10586458.1995.10504321) · [Authors' text](https://websites.umich.edu/~lagarias/doc/3x%2B1trees.pdf)
+
+For these two root classes there is an exact finite check. Write $X_k,Y_k$ for the **sums** of the pruned leaf counts over their $3^k$ roots, in the same order. Initially $X_0=Y_0=1$. The even predecessor $2a$ exchanges the two classes, and every root at the previous modulus has three lifts. An odd predecessor exists only at $a=3t+2$. It is $2t+1$, which ranges once over every residue at the previous modulus, and its multiples of 3 are discarded. Thus $X_{k+1}=3Y_k$ and $Y_{k+1}=4X_k+Y_k$. Solving gives
+
+$$
+X_k=(6\cdot4^k+(-3)^k)/7,\qquad
+Y_k=(8\cdot4^k-(-3)^k)/7.
+$$
+
+At depth 6, direct enumeration over all $2\cdot3^6$ root classes gives sums 3,615 and 4,577. Dividing the formulas by $3^k$ gives the two means, and dividing again by $(4/3)^k$ recovers the source's limiting constants. For a fixed target the mean supplies neither its exact depth-$k$ count nor the smallest predecessor.
+
 ## Meeting an orbit and visiting a residue class
 
 Kenneth M. Monks proved that every nonconstant arithmetic progression of positive integers is *sufficient*. For each positive start $x$ there is an element $s$ of the chosen progression such that the forward orbits of $x$ and $s$ meet. Proving that every element of a single progression reaches 1 would therefore suffice. A proof that each member drops below its own start still needs control of where the smaller values go. [Monks (2006), Theorem 1.1](https://doi.org/10.1090/S0002-9939-06-08567-4)
