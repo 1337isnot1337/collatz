@@ -3086,6 +3086,16 @@ print(x,p,d)
 It prints 1, 87, 63. The number $M+1=3712$ is a ternary unit. Choose $\ell\ge86$ sufficiently large in the progression $2^{\ell-20}\equiv-3712(v+1)^{-1}\bmod3^{12}$ for the same $v=7,19$. Choose $t=\lfloor(\ell-20)\log_A2\rfloor+2\ge12$ and tune $X\equiv-3712\,2^{-(\ell-20)}\bmod3^t$ by the same choice of $k$. Now append $t$ odd inverses to the last displayed physical label. Its inverse slope against $X$ is less than $1/A$, and the integer path is legal since the first $\ell+1$ odds read the shadow and the final $t$ odds read the imposed residue. This gives the claimed $\ell-19$ even count at the same later site, preserving the seven-even exclusions. The remaining quantitative gap is to improve the leading coefficient of this upper budget, rather than save only a constant, or find a witness on an arbitrary fixed unresolved orbit instead of selecting the phase.
 
 
+
+## Near-minimal later entrances would force a bounded counterexample
+
+Keep the positive shortcut and fresh later entrance of the preceding section. Fix a real constant $C\ge2$. If such entrances with $e\le \ell\log_2(3/2)+C$ occur for arbitrarily large preceding rise lengths $\ell$ (at any later odd depths $r\ge2$ and any positive thresholds $n\le x$), then some positive integer strictly below $2^{C-1}$ does not reach 1.
+
+Indeed the shifted shadow at the first cut with $\ell+r$ odds satisfies $2\le S\le2^{e-1}(3/2)^{-\ell}\le2^{C-1}$. On its ordinary trajectory from $S-1$ to the clearance label minus one, the odd-minus-even count is at least $\ell+1-e\ge(1-\log_2(3/2))\ell+1-C$. There are only finitely many possible integers $S-1$, so one of them has prefixes of unbounded odd-minus-even count. A trajectory that reaches 1 has bounded such count: the finite initial prefix is followed by repetitions of $1,2$ whose net count is zero. Thus at least one member of that bounded set must avoid 1. This is a conditional reduction, not a specific counterexample.
+
+In particular [Barina's published verification below $2^{71}$](https://doi.org/10.1007/s11227-025-07337-0) implies that for all sufficiently large $\ell$, **uniformly over all positive starts and every later odd depth**, every fresh smaller arrival of this kind uses strictly more than $\ell\log_2(3/2)+72$ incoming evens. To make the cutoff explicit it suffices to bound the maximum prefix surplus $D$ for the verified starts below $2^{71}$, including the first odd in the terminal $1,2$ cycle: the inequality $(1-\log_2(3/2))\ell-71>D$ suffices. We use the published verified range, not a new computation of $D$. This improves only the additive term and does not imply that arbitrary positive orbits exhibit the required arrivals, or that their leading budget can be achieved.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
