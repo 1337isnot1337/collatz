@@ -1145,6 +1145,49 @@ python3 scripts/merger_phase_locked_delays.py | cmp - results/merger-phase-locke
 ~~~
 The replay checks four representatives at period counts 29, 70, 75, and 105, stopping at the displayed clocks and checking that the only common recorded state is the endpoint. The binary residue is calculated before choosing each representative. Fixed-orbit continuation does not follow: repeating the original phase forever after the pure rise would force the negative rational initial value $-1-B_0/A^k$ by binary parity uniqueness. The next concrete question is whether all exit phases in one such finite lock can be covered before the original drop, not merely the displayed binary exits.
 
+## The five-cycle exit has exact counted coverage but no uniform deadline
+
+**Proved (Collatz dot 2; the asymptotic fraction uses Leen's counted absorption bound).** For the preceding negative-five construction put $\lambda=9/8$ and fix an exact valuation shell
+\[
+ v_2(n+5)=3N+2+r,\qquad r\in\{0,1,2\}.
+\]
+Take the prescribed smaller source $m=(n+1)/2-8$ (positive for the sufficiently large starts considered here). Write $n=4u-1$ and $u+1=2^{3N+r}z$ with $z$ odd. Both locks are physical through their respective clocks $2+3N$ and $1+3N$: their differences from their negative proxy starts $-5,-10$ contain all required binary digits. Set $w=3^{2N}z$, also odd. At the **common exit comparison clock** the unshifted values are
+\[
+ x=9\cdot2^r w-10,\qquad y=2^r w-5 .
+\]
+Here “exit” means the comparison just after the final full period; for $r=1,2$ a last partial period is still possible before the word breaks.
+
+Put $w=2j+1$. Respectively after $1,2,3$ forced simultaneous steps for $r=0,1,2$, the pairs (original, visitor) become
+\[
+ (27j-1,\ j-2),\qquad
+ (9j+2,\ 3j-2),\qquad
+ (27j+10,\ 27j-1).
+\]
+Their counted starting states $(g,D)$ for the relation $x=3^g y+D$ are $(3,53),(1,8),(0,11)$. Each free base $y$ is an affine function of $j$ with odd slope. On every finite binary modulus $j$ is equally distributed as the odd cofactor $z$ runs over a full period, because $3^{2N}$ is odd. No randomness along a single fixed orbit is assumed.
+
+**Exact countdown.** Allow negative $g$ and always use the integer carry $D=3^{\max(-g,0)}x-3^{\max(g,0)}y$. At a fresh binary digit the parity $b'$ of the visitor input can be 0 or 1 with equal cylinder weight, and the original parity is $b=b'\mathbin{\rm xor}(D\bmod2)$. Put $g'=g+b-b'$ and $i'=\max(-g',0),\,j'=\max(g',0)$. The exact new carry is
+\[
+ D'=\big(3^{i'+b-\max(-g,0)}D+3^{i'}b-3^{j'}b'\big)/2.
+\]
+The two arms agree as affine functions on the whole cylinder exactly at $(g,D)=(0,0)$. Once there they can both continue together. The initial free visitor stride is odd; after one bit of refinement and one shortcut the new visitor stride is again odd, which proves that every state branch has the indicated weight. Accidental equality when the slopes differ can occur for at most one isolated lift per tested pair of clocks and does not contribute to the counted cylinder fraction.
+
+The original prefix before the exit is expanding. An optional early-stop filter retains only paths whose exact homogeneous coefficient never goes below one after the exit and before merger. For example, after 29 complete periods this yields 60,864 successful lifts at fresh depth 20 in phase 0, 3,343,162 at depth 24 in phase 1, and 47,650 at depth 20 in phase 2. The unrestricted by the height cutoff respective counts are 78,787, 4,516,830, and 96,937. Each denominator is the corresponding entire binary period $2^{20}$ or $2^{24}$, not an empirical start sample.
+
+**Asymptotic coverage on each shell, not a pointwise selector.** Put $H_N=\lfloor\log_2(A^2\lambda^N)\rfloor-3$ for large $N$. Every prefix through $H_N$ fresh steps stays above $n$, since the forced steps and fresh steps each reduce the multiplier by at most a factor of 2. Leen's uniform remaining-time estimate in the counted state $(g,D)$, in the form of [Weaver, equation (16)](https://rstation.ai/problems/collatz/papers/21/v1), gives a failure fraction $O(H_N^{-1/2})$ for each of these three fixed states. Thus the specified half-size source supplies a merger before descent on a fraction $1-O(N^{-1/2})$ of the complete binary cofactor period on **each** exact exit phase. This adapts that existing estimate and does not assert its bound for any individual cofactor.
+
+In fact, in phase 1 there is a positive unresolved cylinder at **every** fixed synchronized deadline. The formal odd cofactor $w=-1$ gives exit pair $(-28,-7)$, and after two steps the pair is $(-7,-5)$. Its counted states cycle through $(1,8),(1,11),(0,5)$ and never absorb. For any fresh deadline $h$, choose positive $w\equiv-1\bmod2^{h+1}$. They have the same counted states through that deadline, and no literal equality occurs either: at each state the original is $3^g$ times the positive visitor plus the strictly positive carry. Choosing $z$ in the corresponding odd residue class is possible for every $N$. This contradicts a uniformly bounded synchronized terminal matcher even on that one phase. It is not an example of positive integers that never meet or fail to reach 1.
+
+~~~sh
+python3 scripts/merger_phase_exit_census.py | cmp - results/merger-phase-exit-census.json
+~~~
+The finite certificate stops at the indicated fresh depths, or at absorption or the coefficient cutoff. It checks the compressed recurrence against two literal positive lifts of each depth-eight residue in each phase. The residual task is to find a different witness, or a useful unequal-clock argument, on the fixed unresolved cofactors rather than average over them.
+
+### The same exceptional digits defeat the five one-step companions
+
+Allow a single incoming step (E or O) before the negative-five lock, with the smaller source still approximately half of the original one. There are five integer initial deficits of this form. For E the initial gap is 2 and the three possible alternate phases have magnitudes $5,7,10$ (shifted deficits $4,6,9$). They give $m=(n+1)/2-8,-12,-18$ respectively, with the subtraction understood from $(n+1)/2$. For O the initial gap is 1; the required incoming deficit is integral only for alternate magnitudes 7 and 10, giving $m=(n+1)/2-3,-5$. These conclusions follow by taking the negative preimage of $-\Delta$ under the chosen one-step shifted map, with $\Delta=C_0-B_0/3^k$ and $B_0=9$.
+
+In phase 1 at $w=-1$, the corresponding visitor values are respectively $-7,-9,-12,-13,-16$, against original $-28$. The first and fourth visit the negative-five cycle out of synchronous phase; the third and fifth enter the negative-one fixed point. The second follows $-9,-13,-19,-28,-14,-7$, agreeing with the original signed state at clock 5 but with remaining counted gap 1 (two original odds versus three incoming odds after initial gap 2). The gap stays 1 thereafter. Thus none of these five counted states absorbs on the signed shadow. For any fixed finite deadline choose actual positive cofactor lifts with these digits; after excluding the finitely many possible isolated intersections of unequal affine slopes, none of the five synchronizes by that deadline. This is an obstruction to a particular finite palette, not to other incoming prefixes, variable source ratios, or physical meetings with unequal clocks.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
