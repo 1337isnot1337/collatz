@@ -90,7 +90,7 @@ Pulling the mixed visitor back through its common suffix gives a clock-ten ident
 
 Every fixed incoming-even budget also misses an explicit deeper ternary progression in the same 927 parent, at clock ten. The base start 927 has no smaller visitor at that site under any budget, so a universal proof has to move the site. [All-budget obstruction](../research/bounded-merger-obstruction.md#every-fixed-even-budget-misses-some-of-that-same-parent)
 
-For the 927 parent, clock 11 only carries forward clock-10 witnesses. The genuinely new branch at clock 12 has no smaller visitor with up to twelve incoming evens. Among the 721 old ternary misses, clocks 13–16 add no pre-descent visitors with up to eleven evens; four binary children modulo $2^{16}$ still lie above their start at clock 16. [Exact detour and budgets](../research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets)
+For the 927 parent, clock 11 only carries forward clock-10 witnesses. The genuinely new branch at clock 12 has no smaller visitor with up to twelve incoming evens. Among the 721 old ternary misses, clocks 13–16 add no pre-descent visitors with up to eleven evens; four binary children modulo $2^{16}$ still lie above their start at clock 16. On the eleven known depth-18 residual children, the same budget still fails at clocks 17–18. [Exact detour and budgets](../research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets)
 
 ## Binary weight of a least counterexample
 

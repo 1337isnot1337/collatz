@@ -537,3 +537,11 @@ For the second census, a site at clock $a$ with $p$ original odd steps has preci
 python3 scripts/merger_927_clock12_cap12.py | cmp - results/merger-927-clock12-cap12.json
 python3 scripts/merger_927_clocks13_16.py | cmp - results/merger-927-clocks13-16.json
 ```
+
+#### The eleven depth-18 survivors
+
+Restrict to the eleven binary children `12,16,24,26,28,32,42,44,48,56,58` at precision 18 from the earlier depth-18 screen, excluding the eight successful clock-10 ternary refinements. Every one of the remaining $11\cdot721=7{,}931$ mixed classes is above its start through clock 18, and **none has a smaller visitor at clocks 17 or 18 with at most eleven incoming evens**. This adds 19,098,581 exact inverse-node visits, using the same bound $q=p+12$ and the same legality and slope arguments. There is no cap on incoming clock beyond the derived stopping rule. This is complementary to the earlier odd-surplus screen: a bound on incoming evens does not from the outset bound the incoming clock. The open step for this corridor is a pointwise witness beyond these bounds. The natural branch to inspect next is the first forward departure that is not part of a forced tail: characterize new legal paths by their first reverse deviation, rather than repeatedly counting paths that retrace the old meeting sites.
+
+```sh
+python3 scripts/merger_927_clocks13_16.py --clocks17-18 | cmp - results/merger-927-clocks17-18.json
+```
