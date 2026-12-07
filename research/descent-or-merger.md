@@ -851,6 +851,37 @@ For example, in the $k=7$ case put $w=c/128$. Since $a\ge3$, $128w+1$ is divisib
 
 This leaves the other falling lengths, in particular the one-halving restart where this list supplies no witness. A pointwise argument must still account for an orbit that keeps avoiding both descent and all provable smaller-start mergers.
 
+## An exact rational criterion for first-rebound mergers
+
+**Proved (Collatz dot 2).** This classifies the equal-numerator alternatives in the earlier [first-rebound construction](#a-merger-on-the-first-odd-departure-after-four-exact-falling-lengths) for every falling length and odd surplus. It does not assert that every smaller visitor must be of this form unless an independent cut theorem applies.
+
+Let the positive shortcut orbit of an odd start $y$ make $a$ odd departures, then exactly $h\ge1$ halvings, then its first odd departure. In shifted variables the word from the crest is $E^hO$; its offset numerator over $2^{h+1}$ is $3(2^h-1)$. For a prescribed odd surplus $k\ge2$, a length-$h+1$ word with that numerator and $k+1$ odds exists **if and only if** the odd-denominator rational shortcut orbit from
+\[
+ x_0=3^{-k}-1
+\]
+has $x_h=1$ and has used exactly $k+1$ odd departures through time $h$. Parity on a reduced odd-denominator rational is the parity of its numerator; the formulas are the ordinary shortcut formulas.
+
+To see this, decode the proposed normalized offset $z_0=(2^h-1)/3^k$. At each clock choose E on an odd numerator and update $z\mapsto(z-1)/2$, or choose O on an even numerator and update $z\mapsto3z/2$. By the normalized-offset argument this reaches zero in $h+1$ letters with $k+1$ odds precisely when the desired word exists. Its first $h$ letters agree with the decoder from $-3^{-k}$, since the difference has $h$ binary digits of agreement. Under $x=-z-1$, the latter decoder is exactly the rational shortcut trajectory from $x_0$. If $p_h$ is the shared odd count through clock $h$, the residual state on the desired offset is
+\[
+ z_h=3^{p_h-k}-x_h-1 .
+\]
+In a valid word $p_h$ must be $k$ or $k+1$. After $k$ odds the rational orbit has reached a positive integer (shown below); therefore if $p_h=k$ then $z_h=-x_h<0$, which cannot decode to zero in the remaining step. If $p_h=k+1$ the remaining letter must be E, which reaches zero precisely when $z_h=1$, equivalently $x_h=1$. Conversely these conditions force the terminal E and give the exact word. The special surplus $k=1$ is the known half-start alternative for every $h\ge2$, from the formal coincidence $EE(0)=EO(0)$.
+
+**Only one candidate falling length for each $k\ge2$.** Write $\tau_k$ for the clock of the $k$th odd departure on the rational orbit, and $N_k=x_{\tau_k}$. The denominator starts at $3^k$, remains unchanged on E, and loses exactly one factor 3 on each O until it becomes 1. An even run with nonzero numerator is finite since its binary valuation drops by one at each step. The first step is E and puts $x>-1/2$; the first subsequent O puts $x>-1/4$. It cannot hit zero on that first O, since $k\ge2$ and its denominator is not yet cleared. If still negative at the second O, its value before that O remains $>-1/4$, and the O makes it positive. This proves that $\tau_k$ is finite and $N_k$ is positive.
+
+Write $N_k=2^s m$ with $m$ odd and $Y=(3m+1)/2$. To reach 1 with exactly **one** further odd departure, the path must first take the $s$ forced halvings, then the odd step, and then halve $Y$ to 1. This is possible if and only if $Y$ is a power of two, in which case the unique falling length admitting this surplus is
+\[
+ h=\tau_k+s+1+\log_2Y .
+\]
+For even $k\ge2$, the rational starts for $k$ and $k+1$ have the same state after two steps: the former takes EE and the latter EO, both giving $(3^{-k}-1)/4$. Their remaining denominators and states agree. Consequently they have the same $\tau_k,N_k$ and admissible $h$, if any.
+
+**Actual smaller visitors.** For any valid $h,k$ with $a\ge k$ and $(y+1)/2^k>1$, the alternate word gives the positive visitor $(y+1)/2^k-1$, using exactly $h-k$ even steps, by the equal-offset companion identity. To be smaller than a fixed earlier start $n$ it suffices that $y+1<2^k(n+1)$. For example $h=28$ admits both $k=12,13$, $h=31$ admits $10,11$, and $h=65$ admits $24,25,26,27$. These compare to the original threshold even when the local anchor is much higher. There is still no argument forcing a fixed exceptional orbit to encounter a suitable exact fall and height.
+
+~~~sh
+python3 scripts/merger_first_rebound_decoder.py | cmp - results/merger-first-rebound-decoder.json
+~~~
+The replay follows the rational starts for $2\le k\le128$ until their denominator clears, then applies the power-of-two criterion. Independently it decodes the finite offsets at every $1\le h\le100$ for all possible surpluses ($3^k\le2^h-1$, from the first alternative E's contribution). The two methods agree on the whole stated window. The argument, not this receipt, proves the equivalence for every $h,k$.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 

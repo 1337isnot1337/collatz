@@ -58,6 +58,8 @@ The [sparse first-offset check](mergers-and-sieves.md#negative-parity-decoding-a
 
 The [unscaled-reference proof](mergers-and-sieves.md#the-unscaled-reference-in-the-two-rise-obstruction) removes the need for cap-specific ray gates.
 
+The [first-rebound comparison](mergers-and-sieves.md#odd-denominator-decoding-at-the-first-rebound) connects the classification to parity on odd-denominator rationals.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
