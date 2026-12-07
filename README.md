@@ -570,3 +570,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Unbounded-grade rebound obstruction](research/descent-or-merger.md#most-fall-lengths-miss-even-unbounded-grade-improved-words-at-the-rebounds) excludes improved equal-offset words at both rebounds for many prescribed fall lengths, with no cap on the visitor word's odd count.
 
 [Short mixed arrivals](research/descent-or-merger.md#short-mixed-arrivals-cover-gaps-of-the-two-rebound-offset-method) reach the second-fall bottom in many cases missed at both equal-offset rebound sites.
+
+[Two-even near-return arrivals](research/descent-or-merger.md#a-second-incoming-halving-adds-an-exact-share-of-near-returns) give a larger exact length density and a finite census for any fixed even budget.

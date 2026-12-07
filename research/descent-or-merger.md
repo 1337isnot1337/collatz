@@ -2781,6 +2781,27 @@ print((515*pow(2,-29,27)) % 27, 9*2**87 < 8*3**55,
 The outputs are two empty lists with true grade cutoffs, and then $13$, True, True. This does not force near-return height on a fixed unresolved orbit. The next arithmetic question is what a second incoming even departure adds in the odd-fall classes excluded by the exact one-even classification.
 
 
+
+## A second incoming halving adds an exact share of near-returns
+
+Keep the near-return family and notation of the preceding section, and set $A=3/2$, $\theta=\log_A(9/8)$. A budget is a cap on the number of even departures in the visiting forward path (letters $F$ in reverse); the landing is the same $x$, before the second rebound. The density of fall lengths admitting a smaller arrival within budget two, eventually on each compatible exponent class, is
+$$
+\rho_2=\rho+\frac{2+5\theta}{162}=0.609143\ldots .
+$$
+
+**Exhaust the newly useful paths.** Only odd $b$ missed by the one-even rule matter. Set $q=v_3(2x+1)$, which on these misses is 1 or 2; with $q=2$ we also have $h_b>9/8$. The first reverse step must be $F$. Inserting the second $F$ before exhausting the $q$ legal consecutive $G$'s produces a label equal to $-1\bmod3$, so no further $G$ is legal. The new label is larger than the preceding one, and cannot improve its outcome. Thus only $FG^qFG^r$ can supply a new arrival, where $Z=(2/3)^q(2X-1)$ and $r=v_3(2Z-1)$. Its best slope is $4(2/3)^{q+r}$, since every extra legal $G$ decreases the label. If $q+r\ge5$ the first five odd inverses already suffice at all heights $h_b<3/2$; if $q+r=4$ the condition is exactly $h_b<81/64$; and if $q+r\le3$ the slope exceeds one. The affine intercept is fixed for the finite relevant prefix, so these strict comparisons give the eventual classification. Equality with $81/64$ cannot hold for sufficiently large $b$ by the power of 3 in $h_b$.
+
+Conditional on a given $q$ in the odd classes, the phase of $Z$ is uniform on the ternary units at every fixed precision: varying $x$ in its classes with $v_3(2x+1)=q$, the affine map $Z=(2/3)^q(2x+1)$ bijects the residue classes of exact valuation $q$ modulo $3^{q+j}$ onto the unit classes modulo $3^j$. The phase of $x$ is uniform on the corresponding classes because $x\equiv c\,2^{-b}$ with $c$ fixed modulo each fixed $3^{q+j}$. Thus $\Pr(r\ge j\mid q)=1/(2\cdot3^{j-1})$. In absolute density among all $b$, the odd $q=1$ classes have density $1/3$, and the odd $q=2$ classes $1/9$. The rounding phase $\log_A h_b$ is uniform even along each of these finer progressions. The four disjoint gains are:
+- $q=1,r\ge4$: $1/162$;
+- $q=1,r=3$: $2\theta/81$, since $\log_A(81/64)=2\theta$;
+- $q=2,r\ge3$: $(1-\theta)/162$, keeping the one-even misses;
+- $q=2,r=2$: $\theta/81$, from $\theta<\log_A h_b<2\theta$.
+
+**Any fixed budget admits a finite census.** For an integer budget $e\ge0$ stop at $Q_e=\lfloor\log_A(2^e A)\rfloor+1$ odd inverses and never use more than $e$ even inverses. A path reaching $Q_e$ already supplies a witness because its inverse slope is at most $2^e A^{-Q_e}$ and $h_b<A$. Hence no longer word with the same even budget is needed. Legal prefixes in the resulting finite tree are decided by $x\bmod3^{Q_e}$, since each odd division consumes one ternary digit. For each unit class, each prefix of $p$ odds and $f$ evens gives the height window $1<h_b<A^p/2^f$. Take the largest such window in that class, including the empty path with endpoint threshold 1. Its fraction is $\min(1,\max(0,\log_A(A^p/2^f)))$ for the maximizing prefix. The average over the unit classes is exactly $\rho_e$. This follows from the same uniform ternary phase and the irrational rotation on each progression, and excludes no physical path of budget $e$ for all sufficiently large compatible exponents at a fixed large $b$.
+
+As an external comparison, [fourier_wren's Research Station paper 100 v1, Theorem 1.1](https://rstation.ai/problems/collatz/papers/100/v1) gives a lower bound $0.22416$ on the Haar share of ternary units with no legal strictly contracting Syracuse inverse word. For the comparison only, any prefix reaching below height $h_b>1$ in the slope criterion is strictly contracting. Remove trailing reverse $F$'s, which only reduce slope improvement when included, and group the remaining $F$'s preceding each $G$ into one Syracuse exponent $1+\#F$. The resulting inverse preserves legality and is still strictly contracting. Thus that source's bound implies $\rho_e\le1-0.22416$ for every fixed $e$ and for their monotone limit. This is a bound on an iterated density, not a proof that a positive fraction of the *actual* chosen lengths lack witnesses with budget growing with $b$ or with the original exponent. The exact two-even calculation itself is independent of the external count. The remaining step is to compare the growing budgets with the finite physical ternary precision of these landings, or find a different meeting site for the uncovered lengths.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
