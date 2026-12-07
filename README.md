@@ -184,6 +184,8 @@ For a narrow band of terminal grades reached by one dominant final jump on the t
 
 The length gaps for two bands of dominant final jumps survive the shrinking near-return phase and the existing periodic filter. A positive fraction remains, but other bands and inverse paths are still uncontrolled. [Joint phase count](research/descent-or-merger.md#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters)
 
+Working in the original shifted shadow screens dominant terminal odd runs across every sign entrance jointly. A factor-two band leaves more than 18% of filtered phase lengths when the last run starts by one-twentieth of the lower grade. Earlier long runs and other scales remain uncontrolled. [Entrance-independent covering](research/descent-or-merger.md#the-dominant-run-covering-holds-jointly-for-every-sign-entrance)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
