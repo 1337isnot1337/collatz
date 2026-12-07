@@ -276,6 +276,8 @@ The [paired rounded-cycle comparison](inverse-orbits-and-sufficient-sets.md#pair
 
 The [linked lag-area comparison](inverse-orbits-and-sufficient-sets.md#lag-area-and-two-independent-target-arrivals) separates the exact abstract clock budget from realizable linked inverse paths.
 
+The [residual odd-rank comparison](inverse-orbits-and-sufficient-sets.md#residual-odd-rank-after-a-forced-linked-rise) separates a uniform $S$-unit count from bounded-clock ray transport and from arbitrary-rank arrival.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

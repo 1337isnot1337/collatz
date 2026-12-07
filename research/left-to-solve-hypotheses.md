@@ -1000,6 +1000,33 @@ If $Q=0$ there is nothing to maximize. Otherwise, the successive slopes of each 
 
 **Independent arrival clocks.** Suppose the arms hit fixed positive targets $A,B$ with opposite basin labels at respective times $t,s$, using full odd budgets $P',Q'$. Since meeting at any common time would force the same basin, the previous bound applies up to $h=\min(t,s)$. Also $T(n)\ge n/2$ and both starts are at least $x$, so $h\ge\log_2(x/\max(A,B))$. By monotonicity of $E$ in both budgets, the displayed clock bound with $P',Q'$ must dominate this lower bound. A bounded budget on one arm therefore forces the other to have order at least $\log x$; allowing the targets to vary below $x^\gamma$ for fixed $\gamma<1$ gives the same conclusion with $(1-\gamma)\log_2 x$. This sharpens the allowed clock region but does not supply any shared-parameter joint predecessor witness or count. The missing step is a linked construction with one arm large enough in odd rank, not two separately rounded short inverse paths.
 
+
+### Bounded residual odd rank on a linked dyadic ray
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers be $T(2n)=n$, $T(2n+1)=3n+2$. Fix any positive integers $A,B,d$. On the linked dyadic ray $x=2^t A$, $t\ge0$, the left arm reaches $A$ in $t$ even steps. The right arm begins at $3^d x-1$ and its first $t$ steps are all odd: at time $j\le t$ its value plus one is $3^{d+j}2^{t-j}A$. This follows inductively from $T(n)+1=3(n+1)/2$ for odd $n$. Thus the right residual start is $A3^{d+t}-1$. If $3^d x-1>B$, no earlier point in the increasing forced segment can equal $B$.
+
+**Uniform bound for residual arrivals.** For every integer $R\ge0$, the number of integers $k\ge1$ for which $A3^k-1$ has a prefix ending at $B$ with at most $R$ odd departures (of any total length) is at most
+$$
+\sum_{r=0}^R\exp\!\big((6(r+2))^{3(r+2)}(r+3)\big).
+$$
+This bound is uniform in the positive integers $A,B$; it bounds a count of exponents, not the largest possible exponent.
+
+To prove it, take any prefix of length $h$ with exactly $r$ odd departures, at $0\le j_1<\cdots<j_r<h$. The one-step affine rule, iterated, gives
+$$
+2^h B=A3^{r+k}+\sum_{i=1}^r3^{r-i}2^{j_i}-3^r .
+$$
+Indeed each odd departure at $j_i$ adds $2^{j_i}$ to the current affine numerator; each later odd departure multiplies it by $3$, and even departures only advance the denominator. Divide by $B2^h$. The resulting equation with right-hand side one has $r+2$ nonzero rational coefficients multiplying the variables
+$$
+(3^k2^{-h},\,2^{j_1-h},\ldots,2^{j_r-h},\,2^{-h}).
+$$
+They lie in a multiplicative subgroup of rank at most $r+2$: generate with common dyadic scaling in all coordinates, independent dyadic scaling in each of the $r$ middle coordinates, and multiplication by three in the first coordinate. The solution is nondegenerate in the sense of [Evertse–Schlickewei–Schmidt, Theorem 1.1](https://arxiv.org/pdf/math/0409604#page=2). After unscaling, the only negative term is $-3^r$; the positive term $A3^{r+k}$ already exceeds $3^r$. Any nonempty sum of the remaining positive terms has ternary valuation equal to the least of their distinct valuations $0,\ldots,r-1$, so it cannot equal $3^r$. Hence no nonempty subsum vanishes. The cited theorem bounds the number of nondegenerate tuples by the $r$th summand in the displayed bound. The last coordinate recovers $h$ and the first then recovers $k$, so it also bounds the number of exponents. Sum over $r\le R$.
+
+**A growing budget in exponent count.** For any fixed $0<c<1/3$ and all sufficiently large integers $K$, take
+$$
+R_K=\left\lfloor c\,\frac{\log\log K}{\log\log\log K}\right\rfloor .
+$$
+The logarithm of the bound for $R_K$ is at most $(\log K)^{3c+o(1)}$, by taking logs of $(6(R_K+2))^{3(R_K+2)}(R_K+3)$; thus the count is $K^{o(1)}$, uniformly in $A,B$. A union bound gives at most $K^{\delta+o(1)}$ exponents if the target is allowed to vary among the positive integers at most $K^\delta$, for any fixed $\delta\ge0$. Here $K$ is an exponent cutoff, not a height cutoff for the exponentially large starts. Even when an unbounded sequence of linked starts on the dyadic ray is known to reach a fixed right target, its residual odd count cannot stay bounded. Neither existence of such an unbounded sequence nor any bound at unrestricted rank follows. A construction would need growing residual rank; the first open implication is to produce joint, same-parameter arrivals at a useful rate without a bounded-rank assumption.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.

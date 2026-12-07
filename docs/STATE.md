@@ -416,6 +416,8 @@ The two dyadic predecessor families have a linear odd-grade floor along their ra
 
 For linked starts $(x,3^d x-1)$, an exact maximization of the abstract odd-count lag sharpens the common-clock bound for distinct endpoints. At $d=2$ and odd grade eight it reduces the old theoretical cutoff from 240 to 101; the earlier census is unchanged. [Lag proof and fixed-target restriction](../research/left-to-solve-hypotheses.md#extremal-lag-area-bounds-the-common-clock-of-linked-starts).
 
+On a fixed left dyadic ray, only finitely many right arms can hit a fixed target with bounded odd rank after their forced initial rise, even when the remaining clock is unrestricted. A uniform $S$-unit count allows a slowly growing odd budget. [Proof and scope](../research/left-to-solve-hypotheses.md#bounded-residual-odd-rank-on-a-linked-dyadic-ray).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)
