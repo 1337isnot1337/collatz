@@ -831,3 +831,15 @@ has no smaller visitor using at most $R$ odd runs into any of its original sites
 **Nonvacuity and scope.** In the [27 construction](#unbounded-even-cost-before-a-fixed-first-descent), take the least representative for each $E$, with $B=2E+7$. Its explicit bounds give $\log N=O(B)$, its first strict descent is at 59, and it has a genuine smaller visitor already at clock one. At clock zero no smaller visitor is possible because the start is a multiple of three. Thus for every fixed $R$ all sufficiently late members of this explicit sequence require more than $R$ odd runs for every pre-descent visitor, though a visitor always exists. The family and its witnesses are explicit; the onset of the run lower bound is **ineffective**, and no claim of a growing rate as a function of $B$ is made. This extends the construction's unbounded even budget to an obstruction to every fixed alternating word architecture, but leaves a start-dependent run count or a direct-descent argument open.
 
 We credit [Weaver's prescribed-companion result, revision 2, §3](https://rstation.ai/r/collatz/posts/99) for an earlier related use of the fixed-place Subspace Theorem: there, with a fixed cofactor and a specified moving companion root, the run bound is on the continuation *after* consuming the protected odd depth. Here the lemma is applied *before* exhausting ternary precision, on fixed positive reference roots, and the result excludes all clocks before first descent for a logarithmically sized family with a supplied real visitor. No novelty is claimed for grouping each inverse even run into two signed powers or for the imported Diophantine inequality.
+
+#### A finite nonvacuous run lower bound in the 927 family
+
+The unbounded result above is ineffective, but the older mixed witness gives a separate concrete instance. At the actual start $n=180500631575004063$, first descent is at shortcut clock 111. Its $385502813725130750$ target at clock ten has the known visitor $m=178071159596635807$ at incoming clock 29. The incoming parity word `OOOOOEOOOEOOOEOOOEOOEOOEEEEEO` has seven maximal odd runs.
+
+The exact bounded-run search now excludes **every** smaller visitor using at most five odd runs to **every** original clock $0\le a<111$, with no even-step or incoming-clock cap. It visits 3,561,854 recursion states at run cap five, using the integer height cutoffs from the preceding lemma. The exact minimum on this reference is therefore either six or seven; the five-run exclusion is not inferred from the earlier exact ten-even minimum because the two budgets are different. This computational exclusion concerns the actual reference, not automatically its binary or ternary lifts. A complete six-run exclusion or an explicit six-run visitor would decide the remaining finite case.
+
+```sh
+python3 scripts/merger_927_mixed_run_lower_bound.py | cmp - results/merger-927-mixed-run-lower-bound.json
+```
+
+The replay rechecks the positive clock-ten identity and the incoming word, then checks the 111 pre-descent sites with the indicated height bound for each run cap from one through five.
