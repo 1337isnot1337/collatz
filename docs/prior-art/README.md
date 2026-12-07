@@ -240,6 +240,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Signed second moments and the calendar opportunity clock](inverse-orbits-and-sufficient-sets.md#signed-second-moments-and-the-calendar-opportunity-clock) records the exact norm comparison and the conditional slow growth bound.
 
+The [endpoint covariance comparison](inverse-orbits-and-sufficient-sets.md#endpoint-covariance-and-sparse-binary-refinement) distinguishes cancellation of signs from summability of unsigned failures in the pinned adjacent-merger drafts.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

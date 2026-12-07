@@ -318,6 +318,36 @@ This is summable. Each such color change requires at least one different opportu
 
 This separates a genuine, but very slow, calendar lower bound from the random-walk law in opportunity time. It does not imply a corresponding deterministic-depth lower rate of signed fluctuation without retaining its random clock. The open step is an arithmetic upper bound for $S_{k,N}$ in a cylinder, or a new mechanism approaching it; the finite-block Fourier estimate only forces the opposite direction on widely separated levels.
 
+
+### Zero signed correlations do not bound the opportunity clock
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the shortcut map on positive integers, $T(2n)=n$ and $T(2n+1)=3n+2$. On a uniformly sampled ray in $[1,2)$ keep $f_j=b(\lfloor2^j x\rfloor)$, $a_j=b(3\lfloor2^j x\rfloor+2)-f_j$ and the fair next bit $\xi_{j+1}$. The following identities also hold under conditioning on any fixed dyadic cylinder, for indices at or beyond its depth.
+
+**The signed off-diagonal sum is an endpoint term.** For $j<k$, $a_j$ is known before $\xi_{k+1}$, so $\mathbb E[a_j a_k]=2\mathbb E[a_j(f_{k+1}-f_k)]$. When $a_j\ne0$, the two children have opposite colors; when $a_j=0$ both sides below vanish. Thus $\mathbb E[a_j f_{j+1}\mid\mathcal F_j]=a_j/2$, and for $j<N$
+$$
+\sum_{k=j+1}^{N-1}\mathbb E[a_j a_k]
+=2\mathbb E[a_j(f_N-1/2)].
+$$
+For $S_{u,N}=\sum_{j=u}^{N-1}a_j$ and $Q_{u,N}=\sum_{j=u}^{N-1}|a_j|$ it follows that
+$$
+\mathbb E S_{u,N}^2=\mathbb E Q_{u,N}+4\mathbb E[S_{u,N}(f_N-1/2)].
+$$
+The total ordered off-diagonal contribution to the second moment (counting each unordered pair twice) has absolute value at most $2\|S_{u,N}\|_2$. Using the martingale comparison in the preceding section, this is at most $2\sqrt{\mathbb E Q_{u,N}}+4$. So even perfect cancellation between different depths would not control a divergent diagonal.
+
+For disjoint blocks $u<v\le w<z$, set $U=S_{u,v}$ and $V=S_{w,z}$. Then $\operatorname{Cov}(U,V)=2\mathbb E[(U-\mathbb E U)(f_z-f_w)]$. On a fixed conditioning cylinder $J$, the shell-prefix discrepancy and step structure of $U$ imply, for $w\ge v$ and $w\ge 2$,
+$$
+|\operatorname{Cov}_J(U,V)|\ll |J|^{-1}\frac{2^v}{\sqrt{v+1}}\, w^{-\beta}.
+$$
+Indeed $f_j$ has $O(2^j/\sqrt{j+1})$ changes by the adjacent balanced nonfusion bound already used above. A change of $b(3n+2)$ over a step in $n$ requires a jump among the three ordinary consecutive edges from $3n+2$ to $3n+5$. These triples of edges are disjoint and lie in two adjacent shells, with at most one shell interface. Consequently the total variation of $U$ is $O(\sum_{j<v}2^j/\sqrt{j+1})=O(2^v/\sqrt{v+1})$. The centered $U$ has integral zero on $J$; its step expansion into constants and indicators of terminal subintervals of $J$, with coefficient absolute sum bounded by twice the variation, can be integrated against $f_s-p_s$. Each interval integral is $O(s^{-\beta})$ by the two endpoint discrepancy bounds. Apply this at $s=w,z$ and normalize by $|J|$. This bound is useful only at very remote depths; the first identity does not need that restriction.
+
+**An obstruction to using covariance cancellation as the missing estimate.** Here is a synthetic dyadic labeling, not a Collatz invariant. Set $F_0=0$. For $m=1,2,\ldots$, write $r_m=\lceil\log_2(m+1)\rceil$, and partition the successive fair bits into blocks of $r_m$ trigger bits followed by one reset bit $X_m$. Let $j_m=\sum_{i=1}^m(r_i+1)-1$ be the depth just before $X_m$. At $j_m$, if all $r_m$ trigger bits are zero, put $A_{j_m}=1-2F_{j_m}$, and otherwise put $A_{j_m}=0$; at all other depths put $A_j=0$. Define $F_{j+1}=F_j+\xi_{j+1}A_j$. This is an adapted binary process and its left child always inherits its parent's color. At each triggered depth the new color is exactly $X_m$, irrespective of the previous color.
+
+Condition on all the trigger bits. The nonzero signs are then the constant initial sign followed by signs of distinct, independent fair reset bits, since each such sign is determined by the preceding triggered reset. Hence $\mathbb E[A_jA_k]=0$ for every $j<k$. Yet $\mathbb E|A_{j_m}|=2^{-r_m}\ge1/(2(m+1))$, so the expected clock diverges, and its signed sum has unbounded second moment. The triggers are independent, so infinitely many occur almost surely. On any fixed dyadic cylinder, after the first full trigger block beyond its depth the probability of no reset by depth $N$ tends to zero, by the divergent sum of trigger probabilities. On the complementary event the latest triggered reset bit is fair even conditional on the trigger pattern. Therefore $F_N$ has limiting mean $1/2$ on each cylinder.
+
+In addition, the proportion $d_j$ of adjacent depth-$j$ cells with different labels (number of jumps divided by $2^j$) is $O((j+1)^{-1/2})$. If both children inherited always, normalized jumps would halve. Changing only the right child on the triggered parents can add at most two edges per changed cell, so $d_{j+1}\le d_j/2+\mathbb E|A_j|$. The latter is zero or $2^{-r_m}\le1/(m+1)=O((j_m+1)^{-1/2})$ because $j_m=O(m\log(m+1))$. Iterating the recurrence gives the bound (split the geometric sum at $j/2$). These properties still do not give the exact odd rule: writing $B(n)$ for this artificial label, the first reset gives $B(5)=1$, whereas even inheritance gives $B(8)=B(1)=0$, and $T(5)=8$. This example cannot refute Collatz.
+
+**Handoff.** The second-moment route now needs an arithmetic estimate on the diagonal, $\sum_{j\ge u}\Pr_J(a_j\ne0)<\infty$ on some one fixed cylinder, which cannot follow from cancellation of these signed pairs alone. One complementary step is to couple the signed jumps themselves across the exact affine rule: with $D(n)=b(n+1)-b(n)$ and $a(n)=D(2n)$, one has $D(n)=D(2n)+D(2n+1)$ and $\sum_{i=0}^2D(3n+2+i)=D(n)+a(n+1)-a(n)$. The question is whether the coupled two-edge and three-edge relations, on actual integer chains, force enough annihilation of nonzero jumps. The synthetic example does not satisfy that coupling.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

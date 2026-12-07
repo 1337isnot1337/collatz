@@ -352,6 +352,8 @@ The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an 
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)
 
+Even zero signed correlations across all distinct depths do not bound the disagreement clock: the true off-diagonal sum is an endpoint term, and a synthetic sparse binary refinement has zero correlations but a divergent diagonal. The remaining step must use arithmetic to bound opportunities, not just signs. [Identity, obstruction, and affine jump handoff](../research/left-to-solve-hypotheses.md#zero-signed-correlations-do-not-bound-the-opportunity-clock).
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)
