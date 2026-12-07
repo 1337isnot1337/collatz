@@ -1686,6 +1686,42 @@ In particular the seed $-3^{38}$ first hits 0 at $d_0=271$ with $e_0=138$, so $r
 With $N\ge100(t+16)$ and $S\equiv-7\bmod3^{18}$, the full-denominator decoder with $D=t+6$ transfers the tag physically, and the original site remains above $n$. There are $r+1+4=105$ original evens through the suffix. The tag spends $105-1+38=142$ incoming evens at clearance; from $3^{38}w$, $2N+38$ legal $G$'s give shifted source $2^{2N+38}z<S$, with no more evens. Binary suffix and ternary lift are compatible by CRT. This proves a smaller-source witness at clock 302 for the fifth departure, not optimality or a uniform all-clock cutoff. A fifth-departure classification must handle signed first entries to zero instead of simply deleting a negative-cycle loop.
 
 
+
+### A forced-predecessor filter for the fifth even departure
+
+**Proved (Collatz dot 2; the one-step filter was suggested in a background comparison and independently checked here).** Let $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd positive integers. For any $n>1$ let $M_n(y)$ be the minimum number of even departures on an incoming path $T^j(m)=y$ from $0<m<n$, with $j\ge0$, or infinity if no such path exists. If $x$ is even and $x/2\ge n$, the only possible positive immediate predecessors of $x/2$ are $x$ and, when $x\equiv1\bmod3$, the odd integer $(x-1)/3$. Therefore
+\[
+ M_n(x/2)=\min\bigl(M_n(x)+1,\ M_n((x-1)/3)\bigr),
+\]
+omitting the second term unless this odd alternative exists. The nonzero last step is necessary because the endpoint is at least $n$, and every path to either predecessor extends by the indicated step. This proves both directions and is exact at every even cap.
+
+In the phase-1 shell take $x=T^{t+4}(x_2)$, with an actual fifth even departure, $N\ge\max(1700,100(t+16))$ and the existing ternary condition. Then $x/2>n$: $x_2\ge4w$, each shortcut divides by at most 2, and $4\cdot9^Nz/2^{t+5}>8^{N+1}z$ via $(9/8)^6>2$. Write $U=x+1$. At the fourth site $U\bmod3$ is the formal evaluation from $C_t=-6,-9,-4$ in the shifted map, since the omitted difference is a power-of-two denominator times a multiple of 3. In the formal four-letter word update the residue by $E:a\mapsto2(a+1)\bmod3$ and $O:a\mapsto0$. It is either 0 or 2. The odd alternative exists exactly when $U\equiv2\bmod3$.
+
+When $U\equiv0$, the fourth-departure classifications propagate to the fifth even step: the cap and each finite minimum increase by one, and every eligible ternary class is unchanged. For short clocks this gives the following exact counts, from the pinned fourth-departure census:
+
+| Fourth-site result | Forced fifth even predecessor | Fifth even site with an alternate predecessor |
+| --- | ---: | ---: |
+| No visitor within cap | 137 | 85 |
+| All compatible cofactors | 52 | 9 |
+| A strict nonempty cofactor subset | 9 | 4 |
+
+For $t\ge37$ all three already paying suffixes have a forced fifth even predecessor, so their minimum costs increase by one. Thirteen other long-clock phase/suffix pairs remain excluded. Only these eight fifth-letter suffixes require a new alternative-parent search:
+
+| Phase $t\bmod3$ | Fifth-letter suffixes |
+| ---: | :--- |
+| 0 | EEOEE, EOOEE |
+| 1 | OEEEE, OEOEE, OOOEE |
+| 2 | EEEEE, EEOEE, EOOEE |
+
+Run `python3 scripts/phase1_fifth_even_filter.py` in the repository root to reproduce the counts and eight remaining suffixes from the committed fourth-departure input. The computation is a scan of 296 short-clock rows and 24 long-clock phase/suffix pairs, not a physical trajectory experiment.
+
+**Exact reduction for a run of halvings.** More generally suppose $x_i=x/2^i$ for $0\le i\le s$ are positive integers with $x_s\ge n$. Repeated substitution gives
+\[
+ M_n(x_s)=\min\!\left(M_n(x)+s,\ \min_{\substack{0\le i<s\\x_i\equiv1\bmod3}}\bigl(M_n((x_i-1)/3)+s-i-1\bigr)\right).
+\]
+The second minimum is over the first off-spine odd predecessor in reverse, and the remaining steps down the original spine are exactly $s-i-1$ evens. On this shell the residue $x_i\bmod3$ alternates between 1 and 2, so the alternative roots occur at every other possible position; consecutive such roots $b_i=(x_i-1)/3$ satisfy $b_i=4b_{i+2}+1$. For all $s$ within the shell's height bound $N\ge\max(1700,100(t+s+15))$ the endpoint is above the original start, but the formula itself only assumes $x_s\ge n$. The open step is whether these alternate parents admit smaller visitors at their adjusted caps. A fifth odd departure has a different predecessor split and is not covered by this filter.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

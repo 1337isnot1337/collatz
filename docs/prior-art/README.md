@@ -358,3 +358,5 @@ The [physical rotation comparison](exceptional-paths.md#rotating-a-contracting-w
 The [long-lock fourth-departure comparison](mergers-and-sieves.md#persistent-tags-at-changed-phases-of-the-negative-five-cycle) separates inherited signed phases and finite exceptions from earlier prescribed histories and matched-depth inverse minima.
 
 The [short fourth-departure census comparison](mergers-and-sieves.md#comparing-every-terminal-on-short-fourth-departure-cylinders) distinguishes an exhaustive all-tag residue minimum from constructive residue families and matched-depth minima.
+
+The [fifth-even last-step comparison](mergers-and-sieves.md#last-step-transport-of-the-fourth-departure-classification) separates ordinary shortcut predecessor transport from fixed-arrival counts and forced-map frontiers.
