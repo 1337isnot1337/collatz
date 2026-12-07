@@ -14,6 +14,8 @@ The [rational proxy overlap comparison](exceptional-paths.md#comparing-rational-
 
 The [three- and four-defect comparison](exceptional-paths.md#three-defect-coprimality-and-a-four-defect-exception) uses Levin's multivariate gcd theorem and records a primitive four-defect exception to full-size denominators.
 
+The [sharp four-defect comparison](exceptional-paths.md#optimality-of-quarter-cancellation-at-four-defects) distinguishes four even departures from the reviewed stgoa four-mismatch rotation counterexample.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.

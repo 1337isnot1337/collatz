@@ -46,6 +46,8 @@ Overlapping bounded-gap record windows glue to the same negative rational cycle 
 
 With exactly three even departures, the three-clock proxy denominator is nearly full unless all three odd-run lengths are equal. A primitive four-departure family instead cancels one quarter of the logarithmic denominator. Consequently a no-repetition condition alone does not extend the three-departure bound. [Three-defect proof](../research/first-descent.md#exactly-three-defects-full-denominator-except-for-a-repeated-single-run) · [Exact four-defect obstruction](../research/first-descent.md#a-primitive-four-defect-family-with-an-exact-large-cancellation)
 
+One quarter is optimal on the logarithmic scale at exactly four even departures: every primitive four-departure window has reduced denominator $\gg_\epsilon 3^{(3/4-\epsilon)B}$ for each $\epsilon>0$, where $B$ counts odd inputs. This does not bound the occurrence of such windows along a single orbit. [Sharp four-defect bound](../research/first-descent.md#sharp-cancellation-bound-for-primitive-four-defect-windows)
+
 For genuine successive tail minima of an escaping orbit, a two-log bound and disjoint block budgets give a power saving in the count of excursions confined below a fixed multiple of their starting height. Mismatch bands pay a stronger cost from the correction alone. Close endpoints do not imply such confinement for a finite segment, even with a logarithmically long rising continuation after the return. [Clock bounds and excursion control](../research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 ## A smaller-start merger as an induction witness
