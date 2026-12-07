@@ -1027,6 +1027,37 @@ R_K=\left\lfloor c\,\frac{\log\log K}{\log\log\log K}\right\rfloor .
 $$
 The logarithm of the bound for $R_K$ is at most $(\log K)^{3c+o(1)}$, by taking logs of $(6(R_K+2))^{3(R_K+2)}(R_K+3)$; thus the count is $K^{o(1)}$, uniformly in $A,B$. A union bound gives at most $K^{\delta+o(1)}$ exponents if the target is allowed to vary among the positive integers at most $K^\delta$, for any fixed $\delta\ge0$. Here $K$ is an exponent cutoff, not a height cutoff for the exponentially large starts. Even when an unbounded sequence of linked starts on the dyadic ray is known to reach a fixed right target, its residual odd count cannot stay bounded. Neither existence of such an unbounded sequence nor any bound at unrestricted rank follows. A construction would need growing residual rank; the first open implication is to produce joint, same-parameter arrivals at a useful rate without a bounded-rank assumption.
 
+
+### Exact binary sampling of the linked residual starts
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use $T(2n)=n$ and $T(2n+1)=3n+2$ on the positive integers. Fix a positive integer $A=2^aA_0$ with $A_0$ odd, and write $z_k=A3^k-1$ for integers $k\ge1$. This is the residual family from the linked dyadic ray: with $x=2^tA$, the other arm $3^d x-1$ first takes $t$ forced odd steps to $z_{t+d}$.
+
+**Exact finite word law.** For $m\ge3$, powers of $3$ modulo $2^m$ have order $2^{m-2}$ and run once through exactly the units congruent to $1$ or $3\bmod8$ in a full period. In fact $v_2(3^{2^j}-1)=j+2$ for every $j\ge1$, by the base value $3^2-1=8$ and successive squaring (the other factor $3^{2^j}+1$ has valuation one). This proves the order, since the order divides the order of the group of units, a power of two. The stated two classes contain exactly $2^{m-2}$ residues and contain every power. Thus for every depth $h\ge a+3$ the exponent period $2^{h-a-2}$ samples one representative of each of the two classes
+$$
+z_k\equiv A-1\quad\hbox{or}\quad 3A-1\pmod {2^{a+3}}
+$$
+modulo $2^h$. For each specified low class, the first $a+3$ shortcut parity bits are fixed, and the following $h-a-3$ bits range once through all binary words. Indeed a given parity prefix of length $j$ determines one residue modulo $2^j$: its affine output has odd numerator coefficient $3^p$, so of the two lifts differing by $2^j$, the outputs differ by the odd number $3^p$. They realize opposite next bits. Induction starting with the empty word proves the bijection and the suffix statement.
+
+**Rank bound on arrivals with any clock.** Fix $0<\delta<1/2$. For an arbitrary block of $K$ consecutive positive exponents, let $h=a+2+\lfloor\log_2 K\rfloor$ and $m=h-a-3$. For sufficiently large $K$ each sampled parity word occurs at most twice, because the exponent period is at most $K$ and greater than $K/2$. So the number of exponents with at most $\lfloor\delta\log_2 K\rfloor$ odd departures in their first $h$ steps is at most
+$$
+4\sum_{r\le\lfloor\delta\log_2 K\rfloor}\binom{m}{r}
+\le K^{H_2(\delta)+o(1)},
+$$
+where $H_2(u)=-u\log_2 u-(1-u)\log_2(1-u)$. The entropy estimate follows from $\binom mr\le 2^{mH_2(r/m)}$ (use the binomial term at parameter $r/m$), and the maximum in this sum is at its upper end for large $K$.
+
+For any real $B\ge1$, if $z_k>B2^h$, no iterate at or before step $h$ is at most $B$ because $T(n)\ge n/2$. The number of positive exponents excluded by this size check is $O_A(\log(B+1)+\log K)$, by $z_k=A3^k-1$. Consequently at most $O_A(\log(B+1)+\log K)+K^{H_2(\delta)+o(1)}$ exponents in the block can ever reach a positive target at most $B$ using at most $\delta\log_2 K$ odd departures, regardless of the arrival clock. This is a rank bound for most exponents even for growing $B$ with $\log B=o(K)$. It does not replace the earlier uniform fixed-budget bound on the number of exceptional exponents.
+
+**Typical early descent and its scale.** In the same blocks, outside $O(K\exp(-c_0 h^{1/3}))$ exponents, for an absolute $c_0>0$ and sufficiently large $K$ depending on $A$, the odd count through $h$ is $h/2+O_A(h^{2/3})$. For completeness the uniform suffix has independent fair bits: its centered exponential moment is at most $\exp(m\lambda^2/8)$ since $\cosh(\lambda/2)\le\exp(\lambda^2/8)$. Optimizing Markov in $\lambda$ at threshold $h^{2/3}$ gives the two tails; the two prefixes and the at-most-two lifts have already been accounted for. Exclude also the first $O_A(\log K)$ positive exponents, so that $z_k\ge 2^{2h}$. The exact product along a path with odd count $p$ reads
+$$
+\log_2\!\left(\frac{T^h(z_k)}{z_k}\right)
+=p\log_2 3-h+\sum_{\substack{j<h\\T^j(z_k)\text{ odd}}}\log_2\!\left(1+\frac{1}{3T^j(z_k)}\right).
+$$
+Here the last sum is $O(h2^h/z_k)=o(1)$ from the same lower bound $T^j(z_k)\ge 2^{-j}z_k$. Thus for all but $o(K)$ exponents in each block,
+$$
+T^h(z_k)=z_k K^{-\kappa+o(1)},\qquad \kappa=1-\tfrac12\log_2 3>0.
+$$
+This is a relative descent during one prefix, not entry into any fixed target set: for exponents comparable to $K$ the starting height is exponential in $K$ and the reduction is only a power of $K$. The exact remaining step is a law along the actual residual orbit beyond the logarithmic modulus horizon, or a different construction coupling the two fixed targets. Later blocks cannot be assumed independent by reusing this exact first-word law.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.

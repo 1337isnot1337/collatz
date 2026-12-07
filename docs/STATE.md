@@ -422,6 +422,8 @@ For linked starts $(x,3^d x-1)$, an exact maximization of the abstract odd-count
 
 On a fixed left dyadic ray, only finitely many right arms can hit a fixed target with bounded odd rank after their forced initial rise, even when the remaining clock is unrestricted. A uniform $S$-unit count allows a slowly growing odd budget. [Proof and scope](../research/left-to-solve-hypotheses.md#bounded-residual-odd-rank-on-a-linked-dyadic-ray).
 
+For the residual family $A3^k-1$, the exact binary law gives a logarithmic odd-rank requirement for most exponents before any small fixed-target arrival. It also proves a typical polynomial-factor descent in the exponent cutoff, but only through a logarithmic shortcut clock. [Word count and horizon](../research/left-to-solve-hypotheses.md#exact-binary-sampling-of-the-linked-residual-starts).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

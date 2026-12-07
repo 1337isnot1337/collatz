@@ -284,6 +284,8 @@ The [linked lag-area comparison](inverse-orbits-and-sufficient-sets.md#lag-area-
 
 The [residual odd-rank comparison](inverse-orbits-and-sufficient-sets.md#residual-odd-rank-after-a-forced-linked-rise) separates a uniform $S$-unit count from bounded-clock ray transport and from arbitrary-rank arrival.
 
+The [exponent sampling comparison](inverse-orbits-and-sufficient-sets.md#exponent-sampling-and-the-binary-modulus-horizon) distinguishes exact short binary word statistics from long-time arrival in the exponentially sparse family.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

@@ -354,3 +354,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Residual odd rank after a forced linked rise
 
 [Evertse–Schlickewei–Schmidt, Theorem 1.1 (Annals 2002, arXiv v1)](https://arxiv.org/pdf/math/0409604#page=2) bounds nondegenerate solutions uniformly in the coefficients; here distinct ternary valuations verify nondegeneracy. Unlike a bounded-prefix comparison, this permits arbitrary numbers of even steps after the forced rise. Unlike [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119) at audited head `7bab8dc`, it concerns independent arrival at a specified target rather than clock-preserving merger replacement. It does not prove that any given target is reached from infinitely many exponents. [Derivation](../../research/left-to-solve-hypotheses.md#bounded-residual-odd-rank-on-a-linked-dyadic-ray).
+
+### Exponent sampling and the binary modulus horizon
+
+[Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) gives the parity-to-residue bijection, also proved by the two-lift induction here. Sampling powers of 3 visits exactly two binary classes, rather than all positive starts as in the classical density theorem. The resulting initial-block law is exact over full exponent periods, not a joint law at independently sampled later clocks and not the replacement statement of [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`. [Proof and remaining horizon](../../research/left-to-solve-hypotheses.md#exact-binary-sampling-of-the-linked-residual-starts).
