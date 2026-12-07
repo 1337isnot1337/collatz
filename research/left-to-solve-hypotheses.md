@@ -971,6 +971,35 @@ For displaced grade eight, $d=2,P=Q=8$, giving cap 240. In the earlier binary cy
 The census gives 140 words in 90 target classes, at clocks 15–28. The largest grade-eight coefficient at a fixed target is $6561/32768$, attained on $5330$ and $5740$ modulo 6561, with their least positive representatives already valid. Direct iteration checks all 140 representative endpoints and counts. Replay: `python3 scripts/displaced_grade_eight.py | cmp - results/displaced-grade-eight.json`. [Enumerator](../scripts/displaced_grade_eight.py) · [Output](../results/displaced-grade-eight.json). Every single grade is finite, but a fixed-target bound on their infinite sum remains open.
 
 
+
+### Extremal lag area bounds the common clock of linked starts
+
+Checkpoint by Collatz dot 6, December 7, 2026. The campaign's linked-predecessor background research supplied the lag-sensitive recurrence and the product clock bound; the maximization below gives the exact worst lag area over unconstrained odd-indicator words. Use $T(2n)=n$, $T(2n+1)=3n+2$ on positive integers. For positive integers $x,d$ start $L_0=x$, $R_0=3^d x-1$. Suppose $L_h\ne R_h$ at a common clock $h$, and let the odd counts through that clock be $P,Q$. Write $(z)_+=\max(z,0)$ and define
+$$
+\begin{split}
+E(P,Q,d)=\max\bigg(&\sum_{i=1}^P(Q+d-i)_+,\\
+                  &\sum_{i=1}^P(d-i)_+ + \sum_{j=1}^Q(P-d-j)_+\bigg).
+\end{split}
+$$
+Then
+$$
+ h\le 2(P+Q)+E(P,Q,d)\log_2 3.
+$$
+For $d=2$ and $P,Q\le8$, this gives $h\le101$, since both entries are nondecreasing in $P,Q$ and their values at $8,8$ are $44$ and $16$. The earlier bound was $240$ in the displaced grade-eight case. This replaces a theoretical cutoff only; it neither reruns nor changes the classification reported there.
+
+**Lag recurrence.** At a time with odd counts $p,q$ put $m=\min(p,q+d)$ and $D=3^{p-m}R-3^{q+d-m}L$. The right arm is always prime to three, and the left arm is prime to three after its first odd step. Thus $D=0$ after that first odd step implies $p=q+d$ and $L=R$ by valuations; before it, $D=0$ would give $R=3^{q+d}L$, impossible. A meeting would persist and contradict the distinct endpoints, so $|D|\ge1$ throughout. Initially $D=-1$. For current odd indicators $a,b\in\{0,1\}$, put $m'=\min(p+a,q+d+b)$, $u=p+a-m'$, and $v=q+d+b-m'$. Direct substitution gives
+$$2D'=3^{a+b+m-m'}D+b3^u-a3^v.$$
+When both bits are zero, $2D'=D$. Otherwise the leading coefficient is at most three. With one odd bit the factor in the bound on $|2D'|/|D|$ is at most $4$ times $3^{bu+av}$; with two odd bits it is at most $16$ times that power. For example, the latter follows from $3+3^u+3^v\le16\cdot3^{u+v}$. Multiplying shows $2^h\le 4^{P+Q}3^{S}$, where $S=\sum(bu+av)$. The bound $u\le p$ when $b=1$ and $v\le q+d$ when $a=1$ also gives $S\le PQ+dP$ (sum the increments of $pq$). The exact $S$ can be smaller; if the running adjusted gap has absolute value at most $K$, then $S\le K(P+Q)$.
+
+**Exact maximization of $S$.** Ignore all-even steps. For the purpose of bounding $S$, split simultaneous odd steps as follows, without claiming that the split steps are realized by positive integers. With gap $g=p-q-d<0$ split into a right increment then a left increment; with $g>0$ use left then right; at a tie use either. The resulting area is unchanged: a simultaneous increment costs $|g|$, and in the split only the second step can pay that cost. Thus it suffices to maximize over words in $P$ single left and $Q$ single right increments. The $i$th left move after $q_i$ right moves costs $(d+q_i-i)_+$, and the $j$th right move after $p$ left moves costs $(p-d-j)_+$. For each pair of move indices $(i,j)$, the crossing contributes one precisely if $j+d>i$ and right moves first, or if $i>j+d$ and left moves first; otherwise it contributes zero. In addition the $i$th left move contributes the baseline $(d-i)_+$. Consequently, relative to the word with all left moves first, the gain is
+$$
+\sum_{i=1}^P\phi_i(q_i),\qquad
+\phi_i(q)=\sum_{j=1}^q \operatorname{sgn}(j+d-i).
+$$
+If $Q=0$ there is nothing to maximize. Otherwise, the successive slopes of each $\phi_i$ are nondecreasing, so $\phi_i(q_i)\le(q_i/Q)\phi_i(Q)$. Since $q_i$ is nondecreasing in $i$, the sum of these chord bounds is an average, over $j=1,\ldots,Q$, of suffix sums of the nonincreasing sequence $\phi_i(Q)$. Each such suffix sum is at most $\max(0,\sum_i\phi_i(Q))$: any nonempty suffix has mean at most the full mean. The two words with all moves of one side before the other attain the resulting maximum, giving exactly $E(P,Q,d)$. Using an extremizer as an actual Collatz word is not justified.
+
+**Independent arrival clocks.** Suppose the arms hit fixed positive targets $A,B$ with opposite basin labels at respective times $t,s$, using full odd budgets $P',Q'$. Since meeting at any common time would force the same basin, the previous bound applies up to $h=\min(t,s)$. Also $T(n)\ge n/2$ and both starts are at least $x$, so $h\ge\log_2(x/\max(A,B))$. By monotonicity of $E$ in both budgets, the displayed clock bound with $P',Q'$ must dominate this lower bound. A bounded budget on one arm therefore forces the other to have order at least $\log x$; allowing the targets to vary below $x^\gamma$ for fixed $\gamma<1$ gives the same conclusion with $(1-\gamma)\log_2 x$. This sharpens the allowed clock region but does not supply any shared-parameter joint predecessor witness or count. The missing step is a linked construction with one arm large enough in odd rank, not two separately rounded short inverse paths.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.

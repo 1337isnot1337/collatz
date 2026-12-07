@@ -272,6 +272,8 @@ The [rounded jump survivor sieve](inverse-orbits-and-sufficient-sets.md#a-short-
 
 The [paired rounded-cycle comparison](inverse-orbits-and-sufficient-sets.md#paired-rounded-cycles-and-parity-disagreement) separates a shared denominator clock from a shared parity word.
 
+The [linked lag-area comparison](inverse-orbits-and-sufficient-sets.md#lag-area-and-two-independent-target-arrivals) separates the exact abstract clock budget from realizable linked inverse paths.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

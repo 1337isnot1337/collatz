@@ -346,3 +346,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Paired rounded cycles and parity disagreement
 
 [Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) gives affine shortcut iterates and a parity-to-residue law. Here the common denominator word is instead obtained from cyclic order on a finite shell, and the parity words must disagree often. This differs from the actual two-orbit synchronization problem in [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`: no forward Collatz meeting or exclusion of positive Collatz cycles is implied. [Written comparison](../../research/left-to-solve-hypotheses.md#interlaced-rounded-cycles-share-a-clock-but-cannot-share-parity).
+
+### Lag area and two independent target arrivals
+
+[Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) supplies the ordinary affine-parity context. The linked-clock argument keeps the running adjusted odd-count difference and maximizes its area over abstract words, without saying its maximizing words are realizable. Unlike [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119) at audited head `7bab8dc`, this bound does not replace a survivor pair or establish a merger. It constrains but does not count independent arrivals at fixed opposite targets from one shared input. [Written proof](../../research/left-to-solve-hypotheses.md#extremal-lag-area-bounds-the-common-clock-of-linked-starts).
