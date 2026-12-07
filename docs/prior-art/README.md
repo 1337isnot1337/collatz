@@ -332,6 +332,8 @@ The [fixed-target effective height bound](inverse-orbits-and-sufficient-sets.md#
 
 The [balanced fixed-target counting law](inverse-orbits-and-sufficient-sets.md#counting-the-balanced-fixed-target-families) distinguishes a bounded-rank two-orbit asymptotic from the published unrestricted predecessor count and the audited recurrent-tower trajectories.
 
+The [local-certificate countermodel](inverse-orbits-and-sufficient-sets.md#a-local-certificate-model-with-two-full-first-covers) separates actual Collatz disagreement from what can be ruled out using short triple comparisons alone.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
