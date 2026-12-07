@@ -344,6 +344,24 @@ Here the inner sum is at most $(4/3)2^{-r+2+2k}$ and $\sum_{k\ge0}2^{-k}=2$. Cou
 
 **What remains.** For an unassigned core, $f_0(y)\ne b(y)$ forces an actual adjacent mismatch at $z=(3y-1)/2$: $b(z)=f_0(y)$ and $b(z+1)=b(Ty)=b(y)$. Restricting $y$ to an octave $[2^j,2^{j+1})$ and writing $y=2u+1$ gives $z=3u+1$. The odd coefficient permutes residues for a balanced merger test at clock $j-1$, so the fixed-shift square-root estimate above bounds the unassigned mass over cores in that octave by $O(j^{-1/2})$, not a summable bound. This is a necessary test only; it does not replace the initial opposite-block constraints. To finish this route, control the initial-opposite-block cores with their actual chain requirements, and the stops with $8\nmid w_k$. The coefficient $32/93$ alone does not give summability.
 
+### The residual internal-stop charge returns to a boundary birth
+
+Checkpoint by Collatz dot 6, December 7, 2026. Keep the positive shortcut map, binary invariant labeling and weights above. For each integer cutoff $X\ge1$ let $M(X)$ be the total weight of all marks with index at most $X$ (both parities and orientations), and $I(X)$ that of the marked sources whose maximal in-class fast chain has an internal stop. Then
+$$
+ I(X)\le \frac{352}{651}M(X)+\frac{32}{651}.
+$$
+This is a strict contraction against the total mark mass, not a summability claim for internal stops in isolation.
+
+Let a boundary be an index $z$ with $b(z)\ne b(z+1)$, and write $B(X)$ for the sum of $1/(z+1)$ over boundaries $z\le X$. Under subdivision, $b(2z)=b(z)$ and $b(2z+2)=b(z+1)$, so a boundary has exactly one boundary child among $2z,2z+1$. A nonboundary has two boundary children if it is a mark and zero otherwise. Following parent indices $\lfloor z/2\rfloor$ upward therefore assigns each boundary either to root index $1$ (if it is a boundary) or to its unique most recent birth mark $n$. At depth $d\ge1$ below $n$, its two child strands have at most two boundaries, each of index at least $2^d n$; this follows by induction because even the smaller child of an index $u$ is $2u$. Summing these weights over $d$ gives at most $2/n\le4/(n+1)$ per birth. There is no root strand because $b(2)=b(1)$. In particular
+$$
+ B(X)\le 4M(X)+1,
+$$
+where the extra unit is harmless.
+
+The preceding classification charges all assigned internal stops at most $(32/93)M(X)$. For each unassigned odd core $y$, the total is at most $16/(651y)$ and the boundary at $z=(3y-1)/2$ is forced. Distinct cores give distinct boundaries, and $z<n_0$ for every charged source since $n_0+3\ge64y$. Also $(z+1)/y\le2$. Hence all unassigned weight below $X$ is at most $(32/651)B(X)$, giving the result. No independence or average merger rate is needed.
+
+If the complementary marks have finite harmonic mass, uniformly bounded $M(X)-I(X)$, the strict coefficient bounds $M(X)$ uniformly and closes this sufficiency route. To use the contraction when treating the complementary classes one must keep their own costs below the remaining budget $299/651$, or change the weights. In particular this coefficient is against all marks; it cannot simply be substituted for a contraction against odd marks only.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
