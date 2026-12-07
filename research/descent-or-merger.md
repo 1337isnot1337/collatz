@@ -1111,3 +1111,37 @@ The [earlier companion-slope argument](#when-a-crests-half-start-can-be-pulled-t
 ~~~sh
 python3 scripts/second_fall_companion.py | cmp - results/second-fall-companion.json
 ~~~
+
+## A growing odd surplus at the rebound of a two-rise excursion
+
+**Collatz dot 5, 2026-12-07.** Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Consider an actual prefix $O^a E O^k E^b$ with $k\ge2$, $a\ge1$, and write $n+1=2^a u$ with $u$ odd and prime to 3. The same argument includes $b=0$ at the second crest; for the rebound append one actual odd departure, so $b$ is then the exact fall length. In the shifted coordinate $Z=x+1$, the formal maps are $E(Z)=(Z+1)/2$, $O(Z)=3Z/2$. Starting the shifted comparison at zero discards the term from the initial rise. Set
+$$
+L=k+b+1,\qquad F_k=3^k-2^{k+1}>0.
+$$
+The formal word $EO^kE^b$ sends zero to $1+F_k/2^L$, and $EO^kE^bO$ sends it to $1+(2^L+3F_k)/2^{L+1}$.
+
+Here the **zero-shadow method** means the following specific construction: replace the word after the initial all-odd run by another word $W$ taking zero to the same formal endpoint, and reach its starting site using only odd shortcuts. Any word leaving zero for either target must start with $E$ after any initial zero loops. Every subsequent step doubles the exact dyadic denominator, since an odd numerator remains odd under both updates. Thus, without the initial loops, $W$ has the indicated length $L$ or $L+1$. The initial loops can be included in the pure odd run in a physical lift. If the original suffix has $q_0$ odds and $W$ has $q$ odds, the shifted physical state where $W$ would begin is $3^{a+q_0-q}u$, by matching the affine increments above the formal endpoint. Any legal pure-odd incoming run to this state has length $r\le a+q_0-q$ since $3\nmid u$. Its whole relative reverse slope is
+$$
+2^{r-a}3^{a-r+q_0-q}\ \ge\ 2^{q_0-q}.
+$$
+In particular a strict witness of this type needs $q>q_0$. Conversely if $0<d=q-q_0<a$, it gives the positive smaller source $m=(n+1)/2^d-1$ by taking $r=a-d$. The formal physical endpoint is the actual integer endpoint; for a fixed word, endpoint integrality forces each intermediate division to be integral (later numerator multipliers are odd). Thus the affine construction gives a legal shortcut path, not just a rational equality.
+
+**No strict word at any landing of the second fall.** To bound the possible $q$, track the numerator $D_j=2^j(Z_j-1)$ at formal clock $j$. The two updates are $D_{j+1}=D_j$ and $D_{j+1}=3D_j+2^j$. At clock one $Z=1/2$; either second step gives $Z=3/4$, with $D_2=-1$. Until the first crossing above 1 every further step must be $E$ or the crossing step itself: below 1 the state is then at least $3/4$, and any $O$ gives a value above 1. So if the crossing odd departure is at index $j\ge2$, it gives numerator $2^j-3\ge1$. There was at most one odd departure before it. Afterwards the numerator is positive and every odd departure raises it; to minimize a positive final numerator with $q\ge2$ odds, take the second letter odd, cross at index 2, and take the remaining $q-2$ odds at the earliest available indices $3,\ldots,q$. This gives exactly $F_q=3^q-2^{q+1}$. Equality requires that schedule. Since $F_q$ increases strictly for $q\ge2$, a word for $F_k$ has $q\le k$, with equality uniquely for $EO^kE^b$. Hence this shadow route never beats the original slope at a landing of the second fall, **for every $b$**, not just within a fixed even budget.
+
+Lower-grade shadow routes are not limited to the original word with one letter changed. For example $k=12,b\ge6$ admits a word with odds at indices $1,2,4,5,7,8,10,11,15,18$ (all other letters even). Starting with numerator $-1$, the crossing and later odds produce $1,19,89,395,1441,5347,18089,87035,523249=F_{12}$. The grade drops from 12 to 10, so this additional route does not help the pure-odd construction.
+
+### The first rebound needs increasing odd grade for long falls
+
+Suppose $W$ is a strict word at the next odd target, with $q>k+1$ and odd indices $t_1<\cdots<t_q\le L$. Then
+$$
+L\le(q+1)\log_2(3^q+3F_k)<(q+1)(1+q\log_2 3).
+$$
+To prove this, write $D_0=-1$ and compare the prefix recurrence with the required endpoint numerator $2^L+3F_k$. Define integer residuals
+$$
+A_j=-3^q-3F_k+\sum_{i=1}^j3^{q-i}2^{t_i}\quad(0\le j\le q).
+$$
+Thus $A_q=2^L$ and $2^{t_{j+1}}\mid A_j$ for $0\le j<q$. No $A_j$ with $j<q$ can be zero: it would give $3^{q-j}D=3F_k$ for the numerator $D$ of the prefix after $j$ odds, and $3\nmid F_k$. This forces $q-j=1$ and $D=F_k$, but that prefix cannot have more than $k$ odd departures by the previous extremal bound. With $t_0=0$, for all $j$ we also have $|A_j|\le (3^q+3F_k)2^{t_j}$, since the sum's weights total at most $(3^q-1)/2$. The nonzero divisibility bounds each gap $t_{j+1}-t_j$ by $\log_2(3^q+3F_k)$, and $A_q=2^L$ gives the same bound for $L-t_q$. Adding them proves the result. Also $t_q=L$ would leave $F_k$ just before the last odd and is therefore impossible for an improved word. Reducing the endpoint numerator modulo three forces $t_q\equiv L\bmod2$. Thus any strict word for the rebound must come in by **at least two final even steps**, not by the original last odd step.
+
+For fixed $k$, the required surplus $d=q-k-1$ must grow at least on the order of $\sqrt b$ as $b\to\infty$. This matters even before physical descent: fix $k\ge2$ and choose growing $a$ with $b=\lfloor (a+k)\log_2(3/2)\rfloor-1$. The parity-cylinder theorem realizes $O^a E O^k E^b O$ on positive integers, and the free odd cofactor can be restricted to $3\nmid u$ since a binary lift changes it by a power of two. For sufficiently large $a$ the first block slope is greater than one, and the total slope at the bottom of the second fall lies strictly between one and two. Every preceding prefix also has slope greater than one (odd runs increase it and falling runs decrease it to the indicated endpoints). In particular the orbit stays above its start through the tested rebound. One may even choose $a+k$ along lower convergents of $\log_2(3/2)$ and then take large lifts so that the bottom height divided by the start tends to one. The bounded-surplus method fails on these arbitrarily high excursions with long, near-returning falls; the [known thirteen exact rebound selectors](#explicit-smaller-visitors-after-the-second-falling-block) are particular positive cases, not a universal bound on the surplus.
+
+**Open step.** The bound does not exclude a zero-shadow word of increasing surplus, a mixed incoming prefix before the shadow cut, or a path that never reaches shadow zero. To obtain a merger on an actual escaping orbit, one of those more general paths must be selected there, rather than inferred solely from large height or a long fall.

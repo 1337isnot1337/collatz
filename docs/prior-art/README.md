@@ -28,6 +28,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Pulling back a crest companion](mergers-and-sieves.md#pulling-a-crest-companion-through-an-earlier-word) compares local half-start coalescence with a signed test for replaying the full original prefix.
 
+[Two-rise rebound surplus](mergers-and-sieves.md#a-two-rise-rebound-and-its-necessary-shadow-surplus) distinguishes the growing surplus of one shadow construction from the fixed-even exclusion for actual visitors.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.
