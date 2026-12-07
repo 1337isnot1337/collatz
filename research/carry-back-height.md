@@ -109,3 +109,44 @@ $$
 One can apply this either to a verified range or, conditionally, with $Z=N-1$ if $N$ is a least positive counterexample. For example, [Barina's published verification](https://doi.org/10.1007/s11227-025-07337-0) allows $Z=2^{71}-1$. If $A-3H\to\infty$, then for all sufficiently large $A$ the high shadow exceeds $F(Z)$, ruling out $L\le120$, since $(4/3)(3/2)^{120}<2^{71}$ (equivalently $3^{119}<2^{189}$, from $3^{17}<2^{27}$). No numerical upper bound for $F(Z)$ was needed or computed here. If $L$ grows, (100) instead demands an excursion of size $\exp(\Omega(A))$ from a seed of size $\exp(O(L))$ when $H=o(A)$. It does not rule out that excursion for seeds outside a range with controlled maxima.
 
 This turns the new post-packet digits into a concrete different condition, rather than treating them as random. It is a barrier for paths through $y$, not for all smaller-start witnesses, and it does not produce a proof of convergence of any unverified seed.
+
+## A binary form charges gaps in the copied positive clock
+
+Use the [seed–excursion setup](#any-short-continuation-requires-a-small-seed-with-a-large-excursion) for the shortcut map on positive integers: $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Consider legal carry-backs from the prescribed companion $y$ ending at or below $w$ within the cap $r\le A+B_*$. Use $r=A+Q+L$, $H=h+q$, $Z=z+1$, $\alpha=\log(3/2)$, and assume $A\to\infty$ and $H+g=o(A)$. Write the high shifted positive shadow as $a2^b-d$, where $a=2^g-1$ is odd, $b=M_A-H-g$, and $d=d_A>0$. The forward shadow path from seed $z$ to that high point uses $Q$ odd steps and $J$ even steps; let $j_i$ be the preceding odd count at its $i$th even. These even clocks are **before** the inherited digits are exhausted in inverse time. Denote by $e_*$ instead the inverse evens after that exhaustion.
+
+Partition the ordered list of clocks $(0,j_1,\ldots,j_J,Q)$ into a bounded number of consecutive groups, keeping equal clocks together, and sum the group spans to get $W$. Then on any such family,
+$$
+ W\log 3+\log Z+\log d\ \ge\ (Q+b)\log 2-o(A). \tag{101}
+$$
+In particular, no fixed-power gap in the other direction is possible, even if $J$ is linear in $A$.
+
+**The exact small binary form.** In shifted coordinates the forward maps are $U\mapsto 3U/2$ on an odd departure and $U\mapsto(U+1)/2$ on an even departure. Divide the usual affine numerator expansion from $Z$ by $3^Q$ to obtain
+$$
+ Z+\sum_{i=1}^{J}2^{i-1}(2/3)^{j_i}+2^J d(2/3)^Q
+   =a\,2^{Q+J+b}/3^Q. \tag{102}
+$$
+Let $G_0,\ldots,G_k$ be the sums on the left in the selected groups. At infinity and at 3 take coordinate forms on these sums. At 2 retain $G_1,\ldots,G_k$ and replace $G_0$ by the total, whose valuation is exactly $Q+J+b$. The forms are fixed and independent. Index the terms by the displayed powers of two before $(2/3)$ is included: 0 for $Z$, $i-1$ for even term $i$, and $J$ for the final anchor $d$. From each group factor $2^{\text{first index}}(2/3)^{\text{first clock}}$, whose product of absolute values at $\infty,2,3$ is one. The remaining binary norm is at most 1, the ternary norm at most $3^{\text{clock span}}$, and the real sum is at most $(J+2)2^{\text{index span}}$ times $Z$ or $d$ for the groups containing those anchors. The first group's factored term is one, and its binary factor is replaced rather than used. The index spans sum to at most $J$, giving
+$$
+ \prod_{p\in\{\infty,2,3\}}\prod_i |L_{i,p}(G)|_p
+ \le (J+2)^{k+1} Z d\,3^W2^{-Q-b}.
+$$
+If (101) fails by some fixed $\epsilon A>0$ along a subsequence, this is exponentially small. The clock cap, the bound $M<A$ and (100) ensure that $Q,J,b,\log Z,\log d=O(A)$. After clearing a common power of three and dividing by the gcd, the integer sup norm is $\exp(O(A))$ and the product of form values has not grown. Thus the [rational $p$-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) confines the directions to finitely many proper rational subspaces. With a single group, the product formula alone precludes a product below one.
+
+**Binary separation rules out exceptional subspaces.** Extract limits of the normalized group endpoints, and merge adjacent groups whose gaps are $o(A)$ on the extracted subsequence. This adds only $o(A)$ to $W$ and preserves the strict counterexample margin. In the merged list, group gaps are bounded below by positive multiples of $A$. Except for $G_0$, each non-anchor-only group has binary valuation exactly that of its first term, because the valuations $i-1+j_i$ strictly increase. An anchor-only final group has valuation $J+Q+v_2(d)$ and is separated from each earlier group as well. In the coordinates $(\sum G_i,G_1,\ldots,G_k)$, the total has strictly higher valuation than any group, with a gap of order $A$. For ordinary groups this follows from $b\ge A/2-o(A)$; for the anchor-only group it follows from
+$$
+ b-\log_2 d
+ \ \ge\ (1-2\log_2(3/2))M_A+A\log_2(3/2)-o(A)
+ \ \ge\ (1-\log_2(3/2))A-o(A).
+$$
+Here $M_A<A$, and the reflected estimate was $\log d\le(2M_A-A)\alpha+O(H+1)$. Therefore in a fixed nonzero rational linear relation the term of least binary valuation is unique for all sufficiently large $A$. It cannot cancel. This contradicts every exceptional proper subspace and proves (101).
+
+**Total holes, not just the largest one.** Let $\mathcal H=Q-W$, the total odd-clock width of the gaps between groups. Combining (101) with (100), $b=M_A-o(A)$ and the reflected bound on $d$ gives
+$$
+ \mathcal H\log3
+ \ \le\ \alpha(Q+L-A)+(2\alpha-\log2)M_A-e_*\log2+o(A). \tag{103}
+$$
+Using $M_A\le H+(Q+L)\alpha/\log2+O(1)$ and the cap $Q+L\le B_*$ bounds the right side by $\alpha A-e_*\log2+o(A)$. Thus total macroscopic holes of size greater than $(\log_3(3/2)+\epsilon)A$ obstruct **any** successful word within the cap, with no sublinear-slack assumption. In particular boundedly many bands of width $o(A)$ cannot work when $\liminf Q/A>\log_3(3/2)$.
+
+For the sharper short-continuation case $Q=(1+o(1))A$, $L=o(A)$, the allowed hole length is at most $(2\alpha-\log2)M_A/\log3+o(A)$. Here $M_A/A$ lies between $1/2-o(1)$ and $\log_2(3/2)+o(1)$, so the resulting ceiling is at most about $0.063A$. Equivalently along any subsequence on which these normalized even-clock sets (with endpoints) converge as compact subsets, the complement of the limit inside $[0,1]$ has Lebesgue measure at most the corresponding ceiling. Indeed any finite selection of disjoint closed subintervals of that open complement is eventually empty, so (103) applies; finite selections approach the full measure. This conclusion concerns where the even steps occur; it is not a lower bound of linear order on their number.
+
+The binary-form estimate and its separation argument were supplied by the project background review; the combined bounds (103) and limiting hole measure use the physical terminal cap and excursion tradeoff. The obstruction detects large gaps in the copied positive passage. It does not force such gaps on an actual path or address a sufficiently spread-out passage, and it excludes only the stated carry-back architecture.

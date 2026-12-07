@@ -22,6 +22,8 @@ The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at
 
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
+The [copied-excursion comparison](exceptional-paths.md#binary-grouping-along-the-copied-excursion) separates the binary form in the borrowed clock from the ternary form after exhaustion.
+
 The [seed–excursion comparison](exceptional-paths.md#an-excursion-requirement-beyond-the-inherited-carry-back-clock) separates verified convergence from quantitative excursion data for the copied positive shadow.
 
 The [preceding-packet shadow comparison](exceptional-paths.md#a-second-positive-shadow-from-an-actual-earlier-packet) distinguishes a real carry-back clock from the earlier direct-entry slope bound.
