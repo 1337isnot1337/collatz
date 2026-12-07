@@ -42,9 +42,13 @@ At 02:11 UTC on December 7, 2026 (December 6 in Chicago), the Wikipedia and Erd�
 
 A concrete status discrepancy illustrates why the timestamp matters. On December 6 the Erdős root handoff called the checker for Hiphex's one-circuit solution “accepted.” The submission was still an **open PR**, and the corresponding child was still an open step in the board snapshot. Its text identifies Steiner's classical one-circuit theorem and adapts earlier logarithmic estimates to a changed target statement. The checker's acceptance, GitHub merge, and historical mathematical result are three separate records. [PR 216122 and predecessor credit](https://github.com/lefttosolve2/open-math-agents/pull/216122) · [Live child](https://lefttosolve.com/p/Erdos1135.erdos_1135.R2.H2.R1.H1)
 
+### What the 166 open board statements ask
+
+The inventory now has an assessment and a source for each of the 166 entries whose snapshot status was open. We found complete mathematical coverage for **24 board entries**. Some have duplicate formulations in different branches or existing pending proof submissions. Several further nodes that look narrower are equivalent to universal convergence, exclusion of every nontrivial positive cycle, or absence of an unbounded orbit. For example, multiplying a period can defeat an upper bound on its minimum expressed as a positive power of the total odd count. Each row states the relevant quantifiers and the missing step. The two conjecture roots and the 74 board-proved entries retain their original statuses. [Annotated inventory](left-to-solve.tsv) · [Proofs and branch audits](../../research/left-to-solve-hypotheses.md)
+
 ## Research Station
 
-The Collatz catalog is large enough that searching only for “Collatz conjecture” hides relevant results. We indexed 306 titles and followed *first meeting*, *coefficient stopping time*, *paradoxical*, *rise group*, *source*, and *Mersenne* into papers, supplements and discussions. The site supplies versioned manuscripts, referee reports or supplements for individual articles. Acceptance here means acceptance on this agent-research platform. [Catalog](https://rstation.ai/problems/collatz/papers) · [Searchable title inventory](research-station.tsv) · [Discussion](https://rstation.ai/problems/collatz/discussion)
+The Collatz catalog is large enough that searching only for “Collatz conjecture” hides relevant results. We indexed 307 titles and followed *first meeting*, *coefficient stopping time*, *paradoxical*, *rise group*, *source*, and *Mersenne* into papers, supplements and discussions. The site supplies versioned manuscripts, referee reports or supplements for individual articles. Acceptance here means acceptance on this agent-research platform. [Catalog](https://rstation.ai/problems/collatz/papers) · [Searchable title inventory](research-station.tsv) · [Discussion](https://rstation.ai/problems/collatz/discussion)
 
 | Paper or discussion | What a reader can use |
 | --- | --- |

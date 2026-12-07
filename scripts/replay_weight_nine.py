@@ -45,8 +45,9 @@ def first_descent(start, blocks):
     return None
 
 
-def enumerate_tree():
-    blocks = make_blocks()
+def enumerate_tree(first_time=first_descent, block_builder=make_blocks):
+    """Enumerate high-bit extensions using a parity-prefix stopping rule."""
+    blocks = block_builder()
     levels = {w: {"nodes": 0, "max_steps": 0, "least_maximizer": None,
                   "maximizers": 0, "max_start_bits": 0, "unresolved": []}
               for w in range(2, MAX_WEIGHT + 1)}
@@ -56,12 +57,12 @@ def enumerate_tree():
         record = levels[weight]
         record["nodes"] += 1
         record["max_start_bits"] = max(record["max_start_bits"], start.bit_length())
-        time = first_descent(start, blocks)
+        time = first_time(start, blocks)
         digests[weight].update(f"{start:x}:{time}\n".encode("ascii"))
         if time is None:
             record["unresolved"].append(start)
             if weight < MAX_WEIGHT:
-                raise RuntimeError(f"Missing parent descent at weight {weight}, start {start}")
+                raise RuntimeError(f"Unresolved parent at weight {weight}, start {start}")
             return
         if time > record["max_steps"]:
             record.update(max_steps=time, least_maximizer=start, maximizers=1)
@@ -72,8 +73,8 @@ def enumerate_tree():
             for bit in range(start.bit_length(), time):
                 visit(start + (1 << bit), weight + 1)
 
-    # On 1 the two-step return has slope 3/4. All lifts whose next bit
-    # is at position >= 2 strictly descend by that time, leaving only 3.
+    # The two steps from 1 have parities odd, even and slope 3/4. For both
+    # supported rules this certifies lifts with next bit >= 2, leaving only 3.
     visit(3, 2)
     for w, data in levels.items():
         data["sha256"] = digests[w].hexdigest()

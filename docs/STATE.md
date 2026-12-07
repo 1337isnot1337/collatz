@@ -49,3 +49,5 @@ Polson and Sokolov give a rational cycle with minimum above $2^{71.41}$. Exact r
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
 
 Janik’s proposed one-step squared-norm mixing bound fails on eight residues. Iterating the operator over one complete modular period gives an exact scalar on mean-zero inputs. The calculation concerns the auxiliary operator. A link to drift along every individual Collatz orbit remains open. [Finite counterexample and full-period identity](../research/transfer-operator.md)
+
+For the board’s stronger parity test, every start with at most nine ones admits a prefix with $27q\le17t$ within 707 shortcut steps. Here $q$ counts odd inputs and $t$ counts all shortcut departures. The extremizer differs from the strict-descent extremizer. [Thresholds, exact maxima and replay](../research/left-to-solve-hypotheses.md#the-two-parity-thresholds-in-the-wikipedia-growth-branch)
