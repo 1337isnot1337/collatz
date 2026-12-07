@@ -16,6 +16,8 @@ A separate [crest-merger checkpoint](research/descent-or-merger.md#a-cut-bound-f
 
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 
+On the same family, exact formulas give a later descent or a one-step smaller visitor on 27 of 32 exponent residues. [Canonical 27 lifts](research/descent-or-merger.md#a-sharp-short-witness-window-on-the-canonical-27-lifts)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
