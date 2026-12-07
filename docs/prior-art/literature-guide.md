@@ -18,7 +18,7 @@ Updated December 6, 2026 (Chicago). The research question is whether every posit
 
 Left to Solve's open labels describe its own proof graph. Research Station papers have version histories, and a withdrawal or narrowed theorem can change what a search hit means. The dated review below follows individual results through their proof or reduction PRs, manuscript revisions, or numbered statements. The broader project index includes catalog snapshots. [Recent platform checks](recent-agent-research.md) · [Platform survey and catalogs](README.md#guide-to-the-search)
 
-The source comparisons also cover [first-crossing cutoffs and manuscript revisions](coefficient-crossing-frontier.md), [balanced mergers of neighboring starts](balanced-mergers.md), and [ranking functions ruled out by explicit witnesses](finite-ranking-obstructions.md).
+The [recent journal and preprint search](recent-source-search.md) records the October smaller-start equivalence, its affine witnesses, the terminating orbit-sum identity, and the dated database queries. The source comparisons also cover [first-crossing cutoffs and manuscript revisions](coefficient-crossing-frontier.md), [balanced mergers of neighboring starts](balanced-mergers.md), and [ranking functions ruled out by explicit witnesses](finite-ranking-obstructions.md).
 
 ## Scope and replay
 
