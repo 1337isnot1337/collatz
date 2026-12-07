@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [reflected transient comparison](exceptional-paths.md#reflected-transient-compression-for-bounded-excursions) distinguishes signed finite-segment compression from positive-orbit density and supplied words.
+
 The [variable rebound split comparison](mergers-and-sieves.md#varying-the-rebound-split-instead-of-fixing-one-offset) distinguishes a new predecessor at the rebound from continuation of an already shared tail.
 
 The [drift-free mixed-shadow comparison](exceptional-paths.md#drift-free-gluing-through-a-physical-bridge) distinguishes an arbitrary-cut arithmetic budget from supplied finite-history cells.
