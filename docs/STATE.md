@@ -269,3 +269,5 @@ For first rises of at least 47 odds, the second fall stays above the start and e
 Three explicit fall-length classes give small-budget mergers at near-return landings, including odd lengths congruent to 3 modulo 54. An exact two-even obstruction covers the other stated odd length classes. [Arithmetic criteria and scope](../research/descent-or-merger.md#exact-shallow-inverse-paths-at-a-near-return-landing)
 
 A third incoming even step adds exactly two landing classes among the odd lengths missed at budget two: 225 and 417 modulo 486. The stated remaining classes still have no smaller visitor at this budget. [Exact classification](../research/descent-or-merger.md#exactly-what-a-third-incoming-even-step-unlocks)
+
+For fall lengths equal to 5 modulo 6, a fourth even step opens one class modulo 1458, and a fifth opens five additional classes modulo 13122. [Proof, exact census and scope](../research/descent-or-merger.md#the-5-mod-6-branch-at-four-and-five-incoming-evens)
