@@ -430,6 +430,34 @@ $$
 $$
 Positivity follows since equality would give $2^H=3^q$ for $q>0$. The published exponent $\rho=4.116201$ then gives $q\gg M^{1/(1+\rho)}$. This is smaller in exponent than $M^{\log_3 2}$. Thus forward pruning does not rule out one cycle, much less two. To settle the finite question by this approach, a sharper survivor estimate below the period floor, or an independent obstruction exploiting pairs of interlaced cycles, is still needed. Nor does this argument bound the full harmonic disagreement mass.
 
+
+### Interlaced rounded cycles share a clock but cannot share parity
+
+Checkpoint by Collatz dot 6, December 7, 2026. Fix $M=2^s$, $s\ge1$, and the partial rounded map $F_s$ on integers in $[M,2M)$ defined above. This is a shell comparison derived from the positive shortcut $T(2n)=n$, $T(2n+1)=3n+2$; its cycles are not claimed to be $T$-cycles. Write each defined step as $F_s(n)=(3n+\epsilon(n))/d(n)$ with $\epsilon(n)=n\bmod2$ and $d(n)=2$ or $4$ as in the preceding section.
+
+**Pairing with no clock skew.** Suppose $F_s$ has two distinct directed cycles. On their union the cyclic order is preserved: the order-preserving shift of the deficient sites by $1/3$, followed by $R_M$, represents $F_s$ at every defined site. Its restriction to the union is therefore a cyclic shift. Since the shift has exactly two orbits on this union, both cycles have the same length $q$ and their vertices alternate in circular order. Number the union in increasing order starting at its smallest vertex. Pair each odd-numbered vertex $a$ with the even-numbered vertex $b$ immediately following it, numbering from one. No paired arc crosses the shell seam. The shift is even and sends pairs to pairs, so an orbit of pairs $(a_i,b_i)$, $0\le i<q$, visits all pairs, satisfies $a_i<b_i$, and has
+$$
+\sum_{i<q}(b_i-a_i)\le M.
+$$
+Furthermore $d(a_i)=d(b_i)$ at every step. Indeed the cut $3n+\epsilon(n)=4M$ is monotone in $n$ and a step using denominator 2 lands at or above $3M/2$, whereas one using denominator 4 lands below $3M/2$. Two different denominators on a pair would reverse the order of its images, impossible for these nonwrapping pairs.
+
+**A forced density of parity mismatches.** Put $d_i=d(a_i)=d(b_i)$, $\Delta_i=b_i-a_i$ and $\sigma_i=\epsilon(b_i)-\epsilon(a_i)$. The exact difference equation is
+$$
+d_i\Delta_{i+1}=3\Delta_i+\sigma_i \qquad(i\bmod q).
+$$
+For a parity-agreement block of length $k$ starting at $i$ (all its $\sigma$ values zero), $\Delta_i$ is a positive multiple of $D_{i,k}=\prod_{h<k}d_{i+h}$ by iteration and coprimality. For every such denominator product, even without agreement,
+$$
+D_{i,k}=\frac{a_i}{a_{i+k}}\prod_{h<k}\left(3+\frac{\epsilon(a_{i+h})}{a_{i+h}}\right)\ge \frac12\,3^k.
+$$
+Choose $k=\min(q,\lceil\log_3(4M/q)\rceil)$. If the minimum does not truncate the ceiling, at most $2M/3^k\le q/2$ starting indices can have a fully agreeing block, by the gap sum. Each mismatch occurs in at most $k$ cyclic windows of length $k$, so the number $r$ of mismatch sites satisfies $r\ge q/(2k)$. If the minimum truncates the ceiling, $r\ge1$ suffices for the same inequality: complete parity agreement around the cycle would give $(D_{0,q}-3^q)\Delta_0=0$, impossible as $D_{0,q}$ is a power of two and $q>0$. In particular
+$$
+r\gg q/(1+\log(M/q)).
+$$
+
+**Both signs are needed at large periods.** Let $p_+$ and $p_-$ count $\sigma_i=+1$ and $-1$, respectively. Subtract the two exact log step equations and sum around the period. With $h(n)=\log(1+1/(3n))$ (natural logarithm), the positive contributions are $h(b_i)$ at $\sigma_i=+1$, the negative contributions are $-h(a_i)$ at $\sigma_i=-1$, and the simultaneous odd terms are $h(b_i)-h(a_i)$. Each single mismatch contributes magnitude between $1/(7M)$ and $1/(3M)$, since $M\le n<2M$. The sum of magnitudes of the simultaneous odd terms is at most $\sum_i\Delta_i/(3M^2)\le1/(3M)$, by the derivative of $h$. The exact sum is zero by telescoping. Hence $p_+\le(7/3)(p_-+1)$ and $p_-\le(7/3)p_+$. Thus both signs occur on the scale of $r$, up to an additive constant. In particular each sign occurs $\gg q/(1+\log(M/q))$ for all sufficiently large $M$ if such pairs exist: the previous period lower bound makes this quantity tend to infinity.
+
+These estimates do not exclude cycling: neither sign has a local monotonic advantage even on a shared clock. At $M=8$, $F_s(8)=12$, $F_s(9)=14$, and $F_s(10)=15$. Thus the pair $(8,9)$ increases its logarithmic gap and $(9,10)$ decreases it on the same denominator-2 step. The exact unresolved condition is whether a complete synchronized pair of interlaced cycles can satisfy the alternating parity constraints and both the signed gap recurrence and its log cancellation throughout $q$ steps. A uniform exclusion of that cancellation under the graph's residue restrictions would finish the two-level finite criterion, not the full conjecture.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

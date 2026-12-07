@@ -370,6 +370,8 @@ Only two coarse residue classes can require the third level in the rotation comp
 
 The partial rounded rotation is injective. A short integrality sieve bounds cyclic shell boundaries by the marks at the first two refinements plus a sublinear survivor term. That survivor bound is still too large to exclude two jump cycles. [Transport and exact remaining gap](../research/left-to-solve-hypotheses.md#rounded-jump-transport-bounds-short-surviving-boundaries).
 
+Any two rounded jump cycles can be paired with identical denominators at every step, but a substantial number of parity positions must differ, in both directions. The exact signed balance still permits both local signs. [Paired cycle obstruction](../research/left-to-solve-hypotheses.md#interlaced-rounded-cycles-share-a-clock-but-cannot-share-parity).
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

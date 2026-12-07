@@ -342,3 +342,7 @@ The endpoint identity uses exact fair-bit refinement, not an independence assump
 ### A short survivor sieve for rounded jump transport
 
 The residue count uses an affine terminal integrality condition, as in the parity-word treatment of [Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf), but the denominator word here is dictated by a nearly rotational mantissa path. The map is a partial map on one finite shell, not a positive shortcut orbit. [Bondareva–Luchin–Salikhov, Theorem 1](https://www.mathnet.ru/eng/cheb619) give the period lower bound used to compare exponents. The sieve is written and the exponents do not close; it is not a finite merger result or a cycle exclusion. [Proof](../../research/left-to-solve-hypotheses.md#rounded-jump-transport-bounds-short-surviving-boundaries).
+
+### Paired rounded cycles and parity disagreement
+
+[Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) gives affine shortcut iterates and a parity-to-residue law. Here the common denominator word is instead obtained from cyclic order on a finite shell, and the parity words must disagree often. This differs from the actual two-orbit synchronization problem in [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`: no forward Collatz meeting or exclusion of positive Collatz cycles is implied. [Written comparison](../../research/left-to-solve-hypotheses.md#interlaced-rounded-cycles-share-a-clock-but-cannot-share-parity).
