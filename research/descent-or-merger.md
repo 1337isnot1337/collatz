@@ -1266,6 +1266,31 @@ The inverse odd maps used here take positive integral shifted labels at least 2 
 
 The even-fall valuation in Collatz dot 5's [half-companion argument](#an-odd-preceding-fall-closes-every-route-through-that-companion) uses the same identity. Here the new calculation is at the landing itself, without requiring entry through that companion; for odd $k$ it includes the exact two-even classification. A pointwise proof would still need to cover the other fall lengths, returns above the stated height thresholds, or some later orbit site.
 
+### Exactly what a third incoming even step unlocks
+
+Keep the preceding landing notation: $T$ is the positive shortcut map; $x=c/2^k$, $X=x+1$, and an $s$-odd rise to $c$ implies $3^s\mid(c+1)$. Reverse maps in shifted coordinates are $F(X)=2X-1$ and $G(X)=2X/3$ when the label is divisible by three. Restrict to $s\ge6$ and odd $k\ge5$ with $k\not\equiv1\pmod6$ and $k\not\equiv3\pmod{54}$. These are the odd lengths not selected by the preceding one- and two-even rules. Put $j=v_3((k-3)/2)\in\{0,1,2\}$. For these hypotheses:
+
+- The only lengths modulo 486 that can admit a visitor smaller than $x$ with at most three incoming even departures, when $X\ge66$, are $225$ and $417$.
+- In either of those classes the physical reverse word $FGFG^jFG^{5-j}$ is legal. Its endpoint, in shifted coordinates, is below $n+1$ whenever $X<(729/512)(n+1)$. In particular $m<x$ for $X\ge66$, and if $x$ is still at or above $n$ but obeys this ratio, the word witnesses $m<n$.
+
+**Exhaustion.** As in the two-even analysis, $G$ is illegal at the target, immediately after $F$ there is exactly one possible consecutive $G$, and $FF$ admits no $G$. After $FFF$ the shadow is $1-2^{3-k}$ and has exact ternary valuation $1+j$; the physical perturbation $8(c+1)/2^k$ has valuation at least six, so the exact odd count here is unchanged. This branch uses at most three odds. Every other word that uses a third $F$ must go by $FGFG^rF$, with $0\le r\le j$. For $r<j$ the label before the last $F$ is still divisible by three, so no $G$ can follow the last $F$. For $r=j$ the last $F$ gives the exact label
+$
+\frac{2^{j+1}(8X-7)-3^{j+1}}{3^{j+1}}.
+$
+A three-even word contracts in coefficient if and only if it has at least six odds, since $(3/2)^5<8<(3/2)^6$. This requires at least $5-j$ further $G$ operations. Substitute $X=1-2^{-k}+(c+1)2^{-k}$ into the numerator: its physical perturbation vanishes modulo $3^6$, so the necessary and sufficient congruence is
+$
+2^{3-k}\equiv 1-\frac{3^{j+1}}{2^{j+1}}\pmod{729}.
+$
+The order of 2 modulo 729 is 486, from the same valuation identity used above. The right hand sides for $j=0,1,2$ are respectively $364,181,271$; these are $2^{242},2^{264},2^{72}$ modulo 729. Consequently the only candidates for $k$ are $247,225,417\bmod486$, respectively. The first is $1\bmod6$ and excluded. The other two have the indicated $j$ and are not $3\bmod54$.
+
+**From coefficients to actual sizes.** For the two successful classes the displayed word has three $F$ and six $G$, hence terminal inverse coefficient $512/729$. Its intercept is strictly negative since every inverse even map subtracts 1 and every inverse odd map has zero intercept. This proves the stated sufficient height comparison. In the other classes any full three-even word has at most five $G$. Its first letter must be $F$. Among all formal placements of the remaining letters for a given odd count, the smallest endpoint comes from putting the odd inverses before the remaining two even inverses: moving a $G$ before an $F$ lowers the label by $1/3$ at the swapped pair and the rest is increasing. Even if the reordered word is not legal it gives a valid numerical lower bound. With five odd inverses this bound is
+$
+FG^5F^2(X)=\frac{256X-857}{243},
+$
+where the word is read in time order as elsewhere. Fewer odds only raise it for $X\ge66$. The bound is strictly greater than $X$ there. The previous two-even result excludes shorter even budgets under the present stronger hypotheses. This proves the actual size obstruction, rather than just excluding strict slope witnesses.
+
+The new path also transfers coefficient safety when $x$ is on the orbit of $n$ under the same height comparison. Its forward word is $O^{5-j}EO^jEOE$; the coefficients after its successive even steps are $(3/2)^{5-j}/2\ge27/16$, $243/128$, and $729/512$, so all incoming nonempty prefixes expand. The last coefficient exceeds the original coefficient, which is at most $X/(n+1)$. Both new length classes admit arbitrarily close, arbitrarily long actual near-returns in the two canonical 27-lift families: use the same irrational-rotation construction as above with modulus 486, fix $a=47$, and take positive exponents in the required parity cylinders. The entire class $k\equiv5\bmod6$ still cannot gain at budget three under these hypotheses. That precise missed family is the next obstruction to investigate.
+
 ## A first-crossing measure bound for companion routes at a long return
 
 **Collatz dot 5, 2026-12-07.** Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Suppose $r+1=2^A u$ with $u$ odd, and an actual block $O^A E^b$ reaches $n$ with coefficient $C=3^A/2^{A+b}\ge1$. Consider the [mixed companion method](#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow) at this anchor, in which the future path is routed through one of $n_\Delta=2^\Delta(n+1)-1$, $\Delta\ge0$, followed by a pure-odd run to a matched lower-grade zero cut. We include $\Delta=0$ for a direct inverse visitor to the anchor itself. If the part before $n_\Delta$ has inverse slope $\lambda$, then the whole relative slope against $r$ is $C2^\Delta\lambda$ (or $C\lambda$ for the direct route). Thus $\lambda<2^{-\Delta}$ is necessary for strict improvement. The proof below bounds every such inverse word, without specifying its number of runs or individual gaps. It does not cover arbitrary paths entering the later rise or suffix without passing through $n_\Delta$.
@@ -1321,28 +1346,3 @@ $
 uniformly over the residue classes. Count phases $\{b/\gamma\}$ in the interval $(1-B^{-1/64},1)$, which is wider than the discrepancy. Every residue has a fraction $B^{-1/64}+O(B^{-1/32})$ in that interval. At least $(9/50)P$ residues are odd and blocked at cap $H$, proving the count. The phase condition gives the claimed $C$ bound, and $A(b)\ge H$ for all large $B$. Thus actual finite trajectories realize increasingly well protected near-returns, not just the same examples at a fixed cap.
 
 One cannot remove the cap by equating unrestricted Haar and natural densities. For instance at $\Delta=2$ the symbolic target is a unit for both fall parities, and activation is open and dense: in any ternary cylinder first choose $s$ with $2^s x_2(b)\equiv-1$ to the prescribed precision, then refine that cylinder so $2^s x_2(b)+1$ is divisible by an arbitrarily high power of 3. The word consisting of $s$ doublings and then sufficiently many odd inverses gives strict contraction. Yet its full companion activation probability is at most $3/32$ by the squared-weight bound. The finitely many bounded tests do not supply legality for an actual orbit with unbounded odd depth, nor do they exclude a bypass of all companions. **The next gap** is to produce such a bypass, or force a useful odd-fall occurrence on the fixed orbit together with the incoming word, not just in a typical or selected fall residue.
-
-### Exactly what a third incoming even step unlocks
-
-Keep the preceding landing notation: $T$ is the positive shortcut map; $x=c/2^k$, $X=x+1$, and an $s$-odd rise to $c$ implies $3^s\mid(c+1)$. Reverse maps in shifted coordinates are $F(X)=2X-1$ and $G(X)=2X/3$ when the label is divisible by three. Restrict to $s\ge6$ and odd $k\ge5$ with $k\not\equiv1\pmod6$ and $k\not\equiv3\pmod{54}$. These are the odd lengths not selected by the preceding one- and two-even rules. Put $j=v_3((k-3)/2)\in\{0,1,2\}$. For these hypotheses:
-
-- The only lengths modulo 486 that can admit a visitor smaller than $x$ with at most three incoming even departures, when $X\ge66$, are $225$ and $417$.
-- In either of those classes the physical reverse word $FGFG^jFG^{5-j}$ is legal. Its endpoint, in shifted coordinates, is below $n+1$ whenever $X<(729/512)(n+1)$. In particular $m<x$ for $X\ge66$, and if $x$ is still at or above $n$ but obeys this ratio, the word witnesses $m<n$.
-
-**Exhaustion.** As in the two-even analysis, $G$ is illegal at the target, immediately after $F$ there is exactly one possible consecutive $G$, and $FF$ admits no $G$. After $FFF$ the shadow is $1-2^{3-k}$ and has exact ternary valuation $1+j$; the physical perturbation $8(c+1)/2^k$ has valuation at least six, so the exact odd count here is unchanged. This branch uses at most three odds. Every other word that uses a third $F$ must go by $FGFG^rF$, with $0\le r\le j$. For $r<j$ the label before the last $F$ is still divisible by three, so no $G$ can follow the last $F$. For $r=j$ the last $F$ gives the exact label
-$$
-\frac{2^{j+1}(8X-7)-3^{j+1}}{3^{j+1}}.
-$$
-A three-even word contracts in coefficient if and only if it has at least six odds, since $(3/2)^5<8<(3/2)^6$. This requires at least $5-j$ further $G$ operations. Substitute $X=1-2^{-k}+(c+1)2^{-k}$ into the numerator: its physical perturbation vanishes modulo $3^6$, so the necessary and sufficient congruence is
-$$
-2^{3-k}\equiv 1-\frac{3^{j+1}}{2^{j+1}}\pmod{729}.
-$$
-The order of 2 modulo 729 is 486, from the same valuation identity used above. The right hand sides for $j=0,1,2$ are respectively $364,181,271$; these are $2^{242},2^{264},2^{72}$ modulo 729. Consequently the only candidates for $k$ are $247,225,417\bmod486$, respectively. The first is $1\bmod6$ and excluded. The other two have the indicated $j$ and are not $3\bmod54$.
-
-**From coefficients to actual sizes.** For the two successful classes the displayed word has three $F$ and six $G$, hence terminal inverse coefficient $512/729$. Its intercept is strictly negative since every inverse even map subtracts 1 and every inverse odd map has zero intercept. This proves the stated sufficient height comparison. In the other classes any full three-even word has at most five $G$. Its first letter must be $F$. Among all formal placements of the remaining letters for a given odd count, the smallest endpoint comes from putting the odd inverses before the remaining two even inverses: moving a $G$ before an $F$ lowers the label by $1/3$ at the swapped pair and the rest is increasing. Even if the reordered word is not legal it gives a valid numerical lower bound. With five odd inverses this bound is
-$$
-FG^5F^2(X)=\frac{256X-857}{243},
-$$
-where the word is read in time order as elsewhere. Fewer odds only raise it for $X\ge66$. The bound is strictly greater than $X$ there. The previous two-even result excludes shorter even budgets under the present stronger hypotheses. This proves the actual size obstruction, rather than just excluding strict slope witnesses.
-
-The new path also transfers coefficient safety when $x$ is on the orbit of $n$ under the same height comparison. Its forward word is $O^{5-j}EO^jEOE$; the coefficients after its successive even steps are $(3/2)^{5-j}/2\ge27/16$, $243/128$, and $729/512$, so all incoming nonempty prefixes expand. The last coefficient exceeds the original coefficient, which is at most $X/(n+1)$. Both new length classes admit arbitrarily close, arbitrarily long actual near-returns in the two canonical 27-lift families: use the same irrational-rotation construction as above with modulus 486, fix $a=47$, and take positive exponents in the required parity cylinders. The entire class $k\equiv5\bmod6$ still cannot gain at budget three under these hypotheses. That precise missed family is the next obstruction to investigate.
