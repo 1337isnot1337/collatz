@@ -192,6 +192,8 @@ An infinite orbit of the two-block partial map needs summable reciprocal prefix 
 
 A nonperiodic survivor of the two-block map must have record heights at least a constant times $n^{\log 3/\log\rho}$, where $\rho^3=\rho+1$. It also needs superlinear factor complexity if its block frequency is critical. These are pointwise restrictions, not a termination proof. [Repetition and counting](../research/left-to-solve-hypotheses.md#a-fixed-root-repetition-barrier-and-a-sparse-source-counting-bound)
 
+In the full sector with relative rank at most one in absolute value and positive reduced gap at most seven, every opposite-color unit history must revisit the same rank-one section. Its complete first-return catalogue is explicit and gives zero upper density of infinite returning roots, not pointwise exclusion. [Exact return graph](../research/left-to-solve-hypotheses.md#all-small-gap-returns-to-the-rank-one-section)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

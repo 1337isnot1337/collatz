@@ -646,6 +646,60 @@ $
 $
 This is stronger than summability alone: the symbolic count $k_j=\lfloor\theta j+2\log j/\log(4/3)\rfloor$ for sufficiently large $j$ has legal binary count increments and summable reciprocal multipliers, but cannot meet this record bound since $1/\delta>2$. The bound still does not contradict the available exponential upper bound. Neither it nor the repetition constraint establishes an infinite integer survivor or rules out the remaining fast or high-complexity possibilities. A next step is to impose these prefix requirements on the same nested residue classes rather than bounding each separately. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts)
 
+### All small-gap returns to the rank-one section
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use inverse branches of the shortcut $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. As above $r=q_R-q_L-2$ and $J=3^{\max(0,-r)}(3^r u_R-u_L)$; consider positive unit histories with $|r|\le1$ and $1\le J\le7$. This returns to the full small-gap sector, rather than assuming the two example words from the gap-two section. The remaining question is whether there is an infinite positive-integer path of opposite colors in this sector.
+
+Write $E,L,R,O$ for both even, left-only odd, right-only odd, and both odd. Applying the integer gap recursions, the following table gives all edges surviving the gap bounds, integrality, and the necessary unit filter $3\nmid J$ at nonzero rank. These are projected edges; actual inverse nodes must also pass the residue tests below.
+
+| Rank | Gap $J$ | Surviving edges, labelled by parity |
+| --- | ---: | --- |
+| $-1$ | 1 | $E:(-1,2)$ |
+| $-1$ | 2 | $E:(-1,4),R:(0,1),O:(-1,2)$ |
+| $-1$ | 5 | $R:(0,3),O:(-1,4)$ |
+| $0$ | 1 | $E:(0,2),R:(1,1)$ |
+| $0$ | 2 | $E:(0,4),L:(-1,5)$ |
+| $0$ | 3 | $E:(0,6),L:(-1,7),R:(1,5),O:(0,2)$ |
+| $0$ | 4 | $R:(1,7)$ |
+| $0$ | 6 | $O:(0,4)$ |
+| $1$ | 1 | $E:(1,2),L:(0,1)$ |
+| $1$ | 2 | $E:(1,4)$ |
+| $1$ | 4 | $L:(0,3),O:(1,2)$ |
+| $1$ | 7 | $L:(0,5),O:(1,4)$ |
+
+All other permitted states have no outgoing edge. For instance at rank $1$ the left-only and shared-odd next gaps are $(2J+1)/3$ and $(2J-2)/3$, respectively; at rank zero the four formulas are $2J,2J+1,2J-1,2J/3$, in the displayed parity order $E,L,R,O$ (the one-odd choices change rank). At rank $-1$ use $2J,(2J-1)/3,(2J+2)/3$ for $E,R,O$ and reject $L$.
+
+Every infinite opposite-color unit path in this sector must visit $D=(1,4)$ infinitely often. Indeed, removing $D$ from the table leaves only the shared-odd loop at $(-1,2)$, the alternating loop through $(0,1),(1,1)$, and the $OLR$ loop through $C=(0,3)$. An infinite path avoiding $D$ must eventually repeat one of these loops. The first two are excluded by the cap-three argument. At $C$ the left node under $OLR$ changes by $x\mapsto(8x-10)/9$, which multiplies $x+10$ by $8/9$; perpetual integrality would force $x=-10$. So this loop also cannot persist in positive integers.
+
+**Exact first returns to $D$.** At $D$ write the nodes in left-right order as $(3v-4,v)$, with $v\ge2$ a unit. The first return words, from the table, are
+$$
+OE,\qquad L(OLR)^k EORO,\qquad L(OLR)^k OERO,\qquad k\ge0.
+$$
+For the first one $v'=(4v-2)/3$ and the legal residues are $v\equiv2$ or $8\bmod9$. For either long word, the leading $L$ enters $C$ with left node $x=2v-3$ and right node $x+3$. After $k$ laps at $C$ put $x_k=(8/9)^k(x+10)-10$. The two exits from $C$ have the following right return nodes and exact unit conditions:
+$$
+\begin{array}{c|c|c}
+\text{exit}&v'&\text{condition on }x_k\bmod81\\
+\hline
+EORO&(16x_k+29)/27&10,\ 37\\
+OERO&(16x_k+25)/27&17,\ 71
+\end{array}
+$$
+For the first exit the left and right traces from $(10,13)$ are $(10,20,13,26,17)$ and $(13,26,17,11,7)$. For the second from $(17,20)$ they are $(17,11,22,44,29)$ and $(20,13,26,17,11)$. Adding $27$ to the starting left node preserves all preceding intermediate unit residues; at the final right node it adds $16$, so rejecting a multiple of three gives exactly the two stated classes in either row. Necessity of the initial class modulo 27 comes from integrality of the final right numerator. At $C$ the loop $OLR$ is legal exactly for $x\equiv17$ or $26\bmod27$: its first shared odd forces $x\equiv8\bmod9$, and the following two exclusive odd predecessors are units precisely when $x\not\equiv8\bmod27$.
+
+For a prescribed exit class, impose
+$$
+2v+7\equiv 9^k(8^k)^{-1}(x_k+10)\pmod {3^{2k+4}}
+$$
+with $x_k$ the corresponding class representative and inverse computed in the displayed modulus. This gives two classes of $v$ modulo $3^{2k+4}$. All preceding loops are legal automatically: at the last loop entry $(x_{k-1}+10)/9\bmod3$ is $8^{-1}(x_k+10)\bmod3$, which is 1 for the first exit and 0 for the second, the two admissible possibilities. Earlier entries have $27\mid x_j+10$. All nodes are positive on the positive representatives since the final $C$ node is positive and $x_j+10=(9/8)^{k-j}(x_k+10)$ for earlier laps. The long return has shortcut length $5+3k$ and $3+2k$ odd predecessors on each arm; the short one has length two and one odd per arm.
+
+Thus the full sector has genuinely more choices than the two worked words, and the enlarged return problem is a countable correspondence, not the earlier two-rule map. For example at $v=20$ both the short $OE$ return to 26 and the zero-lap long $LEORO$ return to 23 are legal unit paths. Repeating any **one** return word forever would require its fixed point by ternary valuations. The short return fixes only $v=2$ (the trivial cycle); the $k=0$ long fixed points are $19/5,23/5$ and the $k=1$ points $283/13,319/13$. At $k\ge2$ both long multipliers are $(32/27)(8/9)^k<1$ with strictly negative constant term, so the fixed point is negative. In particular an opposite-color path would require a mixture.
+
+**A bound for all mixtures in upper density.** For any prescribed finite sequence of returns with total odd count $Q$ per arm, there are exactly two source classes modulo $3^{Q+1}$, one for each terminal unit residue modulo three. Each individual return map has coefficient $2^h/3^q$ and its two source classes go to the two unit residues with invertible higher ternary digits. Hence induction through the sequence pulls back a specified terminal unit residue uniquely. Summing $3^{-q}$ over the individual return types gives
+$$
+\tfrac13+2\sum_{k\ge0}3^{-3-2k}=\tfrac5{12}.
+$$
+For each fixed number $n$ of returns, the upper density among positive integers $v$ of sources that can make $n$ returns is therefore at most $\tfrac23(5/12)^n$. To justify summing over infinitely many types, on $v\le X$ every successor is at most $(4/3)$ times its predecessor. A long return requires $9^k\mid 2v+7$, so within $n$ returns all parameters $k$ are $O_n(\log X)$. Summing the $O(1)$ errors per source class for these $O_n((1+\log X)^n)$ possible words is $o(X)$; the main terms are bounded by the full geometric sum. This proves zero upper density for infinite survivors but not absence of a single integer survivor. The next step is effective fixed-root control of these competing returns, beyond the earlier two-block subsystem. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

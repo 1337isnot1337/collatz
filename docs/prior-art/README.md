@@ -125,6 +125,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Small integer-gap returns](inverse-orbits-and-sufficient-sets.md#bounded-integer-gap-returns-and-fixed-word-cells): fixed-word cell lifting versus a pointwise infinite integer orbit.
 - [Two-block survival](inverse-orbits-and-sufficient-sets.md#cycle-and-summability-bounds-for-the-two-block-map): fixed-root summability and a specialized Farey cycle bound.
 - [Fixed-root repetition and cylinder counting](inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts): pointwise growth and factor complexity versus forward dictionary bounds.
+- [Bounded-gap first returns](inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector): a paired graph with exact unit residues versus single-tree counts and finite landing laws.
 
 ## Search scope and replays
 
