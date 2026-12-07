@@ -58,6 +58,8 @@ One protected mixed class has a large initial rise followed by eight locally shr
 
 A dyadic shadow supplies a uniform result for the retained 927 parent: for each $K,H\ge6$, an explicit infinite progression stays above its start through clock $12+H$ and every smaller-start merger there needs more than $K$ extra incoming odd departures. There is no incoming clock cap. [Proof and small-orbit replay](../research/bounded-merger-obstruction.md#a-dyadic-shadow-protects-this-corridor-at-every-prescribed-surplus)
 
+After that protected tail, the following halving run gives direct descent on explicit subprogressions. Its exact relative density at fixed tail length depends on the halving threshold; it tends to zero for longer tails. [First-fall criterion](../research/bounded-merger-obstruction.md#direct-descent-immediately-after-the-protected-tail)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

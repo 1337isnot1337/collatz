@@ -239,3 +239,19 @@ python3 scripts/merger_927_dyadic_shadow.py | cmp - results/merger-927-dyadic-sh
 Setting $t=3^K u$ gives the single congruence $1488+3^{8+K}u\equiv0\pmod{2^H}$. Its least nonnegative solution is positive. Taking $H=K$ therefore gives one positive start below $4096\cdot6^K$ for each $K\ge6$, which stays above its start and requires at least $K+1$ extra incoming odd departures throughout original clocks zero through $12+K$. All lifts belong to the retained child 48 and initial ternary residue $198\bmod729$. For fixed $K$ the length $H may instead be arbitrarily large. None of this rules out mergers above the displayed odd budget or after the odd tail. The next positive target is an explicit smaller visitor at a site after that tail, or a proof that the halving that follows forces descent for the entire class.
 
 The antecedents include the integer shifted-anchor argument in [paper 1, Lemma 8 and Proposition 9](https://rstation.ai/problems/collatz/papers/1) and the signed inverse comparisons in [paper 230](https://rstation.ai/problems/collatz/papers/230/v1). The distinction here is that the shadow can become dyadic and is compared only after its power-of-two denominator vanishes. No novelty is claimed for the affine inverse or signed-offset identities.
+
+### Direct descent immediately after the protected tail
+
+There are explicit successful subprogressions after the last protected site. Fix $K,H\ge6$ and now require the exact tail length $H=v_2(x_0+1)$. Let $c=T^{12+H}(n)$ be the even crest and $b=v_2(c)$ the number of following halvings. Since $x_0+1=(6561n+12801)/4096$, their endpoint is
+$$
+ \frac{3^{H+8}n+12801\cdot3^H-2^{H+12}}{2^{H+12+b}}.
+$$
+Every prior state was above $n$, and the run of halvings is decreasing, so the endpoint decides whether this first falling run ever gets below $n$. Its additive numerator is positive. Put $b_H=\min\{b\ge1:2^{H+12+b}>3^{H+8}\}$. If $b<b_H$, there is no strict descent in the run. If $b\ge b_H$, strict descent holds precisely when
+$$
+ n>\frac{12801\cdot3^H-2^{H+12}}{2^{H+12+b}-3^{H+8}}.
+$$
+In particular this condition holds at all sufficiently large starts with $b\ge b_H$, using the uniform height threshold obtained with $b=b_H$.
+
+This gives the exact relative natural density of first-falling-run descent **within this class for fixed $K,H$**: it is $2^{1-b_H}$. In fact $v=(1488+6561t)/2^H$ is odd, and the lift of $t$ retaining both the ternary condition and exact tail length changes $v$ by a multiple of $2\cdot3^{8+K}$, with that number as its progression step. It therefore ranges uniformly over the odd residues modulo $2^{b_H}$. Exactly one such residue satisfies $3^Hv\equiv1\pmod{2^{b_H}}$, which is equivalent to $b\ge b_H$. The finitely many starts below the uniform height threshold do not affect the density. Equivalently, the congruence on $v$ defines an explicit subprogression with direct descent for all sufficiently large members. For $H=6$, $b_H=5$, giving one sixteenth.
+
+This is a positive escape certificate past the preceding obstruction, using the affine endpoint comparison already used in the [first-descent argument](first-descent.md). It also identifies the branch that needs a different proof: when $b<b_H$ the local fall cannot end the induction case, and a later point or an incoming visitor with a larger budget is needed. The displayed relative density tends to zero as $H$ increases; it is not an almost-everywhere or orbit-by-orbit statement.

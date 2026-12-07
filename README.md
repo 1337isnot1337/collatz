@@ -76,6 +76,8 @@ Paired first returns can expand by arbitrarily large factors. For an unbounded a
 
 A single dyadic-shadow argument excludes every prescribed incoming odd surplus along arbitrarily long odd tails in a retained 927 progression. It does not settle what happens after the tail. [Proof and scope](research/bounded-merger-obstruction.md#a-dyadic-shadow-protects-this-corridor-at-every-prescribed-surplus)
 
+An exact first-fall criterion gives explicit direct-descent subprogressions immediately after the protected odd tail. [Threshold and scope](research/bounded-merger-obstruction.md#direct-descent-immediately-after-the-protected-tail)
+
 ## Repository layout
 
 | Path | Contents |
