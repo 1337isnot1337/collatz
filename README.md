@@ -84,6 +84,8 @@ An exact first-fall criterion gives explicit direct-descent subprogressions imme
 
 On two deeper shrinking-run lifts, the first smaller merger with the stated odd-excess budget coincides with strict descent at clock 43 or 45. [Exact clocks](research/bounded-merger-obstruction.md#two-long-shrinking-run-lifts-with-a-sharp-first-merger-clock)
 
+On two neighboring lifts a one-step odd predecessor arrives before descent, including an odd target six steps before descent. [Neighboring exits](research/bounded-merger-obstruction.md#neighboring-lifts-acquire-a-visitor-before-strict-descent)
+
 ## Repository layout
 
 | Path | Contents |

@@ -282,3 +282,22 @@ python3 scripts/shrinking_run_first_merger.py | cmp - results/shrinking-run-firs
 [Generator](../scripts/shrinking_run_first_merger.py) · [Exact output](../results/shrinking-run-first-merger.json) · [Prior-art comparison](../docs/prior-art/mergers-and-sieves.md#when-the-first-budgeted-merger-is-the-descent)
 
 **Remaining step.** These two lifts are resolved by ordinary descent, not potential nonperiodic orbits. The obstruction shows that pursuing smaller mergers before descent can add no advantage even when twenty-nine extra odd departures are allowed. Neighboring binary lifts can depart from the forced shrinking run and must be analyzed independently; the proof also does not rule out earlier visitors with larger odd excess.
+
+### Neighboring lifts acquire a visitor before strict descent
+
+The preceding equality of first clocks is not a rule for every nearby lift. For both rows take $n\ge2^{71}$ and $n\equiv1\pmod{3^7}$. The first fourteen shrinking returns are the same as above, but $x_{14}\equiv15\pmod{16}$.
+
+| Binary congruence | First smaller visitor of odd excess at most seven | First strict descent |
+| --- | ---: | ---: |
+| $n\equiv1114646423685771263\pmod{2^{69}}$ | 68 | 69 |
+| $n\equiv40700283662335\pmod{2^{53}}$ | 47 | 53 |
+
+At the listed visitor clock $a$, the target is $y=T^a(n)=(3^p n+B)/2^a$. The affine pairs $(p,B)$ are $(43,1109118529845868194683)$ and $(30,522187904436409)$, respectively. Both targets are $2\bmod3$, fixed throughout their binary classes by their affine formulas, and $2y<3n$ follows from $(3\cdot2^a-2\cdot3^p)2^{71}>2B$. The positive odd start $(2y-1)/3<n$ reaches either target in one shortcut step. Thus these visitors qualify even with zero allowed extra odds. In the first row the target is even, so its next halving itself descends. In the second row the target is **odd**, and there are six more steps before descent. The fixed words have all nonempty prefix coefficients strictly greater than one before the stated descent, and at that first crossing the exact affine offset is smaller than $(2^a-3^p)2^{71}$ using the new clock and odd count.
+
+For the earlier exclusions, append the original suffix as above and check only the preceding targets at clocks 67 and 46. The original odd counts there are 43 and 30. The exact two-sided normalized gaps from the preceding proof are bounded below by $420491770248316829/36893488147419103232$ and $7153/531441$, respectively. After multiplication by $2^{71}$ they exceed the respective incoming affine offset bounds, so the clock caps are $67+11=78$ and $46+11=57$. The ternary lift transfers each result throughout its class. The reverse replay finds no smaller visitor there in 254,909 and 10,374 odd-jump nodes, respectively, so the displayed first clocks are exact under the stated budget. The positive witnesses are the [Angeltveit one-step predecessor rule](descent-or-merger.md#applying-three-existing-tests-to-the-226-survivors); the calculation locates and certifies the gap after the same protected prefix.
+
+~~~sh
+python3 scripts/shrinking_sibling_exit.py | cmp - results/shrinking-sibling-exit.json
+~~~
+
+[Generator](../scripts/shrinking_sibling_exit.py) · [Exact output](../results/shrinking-sibling-exit.json). These lifts resolve by descent and therefore are not counterexamples. The next question is whether an odd target in the visitor interval $[n,3n/2)$ can be forced on a larger collection of residual lifts, rather than exhibited in one already descending class.
