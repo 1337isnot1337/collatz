@@ -163,3 +163,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Bounding inverse search by odd runs](github-repositories.md#bounding-inverse-search-by-odd-runs) compares a fixed-run height search with single-run and valuation caps.
 
 [Fixed-root S-unit obstruction](github-repositories.md#fixed-root-s-unit-obstruction-to-short-visitor-words) compares the full pre-descent run obstruction with prescribed companions.
+
+[Effective single-run threshold](github-repositories.md#effective-size-threshold-for-a-single-visitor-run) records the fixed-root two-logarithm comparison.
