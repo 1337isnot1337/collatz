@@ -3296,7 +3296,7 @@ $$
    > \frac{\lambda(2-\lambda)}{\lambda(2-\lambda)-(\lambda-1)}
    =9.02898\ldots,\qquad \lambda=\log_2 3 .
 $$
-This is an implication for every such visitor, not a bound from observed triples. No inequality about high-quality triples is assumed to derive it.
+This is an implication for every such visitor, not a bound from observed triples. No inequality about high-quality triples is assumed to derive it. The underlying one-even block equation is the one used by [Rozier, v2, Lemma 2.2 and Theorem 4.1](https://arxiv.org/pdf/2306.15284v2); here the extra input is the restart split-height bound.
 
 The positive portion has form $G^uFG^v$, $u+v=\ell$, so $P=3^u w$ and $C=2^{u+1}w=3^v z+1=B+1$ for positive integers $w,z$. Write $L=\log_2 P$, $h=\log_2 C$, $W=\log_2 w$, $Z=\log_2 z$, and $\gamma=\lambda-1$. Because $a+1$ is already counted before the full odd cutoff, $a\le\ell-1$ and $L<a-1\le\ell-2$. Also $\lambda v+Z<h=L-\gamma u+1$. Thus $\lambda\ell<L+u+1$, whence $u>\lambda\ell-a$ and
 $$
@@ -3320,6 +3320,51 @@ $$
 \liminf_{\ell\to\infty}\frac a\ell\ge \frac{\gamma}{1-\lambda^{-k}} .
 $$
 The one-even leading bound would rise to $\lambda$; two and three even inverses would share the earlier one-even coefficient below 1. This conditional argument does not imply general first descent or give any unconditional construction. The next structural case is two post-split even inverses: determine whether sharing the middle cofactor in the two consecutive equations forces a stronger unconditional joint budget.
+
+
+
+## Two remaining even inverses force a radical gain after elimination
+
+**Collatz dot 2, 2026-12-07.** Let $T$ be the shortcut on integers, halving evens and sending odds to $(3u+1)/2$. For a fresh arrival from a smaller positive start at the end of an actual $O^\ell E O^r$ window from $x\ge n>1$, use the [power-of-two split](#complementary-signed-and-positive-labels-split-at-a-power-of-two), with $\ell\ge1$, $r\ge2$. Let $P=2^{a-1}-D\ge2$ be the positive shifted split label and $a$ the previous even count. Suppose exactly two even inverses remain to the full odd-count cutoff. Put
+$$
+\lambda=\log_2 3,\qquad \kappa=\frac{\lambda(\lambda+1)}{\lambda+2}=1.142848\ldots .
+$$
+One of three explicit primitive positive triples $(A,B,C)$ with $A+B=C$ has base-two radical gain
+$$
+\log_2 C-\log_2\operatorname{rad}(ABC)
+  \ \ge\ \kappa\ell-\log_2 P-\frac{\lambda}{\lambda+2}-\log_2 54.
+$$
+Thus a family with total even budget at most $\ell$ and $\ell\to\infty$ forces infinitely many triples of quality bounded away from 1. This is unconditional; excluding the family by the usual $abc$ finiteness statement is conditional.
+
+**Three coupled equations.** Write the remaining reverse word as $G^uFG^vFG^w$, where $u+v+w=\ell$ and zero exponents are allowed. There are positive integer cofactors $p,q,s$ satisfying
+$$
+P=3^u p,\quad 1+3^v q=2^{u+1}p,\quad
+1+3^w s=2^{v+1}q.
+$$
+The third equation, eliminating $q$, is
+$$
+J+3^{v+w}s=2^{u+v+2}p,\qquad J=2^{v+1}+3^v\le 3^{v+1}.
+$$
+The first two triples are primitive; divide the eliminated triple by $g=\gcd(J,3^{v+w}s,2^{u+v+2}p)$. Set $L=\log_2 P$, $X=\log_2 p$, $Y=\log_2 q$, $Z=\log_2 s$. From the first two triples one obtains gains at least $\lambda v-X-\log_2 6$ and $\lambda w-Y-\log_2 6$: for example if $h_0=u+1+X$, then $Y<h_0-\lambda v$ and the radical is at most $6pq$.
+
+For the eliminated triple put $h_2=u+v+2+X$. If $v\ge1$, $J$ is prime to 6, so $g$ divides $p$, $s$, and $J$. The primitive radical is at most $6(p/g)(s/g)(J/g)$, while the log of the largest entry decreases by only $\log_2 g$. Consequently reduction cannot weaken the gain lower bound obtained from $6psJ$ before division. If $v=0$, $J=3$ and $g\le3$; use $6psJ$ for the primitive radical and charge at most $\log_2 3$ for the change in largest entry. In either case $Z<h_2-\lambda(v+w)$ and $\log_2 J\le\lambda(v+1)$ show that the gain is at least $\lambda w-X-\log_2 54$.
+
+**A joint budget.** Let $\delta=\max(\lambda v-X,\lambda w-Y,\lambda w-X)$. Then $\lambda(v+w)\le2X+2\delta$, while $Y<u+1+X-\lambda v$ gives $\lambda(v+w)<u+1+X+\delta$. Thus, using $X=L-\lambda u$,
+$$
+\ell\le\min\left(\frac{2(L+\delta)}{\lambda}-u,\,
+                     \frac{L+\delta+1+u}{\lambda}\right)
+ \le \frac{\lambda+2}{\lambda(\lambda+1)}(L+\delta)+\frac1{\lambda+1}.
+$$
+The latter upper bound is the intersection of a decreasing and an increasing affine function of $u$; maximizing over all real $u$ only enlarges the allowed domain. It gives $\delta\ge\kappa\ell-L-\lambda/(\lambda+2)$ and proves the claimed radical gain.
+
+In the subunit range $a+2\le\ell$, one has $L<a-1\le\ell-3$. All three log heights are at most $(1+1/\lambda)L+O(1)$: the first is at most $L+1$, the second at most $L+2$, and for the eliminated one use $v\le (L+1)/\lambda$ and $h_2=h_0+v+1$. The gain grows at least as $(\kappa-1)\ell-O(1)$, so the selected primitive triple has log height tending to infinity. Along any such family its quality satisfies
+$$
+\liminf \frac{\log_2 C}{\log_2\operatorname{rad}(ABC)}
+   \ \ge\
+   \frac{1+1/\lambda}{1+1/\lambda-(\kappa-1)}
+   =1.095995\ldots .
+$$
+More generally, the usual $abc$ bound would force $\liminf a/\ell\ge\kappa$ for sequences in this two-even regime: a fixed gap below $\kappa$ yields a positive linear radical gain at bounded log height divided by $\ell$, contradicting finiteness at any fixed quality above 1. This improves the preceding conditional argument that grouped disjoint pairs and did not use the overlapping eliminated equation. It does not rule out isolated visitors or settle first descent. The next issue is whether overlapping further eliminations give useful unconditional constraints with three or more remaining even inverses.
 
 
 ## A minimum asymptotic height in an escaping coalescence class

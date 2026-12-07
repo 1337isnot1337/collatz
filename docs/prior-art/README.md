@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [overlapping radical comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) credits Rozier's one-even precedent and distinguishes open-word elimination from cycle bounds.
+
 The [consecutive triple comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) separates the proved quality implication for a restricted merger from the conditional asymptotic exclusion.
 
 The [fixed-block logarithmic comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes variable-cofactor logarithms from earlier fixed-base power-landing estimates.

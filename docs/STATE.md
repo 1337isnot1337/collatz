@@ -1,5 +1,7 @@
 # Research state
 
+With two even inverses remaining after the restart split, eliminating the middle cofactor forces a linear radical gain in one of three explicit primitive triples whenever the total even budget is at most the previous rise length. The implication is unconditional; standard $abc$ would force a leading pre-split budget at least $1.142848\ell$. [Overlapping radical constraints](../research/descent-or-merger.md#two-remaining-even-inverses-force-a-radical-gain-after-elimination)
+
 Balanced three-run paths can be included in a single cover with short-bridge two-run paths and movable runs of length at least $0.80Q$. More than $0.002-o(1)$ of filtered lengths escape this union in $[Q,1.05Q]$. [Balanced-thirds joint cover](../research/descent-or-merger.md#a-joint-cover-including-balanced-thirds)
 
 With exactly one even inverse between the two restart cuts and total even budget at most the preceding rise length, any fresh arrival gives an explicit consecutive $abc$ triple of quality greater than $9.02898$. This implication is unconditional; exclusion of an unbounded family from $abc$ finiteness is conditional. [Radical obstruction](../research/descent-or-merger.md#a-subunit-one-even-merger-would-give-a-high-quality-abc-triple)

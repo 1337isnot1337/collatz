@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Two-even elimination](research/descent-or-merger.md#two-remaining-even-inverses-force-a-radical-gain-after-elimination): three coupled primitive triples constrain the subunit restart budget.
+
 [Radical obstruction for one remaining even step](research/descent-or-merger.md#a-subunit-one-even-merger-would-give-a-high-quality-abc-triple): a subunit fresh merger would require a consecutive triple of unusually high $abc$ quality.
 
 [Fixed-block logarithmic gap](research/descent-or-merger.md#a-logarithmic-gap-from-the-fixed-block-restart-budget): adjacent positive inverse blocks cannot attain their linear odd-count bound to within a constant.
