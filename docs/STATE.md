@@ -1,5 +1,7 @@
 # Research state
 
+A potential using the actual three-run switch pair admits a sloping region with second switch beyond $0.664Q$ at the early edge. With short-bridge two-run paths and movable runs of length at least $0.69Q$, more than $0.003-o(1)$ of filtered lengths remain uncovered in $[Q,1.08Q]$. [Switch-dependent potential](../research/descent-or-merger.md#a-switch-dependent-potential-for-a-sloping-range)
+
 For every preceding rise length 1–128, exactly three even inverses between the signed split and full cutoff require total budget at least $\ell+3$, uniformly in restart depth. An exact 11,716,640-word screen leaves only one relaxed candidate, whose signed deficit enters a cycle. [Four-block certificate](../research/descent-or-merger.md#exact-four-block-residue-screen-through-128-preceding-odds)
 
 A single spacing bound admits three-run switches anywhere in $[0.32Q,0.36Q]$ and $[0.63Q,0.65Q]$, together with two-run short bridges and $0.68Q$ movable runs. It leaves over $0.006-o(1)$ of filtered lengths uncovered in $[Q,1.08Q]$. [Moving switch windows](../research/descent-or-merger.md#a-joint-cover-for-two-moving-switch-windows)
