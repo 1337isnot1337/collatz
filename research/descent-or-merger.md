@@ -993,6 +993,36 @@ The phase identity also permits an incoming prefix $Q$ **shorter** than the orig
 
 For $(OOE)^5$, take $s=1$ so $K=16$, $k=6$, and $D=\Delta=4$. The actual suffix EOEEOEEOEEEEEE and alternate EOOOEOEOEOEOOO have offsets 16551 and 95283, differing by $4\cdot3^9$, with 3 and 9 odds respectively. Therefore for all $u\equiv6619\bmod 2^{14}$ with $n=2^{16}u-1>0$, the visitor is $(n-9)/2$, and the two clocks are 30 and 29. The base pair $(433782783,216891387)$ meets at $469543985$. Original coefficients stay at least one, and no earlier prefix of the displayed suffix has an equal-offset positive surplus. The same phase replay includes this fourth row. This extends the usable comparison height over a fixed-gap neighbor but still only on a specified parity cylinder.
 
+## Mixed pure falls and rebounds have a rational-entry trichotomy
+
+**Proved (Collatz dot 2).** Use the positive shortcut map and the shifted word convention $E(X)=(X+1)/2$, $O(X)=3X/2$. Fix an even deficit $\Delta\ge0$ and an odd surplus $k\ge1$. For an original suffix $v=E^hO^r$ from an odd-rise crest, with $h\ge1$ and $r\ge0$, seek a same-length word $W$ with $r+k$ odds and
+\[
+ B(W)-B(v)=\Delta\,3^{r+k}.
+\]
+This is an exact test of the unequal-offset template, not a characterization of arbitrary incoming paths.
+
+Apply the shortcut formulas to the reduced odd-denominator rational $x_0=3^{-k}-(\Delta+1)$, with parity read from its numerator. Let $\tau$ be the clock of its $k$th odd departure, and $N=x_\tau$ its first integer. This is finite: before clearance the denominator is exactly a power of 3, one factor burns on each odd step, and a run of even steps on a nonzero rational with odd denominator must be finite. Then the following alternatives hold.
+
+- If $N<0$, there is no such word for any $h,r$.
+- If $N=0$, every $h\ge\tau$ works for every $r\ge0$, and no earlier $h$ works.
+- If $N>0$, there are only finitely many candidate depths $h$, **even allowing arbitrary rebound length**. At clock $h\ge\tau$ let $s$ count the additional odds after $\tau$. A word exists exactly when $0\le s\le r$ and the terminal decoder from $3^s-1-x_h$ reaches zero within $r$ steps using exactly $s$ E's. It suffices to check $2^s\le3(N+1)$, and $s=0$ never works in this positive case.
+
+**Proof.** Since $B(v)=3^r(2^h-1)$, the proposed normalized offset is $\Delta+(2^h-1)/3^k$. Its first $h$ forced decoder choices agree with those from $\Delta-3^{-k}$: their difference is divisible by $2^h$ in odd-denominator rationals. The latter decoder, under $x=-z-1$, is the rational shortcut trajectory just specified. If $p$ odds have occurred at clock $h$, the true decoder residual is $3^{p-k}-1-x_h$. If $p<k$, there are too few remaining positions to reach $r+k$ odds. Otherwise $s=p-k$ and the final $r$ letters must contain $s$ E's. After hitting zero only O's can be appended.
+
+Every residual that a length-$r$ word with $s$ E's can decode to zero is nonnegative and at most $2^s-1$. Indeed its normalized offset equals the sum over E positions $i$ of $2^{i}/3^{p_i}=2^{e_i}(2/3)^{p_i}$, where $e_i,p_i$ count preceding E's and O's. A negative integer entry remains negative, so its residual is at least $3^s$ and cannot work. A zero entry remains zero, giving the residual 0 with $s=0$ for every later $h$. For a positive entry, admissibility implies $x_h+1\ge3^s-2^s+1$, and $s\ge1$. On the actual positive tail from $N$, shifted even steps do not increase the label, so $x_h+1\le A^s(N+1)$. Combining gives $2^s\le3(N+1)$. Only finitely many clocks through this odd count need be examined. For each such clock the terminal decoder can be stopped at zero or after exceeding its $s$-even allowance; no nonzero numerator can take infinitely many consecutive O's. This proves the trichotomy and finite decision.
+
+**A much smaller visitor during a pure fall.** For $\Delta=4,k=51$, the rational start $3^{-51}-5$ enters at $N=0$ at clock $\tau=80$. Thus a length-80 alternate exists with 51 odds and $B(W)=2^{80}-1+4\cdot3^{51}$, even with no odd rebound. Use the negative-five phase prefix $Q=(OOE)^{43}$. It has 86 odds and 129 departures, and fixes shifted label $-4$. Take original $K=86+51=137$ and impose $u\equiv3^{-137}\bmod2^{80}$. For every positive $y=2^{137}u-1$ in this progression, $O^{137}E^{80}$ is physical. The shorter incoming prefix sends
+\[
+ m+1=(y+1)/256-4
+ \quad\text{to}\quad 3^{86}u-4=C/3^{51}-4 .
+\]
+The alternate word then reaches the same endpoint. The clocks are 217 and 209, both with 137 odds, and $3^{137}>2^{217}$ keeps the actual path above $y$ through the meeting. This is a mixed visitor about **256 times smaller** than its local start, rather than the ordinary half-start. At a local site $y$ of an earlier orbit with threshold $n$, it would be a useful smaller visitor whenever $y+1<256(n+5)$. The theorem does not force such a site on that orbit.
+
+~~~sh
+python3 scripts/merger_mixed_pure_fall.py | cmp - results/merger-mixed-pure-fall.json
+~~~
+The replay checks the rational zero and both complete positive trajectories at the canonical representative. Independently it compares the terminal predicate against direct offset decoding for $\Delta\in\{0,4,6,16\}$, $1\le k\le40$, $1\le h\le80$, $0\le r\le4$. The proof is not restricted to those finite comparison windows.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 

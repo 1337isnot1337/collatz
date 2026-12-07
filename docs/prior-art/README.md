@@ -64,6 +64,8 @@ The [reciprocal cost comparison](mergers-and-sieves.md#reciprocal-costs-of-equal
 
 The [mixed offsets comparison](mergers-and-sieves.md#mixed-offsets-at-the-first-two-positive-deficits) separates new equal-clock mergers from density results and equal-offset suffixes.
 
+The [rational-zero comparison](mergers-and-sieves.md#a-rational-zero-in-a-mixed-fall-offset) distinguishes the exact fall/rebound decision from existing power-gain and rational-cycle results.
+
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.
 
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.

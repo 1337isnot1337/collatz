@@ -178,6 +178,8 @@ The [negative-cycle phase identity](../research/descent-or-merger.md#other-negat
 
 A [shorter phase prefix](../research/descent-or-merger.md#a-shorter-negative-cycle-prefix-gives-a-half-size-mixed-visitor) gives a half-size visitor at clocks 30 and 29 on another binary cylinder.
 
+The [mixed rebound trichotomy](../research/descent-or-merger.md#mixed-pure-falls-and-rebounds-have-a-rational-entry-trichotomy) gives a finite decision up to the clearing of an odd denominator and a bounded integer follow-up. A rational zero gives an explicit local visitor $(y+1)/256-5$ during an 80-halving fall.
+
 The [terminal decoder](../research/descent-or-merger.md#the-terminal-decoder-for-a-longer-odd-rebound) decides whether a given fall and surplus can work anywhere during a continued odd rebound.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
