@@ -24,6 +24,8 @@ Bounded gaps between records would force a nonintegral ternary limit on an escap
 
 More precisely, bounded record gaps on an escaping orbit require either a ternary irrational limit or rational limits with unbounded powers of two in their denominators. [Rational limit obstruction](research/first-descent.md#bounded-record-gaps-and-rational-denominators) [Three-clock recurrence](research/first-descent.md#the-three-clock-model-and-its-exact-integer-recurrence)
 
+An unbounded orbit would still have to take at least logarithmically many even shortcut steps; a two-run bound gives an explicit constant. [Necessary run bound](research/first-descent.md#a-two-run-s-part-bound-on-long-odd-streaks)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

@@ -552,3 +552,39 @@ $$
 2^{k_{i+1}+3}m_{i+1}-3^{k_i+2}m_i=1,\qquad m_i\text{ odd and positive}.
 $$
 Whether a **single** positive start supports this indefinite recurrence with $k_i\to\infty$ is a remaining obstruction even in this explicit three-clock model.
+
+### A two-run S-part bound on long odd streaks
+
+Let $T(n)=n/2$ at positive even $n$ and $T(n)=(3n+1)/2$ at positive odd $n$. Fix any unbounded positive $T$-orbit. It has infinitely many even departures: an all-odd tail would require a positive value congruent to $-1$ modulo every power of two. Number its even departure values $n_0,n_1,\ldots$ after any fixed first even departure. Let $a_i\ge0$ count the odd inputs strictly between $n_i$ and $n_{i+1}$, and put $X_i=n_i+2$, $m_i=X_i/2^{a_i+1}$, $S_i=\sum_{j<i}a_j$. Unlike the three-clock model, this analysis permits consecutive even inputs and does not assume bounded gaps between records. The first halving sends $n_i$ to a value with shifted height $X_i/2$; each following odd step multiplies the shifted height by $3/2$. Therefore $a_i=v_2(X_i)-1$, $m_i$ is odd, and
+$$
+X_{i+1}-1=3^{a_i}m_i,\qquad
+X_{i+1}=\frac{3^{a_i}}{2^{a_i+1}}X_i+1.
+$$
+Here $a_i=k_i+2$ in the three-clock model.
+
+**Adjacent-run bound.** For every $\eta>0$, there is a constant $C_\eta$ independent of the orbit and $i$ such that, for $i\ge1$,
+$$
+2^{a_i+1}3^{a_{i-1}}\le C_\eta X_i^{1+\eta}. \tag{1}
+$$
+Indeed the left side divides the $\{2,3\}$-part of $X_i(X_i-1)$. Apply Bugeaud–Evertse–Győry, Theorem 2.1(i), to the squarefree quadratic $f(X)=X(X-1)$ with exponent $1/2+\eta/2$. This bound is ineffective. More generally for any fixed finite prime set $P\supseteq\{2,3\}$ and any $\eta>0$, the part of $X_i(X_i-1)$ supported on primes outside $P$ is $\gg_{P,\eta}X_i^{1-\eta}$. That outside part is the product of the outside-$P$ parts of $m_i$ and $m_{i-1}$; in particular the two cofactors cannot both remain uniformly small or supported on a fixed finite set of primes.
+
+**Consequence for elapsed time.** Put $\lambda=\log_2 3$. The recurrence gives
+$$
+\log_2 X_i=(\lambda-1)S_i-i+\log_2 X_0+
+\sum_{j=1}^i\log_2\!\left(1+\frac{1}{X_j-1}\right).
+$$
+Distinctness of the positive orbit implies the $X_j$ are distinct integers at least four, so the final sum is $O(\log(i+1))$ by the harmonic bound. Substitute this in the base-two logarithm of (1) and use
+$$
+a_i+\lambda a_{i-1}=S_{i+1}+(\lambda-1)S_i-\lambda S_{i-1}.
+$$
+It follows, for every fixed $\eta>0$ and all sufficiently large $i$ (depending on the start), that
+$$
+S_{i+1}\le \lambda S_{i-1}+\eta(\lambda-1)S_i.
+$$
+Here the term $-(1+\eta)i$ absorbs the logarithmic error and fixed constants. If $r_\eta$ is the positive root of $r^2=\lambda+\eta(\lambda-1)r$, induction from two consecutive terms gives $S_i=O_{n_0,\eta}(r_\eta^i)$. Taking $\eta\downarrow0$ proves
+$$
+\limsup_{i\to\infty}(i+S_i)^{1/i}\le\sqrt{\log_2 3}.
+$$
+Equivalently if $E(t)$ counts even departures among the first $t$ shortcut inputs of an unbounded positive orbit, then $\liminf_{t\to\infty} E(t)/\log t\ge 2/\log(\log_2 3)$. The time of $n_i$ relative to $n_0$ is exactly $i+S_i$; times between $n_i$ and $n_{i+1}$ have at least $i$ even departures and are at most the latter time. This is a pointwise necessary logarithmic lower bound, not a positive density of even inputs. In the three-clock model it excludes run counts with geometric growth above $\sqrt{\log_2 3}$, but it does not exclude $a_i\to\infty$ with, for example, linear growth of the lengths: the resulting inequality on $S_i$ allows that scale and does not establish that any such prescribed sequence is realizable.
+
+**Limit of a one-pair argument.** For any integers $a,b\ge2$, impose $X\equiv2^{a+1}\pmod{2^{a+2}}$ and $X\equiv1+3^b\pmod{3^{b+1}}$. CRT supplies a representative $X\in[M,2M)$, $M=2^{a+2}3^{b+1}$. Then $X_i=X$ is the middle value of a genuine pair of successive runs of lengths $b,a$: take $X_{i-1}=2^{b+1}(X-1)/3^b$, which has exact two-adic valuation $b+1$ because $X-1$ is odd, and apply the displayed recurrence twice. All the corresponding starts are positive. At this middle value $2^{a+1}3^b\asymp X$. Thus no exponent strictly below one works uniformly in (1) just from the two adjacent runs. A further restriction must use a longer chain along one fixed positive start, not a stronger bound on the two congruences alone.
