@@ -196,6 +196,8 @@ The split can move: sharing a terminal opening at distant exponents forces an im
 
 Even with arbitrary earlier runs, one shared terminal opening occurs at only $H^{o(1)}$ exponents when the even cost is $o(\log H)$. The proof forces distinct preterminal breaks at separated distance scales. This controls population, not width. [Shared-opening count](research/descent-or-merger.md#shared-terminal-openings-occupy-few-exponents)
 
+Successive shared-opening groups leave an uncovered gap measured from the end of each span. This gives an all-earlier-runs covering bound through the stated terminal-opening cutoff, without charging the span twice. [Span-paid covering](research/descent-or-merger.md#the-uncovered-gap-after-a-shared-opening-does-not-shrink-with-its-span)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
