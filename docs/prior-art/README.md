@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [growing-clock descent comparison](exceptional-paths.md#from-growing-parity-windows-to-relative-descent) separates a conditional path law on actual dates from a symbolic model of escape.
+
 The [growing-precision inverse-gap comparison](mergers-and-sieves.md#transporting-symbolic-inverse-gaps-at-growing-precision) describes the transport from symbolic residue classes to actual finite near-return windows.
 
 The [height-concentrated packing comparison](exceptional-paths.md#packing-shadows-in-height-concentrated-prefixes) distinguishes a one-orbit mixed-place budget from finite-history transport.
