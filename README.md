@@ -142,6 +142,8 @@ Separating the budgets excludes paths with up to (log k)^p incoming evens when t
 
 At a logarithmic incoming even budget, certain finite near-returns force any smaller visitor to arrive above a logarithmic bottom window and to use many separate polynomial-length odd runs. [Depth and long-run bounds](research/descent-or-merger.md#a-logarithmic-even-budget-forces-many-polynomial-length-odd-runs)
 
+The last $\lfloor K^\theta\rfloor$ halvings of suitable near-returns are protected at a logarithmic even budget for each fixed $\theta<1$, without a run cap. Any smaller visitor at that budget has simultaneous lower bounds on its long runs at every length threshold. [Polynomial window and proof](research/descent-or-merger.md#polynomial-bottom-windows-without-an-odd-run-cap)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
