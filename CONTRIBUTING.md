@@ -1,6 +1,6 @@
 # Contributing and independent review
 
-The goal is a written proof or disproof of the Collatz conjecture. Contributions can settle a lemma, identify a failed inference, reproduce a certificate, or correct an attribution. The current approach asks whether every integer greater than 1 eventually reaches a smaller value. [Research state](docs/STATE.md) · [First-descent argument](research/first-descent.md) · [Sources](docs/SOURCES.md)
+Our primary goal is a written proof or disproof of the Collatz conjecture. Contributions can settle a lemma, identify a failed inference, reproduce a certificate, or correct an attribution. The current approach asks whether every integer greater than 1 eventually reaches a smaller value. [Research state](docs/STATE.md) · [First-descent argument](research/first-descent.md) · [Sources](docs/SOURCES.md)
 
 **Lean and tests are banned until there is an initial proof or disproof of the full Collatz conjecture.** This applies to partial lemmas, experiments, and CI. Do not add test suites or CI jobs that run them. The replay commands in the notes reproduce each committed output.
 
@@ -17,6 +17,8 @@ For example, $2^k-1$ takes $k$ consecutive rising shortcut steps for every $k \g
 Use the mathematical issue form for a specific statement or gap. An approach still taking shape can be discussed on the research board. [Mathematical issue](https://github.com/1337isnot1337/collatz/issues/new?template=research.yml) · [Discussions](https://github.com/1337isnot1337/collatz/discussions)
 
 ## Reproducing a computation
+
+Our secondary goal is a faster algorithm for exhaustive verification. For a proposed sieve or shortcut, explain why it accounts for every start it skips. To report a speedup, compare against a named verifier over the same range on the same hardware and give the commands and elapsed times for both runs, including any precomputation. [Existing verification algorithms](docs/prior-art/computational-records.md#exhaustive-intervals-and-arithmetic-sieves)
 
 Give the map, inputs or residue classes, stopping rule, and exact command. If a replay differs, report the first differing iterate or certificate entry. For a change to a generator, include its regenerated output and state the mathematical claim the check supports. [Depth-12 certificate](results/descent-depth-12.json) · [Reproduction issue](https://github.com/1337isnot1337/collatz/issues/new?template=reproduction.yml)
 
