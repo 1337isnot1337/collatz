@@ -1,5 +1,7 @@
 # Research state
 
+The balanced-thirds joint cover still leaves more than $0.002-o(1)$ of filtered lengths uncovered when the movable-run cutoff is lowered from $0.80Q$ to $0.615Q$. [Shorter movable run](../research/descent-or-merger.md#balanced-thirds-with-a-shorter-movable-run)
+
 With two even inverses remaining after the restart split, eliminating the middle cofactor forces a linear radical gain in one of three explicit primitive triples whenever the total even budget is at most the previous rise length. The implication is unconditional; standard $abc$ would force a leading pre-split budget at least $1.142848\ell$. [Overlapping radical constraints](../research/descent-or-merger.md#two-remaining-even-inverses-force-a-radical-gain-after-elimination)
 
 Balanced three-run paths can be included in a single cover with short-bridge two-run paths and movable runs of length at least $0.80Q$. More than $0.002-o(1)$ of filtered lengths escape this union in $[Q,1.05Q]$. [Balanced-thirds joint cover](../research/descent-or-merger.md#a-joint-cover-including-balanced-thirds)
