@@ -5282,3 +5282,36 @@ There is also an exact three-point obstruction for the eliminated equation. Put 
 **Application without long first overlap.** Suppose the first $F$ after the first marked opening lies at grade $\ell_i\le V$ and is the only between-mark $F$ at that grade. Then $\nu_3(D_i)=\ell_i$: each decrement at grade $j$ is $3^j$ times a binary unit and the remaining terms all have larger ternary valuation. No restriction on their number or size is needed. For example take $H=\lfloor0.84Q\rfloor$, $V=\lfloor0.45Q\rfloor$, $J=Q$, $a+E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$. It is enough that the first run reaches $L=a+1$, that the first intervening even grade is isolated as just described, and that the terminal run reaches $q\in[Q,1.25Q]$ from an opening by $H$. Thinning gives a gap of at least $(\lambda-0.84)Q-o(Q)$ because $0.55\lambda>\lambda-0.84$. The cover width per retained exponent is at most $1.25\gamma Q+a+E$, so more than $0.018-o(1)$ of lengths in $[K/2,K]$ avoid this class. The uniform interval-grid argument gives the same bound among filtered near-return lengths when $Q$ is polynomial sublinear. This does not exclude paths whose early even increments cancel to high ternary order; controlling those cancellations, jointly with the intervals already counted, is the next gap. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## Early even-step cancellations cost only linearly many ternary places
+
+Use the positive shortcut Collatz map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. For the zero-free shifted shadows $1-2^{-u}$, $1\le u\le K$, use inverse letters $F(U)=2U-1$ and legal $G(U)=2U/3$. Grade counts the $G$ letters already used. The [terminal precision transfer](#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark) uses the ternary valuation of the positive decrement between two openings. The isolated first even step can be replaced by an arbitrary block of even steps at arbitrary nondecreasing grades: if that decrement contains $m\ge1$ even steps and its first even grade is $\ell$, then
+$$
+ \nu_3(D)\le \ell+(m-1)\log_{3/2}3.
+$$
+This is a statement about every such decrement, whether or not any long odd run is present.
+
+Write the even steps in chronological order with grades $j_1=\ell\le j_2\le\cdots\le j_m$ and even counts $f_0+i$ for $1\le i\le m$. Define $D_i$ to be the partial sum of their increments $3^{j_b}/2^{j_b+f_0+b}$ over $1\le b\le i$. Keep adding steps only while $j_{i+1}\le\nu_3(D_i)$. If the next grade is larger, it and every later term have strictly greater valuation than $D_i$, so no further term changes $\nu_3(D)$. If there is no such stop, use the whole sum. At every retained step set
+$$
+ W_i=\frac{2^{j_i+f_0+i}D_i}{3^{j_i}} .
+$$
+These are positive integers: $W_1=1$, and if the next step is retained, the grade gap $d_i=j_{i+1}-j_i$ satisfies $d_i\le \nu_3(W_i)$. Its update is
+$$
+ W_{i+1}=2(2/3)^{d_i}W_i+1.
+$$
+The added-to-one term is a positive even integer, hence $W_{i+1}\le3(2/3)^{d_i}W_i$. Consequently
+$$
+ 1\le W_i\le3^{i-1}(2/3)^{j_i-\ell}.
+$$
+Put $\alpha=\log_3 2$ and $\beta=1-\alpha$. The last bound proves $j_i-\ell\le(i-1)/\beta$ and
+$$
+ \nu_3(D_i)=j_i+\nu_3(W_i)
+ \le \ell+(i-1)+\alpha(j_i-\ell)
+ \le \ell+\frac{i-1}{\beta}.
+$$
+Apply this to the last retained step, which has the valuation of $D$. This proves the linear bound without using a probabilistic cancellation assumption. The earliest-grade equality itself is false in general: two consecutive $F$ letters at grade $\ell$ have decrement $3^{\ell+1}/2^{\ell+f_0+2}$, of valuation $\ell+1$. Such a consecutive pair is legal from any shadow.
+
+In the precision-transfer application with $H=\lfloor0.84Q\rfloor$, $J=Q$, $a+E=o(Q)$, and terminal grade in $[Q,1.25Q]$, the same sign-free cover and uncovered fraction greater than $0.018-o(1)$ now hold for **all** intervening paths whose first even grade is at most $\lfloor0.45Q\rfloor$, whether or not isolated. Indeed $m\le E$ makes the added valuation $o(Q)$, so the spacing remains $(\log_2 3-0.84)Q-o(Q)$. The result continues to assume a first marked run opening by $a$ and reaching $a+1$ before a distinct terminal mark. It does not yet combine this class with late earliest breaks or with terminal openings after $0.84Q$. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
