@@ -134,6 +134,8 @@ A separate lower-fall bound leaves at least 4103/25600 of the 5 modulo 6 branch 
 
 A 3-adic logarithmic bound removes the uncovered middle for varying-start near-returns at each fixed even budget. Integer fall lengths with the needed protection occur in every near-return phase interval. [Whole-fall theorem and scope](research/descent-or-merger.md#a-fixed-budget-obstruction-across-the-whole-near-return-fall)
 
+Quantitative real and 3-adic logarithmic bounds let the protected incoming even budget grow at order √(log k / log log k) for a fall of length k, while the finite return approaches its varying start at a polynomial rate. [Growing-budget proof](research/descent-or-merger.md#a-growing-even-budget-with-an-integer-near-return-rate)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
