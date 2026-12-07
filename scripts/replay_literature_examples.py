@@ -46,6 +46,28 @@ def first_restricted_event(start, horizon):
     raise ValueError(f"No qualifying event within {horizon} steps")
 
 
+def merger_table():
+    """First simultaneous merger of five paths under paper 307's four-odd budget."""
+    counts = Counter()
+    over_budget = 0
+    for start in range(4096):
+        paths = [(start + i, 0) for i in range(5)]
+        for t in range(1, 13):
+            paths = [(shortcut(x), odds + x % 2) for x, odds in paths]
+            if any(odds > 4 for x, odds in paths):
+                over_budget += 1
+                break
+            if len(set(paths)) == 1:
+                landing, odds = paths[0]
+                lift, representative = divmod(start, 2**t)
+                row = t, representative, odds, landing - lift * 3**odds
+                counts[row] += 1
+                break
+        else:
+            raise ValueError(f"Unclassified start {start}")
+    return dict(sorted(counts.items())), over_budget
+
+
 def check(label, observed, expected):
     if observed != expected:
         raise ValueError(f"{label}: expected {expected}, found {observed}")
@@ -73,4 +95,16 @@ if __name__ == "__main__":
         "trajectory reported as peak record 99",
         orbit_record(6232842273168798781471, 1572),
         (1572, 503, 2228561649746553290236605837654707463601588, 992),
+    )
+    check(
+        "paper 307 first-merger table and over-budget count",
+        merger_table(),
+        ({
+            (8, 98, 3, 11): 16,
+            (9, 290, 4, 47): 8,
+            (10, 130, 4, 11): 4,
+            (11, 944, 4, 38): 2,
+            (11, 945, 4, 38): 2,
+            (11, 1172, 4, 47): 2,
+        }, 4062),
     )

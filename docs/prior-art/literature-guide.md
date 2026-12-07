@@ -29,4 +29,4 @@ python3 scripts/replay_literature_examples.py
 make verify
 ```
 
-The first command checks the depth-12 count by odd-input count, Angeltveit’s merger from 79, the 185-step witness in Research Station paper 186, and the two individual peak trajectories. The literature notes identify the separate external claims about exhaustive intervals, model predictions, and large certificates. This review read the mathematical statements of external formalization projects. All local replays use exact Python integer arithmetic. [Replay script](../../scripts/replay_literature_examples.py)
+The first command checks the depth-12 count by odd-input count, Angeltveit’s merger from 79, the 185-step witness in Research Station paper 186, the two individual peak trajectories, and the six first-merger classes in Research Station paper 307. The literature notes identify the separate external claims about exhaustive intervals, model predictions, and large certificates. This review read the mathematical statements of external formalization projects. All local replays use exact Python integer arithmetic. [Replay script](../../scripts/replay_literature_examples.py)
