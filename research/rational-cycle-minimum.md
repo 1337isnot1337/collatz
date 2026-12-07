@@ -176,3 +176,37 @@ Since $M\ge3$ is fixed for fixed $Q$, this tends to infinity. In particular, lar
     python3 scripts/cycle_fixed_modulus.py | cmp - results/cycle-fixed-modulus.txt
 
 **Next implication.** For arbitrary primitive positive words other than $(2)$, find a word-dependent obstruction to $D\mid N_0$, for instance a prime power dividing $D$ that fails to divide $N_0$. The constructed controls pass all preassigned raw congruences; their repeated long factors independently exclude integrality, a hypothesis not present in an arbitrary word. A concrete next question is whether a prime power from a factor of $2^S-3^R$ can be proved to survive numerator cancellation for a broader class of words, beyond choices with explicit repeated blocks. Escaping positive integer orbits remain a separate gap. [Relation to prior work](../docs/prior-art/blocks-and-cycles.md#fixed-raw-moduli-and-high-rational-controls)
+
+## A denominator factor from matching the two half-period clocks
+
+Throughout this section a word records successive valuations of the odd-return map $S(x)=(3x+1)/2^{v_2(3x+1)}$ on positive odd rationals with odd reduced denominator; the positive odd integers are its integer subdomain. For a valuation word $W$ with $r$ entries and $s$ total halvings, write its prescribed affine branch as $(Bx+C_W)/A$ with $A=2^s$, $B=3^r$. At fixed $r,s$ the map $W\mapsto C_W$ is injective. For $r\ge2$, write $C_W=3^{r-1}+2^{a_0}C_{\rm tail}$. The tail offset is odd, so $v_2(C_W-3^{r-1})=a_0$. Remove the first entry and repeat; $s$ then specifies the final entry. The assertion for $r=1$ follows directly from $s$.
+
+**Half-period factor.** Let $U,V$ be two nonempty words with the same total clocks $(r,s)$ and let $A>B$, so the formal periodic orbit of $UV$ is positive. Set $Z=A+B$ and $\Delta=C_U-C_V$. If $b$ is the reduced denominator of the start at $U$, then
+$$
+ \gcd(b,Z)\ \text{is divisible by}\quad \frac{Z}{\gcd(Z,\Delta)} .
+$$
+Indeed, the exact fixed point has numerator $F=B C_U+A C_V$ over $D=A^2-B^2$ and $F\equiv B\Delta\pmod Z$. Since $\gcd(A,B)=1$ and both are units modulo $Z$, $\gcd(F,Z)=\gcd(\Delta,Z)$. Also $Z$ is odd and $\gcd(A+B,A-B)=1$, since any common divisor divides $2A$ and $2B$. Thus $\gcd(b,Z)$ actually equals the displayed quotient. In particular if $0<|\Delta|<Z$, a prime power from $Z$ fails to divide the full numerator, and the reduced denominator has a factor at least $Z/|\Delta|$. Oddness of the rotated numerators and the relation $2^{a_i}N_{i+1}=3N_i+D$ mean that this formal positive return is an actual rational odd-return orbit. This argument makes no assumption about how many distinct short valuation blocks occur.
+
+**Two ways to control cancellation.**
+
+1. Suppose $U=U_0\cdots U_{m-1}$ and $V=V_0\cdots V_{m-1}$, where each matched pair has the same clocks $A_j=2^{s_j}$, $B_j=3^{r_j}$, but these clocks may vary with $j$. If every $A_j>B_j$ and $|C_{U_j}-C_{V_j}|\le A_j-B_j$, then $|\Delta|\le A-B$. To see this, expand the difference as
+   $$
+   \Delta=\sum_j \left(\prod_{i<j} A_i\right)\left(\prod_{i>j}B_i\right)(C_{U_j}-C_{V_j}).
+   $$
+   Replacing each difference by $A_j-B_j$ telescopes to $\prod_i A_i-\prod_i B_i=A-B$. If $U\ne V$, injectivity gives $\Delta\ne0$, and hence the $A+B$ factor cannot cancel completely. Quantitatively $b\ge (A+B)/(A-B)$, even when some differences have opposite signs. More generally, replacing the per-pair bounds by $\eta(A_j-B_j)$ for one $0<\eta\le1$ gives $b\ge(A+B)/(\eta(A-B))$.
+
+2. Suppose $U=LPR$ and $V=LQR$ differ only in their middles, where $P,Q$ are distinct words of the same clocks $(r_0,s_0)$. Empty common words $L$ or $R$ are allowed. The difference is $\Delta=2^{s_L}3^{r_R}(C_P-C_Q)$, so the exterior powers are units modulo $Z$. For any word of clocks $(r_0,s_0)$,
+   $$
+     0<\frac{C_P}{2^{s_0}}\le \sum_{h=1}^{r_0}\frac{3^{h-1}}{2^h}=(3/2)^{r_0}-1 .
+   $$
+   This follows because the last $h$ valuations sum to at least $h$. It applies to $Q$ as well. Thus if $2^{s_L+s_R}\ge(3/2)^{r_0}$, the nonzero $|C_P-C_Q|$ is strictly below $A<Z$, and $Z$ cannot cancel. More generally one may compare $|C_P-C_Q|$ itself to $Z$ directly. In particular a cancellation between two unpadded blocks need not persist when a common exterior portion is added.
+
+For the repeated-block controls of the previous section, take the two halves $U_0^M,V_0^M$ with base clocks $A_0,B_0$. The half-offset difference is $(C_{U_0}-C_{V_0})\sum_{j=0}^{M-1}A_0^j B_0^{M-1-j}$. The sum divides $A_0^M-B_0^M$ and is coprime to $A_0^M+B_0^M$ (the two powers are coprime, and their sum and difference are odd). Hence the factor surviving from $Z=A_0^M+B_0^M$ is exactly $Z/\gcd(Z,C_{U_0}-C_{V_0})$. For $M\ge2$ and $A_0>B_0$, the same offset bound gives $|C_{U_0}-C_{V_0}|<A_0^2<Z$. This supplies a word-dependent surviving factor even when every preassigned raw check passes.
+
+**Why unequal halves alone are insufficient.** Take $U=(1,1,3,2,1,3)$ and $V=(5,1,1,1,1,2)$. Both have $r=6,s=11$, so $(A,B,Z)=(2048,729,2777)$. Their offsets are $1441$ and $6995$, whose difference is $-2Z$. The primitive rational word has starting value $5537/1319$: the full $A+B$ cancels, and only $A-B$ remains in the reduced denominator. Primitivity follows because a shorter cyclic repeat count must divide both the total odd count 12 and the total halving count 22; count two would force identical halves. This refutes the proposed implication $U\ne V\Rightarrow Z\nmid(C_U-C_V)$; it is not an integer cycle. Appending $(2,2)$ to both halves gives the common-exterior case above and prevents cancellation.
+
+The [replay](../scripts/cycle_half_factor.py) enumerates positive compositions for $2\le r\le6$, $r\le s<2r$, $2^s>3^r$, until the first collision for the residue $C\bmod (2^s+3^r)$, and displays the paired-clock and padded controls by exact arithmetic. It does not search for integer counterexamples. [Output](../results/cycle-half-factor.txt)
+
+    python3 scripts/cycle_half_factor.py | cmp - results/cycle-half-factor.txt
+
+**Remaining gap.** A positive primitive word need not have two equal-clock halves. Even when it does, its $A+B$ may cancel, as above. For this route to exclude all positive integer cycles, one would need a surviving factor of $2^S-3^R$ for every primitive nontrivial positive word, including those without a compatible split or with complete cancellation of this factor. Escaping orbits are outside this argument. [Relation to prior work](../docs/prior-art/blocks-and-cycles.md#half-period-factors-and-the-limits-of-matching-clocks)
