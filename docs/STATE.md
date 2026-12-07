@@ -224,6 +224,8 @@ The [long-lock fifth-departure classification](../research/descent-or-merger.md#
 
 The absorbing EEEEO branch also pays at [clocks 107 and 110 via a negative exponent](../research/descent-or-merger.md#negative-exponents-pay-at-absorbing-target-clocks-107-and-110), with sharp costs $N-202$ and $N-201$. The signed first hit is rational before denominator clearance.
 
+The [long absorbing EEEEO criterion](../research/descent-or-merger.md#the-long-absorbing-branch-has-cofactor-independent-exact-costs) proves exact costs from signed first-zero even counts, independent of the cofactor. It exhausts 375 phase-two clocks through 1200, with 16 paying and 359 excluded under cap. From clock 86 the signed first-hit duration need not be checked separately. Unboundedness is exactly an infinitude problem for the signed first-zero power seeds.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.

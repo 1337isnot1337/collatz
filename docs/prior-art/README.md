@@ -374,3 +374,5 @@ The [compound-clock and positive-gap comparison](exceptional-paths.md#compound-r
 The [translated minima comparison](exceptional-paths.md#translated-count-of-actual-suffix-minima) credits the existing floor-survival word count and isolates the new width-based conclusion for one segment.
 
 The [temporal separation comparison](exceptional-paths.md#the-time-cost-of-rising-minima-in-a-narrow-band) distinguishes cycle logarithmic-form bounds from a clock budget across actual returns.
+
+The [absorbing power-seed comparison](mergers-and-sieves.md#first-zero-power-seeds-and-exact-absorbing-branch-costs) separates exact first-zero even counts from rational-cycle enumeration and prescribed histories.
