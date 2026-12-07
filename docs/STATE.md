@@ -421,3 +421,5 @@ A separate lower-fall bound leaves at least 4103/25600 of the 5 modulo 6 branch 
 A 3-adic logarithmic bound removes the uncovered middle for varying-start near-returns at each fixed even budget. Integer fall lengths with the needed protection occur in every near-return phase interval. [Whole-fall theorem and scope](../research/descent-or-merger.md#a-fixed-budget-obstruction-across-the-whole-near-return-fall)
 
 Quantitative real and 3-adic logarithmic bounds let the protected incoming even budget grow at order √(log k / log log k) for a fall of length k, while the finite return approaches its varying start at a polynomial rate. [Growing-budget proof](../research/descent-or-merger.md#a-growing-even-budget-with-an-integer-near-return-rate)
+
+Counting only an early inverse prefix at the deeper sites raises the whole-fall obstruction to even budgets of order log k / log log k, without weakening the polynomial near-return rate. [Prefix proof and scope](../research/descent-or-merger.md#counting-long-inverse-paths-by-their-early-prefixes)
