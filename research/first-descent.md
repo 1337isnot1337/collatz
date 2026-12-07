@@ -892,3 +892,50 @@ $$
 All rational coefficients are integral after multiplication by $3^{S_k}$ and the fixed odd denominator of $c$; the multiplication does not change the valuation. The maximum of the resulting coefficients is $O_{W,d}(3^{S_k}(x+1))$, because the $V_j$'s are bounded and summable in the real absolute value, uniformly over the $d$ possibilities for $a_0$. With $c\ne0$, apply Väänänen–Wallisser to these integer linear coefficients at the fixed rational argument $qz_0$. This gives $H_{k+N}\ll_{W,d}1+S_k+\log(2+x)$, which implies the claimed bound after taking square roots. For $c=0$ the congruence itself gives $H_{k+N}-H_k\le\log_2(x+1)$, and also gives the claimed bound.
 
 **A restriction along one orbit.** Number the even-departure values of any positive orbit with infinitely many even departures, and let $a_i$ be the odd run between the $i$-th and the next. If $a_i\le C(i+1)$ for all large $i$, then for each fixed integer $b$ and $d\ge1$, the number of indices $i<J$ where $a_i\ne b+di$ is $\gg\log J$ as $J\to\infty$, with constants allowed to depend on the start and the chosen schedule. In fact the value $x_i$ at even departure $i$ has $\log(2+x_i)=O(i^2+1)$: each odd shortcut multiplies the shifted value $x+1$ by $3/2$, whereas each even shortcut weakly decreases it. Thus a stretch matching $b+di$ exactly from index $i$, with $W=E$ and $a=b+di$, lasts at most $C'(i+1)$ packets by the uniform estimate. There must be infinitely many discrepancies. Consecutive sufficiently late discrepancy indices $j,j'$ satisfy $j'-j-1\le C'(j+2)$, so $j'+2\le(C'+2)(j+2)$. Induction bounds the $m$-th discrepancy index by a constant times $(C'+2)^m$, giving the logarithmic lower bound. The result excludes agreement with a fixed arithmetic schedule up to errors whose successive indices have unbounded ratios. It does not exclude regular bounded oscillations, arbitrary linear-scale runs, or escaping orbits in general.
+
+### A conditional denominator barrier from the real orbit normalization
+
+Let $T$ be the positive shortcut map. Fix a positive unbounded orbit $x_j=T^j(x_0)$ with eventual forward height-record gaps at most a finite $G$ in shortcut time. As before discard its initial record segment until each record-to-record word has strict multiplicative coefficient above one. Write $o_t$ for the number of odd inputs before shortcut time $t$ and $c_t=3^{o_t}/2^t$. There is a positive real number
+$$
+K=\lim_{t\to\infty}x_t/c_t.
+$$
+If $K$ is algebraic, then for each $\eta>0$, at every sufficiently late record anchor time $t$ and for every finite record-aligned window containing that anchor, its reduced proxy denominator $q$ and the odd count $B$ of that entire window satisfy
+$$
+3^B\ll_{G,K,\eta}q^{2+\eta}3^{\eta o_t}.
+\tag{8}
+$$
+Both the start and end of the window are records in the retained tail. No bound on the window length is assumed. In particular, a subsequence of windows with $B\ge\delta o_t$ for some fixed $\delta>0$, and $\log q=o(B)$, would force $K$ transcendental. This is a condition on a fixed integer orbit, not an exclusion unless additional information about its normalization or its windows is available.
+
+**Uniform error in physical height.** Above the finite cutoff the finitely many possible record words have coefficients at least a fixed $\lambda_0>1$. At most two incomplete end pieces of lengths at most $G$ enter a comparison between times $t\le j$; between them each full record word has length at most $G$. The one-step coefficients are between $1/2$ and $3/2$. Hence $c_j/c_t\ge C_G\lambda_0^{(j-t)/G}$ for some $C_G>0$. The exact ratio increment is $(2c_{j+1})^{-1}$ at odd input times and zero otherwise, so $K$ is finite and positive, and
+$$
+0\le D_t:=Kc_t-x_t
+=\sum_{\substack{j\ge t\\x_j\ {\rm odd}}}\frac{c_t}{2c_{j+1}}\ll_G 1.
+$$
+Only this bounded-gap estimate is used here, not a general assertion about all positive orbits.
+
+**Two primes plus the real error.** At anchor $t$ let the proxy phase be $z=p/q$ in lowest terms. It belongs to the fixed negative real interval of the record-proxy lemma and has denominator coprime to six. Write $b_-$ for the odd count before the anchor within the window and $b_+$ for the remaining odd count, so $B=b_-+b_+$; denote by $h$ the remaining shortcut length. Because proxy and actual orbit share the whole window's parities, the affine difference formula gives $v_3(qx_t-p)\ge b_-$ from the past, and $v_2(qx_t-p)\ge h$ from the future. At the final record of the window the proxy phase $z'$ is again bounded. Consequently
+$$
+Kc_t-(x_t-z)=\frac{D_{t+h}+z'}{3^{b_+}/2^h},
+\qquad
+\left|Kc_t-(x_t-z)\right|\ll_G 2^h/3^{b_+}.
+$$
+
+Put $U=2^t(qx_t-p)$, $V=q3^{o_t}$. These are integers, $U/V=(x_t-z)/c_t$, and their real norm is $\ll_{G,K}q3^{o_t}$. Apply the $p$-adic Subspace Theorem over the places $\infty,2,3$ with real forms $U-KV,V$ and coordinate forms at both finite places. The product of the absolute values is at most
+$$
+V^2|K-U/V|\,2^{-t-h}\,3^{-o_t-b_-}
+\ll_G q^2\,3^{-B}.
+$$
+Passing to the primitive pair does not increase that product. If (8) fails with a sufficiently large fixed constant, this is bounded by a fixed multiple of the primitive norm to the power $-\eta$, so such pairs lie on finitely many fixed rational lines. Their ratios tend to $K$ uniformly as the anchor goes to infinity, since $D_t$ and $z$ are bounded and $c_t$ grows. A line with any other finite ratio is impossible at sufficiently late anchors. Equality $U/V=K$ is impossible if $K$ is irrational. If $K$ is rational and nonzero, equality would make $Kc_t=x_t-z$ a two-adic integer, while $v_2(Kc_t)=v_2(K)-t<0$ for large $t$. Thus all exceptional lines are eliminated, proving (8).
+
+For example, if the bounded-gap orbit has all-odd stretches of length at least a fixed positive fraction of the elapsed odd clock infinitely often, the stretches eventually contain an all-odd record window after discarding at most $G$ initial shortcuts. Its rational proxy is $-1$ with $q=1$, so the normalization must be transcendental. No such restriction is obtained when all odd stretches are sublinear and the long windows have large denominators. In particular, a proof that all such orbit normalizations are algebraic would exclude the proportional-burst case, but neither that proof nor an analogous contradiction for the remaining cases is known here.
+
+#### Exact obstruction to a two-slot one-value reduction
+
+For comparison with the arithmetic-packet approach, take two growing slots of equal positive even increment $2e$, with $a_{2n}=b_0+2en$, $a_{2n+1}=b_1+2en$. Set $q_0=(3/2)^e$, $Q=q_0^4$, $Z=4(2/3)^{b_0+b_1}$, $c=2(2/3)^{b_0}$. The prior necessary value is $T_Q(Z)+cT_Q(Z/q_0^2)$. Whenever $e-b_0-b_1$ is even, put $z=2(3/2)^{(e-b_0-b_1)/2}$, so $z^2/q_0=Z$. Separating the even and odd terms in $T_{q_0}$ gives exactly
+$$
+T_Q(Z)+cT_Q(Z/q_0^2)
+=\frac{1+c/z}{2}T_{q_0}(z)+\frac{1-c/z}{2}T_{q_0}(-z).
+$$
+The negative-argument coefficient vanishes only if $b_1-b_0=e$, in which case the **whole** run schedule was already arithmetic. In every other case of this reduction the arguments remain inequivalent modulo integer powers of the positive base $q_0$, and the one-point irrationality theorem does not decide their linear combination.
+
+There is also an obstruction to pairing the original two arguments by bilateral-theta reflection. For a general $k$-slot schedule the arguments above have the form $2^k(2/3)^{B+D_r}$; their sums of two- and three-adic valuations are all $k>0$. Multiplication by a power of the base $Q=(3/2)^D$ preserves this sum, whereas reflection $z\mapsto1/(Qz)$, the argument pairing in the bilateral sum, negates it. Therefore none of these arguments is the reflected partner of another, even after a base-power shift. These are failures of two specific reductions, not a claim that the general two-slot rationality question is open in all possible formulations.

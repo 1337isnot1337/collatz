@@ -18,6 +18,8 @@ The [sharp four-defect comparison](exceptional-paths.md#optimality-of-quarter-ca
 
 The [growing-odd-corridor comparison](exceptional-paths.md#an-arithmetically-growing-odd-corridor-and-two-adic-irrationality) credits the previously excluded explicit resonant ladder and separates the one-point proof from the open multipoint step.
 
+The [height-normalization comparison](exceptional-paths.md#height-normalization-and-the-two-slot-reduction) distinguishes reciprocal bounds from the new mixed-place restriction and records why the one-value theta reductions do not handle the two-slot case.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.
