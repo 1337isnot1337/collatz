@@ -204,6 +204,8 @@ The full paired inverse mass over all generations has ternary fractional moments
 
 The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
 
+A six-step merger rules out a uniform positive fraction of marked right weight at every fixed-root odd grade. This does not yet give successive losses on nested right words. [Fixed-root rejection](research/left-to-solve-hypotheses.md#a-six-step-merger-rejects-a-fixed-share-at-every-right-grade)
+
 Every individual right inverse ray at $y$ has total coefficient weight at most $4y+2$. But the right tree restricted only to terminal residue $8\bmod9$ still has infinite weight at every positive unit root. Thus a bound for the paired cone needs a grade-wise loss from the actual left landing test. [Ray identity and branching obstruction](research/left-to-solve-hypotheses.md#every-right-inverse-ray-has-finite-weight-but-the-marked-tree-does-not)
 
 For right extensions with one new odd departure, the delayed candidates have total relative coefficient below $2/5$. The immediate edge can contribute $3/2$ on its own, so the left landing test must control runs of that edge. [Cross-grade calculation](research/left-to-solve-hypotheses.md#one-odd-step-on-the-right-inverse-projection)
