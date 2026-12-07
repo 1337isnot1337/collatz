@@ -2443,3 +2443,31 @@ $$
  W_{n+1}3^{A_n}-W_n3^{A_{n+1}}=3^{A_n}2^{A_{n+1}+n+1},
 $$
 just the single omitted term. These are obstructions to two particular methods, not to all integer or q-series arguments. For two genuinely growing slots the missing arithmetic step is to exclude the positive even integer possibility in the exact test. Two-adic irrationality of the prescribed two-value combination would suffice, but it is stronger than needed.
+
+### A multiplicity bound for the two-slot series
+
+Use the shortcut map on positive integers, $T(x)=x/2$ for $x$ even and $T(x)=(3x+1)/2$ for $x$ odd. At each even departure put $X_i=x_{t_i}+2$. For integers $b_0,b_1\ge0$ and $d_0,d_1\ge1$, prescribe the intervening odd lengths $a_{2j+\nu}=b_\nu+d_\nu j$ for all $j\ge0$, $\nu=0,1$. Set $\rho=2/3$, $D=d_0+d_1$, $c_\nu=2\rho^{b_\nu}$, $C=c_0c_1$, and $z_j=\rho^j$. The inverse multipliers are $c_\nu z_j^{d_\nu}$. Grouping products by the number of whole packets gives the even-slot tail
+$$
+ F(z)=\sum_{n\ge0}C^n\rho^{Dn(n-1)/2}z^{Dn}(1+c_0\rho^{d_0 n}z^{d_0}).
+$$
+It converges for every $z$ both over $\mathbb C$ and over $\mathbb Q_2$. The odd-slot tail is $F_1(z)=1+c_1 z^{d_1}F(\rho z)$, and
+$$
+ F(z)=G(z)+Cz^D F(\rho z),\qquad G(z)=1+c_0z^{d_0}.
+$$
+The exact positive realization test is $1-F(1)\in 2\mathbb Z_{\ge2}$, with evaluation in $\mathbb Q_2$. If the schedule is realized, $F(z_j)=1-X_{2j}$ in $\mathbb Q_2$ for all $j$.
+
+**Functional independence and order of vanishing.** The two progressions of powers in $F$ do not intersect since $0<d_0<D$. Its complex realization is entire and has infinitely many nonzero coefficients, so it is not algebraic over $\mathbb C(z)$. Indeed, for a polynomial relation divide by its leading coefficient as a polynomial in the function. The root bound gives $|F(z)|\le O(|z|^K)$ for some fixed $K$ and all sufficiently large $|z|$, since all the resulting coefficients are rational functions; Cauchy's estimates would make $F$ a polynomial. The same formal nonalgebraicity over $\mathbb Q(z)$ holds for the two-adic series because its rational coefficients are identical. All finitely shifted tails $F(\rho^k z)$ and $F_1(\rho^k z)$ for $k\ge0$ are affine in $F(z)$ with Laurent-polynomial coefficients by iterating the recurrence. Thus after substitution every polynomial identity in these tails follows from the affine elimination: if the resulting Laurent polynomial in a free indeterminate is nonzero, it remains nonzero at $F(z)$.
+
+For every nonzero $P\in\mathbb Q[z,Y]$ of bidegree $(h,m)$ with $m\ge1$,
+$$
+ \operatorname{ord}_{0}P(z,F(z))\le 2hm+Dm^2. \tag{89}
+$$
+For an irreducible $P$ of positive $Y$-degree define
+$$
+ Q(z,Y)=(Cz^D)^m P\!\left(\rho z,\frac{Y-G(z)}{Cz^D}\right).
+$$
+Its bidegree is at most $(h+Dm,m)$ because $\deg G<D$. If $P,Q$ have a common factor over $\mathbb Q(z)$, they are proportional there, as $P$ is primitive and irreducible. The roots of the monic normalization of $P$ would then be obtained from the roots at $\rho z$ by the common affine transform $Y\mapsto G(z)+Cz^D Y$. For $m>1$ the discriminant $\Delta(z)$ of the monic polynomial is a nonzero rational function (characteristic zero), and the squared root differences give $\Delta(z)=(Cz^D)^{m(m-1)}\Delta(\rho z)$. Taking the order at zero contradicts $Dm(m-1)>0$. For $m=1$ the rational root $r$ would satisfy the same affine recurrence as $F$; the difference $r-F$ is a Laurent series and if nonzero its order would increase by $D$ under the homogeneous recurrence, also impossible. Equality would make $F$ rational, already excluded.
+
+The resultant in $Y$ is therefore a nonzero polynomial in $z$, of degree at most $m(h+Dm)+mh$. The Sylvester adjugate writes it as a polynomial combination of $P,Q$ with no division by $z$. If $M=\operatorname{ord}_0P(z,F(z))$, then $Q(z,F(z))=(Cz^D)^m P(\rho z,F(\rho z))$ has order $M+Dm$, so the resultant has order at least $M$. This proves (89) for each irreducible of positive $Y$-degree. For a product of these factors and a factor of $Y$-degree zero and $z$-degree $k$, add the orders. For the positive-degree factors $(h_i,m_i)$ counted with multiplicity, $k+\sum_i2h_i m_i\le2hm$ and $\sum_i m_i^2\le m^2$. A polynomial of $Y$-degree zero separately has order at most $h$.
+
+**Specialization is the remaining gap.** For a fixed integer $P$ of bidegree $(h,m)$, write $M$ for its formal order. The first nonzero coefficient dominates at all sufficiently large $z_j$ indices, in both places: the valuation at 2 is $Mj+O_P(1)$ and the real absolute value is asymptotic to the absolute leading coefficient times $(2/3)^{Mj}$. This assertion is about the two analytic realizations, not their equality as numbers. On an actual positive integer schedule, $3^{hj}P(z_j,1-X_{2j})$ would be an ordinary nonzero integer with that same valuation. Its real absolute value must instead be bounded using the integer orbit state, whose logarithm is $(D/2)\log(3/2)j^2+O(j)$: the exact positive normalization in the preceding section is bounded and bounded away from zero. For $m\ge1$ the top $Y$ term dominates on that state, since its nonzero coefficient vanishes to only fixed finite order in $z_j$, giving real log size $(mD/2)\log(3/2)j^2+O_P(j)$. A fixed polynomial therefore gives no contradiction by comparing divisibility to real size. Polynomials of bidegree at most $(h,m)$ with order at least $(h+1)(m+1)-1$ exist by homogeneous linear algebra over $\mathbb Q$: impose the vanishing of that many coefficients on $(h+1)(m+1)$ unknowns. The missing estimate is effective simultaneous height and valuation control for auxiliary polynomials whose degrees grow with $j$, including nonvanishing at the specialized points. Neither function transcendence nor the formal multiplicity inequality excludes the integer value at $z=1$.
