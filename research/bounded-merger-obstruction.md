@@ -2038,3 +2038,38 @@ Finally, on the physical ray word the inverse additive loss is at most $2^E-1$. 
 python3 scripts/merger_crt_two_rise_gate.py | cmp - results/merger-crt-two-rise-gate.json
 ~~~
 The certificate is exhaustive only at the stated combined cap. The open implication for larger caps is whether the negative decoder admits a cut whose remaining budget can reach a strict contraction on its initial ray **and** whose first offset collision realizes the requisite surplus $k$. None of this supplies a smaller visitor for each fixed residual start.
+
+## Two equal rises suffice through cap 138
+
+**Proved with a finite certificate (Collatz dot 2).** The two-rise theorem above extends from cap 28 to every $1\le E\le138$, with the same formulas in $E,M$ for $K,B,n$. In fact the two original scaled shadows, $64A^j$ and $128A^j$, have **no strictly contracting formal inverse word at any even budget**. The new finite check bounds candidate forward sources and their physical prehistory, not the number of inverse letters.
+
+**Removing the even cap on two formal rays.** Fix $H=2^u$ with $u=6$ or $7$. A legal formal inverse word from $HA^j$ has positive shifted endpoint: through odd count $j$ the value is at least $HA^{j-q}$ after $q$ G's, and thereafter is a positive integer. If its normalized slope $2^f A^{j-q}$ is strictly below 1 then $q>j$, so its endpoint $Z$ is an integer satisfying $1\le Z<H$ (the additive inverse loss is nonnegative). Read the putative word forward from $Z$. The physical shifted shortcut uses E at odd $X$ and O at even $X$; this applies also at $X=1$, the shifted fixed zero.
+
+If $j\le u$, the target is the integer $3^j2^{u-j}$. The word must be wholly physical, since a wrong parity first introduces an odd numerator over 2, and either formal forward operation on a reduced power-of-two denominator strictly increases that denominator. Thus only the actual orbits of the $H-1$ candidate starts are relevant.
+
+For $j>u$, the exact target denominator is $2^{j-u}$. The number of letters from the first wrong parity to the target must therefore be exactly $j-u$. Let the physical prehistory end at $V$ with homogeneous forward coefficient $g$. If the remaining formal word uses $p=j-d$ odds, its normalized offset equation is
+\[
+ 3^d=V+\sum_{i\ \mathrm{an\ E\ position}}\frac{2^i}{3^{p_i}}.
+\]
+Here $p_i$ counts the earlier odds of this suffix. Since $V\ge1$ and all terms are nonnegative, $d\ge0$. The forced parity decoder from $3^d-V\ge0$ must reach zero with exactly $(j-u)-p=d-u$ E's (trailing O's at zero add no E). In particular $d\ge u$. The whole forward coefficient is $g\,3^{j-d}/2^{j-u}$; the normalized reverse coefficient at the ray is therefore $3^d/(Hg)$. A strict contraction must satisfy $3^d<Hg$.
+
+**Finite stopping rule.** On each actual orbit from $1\le Z<H$, keep the first visit to every shifted value, and stop at the first repeat. The replay checks that the coefficient of the repeated cycle is less than 1; each subsequent visit to any repeated value has no larger forward coefficient than its first. It therefore cannot create a strict contraction missed on the first visit. This monotonic comparison works both for the finitely many integer targets and for all $d$ with $3^d<Hg$ and $3^d\ge V$. For each such pair, run the decoder until zero, a repeat, or more than $d-u$ E's. This reduces infinitely many $j$ and arbitrary inverse clocks to 72 and 140 candidate pairs for $H=64,128$, with largest $d$ equal to 8 and 9 respectively. None provides a contraction. All actual traces stopped at repeated states; the defensive 1,000-step guard never fired.
+
+Now decode the second-cut exponents $0\le d\le135$ up to 137 E's. Once again only $(d,k,f)=(6,6,13),(7,6,14)$ supply a positive $k$ with total cost at most 138. Apply the new uncapped formal ray result to them. The physical lift still uses the **stated** incoming budget, $B=4E$ matching trits and the original physical height threshold, exactly as in the cap-28 proof. No claim is made about uncapped physical visitors.
+
+**The two old candidates are not artifacts.** The actual and alternate formal words
+~~~text
+EEOEEOOEEEOEEEEEEEEEOOEEEEEE
+EEOOOOOOOEEOEEOOEEOEEOEEEEEE
+~~~
+have length 28 and the same numerator $273692115$, with respectively 6 and 12 odd letters. Prescribing the first word from the last crest, the alternate first cut therefore has $k=6$. For $K\ge18$, the two decoder words for $d=6,7$ are respectively
+~~~text
+EOOEEOOEEOEEOEEEEEE
+EEOEEOOEEOEEOEEEEEE
+~~~
+followed by $K-18$ copies of O. Their extended numerator is $3^{K-6}$ and their length is $K+1$, so they expose both earlier shifted sources $3^6 C_-$ and $3^7 C_-$ at total even costs 29 and 30. The cuts are physical: their shifted endpoints are integers by the displayed affine identities; a parity error in either prescribed forward word would create a reduced dyadic denominator that could never disappear. The proof excludes smaller visitors *through* these cuts, rather than declaring the cuts themselves impossible.
+
+~~~sh
+python3 scripts/merger_crt_two_rise_gate.py 138 | cmp - results/merger-crt-two-rise-gate-138.json
+~~~
+At cap 139 the negative decoder now admits $d=38$: it reaches zero at clock 271 with $f=138$ and $k=99$. This is only the first remaining **second-cut** candidate, not a realized merger. The next step is to determine whether a first offset can realize the requisite $k=99$ at the available cost, or to control the new initial ray at scale $2^{38}$ without inspecting all smaller starts. No conclusion follows for an exceptional fixed positive orbit.

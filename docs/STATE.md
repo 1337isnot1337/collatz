@@ -160,6 +160,8 @@ A [second cut](../research/bounded-merger-obstruction.md#a-second-cut-removes-th
 
 [Two equal rises suffice through even cap 28](../research/bounded-merger-obstruction.md#two-equal-rises-suffice-through-even-cap-28). A negative-integer decoder leaves two possible scaled rays at the initial anchor, and exact arithmetic rules out contraction on both within the remaining budget.
 
+The [two-rise cap now reaches 138](../research/bounded-merger-obstruction.md#two-equal-rises-suffice-through-cap-138). A forward check from the finitely many possible smaller shadow sources removes the even cap on the two scaled formal rays, leaving a new negative-decoder candidate at cap 139.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
