@@ -4,6 +4,8 @@
 
 **Correction.** The two-opening elimination lost a ternary factor; dependent covering claims are marked withdrawn. The aligned-run bound is repaired under the proper precision. [Counterexample and corrected bounds](research/descent-or-merger.md#correction-the-two-opening-elimination-loses-a-ternary-factor)
 
+The final even increment bounds the span of any shared opening by a term linear in the even budget, independently of the withdrawn elimination. [Linear shared-opening span](research/descent-or-merger.md#a-shared-opening-has-diameter-linear-in-the-even-budget)
+
 [Growing restart-depth bound](research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one): a fresh smaller-start arrival needs enough even steps to support its signed first-hit prefix.
 
 Start with a positive integer. Halve it if it is even, or multiply it by three and add one if it is odd. Does every starting value eventually reach 1?
