@@ -236,3 +236,6 @@ A [bounded-run inverse search](research/bounded-merger-obstruction.md#a-finite-s
 On explicit [27 lifts](research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor), a pre-descent merger always exists at clock one but its minimum incoming odd-run count grows without bound. A 9-lift version already has first descent at clock two. The concrete 927 mixed witness separately has a minimum of exactly seven odd runs by exact search.
 
 A [two-sided bridge search](research/bounded-merger-obstruction.md#a-two-sided-search-for-actual-bridge-visitors) treats arbitrary incoming clocks but still misses the known mixed visitor, identifying a restriction on the proposed word shape.
+
+
+The [one-even landing gate](research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing) gives a new exact source at clock 31 on a protected 927 family.

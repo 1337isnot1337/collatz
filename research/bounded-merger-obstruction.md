@@ -1104,3 +1104,36 @@ done
 ```
 
 The inputs are these three specified references and their exact first-descent windows. Neither method uses an arrival-clock cutoff or selects additional ternary digits. The next constructive extension is to permit a second separated shrinking odd string after the bridge, or to identify a genuinely different inverse path on the actual later sites.
+
+### A sharp one-even gate at a mixed late landing
+
+Use the positive shortcut map, and let $y=T^a(n)$ with $a\ge1$ and $n\ge3$. Suppose no smaller source can meet any original site through $a$ with zero incoming even departures. If
+$$
+ 3n/2\le y<27n/16 ,
+$$
+then **a smaller source with at most one incoming even departure exists at $y$ exactly when $y\equiv20\bmod27$**. In that case it is supplied by the reverse word `OEOO`, with source $(16y-23)/27$. The proof allows an arbitrary number of incoming odd departures.
+
+To see this, delete any final reverse doubling from a putative smaller-source path; by itself it only increases the source. An all-odd path is excluded by hypothesis. If the one even inverse is first and $y\equiv1\bmod3$, it retraces the forced true predecessor $2y$, giving a zero-even visitor one original clock earlier. If $y$ is divisible by three, no odd inverse is possible before or after doubling. If $y\equiv2\bmod3$, a first doubling gives residue 1, so cannot be followed by an odd inverse. Thus only the latter class with an initial odd inverse remains. There cannot be two consecutive initial odd inverses: legal double odd inversion would give $(4y-5)/9<n$ in the stated band. Write the remaining candidate as $OE O^s$, $s\ge1$. In shifted height the maximum legal $s$ is $v_3((4y+1)/3)$. The single-odd completion has source $(8y-7)/9\ge n$ in this band for $n\ge3$. Two more odds after the even are legal exactly when $27\mid4y+1$, i.e. $y\equiv20\bmod27$, and they give the stated smaller source. More odd inverses, if legal, only reduce it further. These facts prove both directions.
+
+The incoming forward word `OOEO` has strict prefix coefficients $3/2,9/4,9/8,27/16$. At a landing in the stated height band its final coefficient is strictly above the original prefix coefficient, because the unshifted original forward intercept is nonnegative. Consequently if a hypothetical coefficient-safe $n$ actually visits such a landing, the smaller source is also coefficient-safe: all its pre-merger coefficients exceed one and all later ones are the original coefficients multiplied by the fixed larger ratio. The modular gate is therefore sufficient not only for ordinary convergence induction but also for the stronger least-coefficient-safe contradiction. It does not force an orbit to visit the band and residue.
+
+**A new actual 927 cylinder.** The bridge split returns a new source on the reference $n_0=3392078751=927+4096\cdot729\cdot1136$, depth-18 child 48. Its initial post-clock-12 odd rise has length six, followed by exactly one halving; all three balanced ladder arms miss through restart clock 16. At the reference $y=T^{31}(n_0)=5507584328$ satisfies the gate. In fact on every binary lift,
+$$
+\begin{aligned}
+ N&=3392078751+2^{36}t,\qquad
+ M=3263753675+2^9 3^{17}t,\\
+ T^{31}(N)&=T^4(M)=5507584328+2^5 3^{20}t,\qquad t\ge0.
+\end{aligned}
+$$
+There are 20 original odd departures by clocks 31 and 32 and three in the visitor's word, so the displayed coefficients are exact. The visitor's relative slope is $3^{17}/2^{27}<1$ and its reference height is smaller. It is above the largest ladder seed at the reference and has larger slope than that seed, so none of the ladder arms is the exhibited source on any lift. All original pre-descent prefix slopes are at least one; the endpoint at clock 32 is $2753792164+2^4 3^{20}t<N$. Thus the new witness precedes the first drop by one step. The period $2^{36}$ also preserves 16 parity bits of each restart pair, so the reference's balanced-window failures transfer.
+
+**Sharp budget on the residual ternary classes.** A direct fresh-departure census at this reference visits only three nodes for the zero-even exclusion through clock 31 and four nodes for the one-even exclusion through clock 30. It sees no smaller height and no relative slope below one. The largest inverse odd count plus one never exceeds the corresponding original odd count on these fresh branches, so no extra ternary precision is needed to transfer either decision on positive original clocks. The clock-zero rule is the same as for the [clock-48 example](#another-one-halving-family-has-sharp-one-even-cost): the only exceptions are $N\equiv2\pmod3$ (odd-only witness), and $N\equiv4\pmod9$ (one-even witness). Therefore on the whole residual portion $N\bmod9\in\{0,1,3,6,7\}$ the minimum incoming even count is exactly one and the earliest original meeting under that budget is clock 31. This does not exclude earlier visitors using more even departures.
+
+The discovery scan considered $0\le i<10000$ in the 927 parent with $n=927+4096\cdot729i$, kept the eleven depth-18 residual children, excluded the previously found bridge examples and the old clock-ten positives, and required an exact one-halving branch of length at least six with no 16-clock balanced ladder witness or odd-only pre-descent visitor. It skipped any reference not seen to descend by clock 600. The fourth eligible start gave the new bridge result. The separate focused replay below certifies the stronger one-even threshold and lift, rather than relying on the discovery stopping rule.
+
+```sh
+python3 scripts/merger_927_new_actual_bridge.py | cmp - results/merger-927-new-actual-bridge.json
+python3 scripts/merger_927_one_even_clock31.py | cmp - results/merger-927-one-even-clock31.json
+```
+
+The affine word itself is not new: the [pinned Sodelin cylinder analysis](https://github.com/Sodelin/Collatz-Conjecture-Work/blob/026aa4ad4be6453a005ab950b160a9f2204c5271/proof-search/lemmas/Complementary_Ancestor_Cylinders.md) gives the forward `OOEO` return $(27m+23)/16$ under its source guards. The new point here is the **exhaustive one-even landing gate** in a specific height band and its exact application to the unresolved 927 corridor. The prior near-return results in this repository concern distinct post-rise fall residues and other height ranges; they do not make this particular gate unavoidable.

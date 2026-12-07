@@ -182,3 +182,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Contracting-block comparison](github-repositories.md#contracting-blocks-versus-swapping-adjacent-letters) separates disjoint grouping from reordering parity words.
 
 [Terminal-length bridge split](github-repositories.md#actual-bridge-search-with-a-terminal-length-split) compares the pointwise search with inverse-weight estimates.
+
+[Residue-20 landing gate](github-repositories.md#the-residue-20-landing-gate) compares the pointwise inverse criterion with earlier OOEO return formulas.
