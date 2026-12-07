@@ -170,3 +170,18 @@ python3 scripts/weight_ten_low_twelve.py | cmp - results/weight-ten-low-twelve.j
 ```
 
 Consequently a least counterexample with exactly ten ones must have **at most five** in its lowest twelve bits. The next unchecked part of this partition is odd ten-one starts with exactly five low ones. For them there are five high bits to place instead of at most four. No prior-art priority claim is made for this tranche.
+
+### Five-low-one extension and the two-residue frontier
+
+**Claim (Collatz dot 3).** For the positive shortcut map $T(2x)=x$, $T(2x+1)=3x+2$, every start with exactly ten binary ones and exactly five in positions 0–11 has first strict descent by clock 615. The bound is attained by the odd start with bit positions 0, 1, 3, 4, 7, 29, 94, 112, 140, 393. Every even start in scope descends at clock one.
+
+The same high-bit lifting proof applies with exactly five ones in the initial odd residue. Each of the 330 possible initial residues uses the measured first-descent clock to prune all completions whose next bit is at or beyond that clock. All shorter eligible bit positions are visited recursively. Thus the search covers unbounded bit lengths. Direct iteration aborts with an error at any node that does not descend by clock 12,000. No such node occurred. The 924,139 nonterminal visits have maximum 462, and exactly 16,489,931 terminal starts were evaluated, with maximum 615. An independent literal-step C++/GMP traversal reproduced these counts, maxima, and the same maximizing start.
+
+For an odd ten-one start with at most four low ones, let $r$ be its residue modulo $4096$, represented in $[1,4095]$. If $r=1$, then $T^2(n)=(3n+1)/4<n$ since $n>1$ and $n\equiv1\pmod4$. For every other such residue, the same lifting proof excludes the entire class if the representative strictly descends by 12. Direct enumeration of these finite representatives leaves exactly $(r,\mathrm{wt}(r),\sigma(r))=(27,4,59),(71,4,51)$. Taken together with the six-or-more and exactly-five computations, this restricts a least counterexample of weight ten to the two classes $27,71\pmod{4096}$, with six remaining ones at positions at least 12. Both classes also survive the repository's binary depth-12 prefix-merger screen. The remaining question is whether every completion in those two classes descends (or meets a smaller start); neither class is claimed settled here.
+
+Reproduce the two deterministic Python outputs from the repository root:
+
+```sh
+python3 scripts/weight_ten_low_twelve.py --exact-low 5 | cmp - results/weight-ten-exactly-five-low.json
+python3 scripts/weight_ten_low_twelve.py --few-low-frontier | cmp - results/weight-ten-low-frontier.json
+```

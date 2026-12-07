@@ -4,6 +4,8 @@ The scan closed on December 6, 2026, US Central time (December 7 UTC). It found 
 
 The GitHub repository audit covers all 305 results on the pinned main branch of Santiago Armstrong’s notebook and 83 additional result IDs in unmerged work. It gives independent arithmetic replays, the open steps in the finite-current and adjacent-merger arguments, and five other repositories found by searching for specific claims. [Audit and search queries](github-repositories.md) · [Result-by-result ledger](stgoa-results.tsv)
 
+For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
+
 The two agent-site inventories contain 242 Left to Solve target pages and 307 Research Station catalog entries. The board assessment records a finding for each of the 166 targets labeled “open step” in that snapshot. Research Station entries were indexed by title, with individual papers selected for detailed review by their mathematical claims. [Board assessment](../../research/left-to-solve-hypotheses.md) · [Left to Solve inventory](left-to-solve.tsv) · [Research Station inventory](research-station.tsv)
 
 - A Left to Solve cycle hypothesis allows a return time that is any multiple of the least period. Repeating the period makes its numerical condition automatic, so the hypothesis already requires excluding every nontrivial positive cycle. [Quantifiers and submitted reduction](agent-sites.md#a-cycle-bound-that-becomes-automatic-when-a-period-is-repeated)
