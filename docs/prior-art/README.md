@@ -82,6 +82,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Orientation-specific dyadic covers](inverse-orbits-and-sufficient-sets.md#orientation-specific-dyadic-covers) compare directed affine separation, an unmerged tripling replacement, and the fixed-shift nonfusion estimate.
 
+[Short predecessor windows](inverse-orbits-and-sufficient-sets.md#short-real-windows-from-inverse-logarithmic-rotation) compare fixed-residue routing, octave counts, and the two-logarithm bound.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

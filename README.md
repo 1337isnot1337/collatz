@@ -166,6 +166,8 @@ Direct short merger certificates leave infinitely many unresolved cells on almos
 
 Either orientation of actual mixed triples, by itself, must cover almost every ray in every dyadic interval if there is an exception. One strict one-sided coverage deficit would suffice for Collatz. [Oriented proof and finite-depth bound](research/left-to-solve-hypotheses.md#one-orientation-alone-must-cover-every-interval)
 
+An inverse logarithmic rotation places a predecessor of any unit target up to $\sqrt X$ in every fixed binary class within $O(X(\log X)^{-1/14})$ of $X$. This locates each color separately, not jointly. [Construction and gap](research/left-to-solve-hypotheses.md#constructive-short-window-predecessors-in-every-fixed-binary-class)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
