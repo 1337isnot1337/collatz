@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [positive-shadow comparison](exceptional-paths.md#positive-ternary-shadows-and-the-biased-inverse-trace) credits the squared trace at bias $3/4$ and separates it from a clock obstruction at physical landings.
+
 The [two-sided merger-clock comparison](mergers-and-sieves.md#two-sided-s-unit-finiteness-for-merger-clocks) distinguishes a moving-endpoint $S$-unit bound from fixed-root visitor obstructions and prescribed history cells.
 
 The [unlifted visitor comparison](exceptional-paths.md#off-orbit-visitors-at-unlifted-endpoints) distinguishes moving-target-height counts from canonical-lift counts below a source.

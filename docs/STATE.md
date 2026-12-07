@@ -6,6 +6,8 @@ For every hypothetical unbounded positive orbit, a bound on how low its future t
 
 On an escaping orbit with supercritical odd frequency and positive frequency of 1100, off-orbit predecessors below every growing cutoff at most the target height can already be numerous by the original deadline. This says nothing about a visitor below the fixed initial start. [Unlifted visitor count and fixed-source gap](../research/first-descent.md#off-orbit-visitors-below-a-moving-height-cutoff-at-the-original-clock)
 
+A positive ternary shadow forces an exact incoming-clock cost for bounded-height visitors. On a hypothetical supercritical Bernoulli orbit, biased ternary frequencies at fixed positive shadows obey a summable inverse-path trace; at bias above $3/4$ they are exponentially thinner than Haar. No estimate at precision growing with the orbit follows from the limiting frequencies. [Shadow clock and trace](../research/first-descent.md#positive-ternary-shadows-impose-an-incoming-clock-cost)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
