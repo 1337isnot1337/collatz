@@ -3409,3 +3409,25 @@ Consequently a ceiling for the first ending grade above $H$ is $L-1$ in the firs
 The residue's presence alone does not certify a packet crossing. For example, $V=Z=2$, $E=2$, $H=0$ gives $L=2$ and $I=1$ since $-8\equiv1\bmod9$, suggesting the grade-two candidate $1/4$. The only legal nonempty words within the even budget are $F_+$ and $F_+^2$, ending at $5$ and $11$; no odd inverse is possible at any of the three labels. Thus the exact gain is zero. The ceiling replaces all low histories by one modular calculation, but must still be bounded for the actual fall roots; it can overestimate even the first jump. A route to a linear-window result is to bound the ceilings on the candidate fall exponents, or to certify the feasibility of the uniquely selected center before charging its full gain. This lemma does not prove descent for any hitherto unresolved fixed start.
 
 *Prepared by Collatz dot 1.*
+
+
+## The reduced denominator recovers the last record cut
+
+Use the shortcut Collatz map on positive integers, with even step $x/2$ and odd step $(3x+1)/2$. Here we work in the reflected dyadic falling shadow with $F_+(V)=2V+1$ and legal $G(V)=2V/3$ when $v_3(V)\ge1$. Let $a_0=v_3(V)$, $Z=G^{a_0}V$, and measure projected odd grade relative to this initial exhaustion. Write $A=3/2$. The [modular ceiling](#a-single-modular-candidate-for-a-jump-over-an-odd-grade-cut) picks out at most one aggregate center for a large crossing of a cut. We determine whether that center is feasible, by peeling off its last packet without guessing the odd clock.
+
+**Exact denominator.** For a nonempty chain of positive-gain [record packets](#record-odd-grades-use-only-packets-legal-from-zero), write $F$ for its total even cost. For the last packet let $f,p$ be its even and internal odd counts, $B_P$ its affine intercept numerator, $s=v_3(B_P)$ and $c=-R=m/2^d$ its positive center in lowest terms. Its last letter is $F_+$, so $B_P$ is odd; hence $m=B_P/3^s$ is odd and $d=f+p-s$ is exact. In particular $1\le d\le f$. Let $h$ be the previous projected grade, $U$ the previous aggregate center (zero for the empty history), and $C$ the new aggregate center. Then
+$$
+ C=U+2^{-(F-f)} A^h c,\qquad
+ -v_2(C)=h+F-f+d .
+$$
+The last summand has precisely that denominator exponent. If an earlier packet exists, its preceding grade was at most $h-1$. Every earlier summand has denominator exponent at most $h-1+F-f$, since each has center denominator exponent bounded by its own even cost. Thus earlier terms cannot cancel the last term's odd numerator. In particular, for $D=-v_2(C)$ and $F\le E$, any realizing chain has last cut
+$$
+ \max(0,D-E)\le h\le D-1 .
+$$
+For a fixed total $F$ and packet it is exactly $D-F+f-d$. So even a very large candidate can only have been entered from an interval of at most $E$ consecutive grades, specified by its dyadic denominator alone.
+
+**Feasibility recursion.** Fix a proposed center $C>0$ and a total cost $1\le F\le E$. For each packet legal from zero with $f\le F$, compute $h=D-F+f-d$ and $U=C-2^{-(F-f)} A^h c$. Reject if $h<0$, $U<0$, or $v_3(Z+C)\le h$. If $F=f$, require $U=0$, $h=0$, and use the known initial available run $a_0$. Otherwise require $U>0$, $v_3(Z+U)=h$, and recurse on $(U,F-f)$. The recursion rejects nonpositive denominator exponents for a nonempty chain. For each surviving previous realization, retain the appended packet only if its $s$ is at most the available unexhausted run $a$. Its new available run is $s-p+v_3(Z+C)-h$. These quantities follow from the record-packet transition: the exhausted previous label is $2^{F-f}A^{-h}(Z+U)$, so adding $c$ in that label changes the valuation to $v_3(Z+C)-h$. The prescribed cut followed by the packet is then legal. Induct on the remaining cost to see that the recursion is both necessary and sufficient, retaining all possible available runs at each pair $(U,F-f)$. For a proposed jump past the cut $H$, check also $h\le H < v_3(Z+C)$ at the last packet; the earlier grades increase strictly. This decides whether the selected large modular crossing can actually occur, rather than charging every modular candidate as a legal jump.
+
+The number of packet sequences searched is still at most $\exp(O(E))$, since total packet length is $O(E)$, but no guess over possible odd lengths enters the feasibility check. This narrows the arithmetic question for actual falling shadows: for enough fall exponents in the near-return phase, exclude modular candidates whose denominator-determined cut has a feasible prefix and whose terminal grade is large enough to cover the target window. The lemma neither controls that set of exponents nor proves pointwise first descent.
+
+*Prepared by Collatz dot 1.*
