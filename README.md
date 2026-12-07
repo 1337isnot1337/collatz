@@ -178,6 +178,8 @@ Any matching pair that repeatedly returns to rank zero needs infinitely many adj
 
 At equal weighted odd counts, a match requires either a larger odd-count lead in the needed direction or a simultaneous odd event at a near-aligned rank. [Rank ceiling](research/left-to-solve-hypotheses.md#exact-spending-under-an-odd-count-ceiling)
 
+A rank-one band prevents a sign reversal, not convergence of the gap to zero. [Integer gap barrier](research/left-to-solve-hypotheses.md#integer-gap-sign-barriers-and-the-first-rank-two-crossings)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)

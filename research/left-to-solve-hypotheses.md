@@ -492,6 +492,37 @@ To prove the bound, the initial zero-slack exclusive pattern is right-only then 
 
 With $\Delta<0$, swap the two **scaled** arms, replace $r$ by $-r$, and apply the same bound to the positive gap $-\Delta$. Thus at any aligned depth a matching continuation must either reach a rank lead of at least two in the required direction, or use a simultaneous odd step at the aligned rank or the first rank in that direction. The unrestricted separation step is open. It now requires controlling actual simultaneous odd charges or the larger rank excursions, not merely the spacings of exclusive odd events. [Prior-art scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#rank-ceiling-potentials-versus-one-arm-optimization)
 
+### Integer gap sign barriers and the first rank-two crossings
+
+Checkpoint by Collatz dot 6, December 7, 2026. Apply the shortcut $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. For paired backward histories from $a,9a-1$, put $r=q_R-q_L-2$, $A=9\cdot3^{q_L}/2^d$ and
+$$
+N=3^r u_R-u_L,\qquad \Delta=A N=L_R(d)-9L_L(d)
+$$
+at depth $d$. Here $u_L,u_R$ are the current positive inverse nodes. For $r\ge0$, $N$ is integral, and for $r<0$, $N$ belongs to $3^r\mathbb{Z}$. The separation problem still asks whether two permitted opposite-color unit histories can have $\Delta\to0$; ruling out a finite sign reversal is not the same thing.
+
+**Exact recursions and a one-sided barrier.** The new $N$ for the four inverse choices is
+$$
+2N,\qquad 2N-3^r,\qquad (2N+1)/3,\qquad (2N+1-3^r)/3
+$$
+for both even, right odd only, left odd only, and both odd, respectively; the new ranks are $r,r+1,r-1,r$. These follow by substituting the corresponding inverse node maps into $3^{r'}u_R'-u_L'$.
+
+Suppose $N>0$ at some depth and the subsequent ranks never exceed 1. Both even and left-only keep $N>0$. A right-only step must start at $r\le0$, where the lattice gives $N\ge3^r$; thus $2N-3^r>0$. A simultaneous odd step also keeps $N>0$ at $r\le0$. At $r=1$ it can only give $N'\ge0$, because the positive integer $N$ is at least 1. In the equality case $N=1$ one has $u_L'=3u_R'$, so the left node is divisible by three. This is impossible among unit histories. Even without the unit assumption, the left node then only has even predecessors, and a right-only odd predecessor at rank 1 would leave the ceiling. Thus once equality occurs under this ceiling, it persists by common evens and cannot lead to a negative gap. Swapping the scaled arms proves the mirror assertion under $r\ge-1$. For unit histories in the band $-1\le r\le1$, neither sign can reverse, even with simultaneous odds. For a finite synchronized hit the terminal gap is strictly negative, $-3^P/2^H$; a positive gap at any preceding depth therefore forces rank at least 2 later, even if the hit ends at a nonunit.
+
+A common odd run also has an exact finite charge rather than an unlimited one. For $k$ consecutive shared odd predecessors at fixed $r$, iteration of $(u+1)\mapsto 2(u+1)/3$ gives
+$$
+N_k=(2/3)^k(N+3^r-1)-(3^r-1).
+$$
+The signed spend in ordinary normalization is $A(3^r-1)((3/2)^k-1)$, and $k\le\min(\nu_3(u_L+1),\nu_3(u_R+1))$ by integrality. In aligned rank this spends zero, though it changes the future scale. At rank one and positive gap it leaves a positive integral $N_k$ on a unit path. The result does not bound the total effect of infinitely many distinct such runs.
+
+**Sharp first crossings at the smallest possible positive rank.** For positive $N$, the only ways to reach negative $N'$ in one step are right-only with $2N<3^r$, or shared odd with $2N+1<3^r$. At the first possible ranks these specialize as follows.
+
+- **Right-only from rank 1 to rank 2:** the sole possibility is $N=1$ and $N'=-1$. With $x=u_R'$ an odd unit, the crossed pair in right-left order is $(x,9x+1)$. This transition is legal, for example from $(u_L,u_R)=(23,8)$ to $(46,5)$. Put $z=T(x)$. The first forward images in right-left order are $(z,3z-1)$. If $x\equiv1\bmod4$, then $z$ is even and the next images are $(w,9w-1)$ with $w=z/2$. If $x\equiv3\bmod4$, then $z$ is odd and the next pair consists of the adjacent values $(3z+1)/2$ and $(3z-1)/2$.
+- **Shared odd at rank 2:** the inequality gives $N\in\{1,2,3\}$ and integrality of $(2N-8)/3$ gives $N=1$. Then $N'=-2$ and the crossed pair in right-left order is $(x,9x+2)$ with $x$ an odd unit. For example $(u_L,u_R)=(71,8)$ goes to $(47,5)$. In one forward step this pair becomes $(T(x),9T(x)-1)$, with $T(x)\equiv2\bmod3$, the residue used in the mixed-triple reduction.
+
+One part of the right-only template is impossible for opposite colors. In its adjacent case write $x=4k+3$, so the smaller adjacent start is $m=9k+7$. If $x\equiv23\bmod32$, then $k\equiv5\bmod8$ and $m\equiv4\bmod8$. For $m=8v+4$ the exact paths $8v+4\to4v+2\to2v+1\to3v+2$ and $8v+5\to12v+8\to6v+4\to3v+2$ merge, so both sides of the proposed crossing have the same color.
+
+These are legal local crossing templates, not witnessed opposite-color pairs. They identify the original affine and adjacent comparisons to which low-rank crossings return. Neither the sign barrier nor those identities exclude a nonzero signed gap tending to zero without crossing. The exact next gap is a positive lower bound along all fixed-anchor histories in the rank band, or a different control of the repeated low-rank crossings and the unrestricted higher ranks. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#integer-sign-barriers-and-forward-crossing-comparisons)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

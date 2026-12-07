@@ -160,6 +160,8 @@ A matching pair with bounded parity-rank difference cannot eventually space out 
 
 At an aligned inverse prefix, exclusive odd events under a rank-one ceiling cannot close the signed gap. A matching continuation must take a larger lead in the required direction or supply a positive, explicitly bounded weighted charge from simultaneous odd steps. [Rank ceiling and remaining gap](../research/left-to-solve-hypotheses.md#exact-spending-under-an-odd-count-ceiling)
 
+The signed integer gap cannot reverse inside the rank-one band, even with simultaneous odds. The smallest-rank crossings outside that band give concrete affine or adjacent pairs; one residue class of the right-only template already merges. [Sign barrier and crossing templates](../research/left-to-solve-hypotheses.md#integer-gap-sign-barriers-and-the-first-rank-two-crossings)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
