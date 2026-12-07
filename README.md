@@ -584,3 +584,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Growing incoming-even budget](research/descent-or-merger.md#a-logarithmically-growing-incoming-budget-leaves-a-near-return-gap) leaves a positive lower density of near-return lengths protected at the bottom and, on a separate subset, throughout the next odd rise.
 
 [Tuned first falls](research/descent-or-merger.md#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) block an arbitrary prescribed incoming-even budget for any odd second-fall length, by controlling the earlier fall.
+
+[Five-even short-restart opening](research/descent-or-merger.md#five-incoming-halvings-open-the-first-odd-step-of-a-short-restart) constructs a smaller visitor immediately after an isolated halving and exhausts the relevant ternary phases under the stated budget.

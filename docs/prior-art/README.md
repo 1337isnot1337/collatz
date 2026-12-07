@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [isolated-halving arrival comparison](mergers-and-sieves.md#the-five-even-opening-after-one-halving) distinguishes unrestricted incoming paths at a fixed even budget from same-length offset matching.
+
 The [growing-clock descent comparison](exceptional-paths.md#from-growing-parity-windows-to-relative-descent) separates a conditional path law on actual dates from a symbolic model of escape.
 
 The [growing-precision inverse-gap comparison](mergers-and-sieves.md#transporting-symbolic-inverse-gaps-at-growing-precision) describes the transport from symbolic residue classes to actual finite near-return windows.

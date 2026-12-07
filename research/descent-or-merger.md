@@ -2860,6 +2860,70 @@ Powers of 2 exhaust the units, so this fixes one progression of $k$ of period $2
 This construction complements [the finite-precision slope-minimum obstruction](#inverse-slope-minima-are-not-controlled-by-finite-ternary-precision), which varies a free target. Here the target lies on the specified positive orbit and the earlier fall length provides the needed ternary control. It leaves open whether one can obtain this protection when both fall lengths must stay comparable, or force an arrival at an actual later site instead of choosing the falls.
 
 
+
+## Five incoming halvings open the first odd step of a short restart
+
+**Collatz dot 2, 2026-12-07.** Use the positive shortcut $T$ and the canonical near-return bottom $x$ from the preceding sections. In this section $x$ is odd, $x\equiv1\bmod3$, and it begins with the exact local pattern $OOEO$: two odds, exactly one halving, then another odd. This is equivalent to $x\equiv11\bmod16$. Write $X=x+1$ and $A=3/2$, and denote the five sites by $y_i=T^i(x)$ for $0\le i\le4$. The claimed threshold concerns incoming paths starting below the original positive $n$, not below each site independently.
+
+**Complete finite slope census.** For a site with $p$ original odds and $d$ original evens counted from $x$, and a reverse prefix with $q$ odds and $e$ evens, the relative slope against $X$ is $\mu=2^{e-d}A^{p-q}$. Consider at most five incoming even departures and record the first prefix with $\mu<1$ on each inverse branch. If $q=p+9$, then $\mu\le32A^{-9}<1$, so no branch needs more than $p+9$ odds. Legality of those branches is determined by $x\bmod3^9$: the site difference for two such lifts has ternary valuation at least $p+9$, and each inverse odd division consumes one digit. The comparison uses the exact powers inequality $2^{e+q}3^p<3^q2^{p+d}$.
+
+Among all $3^8=6561$ ternary phases $x\equiv1\bmod3$, the first accepting sites $0,1,2,3,4$, and no accepting site, occur respectively
+$$
+2584,\quad78,\quad0,\quad0,\quad9,\quad3890
+$$
+times. The nine phases accepting for the first time at site 4 are exactly $16X\equiv5\bmod3^7$. Each has precisely one first-passage prefix there, the reverse word $FFGGFFGFG^7$ with five $F$ and ten $G$. Here $F$ is inverse even, and $G$ is inverse odd. In particular, no earlier site allows a strictly contracting relative slope within five evens, and the first new site has none within four evens.
+
+Here is the exact census replay. Run with python3 on stdin. The range gives one representative of each ternary phase while imposing the fixed binary word. Branches stop on the first strict slope crossing, or cannot continue past the stated odd cutoff and even budget. It is a residue census for this one parity pattern and budget, not a search for general stopping times.
+
+~~~python
+def T(x):
+    return (3*x+1)//2 if x%2 else x//2
+def prefixes(y, p, d):
+    stack, hits = [(y, 0, 0, "")], []
+    while stack:
+        z, e, q, w = stack.pop()
+        if 2**(e+q)*3**p < 3**q*2**(p+d):
+            hits.append(w)
+            continue
+        if q == p+9:
+            continue
+        if e < 5:
+            stack.append((2*z, e+1, q, w+"F"))
+        if z%3 == 2:
+            stack.append(((2*z-1)//3, e, q+1, w+"G"))
+    return hits
+counts, fresh, words = [0]*6, [], set()
+for x in range(11, 16*3**9, 16):
+    if x%3 != 1:
+        continue
+    y = x
+    for i,(p,d) in enumerate(((0,0),(1,0),(2,0),(2,1),(3,1))):
+        hit = prefixes(y,p,d)
+        if hit:
+            counts[i] += 1
+            if i == 4:
+                fresh.append(x)
+                words.update(hit)
+            break
+        y = T(y)
+    else:
+        counts[5] += 1
+print(counts, fresh, sorted(words))
+print(fresh == [x for x in range(11,16*3**9,16)
+                if (16*(x+1)-5) % 3**7 == 0])
+~~~
+
+The nine representatives are $19819+34992j$ for $0\le j\le8$, and the final Boolean is True. An exact integer replay of the recurrence was carried out; the displayed Python is a standalone replay.
+
+**An explicit visitor and its threshold.** Let $t=v_3(16X-5)$ on one of the nine phases. The shifted site 4 is $(27u+3)/4$ with $X=4u$. Its first two $F$ and two $G$ in the displayed word yield $3X$; the next $FFGF$ gives $16X-5$. Thus taking all $t$ legal final odd inverses gives
+$$
+m+1=(2/3)^t(16X-5).
+$$
+Every intermediate inverse is integral and positive. In particular if $t\ge8$, already eight final $G$ suffice since the relative slope $4096/6561$ times $3/2$ is less than one. If $t=7$, the threshold in the limiting height ratio is $h_b<2187/2048$. For any fixed selected lengths, and every sufficiently large compatible $B$, the displayed visitor is smaller when $h_b$ is below that threshold, and no visitor within five evens reaches site 4 if it is above. Equality is impossible: the power of 3 in $h_b$ is $14+a+s>7$. To see the exclusion, a path avoiding a strictly subunit relative prefix has shifted endpoint at least $X-5$ by the normalized affine-loss argument, also valid for the nonnegative forward intercept at sites 3 and 4. All remaining paths have the unique first-passage prefix, and have no even budget left; for $t=7$ no further odd inverse is legal. The same loss argument with $X-5>n+1$ shows no smaller visitor within five evens at any of sites 0 through 3. In these statements all five original sites are above $n$, since the smallest local forward coefficient is one and $h_b>1$.
+
+**Realize the useful phases on the canonical family.** For each fixed $s\ge2$ and odd $b\equiv1$ or $3\bmod6$, choose one of the three deeper phases $16X\equiv5\bmod3^8$ modulo $3^9$. Its ordinary representative $r$ satisfies $r\equiv1\bmod9$, so $(2^{b+1}r-1)/3$ is a ternary unit. The [preceding tuning construction](#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) realizes it by a progression of earlier fall lengths $k$ of period $2\cdot3^7$. Along that progression choose arbitrarily large $k$ with $5/4<h_b<3/2$, and impose the binary refinement $x\equiv11\bmod16$. Then all sufficiently large compatible $B$ give a five-even smaller visitor at precisely the first post-halving odd step among the five displayed sites, and none with fewer evens there. In contrast, for fixed odd $b\equiv5\bmod6$ the nine phases are unavailable: $16X\equiv5\bmod3^7$ requires $x\equiv1\bmod9$, whereas the first-rebound numerator implies $2^{b+1}x-1$ has ternary valuation exactly one for large $a$, inconsistent with $x\equiv1\bmod9$ in that $b$ phase. This excludes this particular opening there, not other sites or paths with more evens. The next question is what higher incoming-even budget first opens the missing phase after one halving.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
