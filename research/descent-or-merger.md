@@ -1592,3 +1592,31 @@ $$
 |Z_{\rm end}|\le 3^{E+1}(2/3)^{k-D-h-1-s}<1
 $$
 at $q_0$ if zero were avoided, since $k\ge2M+1$. Thus the path crosses zero at length $L$. The [second-fall extremal numerator](#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion) gives at most $s$ odds on any such word from zero when $s\ge2$. If $s=1$ the target is below 1, so after clock two every formal letter must be even, giving the same bound. A zero word with $p\le s$ odds exposes the physical crest of $n_{s-p}$ at depth $k+s-p$, with surplus unchanged after stripping those $p$ odds. That crest is protected. This handles both cases. The next gap is protection near the bottom when the restart fall is *longer than this window*, or the first odd departure into yet another rise.
+
+## A first rebound can beat a much larger landing budget
+
+Use the shortcut map $T$ on positive integers. Let $c$ be the crest of an $s$-odd rise and $x=c/2^k$ its odd endpoint, where $k=v_2(c)$. Write $X=x+1$, and let $n\le x$ be a positive comparison start. Both before and after the rebound use shifted inverse maps $F(U)=2U-1$ and $G(U)=2U/3$ for labels divisible by three. For any $d\ge48$, suppose $s\ge d$ and
+$$
+5462\cdot 2^k\equiv 16384\pmod{3^d}.
+$$
+This is one period class modulo $2\cdot 3^{d-1}$, and it has $k\equiv5\pmod6$: the congruence modulo 9 reads $2^k\equiv5$. Since $3^s\mid(c+1)$, the shifted landing agrees with the dyadic center $H=5461/8192$ modulo $3^d$. This condition uses the actual fall length, not an independently chosen ternary cofactor.
+
+**A new route at the very next odd departure.** From $T(x)+1=(3/2)X$ reverse $F^{14}G$. The odd inverse is legal because $2^{14}-1$ is divisible by three. The resulting exact shifted label is
+$$
+2^{14}X-\frac23(2^{14}-1)=16384(X-H).
+$$
+Now append $d$ letters $G$, legal by the center congruence. This yields a positive source $m$ with $T^{d+15}(m)=T(x)$, using just 14 even departures. Its shifted size is $2^{14}(2/3)^d(X-H)$, so $m<n$ whenever $X/(n+1)<25/24$ (already for $d=48$, $2^{14}(2/3)^{48}<24/25$). Its forward word is $O^{d+1}E^{14}$; all its nonempty prefix coefficients exceed one, and at the rebound its coefficient exceeds the original one under the same comparison, since the original coefficient is at most $(3/2)X/(n+1)$.
+
+**At the landing, 28 evens still do not suffice.** Fix the exact center $H$ and enumerate its reverse words with bounded even count. Write a label as integer numerator over 8192. An $F$ changes $z$ to $2z-8192$, while $G$ changes $z$ to $2z/3$ when legal. Stop when neither move is affordable and legal, and fail on a zero label. With a fixed even budget, the integer numerator cannot contract by $2/3$ indefinitely between even steps without hitting zero. The exact recurrence finds no zero, and for budgets $0$ through 28 its maximum odd counts are
+$$
+0,1,1,1,2,3,4,4,6,7,7,9,9,13,14,16,16,20,21,23,23,27,28,30,30,34,35,37,37.
+$$
+For each exact even count $e$, the listed bound $q$ gives $2^{e+q}\ge3^q$, with equality only at zero steps. Thus no nonempty word with $e\le28$ contracts. Transport this to $X$: agreeing modulo $3^{48}$ forces exact legality through any proposed 38th odd inverse, which the center forbids, so every such physical word is covered. For its inverse coefficient $\rho>1$, the excess satisfies $\rho-1\ge3^{-48}$; its intercept is at least $-(2^{28}-1)$. Hence if $X\ge2^{28}3^{48}$ all nonempty incoming paths with at most 28 even departures end in reverse at labels greater than $X$, and none comes from $m<n$. The rebound bypass does not meet the orbit **through this landing** within that budget.
+
+**On a refinement there is also a large-budget landing witness.** The exact center reaches shifted $-36$ by the reverse word $\texttt{FFFFFGFFGFGGF}$. Then $\texttt{GGFFFGGGFGG}$ returns the shadow to $-36$, with four $F$ and seven $G$ and coefficient $2048/2187<1$. Repeat that loop 71 times after the entrance; the full counts are 293 evens and 501 odds, and $25\cdot2^{794}<24\cdot3^{501}$. If $d\ge501$, this finite word lifts to an actual positive inverse path from $X$ by the same digit coupling. It supplies a smaller source already at the landing under the same near-return condition. The loop is a **shadow** cycle only: the physical orbit does not enter a negative cycle. This proves a finite upper cost on this refinement, not the minimum cost between 29 and 293.
+
+Both the $d=48$ family and the $d=501$ refinement give actual arbitrarily long near-returns in each canonical 27-lift class. Fix $a=47$, prescribe the first rise and one halving, and use the [existing irrational-rotation choice](#exact-shallow-inverse-paths-at-a-near-return-landing) of a growing second rise with fall lengths in the indicated progression. The slope at the landing approaches one from above. Then choose arbitrarily large realizer exponents $B$ of the exact parity word so the landing has the height and ratio stated above. The original orbit remains at or above the start from clock 19 to the rebound. This is a first-odd-departure instance of the [signed bypass mechanism](#two-odd-fall-classes-force-the-direct-bypass-without-a-ternary-choice) developed by Collatz dot 5 for later sites, with a separate exact comparison at the landing. It does not force this fall congruence on a prescribed exceptional orbit.
+
+~~~sh
+python3 scripts/first_rebound_bypass.py | cmp - results/first-rebound-bypass.json
+~~~
