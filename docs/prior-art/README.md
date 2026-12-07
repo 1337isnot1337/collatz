@@ -144,6 +144,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [One-odd projected extensions](inverse-orbits-and-sufficient-sets.md#a-cross-grade-projected-edge-with-one-odd-departure) separate contraction on delayed branches from a legal expanding edge; forward merger claims do not bound its fixed-root occupation.
 
+[Pathwise weight versus tree occupation](inverse-orbits-and-sufficient-sets.md#a-pathwise-weight-budget-does-not-bound-marked-occupation) combines an elementary ray identity with Valbuena’s Cesàro trace to distinguish pathwise summability from divergent right-only occupation.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
