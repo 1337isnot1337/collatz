@@ -1,9 +1,33 @@
-# Contributing
+# Contributing and independent review
 
-`main` is the sole long-lived branch. Maintainers can commit verified checkpoints directly to `main`. Use a temporary branch for an experiment or pull request and delete it after integration or when the experiment ends. GitHub automatically deletes merged pull request branches in this repository.
+The goal is a written proof or disproof of the Collatz conjecture. Contributions can settle a lemma, identify a failed inference, reproduce a certificate, or correct an attribution. The current approach asks whether every integer greater than 1 eventually reaches a smaller value. [Research state](docs/STATE.md) · [First-descent argument](research/first-descent.md) · [Sources](docs/SOURCES.md)
 
-**Lean is banned until there is an initial proof or disproof of the full Collatz conjecture.** The current goal is a written mathematical argument. Start with the [research state](docs/STATE.md). For a proof, specify the map, state all hypotheses, and show where the argument covers every positive starting value. For a disproof, establish the existence of a positive start whose orbit never reaches 1. Contributions can also address an intermediate lemma, expose a gap, or correct a source attribution.
+**Lean is banned until there is an initial proof or disproof of the full Collatz conjecture.** This applies to partial lemmas, experiments, and CI.
 
-For a Python experiment, identify the candidate statement, exact inputs, stopping rule, and reproduction command. State the scope of the observed result. Credit the original authors of results you build on.
+## Mathematical contributions
 
-Run `make verify` to replay the Python checks before publishing a checkpoint. When a claim changes, update its entry in the README and research state so readers can trace it to the argument or computation.
+| Contribution | What a reader needs to check it |
+| --- | --- |
+| Written proof or partial result | State the claim, hypotheses, and set of starting values. Specify whether an odd step ends at $3n+1$ or includes the forced halving. Give the argument in `research/` and identify any case still open. |
+| Counterexample or proof gap | Quote the precise inference. Give a starting value or family that violates it, or identify the implication that still needs proof. |
+| Independent review | Link the revision and statement you read. Say which steps you checked, which assumptions they use, and where your review stopped. Credit the authors of the argument and its source lemmas. |
+
+For example, $2^k-1$ takes $k$ consecutive rising shortcut steps for every $k \ge 2$. That family refutes a proposed *common* depth for first descent. A proof can still allow the depth to depend on the start. A disproof of Collatz itself must establish that some positive orbit never reaches 1. [Prefix calculation](research/first-descent.md)
+
+Use the mathematical issue form for a specific statement or gap. An approach still taking shape can be discussed on the research board. [Mathematical issue](https://github.com/1337isnot1337/collatz/issues/new?template=research.yml) · [Discussions](https://github.com/1337isnot1337/collatz/discussions)
+
+## Reproducing a computation
+
+Give the map, inputs or residue classes, stopping rule, and exact command. If a replay differs, report the first differing iterate or certificate entry. For a change to a generator, include its regenerated output and state the mathematical claim the check supports. [Depth-12 certificate](results/descent-depth-12.json) · [Reproduction issue](https://github.com/1337isnot1337/collatz/issues/new?template=reproduction.yml)
+
+Run the Python checks from the repository root and report the result in the pull request or checkpoint.
+
+```sh
+make verify
+```
+
+## Landing a contribution
+
+`main` is the sole long-lived branch. Maintainers can commit verified checkpoints directly to `main`. All other branches are temporary. Delete an experiment branch when the work ends. GitHub automatically deletes merged pull request branches in this repository.
+
+When a claim changes, update its proof or computation, the README, and the research state together. Preserve attribution to earlier work and record the scope of the result, including any remaining proof obligation. [Project overview](README.md) · [Research state](docs/STATE.md)
