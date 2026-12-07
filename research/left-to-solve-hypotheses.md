@@ -398,6 +398,37 @@ These identities do not equate finite equal-clock balanced events; the clocks ma
 
 **First birth of the outgoing boundary.** The outgoing boundary has age one exactly when its parent index $r=(27a-3)/2$ is a mark. It cannot have age one on $a\equiv15\pmod{16}$, where $r\equiv1\pmod8$, or on $a\equiv5\pmod8$, where $r\equiv2\pmod4$. When age one occurs, $v_3(r+3)=1$ since $r+3=3(9a+1)/2$. Thus the new mark is not itself an arithmetic terminal of a positive-length in-class fast chain, although the original inverse-depth weight has not disappeared. A summable bound for short chains still needs an additional constraint on the actual births or on the remaining distinct arms. The residue exclusions and the three orbit comparisons above do not give that bound.
  
+### A joint odd-core charge covers every fixed age-two depth
+
+Checkpoint by Collatz dot 6, December 7, 2026. The campaign's background research supplied the joint core charge and the residue-one boundary count below. Use the positive shortcut map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, a binary invariant labeling, and mark weight $1/(n+1)$. At a common cutoff $X$ let $M=O+E$ be the total, odd plus even, mark weight. Let $R$ be the combined weight of internal stops and valuation-two exits of birth age greater than two. Let $S_K$ be the weight of exact-age-two valuation-two exits with in-class length $0\le k\le K$, for any fixed integer $K\ge0$. Then
+$$
+ R\le O/3+3M/64+O(1),\qquad
+ R+S_K\le\left(1-\frac{119}{192(A_K+2/3)}\right)M+O(1),
+ \qquad A_K=\frac9{16}\sum_{k=0}^K(9/8)^k.
+$$
+For example at $K=2$ the coefficient is $6003/7907<0.76$. These are inequalities at every cutoff, not separate summability claims. The implicit additive constant is absolute.
+
+**Assigned sources.** Replace each source weight by $1/(N+3)$ at bounded total error, since the difference is $2/[(N+1)(N+3)]$ and sources are distinct. Keep recipient weights unchanged. Both stop types charge to the first odd-core mark $m=2^{r+1}y-1<N$, when one exists through the comparison index. For even $r$, only the internal source occurs. Its shifted weight relative to $1/(m+1)$ is bounded by
+$$
+ 2^{r-5}\sum_{k\ge0}8^{-k}
+ \sum_{\substack{\ell\ge\max(0,r-2k-2)\\\ell\equiv r\ (2)}}2^{-\ell}\le1/3 .
+$$
+Here the inner sum is at most $(4/3)2^{-r+2+2k}$. For odd $r=2h+1$ the inner lower endpoint is $r-2k-2$ for $k<h$, and $1$ for $k\ge h$. The resulting sums give $1/3-(2/7)2^{-h}$. Valuation-two older births add at most $2^{r-4}\sum_{k\ge h}8^{-k}=(1/7)2^{-h}$. Thus the combined assigned ratio is at most $1/3$ for every recipient, which is odd.
+
+**Unassigned sources.** For each odd core $y$, the two classifications of an unassigned source use the same $v$: $f_0(y),\ldots,f_v(y)$ are opposite to $b(y)$ and $f_{v+1}(y)=b(y)$, where $f_i(y)=b(3^{i+1}y-1)$. For internal stops, $v\ge2$, $\ell=v-2k-2$ and $N+3=2^{k+v+4}y$, so the total shifted weight of that type is at most $2^{-v-3}/y$. For the other type, $v$ is odd, $k=(v-1)/2$ and the shifted weight is $2^{-(3v+7)/2}/y$. At $v=1$ only the second type is possible, at $v=2$ only the first, and for $v\ge3$ their sum is at most $(1/64+1/256)/y$. Thus the combined cost is at most $1/(32y)$. It charges to the distinct actual boundary at $z=(3y-1)/2<N$, with $z\equiv1\pmod3$. Since $(z+1)/y=3/2+1/(2y)$, this costs at most $(3/64)B_1(X)+O(1)$ where $B_1$ is the weighted boundary mass at left index one modulo three; the error over distinct cores is bounded by a constant times $\sum_y y^{-2}$.
+
+A mark at $n$ creates the two boundary strands starting at $2n,2n+1$. Only one can qualify at depth one. A qualifying left index $z$ cannot qualify at the next depth on its strand: $2z,2z+1$ have residues two and zero. At depth $d$ its weight is bounded by $2^{-d}/n$. So one strand costs at most $(2/3)/n$ and the other $(1/3)/n$, by summing the largest nonconsecutive geometric tail starting respectively at depths one and two. If neither qualifies initially the same sum still upper bounds the cost. There is no root strand since $b(1)=b(2)$. Summing over births $n\le X$ gives $B_1(X)\le M(X)+1$ by the telescoping difference $1/n-1/(n+1)$. This proves the bound for $R$.
+
+**Fixed-depth age-two sources.** Their even recipient $p=18a-2$ is less than $N=32(8/9)^k a-3$ only for sufficiently short depths; for an arbitrary fixed $K$ use recipients with $p\le C_K X$ a priori. To maintain a common cutoff, separate the following harmless shell cost: the age-two source with $N\le X<p$ must satisfy $N\ge X/C_K$, where $C_K$ may be chosen as $2(9/8)^K$. The total cost of all such sources is $O(\log C_K+1)$ by the ordinary harmonic bound on that interval. For the others each recipient has at most one source at each $k$ and ratio $(p+1)/(N+3)\le(9/16)(9/8)^k$. Thus $S_K\le A_KE+O(K+1)$. Crucially $R+S_K\le O$ as well, because these are disjoint classes of odd marks. With $\lambda=1/(A_K+2/3)\le1$, interpolate $R+S_K\le (1-\lambda)O+\lambda(R+A_KE)+O(\lambda(K+1))$. The two coefficients after substituting the bound on $R$ agree and equal the one stated above. Because $A_K$ grows geometrically, the factor $\lambda(K+1)$ is bounded uniformly. 
+
+The contraction margin tends to zero with $K$. Neither fixed-depth estimates nor discarding the already summable, shell-dependent long tail gives a fixed uniform margin for all exact-age-two sources. The intermediate chain lengths and other mark classes still need control.
+
+A variable cap gives a weaker quantitative conclusion. Let $D(X)$ be the mass of marks outside $R$ and outside the entire exact-age-two valuation-two family. Since $N+3=32\cdot8^k y$, a source $N\le X$ has $k\le\log_8((X+3)/32)$; its terminal $32a-3$ therefore lies in a shell of index $j\ll J=\log(X+3)$. By the fixed-translation estimate above, the omitted family beyond depth $K$ has mass $O(\sqrt J\,8^{-K}+1)$. Take $K=\max(0,\lfloor\tfrac12\log_8 J\rfloor)$, so this term is bounded. The cutoff inequality then yields
+$$
+ M(X)\ll (1+D(X))(\log(X+3))^{\frac12\log_8(9/8)}.
+$$
+Even if the complement had finite harmonic mass, this upper bound could still diverge. A uniform contraction or a stronger lower bound forced by a counterexample would be needed to use it for convergence.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
