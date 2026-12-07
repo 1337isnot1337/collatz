@@ -939,3 +939,23 @@ $$
 The negative-argument coefficient vanishes only if $b_1-b_0=e$, in which case the **whole** run schedule was already arithmetic. In every other case of this reduction the arguments remain inequivalent modulo integer powers of the positive base $q_0$, and the one-point irrationality theorem does not decide their linear combination.
 
 There is also an obstruction to pairing the original two arguments by bilateral-theta reflection. For a general $k$-slot schedule the arguments above have the form $2^k(2/3)^{B+D_r}$; their sums of two- and three-adic valuations are all $k>0$. Multiplication by a power of the base $Q=(3/2)^D$ preserves this sum, whereas reflection $z\mapsto1/(Qz)$, the argument pairing in the bilateral sum, negates it. Therefore none of these arguments is the reflected partner of another, even after a base-power shift. These are failures of two specific reductions, not a claim that the general two-slot rationality question is open in all possible formulations.
+
+#### Fixed rational shadows under supercritical drift, without bounded record gaps
+
+The same normalization argument gives a shadow restriction without any bound on record gaps. For one positive shortcut orbit let
+$$
+\alpha=\liminf_{t\to\infty}t^{-1}\log c_t>0,\qquad
+\beta=\limsup_{t\to\infty}t^{-1}\log c_t,\qquad c_t=3^{o_t}/2^t .
+$$
+Its real normalization $K=\lim x_t/c_t$ exists by the positive affine correction series. Fix any rational shortcut cycle of common reduced denominator coprime to six, and consider a sequence of actual integer orbit windows ending at times $t\to\infty$ that match consecutive parities of this fixed rational cycle, with the phase allowed to vary. Let $B_t$ count their odd inputs. If $K$ is algebraic then
+$$
+\limsup \frac{B_t}{t}\le\frac{\beta-\alpha}{\log 3}.
+\tag{9}
+$$
+In particular, if the odd-input frequency has a limit strictly above $\log_3 2$, algebraic normalization forbids any fixed rational cycle matching on windows that capture a positive fraction of elapsed time in odd inputs. The case of frequency one and proportional all-odd bursts is not vacuous from frequency alone; for that case, such bursts force transcendence.
+
+Indeed for every fixed $0<\varepsilon<\alpha$, eventually $e^{(\alpha-\varepsilon)t}\le c_t\le e^{(\beta+\varepsilon)t}$. The correction series converges and its physical error $D_t=Kc_t-x_t$ is $O_\varepsilon(e^{(\beta-\alpha+2\varepsilon)t})$ by summing the geometric upper bound for $1/c_{j+1}$ over $j\ge t$. Use the end of the matching window as anchor and its rational cycle phase $z=p/q$ there. The actual and rational affine difference along the whole past window gives $v_3(qx_t-p)\ge B_t$. The finitely many phases keep $z$ bounded, so the same integer pair $U=2^t(qx_t-p),V=q3^{o_t}$ has norm $O(q3^{o_t})$, and the mixed-place product is at most
+$$
+q^2 (D_t+|z|)\,3^{-B_t}.
+$$
+For algebraic $K$, the primitive-pair Subspace Theorem argument above removes all exceptional lines for large $t$: the ratios tend to $K$, and equality with rational $K$ again violates two-adic integrality. Thus for each $\eta>0$, $3^{B_t}\ll_{\eta,K,q,\varepsilon} e^{(\beta-\alpha+2\varepsilon)t}3^{\eta o_t}$. Divide the logarithm by $t$, use $o_t\le t$, then send $\eta,\varepsilon$ to zero. This proves (9) under drift bounds rather than record-gap bounds. For a hypothetical zero-frequency of even steps it still leaves the case in which all matching odd bursts are sublinear in time, as well as the case of transcendental normalization.

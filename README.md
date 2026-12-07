@@ -38,7 +38,7 @@ At any fixed prime departure count, nonrepeated windows instead retain nearly th
 
 A separate two-adic argument excludes any eventual sequence of fixed packets with a single arithmetically growing all-odd run. [Infinite-word obstruction](research/first-descent.md#a-single-growing-odd-corridor-per-packet-cannot-persist) A uniform version forces at least logarithmically many deviations from any fixed arithmetic schedule when run lengths are at most linear on the even-departure clock. [Deviation bound](research/first-descent.md#uniform-bound-on-arithmetic-stretches-even-when-the-first-length-varies)
 
-Long low-denominator windows on a bounded-gap escaping orbit would force its real height normalization to be transcendental. This does not exclude escape. [Normalization barrier](research/first-descent.md#a-conditional-denominator-barrier-from-the-real-orbit-normalization)
+Long low-denominator windows on a bounded-gap escaping orbit would force its real height normalization to be transcendental. This does not exclude escape. [Normalization barrier](research/first-descent.md#a-conditional-denominator-barrier-from-the-real-orbit-normalization) A fixed-rational-shadow version needs only positive lower exponential drift, not bounded record gaps. [Drift bound](research/first-descent.md#fixed-rational-shadows-under-supercritical-drift-without-bounded-record-gaps)
 
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
