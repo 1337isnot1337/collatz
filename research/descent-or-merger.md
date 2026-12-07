@@ -817,6 +817,41 @@ python3 scripts/postcrest_shadow_budget.py --short-rises | cmp - results/merger-
 
 [Generator](../scripts/postcrest_shadow_budget.py) · [Nonzero shadow counts](../results/postcrest-shadow-budget.json) · [Finite length receipt](../results/merger-27-sixth-halving.json). Thus the sixth halving fails to supply a smaller visitor in the current budget for either class, even though its first odd inverse no longer dies immediately. The next unresolved step is to handle the later falling window where the shadow bound loses control, or the new odd start when the falling run ends. The proof does not exclude visitors with a larger even budget.
 
+## A merger on the first odd departure after four exact falling lengths
+
+Let $T$ be the shortcut map on positive integers: $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $y=2^a u-1$, with $a\ge1$ and $u$ positive odd. Its odd rise has length $a$ and ends at $c=3^a u-1$. Set $k=v_2(c)$; the target here is $T(c/2^k)$, **one step after** the last halving. Having *at least* $k$ halvings does not suffice.
+
+In the shifted coordinate $X=x+1$, write $E(X)=(X+1)/2$, $O(X)=3X/2$. A word is read left to right in time. A formal word need not meet the parity rules. For any formal word $W$ of length $k+1$ with $q$ letters $O$, if
+$
+W(0)=\frac{3(2^k-1)}{2^{k+1}},
+$
+then for every such $y$ with $a\ge q-1$ and $2^{a-q+1}u>1$, the positive integer
+$
+m=2^{a-q+1}u-1=\frac{y+1}{2^{q-1}}-1
+$
+merges with $y$ at $T(c/2^k)$. Indeed, $m$ takes $a-q+1$ odd departures to shifted value $Z=3^{a-q+1}u$ (no departures if $a=q-1$). By its formal slope $3^q/2^{k+1}$, the word sends $Z$ to
+$
+W(Z)=\frac{3(2^k-1)+3^{a+1}u}{2^{k+1}}
+     =\frac32\left(1+\frac{3^a u-1}{2^k}\right).
+$
+This is the integer shifted target since $c/2^k$ is odd. To check the legality of every prescribed letter, let $Z_j$ be the rational formal intermediate value at prefix length $j$. Its denominator divides $2^j$. The remaining suffix sends $Z_j$ to $(3^s Z_j+b)/2^{k+1-j}$ for integers $s\ge0,b$, by multiplying the affine formulas. Its integer value implies $3^s Z_j$ is integral, hence so is $Z_j$, as the denominator is a power of two. Thus each $E$ has odd shifted input (even unshifted input) and each $O$ has even shifted input (odd unshifted input), since its output is also integral. From the positive start these are actual steps of $T$. The two meeting times measured from $y$ and $m$ are $a+k+1$ and $a+k+2-q$, respectively.
+
+The following words give four exact cases. To check the displayed numerator of $W(0)$, start at $(N,D)=(0,1)$; on $E$ use $(N+D,2D)$, and on $O$ use $(3N,2D)$.
+
+| Exact $k$ | $W$ | $q$ | $2^{k+1}W(0)$ | Incoming even departures |
+| ---: | :--- | ---: | ---: | ---: |
+| 7 | EOEOOOEE | 4 | 381 | 4 |
+| 13 | EOEEOOEOEEOOEE | 6 | 24573 | 8 |
+| 17 | EOEOEEOEOEOOOEEOEE | 8 | 393213 | 10 |
+| 21 | EOEEEOOEEOOOOEOEOEEOEE | 10 | 6291453 | 12 |
+
+For example, in the $k=7$ case put $w=c/128$. Since $a\ge3$, $128w+1$ is divisible by 27, so $w=4+27t$ for a positive odd integer $t$. The input to $W$ in unshifted coordinates is $(128w+1)/27-1=18+128t$. The eight values after it are $9+64t,14+96t,7+48t,11+72t,17+108t,26+162t,13+81t,(13+81t)/2$, verifying the parities and the target $T(w)$ directly.
+
+**Application to the two remaining canonical 27-lift classes.** For $n_B=27+4096\cdot3^B$, $B\ge25$ with $B\bmod32$ equal to 17 or 25, take $y=T^{19}(n_B)$. The earlier calculation gives $y+1=(4096\cdot3^{13} t+V)/2^{19}$ with $t=3^B$ and $V$ respectively $46952448$ or $46821376$. If the rise after clock 19 has $a\ge25$ and the fall has one of the four listed exact lengths, then $m$ is positive and $m<n_B$: already $(y+1)/8<n_B+1$ since $3^{13}<2^{22}$ and both constants $V<28\cdot2^{22}$. Every row has $2^{q-1}\ge8$, so the displayed formula for $m$ witnesses the induction case. In particular, with exactly seven halvings there is a four-even visitor at the next odd departure, despite the previous 25-even exclusion at the sixth landing. This witness is not a strict descent of the original orbit, and no assertion of earliest arrival is made.
+
+This leaves the other falling lengths, in particular the one-halving restart where this list supplies no witness. A pointwise argument must still account for an orbit that keeps avoiding both descent and all provable smaller-start mergers.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
