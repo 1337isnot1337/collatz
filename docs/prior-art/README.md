@@ -12,6 +12,8 @@ The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at
 
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
+The [near-optimal carry-back comparison](exceptional-paths.md#near-optimal-carry-back-and-a-sharp-ternary-class-count) distinguishes the sharp residue count from inverse-tree growth and from recurrence on one orbit.
+
 The [carry-back clock comparison](exceptional-paths.md#the-extra-odd-clock-through-a-dyadically-rescaled-companion) separates the cost through a local companion from inverse histories before an original climb.
 
 The [seven-halving comparison](exceptional-paths.md#a-seven-halving-exact-reset-and-shorter-gap-obstruction) separates an early exact reset from ordinary mergers after retracing the new odd run.
