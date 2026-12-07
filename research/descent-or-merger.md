@@ -870,3 +870,27 @@ The [receipt](../results/two-climbing-mergers.json) excludes ties before **clock
 1111111101111011101101011000100100
 ~~~
 Independent direct forward iteration and integer coefficient comparisons rechecked both paths: their least nonempty prefix coefficients are $3^{12}/2^{19}$ at clock 19 and $3/2$ at clock one, respectively. Adding the same $2^{34}k$ to both starts for any integer $k\ge0$ preserves the words and increments the meeting value by $3^{22}k$. This disproves a general uniqueness claim based only on equal-grade merger and strict expansion on both incoming paths. It does not exhibit a tie of global minima on an escaping class. A proof of uniqueness there would need genuinely global information, not just the two finite words.
+
+## A circular linear-time recurrence for the minimum incoming clock
+
+Use positive shortcut Collatz $T(2x)=x$, $T(2x+1)=3x+2$. For $r\ge0$ and a positive target $v$, let $(L_r(v),C_r(v))$ specify the shortest inverse path with exactly $r$ odd inverses, breaking any tie by the smallest source. Here $L_r$ is the shortcut length and $w=(2^{L_r}v-C_r)/3^r$; larger $C_r$ wins a tied clock. Use $(0,0)$ at grade zero and no path at positive grade for multiples of 3. These arrays depend only on $v\bmod3^r$; integrality of the inverse operations is determined by these residues, and positivity is automatic for every legal positive inverse.
+
+**Gap recurrence.** A shortest path has no trailing inverse doublings. Group its initial doublings and the first odd inverse into a gap of length $e\ge1$, $v\mapsto(2^ev-1)/3$. For residue $a=1$ or $2\pmod3$, the least legal positive $e_0$ is respectively 2 or 1 and other legal lengths are $e_0+2k$. Set $M=3^{r-1}$, $N=3^r$ and $v_j=a4^j\bmod N$, $0\le j<M$. The order of 4 modulo $N$ is $M$: binomial lifting gives $v_3(4^k-1)=1+v_3(k)$. Thus the two cycles cover all units without repetitions. Put $u_j=(2^{e_0}v_j-1)/3\bmod M$. For target $v_j$, taking gap $e_0+2k$ chooses child grade residue $u_{j+k\pmod M}$. Gaps with $k\ge M$ are strictly slower than the corresponding smaller gap at the same child residue and never win. Write the previous grade entry for child $u_j$ as $(\ell_j,c_j)$. After composition the full candidate is
+$$
+(e_0+2k+\ell_{j+k},\quad 2^{\ell_{j+k}}+3c_{j+k}).
+$$
+The expanded affine identity proves the intercept formula; the intercept does not otherwise depend on the incoming gap.
+
+**One reverse scan.** Let $A_j=(\ell_j,2^{\ell_j}+3c_j)$, with infinite first coordinate when there is no child path. On two concatenated copies of the $M$ entries, scan backwards from infinity using
+$$
+D_i=\operatorname{best}\{A_{i\bmod M},\;D_{i+1}+(2,0)\},
+$$
+where best means smaller first coordinate and then larger second coordinate. Save the first copy's entries and add $(e_0,0)$. At every retained index an entire circular pass lies ahead. The repeated tail can never improve a duplicate candidate, since its time is larger by $2M$. This realizes all minima and tie-breaking offsets exactly. Total cost to build grades through $R$ is $O(3^R)$ integer operations and $O(3^R)$ stored entries, instead of expanding all parity words up to a shortcut clock or testing every gap at every root. No claim about polynomial complexity in $R$ or universal coverage is implied.
+
+**Relationship to sources.** [Worst-root inverse cost, Research Station 229 v1, §2](https://rstation.ai/problems/collatz/papers/229) and [Weaver, paper 127, §10–11](https://rstation.ai/problems/collatz/papers/127) optimize odd inverse frequency and use fixed odd-depth costs on ternary units, often requiring a unit at the last visit. Here the target is an exact finite grade, the final source may be any positive integer, ties retain an affine offset, and the circular scan is an exact tabulation, not an asymptotic theorem. The previous shortest-visitor result permits using these entries for the bounded slope-safe existence test. No proof of priority is claimed.
+
+**Exact replay.** The [Python script](../scripts/shortest_visitor_grade.py) compared all 265,720 entries through grade eleven below shortcut clock 21 with literal enumeration of every canonical parity representative at clocks 0 through 20. Minimum clocks, tie-breaking offsets and missing entries all agreed. The independent JavaScript replay agreed as well.
+
+```sh
+python3 scripts/shortest_visitor_grade.py 11 20 | cmp - results/shortest-visitor-grade.json
+```

@@ -168,6 +168,8 @@ For the board’s stronger parity test, every start with at most nine ones admit
 
 A slope-safe smaller-visitor search with a finite incoming clock cap needs only the shortest incoming word at each endpoint and odd count. Deleting loops preserves admissibility, including at periodic endpoints. [Proof and exact cache](../research/descent-or-merger.md#one-shortest-visitor-per-parity-grade-suffices)
 
+A circular minimum scan tabulates exact incoming clocks and smallest-start tie breakers in $O(3^R)$ integer operations through odd grade $R$, without a shortcut-clock cutoff. [Proof and replay](../research/descent-or-merger.md#a-circular-linear-time-recurrence-for-the-minimum-incoming-clock)
+
 For an odd start whose first complete block rises and has exactly one final halving, every nonempty incoming path to that endpoint must pass through the crest immediately before its last step. A smaller visitor with at most four even departures either passes through the original start, gives an existing smaller-preimage witness, or requires the start to be congruent to 273 or 592 modulo 729. The two classes have explicit smaller paths meeting the start's first shortcut. Outside this budget, and at later endpoints, existence of a smaller visitor or strict descent is still unproved. [Proof, signed cutoff and exact replay](../research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest)
 
 The [four-even crest optimization](../research/descent-or-merger.md#two-remaining-even-inverses-can-be-optimized-greedily-but-three-cannot) covers up to five even departures at the one-halving endpoint; greedy extension beyond its budget fails.

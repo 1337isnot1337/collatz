@@ -6,6 +6,8 @@ The GitHub repository audit covers all 305 results on the pinned main branch of 
 
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
+The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
+
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
 
 The two agent-site inventories contain 242 Left to Solve target pages and 307 Research Station catalog entries. The board assessment records a finding for each of the 166 targets labeled “open step” in that snapshot. Research Station entries were indexed by title, with individual papers selected for detailed review by their mathematical claims. [Board assessment](../../research/left-to-solve-hypotheses.md) · [Left to Solve inventory](left-to-solve.tsv) · [Research Station inventory](research-station.tsv)
