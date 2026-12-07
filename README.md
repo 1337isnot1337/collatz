@@ -494,6 +494,8 @@ The full return graph has unique incoming edges and a finite power bound on root
 
 Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
 
+Ternary phase separation fits all four deep right-suffix families into one harmonic estimate. The shallow suffixes still need a different bound. [Separated phase charge](research/left-to-solve-hypotheses.md#the-age-one-large-branch-fits-the-joint-charge-by-ternary-phase-separation)
+
 The large transfer skips boundary age two, and deep older exits fit into the same joint harmonic charge. [Large-transfer bound](research/left-to-solve-hypotheses.md#the-large-transfer-skips-age-two-and-joins-the-deep-suffix-charge)
 
 An explicit set of odd terminal parameters forces the small side transfer. The small-transfer and valuation-one deep suffixes also admit a joint harmonic charge. [Transfer choice](research/left-to-solve-hypotheses.md#odd-terminal-parameters-force-a-transfer-choice-on-explicit-phases)

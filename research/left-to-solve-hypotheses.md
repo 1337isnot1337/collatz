@@ -503,6 +503,34 @@ It is at most $17/8$: at $d=0$ it is $3/2+2^{-D}$; for $1\le d\le D-3$ it is $(5
 
 This does not bound the shallow families. In particular the age-one large birth is outside the added family, and replacing it by its outgoing boundary alone leaves the same inverse-depth issue as before.
  
+### The age-one large branch fits the joint charge by ternary phase separation
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ be the positive shortcut Collatz map, $T(n)=n/2$ on even $n$ and $(3n+1)/2$ on odd $n$, and $b$ a binary $T$-invariant labeling. Use mark weight $1/(n+1)$ and total, odd, and even mark masses $M(X)=O(X)+E(X)$. In the odd-terminal large branch with birth at age one, the birth is the even mark $9a-3$ and its outgoing boundary has right endpoint $Q=(27a-5)/2$. Write $a=9^k y$ as before with $y$ odd, so $2Q+5=3^{2k+3}y$. Follow the outgoing boundary up through right-child steps, stopping at its birth or when no further right-child step is possible. Retain the original source if the number $i$ of such steps is at least $k+H$, $H\ge2$. Include it with the three deep families of the previous section, with the same threshold in their own right suffixes. Their combined source mass $J_H(X)$ satisfies
+$$
+ J_H(X)\le d_H M(X)+O(1),\qquad
+ d_H=\frac{320}{49}\,2^{-H}\left(\frac{71}{32}+\frac9{16}2^{-17}\right).
+$$
+
+**Why the new candidates cannot pile up on the old peak.** A recipient $m$ determines $m+1=2^t z$ with $z$ odd. As in the previous bounds, the recipient is a mark if the birth is reached, or an even-index boundary otherwise. The new candidate satisfies $2^{t+i+1}z\equiv-5\pmod{3^{2k+3}}$. We weaken this to modulus $9^{k+1}$, and its shifted ratio $(m+1)/(N+3)$ is at most $(27/16)(9/8)^k2^{-i}$, namely $3/2$ times the small-family factor. For $i\ge k+H$ all four ratios stay at most $9/16$, so all recipients precede their sources. The weaker congruence has no solutions unless $z$ is a unit, in which case 2 generates the units modulo $9^{k+1}$ by the order formula above. Hence the new admissible depth class is shifted from the small-family class by $\log_2(5)-1$ modulo $D=2\cdot3^{2k+1}$. Here the logarithm means the discrete exponent modulo $D$.
+
+Let $d$ be the small-class first depth offset above $k+H$, and write the other first offsets as residues in $[0,D-1]$. At $k=0$ the new offset is $(d+4)\bmod6$ because $2^5\equiv5\pmod9$. The four-term bracket is the earlier three-term bracket plus $(3/2)2^{-((d+4)\bmod6)}$. At $d=0,1,2,3,4,5$, respectively, its values are
+$$
+ 103/64,\quad83/64,\quad17/8,\quad17/16,\quad5/2,\quad5/4 .
+$$
+Its maximum is $5/2$. At $k\ge1$, $D$ is divisible by 54, and $2^{5+6u}\equiv32-9u\pmod{81}$ by expanding $(2^6)^u=(1+63)^u$. Thus the logarithm is $23\bmod54$ and the new offset is congruent to $d+22\bmod54$. For $d$ in $[0,3]$ or $[D-3,D-1]$, the new offset is at least 19, and the old bracket is at most $2+2^{3-D}$. For all other $d$ the old bracket is at most $5/32$, and the new term at most $3/2$. Therefore the four-term bracket at $k\ge1$ is at most $2+2^{-17}$. This uses arithmetic upper bounds on candidate depths, not independence of merger events.
+
+For every $k$ the common geometric denominator is at most $64/63$. With the source-weight factor $(9/8)(9/8)^k2^{-k-H}$, the relative weights of $k=0$ and $k\ge1$ in the resulting geometric series are $7/16,9/16$. Multiplying the bracket average by that series and by the existing even-boundary allowance $(3/2)M(X)+O(1)$ in addition to mark recipients gives the announced $d_H$. As before, replacing $1/(N+3)$ by $1/(N+1)$ incurs a bounded error on distinct sources.
+
+**A better cutoff budget from disjointness.** In the earlier joint charge, $R$ counts internal stops and older valuation-two exits and $S_K$ counts exact-age-two valuation-two exits through chain length $K$. The sets contributing to $R,S_K,J_H$ are mutually disjoint odd marks, so their total $W$ satisfies both $W\le O(X)$ and
+$$
+ W\le O(X)/3+(3/64+d_H)M(X)+A_KE(X)+O(K+1)
+$$
+with $A_K=(9/16)\sum_{k=0}^K(9/8)^k$. Interpolating with weight $1/(A_K+2/3)$ on the second inequality gives
+$$
+ W\le\left(1-\frac{119/192-d_H}{A_K+2/3}\right)M(X)+O(1).
+$$
+In particular $H=5$ already gives a strict contraction at every fixed $K$: $d_5<0.453$, and the coefficient at $K=2$ is below $0.936$. For $H=6$, $K=2$ it is below $0.848$. The constant after interpolation is absolute. The new budget does not settle the short suffixes with $i<k+5$, omitted exact-age-two lengths, or marks outside these families. Its margin still tends to zero if the fixed cap $K$ is allowed to grow.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
