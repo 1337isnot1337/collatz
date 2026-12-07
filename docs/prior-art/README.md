@@ -130,6 +130,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Two-block survival](inverse-orbits-and-sufficient-sets.md#cycle-and-summability-bounds-for-the-two-block-map): fixed-root summability and a specialized Farey cycle bound.
 - [Fixed-root repetition and cylinder counting](inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts): pointwise growth and factor complexity versus forward dictionary bounds.
 - [Bounded-gap first returns](inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector): a paired graph with exact unit residues versus single-tree counts and finite landing laws.
+- [Odd-budget section cuts](inverse-orbits-and-sufficient-sets.md#odd-budget-cuts-with-unbounded-return-lengths): unbounded return overshoots, paired cut counts and the failure of ordinary inverse closure.
 
 ## Search scope and replays
 

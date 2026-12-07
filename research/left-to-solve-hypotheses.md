@@ -700,6 +700,51 @@ $$
 $$
 For each fixed number $n$ of returns, the upper density among positive integers $v$ of sources that can make $n$ returns is therefore at most $\tfrac23(5/12)^n$. To justify summing over infinitely many types, on $v\le X$ every successor is at most $(4/3)$ times its predecessor. A long return requires $9^k\mid 2v+7$, so within $n$ returns all parameters $k$ are $O_n(\log X)$. Summing the $O(1)$ errors per source class for these $O_n((1+\log X)^n)$ possible words is $o(X)$; the main terms are bounded by the full geometric sum. This proves zero upper density for infinite survivors but not absence of a single integer survivor. The next step is effective fixed-root control of these competing returns, beyond the earlier two-block subsystem. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector)
 
+### A finite odd-budget cut for the full gap-seven return catalogue
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut $T(n)=n/2$ on evens and $T(n)=(3n+1)/2$ on odds. The preceding section classified all positive unit returns to the section $D=(r,J)=(1,4)$ in the sector $|r|\le1$, $1\le J\le7$. At $D$ the nodes are $(3v-4,v)$. The open question is whether a fixed positive unit $v$ whose two nodes have opposite basin colors admits infinitely many of these returns. The following bound covers the **full** countable return catalogue, not just the two original words.
+
+Let $S_j$ be the number of prescribed complete return words of total odd count $j$ on each arm, counting a word as a sequence of catalogue letters. There is one letter of odd count one and two of each odd count $3+2k$, $k\ge0$. Let $\rho>1$ be the real solution of
+$$
+\rho^{-1}+\frac{2\rho^{-3}}{1-\rho^{-2}}=1,
+\quad\text{equivalently}\quad \rho^3=\rho^2+\rho+1.
+$$
+With $S_0=1$, splitting by the last catalogue letter gives
+$$
+S_j=S_{j-1}+2\sum_{k\ge0,\ 3+2k\le j}S_{j-3-2k}
+\qquad(j\ge1).
+$$
+Induction gives $S_j\le\rho^j$ by multiplying each earlier bound by the corresponding power of $\rho$ and using the displayed weight equation.
+
+**Cut the long letter before its unbounded overshoot.** Fix $X\ge27$ and let $B=\lceil\log_3 X\rceil$. Consider any path that reaches total odd count at least $B$ at a complete return. Take the last prefix of complete returns before it first crosses $B$, with prefix count $j<B$. For this fixed prefix the current right node is $V=(2^H v-A)/3^j$ for integers $H,A$, including the identity for the empty prefix.
+
+If the next return is short, then $j=B-1$. The extended complete word determines two source classes modulo $3^{B+1}$ by the exact return catalogue; these contain at most two positive $v\le X$ altogether. If the next return is long with parameter $k$, then $k\ge k_0=\max(0,\lceil(B-j-3)/2\rceil)$. The leading move and $k_0$ laps at $C=(0,3)$ require $9^{k_0}\mid2V+7$. Clearing the prefix denominator yields the necessary single congruence
+$$
+2^{H+1}v-2A+7\cdot3^j\equiv0\pmod {3^{j+2k_0}}.
+$$
+Its coefficient of $v$ is a unit modulo three. The modulus is at least $3^{B-3}$, since $j+2k_0\ge B-3$. Thus **all** crossing long letters after this prefix, however large their parameters, together contribute at most $1+X/3^{B-3}\le28$ possible roots. This argument does not require listing all large parameters or interchanging a countable union with a natural-density limit.
+
+Summing the finite covering over the possible prefixes bounds the number of positive $v\le X$ admitting a path to odd budget $B$ by
+$$
+28\sum_{j=0}^{B-1}S_j+2S_{B-1}
+ \ \le\ \frac{30\rho^B}{\rho-1}
+ \ \le\ \frac{30\rho}{\rho-1}X^\delta,
+\qquad \delta=\frac{\log\rho}{\log3}.
+$$
+Every infinite survivor is included. This is also an effective finite candidate cover: enumerate prefixes with $j<B$, solve the stated congruences, then check actual branches only as far as the budget. It is an upper bound, not an exact survivor count: for example $v=20$ has two distinct legal first returns in the catalogue, and a projected long-letter congruence does not ensure its exit is legal.
+
+**Incoming returns are unambiguous even when outgoing returns branch.** Let $w$ be the right node at the end of a return. If $w$ is even, only the short word $OE$ can end there, fixing the source $v=(3w+2)/4$ if it is legal. If $w$ is odd, the two long exits give
+$
+27w+c=16(8/9)^k(2v+7),\qquad c\in\{131,135\}.
+$
+Since $2v+7$ is odd, $\nu_2(27w+c)=4+3k$. At most one of the two constants can give divisibility by 16, since their difference is four. That constant and its valuation fix $k$ and then $v$. Some recovered values fail the remaining unit or positivity conditions, but no terminal right node has more than one legal incoming return. In particular the trivial survivor $v=2$ has only itself as an incoming source, and no path from a different root can enter that cycle. Ordinary backward closure is unavailable: 4 reaches 2 under the ordinary shortcut, but has no return in this section (the short residue fails, and its leading $L$ enters $C$ at $x=5$, where neither loop nor exit is legal). Thus the ordinary inverse-tree ancestor growth cannot be used to inflate this sparse set of returning roots without a sector-preserving argument.
+
+**Consequence at a fixed opposite-color root.** On any infinite permitted opposite-color path, the successive right section nodes $v_i$ are distinct. A repetition repeats both nodes $(3v_i-4,v_i)$, so the converging node would lie on the trivial cycle; at $D$ that forces $v_i=2$, making both nodes 2 and their colors equal. Each $v_i$ is itself an infinite survivor because of the remaining suffix. Hence for $V_n=\max_{0\le i<n}v_i$, after the trivial small range,
+$$
+V_n\ge\left(\frac{(\rho-1)n}{30\rho}\right)^{1/\delta}.
+$$
+The exponent is about $1.80$ in the full sector (the stronger two-block exponent applies only to its narrower alphabet). This is a pointwise condition on record heights but is compatible with the known exponential upper bound. To get an exclusion one needs to control which of the overlapping return choices can recur at the same integer, or provide a sharper upper bound on that integer path; sparsity alone does not settle the conjecture. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#odd-budget-cuts-with-unbounded-return-lengths)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)
