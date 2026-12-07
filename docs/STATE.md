@@ -431,3 +431,5 @@ A 3-adic logarithmic bound removes the uncovered middle for varying-start near-r
 Quantitative real and 3-adic logarithmic bounds let the protected incoming even budget grow at order √(log k / log log k) for a fall of length k, while the finite return approaches its varying start at a polynomial rate. [Growing-budget proof](../research/descent-or-merger.md#a-growing-even-budget-with-an-integer-near-return-rate)
 
 Counting only an early inverse prefix at the deeper sites raises the whole-fall obstruction to even budgets of order log k / log log k, without weakening the polynomial near-return rate. [Prefix proof and scope](../research/descent-or-merger.md#counting-long-inverse-paths-by-their-early-prefixes)
+
+Separating the budgets excludes paths with up to (log k)^p incoming evens when their odd inverses occur in at most c log k / log log k runs, for c below 1/p (with the precise interval parameter in the statement). [Two-budget proof](../research/descent-or-merger.md#polylogarithmic-even-budgets-for-visitors-with-limited-odd-runs)
