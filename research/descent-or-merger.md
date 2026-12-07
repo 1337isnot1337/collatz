@@ -4318,7 +4318,7 @@ This reaches the earlier $0.55Q$ cutoff without a short-bridge hypothesis or a p
 
 Use the shortcut map on positive integers, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. For integer fall exponents $1\le u\le K$ use the zero-free shadows $1-2^{-u}$ and inverse letters $F(U)=2U-1$, $G(U)=2U/3$ legal when $3$ divides the numerator. Grade means the number of odd letters $G$. Write $\lambda=\log_2 3$ and $\gamma=\lambda-1$. Fix an integer even cap $E\ge1$, nonnegative integers $a\le H<J<Q$, and $R\ge1$. Consider words stopping in a nonempty odd run at grade $q\in[Q,RQ]$. Use the union of two classes:
 - early: the terminal run has an opening ending in $F$ at grade at most $H$;
-- late: the terminal opening starts after grade $J$, and a distinct earlier run, with an opening ending in $F$ by grade $a$, reaches at least grade $J$.
+- late: the terminal opening has grade $h$ with $J<h<Q$, and a distinct earlier run, with an opening ending in $F$ by grade $a$, reaches at least grade $J$.
 
 The strict-slope intervals for this entire union admit the [span-paid covering](#the-uncovered-gap-after-a-shared-opening-does-not-shrink-with-its-span) with
 $$
