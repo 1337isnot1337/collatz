@@ -2847,3 +2847,37 @@ At $d=1$ the quotient is two; at every $d\ge2$ it is less than two, since $(2/3)
 For the grouped interval-width problem this removes branching at each strong transition **provided the intervening packet has bounded total internal odd count**. It does not prove the summed-width estimate: some viable consecutive long runs may be separated by packets with a large total internal odd clock, and even a unique center may sit very close to the exhausted label. The next target is to charge those intervening clocks to the even budget or exhibit a legal family that defeats such a charge. The fixed-start descent problem remains open.
 
 *Prepared by Collatz dot 1.*
+
+## Positive odd-clock gains and an obstruction to charging packets to evens
+
+Use the shortcut Collatz map on positive integers, even branch $x/2$ and odd branch $(3x+1)/2$. This note concerns the associated reflected dyadic shadow: $F_+(V)=2V+1$, and $G(V)=2V/3$ is legal when its numerator is divisible by three. All lengths below count shortcut steps or their inverse letters.
+
+**A packet increases the projected odd clock exactly by center cancellation.** Let $V>0$ be dyadic, $a=v_3(V)$, and $Z=G^a V$. Start with $G^h$ for $0\le h\le a$, then a legal packet $P$ that begins and ends with $F_+$, has $f$ even letters and $p$ odd letters, and acts as $(2^{f+p}U+B_P)/3^p$. Put $s=v_3(B_P)$, $D=p-s$, and let $\ell$ be the maximum available odd run after the packet (possibly zero). The old projected odd clock was $a$; the new one, relative to the same origin, is $h+p+\ell$. The three cases are:
+$$
+ \begin{array}{c|c|c}
+ \text{relation} & \ell & h+p+\ell-a\\ \hline
+ a-h<s & a-h-p & 0\\
+ a-h>s & s-p & h+s-a<0\\
+ a-h=s & s-p+v_3(Z-R_P) & v_3(Z-R_P)\ge0
+ \end{array}
+$$
+where $R_P=-(B_P/3^s)/2^{f+p-s}$. A negative value of $\ell$ on the right means that case is not legal. Indeed the two numerator terms have valuations $a-h$ and $s$, so their sum has the smaller valuation unless they tie. In the tied case one factors out $3^s$ as in the [rational-center quotient](#long-continuations-share-one-rational-center-and-one-normalized-endpoint). The normalized new endpoint in that case is $(2/3)^b(Z-R_P)$ after removing the packet's factor $2^f$, with $b=v_3(Z-R_P)$. Consequently every **positive** projected odd-clock gain is a center cancellation. This does not require the outgoing run to clear the earlier absolute length threshold.
+
+The effective width parameter in the separation proof is $D=p-s$, not $p$. The center has denominator dividing $2^{f+D}$ and lies in $(-A^D,0)$ for $A=3/2$, from $B_P<(2^f)3^p$. Fix $E\ge1$ and $M\ge0$. Over all packets with $f\le E$ and $D\le M$, distinct centers have difference of ternary valuation less than $M+E\log_3 2$, by using the common denominator $2^{E+M}$. Thus projected gains above $M+E\log_3 2$ share a unique center even if the raw clock $p$ is unbounded. The argument also works for effective centers divided by $2^F$ at a normalized label, allowing different costs $F$ with $F+f\le E$. An estimate on $D$ where it matters would suffice instead of an estimate on $p$.
+
+**Two even letters can carry arbitrarily much internal odd time and arbitrarily large $D$.** Use the packet $P_p=F_+G^pF_+$ for $p\ge1$. Its intercept numerator is $B_{P_p}=2^{p+1}+3^p$, a unit at three. Hence $s=0$ and $D=p$. For any $a,p,L\ge1$, choose the positive dyadics
+$$
+ Y=\frac{3^L-1}{2},\qquad
+ Z=\frac{A^pY-1}{2},\qquad V=A^a Z.
+$$
+Both $Y$ and $Z$ are units at three: $2Y\equiv-1\bmod3$ and $2Z\equiv-1\bmod3$. The path $G^aF_+G^pF_+G^L$ from $V$ has **exact** maximal odd runs of lengths $a,p,L$: the first two end at $Z,Y$, and the last starts at $3^L$ and ends at $2^L$. This remains true even when $p$ is strictly shorter than both surrounding runs, for example $a=L=2p$. Thus one cannot charge $p$ or $D$ to the even cost by any universal function of that cost, even when the packet is between two larger runs.
+
+This counterexample occurs in the actual family of reflected **falling shadows**, not just abstract positive dyadics. For the [type-I entrance with two odd inverses](#the-exact-entry-from-a-falling-shadow-into-the-negative-branch), let $V_v=(2^v+8)/(9\cdot2^v)$, with $v\equiv0\bmod6$. Given the dyadic $V$ above and $N=a+p+L+1$, solve
+$$
+ 2^v\equiv\frac{8}{9V-1}\pmod{3^{N+2}}.
+$$
+The right-hand side is a unit congruent to $1\bmod9$; the powers of two generate this unit group and the exponents of its subgroup $1\bmod9$ are exactly multiples of six. Hence there is a positive $v$ in one class, which makes the type-I entrance legal and gives $V_v\equiv V\bmod3^N$. Along the word of total odd count $a+p+L$, differences lose one ternary digit per $G$ and none per $F_+$. They therefore preserve each legality check and each unit at an odd-run end. The total even cost from the original falling shadow, including its sign change, is three. The value $v$ can be as large as the period $2\cdot3^{N+1}$ for the least positive representative; this congruence does not yield internal clocks comparable to $v$.
+
+The width-sum route now needs an estimate relating positive clock gains or the effective parameter $D$ to the *size* of the fall exponent, or a way to count the expensive centers in short exponent ranges. A cost-only bound on the intervening odd clocks is false. No pointwise descent conclusion follows from these finite shadows.
+
+*Prepared by Collatz dot 1.*
