@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [zero-hit clock extension](../../research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) separates first-hit time transport from positive-path stopping-time and fixed-history results.
+
 The [multi-reference extension](../../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) includes a finite-component bound for deep lifts with bounded-clock bridges.
 
 The [growing-clock comparison](mergers-and-sieves.md#growing-clock-mergers-versus-fixed-history-cells) separates an explicit variable first merger for signed powers from transport of supplied fixed positive valuation words.

@@ -2125,6 +2125,62 @@ Delete for the moment the finitely many exponents $j\le B$. By the bounded-clock
 The two new families alone cannot overlap one another: their precision is more than enough to distinguish the finitely many labels involved, and $227/337$ is not a power of 3. More generally, even adding a separately fixed clock budget of extra bridges cannot connect infinitely many exponents through sufficiently deep lifts from a finite catalog. The depth threshold depends on the bridge budget; this does not cover all less-deep lifts by simultaneously raising that budget. To propagate a certified zero hit, additional bridges across the reference labels (or a proof of the common tails themselves) remain necessary. No inference about universal positive descent follows from these signed examples.
 
 
+## A zero-hit merger chain needs unbounded clock skew
+
+Use the reflected map $D$ on the nonnegative integers: $O(X)=3X/2$ on an even input and $E(X)=(X-1)/2$ on an odd input. For an integer $k\ge0$, let $\tau_k$ be the first clock at zero from $3^k$ if it exists, and write $J_k=e_k-k$, where $e_k$ counts $E$ before that clock. We consider arbitrary finite prefixes, not a fixed depth across exponents.
+
+If $D^i(3^k)=D^j(3^\ell)>0$ and one orbit hits zero, then both do, and
+$$
+\tau_\ell-\tau_k=j-i,\qquad
+J_\ell-J_k=(j-i)-[(\ell+q_j')-(k+q_i)],
+$$
+where $q_i,q_j'$ count $O$ on the two prefixes. Indeed, a positive common endpoint cannot follow a hit at the absorbing zero, so the common remaining first-hit time and its remaining $E$-count cancel in the respective differences. For each $k$ with a first hit, $D(X)+1$ equals $(X+1)/2$ on $E$ and increases on $O$ for $X>0$. Consequently
+$$
+\tau_k\ge e_k\ge\log_2(3^k+1),\qquad J_k\ge\log_2(3^k+1)-k.
+$$
+Thus along any positive-endpoint merger chain from a certified exponent $k_0$ to $k$, the sum of oriented clock differences is exactly $\tau_k-\tau_{k_0}$, at least $\log_2(3^k+1)-\tau_{k_0}$. In particular **all simultaneous positive-endpoint mergers together**, without restrictions on their depths, can propagate a known zero hit only to exponents with the same $\tau$ and hence to a finite set. The same conclusion holds for any class of chains with a common upper bound on accumulated oriented skew. Counting zero itself as a common endpoint instead would just assume the zero hits being sought.
+
+### Two restrictions on attempts to break synchronization
+
+First, suppose at a common later clock the two lifted labels arising from the same reference anchor have the form $3^a x,3^b x$ with $a,b\ge0$, $x>3^B$, $x$ a positive integer, and $B$ a nonnegative integer. Any meeting of these two labels within $B$ further steps on each side must have equal further clocks and matching leading terms and offsets. In fact, use the affine numerator formula from the preceding sections, and multiply both expressions by $2^B$. The difference of their scaled offsets has magnitude less than $3^B$, but it is divisible by $x$, by equality of the endpoints. It must vanish. Equality of leading powers then forces equal clocks by the powers of 2. In the growing-clock construction $x=3^{c+r}(3^k-a_0)/2^{L+r}$ with positive odd quotient and $c\ge0$, so no unequal-clock bridge, or simultaneous rank-changing bridge, can be obtained by choosing a uniformly bounded suffix after the exit as $r$ grows. For the latter assertion, the two leading terms already at the exit are pure powers of 3 times the common scalar $(3^k-a_0)/2^{L+r}$; the separately matching local slopes force the full leading powers to match, and the rank formula applies. Allowing a different short suffix at each lift does not change the bound.
+
+Second, an arbitrary rank-changing simultaneous meeting at clock $i>0$ has a necessary low-height visit on the path with the larger full leading power. For a positive prefix $X_t=D^t(3^k)$, write
+$$
+X_i=\frac{3^{k+q_i}}{2^i}\exp(-U_i),\qquad
+U_i=\sum_{t<i:\ E}-\log(1-1/X_t).
+$$
+All $E$ inputs before a positive endpoint are at least 3. Let $g$ be the absolute difference of the two leading exponents at a simultaneous meeting. For different ranks $g=|J_\ell-J_k|\ge1$. Equality of endpoints forces $U_{\rm larger}-U_{\rm smaller}=g\log3$. With $s$ $E$ letters on the larger-leading side, the bound $-\log(1-1/X)\le1/(X-1)$ yields at least one $E$ input at most $1+s/(g\log3)$. There is also an $O$ input bound on that same side. Namely
+$$
+X_i+1=\frac{(3^k+1)3^{q_i}}{2^i}\exp(-V_i),\qquad
+V_i=\sum_{t<i:\ O}-\log\!\left(1-\frac{1}{3(X_t+1)}\right).
+$$
+Here the $E$ step exactly halves $X+1$, and the displayed correction is the exact factor on $O$. Equality gives $V_{\rm larger}-V_{\rm smaller}\ge g\log3-\log(1+3^{-\min(k,\ell)})>0$, since the ratio of the two extra factors $1+3^{-k}$ costs at most $1+3^{-\min(k,\ell)}$. Each summand is at most $1/(3X_t+2)$. With $q$ $O$ letters on that side at least one such input is at most
+$$
+\frac{q}{3[g\log3-\log(1+3^{-\min(k,\ell)})]}-\frac23.
+$$
+These are necessary conditions, not an assertion that any zero-hitting powers have a simultaneous meeting at different ranks.
+
+### Unequal clocks do give genuine rank changes
+
+The positive label 3 occurs at clock 17 from $3^6$ and at clock zero from $3^1$. Their first-zero clocks are 19 and 2, and ranks 7 and 1. Another bridge takes $3^{38}$ to $3^7=2187$ at clock 252 with 124 $E$ letters; from there the first-zero clock is another 19 and the remaining $E$-count is 14, giving rank 100 for exponent 38. These are direct finite identities. A replay, with no inference about other seeds or times, is:
+ 
+~~~
+python3 - <<'PY'
+for k, target, cap in ((6,3,19),(1,3,2),(38,2187,271),(7,2187,19)):
+    x, e = 3**k, 0
+    for t in range(cap+1):
+        if x==target or x==0:
+            print(k,t,x,e,e-k)
+        if x==0: break
+        p=x%2
+        e+=p
+        x=(x-1)//2 if p else 3*x//2
+PY
+~~~
+ 
+The next unresolved step for this auxiliary route is to construct positive-endpoint bridges with accumulated clock skew growing at least linearly in the new exponent from a certified zero seed, or to certify infinitely many tails by a different argument. Neither the finite unequal-clock examples nor the unbounded simultaneous construction supplies it. This leaves the positive first-descent gap unchanged.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

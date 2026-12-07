@@ -470,3 +470,5 @@ Santiago Armstrong's reviewed notebook result [R81, pinned main](https://github.
 
 
 The [six- and eight-power extension](../../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) allows multiple reference paths and proves a finite-component restriction even when separately bounded-clock mergers are added between sufficiently deep lifts. This uses the invariance of the seed-to-reference ratio, not R81's positivity and smaller-origin test, nor the low-landing counts of PR 200.
+
+The [signed zero-clock comparison](../../research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) uses cancellation of the common remaining first-hit time, not the ordinary positive-path coefficient stopping time or the smaller-origin test in Armstrong's pinned R81. Its normalized correction uses an exact multiplicative product for signed seeds; the resulting low-height requirement concerns rank-changing simultaneous meetings, not asymptotic density.

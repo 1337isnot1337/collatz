@@ -514,3 +514,5 @@ The [power-seed synchronization obstruction](research/descent-or-merger.md#bound
 In the signed auxiliary map, an explicit construction produces power seeds that first merge after an arbitrarily long wait, but does not certify their common tail. [Growing-clock merger](research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 [Six- and eight-seed constructions](research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) extend the signed example, but deep lifts and bounded-clock bridges still give only finite components for each finite reference catalog.
+
+[Signed zero-hit clock skew](research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) explains why simultaneous mergers alone cannot propagate a known zero hit to infinitely many powers.
