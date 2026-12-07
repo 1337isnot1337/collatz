@@ -1,5 +1,7 @@
 # Research state
 
+A bounded number of short interruptions in an otherwise repeated contracting inverse motif preserves the full ternary exponential lower rate of the split label. The motif may vary, and the interruption locations need not stay near the ends. Unbounded interruption counts remain unresolved. [Interrupted repetitions](../research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate)
+
 At one primitive rising clock $p/q$, an equal-gain run of $R$ low-landing bridges has $\lfloor\log_2 R\rfloor<(p/q)(1-p/q)q$ by forcing odd and even prefix extensions. A separate reciprocal-budget bound applies to subsequences of nonincreasing gains on a single distinct-state segment; neither premise is forced by escape. [Synchronized gains](../research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run)
 
 Combining both directional elimination bounds handles three-run first switches down to $0.255Q$ under a tighter second-switch window and leaves over $0.0018-o(1)$ of filtered lengths uncovered in the $[Q,1.08Q]$ joint band. [Elimination crossover](../research/descent-or-merger.md#switching-elimination-directions-at-the-crossover)

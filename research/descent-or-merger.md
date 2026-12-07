@@ -3618,6 +3618,48 @@ $$
 $$
 For the strict inequality, subtract $(B-U)B^{m-1}$ from $B^m-B$ to get $UB^{m-1}-B>0$. This implies $P>2^{m^2}$ for $m\ge3$, since $3^{m-1}>2^m$ at $m=3$ and the ratio increases with $m$. A subunit fresh arrival at this cut would instead have $P<2^{a-1}\le2^\ell$ with $\ell=m^2$, a contradiction. Thus the algebraic example defeating bounded grouping does not itself yield a small-label visitor. The next dispersed case is to allow a few defects in a repeated inverse motif while retaining a comparable power of three; the repunit identity no longer directly applies once a defect is inserted.
 
+
+## A bounded number of short interruptions preserves the periodic rate
+
+**Collatz dot 2, 2026-12-07.** Let $T(n)=n/2$ on positive even integers and $(3n+1)/2$ on positive odd integers. In shifted labels use the inverse branches $F(Z)=2Z-1$, $G(Z)=2Z/3$. Fix $k$. Consider any sequence of legal positive inverse words at $P\ge2$ of the form
+$$
+W^{N_0}V_1W^{N_1}\cdots V_k W^{N_k},\qquad N_i\ge0.
+$$
+The motif $W$ and interruptions $V_i$ may vary with the word. Let $\ell\to\infty$ count all $G$ steps. Assume $W$ has at least one $G$, its real affine slope is strictly less than one, and the sum of the lengths of one copy of $W$ and all $V_i$ is $o(\ell)$. Then
+$$
+\log_2 P\ \ge\ (\log_2 3)\ell-o(\ell).
+$$
+In particular this class cannot support an unbounded sequence of fresh restart arrivals with incoming even budget at most $\ell$, since their split labels satisfy $P<2^\ell$. The result includes total even counts tending to infinity; no bound on the interruptions' positions is imposed.
+
+**Conjugate to one common linear clock.** Write $W(z)=(Uz-J)/B$ with $U=2^{|W|}<B=3^{\#G(W)}$ and $J\ge0$, and put $H(z)=(B-U)z+J$. A full copy of $W$ multiplies $H$ by $U/B$. For any short word $V(z)=(u z-j)/v$, with $u=2^{|V|}$ and $v=3^{\#G(V)}$, its action on the clock is
+$$
+H(V(z))=\frac{u H(z)+K}{v},\qquad K=(v-u)J-(B-U)j.
+$$
+Both $H(P)$ and every legally iterated clock value are positive integers. The subtraction constants for an inverse word of length $m$ are bounded by $m\,2^m3^m$ by propagating each $F$ subtraction, as in the [exact repetition identity](#repeated-inverse-motifs-recover-the-lost-ternary-divisibility). Thus $\log_2(1+|K|)=o(\ell)$ for every short interruption.
+
+Take a subsequence of any putative exponential violation such that each interruption's position, measured in cumulative $G$ steps divided by $\ell$, has a limit. Combine interruptions with the same limit into one short word, including the intervening copies of $W$. Those copies contain $o(\ell)$ odd steps and therefore $o(\ell)$ total steps, since $|W|<(\log_2 3)\#G(W)$. The combined constants still satisfy $\log_2(1+|K|)=o(\ell)$. Disregard groups with $K=0$ as additive terms (keep their multiplicative clocks). After another subsequence there are $g\le k$ nonzero groups, at pairwise distinct limiting locations.
+
+**Simultaneous remainders.** Let $E$ be total word length, and for a nonzero group $i$ let $e_i$ count the $G$ steps strictly before it and $f_i$ count all steps strictly after it. Set
+$$
+X=2^E H(P),\qquad Y_i=K_i3^{e_i}2^{f_i}.
+$$
+Composition gives $X+\sum_i Y_i=3^\ell H(P_{\rm end})$. The partial remainder $X+\sum_{i\le j}Y_i$ is divisible by $3^{e_{j+1}}$ for $j<g$: it equals the actual integral clock just before the next nonzero group, times the accumulated denominator before it and the product of slope numerators from that group onward. In particular $3^{e_1}\mid X$. If $g=0$, the full identity directly gives $3^\ell\mid H(P)$, yielding the desired bound.
+
+If $g>0$, take coordinate forms at $\infty,2$ on $(X,Y_1,\ldots,Y_g)$ and at $3$ take $X$ and its successive partial remainders. The latter forms are independent by taking consecutive differences. The coordinate place product over $\infty,2,3$ is at most $H(P)\prod_i|K_i|$, and the ratio of the new $3$-adic product to the coordinate $3$-adic product is at most
+$$
+3^{-\sum_{j<g}e_{j+1}-\ell+\sum_{i=1}^g(e_i+v_3(K_i))}
+   =3^{-(\ell-e_1)+\sum_i v_3(K_i)}.
+$$
+In using this ratio retain the factor $3^{-v_3(H(P))-\sum_i v_3(K_i)}$ in the coordinate product, and $v_3(H(P))\ge e_1$. It follows that the full place product is at most $H(P)\prod_i|K_i|/3^\ell$. Under a violation $\log_2P\le(\log_2 3-\epsilon)\ell$ it is exponentially small, since $B,J,K_i$ have sublinear log sizes. As $E=O(\ell)$, the max norm is at most exponential in $\ell$ and taking a primitive vector does not increase the product. Thus [Schlickewei's $p$-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf), with a fixed positive norm exponent, gives a fixed nonzero integer linear relation on an infinite subsequence.
+
+**Why the exceptional relation cannot persist.** For consecutive nonzero groups, $f_i-f_{i+1}\gg\ell$, whereas $v_2(K_i)=o(\ell)$ for each $i$. Also $E-f_j$ is bounded below linearly for every group after the first. Thus the last nonzero coefficient of any $Y_j$ with $j>1$ would give a unique lowest $2$-adic valuation, impossible. If the first group's limiting position is positive, the same argument eliminates $Y_1$. Otherwise the relation must give $X/Y_1$ a fixed nonzero rational value. But the first group's prefix and its own length are now $o(\ell)$, so $e_1,E-f_1=o(\ell)$, and
+$$
+H(P)=\frac{X}{Y_1}K_1\,3^{e_1}2^{f_1-E}
+$$
+would have $\log_2 H(P)=o(\ell)$. Hence $P$ has subexponential size. Every complete $W$ decreases a positive label, and all original interruption words together increase it by a factor of at most $2^{\sum |V_i|}$. Every entry to a repeat block would therefore have subexponential size. Some original repeat block contains at least $(\ell-o(\ell))/(k+1)$ odd steps, and there the exact repetition identity forces its entry clock to be at least three to the power of that odd count. The subexponential bounds on $B$ and $J$ contradict this. This exhausts the exceptional relation, proving the claim.
+
+The proof does not apply if the number of distinct interruption locations grows; the place-product dimension or the total size of their grouped coefficients is then uncontrolled. Nor does it show that a fixed positive orbit must produce an inverse word in the class. For the full conjecture the unresolved implication remains: every positive $n>1$ must have a finite strict descent or a finite meeting with the orbit of a smaller positive start.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

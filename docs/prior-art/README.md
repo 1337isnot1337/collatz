@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [interrupted-pattern comparison](mergers-and-sieves.md#short-interruptions-of-a-repeated-inverse-motif) distinguishes exact forward repetitions from reverse words with short perturbations.
+
 The [synchronized progression comparison](exceptional-paths.md#progressions-of-synchronized-low-landings) distinguishes equal-time landing gains from low doubling of full orbit segments.
 
 The [repeated-motif comparison](mergers-and-sieves.md#affine-fixed-points-of-repeated-inverse-motifs) separates long finite repetition from cycle closure.
