@@ -312,3 +312,5 @@ The [height confinement comparison](exceptional-paths.md#consecutive-height-conf
 The [joint-statistics comparison](exceptional-paths.md#joint-mantissa-and-congruence-statistics-of-one-orbit) distinguishes most-start mantissa theorems and genuinely random affine walks from the fixed-window Cesàro transfer for a single conditional escape.
 
 The [growing modulus comparison](exceptional-paths.md#growing-modulus-and-a-correlated-starting-residue) distinguishes fixed-weight random-word mixing from the relative-entropy transfer to one deterministic height-constrained orbit.
+
+The [temporal height comparison](exceptional-paths.md#from-uniform-spatial-sparsity-to-a-further-temporal-height-cost) records the compression input and why a further height gain for a chronological segment does not improve the general spatial compression bound.

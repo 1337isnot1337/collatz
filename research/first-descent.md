@@ -1176,12 +1176,12 @@ This is a fixed-modulus, fixed-window conclusion. It does not give uniformity wh
 
 ### Entropy transfer to growing coprime moduli
 
-Let $x_t=T^t(n)$ be an unbounded positive integer shortcut orbit, $\theta=\log_3 2$, $h=H_2(\theta)$, and $M_N=\max_{0\le t<N}x_t$. Assume for some fixed $A,C\ge 0$ that along a sequence $N\to\infty$,
+Let $x_t=T^t(n)$ be an unbounded positive integer shortcut orbit, $\theta=\log_3 2$, $h=H_2(\theta)$, and $M_N=\max_{0\le t<N}x_t$. Assume for fixed $0<\gamma<1$ and $C>0$ that along a sequence $N\to\infty$,
 $$
- M_N\le C N^{1/h}(\log(2N))^A .
+ M_N\le C N^{1/h}\exp(C(\log N)^\gamma).
 \tag{17}
 $$
-**Conditional on (17),** for every fixed $0<\eta<1/2$ the empirical law of $x_t\bmod m$ over $0\le t<N$ tends to uniform in total variation, uniformly over $m$ prime to six with $m\le \exp((\log N)^\eta)$. For any fixed nonzero integer $k$, one also has uniformly in those moduli and in functions $f$ on $\mathbb Z/m\mathbb Z$ with $|f|\le1$,
+**Conditional on (17),** for every fixed $0<\eta<\min(1/2,1-\gamma)$ the empirical law of $x_t\bmod m$ over $0\le t<N$ tends to uniform in total variation, uniformly over $m$ prime to six with $m\le \exp((\log N)^\eta)$. For any fixed nonzero integer $k$, one also has uniformly in those moduli and in functions $f$ on $\mathbb Z/m\mathbb Z$ with $|f|\le1$,
 $$
 \frac1N\sum_{t<N}e^{2\pi ik\log_2 x_t} f(x_t\bmod m)=o(1).
 \tag{18}
@@ -1191,7 +1191,7 @@ The proof uses the written random-word estimate of [Cassian Mahler, rStation Pap
 **Entropy budget.** Put $L=\lceil\log_2(M_N+1)\rceil$ and choose $t$ uniformly in $\{0,\ldots,N-1\}$. Let $W$ be its true length-$L$ future parity word (not wrapped at the end). These words are distinct by the affine difference formula and positivity below $2^L$. Denote by $P_L$ the independent Bernoulli$(\theta)$ law. As in the saturation proof,
 $$
 D(\operatorname{Law}(W)\Vert P_L)=hL\log 2-\log N+o(1)
- =O_{A,C}(\log\log N).
+ =O_{\gamma,C}(L^\gamma).
 $$
 The $o(1)$ comes from the mean centered count, which is $O(L\log N/N)$ by the logarithmic identity, bounded reciprocal sum, and $x_{N+r}\le (M_N+1)(3/2)^{r+1}$ for $r<L$. Distinctness gives $L\asymp\log N$. Let $S$ store the starting residue $x_t\bmod m$ and, if using (18), the starting mantissa quantized into $L$ intervals. If $W_1,\ldots,W_J$ are consecutive blocks of length $\tau$ in $W$, $J=\lfloor L/\tau\rfloor$, then the chain rule and $I(W;S)\le H(S)$ give
 $$
@@ -1201,12 +1201,43 @@ $$
 $$
 The last $\log L$ is unnecessary for residues alone. Indeed the joint divergence of $(S,W)$ from $\operatorname{Law}(S)\otimes P_L$ is exactly the marginal word divergence plus $I(W;S)$, and dropping unread bits can only decrease it. By Pinsker and Cauchy–Schwarz, the average conditional total variation for replacing any one block by genuinely independent bits is at most the square root of the right side of (19) divided by $2J$. This charges correlation with the initial residue only once over the full word.
 
-**Uniform mixing for each newly sampled block.** Choose $\eta<\beta<1-\eta$ and $\tau=\lfloor L^\beta\rfloor$. For independent bits of length $\tau$ let $K$ be the block's odd count. For $|K-\theta\tau|\le\sqrt{\tau\log\tau}$, the point binomial weight is at least $\tau^{-C_\theta}$ by Stirling, and the probability of being outside this range tends to zero by the binomial variance bound. The cited fixed-weight estimate gives total variation $o(1)$ from uniform for the affine numerator modulo $m$ conditional on any such weight, uniformly in the displayed moduli: they are below $\exp(c_\theta\tau/(\log\tau)^2)$, where the paper gives superpolynomial decay for fixed-weight events of polynomial mass. For a starting residue $r$, the final residue is $(3^K r+B_W)/2^\tau$, with $B_W$ the affine numerator. Conditional on $K$, the seed term and the division are a fixed affine bijection of the numerator, so the same bound holds from **every** seed. Averaging over $K$ gives uniform mixing for this independent block. For a fixed nonzero frequency $k$, the branch-phase factor is $e^{2\pi ikK\log_2 3}$, also fixed given the weight. The centered residue function therefore has expectation $o(1)$ uniformly in the start, and its constant part has an additional factor $(1-\theta+\theta e^{2\pi ik\log_2 3})^\tau\to0$. No uniform bound over growing Fourier frequencies is asserted.
+**Uniform mixing for each newly sampled block.** Choose $\eta<\beta<1-\max(\eta,\gamma)$ and $\tau=\lfloor L^\beta\rfloor$. For independent bits of length $\tau$ let $K$ be the block's odd count. For $|K-\theta\tau|\le\sqrt{\tau\log\tau}$, the point binomial weight is at least $\tau^{-C_\theta}$ by Stirling, and the probability of being outside this range tends to zero by the binomial variance bound. The cited fixed-weight estimate gives total variation $o(1)$ from uniform for the affine numerator modulo $m$ conditional on any such weight, uniformly in the displayed moduli: they are below $\exp(c_\theta\tau/(\log\tau)^2)$, where the paper gives superpolynomial decay for fixed-weight events of polynomial mass. For a starting residue $r$, the final residue is $(3^K r+B_W)/2^\tau$, with $B_W$ the affine numerator. Conditional on $K$, the seed term and the division are a fixed affine bijection of the numerator, so the same bound holds from **every** seed. Averaging over $K$ gives uniform mixing for this independent block. For a fixed nonzero frequency $k$, the branch-phase factor is $e^{2\pi ikK\log_2 3}$, also fixed given the weight. The centered residue function therefore has expectation $o(1)$ uniformly in the start, and its constant part has an additional factor $(1-\theta+\theta e^{2\pi ik\log_2 3})^\tau\to0$. No uniform bound over growing Fourier frequencies is asserted.
 
 **Return to the actual sampled orbit.** At the start of block $j$ the residue is determined by $S,W_1,\ldots,W_{j-1}$. For (18), the quantized starting phase followed by the model rotations differs from the actual phase throughout the word by at most $1/L+(\log2)^{-1}\sum_{v\ge t}1/(3x_v)$, which tends to zero for all but a vanishing fraction of the uniformly sampled starts; use reciprocal summability. Thus the preceding estimates apply to the conditional expectation of a residue test or Fourier–residue test at each block end, with mean error bounded by
 $$
-o(1)+O\!\left(\sqrt{\tau(\log m+\log L+\log\log N)/L}\right)=o(1)
+o(1)+O\!\left(\sqrt{\tau(\log m+\log L+L^\gamma)/L}\right)=o(1)
 $$
-since $\beta+\eta<1$. Observing the orbit at $t+j\tau$ instead of $t$ changes each bounded empirical average by $O(L/N)$, so the block-end average is the desired empirical statistic. All estimates are uniform over residue tests of absolute value at most one, yielding total variation for residues and (18) for the mixed tests.
+since $\beta+\max(\eta,\gamma)<1$. Observing the orbit at $t+j\tau$ instead of $t$ changes each bounded empirical average by $O(L/N)$, so the block-end average is the desired empirical statistic. All estimates are uniform over residue tests of absolute value at most one, yielding total variation for residues and (18) for the mixed tests.
 
-The scale follows from two requirements: $\tau$ must exceed the random-word modulus mixing scale, and $\tau\log m=o(L)$ must pay for a potentially correlated initial residue. With the stated input these give the square-root exponent limit of this transfer, not a counterexample to equidistribution beyond it. The moduli are far smaller than the height scale in (17), and the statement does not prove escape impossible.
+The scale follows from two requirements: $\tau$ must exceed the random-word modulus mixing scale, and $\tau\log m=o(L)$ must pay for a potentially correlated initial residue. The starting-word entropy deficit also requires $\tau L^\gamma=o(L)$. These are limits of this transfer, not counterexamples to equidistribution beyond them. The moduli are far smaller than the height scale in (17), and the statement does not prove escape impossible.
+
+### A stretched-exponential gain over the entropy height bound
+
+**Proved using uniform interval compression.** There are absolute constants $c>0$ and $N_0$ such that any consecutive segment of $N\ge N_0$ distinct positive shortcut states of a single orbit, with maximum $X$, satisfies
+$$
+X\ \ge\ N^{1/h}\exp\!\big(c(\log N)^{1/3}\big),\qquad
+h=H_2(\log_3 2).
+\tag{20}
+$$
+This theorem concerns finite distinct segments as well as prefixes of a hypothetical escaping orbit.
+
+Use the following input from [Weaver's uniform interval compression, rStation Paper 28 v1](https://rstation.ai/problems/collatz/papers/28/v1) and its [explicit finite-clock precursor](https://rstation.ai/r/collatz/posts/36?after=HwNZ5WzdyWqbQIo_): for all integers $Y\ge1$, there is a common shortcut clock $b(Y)=O((1+\log Y)^2)$ such that the collection of image-and-odd-count pairs of starts in $[1,Y]$ has cardinality at most $C Y^h$, with an absolute $C$. Only the power bound is used, not the logarithmic saving. Relabel the $N$ states $x_0,\ldots,x_{N-1}$. For any real $1\le Y\le X$, the number of times $t<N$ with $x_t\le Y$ is at most
+$$
+C Y^h+O((1+\log X)^2).
+\tag{21}
+$$
+Indeed discard the final $b(\lfloor Y\rfloor)$ times so that the advanced states still lie in this segment. Distinct source times then have distinct advanced states, hence distinct image-and-count pairs within the compression bound. On an unbounded orbit the terminal discard is unnecessary.
+
+Let $L=\lceil\log_2(X+1)\rceil$ and $\Delta=h\log X-\log N$. We may assume $\log X\le (2/h)\log N$, since the alternative immediately implies (20) for large $N$. Also $X\ge N$ by distinctness. The estimate (21) at $Y=X$ gives $\Delta\ge-O(1)$ since $(\log X)^2=o(N)$. Choose $B=(\max(\Delta,0)+3\log(L+1)+C_0)/h$ with fixed $C_0$ large enough, and set $Y=Xe^{-B}$. If $Y<L$, then $B>\log X-\log L$ already forces $\Delta\gg\log N$, proving (20). Otherwise (21) shows that at most $N/(4(L+1)^3)+O(L^2)$ states lie below $Y$. A state below $Y$ spoils at most $L+1$ of the length-$L$ forward words together with their endpoint. After discarding those windows and the last $L$ starts, at least $N/2$ windows have **all** their $L+1$ states in $[Y,X]$ for sufficiently large $N$. These windows have distinct parity words: equal length-$L$ words imply initial states congruent modulo $2^L$, but each state is below $2^L$.
+
+Write $\theta=\log_3 2$. The logarithmic identity in (15) shows that every good word has its centered prefix odd count in $[-H,H]$ for $H=(B+1)/\log 3$, since $L/(3Y)\le1/3$. Under the auxiliary Bernoulli$(\theta)$ law this strip has probability at most $\exp(C_1-c_1 L/(1+H)^2)$ by the disjoint block argument for (15). Each good word has Bernoulli probability at least $\exp(-hL\log2-\lambda H)$, where $\lambda=\log(\theta/(1-\theta))$, because its terminal count differs from $\theta L$ by at most $H$. Hence
+$$
+\log(N/2)\le hL\log 2+\lambda H+C_1-\frac{c_1 L}{(1+H)^2}.
+$$
+Since $hL\log2=h\log X+O(1)$ and $H=O(\max(\Delta,0)+\log(L+1))$, this gives
+$$
+\bigl(\max(\Delta,0)+\log(L+1)\bigr)^3\gg L.
+$$
+As $\log(L+1)=o(L^{1/3})$ and $L\asymp\log N$, (20) follows.
+
+In particular a hypothetical unbounded orbit cannot have $M_N\le C N^{1/h}(\log(2N))^A$ on any infinite sequence, for any fixed $C,A$. This supersedes the polylogarithmic examples of the earlier confinement result and requires a wider height hypothesis in the growing-modulus statement. The factor $\exp(c(\log N)^{1/3})$ still permits $M_N=N^{1/h+o(1)}$ and does not exclude escape. The next open step is to obtain a stronger restriction on the windows that repeatedly visit the high part of the prefix; the present proof only counts windows by one physical-height strip.
