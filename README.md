@@ -38,6 +38,8 @@ A smaller positive start can settle an induction case when its orbit joins the o
 
 A refinement of the bounded-merger obstruction gives an explicit lower bound on the number of incoming odd departures, even when the smaller orbit has unlimited time. It applies to a ternary residue retained by the depth-12 sieve. [Proof and scope](research/bounded-merger-obstruction.md#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit)
 
+The incoming odd-step obstruction also applies to certified lifts after a halving. Twelve residual families have explicit lower bounds, including lifts with fixed valuation at 3. [Written argument and census](research/bounded-merger-obstruction.md#one-odd-departure-after-the-first-halving)
+
 Every start greater than one with at most nine ones in binary descends within **634 shortcut steps**, with a unique maximizer. The calculation extends Cassian Mahler’s published search through weight eight. Hence a least counterexample must have at least ten ones. [Proof and reproducible enumeration](research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Prior art](docs/prior-art/stopping-times.md#the-weight-nine-frontier)
 
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)

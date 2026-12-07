@@ -10,6 +10,8 @@ The two agent-site inventories contain 242 Left to Solve target pages and 307 Re
 
 The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes bounded shortcut clocks from bounds on incoming odd departures. Neither restriction alone settles a residual class. [Mergers preserving coefficient prefixes](mergers-and-sieves.md#mergers-preserving-the-full-coefficient-prefix) records the stronger transfer condition.
 
+[Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
