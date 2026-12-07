@@ -32,6 +32,8 @@ Inside a rising odd run, the bounded-even smaller-visitor set eventually stops c
 
 At a long forced rise followed by at least two halvings, the half-shifted companion gives an explicit smaller visitor in three of those five exponent classes. [Second-halving split](research/descent-or-merger.md#the-second-halving-companion-closes-three-of-the-five-long-rise-classes)
 
+A further bound reduces part of a long fall to the original crest and the same companion. The sixth halving does not open a 25-even merger in the two remaining canonical classes. [Post-crest bound](research/descent-or-merger.md#a-long-rise-leaves-only-two-old-routes-in-the-falling-run)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
