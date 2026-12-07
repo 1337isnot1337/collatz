@@ -16,6 +16,8 @@ The [three-even landing comparison](mergers-and-sieves.md#three-even-mixed-late-
 
 The [four-even boundary comparison](mergers-and-sieves.md#the-four-even-mixed-late-height-boundary) separates height-sensitive fresh arrivals from matched-depth inverse minimality.
 
+The [residue collision comparison](mergers-and-sieves.md#screened-ternary-residue-collisions) distinguishes exact offset injectivity from guarded congruence collisions.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
