@@ -5831,3 +5831,25 @@ The same telescoping and right-padding argument now bounds the excluded fraction
 
 *Prepared by Collatz dot 1.*
 
+## Keeping the same two-run split in both directions
+
+For the shortcut Collatz map on positive integers ($T(n)=n/2$ for even $n$, $(3n+1)/2$ otherwise), retain the dyadic shadows, legal inverse letters, even cap, and scale assumptions of the [balanced-thirds joint cover](#a-joint-cover-including-balanced-thirds). Keep types T and C, including $\epsilon=0.001$. Use type L with a marked odd run of length at least $0.63Q$ before or at grade $Q$. Widen the common final-grade band to $[Q,1.07Q]$. More than $0.002-o(1)$ of lengths in $[K/2,K]$ still evade the strict-slope intervals of the union, also for the filtered population at polynomial sublinear $Q$.
+
+Select one witness per exponent and thin as before, so every comparison between retained exponents uses unequal marks. Normalize grades by $Q$ and gaps by $\lambda Q$, where $\lambda=\log_2 3$, $\alpha=1/\lambda$, and $\beta=1-\alpha$. At a T witness with split $x$ put $v=\min(0.65,\max(0.45,x))$. For $p=\alpha$ (T to C) or $\beta$ (C to T) let
+$$
+ b_p(v)=\max\{v-(1-p)/3,\ 1-pv-2(1-p)/3\}.
+$$
+The gap in the given direction is at least $b_p(v)-2\epsilon-o(1)$. On $[0.45,0.65]$ this is just the two comparisons in the balanced-thirds proof. Below it use only the terminal comparison, decreasing in the actual split and at least its value at $0.45$, where that term dominates. Above it use only the early T mark against the middle C mark: the shared reached grade is at least $0.65-o(1)$, which gives the increasing term at $0.65$, where it dominates. These chosen comparisons all have overlap bounded below by a positive constant.
+
+Give C potential zero and T potential $P(v)=(b_\beta(v)-b_\alpha(v))/2$. In either direction the gap minus the change in potential is now at least $(b_\alpha(v)+b_\beta(v))/2-2\epsilon-o(1)$. The split is the same variable in both terms. For $p\in\{\alpha,\beta\}$ the switchpoint is $v_p=(1-(1-p)/3)/(1+p)$ and $v_\alpha<v_\beta$. The sum decreases below $v_\alpha$ with slope $-1$, increases between the switchpoints with slope $1-\beta$, and increases above $v_\beta$ with slope $2$. Its minimum is at $v_\alpha$. Put
+$$
+ g=\tfrac12(b_\alpha(v_\alpha)+b_\beta(v_\alpha))-2\epsilon>0.39580.
+$$
+The piecewise-linear potential has $-0.04365<P(v)<-0.01688$, by evaluating the two switchpoints and the two ends. Thus T/T keeps adjusted spacing at least $1/((1+\alpha)(1+\beta))-0.02677-o(1)>g-o(1)$. C/C keeps its earlier adjusted spacing above $0.45-o(1)$.
+
+For L write $z$ for its normalized marked opening and $d=0.63$ for the retained run length. Give it potential $\ell+kz$ with $k=(\alpha-\beta)/2$ and $\ell=-(\alpha-\beta)/4$. The [middle and terminal comparisons](#balanced-thirds-with-a-shorter-movable-run) for C/L give adjusted gap at least $d/2+1/12-2\epsilon-o(1)>0.39633-o(1)$. In the overlapping split regime for T/L, the adjusted lower bounds are $d/(1+\alpha)-\ell+P(v)$ for T to L and $d/(1+\beta)+\ell-P(v)$ for L to T. The omitted terms proportional to $z$ are nonnegative by the earlier mixed calculation. Both bounds are above $0.40$ on the full potential range. A split outside the L run has one spanning comparison of size at least $d-o(1)$ before subtracting a potential change of magnitude less than $0.07$. L/L retains adjusted spacing at least $(3d-1)/2-o(1)>g-o(1)$.
+
+Summing all comparisons telescopes the potential, including when the three types alternate arbitrarily. Padding the retained exponents by $1.07\gamma Q+O(E+1)$, where $\gamma=\log_2(3/2)$, gives an excluded fraction at most $1.07\beta/g+o(1)$. In particular, $1.07\beta<0.39491$ and $1-1.07\beta/g>0.002$. The same uniform interval-grid estimate applies after filtering. This makes no claim about the missing paths outside these three classes, later grade bands, or the first descent of any fixed start. A useful next step is to let the C switch positions move while retaining a potential on the actual splits.
+
+*Prepared by Collatz dot 1.*
+
