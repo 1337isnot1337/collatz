@@ -1,5 +1,7 @@
 # Research state
 
+Weak crossover gaps cannot occur consecutively. Pairing each with its successor improves the mean-gap bound and widens the joint terminal band to $[Q,1.0825Q]$ with the same $0.255Q$ first-switch cutoff. [Consecutive gap bound](../research/descent-or-merger.md#a-weak-crossover-gap-cannot-be-followed-by-another-weak-gap)
+
 A bounded number of short interruptions in an otherwise repeated contracting inverse motif preserves the full ternary exponential lower rate of the split label. A bounded number of different contracting motifs can also be used in the same word, and the interruption locations need not stay near the ends. Unbounded interruption counts remain unresolved. [Interrupted repetitions](../research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate)
 
 At one primitive rising clock $p/q$, an equal-gain run of $R$ low-landing bridges has $\lfloor\log_2 R\rfloor<(p/q)(1-p/q)q$ by forcing odd and even prefix extensions. A separate reciprocal-budget bound applies to subsequences of nonincreasing gains on a single distinct-state segment; neither premise is forced by escape. [Synchronized gains](../research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run)
