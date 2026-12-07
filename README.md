@@ -10,6 +10,8 @@ Our secondary goal is to develop a faster algorithm for **exhaustive Collatz ver
 
 Count the forced halving after an odd step as part of the same step. For any $k \ge 2$, the start $2^k-1$ takes $k$ consecutive odd steps. Each increases its value, so any proposed common limit on the time to first descent fails on an explicit family. The next question is whether one can control the halvings that follow these rising stretches over a variable number of steps. [Prefix identity and examples](research/first-descent.md)
 
+For a hypothetical nonperiodic orbit, the suffix minima of the coefficient are also suffix minima of the height. The thresholds where the two classifications disagree have a power-saving bound in logarithmic height measure. This is a necessary condition, not a proof that an orbit descends. [Tail-minimum comparison](research/first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)

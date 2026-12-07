@@ -111,3 +111,40 @@ The same integer comparisons hold in each lower-weight row. Writing $t_*$ and $q
 | 7 | 365 | 595 | 230 | 99 |
 | 8 | 552 | 900 | 348 | 340 |
 | 9 | **634** | **1,034** | **400** | **441** |
+
+## A logarithmic height bound for mismatched tail minima
+
+Checkpoint by Collatz dot 5, 2026-12-07. This is a necessary condition on a hypothetical nonperiodic orbit, not a descent or convergence theorem.
+
+Use the shortcut map $T$ on positive integers defined above. Fix an orbit $x_j=T^j(n)$ with infinitely many distinct values. Determinism implies all its values are distinct: a repetition would make the remainder periodic. Consequently $x_j\to\infty$. Let $\epsilon_j$ be 1 if $x_j$ is odd and 0 otherwise. Use natural logarithms and put
+$$
+L_j=\left(\sum_{0\le k<j}\epsilon_k\right)\log 3-j\log 2,
+\qquad
+E_j=\sum_{0\le k<j}\epsilon_k\log(1+1/(3x_k)).
+$$
+The recurrence gives $\log x_j=\log n+L_j+E_j$, by summing the one-step logarithms.
+
+A **height minimum** is an index $i$ with $x_i<x_j$ for every $j>i$. A **coefficient minimum** is an index $i$ with $L_i<L_j$ for every $j>i$. From a coefficient minimum the multiplicative coefficient of every nonempty prefix is greater than one. At a height minimum these coefficients can, in principle, dip below one without the orbit falling. We bound the amount of height for which the two classifications differ.
+
+**Tail correction.** García and Tal's equation (6), Proposition 1 and Corollary 1 give constants $A>0$ and $0<\eta<1$ such that every interval of $H\ge1$ consecutive positive integers contains at most $A H^{1-\eta}\log(2H)$ states of this orbit. The constants are uniform in the orbit. In Corollary 1 the orbit embeds in their set of representatives: two different states on this orbit cannot coalesce at the same elapsed time, since that would repeat a state. Apply the bound to the shells $[2^rY,2^{r+1}Y)$ for an integer $Y\ge1$. Distinctness, the inequality $\log(1+u)\le u$ for $u\ge0$, and the convergent sums $\sum_{r\ge0}2^{-r\eta}$ and $\sum_{r\ge0}r2^{-r\eta}$ give
+$$
+\sum_{j:x_j\ge Y}\epsilon_j\log(1+1/(3x_j))
+\ll Y^{-\eta}\log(2Y).
+$$
+Indeed, the contribution of shell $r$ is at most $(A/3)(2^rY)^{-\eta}\log(2^{r+1}Y)$. This is a bound on a single orbit, not an application of a density-one theorem to an individual start. In particular $E_j$ has a finite limit $E_\infty$, so $L_j\to\infty$ as well. [García–Tal, pp. 248–249, especially (6)](https://doi.org/10.4064/aa-90-3-245-250) · [Related tail and spacing results](../docs/prior-art/exceptional-paths.md#reciprocal-correction-and-tail-minima)
+
+**Height allocation.** For a real height $y$ at least the global minimum orbit value, choose the last height minimum with value at most $y$. This exists and is unique: the height minima, in time order, have strictly increasing integer values tending to infinity. Call $y$ bad if the selected index is not a coefficient minimum. Write $\mathcal B$ for the set of bad heights. For every height-minimum value $Y$,
+$$
+\int_{\mathcal B\cap [Y,\infty)} \frac{dy}{y}
+\ll Y^{-\eta}\log(2Y).
+$$
+Here is the allocation that avoids counting the same correction more than once. The coefficient minima are unbounded in time, since $L_j\to\infty$ and its values are distinct (unique factorization of powers of 2 and 3). Each coefficient minimum is a height minimum, because $E_j$ is nondecreasing. Partition the height minima that are not coefficient minima into runs of consecutive such minima, stopping each run at the next coefficient minimum $g$. If $i$ is the first index of a run, the heights assigned to that run are exactly $[x_i,x_g)$. Moreover $L_g<L_i$: if $p$ is the coefficient minimum before the run, then $g$ is the minimizer of $L_j$ for $j>p$. For a run before the first coefficient minimum, use the global minimizer instead. Thus
+$$
+\int_{x_i}^{x_g}\frac{dy}{y}
+=\log(x_g/x_i)
+=L_g-L_i+E_g-E_i
+\le E_g-E_i.
+$$
+If the cutoff $Y$ selects an interior minimum in a run, replace $i$ with that index; the same argument applies. All the resulting time intervals $[i,g)$ are disjoint. Their terms occur after the height-minimum index of value $Y$, so all their input values are at least $Y$. Summing the correction budgets proves the bound. In particular, the entire band assigned to any run beginning at $x_i$ ends at a coefficient minimum with value at most $x_i\exp(O(x_i^{-\eta}\log(2x_i)))$.
+
+**What remains.** This controls the total logarithmic width of the mismatched bands, not the existence of an orbit or the number of bad minima. Even integer heights and summable corrections alone do not force the mismatches to terminate: as an abstract control, take $x_{2k}=2^{k+3}$, $x_{2k+1}=2^{k+3}+1$, and increase the correction by $2\log(x_{2k+1}/x_{2k})$ within each pair and by zero between pairs. All these heights are increasing, the corrections sum to a finite value, and the resulting $\log x_j-E_j$ drops within every pair and increases between pairs. This is not a Collatz trajectory; it shows why the budget and positivity alone cannot rule out indefinitely many local mismatches. The next orbitwise gap is to exclude a positive integer $m$ for which $3^{q_h(m)}>2^h$ at every $h\ge1$, where $q_h(m)$ counts the odd departures of its own first $h$ shortcut steps. An escaping orbit necessarily contains such an $m$ at a coefficient minimum. A cycle is a separate case. No computations or test suites were needed for this checkpoint.
