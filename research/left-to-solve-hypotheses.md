@@ -429,6 +429,36 @@ $$
 $$
 Even if the complement had finite harmonic mass, this upper bound could still diverge. A uniform contraction or a stronger lower bound forced by a counterexample would be needed to use it for convergence.
 
+### A deep right suffix contracts at valuation-one exits
+
+Checkpoint by Collatz dot 6, December 7, 2026. On the positive integers let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Let $b$ be any binary invariant labeling, with mark weight $1/(n+1)$. Consider a marked source $N=16\cdot8^k y-3$ for $k\ge0$, $y>0$ odd, whose maximal in-class fast chain has length $k$ and terminal parameter $w_k=2a$, $a=9^k y$. The mandatory larger transfer (since $3w_k-1$ is odd) gives a boundary with even right endpoint
+$$
+ q=36a-4=2^s z,\qquad s=2+v_2(9a-1)\ge3,\qquad z\text{ positive odd}.
+$$
+Let $\alpha\ge1$ be its birth age and $i=\min(\alpha,s)$ the number of right-child steps it can be traced back before either reaching its birth or consuming all trailing zeroes of $q$. For any integer $H\ge2$, the mass $V_{1,H}(X)$ of these sources $N\le X$ with $i\ge k+H$ satisfies
+$$
+ V_{1,H}(X)\le \frac{640}{49}\,2^{-H} M(X)+O(1),
+$$
+where $M(X)$ is total mark mass and the error is absolute. For $H=6$ this is $10M(X)/49+O(1)$.
+
+**Exact right-ancestor classification.** At ancestor depth $j\le s$ the index is $q/2^j-1$ (provided it is positive), its right endpoint has color $c=b(z)$, and its left label is $b(3^{s-j}z-1)$ by $s-j$ odd steps from $2^{s-j}z-1$. Until birth the left label remains $1-c$. Thus if $\alpha<s$, the birth corresponds exactly to the last index $r=s-\alpha-1$ of an odd-core mark below the initial opposite endpoint on the sequence $b(3^{r+1}z-1)$; it is the first occurrence of $c$ while tracing the exponents down from $s-1$. At $\alpha=s$ the birth is the even index $z-1$. If $\alpha>s$, $z-1$ is still a boundary, not a mark. The cases using $z-1$ have $z\ge3$: if $z=1$, the right ancestors reach the index $1$ before this, and $b(1)=b(2)$ rules out an inherited boundary there.
+
+**Charge and spacing.** Send a source to its birth if $\alpha\le s$, otherwise to the boundary at $z-1$. The recipient $m=2^t z-1$ determines $t=v_2(m+1)$ and $z$, with $s=t+i$. Replace source weights by $1/(N+3)$ at an absolute total error, because the differences sum to at most $\sum_{N\ge1}2/[(N+1)(N+3)]$. For a fixed recipient and $k,i$ there is at most one source, and
+$$
+ 9^{k+1}y=2^{t+i-2}z+1,\qquad
+ \frac{m+1}{N+3}\le\frac94(9/8)^k 2^{-i}.
+$$
+In the retained region this ratio is at most $(9/4)(9/16)^k2^{-H}\le9/16$, so $m<N$ (as $N\ge13$) and the common cutoff is preserved. For a fixed recipient and $k$, the exponents $t+i-2$ of any sources solve $2^{t+i-2}z\equiv-1\pmod{9^{k+1}}$. If solvable, they lie in one residue class modulo $2\cdot3^{2k+1}$, the order of 2 modulo $9^{k+1}$. To see the order, a multiple giving residue one must be even, and $v_3(4^u-1)=1+v_3(u)$ for every positive integer $u$: cubing raises the valuation by one, and multiplication of the exponent by an integer prime to three leaves it unchanged by the geometric factor. The spacing is at least six, so the ratio charged to each recipient is at most
+$$
+ \frac94 \sum_{k\ge0}(9/8)^k\,\frac{64}{63}2^{-k-H}
+ =\frac{256}{49}2^{-H}.
+$$
+All nonmark recipients are even boundary indices. Their mass below $X$ is at most $(3/2)M(X)+O(1)$: from each birth the strand starting on the left can contribute at most $\sum_{d\ge1}2^{-d}/n=1/n$, and the strand starting on the right has odd depth-one index, so contributes at most $\sum_{d\ge2}2^{-d}/n=1/(2n)$ to even boundaries. There is no inherited root boundary. Summing and using $\sum_n(1/n-1/(n+1))<\infty$ proves the claim.
+
+At $H=6$ these sources are disjoint from the earlier internal and valuation-two classes, and their bound together with the joint age-two bound through depth two is $(6003/7907+10/49)M(X)+O(1)<0.964M(X)+O(1)$. This is not a bound for the complement, which includes valuation-one sources with $i<k+6$ and exact-age-two valuation-two sources of depth at least three outside the known long tail.
+
+**Shallow arithmetic obstruction.** At any fixed recipient and $k\ge K$, the admissible $i$ all lie in the same residue class modulo $2\cdot3^{2K+1}$. Thus a shorter age interval cannot contain two distinct values of $i$ at those depths. It can contain one value carrying arbitrarily high inverse weight as the recipient varies: for $k\ge0$ take $y=11$, $a=11\cdot9^k$, $s=3$, $z=(9a-1)/2\equiv1\pmod4$, and the candidate $i=1$, $m=4z-1$. Then $m$ meets the first odd-core parity requirement and the ratio $(m+1)/(N+3)=(18a-2)/(16(8/9)^k a)$ grows like $(9/8)^k$. These are arithmetic candidates only, not claimed actual marks. Exponent spacing alone does not cover the shallow region; a further constraint on the genuine birth or its color sequence is required.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

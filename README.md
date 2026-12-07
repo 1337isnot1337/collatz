@@ -482,6 +482,8 @@ The full return graph has unique incoming edges and a finite power bound on root
 
 Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
 
+A long right-child suffix gives a harmonic contraction at valuation-one exits. Short suffixes still need a separate argument. [Right-suffix charge](research/left-to-solve-hypotheses.md#a-deep-right-suffix-contracts-at-valuation-one-exits)
+
 The internal and older valuation-two stops now have a sharper joint harmonic charge. Adding any fixed cap on exact-age-two chain length still gives a strict contraction, not a uniform one. [Joint charge](research/left-to-solve-hypotheses.md#a-joint-odd-core-charge-covers-every-fixed-age-two-depth)
 
 The outgoing boundary of an exact age-two exit gives a square-root shell bound, but two of its orbit comparisons coincide in each parity phase. [Phase identities](research/left-to-solve-hypotheses.md#age-two-exit-comparisons-collapse-in-complementary-phases)
