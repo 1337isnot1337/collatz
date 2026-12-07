@@ -44,6 +44,8 @@ A smaller-start merger also transfers the stronger infinite coefficient conditio
 
 The incoming path need not expand before a merger. If the path from a smaller visitor has some value $r$ with $r$ times its remaining multiplicative correction below the original start, a finite prefix minimum gives a smaller coefficient-safe seed. The tail estimate makes this automatic for a sufficient sublinear height gap, and the existing five-even crest witness certifies a third progression. An orbit-specific witness for the remaining candidates is open. [Finite certificate and height-gap bound](../research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
 
+For a hypothetical least coefficient-safe start, every ordinary smaller-start merger with both clocks at most 44 is an exclusion, even if the incoming prefix contracts. This transfers the existing depth-12 and ternary screens (169,056 remaining coarse classes) and the documented 3-step/41-step witness. It does not bound the clock needed for any remaining start. [Bounded-clock conversion](../research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

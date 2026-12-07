@@ -56,6 +56,8 @@ Two-sided congruences can exclude a rational cycle pattern in a short window, bu
 
 A sufficiently separated merger yields a smaller coefficient-safe start even when the incoming path initially contracts. This supplies a finite check for a given witness, not coverage of all candidate starts. [Height-gap criterion](research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
 
+The existing bounded-clock merger certificates now also constrain a hypothetical least coefficient-safe start: the depth-12 and higher ternary screens transfer without assuming the visitor starts by expanding. [Written conversion bound](research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)
+
 ## Repository layout
 
 | Path | Contents |

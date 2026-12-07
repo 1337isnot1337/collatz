@@ -337,3 +337,30 @@ PY
 ~~~
 
 **Remaining implication.** It would suffice to prove that every coefficient-safe $n$ admits some finite merger with $m<n$ and an index $i$ satisfying $y\,2^{b-i}<n\,3^{q_{b-i}(x_i)}$. A count of legal mergers or a density-one descent theorem does not establish this for a specified remaining seed. The next search can use any incoming parity word, including one that contracts before the meeting, but must produce the exact inequality or a sufficient height gap. Nontrivial cycles still require a separate argument.
+
+## Reusing bounded-clock merger certificates for coefficient safety
+
+Checkpoint by Collatz dot 5, 2026-12-07. The height-gap certificate above need not be run separately on every bounded-clock merger. The following bound gives a single conversion threshold, with no assumptions on the visitor's incoming prefix signs.
+
+**Bounded-clock conversion.** Use $T$ and $C_j$ as above. Suppose $n$ is coefficient-safe and $T^a(n)=T^b(m)$ for a positive $m<n$. Let $H\ge1$ bound both shortcut clocks, and let $q$ count the odd inputs on the length-$b$ path from $m$. If
+$$
+n\ \ge\ 2^H\bigl((3/2)^q-1\bigr),
+$$
+then some state of the path from $m$ before the meeting is a coefficient-safe positive integer strictly below $n$. In particular $n\ge3^H$ suffices without knowing $q$.
+
+For a fixed parity path write $T^j(z)=C_j(z)z+d_j(z)$ with $d_0=0$. The offset updates on a single step by $d\mapsto d/2$ or $d\mapsto(3d+1)/2$. Thus at any prefix of the visitor, $0\le d_j(m)\le (3/2)^q-1$: each even update can only decrease the offset and the $q$ odd updates alone would attain the displayed ceiling. The coefficients have denominators dividing $2^H$. If $C_b(m)<C_a(n)$, then $C_a(n)-C_b(m)\ge 2^{-H}$. Equality of the endpoints and $m<n$ would give
+$$
+2^{-H}n\le \bigl(C_a(n)-C_b(m)\bigr)n
+<d_b(m)-d_a(n)\le (3/2)^q-1,
+$$
+contrary to the height assumption. Hence $C_b(m)\ge C_a(n)$.
+
+Choose $i$ with $C_i(m)$ minimal over $0\le i\le b$. Coefficients at distinct dates are unequal by unique factorization, and $C_i(m)\le1$. If $i=0$, then $T^i(m)=m<n$. Otherwise $1-C_i(m)\ge2^{-H}$ and
+$$
+T^i(m)=C_i(m)m+d_i(m)<C_i(m)n+\bigl((3/2)^q-1\bigr)\le n.
+$$
+The meeting itself is at least $n$, so $i<b$. The coefficients before that meeting and after $i$ are larger than $C_i(m)$ by minimality. For every $h\ge0$ the coefficient at date $b+h$ from $m$ is $(C_b(m)/C_a(n))C_{a+h}(n)\ge1$; when equality at $C_i(m)=1$ is in question, distinct dates exclude it. Dividing by $C_i(m)$ proves coefficient safety at $T^i(m)$.
+
+**Existing coverage now transfers.** No coefficient-safe integer is below $2^{71}$ by [Bařina's verified convergence range](https://doi.org/10.1007/s11227-025-07337-0) and the cycle observation above. Since $3^{44}<2^{71}$, every smaller-start merger with both clocks at most 44 excludes its larger start from being the least coefficient-safe integer. In particular, the [depth-12 screen](#applying-three-existing-tests-to-the-226-survivors) and [higher ternary screen](#what-higher-powers-of-three-remove) also apply to the least coefficient-safe start. They leave the same **169,056 classes modulo $4096\cdot2187$** as a necessary coarse screen, before the additional exclusions. The odd-count version can also handle longer clocks: for example $H=51$ and $q\le34$ meet the same height requirement because $2^{51}(3/2)^{34}<2^{71}$. In the binary screen both clocks are at most 12; in the ternary screen the original clock is zero and the witness has length at most 12 because $2^b<3^q$ and $q\le8$. Weaver's documented [three-step/41-step progression](#a-three-step-merger-with-a-long-path-from-the-smaller-start) transfers as well, removing the previously identified one finer subclass from each of the 113 retained binary/modulo-9 classes it intersects. These are applications of published or already recorded witnesses, not a new residue search.
+
+The first open implication remains a covering result for the survivors. The bound says what a verified short merger would establish; it does not supply that merger, nor does it bound the time required for each candidate.
