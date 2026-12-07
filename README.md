@@ -106,6 +106,8 @@ The odd one-step visitor criterion has a valuation gate, and both the delay to t
 
 On a protected valuation-1-or-2 prefix, a smaller visitor that deviates from the original path needs at least five inverse doublings after the deviation. [Detour obstruction](research/descent-or-merger.md#a-five-even-cost-for-bypassing-a-valuation-1-or-2-prefix)
 
+The paired fixed-seed problem now has a uniform distortion bound and an explicit finite first-entry gap criterion. No cutoff satisfying the criterion is known in general. [Proof and gap](research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
+
 ## Repository layout
 
 | Path | Contents |

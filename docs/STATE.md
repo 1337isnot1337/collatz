@@ -98,6 +98,8 @@ At every hypothetical disagreement seed the convergent anchor is off the trivial
 
 The two arms of a disagreement never meet. If both prefixes through the paired clock are simple, their odd inputs can be pooled to halve the tilt exponent from $1/9$ to $1/18$. [Two-arm bound](../research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
 
+Weaver’s simple-segment occupation bound removes the odd-budget tilt entirely from reciprocal weights of paired disagreement lifts. A finite first-entry comparison now suffices if the suffix phase gap exceeds the explicit high-segment correction tail at some cutoff. [Uniform distortion and entry criterion](../research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

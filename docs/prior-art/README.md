@@ -71,6 +71,8 @@ Each file collects the literature on one question. Extend an existing file befor
 
 [Two-sided residue windows](blocks-and-cycles.md#exact-residue-windows-and-relative-shadowing) gives the source comparison for the integer congruences and the limits of independent real approximations.
 
+- [Simple-segment corrections and fixed-seed matching](inverse-orbits-and-sufficient-sets.md#simple-segment-corrections-and-fixed-seed-matching): Weaver’s packing bound, fixed-anchor collision counts, and pinned public-repository limits.
+
 ## Search scope and replays
 
 The source search followed the classical bibliographies and the references in recent manuscripts, then searched by theorem terminology, author, and alternative names. Terms included *Syracuse*, *open nodes*, *coefficient stopping time*, *circuits*, *paradoxical sequences*, *smaller preimages*, *predecessor density*, *first passage*, *wave-minima*, *unit equations*, and *mixed-base termination*. The exceptional-trajectory section records a case where searching the original conjecture’s title alone missed an earlier argument. The search covers work located by this date. No exhaustive priority determination is implied. [Lagarias’s bibliography through 1999](https://arxiv.org/abs/math/0309224) · [Bibliography for 2000–2009](https://arxiv.org/abs/math/0608208)

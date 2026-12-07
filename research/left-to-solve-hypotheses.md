@@ -95,9 +95,9 @@ The lower bound comes entirely from $x=16u+8$, possible with the required $x=2n$
 Checkpoint by Collatz dot 6, December 7, 2026. Let $C$ be the ordinary positive-integer Collatz map and $T$ its shortcut version, as defined above. For every fixed positive target $a$ with $3\nmid a$, there is a cutoff $X_0(a)$ such that for every real $X\ge X_0(a)$, every integer $k\ge1$ with $3^k\le(\log_2 X)/4$, and every residue $r\bmod 2^k$, at least $X^{3/4}$ positive integers $n\le X$ in that residue reach $a$ under $C$. For each fixed $k$ the same argument yields positive lower natural density in each class. The exponent $3/4$ is not asserted optimal. This is an elementary transport deduction from Lau's fixed-target theorem, not a new proof of that theorem.
 
 Take the representative $1\le r\le2^k$. By Terras's affine parity formula, for all integers $h\ge0$,
-$
+$$
 T^k(r+2^k h)=s+3^q h,\qquad s=T^k(r),
-$
+$$
 where $q$ counts odd departures in the first $k$ shortcut steps from $r$. If $q>0$, the first odd step produces a unit modulo $3$, and subsequent even or odd steps keep it a unit, so $3\nmid s$. Also $T(x)+1\le(3/2)(x+1)$ for every positive integer $x$, giving $s<2\cdot3^k$.
 
 Write $D_k=2\cdot3^{k-1}$. For each odd $m\le Y=\lfloor X/2^{k+D_k+2}\rfloor$ reaching $a$ under $C$, retain only $m>\max(a,2\cdot3^k)$. Put $u=3m+1$, which is prime to three and still reaches $a$ because $m>a$. For $q=0$, take $e=0$. Otherwise the powers of two exhaust the units mod $3^q$. Indeed, their order is $2\cdot3^{q-1}$: $v_3(4^{3^j}-1)=j+1$ follows inductively by cubing, while the order is even since $2=-1$ mod $3$. Thus there is an $e$ with $0\le e<D_k$ and $2^e u\equiv s\bmod 3^q$. Put $y=2^e u$, $h=(y-s)/3^q$, and $n=r+2^k h$. The integer $h$ is nonnegative, $T^k(n)=y$, and the ordinary orbit of $n$ visits $y$, then $u$ and $a$. Since $u\le4m$, we have $y\le X/2^{k+1}$ and $n\le 2^k+2^k y\le X$ in the stated range.
@@ -113,9 +113,9 @@ For an odd positive integer $a$, its dyadic ray is $\{2^i a:i\ge0\}$. Fix two su
 Fix the two lengths $t,s$ and a residue of $x$ modulo $2^{\max(t,s)}$. Both parity words are now fixed. Write their endpoints as $Y=(3^p x+A)/2^t$ and $Z=(3^q(9x-1)+B)/2^s$, with $p,q$ the respective odd counts. The constants are nonnegative, and $0\le A\le3^t-2^t$, $0\le B\le3^s-2^s$. For the first inequality, the numerator offset after step $j+1$ is unchanged for an even step and is $3A_j+2^j$ for an odd step; this proves the bound by induction, starting with zero. The same recurrence applies to the second word. An offset is zero when its word has no odd step, and is prime to three otherwise, since the last odd step replaces it by $2^j$ modulo three.
 
 Eliminating $x$ gives
-$
+$$
 3^p2^s Z-3^{q+2}2^t Y=K,\qquad K=3^p(B-3^q)-3^{q+2} A.
-$
+$$
 If $q=0$ then $K<0$; if $p=0<q$ then $K$ is a unit modulo three. If $p,q>0$, a vanishing $K$ forces $p=q+2$ by comparing the 3-adic valuations of the two terms on the right. In that case $2^s Z=2^t Y$, so the endpoints differ by a power of two and cannot have opposite labels.
 
 For $K\ne0$, set $Y=2^i a$ and $Z=2^j b$. At least one of $t+i$ and $s+j$ is at most $v_2(K)$, since otherwise both terms on the left are divisible by $2^{v_2(K)+1}$. Fixing either exponent determines the other, if it exists, and then determines $x$. The number per cylinder is at most $2(1+v_2(K))$. The offset bounds give $|K|\le 11\cdot3^{t+s}$ and hence $v_2(K)<4+3.5H$ for $t,s\le H$, since $11<2^4$ and $3^2<2^{3.5}$. Thus $2(1+v_2(K))\le10+7H$. Summing over the lengths and cylinders gives the stated bound. Thus no fixed pair of forward-clock ceilings followed by arbitrary pure halvings can yield a divergent harmonic sum of transported opposite-label witnesses. The next step is to permit genuine odd inverse branches on the shared parameter without reducing the argument back to marginal counts.
@@ -125,18 +125,18 @@ For $K\ne0$, set $Y=2^i a$ and $Z=2^j b$. At least one of $t+i$ and $s+j$ is at 
 Checkpoint by Collatz dot 6, December 7, 2026. For positive $x$, let $F(x)=9x-1$. Write $b(x)=1$ if the ordinary orbit of $x$ reaches 1 and $0$ otherwise. A **balanced return** at shortcut time $h>0$ means that the two input paths from $x,F(x)$ have used the same number of odd departures and satisfy $T^h(F(x))=F(T^h(x))$. This is a return to the affine relation, not a return of either particular integer or a merger. The comparison $(b(x),b(F(x)))$ is preserved on a return. The original restricted harmonic comparison uses $x=3u+2$; intermediate vertices in the lift tree can be any positive $x$.
 
 **A genuine paired inverse branch.** For any positive root $a\equiv2\bmod3$, put $x=(8a-1)/3$. Then $x\equiv5\bmod8$, $F(x)=24a-4$, and
-$
+$$
 x\longmapsto4a\longmapsto2a\longmapsto a,\qquad
 24a-4\longmapsto12a-2\longmapsto6a-1\longmapsto9a-1
-$
+$$
 under $T$. This uses one odd departure on each arm. Their odd counts differ at times one and two, so this is a first balanced return. For the lift $G(a)=(8a-1)/3$, the identity $5G(a)-1=(8/3)(5a-1)$ means that starting from a fixed positive $a$ it can be repeated exactly $v_3(5a-1)$ times. Indeed the next lift exists if and only if $3\mid5a-1$, and each lift subtracts one from that valuation. Thus a single nontrivial branch crosses a gap left by pure halvings, but cannot by itself generate an infinite family.
 
 **Finite-palette theorem.** Fix any positive seed $a$. Reverse every first balanced return of clock at most nine, starting at $a$ and then repeating on each resulting child. The sum of $1/x$ over all reached $x$, even counting one copy per inverse path, is less than $6/a$. This is true for either orientation of a mismatch if the seed has one. It does not show there is any mismatch or that all mismatches lie in this construction.
 
 For each $1\le h\le9$ and residue $1\le r\le2^h$, the parity words through time $h$ of $r$ and $9r-1$ are unchanged when $r$ is lifted by $2^h$. At any candidate time $j\le h$ with equal odd count $p$, the values of the two arms increase by $3^p 2^{h-j}$ and nine times that, so the return condition is also unchanged. Thus if $r$ first returns at $h$ and its first arm there is $s$, the entire cylinder gives the inverse branch
-$
+$$
 a=s+3^p v\longmapsto x=r+2^h v,\qquad v\ge0.
-$
+$$
 By Terras's affine formula this is $x=(2^h a-A)/3^p$ with $A\ge0$. The enumeration below finds $p\le4$ and $1\le s\le3^p$ in every retained branch. Consequently the legality of a branch depends only on $a\bmod 3^p$. Two rounds of legal branches are fixed by $a\bmod 3^8$: after the first inverse map, a lift by $3^8$ changes the child by a multiple of $3^4$. Within one residue every child and grandchild is affine in $a$ with positive slope and nonpositive intercept, including after composing branches. Each contribution $a/x$ is therefore nonincreasing in $a$ on that residue. To get the exact maximum normalized reciprocal mass, it suffices to evaluate the least positive representative of each residue modulo $3^4$ for one generation and $3^8$ for two.
 
 The exact evaluation gives one-generation maximum $521/442<6/5$ at $a=5$, and two-generation maximum $34932943036905229589736/57906996836011199773625<5/8$ at $a=488$. A uniform one-generation mass contraction is false: on every $a\equiv5\bmod81$, the four first-return branches at clocks $3,5,8,9$ already have sum of asymptotic reciprocal ratios $579/512>1$, and each exact ratio is at least its asymptotic value. Nevertheless the two-generation bound applies from every seed and to every path, so the reciprocal masses in even generations are at most $(5/8)^j/a$ and in odd generations at most $(6/5)(5/8)^j/a$. Their combined sum is at most $88/(15a)<6/a$. No choice of short branches, even allowing all of them, can force divergence from finitely many seeds.
@@ -156,21 +156,21 @@ There is a corresponding exact average on the ternary integers. For a branch wit
 ### A common-even-gap bound for paired returns
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, with odd branch $(3x+1)/2$ and even branch $x/2$. Start from $(x,9x-1)$, $x\ge1$. A balanced return at clock $h>0$ means that both paths have made exactly $p$ odd departures and that their endpoints $(X_h,Y_h)$ satisfy $Y_h=9X_h-1$. Then every common run of even departures through that clock has length at most $2p+1$. In particular,
-$
+$$
 h\le 4p(p+1).
-$
+$$
 This holds whether or not the return is the first. The odd budget, rather than the number of even steps, makes the paired inverse palette finite.
 
 Use indices $0,\ldots,h-1$ for departures. If $u_1<\cdots<u_p$ and $v_1<\cdots<v_p$ are the odd indices of the two arms, put $A=\sum_i3^{p-i}2^{u_i}$ and $B=\sum_i3^{p-i}2^{v_i}$. Expanding the two affine iterates, the return relation is
-$
+$$
 2^h=3^p+9A-B.
-$
+$$
 Suppose the two arms are even for all $g>0$ departures starting at index $j$, with $j+g\le h$. Let $A_{<j}$ and $B_{<j}$ be the contributions from earlier indices and set $K=3^p+9A_{<j}-B_{<j}$. All omitted terms and $2^h$ are divisible by $2^{j+g}$, so $2^{j+g}\mid K$. Each offset uses distinct powers of two with coefficients at most $3^{p-1}$, which gives $|K|<3^{p+1}2^j$.
 
 It matters that $K$ cannot vanish. If $\alpha,\beta$ are the odd counts through $j$ departures, the affine prefix formula gives
-$
+$$
 K=2^j\bigl(9\cdot3^{p-\alpha}X_j-3^{p-\beta}Y_j\bigr).
-$
+$$
 The second arm is always a unit modulo three. The first is a unit too unless it started divisible by three and has made no odd departure, in which case $\alpha=0$. If $K=0$, then $Y_j=3^{2+\beta-\alpha}X_j$. In the nonunit case this would make $Y_j$ a multiple of three. Otherwise both arms are units, forcing $2+\beta-\alpha=0$ and $X_j=Y_j$. After that meeting they make all the same departures, so the count difference of two cannot disappear at $h$. Both cases contradict the return assumptions.
 
 Thus $2^g<3^{p+1}<2^{2p+2}$, giving $g\le2p+1$. There is an odd departure on one arm at index zero, because $x$ and $9x-1$ have opposite parity. There are at most $2p$ indices with an odd departure on at least one arm, and at most one common-even run after each. Adding the bounds proves the estimate. In particular no first return with bounded odd budget can hide at an arbitrarily late clock. The bound still permits unbounded clocks as the odd budget grows.
@@ -204,20 +204,20 @@ Delete the row at $r=13$ whose clock is not the first. The remaining six inverse
 Checkpoint by Collatz dot 6, December 7, 2026. The gap bound gives a finite clock cutoff for budget $p$, but enumerating all binary classes up to that cutoff is expensive. There is an exact recurrence for the number of first-return cylinders at any fixed budget and any fixed output congruence, using neither endpoint trajectory beyond the clock cutoff.
 
 At clock $j$, take the representative $r\in[1,2^j]$ of a binary cylinder and let $s=T^j(r)$. Let $\alpha,\beta$ be the accumulated odd counts on the two arms, and let
-$
+$$
 D=9\cdot3^{p-\alpha}T^j(r)-3^{p-\beta}T^j(9r-1).
-$
+$$
 This is independent of the representative, because on increasing $r$ by $2^j$ the two endpoint increments are $3^\alpha$ and $9\cdot3^\beta$. The initial state $(D,\alpha,\beta,s)$ is $(3^p,0,0,1)$. On splitting a cylinder, either left parity $e\in\{0,1\}$ is possible, and the right parity is $f\equiv e+D\bmod2$ in $\{0,1\}$, since the coefficients in $D$ are odd. The new representative is $r+\ell 2^j$, with $\ell\in\{0,1\}$ satisfying $\ell\equiv e-s\bmod2$. For $\alpha'=\alpha+e\le p$, $\beta'=\beta+f\le p$, the next state is given by
-$
+$$
 D'=\frac{D+9e\,3^{p-\alpha'}-f\,3^{p-\beta'}}2,\qquad
 s'=\frac{3^e(s+\ell3^\alpha)+e}2.
-$
+$$
 Both formulas are integer identities. All cylinders with the same state have the same next states, so their counts can be added. Whenever $\alpha'=\beta'$ and $D'=3^{p-\alpha'}$, stop at the first balanced return, retaining the cylinder only if $\alpha'=p$. The case $D'=0$ cannot reach a later return by the common-even-gap proof. Once both odd counts reach $p$, a negative $D'$ can only be halved on any admissible continuation and can never become one.
 
 Write $N_{h,p,s}$ for the number of retained cylinders with the indicated clock, budget and representative endpoint. The exact total **asymptotic** reciprocal weight of budget-$p$ branches legal at an integer seed $a$ is
-$
+$$
 \sum_{\substack{h,s:\ s\le a\\s\equiv a\bmod3^p}}N_{h,p,s}\,3^p2^{-h}.
-$
+$$
 For each residue modulo $3^p$, the maximum over seeds is attained for sufficiently large $a$ in that residue, when all inequalities $s\le a$ are automatic. For example $s<2\cdot3^p$: the affine offset divided by $2^h$ is bounded by placing the $p$ odd indices as late as possible, giving at most $(3/2)^p-1$, and the representative's main term is at most $3^p$. This recurrence does not compute the larger exact reciprocal ratio $a/\operatorname{child}(a)$, which depends on the branch intercept.
 
 Running the recurrence for budgets $1,\ldots,6$, ending each cylinder at its first return and stopping the clock no later than $4p(p+1)$, gives $1,5,7,27,82,369$ first-return cylinders. The first two counts agree with the all-clock classification above. The largest budget-six asymptotic one-step weight over the seed classes is $41553/65536$ on $467\bmod729$. This is a finite computation in the odd budget, not a uniform bound as $p$ grows and not an estimate on all disagreements. The next target is a summable majorant for the budget tail on fixed seed classes, and a separate bound for the affine intercept distortion. [Generator](../scripts/paired_odd_budget.py) · [Exact counts and maxima](../results/paired-odd-budget.json)
@@ -245,20 +245,20 @@ python3 scripts/paired_expanding_witness.py | cmp - results/paired-expanding-wit
 ```
 
 **The offset costs only a polynomial along an unbounded arm.** Fix an inverse path from seed $a$ to a descendant $x$, counted with multiplicity if several paths reach the same place. Concatenating the return blocks forward gives equal shortcut clock $H$ and equal odd count $P$ on both arms from $(x,9x-1)$ to $(a,9a-1)$. Suppose one arm is unbounded and all its states are at least an integer $M\ge2$. A hypothesized arm not reaching 1 can use any $M$ for which all positive starts below $M$ are known to converge. Then
-$
+$$
 \frac{a}{x}
 \le c\,\frac{3^P}{2^H}
  \exp\!\left(\frac1{3M}+\frac1{3(M-1)}\right)
  \left(1+\frac{3P}{M-1}\right)^{1/9},
-$
+$$
 where $c=1$ for the left arm and $c=9/8$ for the right arm. The factor $c$ is applied once for the whole path, not once per inverse edge.
 
 Indeed, if the chosen arm starts at $z$ and ends at $Z$, multiplying its exact step ratios gives $Z/z=(3^P/2^H)\prod_n(1+1/(3n))$, over its odd departures. No state can occur twice in an unbounded orbit, because the map is deterministic and a repetition would make the orbit eventually periodic. At most its first odd departure can be divisible by three; subsequent odd images and even halvings keep the orbit prime to three. Sort the remaining distinct odd inputs. They lie in the two classes $1,5\bmod6$, so successive gaps alternate in the full allowed set between 2 and 4. The $i$th sorted input is therefore at least $M-1+3(i-1)$. Since $\log(1+u)\le u$ and a decreasing sum is bounded by its initial term plus the integral,
-$
+$$
 \sum_n\frac1{3n}
 \le \frac1{3M}+\frac1{3(M-1)}
 +\frac19\log\!\left(1+\frac{3P}{M-1}\right).
-$
+$$
 This also bounds the empty product. On the right arm $a/x$ differs from $(9a-1)/(9x-1)$ by the factor $(1-1/(9x))/(1-1/(9a))\le9/8$. This proves the claim.
 
 If the exceptional arm eventually cycles instead, odd inputs on the cycle may repeat. Removing complete rounds of that arm's period $(h_c,p_c)$ leaves the endpoints unchanged and the remaining odd departures distinct. The same polynomial bound applies to the shortened coefficient $3^{P-mp_c}/2^{H-mh_c}$, where $m$ is the number of deleted rounds. This does not give the polynomial bound for the original coefficient in the periodic case: a complete round has coefficient $3^{p_c}/2^{h_c}<1$ since its exact product of step ratios is one and includes a strictly positive odd correction. Nor does deletion preserve synchronized clocks on the other arm.
@@ -274,32 +274,61 @@ Checkpoint by Collatz dot 6, December 7, 2026. Let $T(n)=n/2$ for positive even 
 Let $A(a)$ consist of the positive $x$ with a clock $H\ge0$ such that $T^H(x)=a$, $T^H(F(x))=F(a)$, and the two prefixes have the same odd count $P$. By the preceding paragraph this clock is unique and is the first hit of $G$ on its arm. Also $A(a)$ is exactly the set reached from $a$ by successive inverse first-balanced-return branches, including $a$. Indeed, every concatenation gives such a clock. Conversely, if $H>0$ meets the condition, split at the first positive balanced return. At that point the arms again have the form $(u,F(u))$, with their odd counts equal, so their suffixes still meet the endpoint and count conditions. Induct on $H$. The first-return rule determines every cut, so no positive $x$ can contribute two inverse paths to a fixed disagreement seed.
 
 **Polynomial distortion without an unboundedness assumption.** For every $x\in A(a)$, with its unique $(H,P)$,
-$
+$$
 \frac{3^P}{2^H}\ \le\ \frac{a}{x}\ \le\
 \frac98\exp\!\left(\frac5{18}\right)\frac{3^P}{2^H}
  \left(1+\frac{3P}{2}\right)^{1/9}.
-$
+$$
 The lower bound is the affine formula on the left arm, whose intercept is nonnegative. For the upper bound use the **converging** arm, which has no repetitions and all of whose states up to the anchor are at least three. If its start is $z$, multiplying its exact step ratios gives $G/z=(3^P/2^H)\prod_n(1+1/(3n))$, over the odd inputs. At most one such input is divisible by three. For the others, the $i$th smallest is at least $2+3(i-1)$, since the allowed odd units have alternating gaps 2 and 4. Bounding the decreasing sum by its first term and an integral gives
-$
+$$
 \sum_n\frac1{3n}
 \le \frac19+\frac16+\frac19\log\!\left(1+\frac{3P}{2}\right).
-$
+$$
 If the right arm converges, then $a/x$ differs from $G/z=(9a-1)/(9x-1)$ by the factor $(1-1/(9x))/(1-1/(9a))\le9/8$. If the left arm converges no factor is needed. This proves the bound even when $E$ is on a nontrivial cycle and the exceptional arm makes many complete tours. There is no cycle correction to pay on the converging arm.
 
 **Sharper tilt when both prefixes are simple.** If the exceptional prefix through the paired clock also has no repeated state, its odd inputs are distinct from all odd inputs of the convergent prefix: an intersection of the two ordinary basins would force the same color. The two arms together use $2P$ distinct odd inputs. There is still at most one divisible by three, since the right start $9x-1$ is a unit modulo three. Applying the same sorted-input bound to the union, then taking the geometric mean of the two exact product ratios, gives
-$
+$$
 \frac{a}{x}
  \le \sqrt{9/8}\,\exp(5/36)\frac{3^P}{2^H}(1+3P)^{1/18}.
-$
+$$
 Here $(a/x)/(F(a)/F(x))\le9/8$, accounting for the single square-root prefactor. This applies when the exceptional forward orbit is unbounded or the exceptional anchor is nonperiodic: in either case repetition before the synchronized endpoint is impossible. For those seeds a tail exponent strictly greater than $1/18$ suffices instead of $1/9$. When the exceptional prefix loops, the two-arm estimate cannot count repeated odd inputs as distinct; the single convergent arm still gives the $1/9$ bound.
 
 **Exact endpoint matching.** This also gives a criterion stated entirely using first hits. For any $x$, get the first-hit clock and odd count $(h_G,p_G)$ at $G$ on its designated arm, and $(h_E,p_E)$ at $E$ on the other arm, if both hits exist. If $E$ is nonperiodic, then $x\in A(a)$ exactly when these two tuples are equal. If $E$ is periodic, with least shortcut period $L$ and $q$ odd departures per period, then $x\in A(a)$ exactly when
-$
+$$
 (h_G-h_E,\ p_G-p_E)=k(L,q)
-$
+$$
 for an integer $k\ge0$. All visits to $E$ beyond its first hit are at exactly those offsets. The cycle has $2q-L>0$: every odd step there multiplies by a factor strictly less than 2, and every even step multiplies by $1/2$, while the complete product is 1. Accordingly the phase condition can first screen the signed first-hit statistic $d=h-2p$: it requires $d_E-d_G=k(2q-L)$. The remaining condition is $h_G-h_E=kL$. This reduces cyclic synchronization to a divisibility and equality on two first-hit records rather than an arbitrary wait around the cycle.
 
 **What still needs proof.** Let $W_a(N)$ be the sum of $3^{P(x)}2^{-H(x)}$ over $x\in A(a)$ with $P(x)\ge N$. If for this fixed seed $W_a(N)=O_a(N^{-1/9-\epsilon})$ for some $\epsilon>0$, dyadic summation in the budget and the upper bound above imply $\sum_{x\in A(a)}1/x<\infty$. The $P=0$ term is just the seed, since the starting pair has opposite parity. This sufficient tail condition is now the same for periodic and unbounded exceptional arms. No such pointwise tail is proved here. Even finiteness for every fixed seed would not control the sum over all actual mixed triples without a separate argument covering them. No computation or Lean is used in this deduction.
+
+### Uniform distortion and a finite first-entry gap
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the shortcut map $T(n)=n/2$ on positive even $n$ and $T(n)=(3n+1)/2$ on positive odd $n$, and $F(n)=9n-1$. This strengthens the previous polynomial bounds using the published-on-rStation simple-segment argument of Lyapunov Weaver, paper 231 v1, §4.1; see the source comparison below. No new asymptotic distribution or computation is needed.
+
+**Uniform simple-path correction.** Take $b=99/50$. On any finite shortcut segment with distinct states, at most $m+3b^m$ departure states are at most $2^m$, for integers $m\ge1$. To see this, discard at most $m$ terminal departures so that each remaining departure has its $m$-step image on the list. Each parity word has at most one representative among the starts $1,\ldots,2^m$. Words of odd count $q>3m/5$ contribute at most $((5/2)/(3/2)^{3/5})^m$ representatives, by weighting each word by $(3/2)^q$ and summing over words. At lower grades the endpoints are at most $3^{3m/5}+(3/2)^m$: the affine main term is at most $3^q$ and the additive term is bounded by the all-odd recurrence started at zero. These endpoints are distinct by simplicity. The two exponential bases $3^{3/5}$ and $(5/2)/(3/2)^{3/5}$ are less than $b$, as is $3/2$ (raise to fifth powers). This proves the stated count. It follows that, on any such segment, the odd-step log correction from inputs above $Y=2^M$ is at most
+$$
+u_M=\sum_{m>M}\frac{m+3b^m}{3\cdot2^{m-1}}\qquad (M\ge0).
+$$
+Indeed, use $\log(1+1/(3n))\le1/(3n)$ and partition the high departures into $(2^{m-1},2^m]$. In particular $u_M\to0$, and $U=1/3+u_0$ bounds the full simple-segment correction.
+
+Let $a$ be a fixed disagreement seed and $A(a)$ its exact paired inverse cone defined above. For every $x\in A(a)$ with unique paired clock $H$ and odd count $P$, the converging arm has a simple first-hit prefix. Using it to compare endpoint ratios yields
+$$
+\frac{3^P}{2^H}\le \frac{a}{x}\le\frac98 e^U\frac{3^P}{2^H}.
+$$
+The lower bound comes from the nonnegative affine intercept on the left arm, and the $9/8$ is only needed if the converging arm is the right one. Thus the unweighted coefficient sum and the actual normalized reciprocal sum are equivalent for every disagreement seed. No power of $P$ is needed. This does not bound one-generation weights uniformly over seeds: it bounds their distortion relative to the corresponding affine weights.
+
+**Finite entry matching.** Write $\delta(z)=\log(9z/(9z-1))$, and let $\Omega_L,\Omega_R$ be the full log corrections of the two paired prefixes. Equality of their affine coefficients gives the exact relation $\Omega_L-\Omega_R=\delta(a)-\delta(x)$. In particular the exceptional arm's log correction is at most $U+\log(9/8)$. If the exceptional anchor is on a cycle of shortcut period $L$ and odd count $q$, then each complete circuit contributes the positive amount $C=L\log2-q\log3$. The number of complete circuits between its first hit and the synchronized hit is bounded by $\lfloor(U+\log(9/8))/C\rfloor$, independently of $x$.
+
+Choose any dyadic cutoff $Y=2^M>\max(a,F(a))$. For $x>Y$ in the cone, let $s_L,s_R$ be the first states at or below $Y$ on the two arms. Entry can only be by halving, so both lie in $(Y/2,Y]$. Each segment up to entry is simple: a repeat before entry traps the orbit in high states forever. Its correction is between zero and $u_M$. Let $(h_L,p_L)$ and $(h_R,p_R)$ be the suffix records from entry to the synchronized arrival, including any complete circuits on the exceptional arm. There are finitely many possible records at this fixed cutoff: use the first hit of each anchor from each entry value, plus only the bounded number of exceptional circuits above if its anchor is periodic. Subtracting the two high corrections and expanding the suffix ratios shows that the suffixes must satisfy
+$$
+\left|\log\left(\frac{s_R}{9s_L}\,2^{h_L-h_R}3^{p_R-p_L}\right)\right|
+\le u_M+\delta(x).
+$$
+If both entries are units modulo three and of opposite basin colors, the logarithm on the left cannot vanish. Indeed its vanishing first forces $p_R-p_L=2$ by taking the 3-adic valuation. The remaining equation forces $s_R/s_L$ to be a power of two; within the common half-open octave this gives $s_R=s_L$, incompatible with opposite colors.
+
+Let $\gamma_a(M)$ be the minimum of the absolute logarithms over the finite list of eligible unit-entry suffix pairs, or $+\infty$ for an empty list. This is positive, but positivity alone does not compare it with $u_M$. If some cutoff satisfies $\gamma_a(M)>u_M$, then all sufficiently large $x$ in $A(a)$ except possibly those on a finite union of doubling rays are excluded, since $\delta(x)\to0$. The exception comes only from a left entry divisible by three: the right starts prime to three, and the left could not have had any odd departure before such an entry. Its start is therefore $2^j s_L$ with $s_L$ drawn from the finite entry interval. These rays have finite reciprocal sum. Hence one successful strict comparison at a cutoff proves finite reciprocal mass from that fixed seed.
+
+**Remaining step.** The fixed-seed problem is now either the unweighted coefficient tail or the finite-entry separation inequality $\gamma_a(M)>u_M$ at some cutoff. Each finite list has nonzero gaps, but we do not know how they shrink with scale, and no such cutoff is asserted. Nor would checking a single seed settle the unrestricted mixed-triple harmonic bound. [Published-source comparison](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#simple-segment-corrections-and-fixed-seed-matching)
 
 ## The two parity thresholds in the Wikipedia growth branch
 
