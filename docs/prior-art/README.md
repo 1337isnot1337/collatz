@@ -420,3 +420,5 @@ The [sharp band-entropy comparison](exceptional-paths.md#sharp-symbolic-entropy-
 The [single-wall entropy comparison](exceptional-paths.md#entropy-cost-of-occupation-against-a-single-wall) distinguishes a linear stationary occupation penalty from finite conditioned and cyclic-bridge occupation estimates.
 
 The [moving-floor comparison](exceptional-paths.md#finite-window-entropy-above-a-moving-future-minimum) separates finite-word minimum corrections from the temporal estimate at growing relative height on one orbit.
+
+The [unrestricted-excursion drawup comparison](exceptional-paths.md#drawup-at-a-low-height-cutoff-with-unrestricted-excursions) isolates the joint recurrence problem from source compression and finite-word minima.

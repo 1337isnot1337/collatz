@@ -1785,3 +1785,39 @@ $$
 Indeed the exponential weight of the symbolic path is at least $e^{-(C_0+1)/B}e^{-\Gamma_t/B}$ times that of the actual drawup, and the cost of dropping the second factor is at most $L(1-e^{-\Gamma_t/B})$. Summing over $t$, every time except $O(L)$ near the ends occurs in $L$ windows, and $\sum_t\Gamma_t\le L\log_3 X$ by telescoping the moving floor. Divide by $NL$ and use the entropy bound to obtain (56). The indicator of $D_{t,N}\le B$ is bounded by $e$ times its weight.
 
 **Slow-escape consequence.** Along any sequence of distinct segments with $X\le N^{1/h}\exp(C(\log N)^\gamma)$ for fixed $0\le\gamma<1$, the fraction of times within a log drawup $B=(\log N)^\eta$ of their truncated future minimum tends to zero for every $0\le\eta<(1-\gamma)/2$. This also holds relative to the true future minimum, which is no larger than the truncated one. At such times the orbit must exceed its future minimum by factors $\exp(c(\log N)^\eta)$ for almost every time in the segment, for any fixed positive $\eta$ in range. The result rules out an entropy-near-minimal escape with a positive time fraction continually tracking its future floor at that scale. It does not force tracking of the floor, and does not rule out a slow escape with the required large relative excursions.
+
+### Relative drawup at low heights does not require a bound on the excursion maximum
+
+**Proved (Collatz dot 5).** Let $T$ be the shortcut map on positive integers, $x_0,\ldots,x_{N-1}$ a distinct orbit segment, and $D_{t,N}$ its truncated log drawup in discrepancy units as above. Fix an arbitrary cutoff $X\ge2$, not necessarily the maximum, and $B\ge1$. Let $\delta$ be the fraction of dates satisfying both $x_t\le X$ and $D_{t,N}\le B$, and set $L=\lceil\log_2(2X)\rceil$, $h=H_2(\log_3 2)$, and $\Delta=(h\log X-\log N)_+$. Then
+$$
+ \delta\ \le\ C\left[
+     \frac{B^2}{L}\big(1+\Delta+\log(2+L)\big)
+     +\frac{L^2}{N}+\frac{L}{\sqrt{BN}}
+                      \right]. \tag{57}
+$$
+All intervening heights, and even the terminal heights of the length-$L$ words used in the proof, may be arbitrarily high.
+
+Write $R=\delta N$. The result follows trivially from the displayed right side unless $R\ge C_0 L^2$ and $R\ge N/L$, with $C_0$ a sufficiently large absolute constant. Let $t_*$ be the last of the $R$ selected dates. Keep only selected dates with $t+L\le t_*$, losing at most $L$. Also discard dates whose terminal height $x_{t+L}$ is below
+$$
+ Y=\max\{1,\min\{X,(R/(C_1 L^2))^{1/h}\}\},
+$$
+with $C_1$ a sufficiently large absolute constant. The previously proved uniform low-height visit bound on a distinct segment is $O(Y^h+(\log(2Y))^2)$; since $Y\le X$, this removes at most another fixed fraction of the $R$ dates by choosing $C_0,C_1$ sufficiently large. If $Y=1$, it removes none. Let $J$ be the retained set, with $|J|\asymp R$. Only a lower floor on terminal heights has been imposed.
+
+Use the uniform law $Q$ of the length-$L$ words beginning in $J$. They are distinct by Terras because their starting heights are distinct and at most $X<2^L$. Their terminal symbolic discrepancy is at least $-\log_3(X/Y)-C_2$, by the exact log identity and the uniform total affine correction bound from the distinct-state reciprocal estimate. Inserting this lower bound into the same entropy identity as in (56) gives
+$$
+ \mathcal D(Q\|\mathbb P_\theta)
+ \ll 1+(h\log X-\log R)_++\log(2+L)
+ \ll 1+\Delta+\log(2+L).
+$$
+Indeed $\log(X/Y)\ll1+(h\log X-\log R)_++\log(2+L)$ by the choice of $Y$, and $R\ge N/L$. A terminal height much higher than $X$ makes the likelihood estimate better, not worse.
+
+Let $Z$ be the same word statistic as in (56), maximizing weighted occupation over nonnegative symbolic paths from integer heights $0\le a\le C(1+L)$. This range still suffices since every start in $J$ is at most $X$. Equations (54) and the entropy variational inequality give $\sum_{t\in J}Z(w_t)\ll R B^2(1+\Delta+\log(2+L))$, where $w_t$ denotes its length-$L$ word. For $m_s=\min_{s\le j<N}\log_3 x_j$ let $\Gamma_t=m_{t+L}-m_t$. Exactly the same translated-height comparison as in (56) gives
+$$
+ \sum_{t\in J}\sum_{j<L}e^{-D_{t+j,N}/B}
+ \ll R B^2(1+\Delta+\log(2+L))+\frac{L}{B}\sum_{t\in J}\Gamma_t.
+$$
+Since $m_s$ is nondecreasing and $m_{t_*}\le\log_3 X$, the sum of the movement terms is at most $L\log_3 X=O(L^2)$, even though both individual trajectories after a start and their recorded maxima may be unbounded in $X$.
+
+For the opposite estimate, partition the $N$ dates into consecutive bins of length $L$. Every ordered pair $t\le s$ of retained dates in one bin contributes at least $e^{-1}$ to the left side. If bin populations are $n_i$, the result is at least $e^{-1}\sum_i n_i(n_i+1)/2\gg R^2L/N$ by Cauchy–Schwarz. Dividing through by $R L$ and solving the resulting quadratic in $\delta=R/N$ gives (57) (with the discarded trivial ranges included).
+
+For example, for $X\le N^{1/h}\exp(C(\log N)^\gamma)$ with fixed $0\le\gamma<1$, and $B=(\log N)^\eta$ with $0\le\eta<(1-\gamma)/2$, these joint low-height, small-drawup dates have vanishing density. If $X$ is much smaller than this scale, the same conclusion follows by monotonicity in $X$, applying the bound at the stated upper cutoff. This remains true if individual excursions greatly exceed the cutoff. It is not a lower bound on the number of low-height dates without the drawup restriction, nor does it force such joint dates on one escaping orbit.
