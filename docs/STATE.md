@@ -283,3 +283,5 @@ Three explicit fall-length classes give small-budget mergers at near-return land
 A third incoming even step adds exactly two landing classes among the odd lengths missed at budget two: 225 and 417 modulo 486. The stated remaining classes still have no smaller visitor at this budget. [Exact classification](../research/descent-or-merger.md#exactly-what-a-third-incoming-even-step-unlocks)
 
 For fall lengths equal to 5 modulo 6, a fourth even step opens one class modulo 1458, and a fifth opens five additional classes modulo 13122. [Proof, exact census and scope](../research/descent-or-merger.md#the-5-mod-6-branch-at-four-and-five-incoming-evens)
+
+Within the 5 modulo 6 fall branch, at least 311/320 of length residues block smaller arrivals at any fixed even budget once the rise and landing are large enough. This does not assert integer density for the uncapped obstruction. [First-passage bound](../research/descent-or-merger.md#most-of-the-5-mod-6-branch-is-blocked-at-every-fixed-even-budget)
