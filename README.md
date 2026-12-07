@@ -124,6 +124,8 @@ For a protected low-valuation prefix, the exact detour lower bound is nine inver
 
 The sharp nine-even detour can produce arbitrarily small visitors on refinements of any expanding low-valuation prefix. [Repeatable witness](research/descent-or-merger.md#the-sharp-detour-repeats-without-spending-another-doubling)
 
+The repeatable calibration has a finite height range on any escaping orbit; its all-odd transport forces the signed-cycle word OEO. [Height barrier](research/descent-or-merger.md#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit)
+
 ## Repository layout
 
 | Path | Contents |

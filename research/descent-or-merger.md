@@ -671,3 +671,20 @@ x<\min\bigl(2^{j+1}n,\ 2^{j+1}(n+1)-7\bigr),
 $$
 then $m_j<n$ and $m_j$ is coefficient-safe. The coefficient of the original path up to $x$ is at most $x/n$, while the incoming coefficient for the common segment is $2^{j+1}$ times the original segment coefficient. Each incoming prefix expands. The [prefix-transfer lemma](#a-merger-that-transfers-a-positive-prefix-coefficient) therefore applies. This specifies the remaining pointwise question: does a least coefficient-safe orbit ever realize one of these words **inside the matching height bound**, or can a different word provide such a transfer? The cylinder construction proves no occurrence along an arbitrary fixed orbit.
 
+### The repeatable rule has a finite height range on an escaping orbit
+
+For the repeatable visitor above, put $X=x+7$. The parity condition forces $X\ge 2^{3j+1}$. Consequently
+$$
+m_j+1=\frac{X}{2^{j+1}}\ \ge\ (X/2)^{2/3}.
+$$
+In particular $m_j<n$ implies $x+7<2(n+1)^{3/2}$, independently of the number of repetitions allowed. On any nonperiodic positive orbit the values tend to infinity (all are distinct), so for a fixed original $n$ this certificate can succeed only in a finite initial portion of that orbit. Extending the word arbitrarily many times on selected cylinders is therefore not an asymptotic argument for an escaping orbit. This restriction is about the displayed visitor, not other predecessors of the same target.
+
+The power $2/3$ is attained at the scale of the least representatives for this family. Fix the expanding word $U$ in the refinement theorem and let $n_j$ be the least positive representative of its refined mixed cylinder. Its binary modulus is a fixed power of two times $8^j$, and its ternary modulus is the constant $3^9$. Thus $n_j=O(8^j)$. The anchor is $x_j=Gn_j+\beta$ with fixed $G>0,\beta$, and divisibility gives $x_j+7\ge2\cdot8^j$. Together these give $n_j\asymp8^j$ and $m_j\asymp4^j\asymp n_j^{2/3}$ as $j\to\infty$. This does not give a power reduction on every arbitrarily high lift at a fixed $j$.
+
+**Which blocks can leave this calibration unchanged?** More generally, suppose a core visitor has shifted value $(x+\eta)/2^k$ for a fixed positive integer shift $\eta$ and fixed $k\ge1$. A proposed prepended original word of length $\ell$ with $p$ odd and $e=\ell-p$ even departures has affine map $F$. To transport the same calibration by prepending only $p$ odd visitor steps and starting the visitor with shifted value $(x+\eta)/2^{k+e}$, the two shifted inputs to the core must agree:
+$$
+\frac{F(x)+\eta}{2^k}=\frac{(3/2)^p(x+\eta)}{2^{k+e}}.
+$$
+The affine slopes already agree, so the equality is exactly $F(-\eta)=-\eta$. This is a necessary condition on the fixed calibration, not on a different visitor word or a re-calibrated core. It is sufficient for this transport when the original block is legal and its output lies in the chosen core cylinder: the existing core divisibility by $2^k$ forces $2^{k+\ell}\mid x+\eta$, supplying the $p$ consecutive visitor odds.
+
+The parity-cylinder bijection extends to signed starts, since for a specified word integrality of its affine endpoint gives the same unique class modulo $2^\ell$ for positive or negative representatives. Hence any word fixing $-\eta$ must follow that actual signed orbit until it returns. For $\eta=7$ this orbit is $-7\to-10\to-5\to-7$, of least period three, so the only nonempty prepended words for this **unchanged** calibration and all-odd transport are powers of OEO. A different mixed block cannot widen the height range of this rule by the same transport. To reach a possible escaping orbit after the displayed height range, the next approach needs a different calibration, a non-all-odd incoming extension, or an unrelated pointwise descent argument.

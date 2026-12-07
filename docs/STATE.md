@@ -78,6 +78,8 @@ The low-valuation detour bound strengthens to **nine** inverse doublings on the 
 
 The sharp nine-even detour can be repeated to give arbitrarily small visitors without increasing its even cost. Every finite expanding low-valuation prefix admits such a refinement, but that does not force the word along a fixed orbit. A precise height gate specifies when the same certificate transfers coefficient safety. [Repeatable word and remaining implication](../research/descent-or-merger.md#the-sharp-detour-repeats-without-spending-another-doubling)
 
+The repeatable nine-even visitor cannot be smaller once its anchor reaches $x+7\ge2(n+1)^{3/2}$. On an escaping orbit this cuts off the rule after a finite initial portion. With the core unchanged and the incoming extension all odd, the prepended blocks must be powers of OEO. [Height barrier and fixed-point proof](../research/descent-or-merger.md#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
