@@ -56,6 +56,8 @@ If the first fall has exactly one halving, neither of those two classes admits a
 
 After a one-halving restart, the first halving off the second crest still excludes mergers with up to 26 incoming even steps. Thirteen exact second rise–fall patterns do supply smaller visitors just after the fall. [Explicit words and scope](research/descent-or-merger.md#explicit-smaller-visitors-after-the-second-falling-block)
 
+For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
