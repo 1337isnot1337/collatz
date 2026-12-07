@@ -329,3 +329,5 @@ For lengths equal to 5 modulo 6, a finite test decides the strict symbolic one-s
 A mixed inverse word uses exactly three evens at the first rebound precisely for fall lengths 467 modulo 486 in the 5 modulo 6 branch, with the stated height and rise hypotheses. Five evens still cannot reach the landing from a smaller source. [Classification and witness](../research/descent-or-merger.md#exact-three-even-mixed-bypass-at-the-first-rebound)
 
 The four-even test at the rebound adds four genuine bypass classes. An unbounded symbolic first-passage bound leaves at least 127/160 of the 5 modulo 6 parent blocked at both landing and rebound, and lifts to a physical obstruction for each fixed even budget. [Classification, measure and scope](../research/descent-or-merger.md#four-even-rebound-classification-and-a-bound-for-unrestricted-mixing)
+
+A later site of the same rising run cannot add a smaller visitor through seven incoming evens on the 5 modulo 6 branch. Two exact length classes exhibit a new eight-even bypass at the second or third odd departure. [Proof and residue replay](../research/descent-or-merger.md#no-new-site-through-seven-evens-during-the-rebound-rise)
