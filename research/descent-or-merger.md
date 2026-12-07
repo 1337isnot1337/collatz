@@ -1227,3 +1227,19 @@ $$
 For every fixed $\Delta$ and $D$ there is therefore a threshold $A_0(\Delta,D)$ beyond which **no** path through $n_\Delta$ can be a strict visitor with at most $A+D$ odd inverses in its prehistory, even with unlimited doublings. This existence argument does not require a decision procedure for all fixed shadow targets.
 
 For the scale-four companion ($\Delta=2$), the shadow target is 1. If $d\le4$, the coupled prefix needs slope below $(3/2)^4/4=81/64$, so its only possible shadow source is 1. An $A$-odd loop from there has inverse slope $(4/3)^A$, already too large for $A\ge1$. If $d\le5$, the prefix slope cap is $243/128$, allowing only sources 1 and 2. Starting from 2 takes one extra even step to hit 1, so its slope is larger still; $(4/3)^3>243/128$ excludes this case for $A\ge3$. These statements concern all prehistories of the fixed companion, not paths that enter its later odd rise or the shared shadow suffix directly. Those bypasses, or an unbounded excess before the companion, are the remaining avenues at a blocked anchor.
+
+### A prior long fall can force this selector at the return
+
+In contrast to one halving, a sufficiently chosen long fall enforces the mixed selector automatically. Let the original start be $r$ and let it follow $O^A E^b$ to $n$, with $r+1=2^A v$, $A\ge6$. Thus
+$$
+n+1=\frac{3^A v+2^b-1}{2^b}.
+$$
+The scale-four mixed test $729\mid8n+7$ is equivalent to $7\cdot2^b\equiv8\bmod729$, since $729\mid3^A v$. It holds **exactly** for $b\equiv95\bmod486$: $2^{95}\equiv626\bmod729$, $7\cdot626\equiv8$, and 2 has order 486 modulo $3^6$. This depends on the actual fall length, not on a freely adjusted ternary lift of $r$.
+
+Let $C=3^A/2^{A+b}$. If $1<C<4/3$ and $n$ next follows $O^aEO^{12}E^6$ for some $a\ge2$, the mixed source constructed above satisfies
+$$
+m+1=\frac{512C}{729}(r+1)+\frac{512(1-2^{-b})-64}{729}.
+$$
+For $r\ge10$ this is strictly less than $r+1$: the linear coefficient is below $2048/2187$ and the offset is at most $448/729$. The whole relative reverse slope is $512C/729<1$, and the incoming word still has all prefixes expanding. The original prefixes also expand, because every completed block in this prescribed word has terminal coefficient greater than one. This gives a strict smaller merger for **every sufficiently large member of the binary cylinder** specified by the combined word; no additional ternary selection is needed. For instance $A=163,\ b=95$ have $1<3^{163}/2^{258}<4/3$ by exact integer comparison.
+
+There are arbitrarily large such returns. Write $\gamma=\log_2(3/2)$ and take $b=95+486j$, $A=\lceil b/\gamma\rceil$. The increments $486/\gamma$ are irrational, so some subsequence has $A-b/\gamma\to0^+$ and $C\to1^+$. Fix $a=4$ and take large enough positive representatives for the prescribed binary words. Then the return ratio $n/r\to1$, the peak before the return is at least $(3/2)^A r$, and the subsequent mixed merger still has strict whole-orbit slope against $r$. This is a constructive contrast to the close-return examples that only refuted confinement. The new pointwise question is whether an actual hypothetical escaping orbit can avoid every useful return congruence and every alternate incoming word; the selected binary cylinders alone do not settle it.
