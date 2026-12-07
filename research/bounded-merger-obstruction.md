@@ -1445,3 +1445,27 @@ For \(b=6,\ \ell=3\) the possible middle gaps are 27 and 54. A gap of 54 forces 
 The exact arithmetic replay scans fixed counts, sorts shared residues, and stops at the first match or the stated odd-count cap for each fixture. The no-gap-8 entry for \(b=5,\ell\ge2\) is a finite cross-check only; the proof above is unrestricted. Command: `python3 scripts/merger_first_split_spacing_fixtures.py`.
 
 For screened late landing candidates, this forces a collision to spend at least four remaining even departures at the first divergence, or at least five when the common terminal odd string has length two, or at least six when it has length three. These are raw restrictions; the fixtures do not assert that a cheaper late-band visitor fails. The exact remaining step is to show that each still-allowed first split produces a cheaper positive source at the physical height, or find an allowed split that survives the cheaper screen.
+
+### Every four-even first split has a cheaper companion
+
+**Proved.** In fact every collision of the \(b=4\) type is eliminated by the cheap-witness screen in the late two-tier problem. More generally, after the common inverse prefix, every such collision is exactly the pair
+\[
+ \mathtt{EE}O^{k+1}\mathtt{EEOO},
+ \qquad
+ \mathtt{OE}O^k\mathtt{EEOEO}
+ \quad(k\ge0).
+\]
+A third legal path after the same prefix uses just \(\mathtt{OE}O^{k+1}\); it gives a positive source smaller than **both** ends of the collision. Thus at any comparison height, if either four-even arm gives a smaller source, so does this cheaper arm. No parity or height premise is needed beyond legality of the original collision.
+
+To classify the words, use the four-even comparison just proved, cut the single shared terminal O, and retain the notation \(\rho=2/3\). After cancellation of the leading terms, the exact equation is
+\[
+ 4\rho^A+2\rho^B+\rho^C-2\rho^U-\rho^V=3,
+ \qquad A\ge B\ge C\ge0,\quad U\ge V\ge0.
+\]
+Here \(U=N-j,\ V=l\) on the E arm; on the O arm \(A,B,C\) count O's after the second, third and fourth E respectively. The modulo-2 reduction in \(\mathbb Z[1/3]\) forces exactly one of \(C,V\) to be zero. If \(V=0,\ C\ge1\), the O arm's remaining loss must exceed 4, so \(4\rho^A>2\). Thus \(A=B=C=1\), requiring \(\rho^U=1/3\), impossible.
+
+If \(C=0,\ V\ge1\), the equation becomes \(4\rho^A+2\rho^B-2=2\rho^U+\rho^V>0\). The right side has 2-adic valuation \(V\). With \(B=0\) this gives \(V=A+2\), inconsistent with \(4\rho^A=2\rho^U+\rho^V\le3\rho^{A+2}\). With \(B\ge1\) positivity instead gives \(A\le4\). The positive left sides for the six remaining pairs \((A,B)\) in order \((1,1),(2,1),(2,2),(3,1),(3,2),(4,1)\) are \(2,10/9,2/3,14/27,2/27,10/81\). All have 2-adic valuation 1, so \(V=1\), which removes the last four (the right side is strictly greater than \(2/3\)). The value \(10/9\) would require \(\rho^U=2/9\), impossible; the value 2 gives \(U=1\). Thus \((A,B,C,U,V)=(1,1,0,1,1)\). Reading the odd gaps back from these suffix counts gives the two asserted words with \(k=N-2\).
+
+Let \(Z\) be the shifted value after \(\mathtt{OE}O^k\). The other arm's prefix \(\mathtt{EE}O^{k+1}\) reaches \(2Z\), as both are scaling the identity \(2(4X/3-1)=(2/3)(4X-3)\). The full sources have shifted values \((32Z-12)/9\) and \((32Z-30)/9\), whose legality forces \(Z\equiv6\bmod9\). Thus \(Z\ge6\), and appending O directly to \(\mathtt{OE}O^k\) is legal and gives \(2Z/3<(32Z-30)/9\). At the level of the full words including the common prefix, this substitute drops three E's and one O; its inverse slope is exactly \(3/16\) of the original slope. At either late terminal layer the full-word slope times the upper height edge is at most \(3/2\); the companion is therefore always smaller throughout that band (its unshifted intercept is negative). This rules out every \(b=4\) collision in the screened enumeration, not merely cases when the original two words both happen to be smaller.
+
+As an exact illustration at the lower terminal rank for six evens, \(y=151313\) permits EEEEOOOOOOOOOEEOO and EEOEOOOOOOOOEEOEO, both with eleven O's. After their common EE the split has \(k=8\); the two sources are 111955 and 111953. Their cheaper companion EEOEOOOOOOOOO has three E's, ten O's, and source 20991. This is a residue-level diagnostic, not a claim about an actual original-start clock. The first possible screened collision now needs **at least five E's after its first divergence**, with any common terminal odd tail still constrained by the preceding gap bounds. A corresponding structural classification for five remaining E's is open.

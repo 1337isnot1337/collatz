@@ -118,6 +118,8 @@ A [tail-spacing bound for residue collisions](../research/bounded-merger-obstruc
 
 The [first-divergence restrictions](../research/bounded-merger-obstruction.md#first-divergence-spacing-for-four-five-and-six-inverse-evens) rule out collisions with only three even departures left. Four remaining evens force a source gap of two; five or six give sharper tail bounds using the negative five-cycle.
 
+A [cheaper companion theorem](../research/bounded-merger-obstruction.md#every-four-even-first-split-has-a-cheaper-companion) eliminates every collision that separates with four even departures left, independently of the full word length.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
