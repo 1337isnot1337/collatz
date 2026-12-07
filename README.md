@@ -74,6 +74,8 @@ A protected mixed class has eight locally shrinking blocks after an initial rise
 
 Paired first returns can expand by arbitrarily large factors. For an unbounded arm a separate lemma bounds the affine correction by a polynomial in total odd departures. [Construction and proof](research/left-to-solve-hypotheses.md#unbounded-expanding-returns-and-controlled-affine-distortion)
 
+A single dyadic-shadow argument excludes every prescribed incoming odd surplus along arbitrarily long odd tails in a retained 927 progression. It does not settle what happens after the tail. [Proof and scope](research/bounded-merger-obstruction.md#a-dyadic-shadow-protects-this-corridor-at-every-prescribed-surplus)
+
 ## Repository layout
 
 | Path | Contents |

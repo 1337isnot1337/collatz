@@ -177,3 +177,65 @@ python3 scripts/contracting_block_merger_cut.py | cmp - results/contracting-bloc
 [Replay](../scripts/contracting_block_merger_cut.py) · [Exact output](../results/contracting-block-merger-cut.json) · [Comparison with earlier crest bounds](../docs/prior-art/mergers-and-sieves.md#shrinking-blocks-without-an-early-small-visitor)
 
 **Remaining step.** A locally shrinking block need not produce a smaller visitor under the same protected odd budget. This class requires a later meeting, a visitor with at least eight extra odd departures, or a different descent argument. The proof makes no claim beyond clock 29 or for the eighth extra odd departure.
+
+## Arbitrarily long odd tails do not reopen a fixed surplus budget
+
+**Collatz dot 2, 2026-12-07.** On the positive shortcut map, fix $n=927+4096t$, $t\ge0$. Write $x_0=T^{12}(n)$. The word through clock 12 has eight odd departures, and
+$$
+ x_0=1487+6561t,\qquad T^{11}(n)=991+4374t.
+$$
+Every nonempty prefix through clock 12 stays above $n$: the reference values and slopes on $927\bmod4096$ give that comparison. In particular $T^{11}(n)>n$ and $v_3(x_0+1)=1$. If $2^H\mid x_0+1$, the next $H$ shortcut departures are odd, so that $T^{12+h}(n)+1=(3/2)^h(x_0+1)$ for $0\le h\le H$.
+
+Fix a nonnegative odd-excess allowance $K$. At each original site with $s$ odd departures, allow witnesses with at most $s+K$ odd departures on the incoming orbit. Let $e_K$ be the largest integer $e\ge0$ satisfying
+$$
+ (1855/928)^e<(3/2)^{8+K}.
+$$
+Let $D_K$ be the maximum number of signed odd moves $z\mapsto2z/3$, allowed when $3\mid z$, from zero along words that start with $z\mapsto2z+1$ and use at most $e_K$ such plus-one moves. If none is possible put $D_K=0$. Define $A_K=12+\max(0,D_K-1)$. **If a smaller-start merger eligible under this allowance occurs anywhere on the odd tail, then one occurs by original clock $A_K$.** For a site at or after $A_K$, it can be pulled back to clock $A_K$ without changing the smaller-start source or increasing the odd surplus.
+
+**The bounded-even reduction.** Reverse the proposed incoming word from $T^{12+h}(n)$, stopping at its first value below $n$. At each inverse input write $X$ for value plus one, so $X\ge n+1$. An odd inverse multiplies it by $2/3$ and an even inverse $X\mapsto2X-1$ multiplies it by at least $2-1/(n+1)\ge1855/928$. If the trimmed word has $q$ odd and $e$ even inverses, its final shifted value is below $x_0+1$, whereas its starting shifted value is $(3/2)^h(x_0+1)$. Thus
+$$
+ (1855/928)^e<(3/2)^{q-h}\le(3/2)^{8+K}.
+$$
+This gives $e\le e_K$ independent of the length of the odd tail.
+
+**The signed cut.** The shifted target at clock $12+h$ has ternary valuation $h+1$. Taking only odd inverses down to valuation zero therefore returns to $T^{11}(n)+1>n+1$, and an all-odd reverse word cannot give a smaller start. Suppose the first even inverse is taken after $j$ odd inverses, at shifted state $W$. If $v_3(W)>D_K$, couple this physical branch with the negative of the signed branch from zero, starting with the first even inverse. After $f$ even and $q'$ odd moves their difference is $2^f(2/3)^{q'}W$. Before each of the first $D_K+1$ odd moves this difference is divisible by three. The signed branch would consequently admit all those odd moves whenever the physical branch does, contradicting the definition of $D_K$. Hence a branch starting its even moves there can take at most $D_K$ odd inverses afterward. Its final shifted value is at least $(2/3)^{D_K}W$, strictly greater than the all-odd value $T^{11}(n)+1$. Thus a smaller visitor must have $j\ge h+1-D_K$. At a clock $12+h\ge A_K$, remove the first $12+h-A_K$ odd inverse steps; they are exactly the corresponding part of the original reverse path. Both odd counts decrease equally. The trimmed smaller start is unchanged, proving the cutoff. Conversely an eligible merger at $A_K$ extends along any remaining odd tail with the same surplus. The cutoff uses the [bounded-even pruning mechanism](descent-or-merger.md#pruning-premature-inverse-branches-by-signed-odd-count) of Collatz dot 1, whose signed-crest antecedent is [paper 230, §$2–3](https://rstation.ai/problems/collatz/papers/230/v1). The application here is to a long odd tail after a fixed mixed prefix.
+
+
+### A dyadic shadow protects this corridor at every prescribed surplus
+
+**Theorem.** For any integers $K,H\ge6$, let $n=927+4096t$ with $t\ge0$, $n\equiv927\pmod{3^K}$, and $2^H\mid1488+6561t$. Then for every $0\le a\le12+H$, and every positive $m<n$ and $b\ge0$ with $T^b(m)=T^a(n)$, the odd counts satisfy $q\ge s+K+1$. Here $s$ counts odd departures through original clock $a$ and $q$ counts them through incoming clock $b$. There is no bound on $b$. This does not use the cutoff $A_K$ or an inverse search of size growing with $K$.
+
+Let $r=927$, let $P$ be the affine original prefix with slope $\alpha=3^s/2^a$, and let $J$ denote the formal composition of the incoming inverse word. Write $F=J\circ P$, of slope $A=2^{b-a}3^{s-q}$. Assume $q\le s+K$. After $j$ reversed steps, actual minus shadow (the same formal word applied at $r$) is $2^{j-a}3^{s-q_j}(n-r)$. This lies in $\mathbb Z[1/2]$ and is divisible by three in that ring before every odd inverse. Thus the shadow's odd divisions are legal in $\mathbb Z[1/2]$. We do not apply Collatz parity to a nonintegral shadow.
+
+**First positive integer on the reverse shadow.** If $a\le16$, then $P(r)=T^a(r)$ and the shadow is an integer path throughout. This is because the reference has four odd departures after clock 12, as $1488$ is divisible by 16. Now suppose $a=12+h>16$. In shifted coordinates (value plus one), the shadow starts at
+$$
+ X_h=1488(3/2)^h=93\cdot3^h/2^{h-4}.
+$$
+Set $d=h-4$. The actual incoming path must have $q>h$: the final shifted value is at least $(2/3)^q(3/2)^h(T^{12}(n)+1)$, since even inverses increase positive shifted states, and $T^{12}(n)>n$. In particular $b\ge d$. On the shadow, each of its first $d$ inverse steps reduces the exact power-of-two denominator by one. The shifted value stays at least $(2/3)^jX_h\ge7533$ through those steps. This follows inductively since an even inverse only increases a shifted value above one. At step $d$ the shadow becomes a positive integer and all further steps are legal positive integer inverses.
+
+If $f$ is the number of even inverses among these first $d$ steps, the integer reached, **unshifted**, is
+$$
+ y=7533\cdot3^f-z-1,\qquad 0\le z\le2^f-1.
+$$
+Indeed the linear part after $j$ reverse steps is $2^j3^{-q_j}X_h$, divisible by $3^4$ in $\mathbb Z[1/2]$ for $j\le d$. The subtracted offset starts at zero, follows $z\mapsto2z+1$ on even inverses, and follows $z\mapsto2z/3$ on odd inverses, with integrality forced by the linear part. The offset bound follows by dropping the shrinking odd moves. For $f=0$ this gives $y=7532$; for $f=1$ it gives $22597$; for $f=2$ it gives $67794$ or $67793$, since the offset can only be 2 or 3. For $f\ge3$ it gives $y\ge203383$.
+
+**Comparison at the integer shadow source.** We have shown that $F(r)$ is a positive integer. First suppose $A\le1$. In unshifted coordinates, $J(y)=\lambda y-\beta$ with $\beta\ge0$. Also $(P(r)+1)/\alpha\le1488\cdot4096/6561<929$: in shifted coordinates the ratio increases on an even departure and is unchanged on an odd one, and the entire tail after clock 12 is formally odd. Thus $F(r)<929$, and $F(r)\le928$. A [finite small-source census](../scripts/merger_927_dyadic_shadow.py) shows:
+- None of the positive starts at most 928 other than 927 visits any of the first 17 states of 927 (clocks zero through 16). Start 927 itself reaches the cycle through 1 and visits each of these states just once.
+- None of the positive starts at most 928 visits $22597,67794,67793$, and the maximum on their full orbits is $125252<203383$.
+
+For $a\le16$ the first fact forces the actual reference word reversed at its original clock, so $F(r)=r$ and $A=1$. For $a=12+h>16$ the only possible integer shadow site is $7532=T^{16}(927)$ with $f=0$. The first $d$ reversed steps were all odd and the remaining word is the unique reverse reference path of length 16, again giving $F(r)=r$ and $A=1$. Both cases imply $F(n)=n$.
+
+If $A>1$, its distance from one is at least $1/\max(3^K,2048)$. To see this put $u=q-s$. We have $u\ge-7$: for $a<12$ there are at most seven original odds, and for $a\ge12$ the comparison $q>h$ applies, including $h=0$. For $u\ge0$, $A=2^{b-a}/3^u>1$ has denominator at most $3^K$. For negative $u$, if $b<a$ then $2^{a-b}<3^{-u}\le3^7$, so its denominator is at most $2^{11}$; otherwise it is an integer. Since $H\ge6$ and the base shadow has only four such tail odds, $n-r$ is a positive multiple of $4096\cdot3^K$. Its product with the lower bound for $A-1$ is at least 1458. Therefore
+$$
+ F(n)=F(r)+A(n-r)\ge1+(n-r)+1458>n.
+$$
+This also contradicts $m=F(n)<n$ and proves the theorem.
+
+**Scope and replay.** The census adds paths only after reaching the already exhausted positive set seeded by $\{1,2\}$, and aborts if 2000 steps do not suffice for any start $1\le m\le928$. The [recorded output](../results/merger-927-dyadic-shadow.json) gives both maxima and all tested sites. The rational shadow and the slope comparison above are the proof for unbounded $K,H$, not an extrapolation of this finite census.
+```sh
+python3 scripts/merger_927_dyadic_shadow.py | cmp - results/merger-927-dyadic-shadow.json
+```
+
+Setting $t=3^K u$ gives the single congruence $1488+3^{8+K}u\equiv0\pmod{2^H}$. Its least nonnegative solution is positive. Taking $H=K$ therefore gives one positive start below $4096\cdot6^K$ for each $K\ge6$, which stays above its start and requires at least $K+1$ extra incoming odd departures throughout original clocks zero through $12+K$. All lifts belong to the retained child 48 and initial ternary residue $198\bmod729$. For fixed $K$ the length $H may instead be arbitrarily large. None of this rules out mergers above the displayed odd budget or after the odd tail. The next positive target is an explicit smaller visitor at a site after that tail, or a proof that the halving that follows forces descent for the entire class.
+
+The antecedents include the integer shifted-anchor argument in [paper 1, Lemma 8 and Proposition 9](https://rstation.ai/problems/collatz/papers/1) and the signed inverse comparisons in [paper 230](https://rstation.ai/problems/collatz/papers/230/v1). The distinction here is that the shadow can become dyadic and is compared only after its power-of-two denominator vanishes. No novelty is claimed for the affine inverse or signed-offset identities.

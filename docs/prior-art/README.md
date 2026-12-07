@@ -14,6 +14,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.
 
+The [dyadic-shadow comparison](mergers-and-sieves.md#protected-odd-tails-through-a-dyadic-shadow) distinguishes the unbounded odd-tail obstruction from the finite shrinking-block screen.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
