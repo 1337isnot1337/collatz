@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) contrasts the variable signed clearance target with fixed-root stopping-time certificates.
+
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
 The [two-slot multiplicity comparison](exceptional-paths.md#function-level-multiplicity-versus-a-two-adic-integer-value) separates the formal zero estimate from arithmetic specialization and updates the stgoa branch-merge status.

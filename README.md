@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Exact fresh-merger criterion](research/descent-or-merger.md#the-exact-two-path-criterion-for-a-fresh-restart-merger): a signed first-hit path selects the positive target and the two paths determine the incoming budget.
+
 **Correction.** The two-opening elimination lost a ternary factor; dependent covering claims are marked withdrawn. The aligned-run bound is repaired under the proper precision. [Counterexample and corrected bounds](research/descent-or-merger.md#correction-the-two-opening-elimination-loses-a-ternary-factor)
 
 [Growing restart-depth bound](research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one): a fresh smaller-start arrival needs enough even steps to support its signed first-hit prefix.

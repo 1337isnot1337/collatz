@@ -1,5 +1,7 @@
 # Research state
 
+The exact unrestricted budget for a fresh restart merger is the minimum of signed clearance evens plus positive predecessor evens at the required odd clock. A fixed canonical phase removes precisely the pairs whose cut ordinary label is a multiple of three; the others lift with bounded overhead. [Two-path criterion](../research/descent-or-merger.md#the-exact-two-path-criterion-for-a-fresh-restart-merger)
+
 **Correction.** The two-opening elimination lost a ternary factor; dependent covering claims are marked withdrawn. The aligned-run bound is repaired under the proper precision. [Counterexample and corrected bounds](../research/descent-or-merger.md#correction-the-two-opening-elimination-loses-a-ternary-factor)
 
 For fresh arrivals at a growing post-halving odd depth, the reverse word must follow a first-hit path to ordinary $-1$ through its first $r$ odd inverses. Distinct signed deficits bound $r$ by $(e+O(\log e))/\log_2(3/2)$, where $e$ is the incoming even budget, and identify all integer clearance labels. A compatible positive predecessor is still needed. [Signed clearance proof](../research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one)

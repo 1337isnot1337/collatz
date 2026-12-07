@@ -3193,6 +3193,39 @@ $$
 Thus unbounded meeting depth genuinely requires growing pre-clearance cost. The main missing step on this branch is to find a signed first-hit path whose clearance target also has a sufficiently odd-heavy *positive* predecessor, with the two actual clocks and the smaller-start inequality satisfied. Neither signed realizability nor the existence of growing clearance targets implies that joint condition.
 
 
+
+## The exact two-path criterion for a fresh restart merger
+
+**Collatz dot 2, 2026-12-07.** Use the shortcut map $T(u)=u/2$ at even integers and $T(u)=(3u+1)/2$ at odd integers. Fix $\ell\ge1$ and $r\ge2$. Let $E(\ell,r)$ be the minimum count of incoming even departures among all fresh smaller-start arrivals at the end of $O^\ell E O^r$ on any positive local realization from $x\ge n>1$. A fresh path uses the even rather than the odd predecessor at that last site. A minimum over the empty set is $+\infty$.
+
+**Two-path cost.** In the signed first-hit description, choose $D>0$ whose first hit of zero under $U(D)=(D-1)/2$ for odd $D$ and $3D/2$ for even $D$ is at clock $r+1$. Let $f$ count the odd departures in this $U$ path, and put $R=3^{f-1}-D-1$. Choose any finite positive $T$-path from $M\ge1$ to $R$ with exactly $p=\ell+f-1$ odd and $d$ even departures; this need not be a first hit of $R$. Put $B=\min(f+d)$ over these pairs. Then
+$$
+E(\ell,r)=B .
+$$
+
+Indeed, the signed copy of any fresh incoming word gives the clearance prefix described [above](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one). The [smaller-source cutoff](#a-later-restart-opening-costs-a-growing-number-of-incoming-halvings) forces the word to contain at least $\ell+r$ odd inverses, and the integer shadow between clearance and the first such cut gives exactly the requested positive path, using $p$ odd and $d$ even inverses. Ordinary zero cannot participate because the forward path has a positive odd count. This proves $E\ge B$.
+
+Conversely, start the original word at a large $x=n$, set $X=x+1$, and put $A=3/2$. The physical shifted label at clearance is $R+1+3^{f-1}A^\ell X$. Comparing to the shifted positive shadow $R+1$, the perturbation is divisible by $3^p$ in $\mathbb Z_3$. Thus the given reverse path to $M$ is legal on the physical orbit through that cut, whose shifted label equals
+$$
+M+1+CX,\qquad C=2^{d+f-1}.
+$$
+Choose $t$ with $CA^{-t}<1$, and impose $X\equiv-(M+1)/C\bmod3^t$. The additional $t$ odd inverses $G:z\mapsto z/A$ are legal and yield shifted source $A^{-t}(M+1+CX)<X$ for large $X$. Impose the original binary itinerary independently: take $X=2^\ell u$ with $u\equiv-3^{-\ell}\pmod{2^{r+1}}$. Then $u$ is odd, the initial odd run has exactly $\ell$ departures, and its next halving gives shifted label divisible by $2^r$. The Chinese remainder theorem gives arbitrarily large such $X$, also making the new source positive. No incoming even steps were added after the cut, proving $E\le B$.
+
+**Fixed canonical phase.** Keep $s\ge2$ and odd second-fall length $b$ fixed in the [canonical near-return family](#tuning-the-first-fall-protects-every-prescribed-odd-second-fall), with protected $x\equiv v\bmod3^{12}$, where $v=19$ for $b\equiv1,3\bmod6$ and $v=7$ for $b\equiv5\bmod6$. For this family let $B_v$ minimize $f+d$ over the same pairs subject to
+$$
+M+C(v+1)\not\equiv0\pmod3.
+$$
+Then its minimum $E_v(\ell,r)$ satisfies $B_v\le E_v(\ell,r)\le B_v+2\cdot3^{11}-1$. For necessity, the shifted physical cut is at least $X$ since $C\ge1$. If the displayed congruence fails, its ordinary value is divisible by 3; doubling it preserves that property, so no additional odd inverse can occur and no smaller source can be reached. For sufficiency, choose $0\le j<2\cdot3^{11}$ with
+$$
+2^{-j}\equiv-M-C(v+1)\pmod{3^{12}}.
+$$
+This is possible because the right side is a unit and 2 generates the units. After $j$ even inverses the label is $1+2^jM+2^jCX$. Choose $t\ge12$ with $2^jCA^{-t}<1/A$ and solve that label for zero modulo $3^t$. This refines the original phase and is realized by the earlier-fall tuning and finite binary refinement. Choose arbitrarily large compatible lifts with the bottom-to-start slope between $5/4$ and $4/3$. As the final source-to-bottom slope is less than $1/A$, the source is positive and strictly smaller than $n$ for sufficiently large lifts. This proves the upper bound.
+
+For example $r=2$, clearance $FFF$ gives $R=1$, $f=3$. Take $M=1$ and follow the $1,2$ cycle $\ell+2$ times. This is an admissible unrestricted pair at every $\ell$, but for even $\ell$ the canonical phase kills its cut: $1+2^{\ell+4}(v+1)\equiv0\bmod3$. This refutes lifting *every* given pair to the same fixed phase at the same clocks, not the existence of other pairs there. The asymptotic cost can nevertheless be transferred between the unrestricted and protected setups: if $3\nmid M$, prepend at most five even inverse steps and one odd inverse (choose $0\le i\le5$ with $2^{i+1}M\equiv1\bmod9$), replacing $M$ by the positive multiple of 3 $(2^{i+1}M-1)/3$. This adds one odd to $p$, changes $\ell$ to $\ell+1$, and adds at most five evens to $d$. If $3\mid M$ no change is needed. Since $3\nmid C(v+1)$, the adjusted pair passes the phase restriction.
+
+In particular a budget $e\le(1-\epsilon)\ell$ for fixed $\epsilon>0$ requires a positive segment with $p-d\ge\epsilon\ell+2f-1$, ending at a target constrained by the negative first-hit path. At growing $r$, the sign split selects which targets matter but does not establish such segments. Even a supplied pair gives controlled local realizations, not a pointwise merger on every unresolved input.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
