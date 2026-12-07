@@ -47,7 +47,7 @@ Start with all $n\ge2$. In a surviving class at depth $k$ let $m$ be its smalles
 
 There are two survivors at depths 11, 12, 19 and 20, one at every other depth through 28, and zero at depth 29. The depth-12 survivors are $3067,4091\bmod4096$. Of the 226 unrestricted survivors in the repository's `results/descent-depth-12.json`, the other 224 already show `111` within the 12 bits. Those 224 still satisfy the original strict-descent sieve. The only depth-28 survivor is $163470331\bmod 2^{28}$. Its second member $431905787$ first descends to $311674835$ at clock 29 with neither residue visited earlier. The omitted start $n=1$ meets its event at clock zero.
 
-[Certificate](../results/residue-visits.json) · [Replay script](../scripts/replay_residue_visits.py) · [Scope and related visitation results](../docs/prior-art/finite-ranking-obstructions.md#which-residue-visits-can-force-descent)
+[Certificate](../results/residue-visits.json) · [Replay script](../scripts/replay_residue_visits.py) · [Scope and related visitation results](../docs/prior-art/structural-reformulations.md#which-residue-visits-can-force-descent)
 
 ```sh
 python3 scripts/replay_residue_visits.py | cmp - results/residue-visits.json

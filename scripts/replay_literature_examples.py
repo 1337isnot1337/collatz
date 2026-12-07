@@ -1,4 +1,4 @@
-"""Replay the finite examples cited in docs/prior-art/literature-guide.md."""
+"""Replay the finite examples cited in docs/prior-art/README.md."""
 
 from collections import Counter
 

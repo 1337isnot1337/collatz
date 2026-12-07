@@ -1,4 +1,4 @@
-"""Replay the Hercher and Barina sieve comparisons in docs/prior-art/first-descent-review.md."""
+"""Replay the Hercher and Barina sieve comparisons in docs/prior-art/mergers-and-sieves.md."""
 
 import argparse
 import hashlib
