@@ -407,3 +407,5 @@ For any fixed incoming even budget, the protected restart-fall window grows line
 A separate lower-fall bound leaves at least 4103/25600 of the 5 modulo 6 branch protected jointly at all symbolic falling sites above the bottom and on the upward rays. Under finite precision it yields a growing physical bottom window. [Proof and scope](../research/descent-or-merger.md#a-uniform-obstruction-at-the-bottom-of-a-long-fall)
 
 A 3-adic logarithmic bound removes the uncovered middle for varying-start near-returns at each fixed even budget. Integer fall lengths with the needed protection occur in every near-return phase interval. [Whole-fall theorem and scope](../research/descent-or-merger.md#a-fixed-budget-obstruction-across-the-whole-near-return-fall)
+
+Quantitative real and 3-adic logarithmic bounds let the protected incoming even budget grow at order √(log k / log log k) for a fall of length k, while the finite return approaches its varying start at a polynomial rate. [Growing-budget proof](../research/descent-or-merger.md#a-growing-even-budget-with-an-integer-near-return-rate)
