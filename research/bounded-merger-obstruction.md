@@ -1671,3 +1671,43 @@ Each shift subtraction in \(L\) is half the slope of the suffix beginning at its
 Since \(n-m\) is integral, this forces \(n-m\le\lfloor e/2\rfloor\), contradicting the gap assumption. Therefore \(1/s>c\). All subsequent multipliers on the path from \(m\), beyond the meeting, are \(c'\,(c_{a+j}(n)/c)\) with \(c'=1/s\); these are \(>1\) by the original coefficient-safety hypothesis. This proves the transfer. When \(e=0\), \(L=0\) and the same inequality would force \(n-m<1\).
 
 A failing transfer now requires a minimum-even smaller source in the **short gap window** of at most \(\lfloor e/2\rfloor\), or one of the explicit scale hypotheses to fail. The termwise floor from the width bound can shrink the window: use \(L\le\sum_{j=1}^e 2^{j-1}\rho^{m_j}\), where \(m_j\) is the least \(q\ge1\) with \(2^j\rho^q<1\). For instance at \(e=24\) this sum is \(1076689836456922048676/109418989131512359209<10-34/243\), so a gap of 10 is enough, instead of the simple sufficient gap \(>12\). Exact comparison of the rational sums uses only powers of two and three. This differs from the earlier [additive odd-budget transfer](descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety): it charges the **minimum even count**, with a scale hypothesis, rather than the odd length of an arbitrary incoming word. It does not yield the still-unproved pointwise supply of a qualifying minimum-budget merger.
+
+### A failure at short source gap needs logarithmically different clocks
+
+The short physical gap alone is not enough to make the transfer fail. Keep the same hypotheses and notation, put \(\delta=n-m\), and write \(p\) for the original odd count through clock \(a\), \(q\) for the incoming odd count at the meeting. If the terminal coefficient of the incoming arm is **strictly worse** than that of the original arm, set
+\[
+   \kappa=e/2+34/243-\delta.
+\]
+Then \(\kappa>0\) and
+\[
+0<n\left(2^{e+q-a}3^{p-q}-1\right)<\kappa .
+\]
+To see this, retain \(n(sc-1)\) in the previous shifted identity and use the same offset and loss bounds. A merely equal terminal coefficient already suffices for transfer, since every prefix on \(m\) is expanding.
+
+The two integer exponent differences must be nonzero and of opposite signs. Indeed the displayed ratio is less than 2 (the start scale gives \(n>e/2\)), and with both exponents of the same sign, or one zero, the ratio cannot lie strictly between 1 and 2. Let \(u=|e+q-a|\) and \(v=|q-p|\). The ratio is either \(2^u/3^v\) or \(3^v/2^u\), so its positive numerator-minus-denominator is an integer at least 1. It follows that **both** \(2^u\) and \(3^v\) are strictly greater than \(n/\kappa\). In particular no fixed discrepancy in odd count, and no fixed discrepancy in shortcut clock, can obstruct the coefficient transfer for sufficiently large \(n\) at a fixed even budget. The remaining case requires both small physical gap and growing clock discrepancy. This still does not ensure existence of a minimum-even merger in the first place.
+
+
+### Early sublog-budget mergers suffice without a landing-height bound
+
+The logarithmic-form estimate makes the short-gap mechanism useful even when the landing is far above the original start. **Conditional pointwise theorem.** Fix \(0<\varepsilon<1\) and \(0<\theta<10/133\). For all sufficiently large coefficient-safe positive \(n\), if some smaller positive source merges with its actual orbit at an original clock \(1\le a\le n^\theta\) and incoming even budget at most \((1-\varepsilon)\log_2 n\), then some smaller source is coefficient-safe. There is **no bound on \(T^a(n)/n\)** in this statement.
+
+Let \(e\) be the minimum budget for a smaller source at that landing. In the shifted coordinate, every forward step increases height by a factor at most \(3/2\), so \(y+1\le(3/2)^a(n+1)\). Any reverse prefix with \(q=a+2e+1\) O's and at most \(e\) E's has output
+\[
+  x+1\le 2^e(2/3)^{a+2e+1}(y+1)
+       \le \tfrac23(8/9)^e(n+1)<n+1.
+\]
+Thus one can truncate a longer witness at this clock and retain the minimum budget (if it spent fewer E's, that would contradict minimality). Use a witness with \(q\le a+2e+1\).
+
+Rhin's effective two-logarithm estimate (Proposition, p. 160) gives an absolute \(C>0\) such that every nonzero \(u\log2+v\log3\) is at least \(C H^{-13.3}\) in absolute value for \(H=\max(|u|,|v|)\ge2\). For the slope excess \(\eta_e\), a term is \(2^j\rho^{q_j}-1\) with \(q_j<2j\) (since \(2^j\rho^{2j}=(8/9)^j<1\)). The positive logarithm of its base ratio is bounded by its excess, and its height is at most \(3e\). Consequently \(\eta_e\ge C(3e)^{-13.3}\). For \(1\le e\le(1-\varepsilon)\log_2 n\), the threshold \((2^e-1)/\eta_e\) is therefore \(O_\varepsilon(n^{1-\varepsilon}(\log n)^{13.3})=o(n)\), uniformly. As in the minimum-even proof, all forward incoming prefix coefficients exceed one, and \(L<e/2\).
+
+If the terminal coefficient lost to the original coefficient, then \(s c>1\). Without any landing-height restriction, the shifted identity still gives
+\[
+ 0<n(sc-1)=1+L-\delta-s(B+1)<e/2+2/3-\delta,
+\]
+using \(B\ge c/3\) and \(sB>1/3\). (For \(e=0\), \(L=0\), and this is already impossible.) On the other hand
+\[
+ \log(sc)= (e+q-a)\log2+(p-q)\log3 .
+\]
+Here \(H\le a+3e+1\) and \(\log(sc)\le sc-1\). Rhin's bound implies \(n=O(e H^{13.3})\), whereas the assumptions give \(e H^{13.3}=O((\log n)n^{13.3\theta})=o(n)\). This contradiction forces \(sc\le1\), so the exact coefficient transfer supplies a smaller coefficient-safe start. Cases \(H<2\) are immediate from the finite nonunit ratios, since \(e=O(\log n)\).
+
+This is a reduction of the witness-supply problem, not a proof that such a witness exists. A sufficiently large **least** coefficient-safe start would have to evade every smaller merger with these simultaneous clock and budget bounds; the height of the meeting no longer matters. Nor does this prove that every positive orbit is coefficient-safe or enters that class. See [source scope](../docs/prior-art/mergers-and-sieves.md#logarithmic-forms-for-merger-clock-mismatch).
