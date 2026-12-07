@@ -903,3 +903,34 @@ python3 scripts/merger_927_own_orbit_words.py | cmp - results/merger-927-own-orb
 ```
 
 The two reference orbits are run to 1 with an explicit safety cap of 2,000. The cycle precision calculation gives the complete window bounds. Every reported positive hit is directly replayed, and the no-hit table separately records whether an admissible relative slope was below one.
+
+### Concatenating native windows has exact cost four or five
+
+The preceding obstruction is not an obstruction to composing several words actually observed on the original orbit. For $n_1=180500631575004063$ the minimum number of native windows in a concatenation yielding **any** smaller visitor at **any** pre-descent site is exactly **four** if the entire original orbit is available, and exactly **five** if windows must end by its first descent at clock 111. Windows can be selected in either order, repeated, or overlapping. A word assembled from five windows already observed by clock 63 gives the known visitor at original clock ten:
+$$
+[0,1),\ [45,54),\ [46,53),\ [55,63),\ [8,12).
+$$
+The same visitor word is a concatenation of four windows in the full orbit:
+$$
+[0,3),\ [159,167),\ [159,168),\ [110,119).
+$$
+Each list concatenates in the shown order to `OOOOOEOOOEOOOEOOOEOOEOOEEEEEO`. These are the actual 29 incoming steps from $178071159596635807$ to the clock-ten site; the replay checks that equality and the two decompositions.
+
+**Finite completeness of the window-bank search.** This is a search over possible smaller sources, not just factorizations of the exhibited word. For any fixed reference that reaches 1 at clock $I$, let $F(H)$ be the maximum of $H$ and the floors of $W(H)$ over affine maps of all reference windows ending by clock $I+1$. Here $H$ is a positive integer and $W$ is the formal forward affine map for the specified word, whether or not $H$ itself has that parity word. Every physical application of any native word to a positive input at most $H$ lands at most $F(H)$. To see this for windows that extend into the $1,2$ cycle, a full alternating pair at phase 1 maps $x$ to $(3x+1)/4\le x$ for $x\ge1$, and at phase 2 maps $x$ to $(3x+2)/4\le x$ for a positive even $x$. Therefore no extension into the cycle can exceed the maximum of the first two phases. The words that start in the cycle are also covered by $H$ and a single odd step.
+
+Put $H_0=n_1-1$ and $H_i=F(H_{i-1})$. A concatenation of at most $R$ windows from a smaller source has its $i$th join at height at most $H_i$, so in a backward search with $k$ remaining windows the previous join is bounded by $H_{k-1}$. In particular all target heights touched before finding a smaller source are at most $S=\max(H_{R-1},\max_{a<111}x_a)$. If a word ends at reference cycle phase $r=1,2$, then its $q$ odds require $3^q\mid y-r$ at the actual inverse target $y$. While the search is not done, $y\ge n_1>2$, so $q\le\lfloor\log_3 S\rfloor$. The same cycle-tail argument as for one window bounds the catalogue's last clock by $I+2\lfloor\log_3 S\rfloor+2$. This is a derived bound, not an external incoming-time or odd-run cap. A bank restricted to the first 111 steps needs no tail calculation. Reverse each candidate native word that passes the ternary test, discard any intermediate source above its height cap, and recurse. This exhausts all legal concatenations of the prescribed maximum number of windows.
+
+For the full bank the three-window search uses last clock 550 and rejects every pre-descent visitor after 1,015,528 candidate comparisons. For the bank through first descent the four-window search rejects every pre-descent visitor after 495,869 comparisons. Clock zero has no visitor since $3\mid n_1$. The exhibited positive words make both minima sharp. No earlier *first meeting time* is claimed within the successful budget.
+
+**The minima transfer to explicit lifts.** For the reference, a competing word with strictly contracting relative slope would have source $m<x_a/(3^{p_a}/2^a)$, because every inverse word has nonpositive unshifted offset. The maximum floor of that ratio is $n_1+2$. The replay follows $n_1,n_1+1,n_1+2$ to 1, in 430, 235 and 289 steps, and none has a contracting visit to any pre-descent site. Together with the two bank exclusions this means every legal reference word in either excluded bank has source at least $n_1$ and relative slope at least one.
+
+For any $L\ge168$ put $B_L=\max(280,3p_L)$, with $p_L$ the reference odd count through clock $L$, and take the progression
+$$N=n_1+2^L3^{B_L}t,\qquad t\ge0.$$
+All native words ending by $L$ are the same as on the reference. Three such words have at most $3p_L$ total odds, so their compiled inverse word has identical legality on the reference target and the lift. Four words ending by clock 111 have at most $4p_{111}=280$ total odds, and the same argument applies. Their no-smaller and no-contracting conclusions transfer by affine slopes. The explicit four- and five-window compositions above still supply a smaller visitor at clock ten, because this progression refines the older clock-ten witness class. Thus the minimum is exactly four in the full **observed prefix through $L$**, and exactly five in its sub-bank observed by first descent. These claims do not extend the four-window minimum to unknown words beyond the observed prefix; nor do they assert that a fixed number of native windows must work on an arbitrary start.
+
+```sh
+python3 scripts/merger_927_native_window_bank.py 3 | cmp - results/merger-927-native-window-bank-3.json
+python3 scripts/merger_927_native_window_bank.py 4 111 | cmp - results/merger-927-native-window-bank-4-prefix.json
+```
+
+The arguments are the number of allowed windows and (if present) the last allowed reference clock. The run-to-1 checks use the safety cap 2,000; the search itself uses the derived height and cycle bounds. The remaining orbitwise task is to produce a usable concatenation on a specified unresolved positive start whose future is not already known. Giving a flexible finite bank and proving it works on selected lifts does not show that such a bank eventually contains a witness on every orbit.
