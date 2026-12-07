@@ -2471,3 +2471,43 @@ Its bidegree is at most $(h+Dm,m)$ because $\deg G<D$. If $P,Q$ have a common fa
 The resultant in $Y$ is therefore a nonzero polynomial in $z$, of degree at most $m(h+Dm)+mh$. The Sylvester adjugate writes it as a polynomial combination of $P,Q$ with no division by $z$. If $M=\operatorname{ord}_0P(z,F(z))$, then $Q(z,F(z))=(Cz^D)^m P(\rho z,F(\rho z))$ has order $M+Dm$, so the resultant has order at least $M$. This proves (89) for each irreducible of positive $Y$-degree. For a product of these factors and a factor of $Y$-degree zero and $z$-degree $k$, add the orders. For the positive-degree factors $(h_i,m_i)$ counted with multiplicity, $k+\sum_i2h_i m_i\le2hm$ and $\sum_i m_i^2\le m^2$. A polynomial of $Y$-degree zero separately has order at most $h$.
 
 **Specialization is the remaining gap.** For a fixed integer $P$ of bidegree $(h,m)$, write $M$ for its formal order. The first nonzero coefficient dominates at all sufficiently large $z_j$ indices, in both places: the valuation at 2 is $Mj+O_P(1)$ and the real absolute value is asymptotic to the absolute leading coefficient times $(2/3)^{Mj}$. This assertion is about the two analytic realizations, not their equality as numbers. On an actual positive integer schedule, $3^{hj}P(z_j,1-X_{2j})$ would be an ordinary nonzero integer with that same valuation. Its real absolute value must instead be bounded using the integer orbit state, whose logarithm is $(D/2)\log(3/2)j^2+O(j)$: the exact positive normalization in the preceding section is bounded and bounded away from zero. For $m\ge1$ the top $Y$ term dominates on that state, since its nonzero coefficient vanishes to only fixed finite order in $z_j$, giving real log size $(mD/2)\log(3/2)j^2+O_P(j)$. A fixed polynomial therefore gives no contradiction by comparing divisibility to real size. Polynomials of bidegree at most $(h,m)$ with order at least $(h+1)(m+1)-1$ exist by homogeneous linear algebra over $\mathbb Q$: impose the vanishing of that many coefficients on $(h+1)(m+1)$ unknowns. The missing estimate is effective simultaneous height and valuation control for auxiliary polynomials whose degrees grow with $j$, including nonvanishing at the specialized points. Neither function transcendence nor the formal multiplicity inequality excludes the integer value at $z=1$.
+
+### Moving the Padé roots does not overcome the ternary denominator
+
+Keep the [positive shortcut map and two growing slots](#a-multiplicity-bound-for-the-two-slot-series) with $\rho=2/3$, $D=d_0+d_1$, $q=\rho^D$, $C=4\rho^{b_0+b_1}$, $c_0=2\rho^{b_0}$, and $z_j=\rho^j$. In $\mathbb Q_2$, an actual positive integer realization would have $F(z_j)=1-X_{2j}\in\mathbb Z_{\le-3}$ for every $j\ge0$. The following obstruction applies for fixed slot parameters, truncation index $L\ge1$, any $j\ge1$, and any $m\le L$ selected integer root exponents $R_1,\ldots,R_m>DL+d_0$. They need not be consecutive, lie on the slot lattice, or even be distinct. Let
+$$
+ H(u)=\prod_{i=1}^m(1-\rho^{R_i}u)=\sum_i h_i u^i,\qquad
+ B(w)=\sum_{i=0}^m h_i C^i q^{-i(i+1)/2}w^i.
+$$
+Write $P(z)$ for the truncation of $B(z^D)F(z)$ retaining $n\le L$ in each progression $Dn+\nu d_0$, $\nu=0,1$. Put $e_n=(b_0+b_1)n+Dn(n-1)/2$ and $u_{n,\nu}=Dn+\nu d_0$. For $n\ge m$, the coefficient before the exterior factor $(c_0z^{d_0})^\nu$ of the $n$th term in slot $\nu$ is
+$$
+ (C\rho^{\nu d_0})^n q^{n(n-1)/2} H(\rho^{-u_{n,\nu}}).
+$$
+This follows by substituting the coefficients of $B$ and using $\binom{n-i}{2}-i(i+1)/2=\binom n2-ni$. A term at $u_{n,\nu}$ is therefore cancelled exactly when some $R_i=u_{n,\nu}$. In particular any allocations of consecutive roots to the two slots reproduce the usual common-denominator Padé cancellation.
+
+**Exact reduced denominator, even for gapped roots.** For every ordinary integer $y$ the denominator of $B(z_j^D)y-P(z_j)$ in lowest terms is exactly $3^E$, with
+$$
+ E=e_L+DLj+b_0+d_0(L+j)+\sum_i (R_i-DL-d_0). \tag{90}
+$$
+Expand each coefficient into root subsets before collecting. For a fixed subset of size $i$ and slot, its term at $n\ge i$ has denominator exponent
+$$
+ e_n+ Dnj+\nu[b_0+d_0(n+j)]+\sum_{\text{subset}}(R_i-u_{n,\nu}),
+$$
+where the subscript in the sum indexes the chosen roots. This expression strictly increases as $n$ rises to $L$: its consecutive increment for $n\ge i$ is $(b_0+b_1)+D(n-i+j)+\nu d_0>0$. For each slot at $n=L$, adding any root to the subset strictly increases the exponent, since $R_i>DL+d_0$. The largest exponent in slot 1 beats the largest in slot 0 by $b_0+d_0(L+j-m)>0$. Every term from $B(z_j^D)y$ except a possibly zero term also has smaller denominator exponent than the matching subset in slot 1 at $n=L$: the latter includes the extra even-series factor of index $L-i$ and the exterior slot 1 factor whose denominator exponent is at least $d_0j>0$. The maximal subset term from $P$ is unique and its numerator is a signed power of two, giving (90).
+
+**The first surviving term gives the exact binary valuation.** Let $(N,\nu)$ be the first pair with $N>L$ in interleaved order whose clock is not among the roots. If $y=F(z_j)$ in $\mathbb Q_2$, the form equals the omitted tail and its valuation is exactly
+$$
+ V=e_N+DNj+2N+\nu[1+b_0+d_0(N+j)]+\sum_i\min(0,R_i-u_{N,\nu}). \tag{91}
+$$
+Indeed the valuation of $1-\rho^{R-u}$ for $R\ne u$ is $\min(0,R-u)$, so the displayed expression holds termwise. Its continuation as a numerical function at cancelled clocks is strictly increasing for $n\ge m$: increasing the clock by $\delta>0$ reduces the sum by at most $m\delta$. The remaining valuation gains, less this maximal loss, on the two transitions $(n,0)$ to $(n,1)$ and $(n,1)$ to $(n+1,0)$ are respectively $1+b_0+d_0(n+j-m)$ and $1+b_1+d_1(n+j-m)$, both positive. Thus later nonzero terms cannot cancel the first surviving term.
+
+Put $a=N-L-1$. Both slots' clocks at $n=L+1,\ldots,L+a$ are roots, so $2a\le m\le L$. Those roots alone give a contribution at least $D a^2$ to the positive sum in (90) (in fact $D a(a+1)-a d_0$), and a contribution at most $-D a^2+O(a+1)$ to the negative sum in (91), by summing the distances to $u_{N,\nu}$. Other roots can only increase the former sum or decrease the latter. With constants depending only on the slot parameters, this gives
+$$
+ E\ge D(L^2/2+Lj+a^2)-O(L+j+1),\qquad
+ V\le D((L+a)^2/2+(L+a)j-a^2)+O(L+j+1).
+$$
+The difference of $3/2$ times the first leading expression and the second, divided by $D$, is $(L-2a)^2/4+a^2+(L/2-a)j\ge0$. Consequently $V\le 3E/2+o(E)$ as $L\to\infty$, uniformly in all the specified exponents, $m\le L$ and $j\ge1$.
+
+**Why this blocks this size argument.** As $L\to\infty$, the real sum of absolute nonconstant terms of $B(z^D)$ on $|z|\le\rho$ tends to zero uniformly in the choices. Each size-$i$ subset contributes there at most $|C|^i q^{i(L+1)-i(i+1)/2}$, and summing yields at most $(1+|C|q^{L-(m-1)/2})^m-1=o(1)$. The absolute coefficient sum on the same disk also controls truncation after multiplication by $F$, whose absolute coefficient sum there is finite; the discarded tail of $F$ itself tends uniformly to zero. Hence $B(z_j^D)=1+o(1)$ and $P(z_j)=F_{\mathbb R}(z_j)+o(1)\ge1-o(1)$, where $F_{\mathbb R}$ is the separate real evaluation. For a hypothetical positive integer realization, $y\le-3$ makes the absolute real form bounded below uniformly. Thus the integer after denominator clearing has real absolute value at least a constant times $3^E$, whereas its exact binary divisor is $2^V\le2^{(3/2+o(1))E}$. Since $2^{3/2}<3$, the hoped-for impossibility by comparing a positive integer with a larger binary divisor never arises for this family. Merely moving late roots, adding roots off the lattice, or unbalancing their slot allocation does not change this obstruction. A new construction needs actual reduction at the prime 3, greater binary precision relative to the denominator, or a different implication of integer realization. This is not a proof that $1-F(1)$ fails the positive integer test.
+
+The consecutive-root denominator and valuation calculation was independently suggested by the project’s background research review. The extension here allows gapped, repeated and off-lattice late roots.
