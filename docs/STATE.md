@@ -686,6 +686,8 @@ An eliminated short gap transfers terminal ternary precision back to the first m
 
 A cutoff at the first valuation that cannot carry forward bounds all intervening ternary cancellations by a term linear in the even budget. The isolated-even hypothesis is unnecessary in the precision-transfer band. [Linear cancellation bound](../research/descent-or-merger.md#early-even-step-cancellations-cost-only-linearly-many-ternary-places)
 
+Short gaps between retained exponents can only go from an early to a late first break. This orientation gives a joint cover for arbitrary first breaks when the terminal opening is bounded as stated. [Oriented short-gap cover](../research/descent-or-merger.md#short-gaps-run-only-from-early-to-late-first-breaks)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 Six and eight consecutive signed power seeds can first share a common endpoint at every clock from 59 and 86 respectively. Deep lifts from a finite reference catalog have finite components even with added bounded-clock bridges, at sufficient precision. The common tails remain uncertified. [Constructions and bridge bound](../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks)
