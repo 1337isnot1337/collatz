@@ -92,6 +92,8 @@ On the long-tail 927 family, two or more halvings always give a smaller-start me
 
 The convergent arm first hits any disagreement anchor at the synchronized clock. Its simple prefix gives a polynomial distortion bound even if the other arm cycles. The fixed-seed weight tail is still open. [First-hit reduction](research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
 
+When both synchronized prefixes are simple, their disjoint odd inputs give a stronger distortion bound with exponent $1/18$. [Two-arm bound](research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
+
 ## Repository layout
 
 | Path | Contents |

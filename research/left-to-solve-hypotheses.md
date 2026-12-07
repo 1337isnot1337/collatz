@@ -286,6 +286,13 @@ $
 $
 If the right arm converges, then $a/x$ differs from $G/z=(9a-1)/(9x-1)$ by the factor $(1-1/(9x))/(1-1/(9a))\le9/8$. If the left arm converges no factor is needed. This proves the bound even when $E$ is on a nontrivial cycle and the exceptional arm makes many complete tours. There is no cycle correction to pay on the converging arm.
 
+**Sharper tilt when both prefixes are simple.** If the exceptional prefix through the paired clock also has no repeated state, its odd inputs are distinct from all odd inputs of the convergent prefix: an intersection of the two ordinary basins would force the same color. The two arms together use $2P$ distinct odd inputs. There is still at most one divisible by three, since the right start $9x-1$ is a unit modulo three. Applying the same sorted-input bound to the union, then taking the geometric mean of the two exact product ratios, gives
+$
+\frac{a}{x}
+ \le \sqrt{9/8}\,\exp(5/36)\frac{3^P}{2^H}(1+3P)^{1/18}.
+$
+Here $(a/x)/(F(a)/F(x))\le9/8$, accounting for the single square-root prefactor. This applies when the exceptional forward orbit is unbounded or the exceptional anchor is nonperiodic: in either case repetition before the synchronized endpoint is impossible. For those seeds a tail exponent strictly greater than $1/18$ suffices instead of $1/9$. When the exceptional prefix loops, the two-arm estimate cannot count repeated odd inputs as distinct; the single convergent arm still gives the $1/9$ bound.
+
 **Exact endpoint matching.** This also gives a criterion stated entirely using first hits. For any $x$, get the first-hit clock and odd count $(h_G,p_G)$ at $G$ on its designated arm, and $(h_E,p_E)$ at $E$ on the other arm, if both hits exist. If $E$ is nonperiodic, then $x\in A(a)$ exactly when these two tuples are equal. If $E$ is periodic, with least shortcut period $L$ and $q$ odd departures per period, then $x\in A(a)$ exactly when
 $
 (h_G-h_E,\ p_G-p_E)=k(L,q)

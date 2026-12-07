@@ -90,6 +90,8 @@ First balanced returns can have arbitrarily large affine coefficients, so recipr
 
 At every hypothetical disagreement seed the convergent anchor is off the trivial cycle, so the common clock is its unique first-hit clock. Bounding the affine correction on that arm gives the same polynomial tilt for periodic and unbounded exceptional arms. [First-hit reduction and remaining tail](../research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
 
+The two arms of a disagreement never meet. If both prefixes through the paired clock are simple, their odd inputs can be pooled to halve the tilt exponent from $1/9$ to $1/18$. [Two-arm bound](../research/left-to-solve-hypotheses.md#the-converging-arm-removes-cycle-distortion-at-every-disagreement-seed)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
