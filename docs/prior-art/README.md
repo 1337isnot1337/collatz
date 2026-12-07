@@ -266,3 +266,5 @@ The accompanying articles distinguish journal results, author or platform report
 The [future-minimum comparison](exceptional-paths.md#actual-future-minima-rather-than-exponential-drift) separates Garcia–Tal's published interval bound from the local conditional rational-shadow inequality, which does not assume supercritical drift.
 
 The [logarithmic-forms comparison](mergers-and-sieves.md#logarithmic-forms-and-full-near-return-falls) identifies the published valuation estimate that lets a whole-fall obstruction pass from ternary measure to actual integer lengths at a fixed even budget.
+
+The [smooth critical parity comparison](exceptional-paths.md#exact-mechanical-words-versus-smooth-critical-parity-profiles) credits prior state-collision arguments for exact mechanical words and distinguishes the growing-period tangency construction for curved profiles.

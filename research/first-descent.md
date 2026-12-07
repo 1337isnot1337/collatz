@@ -1007,3 +1007,38 @@ $$
 $$
 Here $\theta$ is irrational, since $3^a=2^P$ is impossible for positive integers $a,P$. The inequality bounds matching lengths by a constant depending only on the fixed word. Thus the obstruction cannot be bypassed by assuming that critical growth alone forces even one unbounded sequence of matching lengths for a fixed rational cycle. One needs information specific to the single positive integer that realizes the entire parity sequence, not just finite binary realizations and the real drift envelope.
 
+### Growing rational tangencies rule out smooth critical parity profiles
+
+**Proved for this class of prescribed tails.** Let $T(n)=n/2$ for positive even integers and $(3n+1)/2$ for positive odd integers. Put $\theta=\log_3 2$. For every $c>0$, $b\in\mathbb R$ and $0<\gamma<3/5$, no positive integer has a shortcut parity tail
+$$
+w_t=\lfloor f(t+1)\rfloor-\lfloor f(t)\rfloor,\qquad
+f(t)=\theta t+c t^\gamma+b,
+\tag{12}
+$$
+for all sufficiently large integer times $t$. The floor differences are eventually binary because $f'(t)$ is eventually in $(0,1)$. In particular the square-root model above is not the infinite parity of any positive integer, even up to changing a finite prefix.
+
+**Height estimate if (12) holds.** Let $x_t=T^t(n)$, let $o_t$ count odd departures before $t$, and put $A_t=3^{o_t}/2^t$. Summing (12) on the assumed tail gives $\log A_t=c(\log3)t^\gamma+O(1)$. Under either shortcut branch,
+$$
+\frac{x_{t+1}}{A_{t+1}}-\frac{x_t}{A_t}=\frac{w_t}{2A_{t+1}},
+$$
+where on the finite prefix $w_t$ denotes the actual parity. The positive increments are summable because $\sum_t\exp(-c(\log3)t^\gamma)<\infty$ (integral comparison). Thus $\log x_t=c(\log3)t^\gamma+O(1)$ and $x_t\to\infty$. In particular no state can repeat.
+
+**Construct long pieces periodic with a growing period.** Take the infinitely many upper continued-fraction convergents $p/q$ of the irrational $\theta$, with $0<\delta=p/q-\theta<q^{-2}$, and set $u=(c\gamma/\delta)^{1/(1-\gamma)}$. On the positive real axis the function $g(t)=f(t)-(p/q)t$ has its maximum at $u$. Write $H=u^{1-\gamma/2}/\sqrt q$. For $0\le h\le u/2$ there are constants depending only on $c,\gamma$ such that
+$$
+g(u)-g(u+h)\asymp_{c,\gamma}u^{\gamma-2}h^2,\qquad
+|g'(u+h)|\ll_{c,\gamma}u^{\gamma-2} h.
+$$
+Both follow by integrating $-g''(x)=c\gamma(1-\gamma)x^{\gamma-2}$ on $[u,3u/2]$. Since $H/u\to0$ and $u^{\gamma-2}H^2=1/q$, by time $u+C H$ the drop exceeds $3/q$ for some fixed $C$. For $k=\lfloor qg(u)\rfloor-2$, take the interval $I_q$ on the decreasing branch where
+$$
+(k+1/4)/q\le g(t)\le(k+3/4)/q .
+$$
+Both levels lie less than $3/q$ below the maximum, so $I_q\subseteq[u,u+C H]$. The derivative bound on that range is $O_{c,\gamma}(1/(qH))$; the mean-value theorem therefore gives $|I_q|\gg_{c,\gamma}H$. For integer $t\in I_q$, adding $g(t)-k/q\in (0,1/q)$ to $(pt+k)/q$ cannot change its floor. Thus
+$$
+\lfloor f(t)\rfloor=\left\lfloor (pt+k)/q\right\rfloor
+\qquad(t\in I_q\cap\mathbb Z).
+$$
+On the consecutive departures with both endpoints inside $I_q$, the prescribed bits are $q$-periodic. This means periodic on the finite interval only; there is no claim about their extension beyond it.
+
+**Integer obstruction.** Since $u\gg_{c,\gamma} q^{2/(1-\gamma)}$, we have $q=o(H)$ and $H/u^\gamma=u^{1-3\gamma/2}/\sqrt q\to\infty$ for $\gamma<3/5$; for the latter the exponent from the displayed lower bound on $u$ is $(3-5\gamma)/(2(1-\gamma))>0$. There are therefore two equal parity blocks at starts $j$ and $j+q$ in $I_q$, of common length $L\gg H$. For any two integer starts following the same length-$L$ word with $a$ odd bits, their difference after those steps is $3^a/2^L$ times their initial difference, by composing the affine branches. Thus $2^L$ divides $x_{j+q}-x_j$. But the two positive states have heights at most $\exp(O(u^\gamma))<2^L$ for large $q$, which forces equality. This contradicts escape and proves the exclusion.
+
+**Robust form and the remaining gap.** On any unbounded positive orbit satisfying $\log x_t=O(t^\gamma)$, the same real intervals force at least $\gg H/u^\gamma$ parity discrepancies from (12) inside $I_q$ at each sufficiently large upper convergent. Indeed compare actual bits at $j,j+q$ whenever both belong to the prescribed block of departures. Each discrepancy can spoil at most two comparisons, because the model bits agree at distance $q$. Choose an integer $R=O(u^\gamma)$ such that $2^R$ exceeds every actual height on $I_q$. Every $R$ consecutive comparisons must include a mismatch; otherwise the preceding divisibility gives equal states on the unbounded orbit. There are $\gg H/R$ disjoint comparison runs of length $R$, proving the lower bound. In particular $o(H/u^\gamma)$ discrepancies along even one sequence of these intervals would be enough to contradict escape. An arbitrary critical orbit only has $o_t-\theta t=o(t)$; that does not imply the smooth profile or control its bit discrepancies on the tangency intervals. No such approximation has been proved. The periods $q$ grow, so the result is consistent with the preceding absence of long matches to any one fixed rational cycle.
