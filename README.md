@@ -26,7 +26,7 @@ More precisely, bounded record gaps on an escaping orbit require either a ternar
 
 On an unbounded orbit, the number of even shortcut steps grows faster than $\log t$. The argument does not give a positive density of even steps. [Necessary run bound](research/first-descent.md#arbitrary-fixed-run-windows-force-superlogarithmically-many-even-steps)
 
-Growing windows can be handled when they repeat a bounded-length template; arbitrary growing windows remain uncontrolled. [Repeated-window bound](research/first-descent.md#growing-windows-with-a-repeated-run-template)
+Growing windows can be handled when they repeat a bounded-length template; arbitrary growing windows remain uncontrolled. [Repeated-window bound](research/first-descent.md#growing-windows-with-a-repeated-run-template) The same control holds for arbitrary windows with a sufficiently small reduced rational fixed point. [Precise compression criterion](research/first-descent.md#compression-by-the-reduced-rational-fixed-point)
 
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 

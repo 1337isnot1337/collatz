@@ -660,3 +660,28 @@ $$
 \le \lambda S_{i-L_i}+K\sqrt{S_{i+1}}+O_{n_0,\eta}(1).
 $$
 Thus $z_{i+1}-z_{i-L_i}\le C'$ for a fixed $C'$. Since $z_i$ is nondecreasing, $z_{i+1}^2-z_{i-L_i}^2\le 2C'z_{i+1}\le K'(L_i+1)$. Induction from finitely many initial terms gives $z_i^2=O_{n_0}(i)$. The shortcut time $i+S_i$ and the sandwich between two adjacent even departures then give the claimed conditional bound. No estimate on the growth of the constants in (2), or coverage by repeated templates, has been proved here.
+
+#### Compression by the reduced rational fixed point
+
+Repetition is sufficient for (3), but not necessary for a dimension-two argument. For **any** actual run window from an earlier shifted even-departure value $Y$ to $X=X_i$, let its slope be $A=3^B/2^{B+\ell}$ with $B$ odd inputs and $\ell\ge1$ even inputs. Write its affine fixed point as $-p/q$ in lowest terms, with $q>0$. Then $p\ne0$, $q$ is odd (the original denominator is $3^B-2^{B+\ell}$), and
+$$
+qX+p=A(qY+p).
+$$
+If $X\ne Y$, neither side is zero. For every $\delta>0$, there is a constant independent of both window length and affine parameters such that
+$$
+2^{a_i+1}3^B
+\ll_\delta q\, [|p|]_{\{2,3\}^{c}}\,X\,
+       \max(qX,|p|)^\delta .
+\tag{4}
+$$
+In particular, along any sequence of windows with $X\to\infty$ and $\max(q,|p|)=X^{o(1)}$, the mixed power on the left is at most $X^{1+o(1)}$, irrespective of repetition. Even the weaker conditions $\log(q[|p|]_{\{2,3\}^{c}})=o(\log X)$ and $\max(q,|p|)\ll X^M$ for some fixed $M$ suffice.
+
+Use the same two-dimensional Subspace Theorem forms as before, on the pair $(qX,p)$. Without normalization their product is at most $q[|p|]_{\{2,3\}^{c}} X/(2^{a_i+1}3^B)$, since $|qX|_2=2^{-(a_i+1)}$ and $|qX+p|_3\le3^{-B}$. Passing to a primitive pair can only reduce the product as above. If the left side of (4) exceeds its displayed right side with constant one, the product is smaller than $\max(qX,|p|)^{-\delta}$, which is at most the primitive norm to the power $-\delta$. There are only finitely many exceptional lines. On any such line the ratio $qX/p=\alpha$ is a fixed nonzero rational with $\alpha\ne-1$, since the return was nontrivial. There, $v_2(X)=v_2(\alpha)+v_2(p)$ and $B\le v_3(qX+p)=v_3(\alpha+1)+v_3(p)$. Consequently
+$$
+2^{a_i+1}3^B \le
+2^{v_2(\alpha)}3^{v_3(\alpha+1)}[|p|]_{\{2,3\}}
+\ll_\alpha |p|\asymp_\alpha qX.
+$$
+Increasing the constant over the finitely many lines proves (4) without excluding any nontrivial window.
+
+The new coverage question is whether a single putative escaping orbit must admit long suffixes with compressed reduced fixed points in the explicit sense following (4). An arbitrary prescribed finite history need not have such compression: for one run of length $a\ge2$ the reduced fixed point has numerator $2^{a+1}$ and denominator $3^a-2^{a+1}$, already of size comparable to that of legal endpoints chosen of order $3^a$ by the preceding CRT construction with one fixed following run. Thus the distinction is a requirement on the orbit's windows, not just on the finite-word fixed-point formula.
