@@ -453,3 +453,5 @@ Separating the budgets excludes paths with up to (log k)^p incoming evens when t
 At a logarithmic incoming even budget, certain finite near-returns force any smaller visitor to arrive above a logarithmic bottom window and to use many separate polynomial-length odd runs. [Depth and long-run bounds](../research/descent-or-merger.md#a-logarithmic-even-budget-forces-many-polynomial-length-odd-runs)
 
 The last $\lfloor K^\theta\rfloor$ halvings of suitable near-returns are protected at a logarithmic even budget for each fixed $\theta<1$, without a run cap. Any smaller visitor at that budget has simultaneous lower bounds on its long runs at every length threshold. [Polynomial window and proof](../research/descent-or-merger.md#polynomial-bottom-windows-without-an-odd-run-cap)
+
+Grouping the excluded lengths into phase intervals protects $K^{1-o(1)}$ final halvings at any sublogarithmic even budget, with a fixed polynomial near-return rate. A bound on the summed interval widths would extend this counting method to linear windows. [Grouped count and remaining sum](../research/descent-or-merger.md#grouping-the-upper-depth-exclusions-into-phase-intervals)
