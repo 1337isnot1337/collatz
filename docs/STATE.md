@@ -499,3 +499,5 @@ Every positive gain on the projected odd clock is a rational-center cancellation
 Long odd openings after short prefixes force nearby fall exponents to share an exact dyadic value and exhausted odd clock, even with different prefixes. This bounds the union of their translated intervals at one scale. [Local synchronization](../research/descent-or-merger.md#a-long-opening-synchronizes-nearby-fall-exponents)
 
 Distinct dyadic values force essentially disjoint odd-grade intervals even after long histories; a polynomial odd clock at sublogarithmic even cost requires many runs long relative to their own earlier histories. [Grade separation and growth bound](../research/descent-or-merger.md#separation-at-any-odd-grade-and-the-cost-of-gradual-growth)
+
+Nearby fall exponents reaching a large odd clock must share many openings. Well-separated exponents pay at least five even steps across their two paths between shared openings, giving a local spacing restriction. [Shared-opening cost](../research/descent-or-merger.md#nearby-high-capacity-shadows-must-spend-more-between-shared-openings)
