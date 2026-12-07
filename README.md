@@ -122,6 +122,8 @@ Counting signed cut prefixes across all sites leaves at least 97/160 of the 5 mo
 
 At least 611/1280 of the same branch blocks strict symbolic entrances on both the original and doubled odd rays. For each fixed even budget and a sufficiently long rise followed by exactly one halving, this protects the entire next odd run from smaller-source mergers. [Joint bound and restart proof](research/descent-or-merger.md#two-protected-rays-control-a-complete-one-halving-restart)
 
+At least 1787/6400 of the branch blocks strict symbolic entrances on every upward ray. For any fixed even budget this protects the first five actual halvings after a sufficiently long one-halving restart and following rise. [All-ray bound and halving argument](research/descent-or-merger.md#all-upward-rays-protect-the-second-halving-after-a-restart)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
