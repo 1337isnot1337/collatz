@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [sixth-even alternate-parent comparison](mergers-and-sieves.md#sixth-even-alternate-parents-versus-first-arrival-counts) distinguishes capped incoming minima from counts of prescribed first arrivals.
+
 The [fifth-site legality comparison](mergers-and-sieves.md#fractional-signed-targets-versus-physical-inverse-legality) separates formal inverse words on signed rationals from legal inverse moves at positive integer sites.
 
 The scan closed on December 6, 2026, US Central time (December 7 UTC). It found no verified proof or disproof of the full conjecture. The research question is whether every positive start greater than one eventually falls below itself or joins the orbit of a smaller positive start. Either universal statement gives convergence by strong induction. The shortcut map sends an odd input to $(3n+1)/2$. The topic notes specify when a source instead counts ordinary steps or odd-to-odd returns. [Research state](../STATE.md) · [First-descent argument](../../research/first-descent.md)

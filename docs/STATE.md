@@ -230,6 +230,9 @@ The [short-lock fifth-site classification](../research/descent-or-merger.md#exac
 
 The [forced sixth even predecessors](../research/descent-or-merger.md#transport-to-the-forced-sixth-even-predecessors) transfer exact costs on 775 short cells; the remaining 425 have an odd alternative parent.
 
+The [short sixth-even alternate-parent census](../research/descent-or-merger.md#exact-short-sixth-even-costs-with-an-alternate-parent) classifies the remaining 425 cells and opens 128 previously empty cells. All 1,200 short sixth-even cells now have exact capped minima: 411 whole-class, 32 partial, 757 excluded. The alternate branch has no absorbing target, so the next case is the long-clock nonzero cutoff.
+
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.

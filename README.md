@@ -456,3 +456,5 @@ The [negative-five exit census](research/descent-or-merger.md#the-five-cycle-exi
 
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 The [short fifth-site merger certificate](research/descent-or-merger.md#exact-short-clock-fifth-site-merger-costs) gives exact capped minima on the phase-1 shell, without bounding later or more expensive mergers.
+
+The [short sixth-even certificate](research/descent-or-merger.md#exact-short-sixth-even-costs-with-an-alternate-parent) compares both predecessor routes and gives exact minima within its stated even-step budget.
