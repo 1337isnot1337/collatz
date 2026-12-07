@@ -352,3 +352,5 @@ The [post-agreement cut comparison](mergers-and-sieves.md#removing-signed-loops-
 The [clock-0/3 cofactor census comparison](mergers-and-sieves.md#a-complete-cofactor-class-census-for-two-negative-cycle-exits) separates exact finite cofactor coverage from earlier depth-cost exclusions and nonexhaustive constructions.
 
 The [two-clock physical-root comparison](mergers-and-sieves.md#matching-physical-roots-at-two-different-exit-clocks) contrasts identical complete cofactor sets with prescribed common-future templates.
+
+The [physical rotation comparison](exceptional-paths.md#rotating-a-contracting-word-at-a-small-discrepancy-height) credits the existing affine-offset tail and mechanical cycle-gap results, and separates the high-entrance penalty for noncanonical cuts.

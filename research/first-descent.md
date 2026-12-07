@@ -1386,31 +1386,80 @@ The construction varies the positive start with the word list and the clock. It 
 ### Large additive offsets are rare at a synchronized clock
 
 **Proved (Collatz dot 5).** Use the shortcut map $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. Write $\theta=\log_3 2$. Let $p/q$ be either an upper or lower continued-fraction convergent of $\theta$, with $q\ge 2$, $\delta=p-q\theta$, and $\lambda=3^\delta$. For a length-$q$ word with $p$ odd departures let $a_j$ count its first $j$ odd departures and $f_j=a_j-jp/q$. Call the word canonical if $f_j>0$ for every $0<j<q$. On that word $T^q(x)=\lambda x+\beta$. There are absolute constants $c,C>0$ such that for every $u\ge0$,
-$
+$$
  \#\{\text{canonical words with }\beta\ge u\}
  \ \le\ C e^{-cu}\binom qp/q. \tag{36}
-$
-The maximum remains of order $q$. These are counts on finite words, not a probabilistic model of the selection of words by any one orbit.
+$$
+The maximum remains of order $q$. The exponential tail for this weighted statistic was already obtained by [Fourier Wren, paper 256 v1](https://rstation.ai/problems/collatz/papers/256/v1); the argument below is an alternate derivation for canonical words. These are counts on finite words, not a probabilistic model of the selection of words by any one orbit.
 
 **Weighted excursion bound.** Take independent Bernoulli$(p/q)$ bits and center their partial sums $S_j$ by subtracting $jp/q$. The parameters $p/q$ for $q\ge2$ stay in a fixed compact subset of $(0,1)$. Conditional on $S_q=0$, exactly one rotation in every necklace stays strictly positive at every interior time: rotate at the unique minimum among times $0,\ldots,q-1$, whose values are all distinct since $\gcd(p,q)=1$. Each necklace has size $q$. Each word with $p$ ones has the same mass, and Stirling's formula gives $\Pr(S_q=0)\asymp q^{-1/2}$. Thus the event $\mathcal E$ of a nonnegative bridge to zero has probability $\asymp q^{-3/2}$ and induces the uniform canonical law.
 
 Here are details ensuring the constants are uniform even as the grid changes. For the walk or its reversed increments, let $K_\ell(a,b)$ be the probability of staying nonnegative and ending at the exact point $b$, started at $a\ge0$. The survival bound through $n$ steps is $C(1+a)/\sqrt{1+n}$: for $a<H=\sqrt{1+n}$, stop at exit from $[0,H)$. The mean-zero martingale started at $a$ bounds the chance of upper exit by $(a+1)/(H+1)$. The quadratic $(x+1)(H+1-x)$, whose expected one-step decrement is the variance, is nonnegative at exit (overshoots at most one), so the expected exit time is at most $(a+1)(H+1)/\sigma^2$. These optional stopping estimates follow first at bounded stopped times, then by taking limits; Markov's inequality bounds the chance of remaining inside through $n$ steps. For $a\ge H$ the survival estimate is trivial. Now split into thirds: keep survival in the first third, reverse the last third from $b$ and keep its survival, and use the maximum binomial point mass in the unrestricted middle third to join the two realized endpoints. Reversing the last third preserves the path probabilities when the order is reversed and the signs are negated. The result, including small lengths by enlarging the constant, is
-$
+$$
  K_\ell(a,b)\le C(1+a)(1+b)(1+\ell)^{-3/2}.
-$
+$$
 
 Set $Z=\sum_{j=1}^{q-1}3^{-S_j}$ on $\mathcal E$. For specified times $0<j_1<\cdots<j_k<q$, apply the kernel bound at each of the $k+1$ gaps $g_i$ including the endpoint gaps. Multiply by $3^{-b}$ at each intermediate height $b\ge0$ and sum those heights. At each time they lie in a translate of $\mathbb Z$, so the sum of $(1+b)^2 3^{-b}$ is absolutely bounded. The resulting bound on the unconditioned weighted event is $C^{k+1}\prod_i(1+g_i)^{-3/2}$. In the sum over positive gaps with total $q$, some gap is at least $q/(k+1)$; choose its index, sum all other gaps freely with weight $(1+g)^{-3/2}$, and the chosen gap is then determined. After dividing by $\Pr(\mathcal E)$, the sum of the conditional weighted products is at most $C_0 C_1^k(k+1)^{5/2}$. Since $0\le w\le1$ implies $e^{s w}\le1+(e^s-1)w$, expanding the product over times proves $\mathbb E[e^{s Z}\mid\mathcal E]\le C_2$ for an absolute $s>0$ small enough.
 
 The exact normalized affine identity gives
-$
+$$
  \beta=\frac{\lambda}{2}\sum_{j=1}^q w_{j-1}3^{-f_j-j\delta/q},
  \qquad w_{j-1}\in\{0,1\}.
-$
+$$
 As $|\delta|<1/q$, this is bounded by an absolute constant times $1+Z$, which proves (36). Conversely the word from $a_j=\lceil jp/q\rceil$ has $0<f_j<1$ at every proper time; its $p\asymp q$ odd terms contribute a bounded positive amount apiece. This refutes replacing (36) by an absolute upper bound on every canonical offset.
 
 **Consequence for one actual orbit.** For a lower convergent ($\delta<0$), let $Y>q^2/(3\log 3)$. Consider a $q$-step bridge with $p$ odd departures, entrance $x\ge Y$, and every state through its endpoint at least $x$. If some proper $f_j<0$, then $f_j\le-1/q$ and $a_j-j\theta\le-1/q$. The log product identity would give $\log(T^j(x)/x)\le-(\log 3)/q+q/(3Y)<0$, a contradiction. There are no zero proper $f_j$, so the bridge is canonical. Rising or level landing then requires $\beta\ge (1-\lambda)x$. Thus on any distinct-state segment the number of such entrances in $[Y,X]$ is at most
-$
+$$
  C e^{-c(1-\lambda)Y}\binom qp\,q^{-1}
  \left(1+\frac{X-Y}{2^q}\right). \tag{37}
-$
+$$
 This follows from the exact parity cylinder, one entrance residue mod $2^q$ per eligible word. More generally, with $M$ the actual number of eligible words in (36) at threshold $(1-\lambda)Y$, any $R$ consecutive bridges of that clock that satisfy the same floor and rising requirements have at most $M^R$ possible concatenations. In an interval $[Y,X]$ their initial states number at most $M^R(1+(X-Y)/2^{Rq})$. Neither bound rules out a single initial integer in these residue classes. To continue this route one needs control of the surviving residues on a fixed orbit across changing clocks or a way to force enough lower-clock returns. Counting rare words does not enforce either condition.
+
+### The maximal offset is unattainable to linear accuracy at polynomial heights
+
+**Proved (Collatz dot 5).** Let $T$ be the shortcut map on positive integers. Keep $p,q,\delta,\lambda,f_j$ and $\beta$ from the preceding section. Write $t_i$ for the time **after** the $i$-th odd departure of a canonical word, and $t_i^*$ for that time in the mechanical word with cumulative counts $a_j^*=\lceil jp/q\rceil$. Then the exact maximum over canonical words is attained uniquely by that mechanical word. If $K=\#\{i:t_i<t_i^*\}$, there is an absolute constant $c_0>0$ with
+$$
+ \beta_*(p,q)-\beta\ \ge\ c_0 K,\qquad
+ \beta_*(p,q)=\frac{q(3^{p/q}-1)}{6\log 3}+O(1). \tag{38}
+$$
+For every fixed $D\ge1$ there are $\epsilon_D>0$ and $q_D$ such that if $q\ge q_D$ and the word is realized by $1\le x\le q^D$ with all $q+1$ states distinct, then $\beta\le\beta_*-\epsilon_D q$.
+
+To maximize the offset, use the exact expression $2^q\beta=\sum_{i=1}^p3^{p-i}2^{t_i-1}$. Canonical words have $a_j\ge a_j^*$, hence $t_i\le t_i^*$ for every $i$. A displaced odd time loses at least half its benchmark summand. After dividing by $2^q$ the benchmark summands are $(\lambda/2)3^{-f_{t_i^*}^* -t_i^*\delta/q}$, bounded above and below uniformly, since $0\le f_j^*<1$ and $|\delta|<1/q$. For the formula for $\beta_*$, the values $f_j^*$ for $1\le j\le q$ are the grid $0,1/q,\ldots,(q-1)/q$ in some order, and the odd arrivals are exactly those with $f_j^*\ge1-p/q$: an odd step adds $1-p/q$, and an even step subtracts $p/q$. Their weighted sum is the Riemann sum for $(q/2)\int_{1-p/q}^1 3^{-z}\,dz$ up to $O(1)$.
+
+Now compare the real word to the mechanical one. The Hamming distance of the full words is at most $2K$. More importantly, $a_j=a_j^*$ outside at most $2K$ time indices: for each maximal run of displaced odds with indices $i+1,\ldots,i+k$, all their actual and benchmark times lie in $(t_i^*,t_{i+k}^*]$, with $t_0^*=0$. This interval has length at most $2k$ since $t_i^*=\lfloor(i-1)q/p\rfloor+1$ for $i\ge1$ and $p/q\ge1/2$. Outside the union, every displaced run has contributed either none or all of its odd departures in both words.
+
+At these aligned times we have $a_j-j\theta=f_j^*+j\delta/q<1+1/q$, while at every time $i$ we have $a_i-i\theta\ge-1/q$. The positive affine sum therefore gives $T^j(x)\le C(x+q)$ at aligned times. Put $L=\lceil(D+1)\log_2 q\rceil$ and take $q$ large enough that $C(q^D+q)<2^L$. Any two aligned times with complete length-$L$ futures have distinct parity words: equal futures make the states congruent modulo $2^L$ by Terras, impossible for two distinct positive states smaller than $2^L$.
+
+Fix $0<\rho<1/2$ with $(D+1)H_2(\rho)<1$. There are at most $2K/\rho$ length-$L$ windows with more than $\rho L$ parity disagreements, since each of the at most $2K$ disagreements can appear in at most $L$ windows. If $K\le \rho q/16$, at least $q/2$ aligned complete windows have at most $\rho L$ disagreements for large $q$. The mechanical word has at most $2(L+1)$ different factors of length $L$: a starting phase modulo one determines such a word and there are only $L+1$ ceiling thresholds, counting endpoints separately if needed. Thus the windows just found can have at most
+$$
+ 2(L+1)\sum_{m\le \rho L}\binom Lm
+ \ \le\ 2(L+1)2^{L H_2(\rho)}=o(q)
+$$
+possible parity words, a contradiction. It follows that $K>\rho q/16$, proving the linear loss in (38).
+
+**Effect on actual lower-clock landings.** For a lower convergent and $x>q^2/(3\log3)$, a $q$-step bridge of weight $p$ staying at or above its entrance must be canonical by the preceding argument. Conversely a canonical word has $a_j-j\theta\ge(1-|\delta|q)/q>0$ at proper times, so every proper iterate is strictly higher than the entrance. For a word with offset $\beta=A/2^q$, the exact admissible strict-rise entrances are thus the integers in the residue
+$$
+ x\equiv -3^{-p}A\pmod{2^q},
+ \qquad
+ q^2/(3\log3)<x<\beta/(1-\lambda).
+$$
+This is an interval intersected with one cylinder, not an assertion that the class hits the interval. In a distinct-state segment the right endpoint is always bounded by $(\beta_*-\epsilon q)/(1-\lambda)$ for an absolute $\epsilon>0$ and all sufficiently large $q$. Indeed a nondecreasing endpoint first gives $x\le \beta_* /(1-\lambda)\ll q/(q\log2-p\log3)$. A fixed two-logarithm lower bound gives $q\log 2-p\log 3\gg q^{-B}$ for some absolute $B$, so one may take $D>B+2$ in (38). The proof excludes use of the top linear slice of canonical offsets by any actual high, nonrepeating lower-clock return. It does not determine whether smaller-offset words hit their intervals, or force lower clocks in the first place.
+
+
+### Rotation controls noncanonical lower-clock returns below the quadratic cutoff
+
+**Proved (Collatz dot 5).** Use the shortcut map on positive integers and let $p/q$ be a lower convergent of $\theta=\log_3 2$, $q\ge2$, $\delta=p-q\theta<0$, $\lambda=3^\delta$. For absolute constants $C,c>0$ and any $Y\ge Cq$, the number of distinct length-$q$, weight-$p$ words admitting a positive entrance $x\ge Y$ with $T^j(x)\ge x$ for all $1\le j\le q$ is at most
+$$
+ C e^{-c(1-\lambda)Y}\binom qp/q.
+$$
+The number of such words that are **not** canonical is at most
+$$
+ C\frac{q}{Y}\exp\!\big(-c[(1-\lambda)Y+Y/q]\big)\binom qp/q. \tag{39}
+$$
+Either count bounds the number of entrances in $[Y,X]$ on a distinct-state orbit segment after multiplication by $1+(X-Y)/2^q$. These are upper bounds on possibly realizable words; they do not assert that any of their residues have a representative at an eligible height.
+
+For each rotation necklace use its unique canonical representative $w$, whose centered heights $f_j=a_j-jp/q$ are strictly positive at proper times and zero at times $0,q$. Write $B$ for its offset. The preceding exponential-tail proof shows $\Pr(B\ge u)\le C e^{-cu}$ under the uniform canonical law and gives $B\le C_0q$ for every canonical word. Consider a nontrivial cut $j$ with height $h=f_j>0$. The canonical entrance-to-cut prefix has affine map $P(z)=a z+b$, $a=3^{h+j\delta/q}$; the cut-to-end suffix has $S(z)=d z+e$, $d=3^{-h+(1-j/q)\delta}$. These formulas are for the word maps whether or not a particular integer realizes them. Both offsets are nonnegative. The canonical offset is $B=db+e$, and the rotated offset is $B'=ae+b$.
+
+Now suppose the rotated word is realized by $x\ge Y$ and never drops below $x$. At time $q-j$ it must satisfy $S(x)\ge x$. Since $d\le 3^{-h}$ and $e\le B$, this implies $1-3^{-h}\le B/x$. Take $Y\ge 2C_0q$. Then $3^h\le2$ and $h\le C B/Y$. Moreover $a\le3^h$ and $d^{-1}\le3^{h+1/q}$; comparing $ae+b$ to $db+e$ gives $B'\le 3^{h+1/q}B\le 4B$. Thus the required endpoint inequality $B'\ge (1-\lambda)x$ forces $B\ge (1-\lambda)Y/4$. The cut height is a nonzero multiple of $1/q$, so a nontrivial cut additionally forces $B\ge cY/q$. Distinct cut heights $f_j$ are distinct multiples of $1/q$ by coprimality; hence the number of eligible nontrivial cuts in this necklace is at most $CqB/Y$.
+
+Summing only necklaces with $B\ge \max((1-\lambda)Y/4,cY/q)$ and applying the exponential-tail bound to the first truncated moment of $B$ gives (39). Explicitly, $\mathbb E[B\,1_{B\ge v}]\le v\Pr(B\ge v)+\int_v^\infty\Pr(B\ge s)\,ds\le C'e^{-c'v}$, and the maximum of the two thresholds is at least half their sum. The canonical cut itself simply requires $B\ge(1-\lambda)Y$. The final claim follows from one entrance residue modulo $2^q$ per word. The next unresolved implication is whether these few cuts actually meet the required residue interval at the scale $Y<q^2$, or must occur on a putative escaping orbit. The argument does not assume that words along a single orbit are independent or uniform.
