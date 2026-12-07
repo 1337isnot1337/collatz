@@ -781,6 +781,59 @@ To justify completeness, at $J=0$ the three other penultimate moves before the s
 
 This gives an exact finite, nonoverlapping substitution for each of the three boundary kernels, landing among $J=2,S=1,H=6,H=8,J=3,H=32,J=11$. The two $H$ kernels share the $H=8$ family. It does not establish finite mass on those seven families: one must control their earlier returns or prove a bound by another method. Nor does it establish summability over the distinct reversal seeds.
 
+### Exact dyadic cuts at the common H=8 and H=32 predecessor families
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T$ and the shallow-prefix convention above. Take a fixed $H\in\{8,32\}$ and fix the right target $b>0$ prime to three, so the two terminal arms are $(9b+8+H,b)$ at lead four. Strip the maximal common even suffix of length $g$. The state just after the previous non-even step is
+$$(U,V)=2^g(9b+8+H,b).$$
+That step exists because the initial lead is zero. It cannot be right-only: the previous lead would then be five. It has left odd, so $U\equiv2\bmod3$, forcing $g$ odd. Its left precursor $(2U-1)/3$ is a unit since the preceding lead is at least three. The only further forbidden classes on the left are $g\equiv1\bmod6$ for $H=8$ and $g\equiv3\bmod6$ for $H=32$: the left terminal values are $7,4$ modulo nine respectively, and those classes are exactly when $2U\equiv1\bmod9$.
+
+The right-even candidate precursor is $((2U-1)/3,2V)$ at lead three, with $J=(2^{g+1}(8+H)-7)/3$. The right-odd candidate is $((2U-1)/3,(2V-1)/3)$ at lead four, with earlier $H=(2^{g+1}(8+H)-16)/3$. The latter requires $b\equiv1\bmod3$ and excludes $2^{g+1}b\equiv1\bmod9$. Each contributes the factor $(3/2)2^{-g}$ times the actual earlier prefix mass at the displayed pair. Reversing the listed steps is unique; parity and positivity are automatic on the retained congruence classes. The earlier kernel still requires the full prefix from the initial line with no prior reversal.
+
+The raw coefficient for a class $g\equiv1,3,5\bmod6$ is respectively $16/21,4/21,1/21$. Thus the raw total over both candidates is bounded as follows (this is not a bound on earlier prefix mass).
+
+| Target layer | $b\equiv2\bmod3$ | $b\equiv1\bmod9$ | $b\equiv4\bmod9$ | $b\equiv7\bmod9$ |
+| --- | ---: | ---: | ---: | ---: |
+| $H=8$ | $5/21$ | $9/21$ | $6/21$ | $10/21$ |
+| $H=32$ | $17/21$ | $33/21$ | $34/21$ | $18/21$ |
+
+This bounds the unweighted continuation dictionary sharply as a local inverse calculation. It is not a contraction on the sought kernels. Even locally the joint dictionary can exceed one at $H=32$: at $b=1,g=1$ the two predecessor pairs $(65,4)$ and $(65,1)$ each have coefficient $3/4$ and both reach $(49,1)$ after their marked step and one common half. These are local paths, not claims of incoming prefixes from the initial line. For $H=8$, where the raw coefficient is less than one, the inverse target sizes still grow as $2^g$; multiplying by a merely linear estimate would give only a constant bound per term. A sublinear bound with positive power saving along the explicit precursor rays, or summability of the normalized prefix weights there, would suffice. Nothing here proves that missing bound.
+
+### The seven fourth-grade shallow suffixes
+
+Independently reproduced by Collatz dot 6, December 7, 2026. Start at any positive reversal seed $(9a-1,a)$ at lead four and apply the positive shortcut. For suffix odd counts $(4,8)$, impose that the right count never trails the left, and require the endpoint $(b,9b+8)$. Exactly seven words occur:
+  
+| Clock | Least $a$ | Least $b$ | Later reversal seed |
+| ---: | ---: | ---: | ---: |
+| 9 | 159 | 227 | none |
+| 9 | 239 | 341 | none |
+| 10 | 91 | 65 | none |
+| 10 | 667 | 475 | none |
+| 10 | 743 | 529 | none |
+| 11 | 637 | 227 | 239 |
+| 11 | 1789 | 637 | 671 |
+
+Each row lifts by $(a,b)\mapsto(a+2^h m,b+729m)$, $m\ge0$, with coefficient $81/2^h$. Hence there can be two terms at the same $b$ under the first-reversal cut: exactly on $b\equiv227\bmod729$. Under a last-reversal cut the five remaining target classes are distinct.
+
+**Completeness of the finite clocks.** Let $A,B$ be the left and right offsets. Then $8=(B-9A+729)/2^h$. The right word starts odd (otherwise lead five occurs immediately); write $j$ for its zero-based second odd position. The left word shadows $-4$ for its first $j$ bits because $3a+1\equiv0\bmod2^j$. The fifth odd of that shadow is at clock seven, so $j\le6$. The seventh right odd distance from the endpoint is $d_7=h-j$ and the eighth is $h$. If $d_7\le12$ then $h\le18$. Otherwise the six nearest right odd distances must be $(1,\ldots,6)$ or $(1,\ldots,5,7)$: all other tuples contribute at most $1931/256$, and $(729+2187+729)/2^{13}$ bounds the two remaining terms and the correction, giving less than eight. The right word therefore has a terminal six-odd block of clock $L=6$ or 7. At the start of that block its two-odd prefix has numerator $9a+3+2^j$, divisible by $2^{h-L}$. The left word shadows $-4-2^j$ for those $h-L$ bits. For $j=1,2,3,4,5,6$ the fifth odd of this shadow occurs at clocks $8,8,9,9,10,8$ respectively (finite iteration of those six integers, interpreting odd by reduction mod two). Thus $h-L\le9$ and $h\le16$ in this case. This proves the bound 18.
+
+**Replay and short repeat.** Enumerate every odd representative $a$ with $1\le a<2^h$ for $8\le h\le18$; stop at the first lead above four or departure count exceeding $(4,8)$, or at $h$. Keep exactly the desired endpoint test. The command below reproduces the seven rows and records a later reversal if equal suffix ranks and $L=9R-1$ recur. Completeness of the binary representatives follows from the affine parity lift. The clock-eleven rows both use paired words $001/100$ up to a repeat reversal at clock three, then a grade-three suffix. This block sends $a\equiv5\bmod8$ to $c=(3a+1)/8$ with weight $3/8$; its inverse satisfies $5a-1=(8/3)(5c-1)$, so at fixed positive $c$ the permitted inverse chain has length $v_3(5c-1)$, and the weight sum over all its copies (including zero) is at most $8/5$. Neither the census nor the short repeat controls larger suffix grades.
+
+~~~sh
+node <<'JS'
+const T=n=>n%2?(3*n+1)/2:n/2;
+for(let h=8;h<=18;h++) for(let a=1;a<2**h;a+=2){
+  let l=9*a-1,r=a,p=0,q=0,seen=[],ok=true;
+  for(let j=1;j<=h;j++){
+    p+=l%2; q+=r%2;
+    if(p>q||p>4||q>8){ok=false;break;}
+    l=T(l); r=T(r);
+    if(p===q&&l===9*r-1) seen.push(r);
+  }
+  if(ok&&p===4&&q===8&&r===9*l+8) console.log(h,a,l,seen);
+}
+JS
+~~~
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

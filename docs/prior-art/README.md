@@ -186,6 +186,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Terminal predecessors of shallow entrance lines](inverse-orbits-and-sufficient-sets.md#terminal-predecessors-of-shallow-entrance-lines) records the finite substitution and its remaining fixed-target gap.
 
+[Dyadic cuts and the next shallow suffix grade](inverse-orbits-and-sufficient-sets.md#dyadic-cuts-and-the-next-shallow-suffix-grade) records the residue filters and the independently reproduced seven-word census.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

@@ -282,3 +282,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### Terminal predecessors of shallow entrance lines
 
 [Armstrong’s pinned R81 affine history cells](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) and [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) concern affine parity histories and forward replacement, not these seven paired predecessor families. The exact inverse menu here follows directly from the signed recurrence and the unit constraints, independently of external code. [Witnesses and inverse menu](../../research/left-to-solve-hypotheses.md#finite-terminal-reductions-on-all-three-shallow-entrance-lines).
+
+### Dyadic cuts and the next shallow suffix grade
+
+[Armstrong’s pinned R81 affine history cells](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) give background for affine parity coding; [Petojević–Tamura, arXiv:2611.39424v1, §11](https://arxiv.org/html/2611.39424v1) concern genuine forward coalescence. Neither supplies the dyadic phase deletion or the seven-word shallow suffix census. The latter was independently replayed and is finite-grade only. [Dyadic proof](../../research/left-to-solve-hypotheses.md#exact-dyadic-cuts-at-the-common-h8-and-h32-predecessor-families) · [Suffix proof and replay](../../research/left-to-solve-hypotheses.md#the-seven-fourth-grade-shallow-suffixes).
