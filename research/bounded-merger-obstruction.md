@@ -1646,3 +1646,28 @@ The common split input has the same coefficient in every full residual word. The
 There is an analogous unconditional bound on a **band-screened word bank**, even before comparing actual source sizes: if \(s\) is the common full inverse slope and \(\beta=(243/128)s\), then each suffix starting E must have slope \(<\beta\), as shown in the analytic suffix budget bound. Replace \(b/2\) by \(\beta b/2\); the count is at most \(\lceil \beta b/2^{\ell+1}\rceil\). The termwise exponent cutoffs can reduce this further. For the clock-four progression, \(\lceil(2^{12}-1)/\eta_{12}\rceil=104151\), the pair shares two final O's, and it attains the width 2 from the physical bound.
 
 Finally, on a fixed landing lift \(y=y_0+C3^q t\) with \(3\nmid C\), every word with these fixed counts has source \(x(t)=x(0)+C2^{e+q}t\). A final string of \(k\) further O's is legal exactly when \(x(t)+1\equiv0\bmod3^k\), specifying one class of \(t\) per source. Distinct sources give disjoint such classes as soon as \(3^k\) exceeds their width. Thus a finite cache need not retain exponentially many candidates at the same equal-cost residue; it may keep the minimum within each required future residue, and the number of distinct sources is already linearly bounded. It cannot in general discard all but one: the actual example exhibits the two distinct next-digit choices at the first minimum-budget clock. A uniform bound on the budget or an actual-orbit forcing argument remains open.
+
+## From a minimum-even physical merger to a coefficient-safe smaller start
+
+**Proved (Collatz dot 2).** Let \(T\) be the positive shortcut map and let \(n>1\) be coefficient-safe, meaning that every actual nonempty forward prefix from \(n\) has multiplier \(3^p/2^a\ge1\). In particular \(n\) is odd. Let \(y=T^a(n)\), \(a\ge1\), have \(y\le(243/128)n\), and suppose some \(m<n\) reaches \(y\). Choose a witness with the **minimum** incoming even count \(e\ge1\). If
+\[
+        n\ge\left\lceil(2^e-1)/\eta_e\right\rceil,\qquad n-m>e/2
+\]
+(with \(\eta_e\) as in the width proof), then \(m\) itself is coefficient-safe. The same conclusion for \(e=0\) follows directly from the all-odd incoming word and its zero shifted loss.
+
+By minimality \(m\) is odd, since otherwise dropping its first E gives a smaller source at a lower budget. For a reverse suffix beginning E, its pre-suffix source is at least \(n\) by the same minimality. The large-start argument from the width proof then gives inverse suffix slope \(<1\), as the final source is below \(n\). Thus every nonempty forward incoming prefix ending at an E has coefficient \(>1\). A prefix ending O either contains only O's or is an expanding earlier prefix times a positive power of \(3/2\). Hence **every** incoming prefix coefficient exceeds one, irrespective of which minimum-cost witness is selected.
+
+Write the original landing as \(y=c n+B\) in unshifted coordinates. Its first odd departure contributed \(c/3\) to \(B\), and all remaining offsets contributed nonnegative amounts, so \(B\ge c/3\). Write the inverse incoming word in shifted coordinates as
+\[
+                       m+1=s(y+1)-L.
+\]
+Each shift subtraction in \(L\) is half the slope of the suffix beginning at its E; hence \(L<e/2\). If \(s c\ge1\), then \(s\ge128/243\) by \(c\le y/n\), and
+\[
+ n-m = n+1-s(y+1)+L
+      \le 1+L-s(B+1)
+      \le 2/3+L-s
+      < e/2+34/243.
+\]
+Since \(n-m\) is integral, this forces \(n-m\le\lfloor e/2\rfloor\), contradicting the gap assumption. Therefore \(1/s>c\). All subsequent multipliers on the path from \(m\), beyond the meeting, are \(c'\,(c_{a+j}(n)/c)\) with \(c'=1/s\); these are \(>1\) by the original coefficient-safety hypothesis. This proves the transfer. When \(e=0\), \(L=0\) and the same inequality would force \(n-m<1\).
+
+A failing transfer now requires a minimum-even smaller source in the **short gap window** of at most \(\lfloor e/2\rfloor\), or one of the explicit scale hypotheses to fail. The termwise floor from the width bound can shrink the window: use \(L\le\sum_{j=1}^e 2^{j-1}\rho^{m_j}\), where \(m_j\) is the least \(q\ge1\) with \(2^j\rho^q<1\). For instance at \(e=24\) this sum is \(1076689836456922048676/109418989131512359209<10-34/243\), so a gap of 10 is enough, instead of the simple sufficient gap \(>12\). Exact comparison of the rational sums uses only powers of two and three. This differs from the earlier [additive odd-budget transfer](descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety): it charges the **minimum even count**, with a scale hypothesis, rather than the odd length of an arbitrary incoming word. It does not yield the still-unproved pointwise supply of a qualifying minimum-budget merger.
