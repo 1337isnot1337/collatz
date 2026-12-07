@@ -150,3 +150,35 @@ Using $M_A\le H+(Q+L)\alpha/\log2+O(1)$ and the cap $Q+L\le B_*$ bounds the righ
 For the sharper short-continuation case $Q=(1+o(1))A$, $L=o(A)$, the allowed hole length is at most $(2\alpha-\log2)M_A/\log3+o(A)$. Here $M_A/A$ lies between $1/2-o(1)$ and $\log_2(3/2)+o(1)$, so the resulting ceiling is at most about $0.063A$. Equivalently along any subsequence on which these normalized even-clock sets (with endpoints) converge as compact subsets, the complement of the limit inside $[0,1]$ has Lebesgue measure at most the corresponding ceiling. Indeed any finite selection of disjoint closed subintervals of that open complement is eventually empty, so (103) applies; finite selections approach the full measure. This conclusion concerns where the even steps occur; it is not a lower bound of linear order on their number.
 
 The binary-form estimate and its separation argument were supplied by the project background review; the combined bounds (103) and limiting hole measure use the physical terminal cap and excursion tradeoff. The obstruction detects large gaps in the copied positive passage. It does not force such gaps on an actual path or address a sufficiently spread-out passage, and it excludes only the stated carry-back architecture.
+
+## An effective bound on the first even clocks of the copied shadow
+
+Let $T$ on positive integers be $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. In shifted coordinates $U=x+1$, its inverse branches are $E(U)=2U-1$ and $O(U)=2U/3$ (the latter is available exactly when $3\mid U$). Use the high positive shadow of the preceding sections, $U_*=a2^b-d\ge2$, where $a=2^g-1$, $b=M_A-H-g\ge2$, and $d=d_A$ is a positive integer. For **every** finite legal inverse path from $U_*$, let $Q$ be its odd count and $J$ its even count, and put $D_0=1+g+\log d$. There is an absolute effective $C$ such that
+$$
+ Q\le D_0\bigl(C\log(2+b)\bigr)^{J+1}. \tag{104}
+$$
+For a physical carry-back apply this only up to the end of its copied positive passage, not to its subsequent continuation.
+
+In inverse order, let $j_i$ be the number of odds before even inverse $i$, with $j_0=0$. After any prefix with $r$ odds and $e$ evens the shifted integer is
+$$
+ U=2^e(2/3)^r(a2^b-R_e),\qquad
+ R_e=d+\sum_{i=1}^e 2^{-i}(3/2)^{j_i}.
+$$
+Indeed an odd inverse changes only the multiplier. At even inverse $i$, the multiplier doubles and the subtraction of one subtracts its reciprocal inside the parentheses. Thus $r\le v_3(a2^b-R_e)$, and the expression being valued is strictly positive. Multiplying by $2^{e+j_e}$ gives an integer numerator for $R_e$ bounded by $2^{e+j_e}(d+(3/2)^{j_e})$. In particular the rational logarithmic height $h(R_e/a)$ is $O(D_0+e+j_e)$; here $h(s/t)=\log\max(|s|,|t|)$ in lowest terms.
+
+If $v_3 R_e\ne v_3 a$, the difference valuation is at most $v_3 a=O(g)$. Otherwise both $2$ and $a/R_e$ are ternary units. Yu's two-factor bound for a nonzero $3$-adic form (see [Bugeaud, Theorem G](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf#page=6) for the general statement) gives
+$$
+ v_3\!\left(2^b a/R_e-1\right)
+ \ll (1+h(a/R_e))\log(2+b).
+$$
+The field and prime are fixed, the exponents are $b,1$, and no independence hypothesis is needed. If the form is a unit, the bound holds trivially. Adding $v_3 R_e=v_3 a$ proves $r\le C_1(D_0+e+j_e)\log(2+b)$ in both cases. Apply this at the prefix just before even inverse $e+1$, then at the final prefix, by setting $j_{J+1}=Q$. For $V_e=D_0+e+j_e$ the inequalities give $V_{e+1}\le (2+C_1\log(2+b))V_e$. Iteration from $V_0=D_0$ proves (104).
+
+In particular, for families with $Q\asymp A$, $b\asymp A$ and $D_0=O(A^\delta)$ for fixed $0\le\delta<1$, one has
+$$
+ J\ge(1-\delta-o(1))\frac{\log A}{\log\log A}.
+$$
+For the analogous bound on the first few even clocks use $j_k\le D_0(C\log(2+b))^k$ for every fixed $k\le J$. The sublinear-height hypothesis is not automatic; for example it follows from $H+g+|M_A-A/2|=O(A^\delta)$ by the reflected bound for $d_A$.
+
+The logarithm cannot be deleted from the first-clock bound even for bounded $a,d$. Take $g=2,d=6$ and $b=1+2\cdot3^k$ for any $k\ge0$. Then $U_*=3(2^b-2)$ and $v_3(U_*)=2+k$ by lifting the exponent for $4^{3^k}-1$. Exactly $2+k$ successive odd inverses are possible from that positive shadow before an even inverse is necessary. These are also the shadow parameters of the canonical reflected packet with $h=1,q=2,A=2(b+2)$; the example does not claim a successful carry-back.
+
+This is quantitative at scales where the fixed-group Subspace Theorem does not give a numerical or growing-group estimate. It still permits spread-out clocks, and when $\log d$ is a fixed fraction of $A$ the lower bound can be vacuous. The unresolved implication is that **every** physically attainable short carry-back violates a necessary condition, including those with dispersed evens or a large reflected defect. Proving (104) neither gives that implication nor excludes an unbounded positive orbit.

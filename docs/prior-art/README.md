@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [effective valuation comparison](exceptional-paths.md#effective-ternary-bounds-for-the-first-copied-even-clocks) distinguishes a two-logarithm height bound from grouped-clock and residue-class results.
+
 The [signed deficit comparison](mergers-and-sieves.md#the-signed-deficit-place-product) distinguishes simultaneous remainders from two-place barriers and single smooth-power differences.
 
 The [simultaneous remainder comparison](mergers-and-sieves.md#the-fixed-count-subspace-theorem-bound) separates the fixed-count positive inverse-word bound from digit-sum and local one-equation results.

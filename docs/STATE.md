@@ -1,5 +1,7 @@
 # Research state
 
+An effective ternary valuation bound forces the copied positive shadow to use at least $(1-\delta-o(1))\log A/\log\log A$ even inverses when the copied clock is proportional to $A$ and the logarithmic defect height is $O(A^\delta)$, $\delta<1$. Spread-out histories and large defects remain. [Effective copied clocks](../research/carry-back-height.md#an-effective-bound-on-the-first-even-clocks-of-the-copied-shadow)
+
 Pairwise ternary precision in the reverse elimination and a switch-dependent hinge extend the joint cover to first switches as early as $0.26Q$, with over $0.0035-o(1)$ of filtered lengths uncovered in the $[Q,1.08Q]$ band. [Pairwise precision](../research/descent-or-merger.md#pairwise-ternary-precision-reaches-earlier-first-switches)
 
 The signed split deficit has the same ternary exponential lower rate as the positive label when the power-of-two exponent is linear in the rise length. This raises the fixed-count incoming even budget by $\log_2(3/2)r$ up to sublinear error. It also constrains concentration of odd steps in any fixed number of initial blocks even if the total block count grows. [Signed deficit bound](../research/descent-or-merger.md#the-signed-deficit-also-needs-full-ternary-exponential-size)

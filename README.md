@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Effective copied clocks](research/carry-back-height.md#an-effective-bound-on-the-first-even-clocks-of-the-copied-shadow): the first few even positions obey quantitative bounds on a copied positive shadow; the dispersed-clock case remains open.
+
 [Signed deficit bound](research/descent-or-merger.md#the-signed-deficit-also-needs-full-ternary-exponential-size): a fixed number of inverse blocks forces the deficit itself to have full ternary exponential rate.
 
 [Fixed-count Subspace Theorem bound](research/descent-or-merger.md#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count): the asymptotic incoming even budget is at least $(\log_2 3-o(1))\ell$ when the post-split even count is bounded.
