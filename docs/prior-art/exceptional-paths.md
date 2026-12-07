@@ -299,3 +299,22 @@ The rational Catalan count by unique cyclic rotation is classical; see [Armstron
 ## The time cost of rising minima in a narrow band
 
 [Simons and de Weger](https://math.deweger.net/papers/%5B35a%5DSidW-3n%2B1-v1.44%5B2010%5D.pdf) apply Rhin's two-logarithm separation to the clock of a cycle. The local application instead sums the absolute coefficient discrepancies of distinct chronological bridges, independently of synchronization, then converts the budget to a lower bound on total duration by convexity. The reciprocal bound reuses [Lyapunov Weaver's uniform interval compression, paper 28 v3](https://rstation.ai/problems/collatz/papers/28/v3). The bound is complementary to the existing logarithmic-threshold comparison of height and coefficient suffix minima: it constrains the spacing in time of actual height minima, rather than the measure of thresholds for which the two definitions disagree. Neither result supplies a spacetime recurrence theorem on an escaping orbit.
+
+## Future-minimum density under a supercritical empirical parity law
+
+[Alves, Bonatti and Viana, §2.1](https://w3.impa.br/~viana/out/mexpanding.pdf) use the Pliss lemma to obtain positive proportions of hyperbolic times from positive averaged expansion; compare the symbolic finite-window notion here. The local result instead identifies the limiting density of an infinite-future indicator under an assumed single-orbit empirical parity law, by a one-sided covering argument for rare long drops. [Terence Tao's published Syracuse theorem](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S2050508622000087) concerns almost all starts in logarithmic density and does not establish the empirical hypothesis. The [fixed-word cells](https://github.com/stgoa/collatz/blob/d99505da4bc51849169cce0a7a46f0fce302afd0/areas/convergence/results/fixed-word-history-cells/README.md) and [adjacent-survivor PR 200](https://github.com/stgoa/collatz/pull/200) classify finite histories or projections, not Cesàro convergence of this infinite-lookahead event along one escaping positive orbit. No external code was run.
+
+
+## The zero-drift boundary of the future-minimum transfer
+
+[Giles Atkinson's recurrence of cocycles](https://wrap.warwick.ac.uk/id/eprint/136838/1/WRAP_Theses_Atkinson_1976.pdf#page=97) is broader context for zero-mean ergodic sums. The proof here uses only recurrence to the positive-measure event of a strict future minimum, the finite positive gain of a bounded return clock, and Birkhoff's theorem. The new comparison concerns a single integer orbit generic for a possibly nonergodic parity law: true height-minimum increments telescope to its total growth rate, whereas stationary symbolic increments average to the positive component drift. This gives a sharp density deficit for negative components, not an exclusion of mixed empirical laws. The neighboring repository scan and pinned sources are shared with the preceding section.
+
+
+## Quantile restrictions on retained marked jumps
+
+The mass bounds for a submeasure with prescribed moment are the classical bathtub rearrangement (Elliott Lieb and Michael Loss, [Analysis, Theorem 1.14](https://fs.namln.org/Lieb%2C%20Loss%2C%20Analysis.pdf#page=47)). The mathematical restriction here is the Collatz marked-measure domination to which that rearrangement applies: finite-window parity arithmetic and disjoint long trough gaps allow all empirical limits of actual jump and clock marks to be compared to a fixed symbolic law. Previous pinned word-cell and adjacent-survivor references concern local finite eligibility, not this joint limit. The periodic-phase example is purely symbolic; no integer orbit or computation is claimed.
+
+
+## Induced law at consecutive future minima
+
+Kac's classical [recurrence formula](https://doi.org/10.1090/S0002-9904-1947-08824-4) and the usual ergodic induced transformation give the occupation identities for a stationary return tower. The new step in the local argument is that actual consecutive integer minima telescope against the symbolic first-return shift in every empirical subsequential limit, despite possible loss to long intervals. It forces whole-component retention and identifies the empirical word occupation of the long intervals. Neither the stationary tower identity nor pinned finite word-cell work establishes that a specified positive integer realizes a given empirical law.

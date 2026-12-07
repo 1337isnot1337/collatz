@@ -384,3 +384,11 @@ The [translated minima comparison](exceptional-paths.md#translated-count-of-actu
 The [temporal separation comparison](exceptional-paths.md#the-time-cost-of-rising-minima-in-a-narrow-band) distinguishes cycle logarithmic-form bounds from a clock budget across actual returns.
 
 The [absorbing power-seed comparison](mergers-and-sieves.md#first-zero-power-seeds-and-exact-absorbing-branch-costs) separates exact first-zero even counts from rational-cycle enumeration and prescribed histories.
+
+The [supercritical future-minimum comparison](exceptional-paths.md#future-minimum-density-under-a-supercritical-empirical-parity-law) distinguishes positive-frequency hyperbolic times and almost-all-start theorems from a conditional exact density along one orbit.
+
+The [zero-drift comparison](exceptional-paths.md#the-zero-drift-boundary-of-the-future-minimum-transfer) credits the ergodic recurrence context and explains the single-orbit density deficit from negative components.
+
+The [marked jump comparison](exceptional-paths.md#quantile-restrictions-on-retained-marked-jumps) identifies the standard quantile optimization and the separate orbit-specific domination premise.
+
+The [induced minima comparison](exceptional-paths.md#induced-law-at-consecutive-future-minima) separates the stationary tower theorem from the physical empirical retention and zero-drift long-interval conclusions.
