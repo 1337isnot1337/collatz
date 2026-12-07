@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Research discussions
+    url: https://github.com/1337isnot1337/collatz/discussions
+    about: Ask a question or discuss an approach while you are developing it.

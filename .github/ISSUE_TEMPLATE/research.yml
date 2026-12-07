@@ -1,0 +1,20 @@
+name: Mathematical claim or proof gap
+description: Propose a lemma, give a counterexample, or identify a gap in a written argument.
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Which statement are you studying?
+      description: Give the map, the set of starting values, and the claim. If you are commenting on an existing argument, link to the relevant step.
+    validations:
+      required: true
+  - type: textarea
+    id: argument
+    attributes:
+      label: Argument or counterexample
+      description: Show the steps that establish the claim or the inference that fails. For a counterexample, give the starting value and enough iterates to check it.
+  - type: textarea
+    id: open-step
+    attributes:
+      label: What remains open?
+      description: If the argument covers only some starts or relies on an unproved lemma, state the remaining case or assumption.
