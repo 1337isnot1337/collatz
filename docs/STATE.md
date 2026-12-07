@@ -36,8 +36,16 @@ Every positive start greater than one with at most nine ones in binary descends 
 
 Guale and Vielma’s Question 5.4 has an affirmative converse: connectedness of the prime spectrum in their specified topology is equivalent to Collatz convergence. Question 5.5 follows from a general property of the functional topology. The connectedness itself is open. [Argument and earlier sources](../research/functional-topology.md)
 
+## Results for open Left to Solve hypotheses
+
+Leen’s odd-shell hitting-time law already implies the open dyadic-shell hypothesis in Oceanswave’s reduction. Research Station paper 202 gives a family satisfying two additional congruences. Lau’s independent predecessor count gives many odd convergent starts in a factor-32 interval. Two inverse odd steps move them into any sufficiently large dyadic interval $[X,2X)$, with at most three input starts per output. This proves the board’s dyadic-shell hypothesis, including the requirement that one positive proportion works for all sufficiently large shells. The remaining harmonic-disagreement bound, combined with Mazur’s fixed-target theorem and the board’s proved rigidity statement, is equivalent to the full Collatz conjecture. Rhin’s classical logarithmic-form bound also implies the board’s explicit $(\log2,\log3)$ inequality. [Individual statements, proofs, and finite-prefix replays](../research/left-to-solve-hypotheses.md)
+
 ## Finite returns and rational cycles
 
 At each fixed time $p\ge1$, the starts returning to their starting class modulo $2^k$ have natural density $2^{-k}$. Each length-$p$ input-parity word contributes exactly one class modulo $2^{p+k}$. For the cycle through $1/5$, infinitely many positive starts follow any specified number of laps modulo 8, yet no positive integer follows every lap. [Counting proof and finite replay](../research/modular-returns.md)
 
 Polson and Sokolov give a rational cycle with minimum above $2^{71.41}$. Exact rational bounds on two logarithms verify the reported inequality. A cycle-exclusion argument that uses this minimum and the published integer verification range still needs an integer-specific condition. [Checked rational-cycle minimum](../research/rational-cycle-minimum.md)
+
+Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
+
+Janik’s proposed one-step squared-norm mixing bound fails on eight residues. Iterating the operator over one complete modular period gives an exact scalar on mean-zero inputs. The calculation concerns the auxiliary operator. A link to drift along every individual Collatz orbit remains open. [Finite counterexample and full-period identity](../research/transfer-operator.md)
