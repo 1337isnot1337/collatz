@@ -102,6 +102,8 @@ On one explicit class of arbitrarily long near-returns, the first odd rebound ad
 
 For lengths equal to 5 modulo 6, a finite test decides the strict symbolic one-step bypass with a single incoming odd run. Even without an even budget its covered ternary share is essentially 3 to the power −22. [Decision and coverage bound](research/descent-or-merger.md#a-finite-test-and-a-coverage-bound-for-the-one-step-template)
 
+A mixed inverse word uses exactly three evens at the first rebound precisely for fall lengths 467 modulo 486 in the 5 modulo 6 branch, with the stated height and rise hypotheses. Five evens still cannot reach the landing from a smaller source. [Classification and witness](research/descent-or-merger.md#exact-three-even-mixed-bypass-at-the-first-rebound)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
