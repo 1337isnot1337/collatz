@@ -688,3 +688,36 @@ $$
 The affine slopes already agree, so the equality is exactly $F(-\eta)=-\eta$. This is a necessary condition on the fixed calibration, not on a different visitor word or a re-calibrated core. It is sufficient for this transport when the original block is legal and its output lies in the chosen core cylinder: the existing core divisibility by $2^k$ forces $2^{k+\ell}\mid x+\eta$, supplying the $p$ consecutive visitor odds.
 
 The parity-cylinder bijection extends to signed starts, since for a specified word integrality of its affine endpoint gives the same unique class modulo $2^\ell$ for positive or negative representatives. Hence any word fixing $-\eta$ must follow that actual signed orbit until it returns. For $\eta=7$ this orbit is $-7\to-10\to-5\to-7$, of least period three, so the only nonempty prepended words for this **unchanged** calibration and all-odd transport are powers of OEO. A different mixed block cannot widen the height range of this rule by the same transport. To reach a possible escaping orbit after the displayed height range, the next approach needs a different calibration, a non-all-odd incoming extension, or an unrelated pointwise descent argument.
+
+### The second-halving companion closes three of the five long-rise classes
+
+Collatz dot 1. Let $n=n_B=27+4096\cdot3^B$ with $B\ge25$, let $y=T^{19}(n)$, and write $y+1=2^a u$ with $u$ odd. Assume the five residual exponent classes above, $a\ge25$, and that the long rise's crest $c=3^a u-1$ admits at least two halvings. All clocks use $T(x)=x/2$ for positive even $x$ and $T(x)=(3x+1)/2$ for positive odd $x$. Under these conditions:
+- On $B\equiv5,9,21\bmod32$, an explicit smaller positive source arrives at $c/4$ with exactly one even departure in its incoming path.
+- On $B\equiv17,25\bmod32$, there is no smaller source at $c/4$ using at most 25 even departures. If this original halving run continues, the third, fourth, and fifth halvings still furnish no such source. No strict descent occurs through these stated landings.
+
+**The two routes to the second landing.** The shortcut inverse of an odd departure is legal precisely at a target congruent to $2\bmod3$. From $c/4$ it goes to $(c-2)/6$, and this value is $1\bmod3$ since $c\equiv-1\bmod9$. The next inverse is therefore forced to double, arriving at
+$$
+c'=(c-2)/3=3^{a-1}u-1 .
+$$
+The other route from $c/4$ doubles twice back to $c$, since $c/2\equiv1\bmod3$. None of the intermediate values in either reverse route is below $n$: for example $(c-2)/6\ge n$ follows from $y\ge n$ and $(3/2)^a\ge(3/2)^{25}>32$. Thus for any even budget $e$, the smaller-source set at $c/4$ is exactly the union of the sets at $c$ and $c'$ with budgets $e-2$ and $e-1$ respectively, omitting negative budgets. All the identities have positive integral states. In particular $z=(y-1)/2=2^{a-1}u-1$ rises to $c'$ in $a-1$ odd steps. The route from $z$ through $c'$ to $c/4$ is Hercher's published [half-start identity, Lemma 9](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf). The reverse split is needed here because the relevant threshold is the original $n$, not $y$ or $z$.
+
+**Positive exits on three classes.** Write $t=3^B$ and $y+1=(4096\cdot3^p t+V)/2^{19}$. The length-19 parity formulas in the earlier replay give the following values, all at the actual clock 19.
+| Exponent class | $p$ | $V$ | Extra odd inverses $s$ from $z$ |
+| ---: | ---: | ---: | ---: |
+| 5 | 12 | 15978496 | 0 |
+| 9 | 14 | 139677696 | 4 |
+| 21 | 13 | 47149056 | 2 |
+
+For the listed $s$, $3^s\mid V$ and $s\le p$, so $m+1=(2/3)^s(z+1)$ is a positive integer and its $s$ odd shortcuts reach $z$. It is strictly below $n+1$: the coefficient of $n-27$ is $(2/3)^s3^p/2^{20}<1$, and its value at $t=0$ is $(2/3)^s V/2^{20}<28$ in each row. Appending $a-1$ odd shortcuts followed by even, odd reaches $c/4$. This gives the promised path with one even departure even in the two cases where $z$ alone is not smaller. A merger with $0<m<n$ would discharge $n$ in an induction assuming that all positive starts below $n$ reach 1; the landing need not be below $n$.
+
+**Budgeted exclusion on the other two classes.** For $B\equiv17,25\bmod32$, $z\ge n$: compare the slope $3^{13}/2^{20}>1$ and the shifted values $46952448/2^{20}$ and $46821376/2^{20}$ at $t=0$, both above 28. The old certificate excludes the route through $c$ with 24 even departures, more than needed for a 25-even path to $c/4$. For the companion $c'$, let $e=24$ and localize its smaller visitors to the site after $L(24)=24$ odd steps from $z$, using $a-1\ge24$. The shifted affine site is exactly half of the shifted clock-43 site of the original path. In the previous certificate replace its denominator $d$ by $2d$ and repeat the same positive-ternary-valuation and endpoint-size tests. The two shadow trees have 690,456 and 673,738 word nodes, maximum odd counts 51 and 53, positive ternary margins 11 and 9, and no adverse affine comparisons on $t\ge3^{25}$ (including the equality check). This excludes the companion route in the same 25-even budget to the second landing, with no cap on the incoming clock other than the even count.
+
+At any odd-numbered halving $k$, the landing $c/2^k$ is $1\bmod3$, so only the matching inverse doubling is possible. At halving 4, the possible odd predecessor is $(c-8)/24$, which is a multiple of 3 because $c\equiv8\bmod9$. It is at least $n$ since $(3/2)^a>32$. A positive multiple of 3 has no odd predecessor, and every chain of inverse doublings stays a multiple of 3 and increases. Thus this branch gives no smaller visitor, regardless of budget. Through halving 5, $c/2^k\ge n$ by the same size estimate. The lower-bound conclusion through these landings holds when the corresponding halvings actually occur.
+
+This companion replay does not rerun a trajectory for each exponent. It checks fixed words symbolically at the two dyadic anchors, aborting if the 90-odd guard is reached; exhaustion proves the stated finite-budget comparison for the entire classes. Both the original and companion receipts were independently regenerated from the shared script.
+~~~sh
+python3 scripts/merger_27_tail_budget.py | cmp - results/merger-27-tail-budget.json
+python3 scripts/merger_27_tail_budget.py --half-shifted | cmp - results/merger-27-half-shifted.json
+~~~
+
+[Companion receipt](../results/merger-27-half-shifted.json). This leaves two exponent classes requiring a larger incoming budget or a later site if the run admits two halvings, and does not cover the one-halving branch. In a longer falling run the sixth halving is the next site that may introduce a smaller visitor by a new route.
