@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Effective displaced clocks](research/first-descent.md#effective-bounds-on-the-first-displaced-odd-positions) constrain dispersed suffixes with small cofactors; [successive odd runs](research/first-descent.md#the-next-odd-run-strengthens-the-terminal-binary-condition) give a stronger height floor for a sparse bridge followed by a long odd run.
+
 [Displaced odd steps](research/first-descent.md#displaced-odds-and-the-least-start-floor-above-offset-one): moving a bounded number of odds preserves the full least-start height rate, even for some offsets bounded away from one.
 
 [Late signed packet](research/descent-or-merger.md#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays): a large prefix affine subtraction is needed to avoid the restart-depth penalty at a structured late packet.

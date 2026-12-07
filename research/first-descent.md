@@ -2744,3 +2744,43 @@ $$
 An exponential violation of the bound gives a fixed-dimensional Subspace Theorem countersequence with height $\exp(O(q))$, after making the vectors primitive as above. To rule out a fixed rational relation, $X\ge3^p>2^q$ dominates all the $G_i$: each unsigned term of $C$ is at most $2^n(3/2)^k$, since there must be $k-j$ more odd positions after $s_j$, and this also covers the initial anchor. Our margin assumption makes the dominance exponential. Thus the coefficient of $X$ must vanish. Pass to limits of the normalized group endpoints and merge adjacent groups separated by $o(q)$, increasing $W$ only by $o(q)$ and preserving the violation. The other coefficients cannot cancel because the $G_i$ now have pairwise separated binary valuations exactly at their first clocks. This proves the bound.
 
 The project background review independently derived the offset window and the grouped bound for $k=o(q)$; the estimate above improves the group's real cost to $(3/2)^k$, allowing a linear number of displaced odds under the stated separation. Neither criterion supplies a reason an actual escaping orbit must enter the near-unit window or have substantial gaps between the displaced odd clocks.
+
+### Effective bounds on the first displaced odd positions
+
+Keep the positive shortcut map and the notation of the [displaced-odd height bound](#displaced-odds-and-the-least-start-floor-above-offset-one). Thus a word of length $q$ has $m$ initial odd steps and then a suffix of length $n=q-m$ containing $k$ more odd steps. Let $U=x+1=2^m t$ and let $s_i$ be the position of the $i$th odd within the suffix, with $s_0=0$. For every such positive realization there is an absolute effective $B$ such that
+$$
+ n \le (1+\log t)(B\log(2+q))^{k+1}.
+$$
+This statement also holds without near-critical weight or an expanding multiplier, provided the suffix is nonempty and starts even.
+
+After a prefix of the suffix with $j$ odd steps and total length $\ell$, its ordinary positive integer endpoint is
+$$
+ \frac{3^{m+j}t+C_j}{2^\ell},\qquad C_j=-3^j+\sum_{i=1}^j 2^{s_i-1}3^{j-i}.
+$$
+This follows by appending an even step, which doubles the denominator but leaves the numerator fixed, or an odd step, which triples the numerator and adds $2^\ell$ before doubling the denominator. In particular $C_j$ is odd (all $s_i\ge2$), and $t$ is odd since the first suffix departure is even and its shifted input is $3^m t$. The numerator is nonzero by positivity, so
+$$
+ \ell\le v_2(3^{m+j}t+C_j)
+        = v_2\!\big(3^{m+j}(-t/C_j)-1\big).
+$$
+The bases are rational $2$-adic units, and the height of $-t/C_j$ is $O(1+\log t+s_j+j)$. If the product is $-1$, its difference from one has valuation one. Otherwise one may square the product for an upper bound on the original valuation, so the bases can be taken positive. [Yu's two-factor bound](https://doi.org/10.1515/FORUM.2007.009), in the [rational form of Theorem 3 on page 3](https://math.colgate.edu/~integers/n33/n33.pdf#page=3), therefore bounds $\ell$ by $O((1+\log t+s_j+j)\log(2+q))$. The case $m+j=0$ follows directly by valuing $t-1$ (and positivity excludes $t=1$ then). Use the bound just before each next odd, where $\ell=s_{j+1}-1$, and finally at $\ell=n$. With $s_{k+1}=n+1$, this multiplies $1+\log t+s_j+j$ by at most $B\log(2+q)$ at each stage, proving the estimate. In fact $s_j\le(1+\log t)(B\log(2+q))^j$ for every $1\le j\le k$.
+
+Consequently if $n\asymp q$ and $\log t=O(q^\delta)$ for a fixed $0\le\delta<1$, then $k\ge(1-\delta-o(1))\log q/\log\log q$. This includes suffixes in which the displaced odds are dispersed; no fixed number of clock bands is assumed. Conversely the first even wait need not be bounded even for $t=1$: take $m=2^r$ with $r\ge1$ and $x=2^m-1$. Its state after the first $m$ odds is $3^m-1$, so the next run of even steps has exact length $v_2(3^m-1)=2+r$. Thus the logarithmic factor is sharp at the first wait with bounded cofactor. This example specifies a finite prefix only.
+
+The estimate has an effective constant and speaks to moderate numbers of displaced odds. It is weaker than the full asymptotic height exponent when bounded grouping is available, and does not imply that any exceptional positive orbit must have a small cofactor or follow this clock.
+
+
+### The next odd run strengthens the terminal binary condition
+
+For the same positive shortcut map, consider any family of actual $q$-step words with $p/q\to\theta=\log_3 2$ and $\Lambda=3^p/2^q>1$. Use $m,k,n,t,s_j$ as above, and assume $m-k\log_2(3/2)\ge c q$ for some fixed $c>0$. Suppose the word's endpoint starts at least $M$ consecutive odd shortcut steps, where $M=O(q)$. If the ordered clocks $(0,s_1-1,\ldots,s_k-1,n)$ are partitioned into a bounded number of consecutive groups of total span $W$, then
+$$
+ \log_2(x+1)\ \ge\ q+M-W-k\log_2(3/2)-o(q).
+$$
+In particular for bounded $k$, the start height is at least $2^{q+M-o(q)}$. For two adjacent near-critical bridges of equal length $q$, with the first having boundedly many displaced odds and the second beginning with $M=(\theta+o(1))q$ odds, this gives rate $2^{(1+\theta-o(1))q}$.
+
+Indeed the exact shifted numerator is
+$$
+ 3^p t+C_k+2^n=2^n\bigl(T^q(x)+1\bigr).
+$$
+Taking $M$ consecutive odd steps multiplies the shifted endpoint by $(3/2)^M$. Its legality gives binary divisibility by $2^M$, so here the numerator has binary valuation at least $n+M$, not merely $n$. In the existing grouped proof adjoin $2^n$ as the last term, with clock $n$ and odd index $k$. The mixed clock/odd-index bound in each group is unchanged, including the last anchor, and the group first clocks still give their exact binary valuations. The $3^p t$ term dominates each group under the original margin, since the new anchor is only $2^n$. Thus at place 2 the total now contributes the extra factor $2^{-M}$ to the same Subspace Theorem product; the real and ternary estimates and the exclusion of fixed exceptional subspaces are unchanged. This proves the bound. For bounded $k$ it has the best exponential rate for prescribed finite words: the first word followed by $M$ odd steps is one binary class modulo $2^{q+M}$ and therefore has a positive representative of height at most $2^{q+M}$.
+
+This couples the first bridge to the next actual odd run rather than choosing their realizations separately. It does not show that such adjacent sparse bridges occur, or constrain a long sequence of dispersed bridges on one fixed start.

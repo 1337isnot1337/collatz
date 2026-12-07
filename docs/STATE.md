@@ -1,5 +1,7 @@
 # Research state
 
+Effective binary valuations force a growing number of displaced odds when the initial cofactor has small logarithmic height. A separate terminal-congruence bound raises the least-start exponent to $q+M$ for boundedly many displaced odds followed by an actual $M$-odd run. Neither forces the passage to recur. [Effective displaced clock](../research/first-descent.md#effective-bounds-on-the-first-displaced-odd-positions) · [Successive odd runs](../research/first-descent.md#the-next-odd-run-strengthens-the-terminal-binary-condition)
+
 Charging each weak crossover gap to its predecessor admits first switches as early as $0.2542Q$ and retains a positive uncovered fraction through $1.0838Q$. [Predecessor charge](../research/descent-or-merger.md#charging-each-weak-gap-to-its-predecessor)
 
 The offset above one has a height-dependent exclusion window. Moving finitely many odds out of the initial run still requires a positive start of height $2^{q-o(q)}$ at near-critical weight; the grouped bound allows a linear moved count when the initial run dominates its cost. Dispersed words remain. [Displaced odd steps](../research/first-descent.md#displaced-odds-and-the-least-start-floor-above-offset-one)
