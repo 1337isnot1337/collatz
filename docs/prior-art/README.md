@@ -320,6 +320,8 @@ The [joint residual-rank comparison](inverse-orbits-and-sufficient-sets.md#joint
 
 The [fixed-target merger classification](inverse-orbits-and-sufficient-sets.md#balanced-mergers-and-infinitude-at-fixed-targets) separates the published affine and finiteness inputs, the derived finite inverse decision, and Armstrong's now-merged replacement reduction.
 
+The [fixed-target effective height bound](inverse-orbits-and-sufficient-sets.md#effective-digit-gap-bounds-for-fixed-target-exceptions) applies the published real-logarithm inequality to a derived signed sparse-digit comparison, separate from upstream merger replacements.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

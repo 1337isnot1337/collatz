@@ -456,6 +456,8 @@ For linked starts $(x,3^d x-1)$, fixed opposite targets admit only finitely many
 
 For linked starts with fixed targets and bounded residual odd ranks, every infinite family comes from an equal-slope simultaneous merger before both arrivals. One balanced witness lifts to infinitely many; finite inverse congruences decide whether such a witness exists. Forward-incomparable targets therefore admit only finitely many starts, even in the same basin. [Classification and decision procedure](../research/left-to-solve-hypotheses.md#a-finite-criterion-for-infinite-bounded-rank-fixed-target-families).
 
+The finite exceptions in the linked fixed-target classification now have a computable height cutoff. For qualifying arrivals without a balanced merger before both targets, the combined residual odd count is at least $(1-o(1))\log\log x/\log\log\log x$ as the start grows, at fixed targets and link exponent. [Effective bound](../research/left-to-solve-hypotheses.md#effective-heights-for-the-fixed-target-exceptions).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

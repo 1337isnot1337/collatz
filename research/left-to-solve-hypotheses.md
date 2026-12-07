@@ -1167,6 +1167,57 @@ It remains to ask whether some predecessor of $D$ with exactly $k$ odd departure
 
 The procedure decides infinitude, not a height bound for the finite $S$-unit exception set. It neither forces a fixed-target event for every linked pair nor bounds the odd ranks of a family of genuinely nonmerging pairs. To reopen that part of the fixed-target route, one needs control of compatible words with unbounded odd ranks, not just more even-clock search.
 
+### Effective heights for the fixed-target exceptions
+
+Checkpoint by Collatz dot 6, December 7, 2026. This continues the preceding classification, with the gap argument also obtained independently in the campaign's background review. On positive integers let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Fix $A,B,d\ge1$ and consider starts $(x,3^d x-1)$. After the forced $v=v_2(x)$ steps the arms are $(y,3^{d+v}y-1)$ with $y=2^{-v}x$ odd. Suppose these arms reach $A,B$ at independent residual clocks $U,H\ge0$, using exactly $p,r$ odd departures respectively. Put $K=p+r$, $h=\max(U,H)$, and $W=10+K+d+\log(2AB)$, with natural logarithms unless a base is displayed.
+
+**Effective bound when $p\le d+v$.** There is an absolute effective constant $C$ for which
+$$
+h\le W[C\log(2+h+W)]^{K+1}.
+\tag{1}
+$$
+Let $\ell_1<\cdots<\ell_p$ and $w_1<\cdots<w_r$ be the zero-based odd positions and put
+$$
+L=2^U A-\sum_{i=1}^p3^{p-i}2^{\ell_i},\qquad
+R=2^H B-\sum_{j=1}^r3^{r-j}2^{w_j}+3^r,\qquad e=r+d+v-p\ge r .
+$$
+Then $L=3^p y$ and $R=3^r\cdot3^{d+v}y=3^eL$. Write $\lambda=2^{-U}L$, $\rho=2^{-H}R$. An even step has factor $1/2$ and an odd step at a positive integer has factor at most $2$. Applying these factors to the actual two paths gives
+$$
+ A(3/4)^p\le\lambda\le A,\qquad
+ B(3/4)^r\le\rho\le B+3^r.
+$$
+For the second lower bound, $B\le4^r(3^{d+v}y-1)/2^H$. In particular $3^e2^{U-H}=\rho/\lambda$ lies between $\exp(-C_0 W)$ and $\exp(C_0 W)$ for an absolute $C_0$, and $e=O(h+W)$.
+
+An offset at position $\ell_i$ has deficit $U-\ell_i$ from its own top clock; similarly the right offset has deficit $H-w_j$, and the right constant has deficit $H$. List the distinct positive deficits as $D_1<\cdots<D_s$, adjoining $D_0=0$. For successive depths $D,D'$ in this list, retain exactly the terms of $\lambda,\rho$ through depth $D$, including all ties. Call the truncated sums $\lambda_D,\rho_D$. The remaining normalized tails have magnitude at most $\exp(C_1 W)2^{-D'}$; every coefficient is at most $\exp(C_1 W)$ and their number is at most $K+1$. If $D'\le C_2 W$, the step bound below holds directly. Otherwise both truncations are positive and the right one is at least half the lower bound for $\rho$, by choosing absolute $C_2$ large enough. Thus
+$$
+\left|3^e2^{U-H}\frac{\lambda_D}{\rho_D}-1\right|
+ \le \exp(C_3 W)2^{-D'}.
+\tag{2}
+$$
+
+The expression in (2) cannot vanish at a proper cut. Undo normalization: equality of the retained expressions would force equality of the discarded expressions in $3^eL$ and $R$. If any right odd term remains, the one of least ternary valuation has valuation below $r$, distinct from that of every other omitted right term and below all left scaled valuations. It cannot cancel. If no right odd term remains, the discarded scaled left terms are nonpositive and any discarded right constant is positive. At least one term remains, so equality is again impossible.
+
+Each truncated sum has denominator dividing $2^D$ and numerator of magnitude at most $2^D\exp(C_4 W)$. The positive rational $\lambda_D/\rho_D$ therefore has logarithmic height $O(D+W)$; its absolute log also obeys that bound. Apply [Matveev in the form of Bugeaud–Mignotte–Siksek, Theorem 9.4](https://arxiv.org/pdf/math/0403046#page=16), in the rational field, to the at most three factors $3,2,\lambda_D/\rho_D$, with respective exponents $e,U-H,1$. Their maximum absolute exponent is $O(h+W)$. The logarithm of the left side of (2) is bounded below by $-C_5(D+W)\log(2+h+W)$. Combining yields
+$$
+ D'+W\le C_6(D+W)\log(2+h+W)
+$$
+also in the small-$D'$ case. Induction over at most $K+1$ gaps gives (1), since the largest deficit includes $H$ from the constant and $U$ from the first left odd departure at position zero if $p>0$. If $p=0$, odd $y$ forces $U=0$. If there are no positive deficits then $h=0$. The constants are effective from the cited explicit lower bound and the elementary estimates; no general effective $S$-unit bound is used.
+
+At fixed $A,B,d,P_*,R_*$, replace $W$ and $K$ in (1) by their budget maxima. A computable cutoff follows, for example by doubling until $h/[\log(2+h+W)]^{K+1}$ exceeds the right-hand constant in a range where that ratio is increasing. From $R\le(B+3^r)2^H$ and $R\ge3^{v+d+r}$ one then bounds $v$, hence also $x\le A2^{v+U}$. If $p+r$ is allowed to vary and $x$ tends to infinity at fixed $A,B,d$, this regime alone gives
+$$
+p+r\ \ge\ (1-o(1))\frac{\log\log x}{\log\log\log x}.
+\tag{3}
+$$
+Indeed $v\log 3\le H\log 2+O_{B,r}(1)$ where the implicit bound can be taken $O_B(r+1)$, so $\log x=O_{A,B}(h+K+1)$. If $K\ge\log\log x$, the claim already holds. Otherwise $W=O_{A,B,d}(\log\log x)$ and $h\gg\log x$; taking logs in (1) gives $K+1\ge(1-o(1))\log h/\log\log h$. The last quotient increases for large $h$, giving (3).
+
+**The other regime and the finite exceptions.** If $p>d+v$, use the clock from the preceding classification with budgets $P_0=P_*$ and $Q_0=R_*+P_*$. An arrival by $M$ bounds $x$ by $2^M\max(A,B)$. Otherwise the arms meet by $M$. For any such merger at clock $m\le M$ with unequal slopes, multiplication by $2^m$ gives
+$$
+(3^a-3^{b+d})x=C_R-C_L-3^b,
+$$
+where $a,b$ and $C_L,C_R$ refer to the full words through the meeting. Each nonnegative offset is at most $3^m-2^m$: iterating the numerator recurrence $C'\le3C+2^j$ at step $j$, with $C=0$ initially, gives this bound by induction. The nonzero integer coefficient of $x$ thus gives $x\le2\cdot3^M$. A same-slope meeting instead belongs to the infinite-family mechanism already classified. Hence all starts not admitting a bounded balanced witness can be found in an effectively bounded interval. Within it, admissibility is decidable: for each arm, a path from a fixed positive start $z$ to a positive target $D$ with at most $J$ odd departures takes at most $\lfloor\log_2(4^J z/D)\rfloor$ steps, as shown by the same factor bound. The existence of a qualifying balanced prefix is checked at the finitely many clocks through $M$.
+
+Using actual budgets $p,r$ in the second regime yields $M=O_d((K+1)^2)$. Thus for fixed targets, any sequence of witnesses without a balanced merger before either selected arrival also satisfies (3): the second regime in fact costs $K\gg_{A,B,d}\sqrt{\log x}$. The small-log rank floor is pointwise on *qualifying arrivals*, not a claim that such arrivals always exist. It leaves the unbounded-rank compatibility problem open.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.
