@@ -1876,3 +1876,55 @@ python3 scripts/merger_927_fresh_budget_lift.py 53
 ### Where the next new reverse branch is
 
 For a variant prescribing more terminal halvings, the same proof automatically covers the third and fifth whenever they occur (the output is \(1\bmod3\), so only the actual even predecessor is allowed). For \(J\ge2\), the fourth is protected as well, by the [elementary fourth-halving check](descent-or-merger.md#the-second-halving-is-a-sharp-boundary-for-the-actual-rise). If \(c\) is the final unshifted crest, the alternative odd predecessor of \(c/16\) is \((c-8)/24\), a multiple of 3 because \(c\equiv-1\bmod9\). It exceeds \(n\): \(c+1\ge A^{K+J}(n+1)/2\) and \(K+J\ge18\), so \(c>24n+8\). Its only inverse ancestors are even doublings. The actual predecessor at the third halving was already protected. All of these outputs exceed \(n\) under the same size bound. Thus for the variant with a longer actual fall and \(J\ge2\), it is the **sixth halving** (or a new odd departure if the fall ends sooner) that presents the first additional branch not covered by these arguments. The CRT parity selection can prescribe these extra E's without changing the prior protection.
+
+## Any prescribed finite suffix can follow a protected restart
+
+**Proved (Collatz dot 2).** For every incoming even cap $E\ge1$, restart count $r\ge2$, and nonempty word $w\in\{O,E\}^M$, set
+\[
+ B=4E,\qquad J=2M,\qquad K=6E+6M+7.
+\]
+There is an explicit positive arithmetic progression of starts $n>1$ whose actual shortcut word is $(O^K E)^r O^J w$. At every original clock in this prefix, including its endpoint, the value is at least $n$ and no positive $m<n$ visits it using at most $E$ even departures, with no other restriction on the visitor clock. In particular the terminal fall can have any prescribed exact length $h$, by taking $w=E^hO$. Multiple falls can be prescribed in the same suffix. Here $T(x)=x/2$ for even positive $x$ and $T(x)=(3x+1)/2$ for odd positive $x$.
+
+**Realization and the earlier prefix.** Prescribe $n\equiv0\bmod3^B$ and use the binary parity-lift rule of the preceding construction for the whole word. The unique binary class modulo $2^N$, where $N=r(K+1)+J+M$, combines with the ternary class by CRT. Every positive representative $n>1$ works. The [protected-restart proof](#explicit-growing-prefixes-with-arbitrarily-many-protected-restarts) applies through all $r$ long rises, the first $r$ one-halving restarts, and the ensuing odd rise as far as prescribed: $K\ge6E+4$, and $B$ exceeds the ternary precision needed there. For the new suffix proof, use $A=3/2$ and shifted labels $x+1$. Let $X$ be the shifted start of the **last long rise**, $C=A^KX$ its shifted crest, and $X_-$ the shifted start of the preceding long rise. Because $r\ge2$,
+\[
+ X=(A^KX_-+1)/2,\qquad X_-\ge n+1,\qquad X>A^B(n+1).
+\]
+The final inequality follows from $K-B\ge2$ and $A^2>2$. This extra height is essential here: the new comparison is to the original start, not to the most recent restart.
+
+**Finite cap on all needed upward rays.** For $1\le d\le E$ consider any shifted integer site $2^d A^jX$ with $j\ge0$. Its positive dyadic shadow $2^{d-1} A^j$ agrees modulo $3^{B+j}$ since $2X-1=A^KX_-$ and $K\ge B$. Use inverse letters $F(U)=2U-1$ and $G(U)=U/A$, the latter legal when $3\mid U$; divisibility for shadows is in $\mathbb Z[1/2]$. A physical word couples to the shadow through the first $j+B$ odd inverses, since each $G$ spends one matching trit and $F$ spends none. Until the first $j$ odd inverses, the shadow is at least $2^{d-1}A^{j-q}\ge1$ after $q$ such inverses: a doubling $F$ does not decrease any label at least 1. By the $j$th odd inverse the shadow is integral (each operation removes a factor of two from any nontrivial reduced denominator). Thereafter its legal operations preserve positive integrality. At $j+B$ odd inverses it would nevertheless be at most $2^{E+d-1} A^{-B}<1$ because $F(U)<2U$ and $A^4>4$. Thus no word within the cap takes that many odd inverses. Its physical shifted endpoint is at least $2^d A^{-B}X>n+1$, since $F$ does not decrease any physical shifted label and there are fewer than $j+B$ odd inverses. This gives the exclusion on the rays without assuming that $2^{d-1}$ is a lower barrier for legal integer inverse paths. The unscaled crest $C$ is already covered by the protected-restart proof.
+
+**Why every new suffix site cuts to an upward ray.** Let $u$ be any prefix of $w$, with length $t\le M$. From $C$ the site is reached by the word $v=EO^J u$ of length $L$, with $a$ odd and $e=L-a\le M+1$ even letters. Its shifted label is
+\[
+ Y=3^a C/2^L+H,\qquad H=b/2^L,\qquad
+ b/3^a = 1+\sum_{\substack{i\text{ an even position of }v\\i>0}}
+                   2^i/3^{a_i},
+\]
+where positions start at zero and $a_i$ counts odd letters before position $i$. Each term from $u$ has $i=J+1+s$ with $0\le s<t$ and $a_i\ge J$. Consequently
+\[
+ 1\le b/3^a\le1+2(2^t-1)A^{-J}<3 .
+\]
+The first term in the integer numerator is the odd number $3^a$ and all other terms are even, so the displayed denominator of $H$ is exact. A forward word from zero of length $L$ reaching $H$ must start E (otherwise the denominator would not be exact). If this word has $p$ odd letters, its initial E contributes $3^p$ to $b$. The upper bound $b<3^{a+1}$ therefore forces $p\le a$.
+
+Now any smaller visitor to $Y$ needs at least $q_0=K+a-D+1$ odd inverses, where $D=2(M+1)$: with at most $K+a-D$, the lower bound on its shifted endpoint is $A^D X/2^e>X$, as $A^2>2$. In particular $Y>n+1$, and $q_0\ge L$. Couple that inverse prefix to $H$ using the $K+a$ matching ternary digits. The shadow cannot hit zero before the first $L$ operations, since before then the reduced denominator is $2^{L-i}$ at inverse clock $i<L$. If it does not hit zero at $L$, it becomes a nonzero integer there and can never hit zero later: $F$ has no integer zero and $G$ preserves nonzero values. Before clearance $F$ increases absolute value plus one by at most a factor two, and $G$ cannot increase it. After clearance $F$ increases the absolute value of a nonzero integer by at most three and $G$ multiplies it by $1/A$. As $H+1\le4A^a$ and at most $L$ odd inverses precede clearance, its magnitude at odd count $q_0$ would be at most
+\[
+ 4\cdot3^E A^{a-(q_0-L)}
+ =4\cdot3^E A^{a-K+D+e-1}
+ \le 4\cdot3^E A^{-6E-5}<1 .
+\]
+Here $a\le J+M$ and $K=6E+J+2M+D+5$. This contradicts nonzero integrality. Hence the first $L$ inverses take the dyadic shadow to zero.
+
+Read those $L$ letters in forward order from zero. By the numerator bound their odd count is $p\le a$. At the physical cut the label is $3^{a-p} C$, since forward multiplication of the cut by $3^p/2^L$ accounts for precisely the difference $Y-H$. The cut used $e+(a-p)\le E$ even letters. With $d=a-p$, the label is either $C$ ($d=0$), or the integer site $2^d A^{K+d}X$ of a protected upward ray. Meeting either label from the claimed smaller start with the remaining cap is impossible. This proves the entire new suffix exclusion.
+
+The old five-halving branch analysis is thus not a bound on the length of the fall in this family. The new proof does not require enumerating the extra odd predecessors of the sixth halving or of any later halving. It **does** require a lead-in with enough odd growth: without $b<3^{a+1}$ the cut may point downward. For example, on formal shifted labels $EE$ and $EO$ both send zero to $3/4$, although the second word has one more odd letter. Without the original height reserve it is also not legitimate to reuse the upward-ray proof with the last restart as the comparison threshold.
+
+**Scope and exact replay.** Choose the CRT representative in $[2^N3^B,\,2^{N+1}3^B)$; then $\log_2 n<N+1+8E$. For fixed $r$ and $M=O(E)$ this excludes a fixed positive fraction of the logarithmic even budget through a logarithmically growing physical prefix. Changing $w,E,r$ changes the start; this gives neither a single infinite positive orbit nor a lower bound at polynomial forward times. The original descent-or-merger problem still needs, for each single candidate least counterexample $n$, a smaller positive visitor somewhere on its actual orbit (or a direct descent). The next refinement is the case $b\ge3^{a+1}$: determine when the downward cuts can actually supply a smaller ancestor across the preceding restart.
+
+The direct arithmetic replay builds a CRT representative and checks all original sites through $N$. It follows only new incoming branches (an incoming path using the original predecessor has already met an earlier site), permitting every reverse odd step and at most $E$ reverse evens. A multiple of three has only larger doubling ancestors and is safely pruned after checking its height. With this budget the search terminates, since an infinite branch would eventually consist exclusively of odd inverses, each strictly decreasing a positive integer. The three runs check the sixth and twelfth halvings, and two falls separated by an odd departure, respectively. They illustrate, but do not establish, the universal quantifiers of the proof.
+~~~sh
+{
+  python3 scripts/merger_crt_prescribed_suffix.py 2 2 EEEEEEO
+  python3 scripts/merger_crt_prescribed_suffix.py 5 3 EEEEEEEEEEEEO
+  python3 scripts/merger_crt_prescribed_suffix.py 8 2 EEEEEEOEEEEEEEEEOOO
+} | cmp - results/merger-crt-prescribed-suffix.jsonl
+~~~
+See [prior-art comparison](../docs/prior-art/mergers-and-sieves.md#arbitrary-finite-suffixes-versus-prescribed-exits).

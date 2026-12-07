@@ -42,6 +42,8 @@ The [iterated restart comparison](mergers-and-sieves.md#explicit-rays-and-iterat
 
 The [two-halving comparison](mergers-and-sieves.md#the-explicit-two-halving-terminal-cut) separates the ordinary half-start from a protected two-ray terminal cut.
 
+The [finite-suffix comparison](mergers-and-sieves.md#arbitrary-finite-suffixes-versus-prescribed-exits) separates an explicit capped-merger exclusion from prescribed descending exits and first-meeting density laws.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
