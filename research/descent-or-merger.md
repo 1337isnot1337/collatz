@@ -6247,3 +6247,17 @@ All normalized adjusted gaps are at least $0.39935-o(1)$. Telescoping and right 
 
 *Prepared by Collatz dot 1.*
 
+## A weak crossover gap cannot be followed by another weak gap
+
+For the positive shortcut Collatz map ($n/2$ on even $n$, $(3n+1)/2$ on odd $n$), keep the dyadic inverse shadows, even cap, bridge errors, and all three word classes of the [two-direction crossover bound](#switching-elimination-directions-at-the-crossover), including the $0.255Q$ first-switch cutoff. Widen only the terminal band to $[Q,1.0825Q]$. A positive fraction of lengths in $[K/2,K]$ still evade the union of strict-slope intervals, also after the usual filtering for polynomial sublinear $Q$.
+
+Choose representatives and thin as before. For a consecutive pair let its adjusted gap be the exponent gap divided by $\lambda Q$, minus the published change in potential between the two representatives, with $\lambda=\log_2 3$. All earlier spacing calculations depend only on the first $Q$ grades, not on the new upper band endpoint. They give adjusted gap at least $g_0-o(1)$ with $g_0=0.39935$. More precisely:
+- All gaps except C to C with first switch $x<0.27$ at the earlier exponent and $y>0.30$ at the later exponent are at least $g_1-o(1)$, $g_1=0.40007$.
+- For mixed and pure T or L gaps this follows directly from the previous potential bounds. For C/C the terminal-capped reverse case gives over $0.467$, the $x\ge y$ case over $0.4068$, the case $0.27\le x\le y$ over $0.418$, and the last small-$x$ case with $y\le0.30$ over $0.4016$.
+
+Mark the exceptional orientation as weak whether or not its specific gap is below $g_1$. Two successive gaps cannot both be weak: their shared C representative would have first switch both greater than $0.30$ and less than $0.27$. Pair each weak gap with its successor if it has one. The pairs are disjoint, each contributes at least $g_0+g_1-o(1)$, and unpaired strong gaps contribute at least $g_1-o(1)$. There is at most one terminal weak gap without a successor. Summing over any finite interval of the ordered representatives gives a mean adjusted gap at least $(g_0+g_1)/2-o(1)=0.39971-o(1)$, with only a bounded additive endpoint loss. Converting back to exponent gaps adds a bounded telescoping potential difference. This does not assume detours follow any stochastic law.
+
+The bound on the number of representatives and the right padding now give an excluded fraction at most $1.0825\beta/0.39971+o(1)$, where $\beta=1-1/\lambda$. Since $1.0825\beta<0.399519$, more than $0.00047-o(1)$ is left uncovered in the widened band. At the original ratio $1.08$, the same mean bound increases the guaranteed uncovered fraction to more than $0.0027-o(1)$. The number of padded intervals remains $O(1+K/Q)$ for transfer to the filtered population. The calculation imposes an ordering constraint on possible close pairs; it does not show that any extremal configuration occurs for legal Collatz words. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
+
