@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [effective binary-clock comparison](exceptional-paths.md#effective-binary-clocks-and-the-next-odd-run) distinguishes forward displaced odds from inverse copied clocks and mergers of different starts.
+
 The [displaced-odd comparison](exceptional-paths.md#least-starts-with-displaced-odd-positions) separates terminal binary divisibility in a forward tail from clock estimates for inverse carry-back.
 
 The [signed fold comparison](mergers-and-sieves.md#signed-folding-at-an-initial-boundary) separates bounded perturbations from repetitions in continued fractions and exact forward words.
