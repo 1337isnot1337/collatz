@@ -66,6 +66,8 @@ Small rebound shadows make the incoming itinerary coefficient-safe whenever the 
 
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
 
+Three explicit fall-length classes give small-budget mergers at near-return landings, including odd lengths congruent to 3 modulo 54. An exact two-even obstruction covers the other stated odd length classes. [Arithmetic criteria and scope](research/descent-or-merger.md#exact-shallow-inverse-paths-at-a-near-return-landing)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
