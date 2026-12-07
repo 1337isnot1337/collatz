@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [signed rational shadow comparison](exceptional-paths.md#signed-rational-shadows-and-the-transient-before-a-cycle) separates finite cycle identities from the transient cost in a congruently transported suffix.
+
 The [direct power-landing comparison](mergers-and-sieves.md#the-two-logarithm-bound-for-direct-power-landings) applies the published logarithmic measure to a bound on the orbit's earlier minimum.
 
 The [positive-shadow comparison](exceptional-paths.md#positive-ternary-shadows-and-the-biased-inverse-trace) credits the squared trace at bias $3/4$ and separates it from a clock obstruction at physical landings.
