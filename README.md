@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Finite four-block screen](research/descent-or-merger.md#exact-four-block-residue-screen-through-128-preceding-odds): three even inverses after the signed split require at least $\ell+3$ total through preceding rise length 128.
+
 [Deep three-even restart constraint](research/descent-or-merger.md#the-signed-endpoint-forces-a-radical-gain-at-deep-three-even-restarts): the signed endpoint forces a radical gain beyond a sharp threshold of the real inequality model.
 
 [Limits of all-window elimination](research/descent-or-merger.md#all-overlapping-radical-equations-and-the-four-block-obstruction): every span gives a radical inequality, but the full real relaxation still permits subunit costs with three remaining even steps.

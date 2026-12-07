@@ -3447,6 +3447,38 @@ $$
 The sum is 1. Put $r=\rho_*$. Then $V_2=V_3=\gamma/\lambda+\lambda y=1-\gamma\rho_*$, and $V_0,V_1$ are no larger (use $19/12<\lambda<8/5$, from the corresponding integer power comparisons). All positive pair expressions $\gamma S_i+\lambda(u_i+u_j)$ are at most 1: pairs $(0,1),(0,2)$ equal 1, their counterpart $(0,3)$ is smaller, and the remaining pairs are bounded by $\lambda-1/\lambda<1$. The remaining singleton inequalities are satisfied by the signed bounds. This gives a real feasible profile, not integral cofactors or a signed first-hit path. For shallower $r$, the present inequalities still do not rule out the budget; either new simultaneous divisibility information or a different merger regime is required.
 
 
+
+## Exact four-block residue screen through 128 preceding odds
+
+**Collatz dot 2, 2026-12-07.** Let the integer shortcut $T$ halve evens and send odds to $(3u+1)/2$. Consider fresh arrivals from a smaller positive start at the end of a positive $O^\ell E O^r$ window from $x\ge n>1$, $\ell\ge1,r\ge2$. Suppose exactly three even inverses occur between the [signed split and full cutoff](#complementary-signed-and-positive-labels-split-at-a-power-of-two). The following exact, finite screen proves that for **every** $1\le\ell\le128$ and every $r\ge2$, such an arrival needs at least $\ell+3$ incoming even departures. It does not depend on $abc$, or on a bound for $r$ or for the positive starting value.
+
+Let the even-inverse count up to the split be $a$ and the shifted positive split label be $P=2^{a-1}-D\ge2$. The first signed forward step is even, so $D$ is even; $a\ge2$ since the signed reverse path must start with two $F$'s before its first $G$. Thus $P$ is even. In the remaining positive path write the block lengths as $(u,v,w,t)$ with $u+v+w+t=\ell$ and $t\ge1$. The last restriction is forced because this path stops exactly at the full odd cutoff. Applying the [elimination formula](#all-overlapping-radical-equations-and-the-four-block-obstruction) gives the necessary congruence
+$$
+ P\equiv 3^u(2^{v+w+2}+3^v2^{w+1}+3^{v+w})\,
+                      2^{-(u+v+w+3)} \pmod {3^\ell}.
+$$
+For each word the least positive even representative is its residue when that residue is positive even, its residue plus $3^\ell$ when odd, or $2\cdot3^\ell$ when zero. This is also the least positive even shifted target that supports the word: if the final formal inverse value is integral, then every intermediate is integral, since a first nonintegral intermediate would have negative ternary valuation, which cannot be restored by $F(z)=2z-1$ or $G(z)=2z/3$. Starting at an integer $P\ge2$, legal inverse steps preserve that bound. Larger even lifts differ by $2\cdot3^\ell$.
+
+An even budget at most $\ell$ forces $P<2^{\ell-4}$, and allowing $\ell+2$ still forces $P<2^{\ell-2}$, by $a+3\le e$ and $P<2^{a-1}$. Both cutoffs lie below $3^\ell$; for tiny lengths a cutoff less than one is simply empty. Enumerating the $\binom{\ell+2}{3}$ words at each length, the replay found no candidate at the first cutoff in 11,716,640 words. At the relaxed cutoff there is exactly one word, $(2,2,1,5)$ at $\ell=10$, with $P=234<256$. In positive shifted coordinates its arithmetic is
+$$
+234\xrightarrow{G^2}104\xrightarrow F207\xrightarrow{G^2}92
+   \xrightarrow F183\xrightarrow G122\xrightarrow F243\xrightarrow{G^5}32.
+$$
+Here $a\le9$ and $P<2^{a-1}$ forces $a=9$, so the only signed deficit is 22. Under $U(D)=(D-1)/2$ for odd $D$ and $3D/2$ for even $D$ it follows
+$$
+22,\ 33,\ 16,\ 24,\ 36,\ 54,\ 81,\ 40,\ 60,\ 90,\ 135,\ 67,\ 33.
+$$
+The repeat at 33 proves this exact deficit never reaches zero, contradicting the required signed first hit. This eliminates the single relaxed candidate, not the positive predecessor word considered on its own.
+
+Run from the repository root:
+~~~sh
+python3 scripts/restart_four_block_screen.py | cmp - results/restart-four-block-screen-128.json
+~~~
+The [generator](../scripts/restart_four_block_screen.py) uses integer arithmetic, loops over the indicated lengths and weak compositions with final block positive, and stops at the last composition of length 128. The [output](../results/restart-four-block-screen-128.json) records each minimum, its first word, and every relaxed candidate. The result was reproduced with the Python eliminated numerator after an independent integer computation using the three summands divided by their separate dyadic powers.
+
+For future larger screens, there is a further reduction for growing $r$: once $r\ln(3/2)>\ln 2+H_{a-1}/2$, the [signed product estimate](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $D<2^{a-2}$, so $2^{a-2}<P<2^{a-1}$. Each admissible $P$ then determines $a=\lfloor\log_2 P\rfloor+2$ uniquely; $D=2^{a-1}-P$ determines its own signed first-hit clock if that hit occurs. The first-hit check can be capped without assuming termination: a successful path with $a$ reverse $F$'s has $r<3(a-1)$, since after the first $F$ each further $F$ multiplies a positive deficit by at most 3 and each $G$ multiplies it by $2/3$. Thus stop when either prescribed upper parity count is exceeded. The missing unbounded inference is to control these least even representatives, or their forced signed clocks, beyond the finite range. This census does not prove a merger exists on any unresolved orbit.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

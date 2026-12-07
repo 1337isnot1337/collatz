@@ -1,5 +1,7 @@
 # Research state
 
+For every preceding rise length 1–128, exactly three even inverses between the signed split and full cutoff require total budget at least $\ell+3$, uniformly in restart depth. An exact 11,716,640-word screen leaves only one relaxed candidate, whose signed deficit enters a cycle. [Four-block certificate](../research/descent-or-merger.md#exact-four-block-residue-screen-through-128-preceding-odds)
+
 A single spacing bound admits three-run switches anywhere in $[0.32Q,0.36Q]$ and $[0.63Q,0.65Q]$, together with two-run short bridges and $0.68Q$ movable runs. It leaves over $0.006-o(1)$ of filtered lengths uncovered in $[Q,1.08Q]$. [Moving switch windows](../research/descent-or-merger.md#a-joint-cover-for-two-moving-switch-windows)
 
 Substituting the signed split power into every block endpoint forces linear radical gain for subunit arrivals with three even inverses left and restart depth above $(0.465434\ldots+\eta)\ell$. A sharp real model still permits the shallower range; exclusion of the deep integer family by $abc$ is conditional. [Signed mixed-window constraint](../research/descent-or-merger.md#the-signed-endpoint-forces-a-radical-gain-at-deep-three-even-restarts)
