@@ -5630,3 +5630,32 @@ Every strict-slope interval from any original word, including those not selected
 An initial pure odd run on $1-2^{-u}$ is limited to $1+\log_3 K$ by ternary valuation, so it cannot be an unmarked run of this size on the polynomial scales. The new screen admits substantial arbitrary continuation after the long run, but does not handle paths that attain $Q$ entirely through several shorter runs. Bounding the joint contribution of paths with no such long run is the next barrier. Fixed-start first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## One cover for a movable long run or a short-bridge two-run path
+
+Use the positive shortcut Collatz map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Use zero-free dyadic fall shadows $1-2^{-u}$, $1\le u\le K$, and inverse letters $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the $G$ letters; marked openings end in $F$. Let $Q\to\infty$, $Q=o(K)$, and suppose $a+G_0+E=o(Q)$, where $E\ge1$ is the even cap. Consider the union of these two families of words with final grade in $[Q,1.10Q]$:
+- Type L has an uninterrupted marked run of length at least $0.62Q$ wholly within the first $Q$ grades, at any position and with arbitrary remaining runs.
+- Type T has a terminal opening at grade $h<Q$, and either $h\le a$ or a distinct earlier marked run opens by $a$ and reaches at least $h-G_0$.
+
+More than $0.025-o(1)$ of lengths in $[K/2,K]$ evade the strict-slope intervals of the **union**, also after the usual phase and periodic filters when $Q$ lies between fixed positive sublinear powers of $K$.
+
+Select one qualifying word and type per exponent. Thin greedily at the [shared-opening diameter bound](#a-shared-opening-has-diameter-linear-in-the-even-budget), so every pair of retained exponents has distinct marks even when comparing different types or different runs. Let $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\alpha=1/\lambda$, $\beta=1-\alpha$, $d=0.62$, and $k=(\alpha-\beta)/2$. Normalize grades by $Q$ and gap sizes by $\lambda Q$. On a type L representative let its selected marked run span $[z,z+d]$ up to integer rounding, with $z\in[0,1-d]$. On a type T representative let its split be $x=h/Q$. Up to an error $O((a+G_0+E+1)/Q)=o(1)$, its two marked runs span $[0,x]$ and $[x,1]$; if $h\le a$, the first interval is negligible and the terminal mark alone suffices.
+
+For two marks whose common reached grade is $sQ$ and whose opening grades are $iQ,jQ$ in exponent order, the [asymmetric clearing bound](#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band) gives normalized separation at least $s-\alpha i-\beta j-o(1)$ whenever $s-\max(i,j)$ exceeds the even-error threshold. The two pure types are already controlled: T to T has spacing at least $m-o(1)$ with $m=1/((1+\alpha)(1+\beta))$ by the all-split comparison. L to L has spacing at least $(3d-1)/2+k(z_2-z_1)-o(1)$ by the [movable long-run calculation](#a-long-odd-run-can-move-anywhere-before-the-target), before summation.
+
+For T to L with $z<x<z+d$, compare the long mark against the two split marks. The respective bounds are $x-\beta z$ and $d+\alpha(z-x)$, up to $o(1)$. Taking their maximum gives at least
+$$
+ \frac{d}{1+\alpha}+z\left(\frac1{1+\alpha}-\beta\right).
+$$
+For L to T the two bounds are $x-\alpha z$ and $d+\beta(z-x)$, giving at least
+$$
+ \frac{d}{1+\beta}+z\left(\frac1{1+\beta}-\alpha\right).
+$$
+These maxima follow by equating one increasing and one decreasing affine function of $x$. At either endpoint of the overlap range the comparison whose overlap degenerates is weaker than the other one by a fixed positive margin: at $x=z$ it is at most $\alpha z$ or $\beta z$, versus $d$; at $x=z+d$ it is at most $\alpha d$ or $\beta d$, versus at least $d$. Thus deleting a comparison whose overlap is $O((a+G_0+E+1)/Q)$ does not affect either claimed bound, up to $o(1)$. Outside the overlap range compare the one split run spanning the long marked interval, which gives at least $d-o(1)$. This also handles the degenerate first interval in the one-mark T case.
+
+Put $t_{\rm TL}=d/(1+\alpha)$, $t_{\rm LT}=d/(1+\beta)$ and $g=(t_{\rm TL}+t_{\rm LT})/2$. Give a T representative potential $0$, and an L representative potential $\phi_{\rm L}(z)=kz+t_{\rm TL}-g$. The directional estimates imply normalized gap at least $g+\phi_{\rm next}-\phi_{\rm current}-o(1)$ for every adjacent pair. For mixed pairs this follows because the leftover coefficient of $z$ is $1/(1+\alpha)-1/2>0$ or $1/(1+\beta)-1/2>0$ respectively; outside the overlap range the bound $d-o(1)$ is larger. For pure pairs use $m>g$ and $(3d-1)/2>g$. Thus the potentials telescope over consecutive retained exponents. In particular $g>0.4165$ and $1-1.10\beta/g>0.025$. Each representative can cover at most $1.10\gamma Q+O(E)$ lengths, including the omitted exponents, so summing padded intervals over the representatives proves the bound. There are $O(1+K/Q)$ such intervals in the length window, permitting the uniform rotation-grid comparison.
+
+This result does not add the separate covering fractions. A path with three or more substantial runs, no one run of length $0.62Q$, and no short-bridge pair spanning the grade range may escape both classes. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
