@@ -987,6 +987,12 @@ python3 scripts/merger_negative_cycle_phases.py | cmp - results/merger-negative-
 ~~~
 The replay checks only the three displayed pairs, the cycle phases and their finite coefficients. No claim is made that every positive trajectory visits such a cylinder. In particular universal eventual coalescence of $n$ with $n-4$ for all $n\ge5$ would itself imply Collatz by induction on each residue class modulo 4, so finite binary coverage cannot replace that remaining pointwise step.
 
+### A shorter negative-cycle prefix gives a half-size mixed visitor
+
+The phase identity also permits an incoming prefix $Q$ **shorter** than the original rise. Write $s=K-|Q|\ge0$, and replace $k$ by $K-\#O(Q)$. With the same matching-offset requirement, the shifted source is $(n+1)/2^s-D$, an integer since $2^K\mid n+1$. Applying $Q$ gives $3^{K-k}u-\Delta$ as before, so the merger uses $s$ fewer incoming shortcuts and the same total number of odd departures. For $s>0$ the advantage is multiplicative, rather than a fixed near-neighbor gap.
+
+For $(OOE)^5$, take $s=1$ so $K=16$, $k=6$, and $D=\Delta=4$. The actual suffix EOEEOEEOEEEEEE and alternate EOOOEOEOEOEOOO have offsets 16551 and 95283, differing by $4\cdot3^9$, with 3 and 9 odds respectively. Therefore for all $u\equiv6619\bmod 2^{14}$ with $n=2^{16}u-1>0$, the visitor is $(n-9)/2$, and the two clocks are 30 and 29. The base pair $(433782783,216891387)$ meets at $469543985$. Original coefficients stay at least one, and no earlier prefix of the displayed suffix has an equal-offset positive surplus. The same phase replay includes this fourth row. This extends the usable comparison height over a fixed-gap neighbor but still only on a specified parity cylinder.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 

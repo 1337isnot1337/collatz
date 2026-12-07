@@ -176,6 +176,8 @@ The [reciprocal budget for equal offsets](../research/descent-or-merger.md#equal
 
 The [negative-cycle phase identity](../research/descent-or-merger.md#other-negative-cycle-phases-give-fixed-gap-visitors) gives more fixed-gap cylinders, including one that merges with $n-16$ at clock 40. It does not prove a pointwise supply of such cylinders.
 
+A [shorter phase prefix](../research/descent-or-merger.md#a-shorter-negative-cycle-prefix-gives-a-half-size-mixed-visitor) gives a half-size visitor at clocks 30 and 29 on another binary cylinder.
+
 The [terminal decoder](../research/descent-or-merger.md#the-terminal-decoder-for-a-longer-odd-rebound) decides whether a given fall and surplus can work anywhere during a continued odd rebound.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
