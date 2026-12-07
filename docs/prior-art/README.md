@@ -414,3 +414,5 @@ The [rotation-factor comparison](exceptional-paths.md#the-finite-drawup-rotation
 The [sharp band-entropy comparison](exceptional-paths.md#sharp-symbolic-entropy-in-a-bounded-drawup-band) credits diffusion small deviations and the Doob construction while separating symbolic entropy optimization from integer realization.
 
 The [single-wall entropy comparison](exceptional-paths.md#entropy-cost-of-occupation-against-a-single-wall) distinguishes a linear stationary occupation penalty from finite conditioned and cyclic-bridge occupation estimates.
+
+The [moving-floor comparison](exceptional-paths.md#finite-window-entropy-above-a-moving-future-minimum) separates finite-word minimum corrections from the temporal estimate at growing relative height on one orbit.

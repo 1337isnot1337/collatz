@@ -1749,3 +1749,39 @@ $$
        \le C B^2\big(h-\mathsf h(\mu)\big). \tag{55}
 $$
 In fact the same bound holds for the upper Cesàro mean of $e^{-D_t/B}$ with a possibly different constant. To see this, take a subsequence approaching its upper limit and pass to the compactified long-interval lift from the preceding argument, in discrepancy units. Since all drifts are zero, the time mass covered by bounded clocks vanishes in the double limit, so the compactified lift has full parity marginal $\mu$. Its finite part is invariant. Normalizing that part if nonzero, apply (53), and multiply by its mass. The infinite-height part has weight zero in the exponential observable; its parity entropy is at most $h$ since its invariant marginal still has only zero-drift components and thus odd marginal $\theta$. Affinity of entropy gives the claimed upper bound for the finite contribution. On the event $D_t\le B$ the exponential observable is at least $e^{-1}$, proving (55). This yields a quantitative extension of the critical Bernoulli conclusion, but it is still compatible with arbitrarily sparse near-minimum times or with a parity law of lower entropy. No lower bound for occupation on one escaping integer is obtained here.
+
+### Finite-window entropy bounds drawup from the moving future minimum
+
+**Proved (Collatz dot 5).** Let $T$ be the shortcut map on positive integers, $x_t=T^t(x_0)$, and let $x_0,\ldots,x_{N-1}$ be distinct. Put $X=\max_{t<N}x_t$, $L=\lceil\log_2(2X)\rceil$, $\theta=\log_3 2$, $h=H_2(\theta)$, and $\Delta=(h\log X-\log N)_+$. Define truncated drawup in discrepancy units by
+$$
+ D_{t,N}=\log_3 x_t-\min_{t\le j<N}\log_3 x_j.
+$$
+For $N\ge2L$ and every $B\ge1$, the fraction of times with $D_{t,N}\le B$, as well as the mean of $e^{-D_{t,N}/B}$, is bounded by
+$$
+ C\left[\frac{B^2}{L}\left(1+\Delta+\log(2+L)+\frac{L^2}{N}\right)
+       +\frac{L}{N}+\frac{L^2}{BN}\right]. \tag{56}
+$$
+No empirical parity law, sign of drift, or confinement relative to the future minimum is assumed.
+
+Take the uniform law $Q$ of the complete length-$L$ words beginning at $t=0,\ldots,N-L-1$. They are all different by the exact parity cylinder, since starting heights are distinct and smaller than $2^L$. Under independent Bernoulli$(\theta)$ bits a word of terminal discrepancy $S_L$ has probability $2^{-hL}e^{\tau S_L}$, $\tau=\log(\theta/(1-\theta))>0$. The divergence in nats is therefore
+$$
+ \mathcal D(Q\|\mathbb P_\theta)
+  = hL\log2-\log(N-L)-\tau\,\mathbb E_Q S_L.
+$$
+The exact log identity gives $S_L=\log_3(x_{t+L}/x_t)-E_t$, with $E_t\ge0$ the affine log correction in discrepancy units for that window. Summing the log differences telescopes to the last $L$ log heights minus the first $L$, and is bounded below by $-L\log_3 X$. The total log correction of this distinct segment is uniformly bounded by an absolute constant, from the previously established reciprocal shell estimate at floor $Y=1$; each step is used in at most $L$ windows. Thus $\mathcal D(Q\|\mathbb P_\theta)\le C(1+\Delta+L^2/N)$.
+
+Write $m_t=\min_{t\le j<N}\log_3 x_j$, and $\Gamma_t=m_{t+L}-m_t\ge0$ for a complete window. Choose an absolute $C_0$ bounding the affine correction for every such window, and round $D_{t,N}+C_0$ upwards to an integer $a_t\le C(1+L)$. The symbolic height path from $a_t$ in this word satisfies, for $0\le j\le L$,
+$$
+ D_{t+j,N}\ \le\ a_t+S_j\ \le\
+ D_{t+j,N}+C_0+1+\Gamma_t.
+$$
+This follows by expanding $a_t+S_j=a_t-D_{t,N}+D_{t+j,N}+(m_{t+j}-m_t)-E_{t,j}$ with $0\le E_{t,j}\le C_0$. For any word define $Z$ as the largest $\sum_{j<L} e^{-(a+S_j)/B}$ over integer entrances $0\le a\le C(1+L)$ for which the symbolic path stays nonnegative through time $L$, or zero if none qualify. The one-wall exponential estimate (54), with terminal weight at least $1/2$, gives $\mathbb E_\theta e^{c Z/B^2}\le C(1+L)$ by a union bound in exponential form over the possible entrances. The entropy variational inequality consequently gives $\mathbb E_Q Z \le C B^2(\mathcal D(Q\|\mathbb P_\theta)+\log(2+L))$.
+
+For the actual word at $t$, the displayed path bound and $B\ge1$ give
+$$
+ \sum_{j<L}e^{-D_{t+j,N}/B}
+ \le C Z+\frac{L\Gamma_t}{B}.
+$$
+Indeed the exponential weight of the symbolic path is at least $e^{-(C_0+1)/B}e^{-\Gamma_t/B}$ times that of the actual drawup, and the cost of dropping the second factor is at most $L(1-e^{-\Gamma_t/B})$. Summing over $t$, every time except $O(L)$ near the ends occurs in $L$ windows, and $\sum_t\Gamma_t\le L\log_3 X$ by telescoping the moving floor. Divide by $NL$ and use the entropy bound to obtain (56). The indicator of $D_{t,N}\le B$ is bounded by $e$ times its weight.
+
+**Slow-escape consequence.** Along any sequence of distinct segments with $X\le N^{1/h}\exp(C(\log N)^\gamma)$ for fixed $0\le\gamma<1$, the fraction of times within a log drawup $B=(\log N)^\eta$ of their truncated future minimum tends to zero for every $0\le\eta<(1-\gamma)/2$. This also holds relative to the true future minimum, which is no larger than the truncated one. At such times the orbit must exceed its future minimum by factors $\exp(c(\log N)^\eta)$ for almost every time in the segment, for any fixed positive $\eta$ in range. The result rules out an entropy-near-minimal escape with a positive time fraction continually tracking its future floor at that scale. It does not force tracking of the floor, and does not rule out a slow escape with the required large relative excursions.
