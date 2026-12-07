@@ -1663,6 +1663,29 @@ The exact result is `results/phase1-fourth-physical-census.json`. Run from the r
 It uses the signed decoder and existing cut-census files, tests each cut superset by the known 17 trits, bounds first-hit reachability by 3610 steps, and then advances only the remaining live symbolic branches up to 80 further odds. The arithmetic proof of those cutoffs is essential. No assumption is made about later original sites. The remaining broader issue is whether a fixed surviving positive start eventually obtains any cheaper ancestor, or a strict descent; a classification of four departures cannot settle it.
 
 
+
+### A fifth-departure zero target opens a late merger
+
+**Proved (Collatz dot 2).** The signed four-departure cutoff does not extend unchanged to a fifth departure. In the same phase-1 shell with $t=3r+2$, take actual suffix $EEEEO$. Here the fourth-departure suffix $EEEE$ cannot pay at long clocks. The five-letter signed evaluation from $C_t=-4$ is $33/32$. Applying inverse prefix $FFGFF$ gives $17/16,9/8,3/4,1/2,0$ successively. This gives a new signed target $R=0$ with $c=0$, not a nonzero periodic target.
+
+For any integer $\ell\ge0$, start the shifted signed shortcut at $-3^\ell$. If it first reaches 0 after $d_0$ steps using $e_0$ even departures (letters $E$), put $r=e_0-\ell$. If $r\ge0$ and $d_0\le3r+3$, the suffix $EEEEO$ at $t=3r+2$ has the zero tag $(0,\ell)$. Indeed, once at 0 its signed orbit stays there with only $O$'s. The signed clock $d_t=3r+3$ therefore has $d_t-e_0=2r+3-\ell=b_t-\ell$ odd departures, exactly the requirement of the suffix decoder. This criterion is also necessary for this particular inverse prefix and zero tag, because the even count cannot change after the first hit. For negative $\ell$, the seed $-3^\ell$ is a rational strictly between $-1$ and 0 with odd numerator and denominator; its first $E$ makes it positive and it never reaches 0. The criterion does not bound $r$ uniformly as $\ell$ varies.
+
+In particular the seed $-3^{38}$ first hits 0 at $d_0=271$ with $e_0=138$, so $r=100$, $t=302$. The signed count is exactly reproducible by this first-hit calculation, which stops at 271 or earlier at the first zero:
+    
+    y, e = -3**38, 0
+    for d in range(1, 272):
+        if y % 2:
+            y = (y+1)//2
+            e += 1
+        else:
+            y = 3*y//2
+        if y == 0:
+            print(d, e)
+            break
+
+With $N\ge100(t+16)$ and $S\equiv-7\bmod3^{18}$, the full-denominator decoder with $D=t+6$ transfers the tag physically, and the original site remains above $n$. There are $r+1+4=105$ original evens through the suffix. The tag spends $105-1+38=142$ incoming evens at clearance; from $3^{38}w$, $2N+38$ legal $G$'s give shifted source $2^{2N+38}z<S$, with no more evens. Binary suffix and ternary lift are compatible by CRT. This proves a smaller-source witness at clock 302 for the fifth departure, not optimality or a uniform all-clock cutoff. A fifth-departure classification must handle signed first entries to zero instead of simply deleting a negative-cycle loop.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
