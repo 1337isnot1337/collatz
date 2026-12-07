@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [delayed-rebound split comparison](mergers-and-sieves.md#separating-the-rise-prefix-from-the-delayed-rebound-tail) distinguishes a finite offset search from a supplied-word transport or low-landing statistic.
+
 The [moving-shadow gluing comparison](exceptional-paths.md#moving-rational-shadows-and-a-two-place-gluing-bound) distinguishes separate parity-cylinder realizations from joint compatibility at the physical height.
 
 The [later rebound search comparison](mergers-and-sieves.md#later-rebound-offset-matches-in-the-canonical-exponential-lifts) distinguishes discovering a matched suffix from transporting a supplied history.

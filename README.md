@@ -542,3 +542,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Direct power landings](research/descent-or-merger.md#direct-power-landings-require-a-low-visit-or-exponential-time) give a height-versus-clock restriction for returns to a fixed exponential family.
 
 [Thirteen canonical rebound patterns](research/descent-or-merger.md#thirteen-later-rebound-cylinders-have-smaller-starts-outside-the-original-progression) give smaller starts off the original exponential progression before strict descent.
+
+[Shared delayed-rebound tails](research/descent-or-merger.md#a-shared-tail-supplies-thirty-five-delayed-smaller-start-mergers) give 35 explicit pre-descent merger patterns on the canonical progression.

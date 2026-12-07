@@ -2395,6 +2395,81 @@ PY
 The next open point for these positive lifts is to obtain an actual incoming path in a blocked cylinder, or an orbit-dependent descent or later site that cannot avoid all usable mergers. The finite expansion of a sufficient template does not fill that gap.
 
 
+## A shared tail supplies thirty-five delayed smaller-start mergers
+
+Keep the positive shortcut and canonical starts $n=27+4096\cdot3^B$ with $B\ge25$, $B\bmod32\in\{17,25\}$, and $Y=T^{19}(n)+1$. From clock 19 require the actual itinerary $O^a E O^s E^k O E^b O$, $a\ge48$, with $O$ denoting an odd shortcut departure. Here the two letters $O$ immediately after $E^k$ and $E^b$ make the two falling lengths exact. Select any $s$ from the first table and any $(k,b)$ from the second. There is a positive smaller start $m=Y/2^d-1$ that visits the last displayed site. None of the original sites through that meeting is strictly below $n$.
+
+| $s$ | $d$ | Initial formal word $P_s$ |
+|---:|---:|---|
+| 11 | 2 | `EOOEEEEEEEEEOOEEOEEOEEEEEOEOEEO` |
+| 12 | 2 | `EOOEEEEEEEEEEOEOEEOEEOEOOEEEOEEO` |
+| 15 | 4 | `EOOOEOOEOEOEOEOEEOEEOEEOEEEEEOEOEEO` |
+| 16 | 6 | `EOOEOEEEEOOEEOOEOOOEOEEEOOOOOOEOEEEE` |
+| 17 | 8 | `EOOOOEEOOOOEOOEEEOOOEOEEEOOOOOOEOEEEE` |
+| 18 | 4 | `EOOOEOOEOEOEOEOEOEOOEEEEOEEOEOOEEEOEEO` |
+| 24 | 4 | `EOOOEOOEOEOEOEOEOEOEOEOEOOOEOEEEOOOOOOEOEEEE` |
+
+| $k$ | $b$ | Common final word $Q_k$ |
+|---:|---:|---|
+| 26 | 5 | `EEOEOEOOOEEOEE` |
+| 27 | 5 | `EEOEOEOEOEEOOEE` |
+| 28 | 5 | `EEOEOEOEEEOEOOEE` |
+| 29 | 3 | `EEOEOEOEEOEOOEE` |
+| 30 | 1 | `EEOEOEOEEOOOEE` |
+
+**Why the two tables combine.** In the shifted formal maps $E(X)=(X+1)/2$, $O(X)=3X/2$, put $D_j=2^j(Z_j-1)$ when starting at zero. At step index $j$, an $E$ leaves $D_j$ unchanged and an $O$ changes it to $3D_j+2^j$. The original word after the first crest has length $L=s+k+b+3$. After its final $O$ the defect is
+$$
+3^{s+2}+2^s\!\left(3\cdot2^{k+1}-18+2^{k+b+2}\right).
+$$
+The words $P_s$ have length $s+20$, odd count $s-4+d$, and defect $3^{s-4}+880286\cdot2^s$. Every $Q_k$ has six odds and length $k+b-17$. For a word used as a suffix, start its defect addition at zero and apply the same recursion with its local indices; write the result $F_k$. The five values in table order are $7964,16540,33692,18844,13724$. Appending $Q_k$ therefore takes the defect at $P_s$ to $3^6D_{s+20}+2^{s+20}F_k$. The five exact identities
+$$
+3^6\cdot880286+2^{20}F_k=3\cdot2^{k+1}-18+2^{k+b+2}
+$$
+prove precisely the needed equal offsets at the common length $L$, independent of $s$. The alternative word $P_sQ_k$ has $s+2+d$ odds, exceeding the original $s+2$ after the first crest. Starting from $m+1=Y/2^d$, take $a-d$ odd steps and then this alternative word. Both paths now have the same odd-count multiplier on the odd part of $Y$ and the same formal offset at the site. Integrality of the known integer shifted endpoint forces every dyadic intermediate to be integral (the suffix numerator of the slope is odd), so the candidate is an actual orbit. The clocks of the meeting are $19+a+L$ and $a-d+L$. The final letters differ, so the displayed path uses the other final predecessor, though there might be another witness earlier.
+
+As before $Y/4<n+1$, $a-d\ge40$, and $d\ge2$, so $m$ is smaller and positive, and $m\equiv-1\bmod4096$ is outside the original progression. For the height check, the original path stays at least $Y$ in shifted coordinates after clock 19: the possible minima there occur at the ends of falls, and each is bounded below by $Y$ or by $(3/2)^{a+s}Y/2^{k+b+1}$. The latter exceeds $Y$ since $a+s\ge59,\ k+b+1\le34,\ 3^{59}>2^{93}$. The clock-19 prefix was already non-descending relative to $n$. Coefficient safety also transfers if $n$ is coefficient-safe: direct integer prefix checks given below show all visitor prefixes expand through the meeting at $a=48$, and increasing $a$ multiplies all coefficients in the final word by more powers of $3/2$. The visitor's coefficient at the meeting is larger than the original coefficient by the factor $2^{19+d}/3^{13}>1$, so the common future preserves expansion. For each fixed $a,s,k,b$ here, both exponent classes have infinitely many realizations by the binary refinement argument in the preceding section.
+
+**Exact search and a stopping bound for this split.** The first search appended all binary words through length six after the formerly blocked first rebound for $s=16,17,18$ and $24\le k\le30$. The positive cases above for those three $s$ suggested factoring out the five short common tails. In the factored search, a prefix from zero has numerator $N=3^{s-4}+1928862\cdot2^s$ at length $s+20$. For any $s\ge42$ this is less than $3^{s-2}$ (check at 42 and use $3/2>1$). The first $E$ contributes at least $3^q$ to the final numerator when the prefix has $q$ odds; a leading $O$ is excluded by the odd target numerator. Thus it cannot attain the required $q\ge s-2$ at $s\ge42$. For $4\le s\le41$ the exact reverse recurrence of the preceding section gives the first table, exhausting this *particular* shared-prefix target for $s\ge4$. It does not exhaust other ways of selecting a split, other resulting offsets or true physical incoming paths. The following command independently reproduces the finite prefix search and checks the height-relevant odd-count data and expanding prefixes; it does not simulate a physical start.
+ 
+~~~sh
+python3 - <<'PY'
+from functools import cache
+@cache
+def best(N, j):
+    if j == 0: return (0,'') if N == 0 else None
+    if not 0 < N <= 3**(j-1): return None
+    u = best(N-2**(j-1),j-1)
+    v = best(N//3,j-1) if N%3 == 0 else None
+    opts = [(u[0],u[1]+'E')] if u is not None else []
+    if v is not None: opts.append((v[0]+1,v[1]+'O'))
+    return max(opts,key=lambda w:w[0],default=None)
+tails = [
+    (26,5,'EEOEOEOOOEEOEE'), (27,5,'EEOEOEOEOEEOOEE'),
+    (28,5,'EEOEOEOEEEOEOOEE'), (29,3,'EEOEOEOEEOEOOEE'),
+    (30,1,'EEOEOEOEEOOOEE')]
+for s in range(4,42):
+    best.cache_clear()
+    row = best(3**(s-4)+1928862*2**s,s+20)
+    if row is None or row[0] < s-2: continue
+    q, p = row
+    d = q-s+4
+    print(s,d,p)
+    for k,b,w in tails:
+        D,i,h = -1,0,0
+        for c in p+w:
+            if c=='O':
+                D=3*D+2**i
+                h+=1
+            i+=1
+            assert 3**(48-d+h)>2**(48-d+i)
+        assert i==s+k+b+3 and h==s+2+d
+        assert D==3**(s+2)+2**s*(3*2**(k+1)-18+2**(k+b+2))
+PY
+~~~
+ 
+For $s=16,17,18$ and $26\le k\le30$, this opens the displayed continuation; it does not force that continuation at a given rebound. The next obstacle is to handle the other continuations, or to derive a relation that chooses a usable offset along every surviving trajectory.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
