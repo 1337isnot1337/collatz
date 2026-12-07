@@ -170,6 +170,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Clock-free enumeration at the first displaced grade](inverse-orbits-and-sufficient-sets.md#a-clock-free-enumeration-at-the-first-displaced-grade) identifies the first nonzero grade by the right offset and left rational shadow.
 
+[Grade-seven clock bound and exact enumeration](inverse-orbits-and-sufficient-sets.md#bounded-clocks-with-a-zero-rational-phase-case) rules out the sole potentially unbounded even stretch at that grade.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

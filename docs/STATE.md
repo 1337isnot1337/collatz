@@ -290,6 +290,8 @@ The full paired inverse mass over all generations has ternary fractional moments
 
 The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](../research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
 
+Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
+
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)
 
 All recoveries that stay balanced after the displaced entrance reduce to at most two fixed cut targets, three steps before landing. Their clock tails decay in ternary mean, but summability at either fixed integer cut target remains open. [Exact suffix transfer](../research/left-to-solve-hypotheses.md#exact-three-step-transfer-for-displaced-entrance-weights)

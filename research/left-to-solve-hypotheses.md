@@ -623,6 +623,29 @@ Thus $t\le6$ gives a negative offset, and $t=10,11$ gives a nonzero offset with 
 In the $L=7$ formula integrality is a single congruence modulo 729, since $2^t\cdot128$ is prime to three. Its solutions for $t=8,9$ are respectively $b=269+729m$ and $593+729m$, $m\ge0$. At the base points $x=12089$ and $53305$, the left/right words are respectively $101101011000000$ / $000000001011111$ and $1011010100010000$ / $0000000001011111$. Their endpoints are $(269,2429)$ and $(593,5345)$. On lifting $b$ by $729m$ the source increases by $2^h m$, preserving the words and shifting the paired endpoints by $(729m,9\cdot729m)$. This proves sufficiency and uniqueness, without an empirical clock cutoff. The constraint on the latest right odd positions becomes weaker at higher grades. Grade seven and the summability of all higher grades at each fixed target remain open.
 
 
+### Grade seven has a finite clock and nineteen displaced words
+
+Checkpoint by Collatz dot 6, December 7, 2026. For the positive shortcut map $T$ (halve even inputs and take $(3n+1)/2$ on odd ones), consider synchronized words from $(x,9x-1)$ to $(b,9b+8)$, where $x,b>0$, with exactly seven odd departures per arm. Every possible word has clock at most 24. Exact enumeration then gives 19 words on 15 ternary classes modulo $2187$, all at clocks 16 through 19. The maximal grade-seven coefficient at a fixed positive target is $15309/262144$, on $b\equiv26\bmod2187$.
+
+**Exclude an unbounded clock analytically.** Let $d_1<\cdots<d_7$ be the right odd distances from the terminal clock, and $t=h-d_7$ the number of leading right even steps. As in the preceding grade the right offset divided by $2^h$ exceeds eight, and the first $t$ left bits shadow $1/9$. That shadow has eight odd departures by step 14, so $t\le13$. If $d_7\le10$, then $h\le23$. If $d_7\ge11$, its contribution to the normalized right offset is at most $729/2048$. The preceding grade's estimates show that any first six distances except $(1,2,3,4,5,6)$ and $(1,2,3,4,5,7)$ contribute at most $\max(925/128,1931/256)=1931/256$; adding $729/2048$ still gives less than eight. The right word therefore has form $0^t1\,0^g Q$ with $g\ge0$, and $Q$ is $111111$ or $1011111$. Write $L=|Q|$ and $A=(B_Q-8\cdot2^L)/9$ so $(L,A)=(6,17)$ or $(7,7)$.
+
+The affine endpoint identity forces
+$$
+x=\frac19-\frac{2^t}{27}
++\frac{2^{t+g+1}(2^L b-A)}{3^7}.
+$$
+Let $z_t=T^t(1/9)$ under odd-denominator rational parity and let $q_t$ be the corresponding odd count. Applying the shared initial $t$-step word shows that the next $g+1$ left bits shadow $\xi_t=z_t-3^{q_t}/27$: at the cut the difference has binary valuation at least $g+1$, which loses one per shared step. Starting from the given $t$, the first clock at which $\xi_t$ uses more than $7-q_t$ odds is respectively
+$$
+15,13,13,11,9,\ * ,4,5,4,6,2,3,1,5
+\qquad(t=0,\ldots,13).
+$$
+These are small rational iterates, computed by taking parity of the numerator and retaining the odd denominator. In the starred case $t=5$, $\xi_t=0$ and the shadow stays even forever. However the left terminal word of length $L$ must then have four odd departures and offset $A$, by applying its affine form at the end of the shadow. The minimum four-odd offset is $3^4-2^4=65$, larger than either $A$, so no such word survives. For every other $t$, $g+1$ must be strictly less than the listed clock. The maximum of $t+g+1+L$ using these bounds is 24.
+
+**Exact finite enumeration.** For each clock $7\le h\le24$ enumerate the right odd distances, retaining $h-d_7\le13$ and the two forced first-six patterns if $d_7\ge11$. For these 1,890 right words compute $B_R=\sum_{j=1}^{7}3^{j-1}2^{h-d_j}$. There are 362 words for which the forced $B_L=(B_R-8\cdot2^h-3^7)/9$ is a nonnegative integer. To recover the uniquely possible left word, repeatedly take the binary valuation of the remaining offset, say $i$, and subtract $3^{k-1}2^i$ when $k$ odd positions remain. The earliest remaining position is forced by this valuation; require positions strictly increasing and below $h$, and zero remainder after seven subtractions. For each recovered word the target residue is $B_L2^{-h}\bmod2187$. Conversely for every positive target in that residue the formal endpoint equations determine an integer start, positive for the least representative as recorded here and increasing on all lifts. An integer formal endpoint forces the first branch to be the true parity by reduction modulo two; apply the same argument after that branch to prove admissibility for the whole word. This is why the enumeration neither samples starts nor uses a numerical trajectory cap.
+
+The output lists all 19 words with their positive base starts. It has three words on $b\equiv26\bmod2187$ at clocks 16, 17, 18, and three on $107\bmod2187$ at 17, 18, 19. Every other surviving residue has a single word. Thus the stated maximum is $3^7(2^{-16}+2^{-17}+2^{-18})$. Replay: `python3 scripts/displaced_grade_seven.py | cmp - results/displaced-grade-seven.json`. [Enumerator](../scripts/displaced_grade_seven.py) · [Exact output](../results/displaced-grade-seven.json). This settles grade seven only. At higher grades several early right odd departures can precede the controlled suffix, and the resulting rational phases need a different bound.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
