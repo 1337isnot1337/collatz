@@ -1600,6 +1600,51 @@ In the first case the cleared physical root is $9w$; $2N+2$ consecutive $G$'s th
 This proves both uniform witnesses without enumerating the other fourth-letter cases. The first open step for this depth is to classify the other suffixes, including changed phases of the signed three-cycle for which qualifying tags can persist at indefinitely many clocks.
 
 
+
+### Exact fourth-departure minima after long locks
+
+**Proved (Collatz dot 2, with an exact signed census).** Keep the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$, and the phase-1 shell with $S\equiv-7\bmod3^{18}$. Let $t=v_2(w+1)-1\ge37$ and $N\ge100(t+15)$. Let $e$ count original even departures from $x_2$ through the four-letter suffix starting at the forced break. Then $T^{t+4}(x_2)>n$, and among incoming paths from positive $m<n$ at cap $N+18+e$ there are exactly these three eligible suffixes, each on its entire compatible cofactor class:
+
+| Lock clock | Actual suffix | Exact minimum incoming evens |
+| --- | --- | --- |
+| $t=3r$ | $EEEE$ | $N+r-7$ |
+| $t=3r$ | $EEEO$ | $r+4$ |
+| $t=3r+2$ | $EOEE$ | $N+r$ |
+
+There is no incoming odd-clock restriction. Every other fourth-letter suffix has no smaller visitor at the stated cap. Shorter clocks are not covered by this physical classification.
+
+**Stripping four inverse letters.** With $d_t=t+1$, $b_t=2+t-\lfloor(t+1)/3\rfloor$, $C_t\in(-6,-9,-4)$ by phase, apply the same full-dyadic-denominator argument as at depth three. For actual suffix $\sigma$ and chronological inverse prefix $P\in\{F,G\}^4$, the signed tag $(a,\ell)$ is a signed odd-denominator hit from $a-3^\ell$ to $R=P(\sigma(C_t))$ after $d_t$ steps with $q=b_t+c-\ell$ odds, where $c=\#O(\sigma)-\#G(P)$. The cases $(R,c)=(C_t,0)$ are inherited. If $R$ is not integral, its denominator $3^j>1$ requires $b_t+c=-j$, and $\ell=-k$ with $j\le k\le j+d_t$. The only possibilities are $t=0$ with targets $-1/3,-2/3,1/9$, whose one-step checks give no tags.
+
+In the remaining rows all integral targets are negative, $|R|\le744$ and $c\ge-2$. The replay verifies each nonperiodic target's path into a known cycle or 0. The two additional targets on the shifted negative-seventeen cycle are $-16,-24$. If a qualifying hit takes $L$ full eleven-step loops after first reaching the target, delete these loops as above. Each deleted loop removes seven odds. At a target in the old three-cycle, use just its first *positive* hit: visits to this target are spaced by three, so phase stays the same and the required odd count increases by two, exactly the actual increase. Consequently an old-cycle alternative qualifies forever in that phase once its first positive hit qualifies, and can qualify later only if that first positive hit did.
+
+For a nonperiodic or eleven-cycle hit, or for the first positive hit in the old three-cycle, the distinct-even-input proof gives
+\[
+ |R|\ge \frac{3^{b_t+c}}{2^{d_t}(t+2)}
+             (2048/2187)^L
+\]
+with $L=0$ in the nonperiodic and old-cycle cases. The first positive hit takes at most one full cycle if it starts on that cycle, so the distinct-input argument still holds. With $s=\lfloor t/33\rfloor$, the lower bound forces $3^s(2048/2187)^3\le1984(33s+34)$, because $3^{b_t+c}/2^{d_t}\ge(3/8)(9/8)^{\lfloor t/3\rfloor}$ and $(9/8)^{11}(2048/2187)^3=3$. This fails from $s=16$ by exact comparison and successive ratios. Thus the nonpersistent hits and the first clocks of all persistent hits are in $0\le t<528$; the legal odd count confines $\ell$ to $[-181,361]$.
+
+**The complete persistent list.** The 384-row decoder and 1,146,816-step signed census give 139 nonpersistent hits, all at $t\le36$. The only additional persistent tags (beyond inherited tags) are:
+
+| First $t$ | Suffix | Inverse prefix | $(R,c)$ | $(a,\ell)$ |
+| ---: | :--- | :--- | :--- | :--- |
+| 0 | $EEEE$ | $GFFF$ | $(-4,-1)$ | $(-6,1)$ |
+| 0 | $EEEO$ | $FFGF$ | $(-4,0)$ | $(0,2)$ |
+| 2 | $EOEE$ | $GFFF$ | $(-6,0)$ | $(-9,2)$ |
+| 3 | $EEEO$ | $FFGF$ | $(-4,0)$ | $(0,3)$ |
+
+Each row persists at all later clocks in its phase. The simulation follows every indicated signed seed for exactly 528 steps. The finite arithmetic can be reproduced by `python3 scripts/phase1_fourth_switched_step.py | cmp - results/phase1-fourth-switched-step.json`. The proof bounds the census; the observed maximum 36 is not presumed to hold beyond it without the bound.
+
+**Transfer and sharpness.** Use the preceding physical estimates with $D=t+5$ to exclude all premature clearances and noncycle, nonzero terminal paths, and obtain the strict site height. The inherited tags leave their usual roots with remaining caps $N+17,N+14$, and therefore do not pay. The $EEEO$ zero tag with $\ell=2$ spends $r+4$ evens at clearance and no further evens are needed; the only other new tag there has $\ell=3$ and costs one more before any continuation. At $EEEE$ the root is $3w-6$, after $r+4$ evens. The known tail $G(FGG)^{N-11}$ gives the asserted upper cost.
+
+For $EOEE$ at $t=3r+2$, $GFFF$ strips the actual suffix to $-6$. The signed seed $-18=-9-3^2$ follows $OEE(OEO)^r$ to $-6$; the complete dyadic inverse is $GFFF(GFG)^rFFG$, with $r+5$ evens. It clears to $9w-9$, where $GG(FGG)^{N-5}$ is legal and leaves $4(9/8)^5\,8^N z-4<S$.
+
+For either of the two nonzero new roots $3^\ell w-4(3/2)^h$, the signed cycle bounds give $q\le2f+h$ through ternary agreement and physical label at least $4\cdot(3^\ell/(4A^h))(8/9)^f w-4$, where $A=3/2$. For $EEEE$ with $f\le N-12$, or $EOEE$ with $f\le N-6$, these odd bounds prevent exhausting the trits, and the height lower bounds exceed $S$ respectively by $2(9/8)^{12}>8$ and $4(9/8)^6>8$. Both comparisons are strict rational inequalities. Thus the two tails are minimal even without requiring the signed loop of the displayed witness. Together with the terminal list this proves the table. The next physical problem is the finite set of nonpersistent roots at $t\le36$, not the long-lock classification.
+
+
+**Two short exceptions to the long-lock minima.** At $t=0,EEEE$, the finite table adds $(-4,0)$, with inverse prefix $GGFF$ followed by $F$, from the signed step $-5\mapsto-2$. It clears to $w-4$ in three evens. The legal tail $(FGG)^{N-17}$ gives shifted source $(9/8)^{17}8^Nz-4<S$; at $f\le N-18$ the same root bound gives an endpoint above $S$, since $9^{17}<8^{18}$ whereas $9^{18}>8^{19}$. The persistent $(-6,1)$ path cannot beat this, by its lower bound above. Thus the exact minimum is $N-14$. At $t=0,EEEO$, the finite tag $(0,1)$ clears in three evens by $FFGGF$ and pays with $G$'s alone. There is no smaller-clearance tag, so the exact minimum there is 3. These two statements use the same $N\ge100(t+15)$ hypothesis.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

@@ -354,3 +354,5 @@ The [clock-0/3 cofactor census comparison](mergers-and-sieves.md#a-complete-cofa
 The [two-clock physical-root comparison](mergers-and-sieves.md#matching-physical-roots-at-two-different-exit-clocks) contrasts identical complete cofactor sets with prescribed common-future templates.
 
 The [physical rotation comparison](exceptional-paths.md#rotating-a-contracting-word-at-a-small-discrepancy-height) credits the existing affine-offset tail and mechanical cycle-gap results, and separates the high-entrance penalty for noncanonical cuts.
+
+The [long-lock fourth-departure comparison](mergers-and-sieves.md#persistent-tags-at-changed-phases-of-the-negative-five-cycle) separates inherited signed phases and finite exceptions from earlier prescribed histories and matched-depth inverse minima.
