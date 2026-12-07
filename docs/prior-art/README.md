@@ -12,6 +12,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
+The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

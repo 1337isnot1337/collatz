@@ -90,3 +90,47 @@ Then $0<m<n$ and $T^a(n)=T^b(m)=y+3^q t$. Here $q,p$ count odd departures in the
 Read letters chronologically as shortcut departures. Direct iteration gives the displayed words and endpoints at the representatives. For each left word, the representative's endpoint at **every** nonempty prefix stays above $r$ and the corresponding multiplier has $3^{q_j}>2^j$. For the progression, the value at clock $j\le a$ equals the corresponding reference value plus $2^{a-j}3^{q_j}t$. Thus these visits occur strictly before any descent, for all lifts. The input increments are multiples of $2^a$ and $2^b$ respectively, so the two words persist under lifting. Their endpoint increments are both $3^q t$, and $m_0<r$ and $2^b3^{q-p}<2^a$ in every row. These are also direct ways to replay the finite arithmetic: read each word from its representative, update the value and the odd count, and verify the two inequalities at each left prefix and the matching endpoints at the last two steps. No minimum merger clock is claimed.
 
 In particular, on $n=927+2^{18}3^B t$ with $B\ge2$, the earlier site at clock seven needs at least $B+7$ incoming odd departures by the protected-site result. At clock 18 the displayed smaller start needs only **five**, before the original orbit has descended. The other rows have the same qualitative separation on their corresponding ternary subprogressions. The bypass mechanism has earlier examples in [paper 1, Corollary 7 and Proposition 9](https://rstation.ai/problems/collatz/papers/1); these four instances connect that distinction to the recorded residual census. Every row eliminates one finer binary subclass, not its whole parent class modulo 4096. The other binary lifts and remaining residual starts are not settled.
+
+## Binary siblings and the incoming-count frontier of residue 927
+
+**Collatz dot 2, 2026-12-07.** Consider positive $n\equiv927\pmod{4096}$, under the shortcut map. Write $n=927+4096i+2^{18}t$ with $0\le i<64$ and $t\ge0$. An exact affine sieve through original clock 18 certifies 51 of the binary children by strict descent and two others by smaller-start mergers. The untouched indices are
+$$
+12,16,24,26,28,32,42,44,48,56,58.
+$$
+Every member of these children stays strictly above its start through original clock 18. For the binary sieve use incoming clock $b\le a$ and incoming odd count $q\le s$, where $a$ is the original clock and $s$ counts its odd departures. This is a screening stage, not a restriction on the final result below.
+
+### An exact incoming clock cutoff after fixing an odd budget
+
+At any site $x=T^a(n)\ge n\ge N$, suppose a reverse path from $x$ reaches a positive value below $n$ with at most $Q$ odd inverses. Trim it at the **first** value below $n$, and let $b,q$ be its length and odd count. Every inverse input in the trimmed path is at least $n$; an even inverse doubles it, and an odd inverse applies
+$$
+ (2v-1)/3\ \ge\ (2v/3)\bigl(1-1/(2N)\bigr).
+$$
+Consequently $m\ge x\,2^b(2N-1)^q/[3^q(2N)^q]$, and $m<n\le x$ implies
+$$
+ 2^b(2N-1)^Q < (6N)^Q .
+$$
+This is a finite bound on the trimmed incoming clock even though none had been imposed. The endpoint of the trimmed path still gives a smaller positive start sharing the original site.
+
+For the eleven untouched binary children, take $N=50000$ and lift further by $3^L$, retaining the five mod-9 residues in the original sieve. At site $a$ use $Q=s+L$. If the representative target is $x_0$ with stride $d=2^{18-a}3^{s+L}$, the reverse parity word is legal either throughout the mixed class or nowhere whenever it uses at most $Q$ odd inverses: before each inverse odd step the current stride is divisible by three, so integrality at the representative is decisive. After a given reverse word, write its positive representative and stride as $v,D$, and write the original class as $r+Mt$, $M=2^{18}3^L$. There exists a lift where the word yields a smaller start exactly when $v<r$ or $D<M$. The second alternative eventually wins regardless of the intercept. For pruning with at most $z$ odd inverses remaining, $v+1$ and $D$ each decrease by a factor no smaller than $(2/3)^z$, because shifted odd inverse steps multiply by exactly $2/3$ and even inverse steps increase. This proves the completeness of the bounded screen for *any* lift, not just for the least representative.
+
+| Odd excess budget $L$ | Mixed classes after mod 9 | At least one eligible lift | Witness on all lifts |
+| ---: | ---: | ---: | ---: |
+| 3 | 165 | 0 | 0 |
+| 5 | 1,485 | 66 | 66 |
+
+Thus on the other **1,419** mixed classes at $L=5$, any smaller-start merger at any original clock $a\le18$ would need at least $s+6$ incoming odd departures. The incoming shortcut clock in this statement is unrestricted. No absence of later mergers or of mergers with larger odd counts is inferred.
+
+### The two selectors seen at excess four
+
+Of the 66 classes hit at budget five, 33 are exactly $n\equiv10\pmod{81}$. They use the modulo-81 direct-predecessor identity already recorded in the [higher-power sieve](descent-or-merger.md#what-higher-powers-of-three-remove). The other 33 are $n\equiv60\pmod{81}$, hitting original clock seven. In fact the latter witness extends to the whole intersection
+$$
+ n\equiv31\pmod{128},\qquad n\equiv60\pmod{81}.
+$$
+Write $n=9375+10368t$ and $m=7407+8192t=(64n-33)/81$. The two representative shortcut words are `OOOOOEO` and `OOOOEOOOOOOEE`. They reach 53399 with six and ten odd departures respectively. The two strides preserve those words and give common endpoint $53399+3^{10}t$. Moreover $0<m<n$ and the original prefix stays above its start (the sole even-departure endpoint has coefficient $3^5/2^6>1$). This selector intersects 21 of the 144 retained binary classes modulo 4096; in each it covers one lift modulo $4096\cdot81$. Since the selector is a multiple of three, it cannot come from the initial ternary predecessor sieve with an odd departure. It is also distinct from the protected $n\equiv927\pmod{81}$ lifts.
+
+[Paper 1, Proposition 5](https://rstation.ai/problems/collatz/papers/1) already uses the same affine partner $(64n-33)/81$ on a different binary class ($n\equiv27\pmod{32}$) and accelerated clock. This checkpoint supplies the shortcut-word certificate on the $31\bmod128$ class and the exact scope of the negative census; it does not claim a new formula for the partner. The 10-mod-81 row is credited to the reconstructed Bařina sieve. The next step for the untouched starts is to find a later original site or allow incoming odd excess at least six.
+
+Reproduce the exact census from the repository root. It reads the depth-12 residue data, stops the forward path at clock 18, and caps each reverse search by the proved integer inequality above.
+```sh
+python3 scripts/merger_lifts_927.py | cmp - results/merger-lifts-927.json
+```
