@@ -236,6 +236,9 @@ The [long sixth-even classification](../research/descent-or-merger.md#five-new-l
 
 The [short sixth-odd classification](../research/descent-or-merger.md#exact-short-sixth-odd-costs-from-the-doubling-ray-alternatives) opens 77 previously empty cells, with exact capped minima on all 1,200 short sixth-odd cells: 364 whole-class, 28 partial, 808 excluded. Three phase/suffix pairs have absorbing targets that must be handled separately at long clocks.
 
+The [long sixth-odd classification](../research/descent-or-merger.md#long-sixth-odd-minima-reduce-to-a-single-signed-seed-statistic) adds two unconditional whole-class mergers and reduces the absorbing alternatives to translated clocks from one signed first-zero statistic. The finite scan finds 16 absorbing clocks on each listed suffix through 1200; infinitude is open.
+
+
 
 
 

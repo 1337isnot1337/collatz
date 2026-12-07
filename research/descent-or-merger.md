@@ -1899,6 +1899,35 @@ Each remaining prefix gives an integral signed target $R$ and $c=\#O(\sigma)-\#G
 **First unproved long-clock comparison.** There are six legal zero-target phase/prefix rows: at phase zero, $EEEEEO$ has $c=-1,-2$; at phase two, $EEEOEO$ has $c=0,-1$ and $EEOEEO$ has $c=2,1$. For each seed hitting zero first at duration $d_0$ with $e_0$ evens, the tag condition is $d_0\le t+1$ and $e_0=t+1-b_t-c+\ell$, since zero adds only odd departures. In particular, for $t=3r$ this is $r=e_0+1+c-\ell$, and for $t=3r+2$ it is $r=e_0+c-\ell$. The next task is to minimize the costs of these absorbing tags against the nonzero and transported alternatives at all long clocks. This is separate from the global pointwise merger gap.
 
 
+
+### Long sixth-odd minima reduce to a single signed seed statistic
+
+**Proved within budget (Collatz dot 2).** Use the phase-1 shell $n+1=8^{N+1}z-4\equiv-7\bmod3^{18}$, $w=9^Nz$, $x_2=(9w-5)/2$, $z>0$ odd. On positive integers the shortcut $T$ halves evens and sends odd $x$ to $(3x+1)/2$. For every $t=v_2(w+1)-1\ge75$, $N\ge\max(1700,100(t+17))$, and actual six-letter suffix ending in $O$, compare all paths from positive $m<n$ to $T^{t+6}(x_2)>n$ at incoming even cap $N+18+e$ and no odd cap. The original predecessor transports the nine unconditional fifth-site minima unchanged and also transports the phase-two $EEEEOO$ absorbing condition. The nonabsorbing alternate paths add exactly two whole-class cases: at $t=3r$, $EEOOEO$ and $EOEEEO$ have minima $r+4$ and $r+5$, respectively. Besides these, the only possible changes to transport are the three absorbing suffixes below. This is an exact cost criterion at this site; it does not assert that the signed seed set is infinite.
+
+**Nonzero alternate cutoff.** The replay lists all legal six-letter reverse prefixes beginning with $F$, using the same full dyadic transfer as at short clocks. It has 190 rows; the nonzero targets satisfy $|R|\le6624$ and $c\ge-1$. The negative target paths enter the two known nonzero negative cycles or zero within 59 steps. The distinct-even-input bound and eleven-cycle loop deletion used for the sixth-even case apply with this target bound. For positive $R$, a qualifying seed must clear its odd denominator at a positive integer (nonpositive integers stay nonpositive); subsequent even steps have nonnegative affine corrections. This gives the same bound with no denominator loss beyond the already discarded odds, and no loops need to be deleted. Since $3^{b_t+c}/2^{t+1}\ge(9/8)^{\lfloor t/3\rfloor}$ here, for $s=\lfloor t/33\rfloor$ we obtain
+\[
+ 3^s(2048/2187)^3\le6624(33s+34).
+\]
+The inequality fails from $s=14$, so count first hits and nonpersistent hits through $t=461$. This gives 40 nonpersistent hits (last at $t=10$) and four persistent rows: $(0,2),(0,3)$ at each of the two phase-zero suffixes just listed. The lower exponent $\ell=2$ spends $e+1$ at clearance and pure $G$ attains it; the two suffixes have respectively three and four evens after the break. Both fifth-site predecessors had no capped arrival.
+
+**Absorbing comparison.** Define $J=e_0-\ell$ for the first signed zero hit of $a-3^\ell$, where $e_0$ counts evens and $d_0$ is its duration. Only $a=0,\ell\ge0$ or $a\in\{-4,-6,-9\},\ell<0$ can pay at long clocks. A zero-label negative exponent becomes positive without hitting zero. The 18 nonzero-label seeds with $0\le\ell\le5$ reach a known terminal within 19 steps; the largest $J$ among their zero hits is 7. They cannot give a long clock under the equations below. Nonzero seeds with $\ell\ge6$ fail the same cut predicate and cap as before.
+
+For a retained hit require $d_0\le t+1$ and select the indicated $r$:
+    
+| Phase, suffix | Allowed $r$ for that hit | Cost to compare |
+|---|---|---|
+| $0$, EEEEEO | $J-1,J$ | Compare the absorbing cost against transported $N+r-6$ |
+| $2$, EEEOEO | $J-1,J$ | Absorbing cost only |
+| $2$, EEOEEO | $J+1,J+2$ | Absorbing cost only |
+| $2$, EEEEOO (transport) | $J-1,J$ | Absorbing cost only |
+
+All four have $e=r+5$. For a zero label the exact absorbing cost is $r+4+\ell$. For a nonzero label write $-a=4(3/2)^h$ and let $K$ be the largest integer with $3^\ell(2/3)^h(9/8)^K<8$. The cost is $N+r+4+\ell-K$ by the previous reflected-root proof, which depends only on the cleared root and the remaining budget. Each row uses the minimum over its qualifying tags. The governing inequalities give $-r-1\le\ell\le2r+5$, so $N-K\ge0$ for negative exponents and pure $G$ reaches below $n$ for zero labels. This also ensures both types pay at the stated cap. There are no strict nonempty cofactor subsets in the long classification.
+
+At phase two the duration check is automatic for $r\ge28$, as before (the smallest participating $c$ is $-1$). In phase zero the bound before the first zero is $1\ge3^{d_0-r+1+c}/(2^{d_0-1}d_0)$. If $d_0\ge3r+2$, its right side is at least $(3/2)(9/8)^r/(3r+2)$, which exceeds one from $r=37$. Thus for every $r\ge37$ the absorbing minima are exact translates of the inherited phase-two $EEEEOO$ minima: $EEEOEO$ at the same clock and cost, $EEEEEO$ at clock two earlier with the same absorbing cost (before comparison to transport), and $EEOEEO$ at clock six later with cost two more. Lack of a hit translates as well. The inference uses the identical seed set after the duration check drops out; it is not a numerical pattern extrapolation.
+
+**Replay and scope.** Run `python3 scripts/phase1_long_sixth_odd.py | cmp - results/phase1-long-sixth-odd.json`. The generator scans the exact nonzero count box through 462 steps. For absorbing clocks through 1200 it scans the four labels and all possible exponents in the displayed rank bounds (using a conservative box), stopping at first zero, positivity, a known negative cycle, or 1,201 steps. Each of the four listed suffixes has exactly 16 absorbing clocks in this interval, including 16 improvements over transport at $EEEEEO$. This finishes the sixth departure for the shell and cap in the precise sense of reductions and exact minima. It leaves the infinitude of the signed first-zero seed set open and, in particular, does not imply a merger on every positive orbit.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
