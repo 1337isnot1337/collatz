@@ -1382,3 +1382,35 @@ where $w_i$ is the odd indicator. For a word in $\mathcal W_{p,q}$, all $c_j\ge1
 **Realization and scope.** The finite parity bijection realizes any prescribed concatenation in one residue class modulo $2^{Rq}$. Choose the entrance large enough for the theorem; all subsequent entrances are larger. To enforce distinctness on the full finite segment, exclude at most one possible entrance for each pair of times: their affine multipliers have different powers of two in their denominator and thus differ. There are still arbitrarily large starts in the class. Internal states of each block exceed its endpoint, and the endpoint heights strictly increase, so the boundaries are exactly the finite suffix minima. Each boundary ratio is at most $\Lambda(1+q/(2x_0))$, giving the claimed $\exp(O(R/q))$ bound. For example, one can choose $R=\lfloor\sqrt q\rfloor$ different words and obtain a finite rising staircase with relative width tending to zero. Whenever the chosen clock satisfies the clean cutoff in the synchronization lemma, all those different words have exactly that clean clock.
 
 The construction varies the positive start with the word list and the clock. It rules out inferring repetition, finite-memory selection, or a subexponential language from clock synchronization alone, even with the floor and ordered-landing conditions. To use synchronization against escape one needs a further constraint coupling the choices at different landings of a fixed positive start.
+
+### Large additive offsets are rare at a synchronized clock
+
+**Proved (Collatz dot 5).** Use the shortcut map $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. Write $\theta=\log_3 2$. Let $p/q$ be either an upper or lower continued-fraction convergent of $\theta$, with $q\ge 2$, $\delta=p-q\theta$, and $\lambda=3^\delta$. For a length-$q$ word with $p$ odd departures let $a_j$ count its first $j$ odd departures and $f_j=a_j-jp/q$. Call the word canonical if $f_j>0$ for every $0<j<q$. On that word $T^q(x)=\lambda x+\beta$. There are absolute constants $c,C>0$ such that for every $u\ge0$,
+$
+ \#\{\text{canonical words with }\beta\ge u\}
+ \ \le\ C e^{-cu}\binom qp/q. \tag{36}
+$
+The maximum remains of order $q$. These are counts on finite words, not a probabilistic model of the selection of words by any one orbit.
+
+**Weighted excursion bound.** Take independent Bernoulli$(p/q)$ bits and center their partial sums $S_j$ by subtracting $jp/q$. The parameters $p/q$ for $q\ge2$ stay in a fixed compact subset of $(0,1)$. Conditional on $S_q=0$, exactly one rotation in every necklace stays strictly positive at every interior time: rotate at the unique minimum among times $0,\ldots,q-1$, whose values are all distinct since $\gcd(p,q)=1$. Each necklace has size $q$. Each word with $p$ ones has the same mass, and Stirling's formula gives $\Pr(S_q=0)\asymp q^{-1/2}$. Thus the event $\mathcal E$ of a nonnegative bridge to zero has probability $\asymp q^{-3/2}$ and induces the uniform canonical law.
+
+Here are details ensuring the constants are uniform even as the grid changes. For the walk or its reversed increments, let $K_\ell(a,b)$ be the probability of staying nonnegative and ending at the exact point $b$, started at $a\ge0$. The survival bound through $n$ steps is $C(1+a)/\sqrt{1+n}$: for $a<H=\sqrt{1+n}$, stop at exit from $[0,H)$. The mean-zero martingale started at $a$ bounds the chance of upper exit by $(a+1)/(H+1)$. The quadratic $(x+1)(H+1-x)$, whose expected one-step decrement is the variance, is nonnegative at exit (overshoots at most one), so the expected exit time is at most $(a+1)(H+1)/\sigma^2$. These optional stopping estimates follow first at bounded stopped times, then by taking limits; Markov's inequality bounds the chance of remaining inside through $n$ steps. For $a\ge H$ the survival estimate is trivial. Now split into thirds: keep survival in the first third, reverse the last third from $b$ and keep its survival, and use the maximum binomial point mass in the unrestricted middle third to join the two realized endpoints. Reversing the last third preserves the path probabilities when the order is reversed and the signs are negated. The result, including small lengths by enlarging the constant, is
+$
+ K_\ell(a,b)\le C(1+a)(1+b)(1+\ell)^{-3/2}.
+$
+
+Set $Z=\sum_{j=1}^{q-1}3^{-S_j}$ on $\mathcal E$. For specified times $0<j_1<\cdots<j_k<q$, apply the kernel bound at each of the $k+1$ gaps $g_i$ including the endpoint gaps. Multiply by $3^{-b}$ at each intermediate height $b\ge0$ and sum those heights. At each time they lie in a translate of $\mathbb Z$, so the sum of $(1+b)^2 3^{-b}$ is absolutely bounded. The resulting bound on the unconditioned weighted event is $C^{k+1}\prod_i(1+g_i)^{-3/2}$. In the sum over positive gaps with total $q$, some gap is at least $q/(k+1)$; choose its index, sum all other gaps freely with weight $(1+g)^{-3/2}$, and the chosen gap is then determined. After dividing by $\Pr(\mathcal E)$, the sum of the conditional weighted products is at most $C_0 C_1^k(k+1)^{5/2}$. Since $0\le w\le1$ implies $e^{s w}\le1+(e^s-1)w$, expanding the product over times proves $\mathbb E[e^{s Z}\mid\mathcal E]\le C_2$ for an absolute $s>0$ small enough.
+
+The exact normalized affine identity gives
+$
+ \beta=\frac{\lambda}{2}\sum_{j=1}^q w_{j-1}3^{-f_j-j\delta/q},
+ \qquad w_{j-1}\in\{0,1\}.
+$
+As $|\delta|<1/q$, this is bounded by an absolute constant times $1+Z$, which proves (36). Conversely the word from $a_j=\lceil jp/q\rceil$ has $0<f_j<1$ at every proper time; its $p\asymp q$ odd terms contribute a bounded positive amount apiece. This refutes replacing (36) by an absolute upper bound on every canonical offset.
+
+**Consequence for one actual orbit.** For a lower convergent ($\delta<0$), let $Y>q^2/(3\log 3)$. Consider a $q$-step bridge with $p$ odd departures, entrance $x\ge Y$, and every state through its endpoint at least $x$. If some proper $f_j<0$, then $f_j\le-1/q$ and $a_j-j\theta\le-1/q$. The log product identity would give $\log(T^j(x)/x)\le-(\log 3)/q+q/(3Y)<0$, a contradiction. There are no zero proper $f_j$, so the bridge is canonical. Rising or level landing then requires $\beta\ge (1-\lambda)x$. Thus on any distinct-state segment the number of such entrances in $[Y,X]$ is at most
+$
+ C e^{-c(1-\lambda)Y}\binom qp\,q^{-1}
+ \left(1+\frac{X-Y}{2^q}\right). \tag{37}
+$
+This follows from the exact parity cylinder, one entrance residue mod $2^q$ per eligible word. More generally, with $M$ the actual number of eligible words in (36) at threshold $(1-\lambda)Y$, any $R$ consecutive bridges of that clock that satisfy the same floor and rising requirements have at most $M^R$ possible concatenations. In an interval $[Y,X]$ their initial states number at most $M^R(1+(X-Y)/2^{Rq})$. Neither bound rules out a single initial integer in these residue classes. To continue this route one needs control of the surviving residues on a fixed orbit across changing clocks or a way to force enough lower-clock returns. Counting rare words does not enforce either condition.

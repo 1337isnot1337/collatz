@@ -342,3 +342,5 @@ The [two-departure negative-cycle comparison](mergers-and-sieves.md#a-second-dep
 The [clock-word comparison](exceptional-paths.md#rational-catalan-multiplicity-at-one-actual-return-clock) distinguishes the classical rotation count, rational-cycle ordering, and physical finite suffix minima on positive integer paths.
 
 The [three-departure signed-cycle comparison](mergers-and-sieves.md#a-periodic-signed-target-at-the-third-negative-cycle-departure) distinguishes a periodic target in a finite census from earlier paired-cycle sources and fixed-odd-clock minima.
+
+The [canonical offset comparison](exceptional-paths.md#additive-offsets-of-a-canonical-return-word) separates conditioned-walk estimates and finite residue censuses from the count of positive rising landings at one contracting clock.
