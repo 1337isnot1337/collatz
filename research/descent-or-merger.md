@@ -894,6 +894,35 @@ Indeed, the offset of $E^h O^r$ is $3^r(2^h-1)$, and an alternative with $r+k$ o
 
 For $r=2$ the old $s=1$ route still requires $x_h=1$. The only genuinely new route is $s=2,x_h=5$: the terminal residual must be 3 so that two E's reach zero. Thus a new two-odd exit requires the integer entry $N_k$ to reach 5 after exactly two more odd departures. For instance, an entry with odd part 17 would suffice, by $17\to26\to13\to20\to10\to5$; no assertion is made that an entry $N_k$ with that odd part exists. The unresolved arithmetic is which of these compatible states are actually reached from the rational seeds, and the separate global problem is which exact falls and rebounds occur on a fixed residual positive orbit.
 
+## Equal-offset companions need a low return or a reciprocal budget
+
+**Proved (Collatz dot 2; using García–Tal for the infinite-orbit corollary).** Let $T$ be the positive shortcut map, $A=3/2$, and $\alpha=\log_2 3$. A local odd start $y=2^a u-1$ with $u$ odd has shifted crest $C=3^a u$. Consider an actual suffix $v$ from that crest, beginning E, of any finite length. An equal-numerator alternative with $k>0$ more odd departures and the same length gives the [dyadic companion](#an-exact-rational-criterion-for-first-rebound-mergers)
+\[
+ m=2^{a-k}u-1,\qquad C_m=3^{a-k}u=C/3^k
+\]
+when $a\ge k$ and $m>0$. Here $C_m\le(m+1)^\alpha$, since $u\le u^\alpha$. We compare to a fixed threshold $n>1$ and assume $m<n$.
+
+**Pure fall and rebound.** If $v=E^hO^r$ for any $r\ge0$, its shifted numerator is $3^r(2^h-1)$. The alternate word starts E because its numerator is odd, so its first contribution alone is $3^{r+k}$. Therefore $2^h\ge3^k+1$, and the unshifted value $w$ at the bottom of the fall satisfies
+\[
+ w=(C-1)/2^h<C/3^k=C_m\le(m+1)^\alpha\le n^\alpha .
+\]
+Thus no matter how long the odd rebound is, a useful dyadic companion requires a return below $n^\alpha$ **before** the meeting. The exponent cannot be improved in such an upper bound: take $n=y=2^a-1$ with $a\equiv2\bmod4$, $a\ge2$. Then $3^a-1\equiv8\bmod16$, so the exact fall length is 3, and $EEEO$ and $EOEO$ have the same numerator. The half-start companion is positive and smaller; the fall bottom is $(3^a-1)/8\sim n^\alpha/8$.
+
+**Arbitrary suffix.** Let $X_i$ be the actual shifted inputs after the crest, $c_i=3^{q_i}/2^i$ the homogeneous multiplier to clock $i$, and $S_i$ the sum of $1/c_t$ over E positions $t<i$. The exact affine identity is $X_i=c_i(C+S_i)$. On an E, $C+S_i$ is multiplied by $1+1/X_i$; on an O it stays unchanged. Hence, writing $L=|v|$,
+\[
+ 1+\frac{S_L}{C}=\prod_{i:\ v_i=E}(1+1/X_i).
+\]
+The alternate leading E forces $S_L\ge3^k$. Thus a useful companion must pay the following reciprocal cost on the original suffix:
+\[
+ \sum_{i:\ v_i=E} \frac1{X_i}
+ \ \ge\ \log(1+1/C_m)\ \ge\ \frac1{n^\alpha+1}.
+\]
+In particular, with $e$ E's the suffix contains an even input with shifted value at most $e((m+1)^\alpha+1)$.
+
+On a hypothetical positive nonperiodic orbit, all inputs are distinct. [García–Tal, equation (6) and Corollary 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf) give a uniform count $O(Y^{1-\eta}\log(2Y))$ per dyadic shell for some $\eta>0$. Summing shell contributions proves the form already used in [the tail-minimum comparison](first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima), now for **all** reciprocal inputs, shifted or unshifted. If all future inputs from the crest are at least $H$, their total reciprocal cost is $O(H^{-\eta}\log(2H))$. In particular every successful companion there has $m+1\gg (H^\eta/\log(2H))^{1/\alpha}$. For a fixed threshold $n$ only finitely many crest origins on this orbit admit any of these smaller companions, even allowing an arbitrarily long suffix. This is a limitation on a proposed merger selector, not a contradiction to nonperiodicity. For a periodic orbit the reciprocal summability step does not apply.
+
+**Exact boundary for mixed offsets.** Suppose instead an alternate word of the same length has $k$ extra odds and shifted numerator $B'$, while the original has numerator $B$ and $a_v$ odds. If both start E and it meets the same endpoint from an integer shifted cut $Z$, set $\Delta=C/3^k-Z$. For $k\le a$ this is an even integer: $3^{a_v+k}\Delta=B'-B$ is an even difference of odd numerators. Write $S=B/3^{a_v}$. Its first E gives $\Delta\ge1-S/3^k$. If $C/3^k$ stays bounded and the entire actual future is sufficiently high that $(C/3^k)\,S/C<1$, any such alternate must have $\Delta\ge2$. Thus changing the offset, not merely extending the identical-offset lookahead, is a concrete avenue left by the obstruction. This inequality neither constructs a mixed visitor on every orbit nor says all incoming words have this matching form.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
