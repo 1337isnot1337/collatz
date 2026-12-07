@@ -20,6 +20,8 @@ Without a drift assumption, transporting the incoming ternary match forward and 
 
 For a fixed negative rational ternary shadow of depth $K$, a nonperiodic shadow needs an incoming peak a factor at least $c_z K^{1/H_2(3/5)}$ above the landing. A periodic shadow with a smaller peak must supply a long cycle match, giving an explicit count at low heights. A controlled prefix maximum gives a count even without a separate excursion hypothesis. None of these upper bounds forces a hit. [Bounded-excursion shadow dichotomy](../research/first-descent.md#deep-negative-shadows-with-bounded-incoming-excursions)
 
+For small moving negative rational centers, deep ternary matches force a height excursion in the segment supplying the congruence. The proof bounds the reflected loss uniformly in the denominator, then bounds the transient and cycle clocks separately. No such matches are known to be forced on an escaping orbit. [Moving-shadow excursion bound](../research/first-descent.md#moving-negative-shadows-force-a-height-excursion)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)

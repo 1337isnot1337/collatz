@@ -8,6 +8,8 @@ The [drift-free shadow bound](research/first-descent.md#mixed-shadow-precision-t
 
 The [fixed-shadow excursion bound](research/first-descent.md#deep-negative-shadows-with-bounded-incoming-excursions) constrains deep matches near forward records without assuming positive drift.
 
+The [moving-shadow excursion bound](research/first-descent.md#moving-negative-shadows-force-a-height-excursion) extends the restriction to growing denominators when the surrounding heights stay comparable.
+
 ## Algorithms for exhaustive verification
 
 Our secondary goal is to develop a faster algorithm for **exhaustive Collatz verification**. Given a finite bound $B$, the algorithm must certify that every positive starting value below $B$ reaches 1. A sieve can cover a whole residue class at once if it proves that each member greater than 1 descends or merges with the orbit of a smaller positive start. Bařina’s interval verifier and Angeltveit’s recursive sieve provide baselines for comparison. [Verification algorithms](docs/prior-art/computational-records.md#exhaustive-intervals-and-arithmetic-sieves) · [GPU verifier and benchmark](verification/cuda/README.md)

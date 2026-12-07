@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [uniform reflected-loss comparison](exceptional-paths.md#a-denominator-uniform-reflected-loss) separates small-successor compression from periodic-word identities and finite history cells.
+
 The [reflected transient comparison](exceptional-paths.md#reflected-transient-compression-for-bounded-excursions) distinguishes signed finite-segment compression from positive-orbit density and supplied words.
 
 The [variable rebound split comparison](mergers-and-sieves.md#varying-the-rebound-split-instead-of-fixing-one-offset) distinguishes a new predecessor at the rebound from continuation of an already shared tail.

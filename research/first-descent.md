@@ -2179,3 +2179,34 @@ Since $P\ge P_q$, for $x_e\ge 2Y_e/(qP_q)$ the right side is at least $c_z x_e K
 **Prefix maximum instead of an excursion assumption.** On a prefix of the escaping orbit whose maximum is $X$, take all dates in that prefix with depth at least $K$ and at least $K$ preceding odds. For nonperiodic $z$ the bound $F=O_z(1)$ with $R=X/x_t$ forces $x_t=O_z(X/K^{1/\alpha})$ and gives a count $O_z((1+X/K^{1/\alpha})^h)$. For periodic $z$ set $D=K^{1/(2\alpha)}$. Dates with $x_t\le X/D$ are counted directly; for the rest the whole supplying suffix stays below $X<Dx_t$, so (76) with $R=D$ bounds this group by $O_z((1+X/D)^h)$ as well. Both cases can also intersect the original congruence class count. This disposes of uncontrolled incoming excursions when a maximum for the full prefix is available, not when only the landings are known to be low.
 
 A background lead for the bounded-excursion dichotomy used the harmonic loss of distinct reflected odd inputs. The reflected compression above makes the loss bounded for every fixed $q$ and strengthens the power of $K$; it applies to rational shadows as well as negative integers.
+
+### Moving negative shadows force a height excursion
+
+Let $T(n)=n/2$ on positive even integers and $T(n)=(3n+1)/2$ on positive odd integers. Consider any positive orbit segment ending at $x_t=x$ and beginning at its $K$-th latest odd departure, where $K\ge1$ and this departure exists. Suppose $3^K\mid qx-a$, where $a<0$, $q>0$ is prime to six, and $a/q$ is reduced; both may vary with the segment. Put $\alpha=H_2(3/5)$, and choose $R,D\ge1$ so that all heights on the segment lie in $[x/D,Rx]$. For every fixed $0<\epsilon<1$, the following conditions are incompatible along any sequence with $K\to\infty$:
+$$
+ q=o((\log K)^{1/\alpha}),\qquad |a|\le K^{1-\epsilon},
+ \qquad R,D\le K^{\epsilon/4}. \tag{77}
+$$
+In particular the conclusion makes no distinction between periodic and nonperiodic centers and does not require any limiting drift.
+
+**Correction uniform in the denominator.** For any finite segment of distinct positive states of $S_q(Y)=Y/2$ on even inputs and $S_q(Y)=(3Y-q)/2$ on odd inputs, write $P$ for the product of $1-q/(3Y)$ over its odd departures. The [reflected compression bound](#deep-negative-shadows-with-bounded-incoming-excursions) counts at most $C_0 Z^\alpha$ states below $Z$, uniformly in $q$. For $Y\ge q$, the individual negative logarithm is at most $q/(2Y)$; summing by dyadic shells costs $O(q^\alpha)$. For odd $Y<q$, its next state $Y'=(3Y-q)/2$ is positive and below $q$. The same negative logarithm is $\log(3Y/(2Y'))\le\log(3q/(2Y'))$. The successors are distinct, so the contribution of the shell $2^{-r-1}q<Y'\le2^{-r}q$ is $O((r+1)(2^{-r}q)^\alpha)$ (empty when its upper endpoint is below 1). Summation gives
+$$
+ P\ge E^{-1},\qquad E=\exp(C_1 q^\alpha), \tag{78}
+$$
+with an absolute constant $C_1$. No extra $\log q$ factor is needed at the near-zero images.
+
+**Transfer to the orbit.** Use the exact inverse transport from the preceding result to attach a reflected $S_q$-path $Y_\ell$ to the whole physical segment, with $Y_t=|a|$ and common parities. On any distinct subsegment ending at $v$, the affine difference identity and (78) give
+$$
+ x_\ell=\frac{Y_\ell}{q}\big[(1+q x_v/Y_v)P_{\ell,v}-1\big]
+       \ \ge\ \frac{Y_\ell x_v}{2E Y_v}
+       \quad\text{if}\quad qx_v\ge2E Y_v.
+$$
+Thus all reflected states on any distinct suffix terminating at $t$ are at most $M=2R E|a|$, provided $qx\ge2E|a|$. This last inequality holds eventually under (77), since $qx+|a|\ge3^K$ and $E=K^{o(1)}$. If the whole transported path were distinct, reflected compression would give $K+1\le C_0 M^\alpha$, impossible since $M\le K^{1-3\epsilon/4+o(1)}$. So it enters a cycle and includes a full lap. Every phase lies in the last distinct suffix of one period (counting the terminal state as one of the phases), hence each phase is at most $M$. The period is at most $C_0 M^\alpha$.
+
+Let $e$ be the first cycle entry. Its magnitude $Y_e\le M$, and $qx_e\ge qx/D\ge 2E M$ eventually. Applying the displayed comparison to the distinct transient ending at $e$, for each transient phase $Y_\ell$ we get $Y_\ell\le2R D E M$. Thus the transient contains at most $C_0(2R D E M)^\alpha$ odd departures. On the remaining periodic portion, let $\Omega$ be its affine coefficient and $P_c$ its reflected reciprocal product, now allowing repeated states. The positive affine offset gives $\Omega\le x/x_e\le D$. The sole real identity $Y_t=\Omega Y_e P_c$ gives $-\log P_c\le\log(DM)$. Each odd departure costs at least $q/(3M)$ in this loss. Hence the whole segment satisfies
+$$
+ K\le C_0(2R D E M)^\alpha+\frac{3M}{q}\log(DM).
+$$
+Under (77) the first term is $O(K^{\alpha(1-\epsilon/4)+o(1)})$, the second is at most $K^{1-3\epsilon/4+o(1)}$, and both are $o(K)$, a contradiction.
+
+The floor hypothesis cannot simply be removed. For each $K$, starting at $2^K-1$ gives $x_j=3^j 2^{K-j}-1$ for $0\le j\le K$, by the odd recursion. This supplies $K$ odds and lands at $3^K-1$ with shadow $-1$ at depth $K$ and $R=1$; the required $D$ grows exponentially. These are different positive starts, not an escaping orbit. The open step is to show that any fixed escaping orbit must supply deep congruences to small moving centers with both excursion factors sufficiently small, or that the complementary large excursions cannot persist. Neither typical drift nor finite parity realizability supplies that step.
