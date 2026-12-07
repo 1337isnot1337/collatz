@@ -347,6 +347,8 @@ The $H=8$ and $H=32$ inverse rays have exact residue filters; their raw mass is 
 
 Fourth-grade shallow suffixes have seven parity words, including two that revisit reversal. [Clock bound and replay](../research/left-to-solve-hypotheses.md#the-seven-fourth-grade-shallow-suffixes)
 
+The two dyadic predecessor families have a linear odd-grade floor along their rays. What remains is a uniform weight bound at growing grades, not the support estimate. [Grade floor](../research/left-to-solve-hypotheses.md#a-linear-odd-grade-floor-along-the-dyadic-precursor-rays)
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

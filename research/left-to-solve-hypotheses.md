@@ -834,6 +834,20 @@ for(let h=8;h<=18;h++) for(let a=1;a<2**h;a+=2){
 JS
 ~~~
 
+### A linear odd-grade floor along the dyadic precursor rays
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ be the positive shortcut map, and start from any positive pair $(x,9x-1)$. At a same-clock prefix endpoint with left odd lead four, write $p$ for its right odd count, $t$ for its clock and $A,B$ for the nonnegative left/right affine offsets. The left count is $p+4$. Comparing the two endpoint equations gives
+$$2^t(H+8)=9\cdot3^p+A-9B,\qquad H=L-9R-8.$$
+The largest value of $A/2^t$ at fixed number of left odds is obtained by putting all of them in the nearest positions to the endpoint: the weights are $3^{i-1}2^{-d_i}$, where the $i$th nearest odd distance $d_i\ge i$. Thus $A/2^t\le(3/2)^{p+4}-1$, and $t\ge p+4$ gives
+$$H+8\le \frac{45}{8}(3/2)^p-1.$$
+Similarly a lead-three prefix has $2^t(J+2)=3^{p+1}+A-3B$, so $J+2\le (15/4)(3/2)^p-1$.
+
+Now fix the $H_*=8$ or $32$ endpoint family with right coordinate $b$, and strip $g$ terminal common halvings as in the previous section. Just after the marked left-odd move, before those halvings, the state has signed coordinate $H+8=2^g(H_*+8)$ and already has the final right grade $p$. Hence
+$$p\ \ge\ \left\lceil\log_{3/2}\!\left(\frac8{45}\left[2^g(H_*+8)+1\right]\right)\right\rceil.$$
+With the exact residue filters, $H_*=8$ requires $g\ge3$ and thus $p\ge8$, while $H_*=32$ requires $g\ge1$ and thus $p\ge7$. In particular, at a fixed $p$ there are at most linearly many candidate values of $g$, with leading upper slope $\log_2(3/2)$, independent of $b$. If the marked step is right-odd as well, apply the same inequality to its lead-four precursor at right grade $p-1$; this improves the bracket on the right from $2^g(H_*+8)+1$ to $2^g(H_*+8)+11/2$, since the precursor has $H+8=(2^{g+1}(H_*+8)+8)/3$.
+
+**A sufficient estimate allowing linear scale growth.** For each fixed $b,H_*$ let $M_{g,p}$ be the sum of actual earlier prefix masses in the two possible marked-step rows, restricted to earlier right grades $p$ (right-even row) or $p-1$ (right-odd row). A nonexistent row is zero. The total contribution is $\sum_{g,p}(3/2)2^{-g}M_{g,p}$ with the displayed grade floor. It would suffice to prove $M_{g,p}\le C_{H_*,b}2^g\eta^p$ for all the retained $g,p$, for any fixed $\eta<1$: the $2^g$ cancels, and the minimal admissible $p$ grows at slope $\log 2/\log(3/2)>0$ in $g$, giving a convergent pair of geometric sums. This would allow linear growth in the ancestor scale at each grade, provided there is also exponential grade decay. The offset bound does not give this missing decay: it constrains support, not the combined weights of the admissible earlier paths. Even the use of a fixed-grade finite clock bound here only truncates each inner support and does not establish the all-grade total.
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
