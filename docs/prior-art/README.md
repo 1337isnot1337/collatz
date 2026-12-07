@@ -304,6 +304,8 @@ The [prescribed suffix comparison](inverse-orbits-and-sufficient-sets.md#prescri
 
 The [uniform ternary suffix clock comparison](inverse-orbits-and-sufficient-sets.md#uniform-ternary-suffix-clock-and-typical-repetition) distinguishes total inverse cost from prescribing an inverse destination.
 
+The [repeated-root comparison](inverse-orbits-and-sufficient-sets.md#binary-logarithms-and-repeated-root-shadows) separates a binary valuation bound on actual overlaps from typical short-word repetition.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

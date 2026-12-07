@@ -366,3 +366,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Uniform ternary suffix clock and typical repetition
 
 [Research Station 118 v1](https://rstation.ai/problems/collatz/papers/118/v1) treats inverse routing with a bound on each exponent and a prescribed destination residue. The calculation here instead minimizes total clock at a prescribed odd rank, leaving the inverse destination free. The rank-14 bound is independently reproduced by an exhaustive finite class recurrence; concatenation, not experimental extrapolation, gives the uniform slope. The alternating-run estimate concerns only the sampled initial word. [Argument and replay](../../research/left-to-solve-hypotheses.md#a-14-branch-bound-for-uniform-ternary-suffix-cost).
+
+### Binary logarithms and repeated root shadows
+
+[Yu, Acta Arithmetica 89 (1999), Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=2) handles the two rational unit factors in the actual binary difference. This differs from the real-logarithm bounds in the rational-shadow discussion and from [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc), which addresses paired orbit replacements. The present bound is uniform over all parity words of a short preparatory clock but does not control later or nonperiodic suffixes. [Proof](../../research/left-to-solve-hypotheses.md#a-logarithmic-bound-on-repeated-shadows-after-a-short-opening).

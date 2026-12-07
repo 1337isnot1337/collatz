@@ -438,6 +438,8 @@ A bounded inverse word forces any unit target residue modulo $3^r$ on the linked
 
 Every ternary unit target has an inverse path of 14 odd branches in at most 33 shortcut steps, verified over all unit classes modulo $3^{15}$. Concatenation improves the uniform cost of forcing residues on the linked family, not the landing height. [Proof and finite replay](../research/left-to-solve-hypotheses.md#a-14-branch-bound-for-uniform-ternary-suffix-cost).
 
+On the linked residual family, a short opening followed by a long root repetition cannot reach a fixed height. A two-logarithm valuation bound is uniform over all opening parity words, and rules out closing the height gap when the opening has $o(k/\log k)$ steps. [Shadow bound and remaining cases](../research/left-to-solve-hypotheses.md#a-logarithmic-bound-on-repeated-shadows-after-a-short-opening).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)
