@@ -116,6 +116,8 @@ The [four-even height boundary](../research/bounded-merger-obstruction.md#four-e
 
 A [tail-spacing bound for residue collisions](../research/bounded-merger-obstruction.md#a-tail-spacing-obstruction-to-equal-budget-residue-collisions) forces same-budget colliding words to separate early or end with short odd tails. A raw terminal-layer collision shows why the next ternary digit must be preserved; the cheaper-witness screen remains collision-free through eleven evens.
 
+The [first-divergence restrictions](../research/bounded-merger-obstruction.md#first-divergence-spacing-for-four-five-and-six-inverse-evens) rule out collisions with only three even departures left. Four remaining evens force a source gap of two; five or six give sharper tail bounds using the negative five-cycle.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)

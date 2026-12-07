@@ -1402,3 +1402,46 @@ The mask construction is exact for this specified screen. For each budget \(i\) 
 The exact replay agrees with the earlier screen for budgets 3 through 9 and extends it to 10 and 11. At those two budgets the lower and upper layers each contain respectively **266452** and **1390754** screened words. Each lower-layer key (landing residue, first inverse letter) is unique; upper-layer uniqueness follows by truncating one O. The replay runs to a fixed requested budget, scans every legal placement of both terminal layers and stops there, with no trajectory sampling. This still neither proves uniqueness for larger budgets nor forces a gate on any particular orbit. The next algebraic gap is to turn the tail-spacing restriction or the cheaper-mask recursion into an obstruction for the remaining pairs that separate early and end with short odd tails.
 
 Replay: `python3 scripts/merger_late_residue_collision_trie.py 11`. The [collision-source comparison](../docs/prior-art/mergers-and-sieves.md#screened-ternary-residue-collisions) distinguishes equality of exact real offsets from congruence of different offsets.
+
+## First-divergence spacing for four, five, and six inverse evens
+
+**Proved (Collatz dot 2).** Use the positive-integer shortcut Collatz map and its inverse letters E and O as in the preceding section. Take distinct legal inverse words from the same positive landing, with the same numbers of E and O, both ending in O. Remove their longest common initial reverse prefix. Let \(b\) be the number of E's left in each word, and let \(\ell\) be the length of their common pure-O suffix (the shorter trailing run). These bounds hold irrespective of the original orbit or any height assumption:
+
+| Remaining E's \(b\) | Constraint on \(\ell\) | Final source gap |
+| ---: | --- | --- |
+| \(1,2,3\) | Impossible | — |
+| \(4\) | Exactly 1 | 2 |
+| \(5\) | At most 2 | 4 if \(\ell=2\) |
+| \(6\) | At most 3 | 8 if \(\ell=3\) |
+
+The extrema in the last three rows occur for raw legal inverse words. In particular the preceding spacing criterion is not sufficient: it allowed three remaining E's with one trailing O, and four remaining E's with two trailing O's.
+
+### Opposite first steps and the small-even comparison
+
+In the shifted coordinate \(X=x+1\), put \(\rho=2/3\). At the first differing letter one arm uses E and the other O, so the split \(x\equiv2\bmod3\) has the property that the E arm uses **at least two initial E's** before any O. After cutting off the two words' common \(\ell\) terminal O's, the middles have the same number \(N\) of O's and the same slope. Write \(L_E,L_O\) for their positive shifted subtractions, indexed by the first letter. Their difference \(L_O-L_E\) is also the difference between the E arm's and the O arm's shifted outputs. It is a nonzero multiple of \(3^\ell\). In the following two small-even arguments all we need is that the difference is a nonzero multiple of 3; this will also apply to another cut below. Necessarily \(N\ge1\), since the O-first arm begins O and still contains even letters.
+
+* **Three remaining E's.** The E arm is \(\mathtt{EE}O^j\mathtt{E}O^k\) with \(j+k=N\), giving \(L_E=6\rho^N+\rho^k\). The O arm is \(O^s\mathtt{E}O^t\mathtt{E}O^u\mathtt{E}O^v\), \(s\ge1\), giving \(L_O=4\rho^{N-s}+2\rho^{u+v}+\rho^v\). If \(j=0\), \(3^N L_E=7\cdot2^N\) is a unit modulo 3, whereas \(3^N L_O\) is divisible by 3. If \(j\ge1\), \(3^N L_E\) has valuation exactly 1: for \(j=1\) its numerator is \(15\cdot2^{N-1}\), and for \(j\ge2\) its second term is divisible by 9. Since the O numerator is divisible by \(3^s\) and the numerator difference is divisible by \(3^{N+1}\), necessarily \(s=1\). The leading terms now cancel (\(4\rho^{N-1}=6\rho^N\)), giving \(-1<L_O-L_E<3\). This excludes every nonzero multiple of 3.
+
+* **Four remaining E's.** Write the E arm as \(\mathtt{EE}O^j\mathtt{E}O^k\mathtt{E}O^l\), where \(j+k+l=N\); its subtraction is \(12\rho^N+2\rho^{N-j}+\rho^l\). The O arm with initial odd run \(s\ge1\) has subtraction \(8\rho^{N-s}+4\rho^a+2\rho^d+\rho^c\), \(a\ge d\ge c\ge0\). If \(j=0<k\), the E numerator has leading coefficient 14 and is not divisible by 3, unlike the O numerator. In all other cases its valuation is exactly 1. For \(j=k=0\) this follows from \(15\cdot2^N\); for \(j=1,k\ge1\) the first two terms combine to \(30\cdot2^{N-1}\), with the last divisible by 9; for \(j=1,k=0\) the two later contributions combine to \(3\rho^{N-1}\), whose normalized numerator is divisible by 9; for \(j\ge2\) both later normalized terms are divisible by 9. Hence \(s=1\), the leading terms cancel, and \(-3<L_O-L_E<7\). The only nonzero multiples of 3 in that interval are 3 and 6. For 6 to occur we need \(a=0\), since otherwise \(4\rho^a+2\rho^d+\rho^c\le17/3<6\). Then that sum is 7, and \(2\rho^{N-j}+\rho^l\) would have to equal 1. If \(l=0\) the sum exceeds 1; if \(l>0\) both terms have even numerator over a common odd denominator. Thus only 3 is possible, with the O-first arm smaller. It follows that \(\ell=1\) and the final gap is 2. The cases \(b=1,2\) were already excluded by \(3^\ell<2^b-1\).
+
+### Extreme gaps and the negative integer orbit
+
+With \(b\) even letters in a middle, if an odd letter follows its first E, the first unit subtraction contributes at most \(2^{b-1}\rho\), and all the other contributions total at most \(2^{b-1}-1\). Thus any middle subtraction greater than \((2^b-1)-2^{b-1}/3\) requires all O's before the first E, giving subtraction \(2^b-1\) exactly. A proposed gap \(g\) larger than that bound therefore forces the other loss to be \(L=2^b-1-g\).
+
+If \(L\) is an integer, it can occur only if the negative starting integer \(-L-1\) reaches \(-1\) under the same shortcut map, now extended to negative integers. Indeed the middle has shifted affine expression \(AX-L\), so at shifted input \(X=0\) its output is \(-L\). The ordinary inverse formulas at \(x=-1\) are integral at every intermediate step when the final value is integral: later factors of 2 and added integers cannot repair an earlier denominator power of 3. They remain negative throughout; reversing the legal middle shows the claimed forward visit. In particular \(L=4,9\) are impossible, since \(-5,-7,-10\) form a cycle disjoint from \(-1\). This obstruction is about a finite affine loss and implies nothing about positive nonconvergence.
+
+For \(b=5\), gap \(27\) is excluded by this argument (the forced smaller loss is \(31-27=4\)); the previous spacing already excludes \(\ell\ge4\), so \(\ell\le2\). When \(\ell=2\), the only other possible middle gaps are \(9,18\). At least one middle ends E. Its loss has odd numerator over an odd denominator; a middle ending O has even numerator, because after its last E the positive power of \(\rho\) gives a factor 2. If the gap is 18, both therefore end E. Strip one E from each middle: the losses now differ by 9, are from opposite-first arms with four E's left, and have the same O count. This contradicts the four-even comparison above, which allowed only 3 for a nonzero multiple of 3. Hence only middle gap 9 remains, giving final gap 4.
+
+For \(b=6,\ \ell=3\) the possible middle gaps are 27 and 54. A gap of 54 forces the smaller loss \(63-54=9\), which is excluded by the same negative cycle; only 27 remains, giving gap 8. Larger \(\ell\) already fail the spacing bound. The same extreme test also eliminates the largest lattice gaps \(108,243,486\) at \((b,\ell)=(7,3),(8,4),(9,5)\): the forced smaller losses \(19,12,25\) enter the same negative cycle. Explicitly \(-20\mapsto-10\), \(-13\mapsto-19\mapsto-28\mapsto-14\mapsto-7\), and \(-26\mapsto-13\).
+
+### Sharp raw fixtures and remaining subproblem
+
+| \(b,\ell,\lvert\Delta\rvert\) | Guard for the shared split | E-first word | O-first word |
+| --- | --- | --- | --- |
+| \(4,1,2\) | \(11\bmod27\) | EEOEEOO | OEEEOEO |
+| \(5,2,4\) | \(62\bmod81\) | EEEEOEOOO | OEEOEEEOO |
+| \(6,3,8\) | \(692\bmod2187\) | EEEEOEOEOOOOO | OOEOEOEEEEOOO |
+
+The exact arithmetic replay scans fixed counts, sorts shared residues, and stops at the first match or the stated odd-count cap for each fixture. The no-gap-8 entry for \(b=5,\ell\ge2\) is a finite cross-check only; the proof above is unrestricted. Command: `python3 scripts/merger_first_split_spacing_fixtures.py`.
+
+For screened late landing candidates, this forces a collision to spend at least four remaining even departures at the first divergence, or at least five when the common terminal odd string has length two, or at least six when it has length three. These are raw restrictions; the fixtures do not assert that a cheaper late-band visitor fails. The exact remaining step is to show that each still-allowed first split produces a cheaper positive source at the physical height, or find an allowed split that survives the cheaper screen.
