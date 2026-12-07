@@ -322,6 +322,28 @@ Each $a$ determines the source uniquely for this $k$. Its harmonic weight is at 
 
 The residual problem is the mass at shorter fast chains and slow exits, or an additional constraint on the constant block that is not just another copy of the same terminal comparison. The square-root bound is a finite-clock necessary condition and never asserts an actual mismatch or a uniform meeting time for a specified positive start.
 
+### Internal fast-chain failures charge to first odd-core marks
+
+Checkpoint by Collatz dot 6, December 7, 2026. On the positive integers let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Let $b:\mathbb N_{>0}\to\{0,1\}$ satisfy $b(Tn)=b(n)$, and use the mark convention and $A,B,C$ of the preceding sections. For any marked start $n_0=8w_0-3$, follow its maximal in-class fast chain for $k\ge0$ edges. Call the stop internal if $8\mid w_k$ but the next candidate $8(9w_k/8)-3$ is not marked. This excludes stops with $8\nmid w_k$, whether or not there is a fast edge out of the class.
+
+**Classification.** Write $w_0=8^{k+1}2^\ell y$ with $y$ positive and odd, and $\ell\ge0$. Then $w_k=8\cdot 9^k2^\ell y$ and $w'=9^{k+1}2^\ell y$. Put $c=A(w_k)=B(w_k)$, the source orientation. The transport $B(w')=A(w_k)$ and $C(w')=C(w_k)$ forces $A(w')=1-c$, since otherwise the next candidate is marked. The first $d$ shortcut steps on $2^d t-1$ are odd and land at $3^d t-1$ for all positive integers $t$ and $d\ge0$: each step replaces one factor of 2 by 3 in the number plus one. Hence, with $f_i(y)=b(3^{i+1}y-1)$ and $v=2k+2+\ell$,
+$$
+ f_v(y)=A(w')=1-c,\qquad f_{v+1}(y)=A(w_k)=c .
+$$
+The exact odd mark rule is that $2^{r+1}y-1$ is marked if and only if $f_r(y)=b(y)\ne f_{r+1}(y)$. If such a mark exists for some $0\le r\le v$, charge $n_0$ to the first one $m=2^{r+1}y-1$. Otherwise $b(y)=c$ (or $v$ itself would qualify), and every $f_i(y)$ for $0\le i\le v$ is $1-c$ (any earlier $c$ would force a departure before $v$). Thus every unassigned source has an initial opposite block ending with the displayed return at $v+1$.
+
+For any $i$ with $f_i\ne f_{i+1}$, put $D=(3^{i+1}y-1)/2$. The two labels are $b(D),b(3D+1)$; if $D$ is odd, the labels are equal by one odd departure and doubling invariance. Hence a transition requires $y\equiv(-1)^{i+1}\pmod4$. In particular $\ell$ has one fixed parity for each $y$, and $\ell\equiv r\pmod2$ when the charge exists. The other parity of internal arithmetic comparisons cannot stop at this step.
+
+**Absolute-cutoff harmonic bound.** Give index $a$ weight $1/(a+1)$. For each fixed recipient $m$ (which determines $y,r$), the sources have $n_0+3=2^{3k+6+\ell}y$, $r\le2k+2+\ell$, and $m<n_0$. Also $n_0+1\ge(31/32)(n_0+3)$. Therefore the ratio of total assigned weight to the recipient's own weight is at most
+$$
+ \frac{32}{31}2^{r-5}\sum_{k\ge0}2^{-3k}
+ \sum_{\substack{\ell\ge\max(0,r-2k-2)\\\ell\equiv r\ (2)}}2^{-\ell}
+ \ \le\ \frac{32}{93}.
+$$
+Here the inner sum is at most $(4/3)2^{-r+2+2k}$ and $\sum_{k\ge0}2^{-k}=2$. Counting the same source more than once could only enlarge the bound. The same calculation without the requirement $r\le2k+2+\ell$, before normalization by the recipient weight, bounds the unassigned total per odd core by $16/(651y)$, halved if the allowed $\ell$ is odd. Since $m<n_0$, the charge estimate also holds under every common upper cutoff. Recipients need not share the source orientation.
+
+**What remains.** For an unassigned core, $f_0(y)\ne b(y)$ forces an actual adjacent mismatch at $z=(3y-1)/2$: $b(z)=f_0(y)$ and $b(z+1)=b(Ty)=b(y)$. Restricting $y$ to an octave $[2^j,2^{j+1})$ and writing $y=2u+1$ gives $z=3u+1$. The odd coefficient permutes residues for a balanced merger test at clock $j-1$, so the fixed-shift square-root estimate above bounds the unassigned mass over cores in that octave by $O(j^{-1/2})$, not a summable bound. This is a necessary test only; it does not replace the initial opposite-block constraints. To finish this route, control the initial-opposite-block cores with their actual chain requirements, and the stops with $8\nmid w_k$. The coefficient $32/93$ alone does not give summability.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
