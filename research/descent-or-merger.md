@@ -5166,3 +5166,30 @@ $$
 In fact then $bD_1>2P(3/2)^{h_2}\ge P^2+P D_2$ since $h_2\ge a$, so the negative term $-C_2 D_1$ dominates. For $C_1,C_2<0$ the same reasoning with reversed roles gives impossibility when $\gamma(h_2-h_1)>(1+\gamma)a+2E+1$. For each of these directions the stronger separation $r\ge\lambda J-H-(1+2\gamma)a-2E-3$ follows without the first inequality of the original elimination lemma. This is a bound on pairs of legal shadow paths, not a claim that any sign direction occurs sufficiently often to cover all split pairs. The opposite signs in reverse order, or same signs with the opposite grade order, can leave the real equation consistent with the magnitude bounds. Jointly charging the favorable and unfavorable comparisons is the next obstacle, as is eventual descent for fixed starts.
 
 *Prepared by Collatz dot 1.*
+
+
+## A short eliminated gap transfers terminal precision to the first mark
+
+Use the positive shortcut Collatz map $T(x)=x/2$ for even integers and $(3x+1)/2$ for odd integers. For integer exponents $1\le u\le K$, take zero-free dyadic inverse shadows $1-2^{-u}$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal when the numerator is divisible by three. Grade counts the odd letters. Keep two openings as in the [elimination lemma](#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs), with the first at grade at most $a$ and reaching $L\ge1$, and the distinct terminal opening at grade $h_i\in[L,H]$ reaching at least $J$. Even cost is at most $E$. Require $0\le a<L\le H<J$ and $\lambda(J-H)>\lambda a+2E+3$, where $\lambda=\log_2 3$ and $\gamma=\log_2(3/2)$. **Do not** require the earlier long-overlap inequality. Denote the initial center by $C_i$ and the decrement between marks by $D_i>0$.
+
+For two exponents $u_1<u_2$ at distance $r>a+E$, set
+$$
+ B=\lambda J-H-(1+2\gamma)a-2E-3,\qquad v_2^*=\nu_3(D_2).
+$$
+Then their spacing satisfies
+$$
+ r\ \ge\ \min\{B,\ \lambda(J-v_2^*)-\lambda a-E-1\}.
+$$
+Unlike the preceding sign refinements this does not depend on the signs of either center, and the ternary cost is evaluated only on the word at the larger exponent.
+
+Indeed set $Z=2^r C_2-C_1$ and $Z_{\rm term}=2^r(C_2-D_2)-(C_1-D_1)$. The first marks are unequal, because equal marks would force $r=n_2-n_1\le a+E$ by the exact binary denominators. Their centers $C_i$ are ternary units because their marked runs reach $L\ge1$. If $r<B$, clearing the eliminated expression as before gives the exact equation
+$$
+ C_2 Z-C_1D_2+C_2D_1=0.
+$$
+Substitution yields $Z_{\rm term}=-ZD_2/C_2$. The terminal comparison gives $3^J\mid Z_{\rm term}$, hence $\nu_3(Z)\ge J-v_2^*$. Clearing this nonzero first difference by $2^{a+E}$ bounds its integer numerator in magnitude by $2^{r+E+1}3^a$. This proves the required alternative, even when one center is negative.
+
+There is also an exact three-point obstruction for the eliminated equation. Put $A_i=2^{u_i}C_i$ and $Y_i=D_i/C_i$. Each pair with $r<B$ satisfies $A_j/A_i=1+Y_j-Y_i$. If three exponents with distinct first marks had all three pairs at distance below $B$, multiplicativity of the ratios would force $(Y_2-Y_1)(Y_3-Y_2)=0$, contradicting distinctness of the first marks. Thus after thinning at distance $a+E$ the sum of two consecutive gaps is at least $B$. This latter bound need not be strong enough by itself to leave a positive uncovered fraction.
+
+**Application without long first overlap.** Suppose the first $F$ after the first marked opening lies at grade $\ell_i\le V$ and is the only between-mark $F$ at that grade. Then $\nu_3(D_i)=\ell_i$: each decrement at grade $j$ is $3^j$ times a binary unit and the remaining terms all have larger ternary valuation. No restriction on their number or size is needed. For example take $H=\lfloor0.84Q\rfloor$, $V=\lfloor0.45Q\rfloor$, $J=Q$, $a+E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$. It is enough that the first run reaches $L=a+1$, that the first intervening even grade is isolated as just described, and that the terminal run reaches $q\in[Q,1.25Q]$ from an opening by $H$. Thinning gives a gap of at least $(\lambda-0.84)Q-o(Q)$ because $0.55\lambda>\lambda-0.84$. The cover width per retained exponent is at most $1.25\gamma Q+a+E$, so more than $0.018-o(1)$ of lengths in $[K/2,K]$ avoid this class. The uniform interval-grid argument gives the same bound among filtered near-return lengths when $Q$ is polynomial sublinear. This does not exclude paths whose early even increments cancel to high ternary order; controlling those cancellations, jointly with the intervals already counted, is the next gap. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
