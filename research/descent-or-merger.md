@@ -3906,3 +3906,28 @@ as soon as $(C+1)\delta<\min(\theta_-/(2\tau),\theta_-/2)$. Apply the same estim
 In particular one may use the [low-cost periodic filter](#polynomial-bottom-windows-without-an-odd-run-cap), including the parent congruence. The other exceptional lengths in the [grouped bottom-window proof](#grouping-the-upper-depth-exclusions-into-phase-intervals) cost $o(K^{1-\delta})$ further, so they may be removed simultaneously for this choice of filter. The narrower positive fraction here is sufficient to preserve that bottom-window conclusion while excluding the two extra bands of shadow paths. It is not an unrestricted linear-fall statement: more grade bands, other entrances, and paths not dominated by their final gain still need a joint count. Nor does it establish first descent on any new fixed positive orbit.
 
 *Prepared by Collatz dot 1.*
+
+
+## The dominant-run covering holds jointly for every sign entrance
+
+Use the shortcut Collatz map on positive integers, with even branch $x/2$ and odd branch $(3x+1)/2$. Work directly with the zero-free dyadic fall shadows $1-2^{-u}$ for integers $u\ge1$, using $F(U)=2U-1$ and $G(U)=2U/3$ when the numerator is divisible by three. This removes the two-odd type-I restriction from the [dominant-jump phase count](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters). No separate union over entrances or over their initial valuations is needed.
+
+Fix integers $E\ge1$, $1\le H<Q$, and a real number $R\ge1$. Consider any inverse word of even cost at most $E$ which ends in an uninterrupted odd run (possibly stopped before exhaustion), with $h\le H$ odd letters before this last run and total odd count $q\in[Q,RQ]$. The prefix directly before the run ends with $F$; no pure odd word belongs to this class. Put $\gamma=\log_2(3/2)$ and
+$$
+ \Delta=(Q-H)\log_2 3-E-1,\qquad L=\gamma RQ+H+E.
+$$
+When $\Delta>0$, all its excluded fall lengths, across all these inverse words and exponents, can be covered by intervals of length at most $L$ whose left endpoints are separated by more than $\Delta$. Excluded means the strict inverse slope inequality at a site of depth $d=k-u\ge0$ holds. No assertion that every shadow word lifts to a smaller positive visitor is needed.
+
+In fact, for the prefix immediately before the final run write its affine value as $(2^n U-B)/3^h$, with $n=h+e$ and $e\le E$, and put $C=1-B/2^n$, $\Lambda=2^u C$. The final $F$ makes $B$ odd, so the denominator of $C$ is exactly $2^n$. Also $|C|\le(3/2)^h$: each $F$ at odd grade $j$ and even count $i$ adds $(3/2)^j/2^i$ to $B/2^n$, and $G$ leaves that ratio unchanged. Legality through the final run gives $\Lambda\equiv1\bmod3^q$. For any two such prefixes at $u_1\le u_2$, the difference $2^{u_2-u_1}C_2-C_1$ is therefore divisible by $3^Q$ in the dyadics. Multiplying by $2^{\max(n_1,n_2)}$ produces an integer of absolute value at most
+$$
+ 2^{u_2-u_1+E+1}3^H .
+$$
+If $u_2-u_1\le\Delta$, the integer must vanish unless absolute equality occurs; equality in the size bound is impossible since $2^n|C|$ has odd numerator and the real upper bound is strict for $h\ge1$, while at $h=0$ the nonempty prefix has $0<C<1$. Thus $\Lambda_1=\Lambda_2$ and $u_2-u_1=n_2-n_1$ by the exact dyadic denominators. Equivalently one can use the [grade-overlap estimate](#separation-at-any-odd-grade-and-the-cost-of-gradual-growth). Select one qualifying prefix per exponent, order the exponents, and join consecutive gaps at most $\Delta$. Equality transports over each group, so the group diameter is at most $H+E-1$. Different groups are separated by more than $\Delta$. A strict-slope word from exponent $u$ has $d<\gamma q-e\le\gamma RQ$, so the excluded lengths for the whole group lie in the asserted interval starting at its least exponent. The uniform upper bound on $q$ covers all admissible words from that exponent, not just the one used for grouping.
+
+For example with $H=\lfloor Q/20\rfloor$, $R=2$, $E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$, the fraction covered in $[K/2,K]$ is at most
+$$
+ \frac{2\log_2(3/2)+1/20}{(19/20)\log_2 3}+o(1)<0.82+o(1).
+$$
+The number of intervals is $O(1+K/Q)$. If $K^{\theta_-}\le Q\le K^{\theta_+}$ for fixed $0<\theta_-\le\theta_+<1$, this ratio also holds after the shrinking real phase and periodic filters, by the [uniform interval-grid argument](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters) with sufficiently small fixed phase exponent $\delta>0$. Hence more than $18\%-o(1)$ of the filtered phase lengths avoid this entire class across all sign entrances and across a factor-two range of terminal odd counts. This only covers paths whose last uninterrupted odd run starts by $Q/20$ odds. It neither bounds paths whose long odd segments occur earlier nor controls additional grade scales simultaneously. Pointwise first descent remains open.
+
+*Prepared by Collatz dot 1.*
