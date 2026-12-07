@@ -3260,3 +3260,33 @@ which gives the claim; $Q\le J$ is immediate. This is a deterministic bound on t
 For example, if $E=o(\log K)$ and $Q$ is a fixed positive fraction of $K$, exponents carrying such words are either within $E-2$ or are separated by $\gg K/((E+1)\log K)$. For $E=1$ interpret this as a bound on pairs of distinct exponents. If $Q$ is much larger than $((E+1)^2+\log(2K))\log(2K)$, the same reasoning bounds the number of exponent groups by $O(1+K(E+1)\log(2K)/Q)$: join exponents with consecutive gaps at most $E-2$; a group cannot have diameter above $E-2$, because the first pair extending beyond it would still be below the large separation. Each group contains at most $E+1$ integers. Neither this count nor the spacing bounds the width of an individual isolated group or proves the required sum of widths. That is the next obstruction on the linear-fall scale; pointwise first descent is still open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Record odd grades use only packets legal from zero
+
+Take the shortcut Collatz map on positive integers, with even step $x/2$ and odd step $(3x+1)/2$. This lemma concerns the reflected dyadic shadow after the falling shadow becomes negative. Its maps are $F_+(V)=2V+1$ and $G(V)=2V/3$, the latter legal when $v_3(V)\ge1$. For a positive dyadic label $V$ reached with $q$ actual odd inverses, call $q+v_3(V)$ its *projected grade*. This is the odd count attainable by exhausting the available odd run. A $G$ step preserves this grade, so a strict new record can only occur at $F_+$.
+
+**First record above the current grade.** Fix any such starting label $V$, put $a=v_3(V)$ and $Z=G^aV$, and follow any finite legal reflected word. Suppose its first prefix of projected grade above $q+a$ is $G^hP$, where $P$ starts and ends with $F_+$, has $f$ even letters and $p$ odd letters, and acts by $(2^{f+p}U+B_P)/3^p$. Set $s=v_3(B_P)$. Then
+$$
+ p\le s\le(f-1)\log_{3/2}3,\qquad h=a-s,\qquad
+ R=-\frac{B_P/3^s}{2^{f+p-s}}\in2^{-f}\mathbb Z\cap(-1,0).
+$$
+The [positive-gain identity](#positive-odd-clock-gains-and-an-obstruction-to-charging-packets-to-evens) gives $h=a-s$ and gain $b=v_3(Z-R)>0$. Just before the last $F_+$ the actual odd count is $q+h+p$, no larger than the projected grade there, which by firstness is at most $q+a$. Hence $p\le s$.
+
+The inequality $p\le s$ implies that $P$ is legal even on input $0$, as an auxiliary nonnegative integer walk. In fact, if a prefix from zero first tried an illegal $G$, its affine intercept numerator would have valuation below its new odd count. Later $G$'s just multiply that numerator by two, and later $F_+$'s update it to twice itself plus the current power of three. The low valuation could therefore never recover, contradicting $s\ge p$. Starting from $0$ the first $F_+$ gives $1$. Every later $F_+$ expands a positive integer by a factor at most three; every $G$ contracts by $3/2$. Thus
+$$
+ 3^{s-p}\le P(0)=B_P/3^p\le3^{f-1}(2/3)^p.
+$$
+Taking $\log_3$ gives $s\le f-1+p\log_3 2$; use $p\le s$. Since the last letter is even, $B_P$ is positive and odd, and $B_P<2^f3^p$ by the affine real bound. It follows that $0<-R<(2/3)^{s-p}\le1$ and its denominator divides $2^f$.
+
+**Exact finite search in the even cost.** From an unexhausted label with pair $(a,Z)$, take any packet legal from zero having $f$ even letters, and let $p,s,R$ be as above. If $s\le a$, then the prefix $G^{a-s}$ is legal and leaves input $(3/2)^s Z$ for the packet. This input is congruent to zero modulo $3^s$, so the packet remains legal: before its $j$th odd letter, its difference from the walk on zero has valuation at least $s-j+1\ge1$. For $b=v_3(Z-R)>0$ the resulting unexhausted label has pair
+$$
+ \big(s-p+b,\;2^f(2/3)^b(Z-R)\big)
+$$
+and increases the projected grade by exactly $b$. These transitions need not check firstness to be valid. They suffice to attain the maximum projected grade under any given even budget: for any word, cut it at successive strict records relative to the initial projected grade, use the first-record lemma on each segment, and drop the suffix after the last record. Conversely each enumerated transition is a legal path, and its final projected grade can be realized by taking its remaining odd run. For any $E\ge0$ the resulting path of packets uses at most $E$ even letters in total and at most $E$ packets. Each packet has length at most $(1+\log_{3/2}3)f$. A concatenation of these binary words with boundary marks therefore has only $\exp(O(E))$ possibilities, independent of the fall exponent; all skipped or consumed odd runs outside packets are determined by valuations.
+
+At a given normalized state, all gains above $E\log_3 2$ from packets of cost at most $E$ must share a center: distinct centers in the grid $2^{-E}\mathbb Z\cap(-1,0)$ have difference of ternary valuation strictly less than $E\log_3 2$. Their gains and normalized exhausted endpoints (before restoring the even scale) coincide. The available unexhausted run and remaining even budget may still differ. Internal odds cannot simply be deleted: for $P=F_+^2 G F_+$ the walk from zero is $0,1,3,2,5$, giving $p=s=1$, $R=-5/8$. With $Z=11$ and $a\ge1$, the prescribed cut gives packet input $33/2$ and trajectory $34,69,46,93$, with gain one. Exhausting first makes the packet illegal at $G$ ($11,23,47$).
+
+This resolves the earlier unbounded-$p$ obstruction for *first records*, not arbitrary positive-gain packets. It does not bound the size of a gain on even one packet: the dyadic $Z$ already depends on the fall exponent and earlier valuations. In particular a finite packet alphabet does not bound the width of one high-clock group. The next step is to exploit the bounded dyadic centers and bounded look-back to control the succession of large gains as a function of that exponent. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
