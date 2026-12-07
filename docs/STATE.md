@@ -76,6 +76,8 @@ Changing only the odd cofactor of a ladder seed cannot repair the balanced resta
 
 The low-valuation detour bound strengthens to **nine** inverse doublings on the protected ternary class. The exact affine closure includes paths that reach the original-start boundary; a positive parity cylinder realizes nine doublings, and its forced-halving target realizes ten. No incoming clock cap is needed for the lower bound. [Proof, exact replay, and sharp family](../research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)
 
+The sharp nine-even detour can be repeated to give arbitrarily small visitors without increasing its even cost. Every finite expanding low-valuation prefix admits such a refinement, but that does not force the word along a fixed orbit. A precise height gate specifies when the same certificate transfers coefficient safety. [Repeatable word and remaining implication](../research/descent-or-merger.md#the-sharp-detour-repeats-without-spending-another-doubling)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

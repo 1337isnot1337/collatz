@@ -122,6 +122,8 @@ A parity-offset bound rules out repairing the fixed-window restart by changing o
 
 For a protected low-valuation prefix, the exact detour lower bound is nine inverse doublings, with a positive parity cylinder attaining it. [Sharp closure and boundary proof](research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)
 
+The sharp nine-even detour can produce arbitrarily small visitors on refinements of any expanding low-valuation prefix. [Repeatable witness](research/descent-or-merger.md#the-sharp-detour-repeats-without-spending-another-doubling)
+
 ## Repository layout
 
 | Path | Contents |

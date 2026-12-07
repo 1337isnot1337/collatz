@@ -648,3 +648,26 @@ python3 scripts/low_valuation_detour.py | cmp - results/low-valuation-detour.jso
 ~~~
 
 [Closure, boundary, and witness generator](../scripts/low_valuation_detour.py) · [Exact output](../results/low-valuation-detour.json) · [Source comparison](../docs/prior-art/mergers-and-sieves.md#an-exact-affine-closure-for-low-valuation-detours). The closure stops at eight doublings, not at an imposed time. The witness uses a fixed 93-step original word and one explicit reverse trace; it does not determine the earliest visitor clock across unrestricted words. What remains is to force a legal detour on a specified residual orbit or use odd returns of valuation at least three; simply raising the uniform doubling exclusion is blocked by the witness.
+
+### The sharp detour repeats without spending another doubling
+
+Write $W$ for the 28-letter original core in the preceding witness, and $V$ for its 27-letter visitor word, obtained by reversing the recorded detour and replacing o and d by odd inputs. Thus on the core cylinder $T_W(z)=T_V((z+5)/2)$, where $T_W,T_V$ mean the iterates on their specified words. The visitor word is $O^{11}EOEOEO^3EOEOE^4$. All of its prefix coefficients exceed one: only the ends of its even runs, at clocks $12,14,16,20,22,27$, need comparison after the first odd step.
+
+**Exact extension.** Let $P=\mathrm{OEO}$ and $F(x)=(9x+7)/8$ on its parity cylinder. For any $j\ge0$ and any positive $x$ realizing $P^jW$, set
+$$
+m_j=\frac{x+7}{2^{j+1}}-1.
+$$
+Then $m_j$ is a positive odd integer, realizes $O^{2j}V$, and reaches the same target as $x$ on $P^jW$. Indeed $F(x)+7=(9/8)(x+7)$. The input $F^j(x)$ to $W$ is odd, so $2^{3j+1}$ divides $x+7$. Hence $m_j+1$ is divisible by $2^{2j}$; when $j\ge1$ this also proves $m_j\ge2^{2j}-1>0$, and when $j=0$ we have $m_0=(x+5)/2$. The consecutive odd steps on the visitor give
+$$
+T^{2j}(m_j)+1=(3/2)^{2j}(m_j+1)=\frac{F^j(x)+7}{2}.
+$$
+The core identity then completes the merger. Both words use $18+2j$ odd departures; the visitor uses exactly nine even departures for every $j$.
+
+**Refinement of any expanding low-valuation prefix.** Fix a finite original word $U$ with isolated even departures and with every nonempty homogeneous prefix coefficient greater than one (the empty word is allowed). Given $\varepsilon>0$, there is a single congruence class of starts refining $U$ on which the original orbit stays strictly above $n$ through a merger from a visitor $0<m_j<\varepsilon n$ with exactly nine even departures. To prove this, follow $U$ by $(\mathrm{OOE})^3P^jW$, and impose $n\equiv1\pmod{3^9}$ by CRT. The three guard blocks gain $(9/8)^3$, the smallest prefix factor inside $P^j$ is at least $3/4$, and the smallest prefix factor inside $W$ is $3^{12}/2^{20}$ times the accumulated $(9/8)^j$. For $j\ge4$ the latter is greater than $3/4$, and $(9/8)^3(3/4)>1$. Hence all nonempty original prefixes expand in coefficient. The anchor after the guard is $x=Gn+\beta$ for fixed $G,\beta$ determined by $U$ and the guard. Take $j$ large enough that $(G+\beta+7)/2^{j+1}<\varepsilon$. Then $m_j<\varepsilon n$ for every positive member of the refined class. Its odd excess relative to $n$ is nonpositive, since the incoming path omits the original prefix through the guard. This is an extension of a finite cylinder, not a claim about the continuation of an already fixed integer.
+
+**An orbitwise sufficient condition.** Suppose an actual coefficient-safe start $n$ reaches an anchor $x$ whose next word is $P^jW$. If
+$$
+x<\min\bigl(2^{j+1}n,\ 2^{j+1}(n+1)-7\bigr),
+$$
+then $m_j<n$ and $m_j$ is coefficient-safe. The coefficient of the original path up to $x$ is at most $x/n$, while the incoming coefficient for the common segment is $2^{j+1}$ times the original segment coefficient. Each incoming prefix expands. The [prefix-transfer lemma](#a-merger-that-transfers-a-positive-prefix-coefficient) therefore applies. This specifies the remaining pointwise question: does a least coefficient-safe orbit ever realize one of these words **inside the matching height bound**, or can a different word provide such a transfer? The cylinder construction proves no occurrence along an arbitrary fixed orbit.
+
