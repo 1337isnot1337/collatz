@@ -274,3 +274,5 @@ The [future-minimum comparison](exceptional-paths.md#actual-future-minima-rather
 The [logarithmic-forms comparison](mergers-and-sieves.md#logarithmic-forms-and-full-near-return-falls) identifies the published valuation estimate that lets a whole-fall obstruction pass from ternary measure to actual integer lengths at a fixed even budget.
 
 The [smooth critical parity comparison](exceptional-paths.md#exact-mechanical-words-versus-smooth-critical-parity-profiles) credits prior state-collision arguments for exact mechanical words and distinguishes the growing-period tangency construction for curved profiles.
+
+The [bounded-memory edit comparison](exceptional-paths.md#bounded-memory-edits-of-critical-parity) distinguishes finite-state recodings of curved critical profiles from exact mechanical words and finite word or residue audits.
