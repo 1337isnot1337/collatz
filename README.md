@@ -1,6 +1,6 @@
 # The Collatz conjecture
 
-[Interrupted repetitions](research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate): finitely many short interruptions preserve the fixed motif's exponential lower rate.
+[Interrupted repetitions](research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate): finitely many short interruptions and motif switches preserve the exponential lower rate.
 
 [Synchronized gains](research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run): dyadic residues constrain equal gains; a pointwise reciprocal bound also constrains nonincreasing gains.
 
