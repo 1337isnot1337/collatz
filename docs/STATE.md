@@ -1,5 +1,7 @@
 # Research state
 
+Keeping the actual two-run split in both directional comparisons widens the balanced-thirds joint band from $[Q,1.05Q]$ to $[Q,1.07Q]$ with movable-run cutoff $0.63Q$ and more than $0.002-o(1)$ of filtered lengths still uncovered. [Shared split](../research/descent-or-merger.md#keeping-the-same-two-run-split-in-both-directions)
+
 Every finite interval of post-split odd blocks gives a primitive radical constraint with quadratic error in the intervening even count. With three remaining even inverses, an exact real model satisfies all these inequalities while retaining a subunit range. The missing implication must couple the equations or use the signed endpoint. [All-window elimination](../research/descent-or-merger.md#all-overlapping-radical-equations-and-the-four-block-obstruction)
 
 The balanced-thirds joint cover still leaves more than $0.002-o(1)$ of filtered lengths uncovered when the movable-run cutoff is lowered from $0.80Q$ to $0.615Q$. [Shorter movable run](../research/descent-or-merger.md#balanced-thirds-with-a-shorter-movable-run)
