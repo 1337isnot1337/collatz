@@ -112,6 +112,8 @@ The four-even test at the rebound adds four genuine bypass classes. An unbounded
 
 A later site of the same rising run cannot add a smaller visitor through seven incoming evens on the 5 modulo 6 branch. Two exact length classes exhibit a new eight-even bypass at the second or third odd departure. [Proof and residue replay](research/descent-or-merger.md#no-new-site-through-seven-evens-during-the-rebound-rise)
 
+Counting signed cut prefixes across all sites leaves at least 97/160 of the 5 modulo 6 parent without a strict symbolic witness anywhere in the entire rebound rise. The bound also excludes physical smaller-start visitors for each prescribed finite even budget under explicit height and precision hypotheses. [Proof and scope](research/descent-or-merger.md#a-positive-measure-obstruction-across-the-entire-rebound-rise)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
