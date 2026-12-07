@@ -265,6 +265,35 @@ If the exceptional arm eventually cycles instead, odd inputs on the cycle may re
 
 **Next gap.** On an unbounded exceptional arm the analytic correction is controlled by the single polynomial tilt in total odd count. A sufficient fixed-seed estimate for this transport is summability of $3^P2^{-H}(1+P)^{1/9}$ across all its inverse paths. Such an estimate cannot follow from uniform bounds on one-generation mass over all integer seeds, by the expanding family above. The pointwise higher-budget tail and the repeated-cycle case are both still open. Even their resolution for the inverse tree alone would not bound the harmonic contribution of disagreements outside the tree.
 
+### The converging arm removes cycle distortion at every disagreement seed
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$. Let $F(n)=9n-1$ and let $b(n)$ indicate whether the ordinary (equivalently shortcut) orbit reaches 1. Suppose a fixed positive integer $a$ is a disagreement seed: $b(a)\ne b(F(a))$. Let $G$ be the convergent anchor among $a,F(a)$, and $E$ the other anchor.
+
+**The synchronized clock is a first-hit clock.** The convergent anchor $G$ is not on the shortcut cycle $\{1,2\}$. If it is the right anchor then $G\ge8$. If it is the left anchor, $a=1$ has $F(a)=8$, which converges, and $a=2$ has $F(a)=17$, with shortcut path $17,26,13,20,10,5,8,4,2,1$. Neither is a disagreement. Hence $G\ge3$, and since it reaches 1 it is nonperiodic. Any positive orbit visiting $G$ does so at exactly one time. Moreover, its states through that visit are distinct: an earlier repetition would force eventual periodicity with $G$ on the ensuing cycle. The same segment cannot visit 1 or 2 before $G$.
+
+Let $A(a)$ consist of the positive $x$ with a clock $H\ge0$ such that $T^H(x)=a$, $T^H(F(x))=F(a)$, and the two prefixes have the same odd count $P$. By the preceding paragraph this clock is unique and is the first hit of $G$ on its arm. Also $A(a)$ is exactly the set reached from $a$ by successive inverse first-balanced-return branches, including $a$. Indeed, every concatenation gives such a clock. Conversely, if $H>0$ meets the condition, split at the first positive balanced return. At that point the arms again have the form $(u,F(u))$, with their odd counts equal, so their suffixes still meet the endpoint and count conditions. Induct on $H$. The first-return rule determines every cut, so no positive $x$ can contribute two inverse paths to a fixed disagreement seed.
+
+**Polynomial distortion without an unboundedness assumption.** For every $x\in A(a)$, with its unique $(H,P)$,
+$
+\frac{3^P}{2^H}\ \le\ \frac{a}{x}\ \le\
+\frac98\exp\!\left(\frac5{18}\right)\frac{3^P}{2^H}
+ \left(1+\frac{3P}{2}\right)^{1/9}.
+$
+The lower bound is the affine formula on the left arm, whose intercept is nonnegative. For the upper bound use the **converging** arm, which has no repetitions and all of whose states up to the anchor are at least three. If its start is $z$, multiplying its exact step ratios gives $G/z=(3^P/2^H)\prod_n(1+1/(3n))$, over the odd inputs. At most one such input is divisible by three. For the others, the $i$th smallest is at least $2+3(i-1)$, since the allowed odd units have alternating gaps 2 and 4. Bounding the decreasing sum by its first term and an integral gives
+$
+\sum_n\frac1{3n}
+\le \frac19+\frac16+\frac19\log\!\left(1+\frac{3P}{2}\right).
+$
+If the right arm converges, then $a/x$ differs from $G/z=(9a-1)/(9x-1)$ by the factor $(1-1/(9x))/(1-1/(9a))\le9/8$. If the left arm converges no factor is needed. This proves the bound even when $E$ is on a nontrivial cycle and the exceptional arm makes many complete tours. There is no cycle correction to pay on the converging arm.
+
+**Exact endpoint matching.** This also gives a criterion stated entirely using first hits. For any $x$, get the first-hit clock and odd count $(h_G,p_G)$ at $G$ on its designated arm, and $(h_E,p_E)$ at $E$ on the other arm, if both hits exist. If $E$ is nonperiodic, then $x\in A(a)$ exactly when these two tuples are equal. If $E$ is periodic, with least shortcut period $L$ and $q$ odd departures per period, then $x\in A(a)$ exactly when
+$
+(h_G-h_E,\ p_G-p_E)=k(L,q)
+$
+for an integer $k\ge0$. All visits to $E$ beyond its first hit are at exactly those offsets. The cycle has $2q-L>0$: every odd step there multiplies by a factor strictly less than 2, and every even step multiplies by $1/2$, while the complete product is 1. Accordingly the phase condition can first screen the signed first-hit statistic $d=h-2p$: it requires $d_E-d_G=k(2q-L)$. The remaining condition is $h_G-h_E=kL$. This reduces cyclic synchronization to a divisibility and equality on two first-hit records rather than an arbitrary wait around the cycle.
+
+**What still needs proof.** Let $W_a(N)$ be the sum of $3^{P(x)}2^{-H(x)}$ over $x\in A(a)$ with $P(x)\ge N$. If for this fixed seed $W_a(N)=O_a(N^{-1/9-\epsilon})$ for some $\epsilon>0$, dyadic summation in the budget and the upper bound above imply $\sum_{x\in A(a)}1/x<\infty$. The $P=0$ term is just the seed, since the starting pair has opposite parity. This sufficient tail condition is now the same for periodic and unbounded exceptional arms. No such pointwise tail is proved here. Even finiteness for every fixed seed would not control the sum over all actual mixed triples without a separate argument covering them. No computation or Lean is used in this deduction.
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)
