@@ -72,6 +72,8 @@ The [paired phase comparison](mergers-and-sieves.md#paired-negative-phases-and-d
 
 The same comparison attributes the counted absorption input used for the three exact negative-five exits.
 
+The [later phase-1 comparison](mergers-and-sieves.md#two-more-negative-five-exit-sites) separates the exact four-site even-budget boundary from negative-cycle density laws.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.
