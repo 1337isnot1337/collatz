@@ -136,6 +136,8 @@ A 3-adic logarithmic bound removes the uncovered middle for varying-start near-r
 
 Quantitative real and 3-adic logarithmic bounds let the protected incoming even budget grow at order √(log k / log log k) for a fall of length k, while the finite return approaches its varying start at a polynomial rate. [Growing-budget proof](research/descent-or-merger.md#a-growing-even-budget-with-an-integer-near-return-rate)
 
+Counting only an early inverse prefix at the deeper sites raises the whole-fall obstruction to even budgets of order log k / log log k, without weakening the polynomial near-return rate. [Prefix proof and scope](research/descent-or-merger.md#counting-long-inverse-paths-by-their-early-prefixes)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
