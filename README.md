@@ -212,6 +212,8 @@ A grade potential telescopes the directional gaps and covers every short-bridge 
 
 Capping the potential at the greatest possible downward loss extends the all-split band to ratio 1.02. A two-cycle of the directed gap bound, not of legal orbits, limits that method to ratios below 1.030. [Capped potential and ceiling](research/descent-or-merger.md#capping-the-grade-potential-widens-the-all-split-band)
 
+Canceling the exponent shift before denominator clearance gives a stronger pairwise spacing bound. It bypasses the earlier method ceiling and extends the all-split short-bridge band to ratio 1.20. [Asymmetric clearing](research/descent-or-merger.md#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
