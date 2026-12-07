@@ -328,7 +328,7 @@ A [minimum-even transfer lemma](research/bounded-merger-obstruction.md#from-a-mi
 
 [Early sublog-budget mergers](research/bounded-merger-obstruction.md#early-sublog-budget-mergers-suffice-without-a-landing-height-bound) transfer coefficient safety at large starts without a landing-height hypothesis; a pointwise supply of these witnesses remains open.
 
-The [opposite 927 phase](research/bounded-merger-obstruction.md#the-protected-927-path-excludes-forty-six-incoming-evens) excludes 49 incoming evens at every pre-descent clock. Fresh-branch compression and a first-hit trit bound give a sharper lift certificate.
+The [opposite 927 phase](research/bounded-merger-obstruction.md#the-protected-927-path-excludes-forty-six-incoming-evens) excludes 53 incoming evens at every pre-descent clock. Fresh-branch compression and a first-hit trit bound give a sharper lift certificate.
 
 An [explicit CRT family](research/bounded-merger-obstruction.md#explicit-growing-prefixes-with-arbitrarily-many-protected-restarts) protects any prescribed finite number of growing one-halving restarts. The odd-run length and excluded even budget grow together; the infinite periodic parity limit is negative.
 

@@ -16,7 +16,7 @@ inline unsigned mod3(U x) {
 }
 inline U div3_exact(U x) {return x*INV3;}
 const U N = 10573308525478815ULL;
-int caps[52];
+int caps[56];
 thread_local uint64_t nodes;
 thread_local std::string answer;
 thread_local U source;
@@ -58,7 +58,7 @@ bool visit(U x,int e) {
 }
 int main(int argc,char** argv) {
     int from=argc>1?atoi(argv[1]):25, to=argc>2?atoi(argv[2]):from;
-    assert(0<=from&&from<=to&&to<=49);
+    assert(0<=from&&from<=to&&to<=53);
     signed_walk(0,0,0,to);
     for(int j=1;j<=to;++j) caps[j]=std::max(caps[j],caps[j-1]);
     U y=N,prev=0,peak=N;
@@ -66,7 +66,7 @@ int main(int argc,char** argv) {
     while(y>=N) { orbit.push_back(y); peak=std::max(peak,y+1); y=T(y); }
     const U descent=y;
     assert(orbit.size()==165);
-    assert(peak < ((U(-1)>>2)>>to));
+    assert(peak < ((U(-1)>>1)>>to));
     struct Hit { bool got=false; U source=0; std::string answer; uint64_t nodes=0; };
     unsigned nthreads=argc>3?unsigned(atoi(argv[3])):1;
     assert(nthreads>=1 && nthreads<=16);

@@ -1859,3 +1859,15 @@ python3 scripts/merger_crt_protected_second_halving.py 6 3
 python3 scripts/merger_crt_protected_second_halving.py 9 5
 ```
 The checked original horizons are 50, 149, 336. The script verifies the actual parity, coefficient and complete finite-budget fresh search; the proof above is independent of these three examples.
+
+### The full logarithmic budget fails on the numerical 927 reference
+
+The same exact fresh-site search has now completed at cap **53**: 116,859,761,909 recursive entrances, no smaller visitor before the actual descent at 165. Here \(2^{53}<n_*<2^{54}\), so the entire budget \(e\le\lfloor\log_2 n_*\rfloor\) fails. Moreover for every \(0<\theta<10/133\), \(n_*^\theta<2^{540/133}<32\); all original coefficients are still at least one through that earlier deadline. This disproves the unqualified finite claim that every positive input already has either a coefficient drop or a smaller merger within the early sublog budget window. It does **not** disprove the corresponding eventual claim with a sufficiently-large input threshold. The reference itself descends and so is not coefficient-safe forever.
+
+The parallel replay retains exact unsigned 128-bit arithmetic. Its range check uses the maximum original shifted value times \(2^{53}<2^{127}\); every positive inverse node stays below that bound. The specialized exact division by three is applied only on divisible states: the constant multiplied modulo \(2^{128}\) is the inverse of three, so the result is the ordinary quotient in this range. This is only an arithmetic optimization of the same proof recurrence. The first-hit lift replay at cap 53 gives \(B=91\), and its exact slope gap transports the absolute \(53\)-even exclusion to every \(n_*+2^{165}3^{91}t\), \(t\ge0\). The bound is not proportional to \(\log n\) across that lift.
+
+```sh
+g++ -std=c++17 -O3 -pthread scripts/merger_927_fresh_parallel.cpp -o /tmp/merger_927_fresh_parallel
+/tmp/merger_927_fresh_parallel 53 53 8 | cmp - results/merger-927-fresh-budget-53.jsonl
+python3 scripts/merger_927_fresh_budget_lift.py 53
+```
