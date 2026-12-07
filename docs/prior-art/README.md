@@ -54,6 +54,8 @@ The [negative parity decoder](mergers-and-sieves.md#negative-parity-decoding-at-
 
 The refinement also records why only finitely many physical prefixes can matter on each of two formal rays, without any restriction on their inverse clocks.
 
+The [sparse first-offset check](mergers-and-sieves.md#negative-parity-decoding-at-a-two-rise-cut) closes the additional large-scale candidates at cap 141.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.

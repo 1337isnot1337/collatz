@@ -86,19 +86,51 @@ def no_strict_ray(u):
     return dict(H=H, sources=H-1, direct=direct, candidates=pairs, max_d=max_d)
 
 
+def first_collision_gate():
+    """Exclude a 99-odd surplus when the alternate word has <=3 E."""
+    cap, scale = 102, 3**99
+    counts = [0, 0, 0]
+    clocks = [0, 0, 0]
+
+    def visit(n, den, previous, depth):
+        label, f, clock = n, 0, 0
+        while label and f <= cap:
+            if label % 2:
+                label, f = (label-den)//2, f+1
+            else:
+                label = 3*label//2
+            clock += 1
+        if not label and f <= cap:
+            raise ArithmeticError(("possible first offset collision", n, den, f))
+        counts[depth] += 1
+        clocks[depth] = max(clocks[depth], clock)
+        if depth < 2:
+            for t in range(previous+1, clock):
+                new_den = 3**(t-depth-1)
+                visit(n*(new_den//den)+scale*2**t, new_den, t, depth+1)
+
+    visit(scale, 1, 0, 0)
+    return dict(odd_gap=99, max_actual_evens=cap,
+                alternate_evens=[1, 2, 3], checked=counts,
+                maximum_exclusion_clocks=clocks)
+
+
 def main():
     E = int(sys.argv[1]) if len(sys.argv) == 2 else 28
-    if E not in (28, 138):
-        raise ValueError("recorded certificate caps are 28 and 138")
+    if E not in (28, 138, 141):
+        raise ValueError("recorded certificate caps are 28, 138 and 141")
     rows = [decode(d, E-1) for d in range(E-2)]
     possible = [(r["d"], r["k"], r["evens"]) for r in rows
                 if r["kind"] == "zero" and r["evens"] < E and r["k"] >= 1]
-    if possible != [(6, 6, 13), (7, 6, 14)]:
+    expected = [(6, 6, 13), (7, 6, 14)]
+    if E == 141:
+        expected += [(38, 99, 138), (39, 99, 139)]
+    if possible != expected:
         raise ArithmeticError(("unexpected two-cut candidates", possible))
     data = dict(E=E, decoded=rows, candidates=possible,
                 rays=[ray(64, 14), ray(128, 14)] if E == 28
                 else [no_strict_ray(6), no_strict_ray(7)])
-    if E == 138:
+    if E >= 138:
         nxt = decode(38, 138)
         if (nxt["kind"], nxt["clock"], nxt["evens"], nxt["k"]) != ("zero", 271, 138, 99):
             raise ArithmeticError(("next candidate", nxt))
@@ -114,6 +146,8 @@ def main():
         if records != [(28, 6, 273692115), (28, 12, 273692115)]:
             raise ArithmeticError(("incorrect offset collision", records))
         data["same_offset"] = dict(actual=actual, alternate=alternate, records=records)
+    if E == 141:
+        data["first_collision_gate"] = first_collision_gate()
     print(json.dumps(data, separators=(",", ":")))
 
 

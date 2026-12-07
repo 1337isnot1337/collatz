@@ -356,4 +356,6 @@ A [second cut](research/bounded-merger-obstruction.md#a-second-cut-removes-the-t
 
 The [two-rise cap now reaches 138](research/bounded-merger-obstruction.md#two-equal-rises-suffice-through-cap-138). A forward check from the finitely many possible smaller shadow sources removes the even cap on the two scaled formal rays, leaving a new negative-decoder candidate at cap 139.
 
+[Cap 141](research/bounded-merger-obstruction.md#the-first-offset-collision-rules-out-the-new-cuts-through-cap-141) follows by excluding the first offset collisions required by the two newly admitted second cuts.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

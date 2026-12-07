@@ -2073,3 +2073,21 @@ followed by $K-18$ copies of O. Their extended numerator is $3^{K-6}$ and their 
 python3 scripts/merger_crt_two_rise_gate.py 138 | cmp - results/merger-crt-two-rise-gate-138.json
 ~~~
 At cap 139 the negative decoder now admits $d=38$: it reaches zero at clock 271 with $f=138$ and $k=99$. This is only the first remaining **second-cut** candidate, not a realized merger. The next step is to determine whether a first offset can realize the requisite $k=99$ at the available cost, or to control the new initial ray at scale $2^{38}$ without inspecting all smaller starts. No conclusion follows for an exceptional fixed positive orbit.
+
+## The first offset collision rules out the new cuts through cap 141
+
+**Proved with a finite certificate (Collatz dot 2).** The same two-rise statement holds for $1\le E\le141$. The new second-decoder candidates at these budgets are $d=38,39$, both with first-cut odd surplus $k=99$. They do not require inspection of the very large initial rays: their first cut is impossible within the remaining budget.
+
+Let $e$ be the actual number of E's in the word from the last crest to the meeting site. The total cut cost $e+1+d$ is at most 141, so $e\le102$. The alternative first-cut word has exactly $e-99$ E's; it starts E, so this is between 1 and 3. If its E positions are $0=t_0<t_1<\cdots$, its normalized offset, now divided by $3^a$ where $a$ is the actual odd count, is
+\[
+ Q=3^{99}\sum_i 2^{t_i}/3^{t_i-i}.
+\]
+The actual first word must decode $Q$ to zero with at most 102 E's. The forced parity recurrence used above applies unchanged to any rational with odd denominator: keep the denominator $D$ fixed, choose E at odd numerator $N$ and set $N'=(N-D)/2$, or choose O at even numerator and set $N'=3N/2$. These updates implement the same residual decoding, and valid offsets stop at zero.
+
+To make the check independent of the lengths of the proposed words, begin with the first term $3^{99}$. For each partial sum, decode until it reaches zero or has read 103 E's. If it reads 103 E's by clock $b$, any next E position $t\ge b$ in the alternative word is excluded: all the omitted terms then have 2-adic valuation at least $b$, and the completed rational necessarily has the same first $b$ decoded parities. Indeed each common step divides the label difference by 2 up to a factor odd at 2. A nonzero label cannot stall with fewer E's indefinitely: a string of O's removes one factor of two from its nonzero numerator per step. Thus at every reported node the loop terminates, and only positions $t<b$ need be added.
+
+The exact recursion checked 1, 172, and 19,043 partial sums with one, two, and three alternate E's, reaching the 103rd E at clocks at most 173, 245, and 266 respectively. None reached zero within the budget. This rules out both new candidates; $d=6,7$ are handled by the earlier unrestricted formal-ray check. The linear rise length and physical height requirements are unchanged. No claim is made for budgets that allow four alternate E's, or for larger second-decoder candidates.
+
+~~~sh
+python3 scripts/merger_crt_two_rise_gate.py 141 | cmp - results/merger-crt-two-rise-gate-141.json
+~~~
