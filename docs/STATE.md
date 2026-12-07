@@ -610,6 +610,8 @@ Two fixed grade windows jointly screen paths using one common run or two separat
 
 The split can move: sharing a terminal opening at distant exponents forces an impossible equality with an earlier run when the bridge is short. This jointly screens split grades up to $0.55Q$ in the stated band. [Moving-split bound](../research/descent-or-merger.md#a-moving-split-cannot-widen-a-shared-terminal-opening)
 
+Even with arbitrary earlier runs, one shared terminal opening occurs at only $H^{o(1)}$ exponents when the even cost is $o(\log H)$. The proof forces distinct preterminal breaks at separated distance scales. This controls population, not width. [Shared-opening count](../research/descent-or-merger.md#shared-terminal-openings-occupy-few-exponents)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 Six and eight consecutive signed power seeds can first share a common endpoint at every clock from 59 and 86 respectively. Deep lifts from a finite reference catalog have finite components even with added bounded-clock bridges, at sufficient precision. The common tails remain uncertified. [Constructions and bridge bound](../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks)
