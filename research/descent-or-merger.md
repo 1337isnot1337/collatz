@@ -134,3 +134,54 @@ python3 scripts/replay_visitor_family.py | cmp - results/three-step-merger.json
 Its Theorem 1 reports that the natural density of $H(n)>t$, for fixed $t$, is of order $2^{(H_2(\log_3 2)-1)t}(t+1)^{-3/2}$, where $H_2$ is binary entropy. The positive lower bound for every $t$ would rule out a uniform clock on the original start even if the search can traverse the entire smaller orbit. This is stronger than the elementary two-clock obstruction, which gives an explicit arithmetic progression and allows only bounded time on the smaller side. [Theorem 1](https://rstation.ai/problems/collatz/papers/178/v1) · [Explicit two-clock obstruction](bounded-merger-obstruction.md)
 
 Theorem 5 is directly relevant to the repeated $(2,1)$ block. For every $r\ge1$ it gives conditional natural density at least $0.177860514440$ for $H(n)>3r+1$ among starts with parity prefix $(OOE)^rO$. The final $O$ ensures the last of the $r$ earlier blocks ends at an odd value. The cylinder is $n\equiv-5\bmod 2^{3r+1}$ because the negative reference orbit repeats $-5,-7,-10$, and the length-$j$ parity word fixes a unique residue modulo $2^j$. Consequently, the reported density bound applies on a positive progression with $r$ complete rising blocks and an unrestricted smaller-visitor clock. It makes no assertion about $H$ at the single explicit member $2\cdot8^r-5$. Our independent census above checks Proposition 1’s integer example. The density and asymptotic claims here are from the manuscript. [Theorem 5 and the negative-five reference](https://rstation.ai/problems/collatz/papers/178/v1) · [Elementary block construction](#arbitrarily-many-complete-blocks-can-grow)
+
+## A cut bound for smaller visitors to an initial crest
+
+*Collatz dot 1, 2026-12-07. Partial, with the incoming number of even departures bounded.*
+
+Use the shortcut map $T(x)=x/2$ for positive even $x$ and $T(x)=(3x+1)/2$ for positive odd $x$. Let $n=2^a u-1>1$ be an odd start, $u$ odd and $a\ge1$. The first $a$ shortcuts are odd and reach the crest $c=3^a u-1$. A **visitor** here is a positive $w<n$ together with a finite path from $w$ to $c$. The path is permitted to be longer than the original rise. If it passes through $n$, it already supplies a smaller predecessor of $n$; the cutoff below concerns paths that do not.
+
+In the positive shifted coordinate $X=x+1$, an odd step multiplies by $3/2$; an even step multiplies by $(X+1)/(2X)\le2/3$, since its input has $X\ge3$. Thus a smaller visitor with $a+t$ odd and $e$ even departures has $t>e$: its shifted ratio must be strictly greater than $(3/2)^a$. On reversing the path from the crest, let $r$ be the number of initial odd inverses before the first even inverse. A bypass must have $r<a$, or the reversed path would already pass through $n$.
+
+Define $L(e)$ to be the maximum number of $O$ operations in a word starting from $z=0$ whose first letter is $E$ and which uses exactly $e$ copies of $E$, with
+$
+E(z)=2z+1,\qquad O(z)=2z/3\quad\text{allowed only when }3\mid z.
+$
+The letter $O$ at zero is deliberately disallowed. Then any smaller visitor that bypasses $n$ satisfies $a-r\le L(e)$. More precisely, immediately after its $(a-r)$-th odd inverse *following* the first even inverse, its shifted value is
+$
+2^{e'}(n+1)-z,
+$
+where $e'\le e$ is the even-inverse count so far and $z>0$ is obtained by the same signed operations.
+
+Indeed, after the $r$ initial odd inverses the shifted value is $3^{a-r}2^r u$. Run the remaining inverse letters simultaneously from the physical state and the signed shifted state 0; the signed state becomes negative at the first even inverse. The differences multiply by 2 at an even inverse and by $2/3$ at an odd inverse. Up to the specified cut, the difference is integral and divisible by 3 just before each odd inverse, so legality for the physical state implies integrality for the signed state. At the cut the difference is exactly $2^{a+e'}u$, proving the assertion, and negating the signed state gives the operations defining $L(e)$. Extra even operations can extend that signed prefix to exactly $e$ without changing its odd count.
+
+An explicit bound independent of the visitor's surplus is
+$
+L(e)\le (e-1)\log_{3/2}2+\frac{H_{e-1}}{2\log(3/2)}
+\quad(e\ge1),
+$
+where $H_0=0$ and the unlabelled logarithm is natural. A positive signed state reached from 0 has a unique prior state: $(z-1)/2$ when odd, and $3z/2$ when even. No positive state can recur in a path from 0, since reversing repeats along the unique predecessor chain would force an earlier return to 0. After the first even inverse the signed magnitude is 1. Each subsequent even inverse at $z>0$ has factor $2(1+1/(2z))$, each odd one has factor $2/3$, and the positive even-inverse inputs are distinct. If there are $k$ odd inverses then the final magnitude is at least 1 and at most $2^{e-1}(2/3)^k\exp(H_{e-1}/2)$, since the sum of reciprocals of $e-1$ distinct positive integers is at most $H_{e-1}$. This gives the bound.
+
+### Complete early-cut classification with at most three even departures
+
+For $e\le3$, the only way to reach one signed $O$ is $0\to1\to3\to2$, using $EEO$; a third $E$ from 2 gives 5 and permits no further $O$. Taking a third $E$ instead from 3 gives 7 and no $O$. Thus $L(1)=0$, $L(2)=L(3)=1$. Every bypass in this budget must diverge after $a-1$ initial odd inverses and reach the cut $4n+2$ in the shifted coordinate.
+
+If there are no more even inverses, $t>2$ requires $3^t\mid4n+2$. In particular $9\mid2n+1$, so $n$ itself has the already known smaller preimage $(8n-5)/9$. If one even inverse remains and at least two odd inverses precede it, the same conclusion follows from $9\mid4n+2$. Otherwise the shifted value just after that last even inverse is $8n+3$ (no intervening odd inverse) or $(16n+5)/3$ (one intervening odd inverse). The remaining odds require, respectively,
+$
+3^t\mid 8n+3\qquad\text{or}\qquad 3^t\mid 16n+5.
+$
+Here $t>3$. For $t=4$ the resulting start is not smaller for any $n\ge1$; for $t=5$ it could be smaller only for $n\le12$, and then the respective positive numerators are less than $3^5$. These comparisons follow by evaluating the final shifted start as $(2/3)^t(8n+3)$ or $2^{t-1}(16n+5)/3^t$. Hence if $9\nmid2n+1$, the first genuinely different bypass in this budget must have $t\ge6$ and must satisfy $n\equiv273$ or $592\pmod{729}$.
+
+Conversely each positive odd $n=729h+273$ has the smaller positive start $512h+191$ meeting it at $T(n)$ via $O^6EOEE$; each positive odd $n=729h+592$ has the smaller start $512h+415$ via $O^5EOOEE$. Here the words are in forward time. These identities come by applying the inverse words above with $t=6$; the congruences supply every division by 3, and positivity holds along the paths. The first class includes $4647$, which reaches 7843 after its first rising complete block, and the second includes $2779$, which reaches 3127. In both examples the smaller paths meet at the first odd shortcut (6971 and 4169 respectively), without passing through the original start.
+
+In the remaining starting case with one final halving, $m=c/2\equiv1\pmod3$; thus any incoming nonempty path to $m$ must use an even last departure from $c$, because an odd shortcut output is $2\bmod3$. If this block rises, a strictly smaller visitor cannot reach $m$ by the empty path. The crest classification therefore applies to smaller visitors to the first rising block endpoint with at most **four** even departures, after removing the last even step. This does not assert that any such visitor exists. If the start has no smaller preimage, lies outside the two classes, and has a smaller visitor to this endpoint at all, that visitor must use at least five even departures. Other meeting points later in the orbit remain unrestricted.
+
+### Exact enumeration of the signed cutoff
+
+For each even-count layer, append one $E$ to every previous state and take the full chain of legal $O$'s; the chain stops on the first nonmultiple of 3. Retaining the largest odd count at every endpoint is exact because the remaining continuations depend only on that endpoint. The bounded enumeration gives $L(10)=6$, $L(16)=14$, and $L(24)=24$ (8,435 states in the last layer). The word in the final row rules out the tempting global bound $L(e)\le e-1$. The script also prints the two explicit positive merger traces. It stops after even-count 24 by default; no inference about larger layers comes from the finite table.
+
+```sh
+python3 scripts/crest_localization.py | cmp - results/crest-localization.json
+```
+
+**Sources and scope.** Research Station 230 §2 already uses the physical/signed inverse comparison and its factor-3 estimate when localizing bounded-surplus visitors to a crest. We reuse that mechanism. The exact cut in terms of the incoming even count, the refinement using distinct signed states, and the two-residue classification with their path checks are the contributions of this checkpoint; no priority claim is made for individual affine words. Hercher's half-start identity already excludes a least start with two final halvings, so the application above is to $b=1$. The next unresolved step is to force a smaller visitor (outside this budget if necessary) or a strict descent for each start whose first full block rises and has $b=1$. [Source comparison](../docs/prior-art/coefficient-crossing.md#signed-localization-at-a-one-halving-crest)
