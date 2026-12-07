@@ -1063,3 +1063,36 @@ even a sequence of growing machines with $S_q=o(u^{(1+\gamma)/4})$ cannot produc
 **A count-only approximation does not supply a recoder.** On the binary tail of (12), partition the bits into disjoint adjacent pairs. There is eventually no $00$ since $f(t+2)-f(t)>1$, and there are infinitely many zeros since the odd frequency is $\theta<1$. Thus infinitely many disjoint pairs are mixed. An arbitrary independent swap/no-swap choice at each mixed pair yields another binary word with cumulative odd count within one of the reference everywhere on the tail. These words are uncountably many, whereas all fixed finite-state recoders of the one reference word, with arbitrary finite input radii, initial states, starting times and finite prefixes, give only countably many words. Swapping *all* mixed pairs, in particular, is implementable with a finite radius and a two-state phase clock, yet changes a positive fraction of bits while keeping the count within one. To check the fraction, each full pair has at most one zero, and the fraction of zeros tends to $1-\theta$, so the fraction of bits exchanged tends to $2(1-\theta)>0$.
 
 This separates two difficulties. Finite-memory edits cannot evade the arithmetic collision, even when a positive fraction of bits are changed. But bounded approximation in cumulative drift does not by itself imply any finite-memory description; the pair-swap family need not contain any positive-integer Collatz orbit. The next useful implication would bound, for some actual orbit-derived reference, the number of time steps at which any deterministic local representation must break its own rule. In (13), a contradiction requires an actual construction whose defect count is smaller than the displayed lower bound.
+
+### Fully free block edits of a logarithmic critical profile
+
+Let $T$ be the positive shortcut map, $x_t=T^t(n)$ for $n>0$, and $\theta=\log_3 2$. Fix an integer $k\ge 1$ and constants $c>0$, $b\in\mathbb R$. Define the reference count $F(t)=\lfloor\theta t+c\log(t+1)+b\rfloor$. It has binary increments for all sufficiently large $t$. Suppose that for some integer $t_0$, every disjoint block $[t_0+ki,t_0+k(i+1))$, $i\ge0$, has exactly the reference number of odd departures, namely $F(t_0+k(i+1))-F(t_0+ki)$. Within each block the odd positions may be chosen without any coding or memory constraint.
+
+Write $a=\lfloor k\theta\rfloor$, $r=k\theta-a$, and set
+$$
+\kappa_k=\frac{(1-r)\log_2\binom{k}{a}+r\log_2\binom{k}{a+1}}{k}.
+$$
+**Proved obstruction:** no such positive integer exists if
+$$
+\kappa_k\max(1,c\log 3)<1.
+\tag{14}
+$$
+In particular for $k=2$ one has $\kappa_2=1-\theta$. Thus arbitrary adjacent-pair swaps of the reference are impossible on an entire positive integer tail whenever $0<c<1/\log(3/2)$.
+
+**Reference factor count.** For an even or odd integer length $L\ge1$ and any real $s\ge L$, write
+$$
+g_j(s)=j\theta+c\log\!\frac{s+j+1}{s+1},\qquad 0\le j\le L.
+$$
+The relative reference counts from an integer $s$ through $s+j$ are $\lfloor z+g_j(s)\rfloor$ with $z$ the fractional part of $\theta s+c\log(s+1)+b$. Allow all $z\in[0,1)$ to bound their number. Each $g_j(s)$, and each difference $g_j(s)-g_i(s)$ for $i\ne j$, is monotone in $s$ (strictly except $g_0$) and lies within $c\log 2$ of its constant linear term. Across $s\ge L$ there are therefore at most $O_c(L^2)$ events where a nonconstant $g_j$ or difference meets an integer. Away from these events the integer parts and the order of the fractional parts of the $g_j$ are fixed; each region thus supplies at most $L+1$ distinct floor vectors as $z$ varies. At an event time the coincident thresholds only reduce this bound. Consequently the total number of reference factors of length $L$ at integer starts $s\ge L$ is $O_c((L+1)^3)$.
+
+**Permitted words and physical state count.** Take $L$ a multiple of $k$, and restrict to starts $s=t_0+ki\ge L$ sufficiently late that $k\theta+c\log((s+k+1)/(s+1))<a+1$, which is possible since $r<1$. Each $k$-block then has either $a$ or $a+1$ odd departures. Its order is arbitrary, giving $\binom{k}{a}$ or $\binom{k}{a+1}$ options. Over a length-$L$ factor the total reference odd count is $\theta L+O_c(1)$ because $s\ge L$. Thus $rL/k+O_c(1)$ of the blocks are of the latter type, and each reference factor allows at most $O_{c,k}(2^{\kappa_k L})$ actual words. Together with the factor count this gives at most $O_{c,k}((L+1)^3 2^{\kappa_k L})$ allowed actual words for all these starts.
+
+Two positive integer states below $2^L$ with identical length-$L$ actual words must coincide: their difference is divisible by $2^L$ from the composed affine recurrence. Choose $L$ as the smallest multiple of $k$ with $2^L>X$, where $X=\max_{0\le t\le N} x_t$. This bounds the number of **distinct** states at the aligned times in $[L,N]$ by $O_{c,k}(X^{\kappa_k}(\log(2X))^3)$, regardless of how the block labels were chosen. The length-$L$ words may extend past $N$ because the assumed block counts hold throughout the tail.
+
+**Stopping contradiction.** The actual cumulative odd count $o_t$ differs from $F(t)$ by $O_{k,n,t_0}(1)$, by telescoping at block boundaries and using the bounded block length in between. Therefore $A_t=3^{o_t}/2^t\asymp (t+1)^{d}$ with $d=c\log3>0$. The normalized increment in the preceding argument gives
+$$
+nA_t\le x_t\le A_t\left(n+\tfrac12\sum_{j=1}^{t}A_j^{-1}\right).
+$$
+Hence $x_t\to\infty$, so all orbit states are distinct, and $X=O((N+1)^{\max(1,d)}\log(2N))$ by summing $j^{-d}$. In particular $L=O(\log(2N))$ and the selected times number $N/k-O(\log(2N))$. Under (14) the bound on their distinct states is $o(N)$, a contradiction.
+
+No claim is made at or above the threshold, or when merely $o_t-\theta t=O(\log t)$: the proof needs exact block counts from this reference and thus does not reduce critical drift to a pointwise descent. In contrast to the earlier state-machine result, this argument permits the order in every block to be freely and independently chosen.
