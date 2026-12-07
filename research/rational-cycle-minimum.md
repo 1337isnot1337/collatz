@@ -268,3 +268,39 @@ At each whole-block boundary the cumulative halving count differs from its mean 
     python3 scripts/cycle_root_cuts.py | cmp - results/cycle-root-cuts.txt
 
 **Handoff.** Equal-multiplier cuts can help when their existence is independently guaranteed but cannot provide a universal factor-detection argument by enlarging the set of allowed nontrivial orders. A different arithmetic target, not requiring coset visits, is to study the entire prefix multiplier walk. For each $p\mid D$ let $P_j=3^j/2^{K_j}\bmod p$. The full translation is exactly $(1/3)\sum_{j=0}^{R-1}P_j^{-1}$. One would need to prove this sum nonzero at some word-dependent prime-power level for every primitive positive nontrivial word, or find another contradiction from the integer assumption. The identity alone only restates the numerator congruence. It gives no information about unbounded orbits. [Prior work and scope](../docs/prior-art/blocks-and-cycles.md#root-cuts-versus-the-entire-prefix-walk)
+
+## A norm bound from intervals of lifted discrepancy ranks
+
+Use the positive odd-return map $S(x)=(3x+1)/2^{v_2(3x+1)}$ on odd integers or odd rationals with odd reduced denominator. For a word of $r\ge2$ positive valuations with total $s$, let $K_j$ be the halving count before phase $j$ and $d_j=rK_j-sj$ for $0\le j<r$. Assume $\gcd(r,s)=1$ and $D=2^s-3^r>0$. The raw numerator is $N=\sum_j 3^{r-1-j}2^{K_j}$. The cycle denominator is $D/\gcd(D,N)$. The following argument uses no modular cuts, phase-distribution assumption, or preassigned divisor of $D$.
+
+**Norm certificate.** Choose integers $u,v$ with $ru-sv=1$, and put $x=2^u3^{-v}\bmod D$. Then $x^r=2$ and $x^s=3$ modulo $D$, by $2^s=3^r\bmod D$. In particular $2^{K_j}3^{-j}=x^{d_j}\bmod D$. If $b$ is any integer at most every $d_j$, form $P(X)=\sum_j X^{d_j-b}$. Then $N\equiv3^{r-1}x^b P(x)\pmod D$. Both factors outside $P$ are units. So is $x-1$, because its product with $1+x+\cdots+x^{r-1}$ is $x^r-1=1$. Write $T(X)$ for the degree-less-than-$r$ representative of $(X-1)P(X)$ in $\mathbb Z[X]/(X^r-2)$.
+
+Set $g=\gcd(D,N)=\gcd(D,T(x))$. On $\mathbb Z[X]/(X^r-2)$ multiplication by $T$ has an integer matrix in the basis $1,X,\ldots,X^{r-1}$. Modulo $g$ the row vector $(1,x,\ldots,x^{r-1})$ annihilates that matrix, since evaluation at $x$ is a ring homomorphism and $T(x)=0$. Replacing the first row by this linear combination leaves the determinant unchanged and makes its first row divisible by $g$. Thus
+$$
+ g\mid \mathcal N(T),\qquad
+ \mathcal N(T)=\prod_{\zeta^r=1}T(2^{1/r}\zeta).
+$$
+The product equals that determinant by diagonalizing over the distinct complex roots of $X^r-2$. It is nonzero: this polynomial is irreducible by Eisenstein, and the positive coefficients of $P$ prevent its reduction from being zero; $X-1$ is also nonzero in the resulting field. Consequently a norm of absolute size strictly less than $D$ excludes denominator one. The empty-lift mechanical case below gives $T=1$, recovering the known exact absence of numerator cancellation in the primitive mechanical case.
+
+**One or more intervals.** The residues of the $d_j$ modulo $r$ are distinct by coprimality. Suppose their actual representatives are $b+h$ for $0\le h<r$ except that the representatives of some disjoint rank intervals $[L_i,U_i)$ with $0<L_i<U_i<r$ are raised to $b+h+r$. Treat intervals as merged if adjacent. Then
+$$
+P(X)\equiv \sum_{h=0}^{r-1}X^h+\sum_i\sum_{h=L_i}^{U_i-1}X^h,\qquad
+T(X)=1+\sum_i(X^{U_i}-X^{L_i})
+$$
+in the quotient ring. The lift intervals are in discrepancy-rank order, **not** in the temporal order of the valuations. Write $\alpha=2^{1/r}$. Orthogonality of roots of unity and the geometric-mean/arithmetic-mean inequality give
+$$
+ |\mathcal N(T)|^{2/r}
+ \le \frac1r\sum_{\zeta^r=1}|T(\alpha\zeta)|^2
+ =1+\sum_i(\alpha^{2L_i}+\alpha^{2U_i}).
+$$
+For one interval with $U\le r/2$ this is strictly less than 5, and for two intervals ending at or before $r/4$ it is at most $1+4\sqrt2<7$. These give unconditional word-level tests $D^2\ge5^r$ and $D^2\ge7^r$, respectively.
+
+There is also a bound uniform in the endpoint sizes for one interval, provided $U-L\not\equiv\pm L,\pm U\pmod r$. In that case, for $f_\zeta=|1+\alpha^U\zeta^U-\alpha^L\zeta^L|^2$, the Fourier coefficient at frequency $U-L$ comes only from the cross term between the two nonconstant monomials. Its modulus is $\alpha^{U+L}\ge1$ and so is the modulus at the opposite frequency; if they coincide the modulus doubles. Hence $\operatorname{Var}(f_\zeta)\ge2$. Each $f_\zeta\in(0,25]$, and its mean is at most 9. On this interval the second derivative of $\log$ is at most $-1/25^2$, so expansion at the mean and averaging yield $\operatorname{mean}(\log f_\zeta)\le\log9-1/625$. It follows that $|\mathcal N(T)|\le3^r e^{-r/1250}$. For $1<s/r<2$ and sufficiently large $r$ this is less than $D$: the [Rhin bound quoted by Lagarias, Eq. (2.4)](https://arxiv.org/pdf/math/0512006v4#page=10) gives $D=3^r(e^{s\log2-r\log3}-1)\ge3^r\log3/(1200 s^{13.3})$. The finite norm certificate does not itself need that external input.
+
+**A dense change pattern.** Take large upper convergents $s/r$ to $\log_2 3$ and start with $K_j=\lfloor sj/r\rfloor$. Its ranks are $h_j=rK_j-sj+r-1$. Lift the counts $K_j$ by one for ranks in $[L,U)=[\lfloor r/5\rfloor,\lfloor r/2\rfloor)$, keeping the total counts. With $a=s-r$, the rank advances by $-a$ modulo $r$, and the original valuation is 2 if $h_j<a$, otherwise 1. For large $r$ every lifted rank is below $a$, and $U-L<r-a$, so every lifted cut exits the interval with original valuation 2. Thus no adjacent cuts are both lifted, all valuations remain positive, and exactly $2(U-L)$ positions change from this mechanical phase. For a lifted rank $h\ge r-a$, the predecessor has rank $h+a-r$, below $L$ for large $r$, and enters with original valuation 2. Thus the resulting word has exactly $U-(r-a)$ threes for large $r$, a positive linear fraction. Its number of ones is $2r-s$ plus the number of threes, also linear. Any mechanical word at this length uses at most two consecutive integer valuations, so it necessarily misses all the threes or all the ones, independent of phase or base slope. The new discrepancy span is $(r+U-1)/r$, tending to $3/2$. These words are therefore not sparse temporal edits and eventually exceed the $1.435618$ small-span cutoff cited in the prior art. The norm estimate with $U\le r/2$ still excludes them at all sufficiently large convergents. They give positive rational cycles by the usual rotation identities, and coprimality implies primitivity.
+
+**Exact replay and limitation.** The [script](../scripts/cycle_discrepancy_norm.py) stops after four specified $(r,s,\text{intervals})$ inputs. It verifies the modular Bézout evaluation against the raw numerator, checks the norm divisibility and size where used, and computes three norms by integer determinants. The word at $(r,s)=(306,485)$ changes 184 valuations and has discrepancy span $458/306$. The control at $(5,8)$ with interval $[2,3)$ gives $D=13$ and $|\mathcal N(T)|=35$. Thus even for an admissible single interval satisfying the nonalias condition the comparison $|\mathcal N(T)|<D$ is not automatic at every length; its actual cancellation in that case is one. [Output](../results/cycle-discrepancy-norm.txt)
+
+    python3 scripts/cycle_discrepancy_norm.py | cmp - results/cycle-discrepancy-norm.txt
+
+**Next gap.** The norm certificate itself holds for every coprime-clock word. Its small upper bound uses few lift intervals, whereas general discrepancy ranks may be scattered, have multiple levels, or arise at noncoprime clocks. The next concrete question is whether one can control $\gcd(D,\mathcal N(T))$ when the norm exceeds $D$, rather than ruling out cancellation by size. Escaping integer orbits are outside this cycle calculation. [Prior art and scope](../docs/prior-art/blocks-and-cycles.md#norms-of-polynomials-in-discrepancy-rank)

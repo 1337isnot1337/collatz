@@ -152,6 +152,8 @@ Unequal clocks sometimes expose a surviving factor, but at every split the sign-
 
 A cube-root cut recovers the missed 19-adic factor in one family. Another family retains powers of 11 but admits no equal-multiplier root cut of any nontrivial order modulo 11. [Proof, controls and handoff](../research/rational-cycle-minimum.md#cuts-with-a-common-root-of-unity-multiplier)
 
+For coprime clocks, a polynomial norm bounds numerator cancellation without cutting the word. It excludes dense families whose discrepancy ranks lift in one or a few intervals, but not arbitrary words. [Norm bound, exact replay and gap](../research/rational-cycle-minimum.md#a-norm-bound-from-intervals-of-lifted-discrepancy-ranks)
+
 Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
 
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
