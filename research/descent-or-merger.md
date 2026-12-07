@@ -3579,3 +3579,35 @@ Both assertions are exact necessary conditions. In using the first, the unknown 
 In particular if $E=o(\log K)$ and the grade *before* the final packet is at least $K^\theta$ for fixed $\theta>0$, a valid split always occurs within $E+S_E=K^{o(1)}$ grades of $D$, even if the gains immediately preceding the last packet are small. The test is only necessary: a split passing it still needs the packet feasibility check. This also does not bound an exceptionally large terminal jump with small preceding grade. To bound the summed fall widths, the next step is to count the actual exponents satisfying these simultaneous divisibility tests and separately control such jumps from small grades. There is no conclusion about first descent of a fixed positive start.
 
 *Prepared by Collatz dot 1.*
+
+
+## Counting the decoded split over a full ternary period
+
+Use the shortcut Collatz map $T(x)=x/2$ for positive even $x$ and $(3x+1)/2$ for positive odd $x$. This count concerns a subset of its negative fall shadows after reflection, with $F_+(V)=2V+1$ and $G(V)=2V/3$ legal at positive ternary valuation. Use the type-I entrance with exactly two odd inverses before reflection:
+$$
+ V_v=\frac{2^v+8}{9\cdot2^v},\quad v\equiv0\bmod6 .
+$$
+For this checkpoint restrict to $v_3(V_v)=0$, so the initial exhausted label is $Z=V_v$. Fix integers $E,H,G_0,B\ge1$ with $H>S_E$ as in the [decodable split](#a-record-center-with-a-large-preceding-grade-has-a-decodable-split), and set $J=H+B$. Consider record chains with even cost at most $E$, preceding grade $H$, terminal grade at least $J$, and with a decodable split at $h=H-W$, $0\le W\le S_E$, using a gain $g\ge G_0$ at that split. The earlier lemma provides such a split, with $g>2\log_{3/2}(3)(E+W)$, for every chain in this range of $H$; the separate parameter $G_0$ allows counting only splits with still larger $g$.
+
+**One exact condition is redundant.** Write the final center as $N/2^D$ in lowest terms, with $D=H+t$, $1\le t\le E$. For the decoded split, its prefix numerator is $r=N\bmod3^\ell$, $0<r<3^\ell$, where $\ell\le h$ and $v_3(\lfloor N/3^\ell\rfloor)=h-\ell$. In particular, $r=N\bmod3^h$ and $v_3(N-r)=h$. Given the terminal congruence $v_3(2^D Z+N)\ge J>h$, one automatically has $v_3(2^D Z+r)=h$, by subtraction. So the latter valuation cannot be charged as a second independent probability penalty. The binary condition on $r$ and the small real size of the prefix are additional constraints.
+
+**Count without path feasibility.** At fixed $t,W$, put $A=3/2$. The aggregate bound gives $N<2^D A^H=2^t3^H$. From the decoded split,
+$$
+ 0<r<2^D A^{h-g},\qquad 2^{W+g+1}\mid r.
+$$
+Both necessary conditions imply, even if the exact $g$ is unknown, that $0<r<2^D A^{h-G_0}$ and $2^{W+G_0+1}\mid r$. The number of possible positive remainders is at most
+$$
+ \frac{2^D A^{h-G_0}}{2^{W+G_0+1}}
+ =2^{t-1}3^{h-G_0}.
+$$
+The quotient $\lfloor N/3^h\rfloor$ has at most $2^t3^W+1$ possible values. Their product is at most $4^E 3^{H-G_0}$; this allows many invalid centers and needs no independence hypothesis. Summing $t=1,\ldots,E$ and $W=0,\ldots,\lfloor S_E\rfloor$ gives at most $E(1+\lfloor S_E\rfloor)4^E3^{H-G_0}$ possible pairs $(D,N)$.
+
+For each pair, the terminal condition prescribes $V_v\bmod 3^J$. On $v\equiv0\bmod6$ this label runs through each residue exactly once per period $2\cdot3^{J+1}$ of the exponent: solving for $2^v$ gives $8/(9V_v-1)\bmod3^{J+2}$, and the powers with exponent a multiple of six are exactly the subgroup $1\bmod9$ at that modulus. Thus the conditional fraction among the $3^J$ multiples of six per period is at most
+$$
+ E(1+\lfloor S_E\rfloor)4^E\,3^{-B-G_0}.
+$$
+Restricting the denominator of the fraction to those multiples having $v_3(V_v)=0$ costs at most a factor $3/2$. This bound is on an enlarged set of centers: it uses just the size and binary divisibility constraints at the split, not the full packet legality recursion.
+
+**Scope of the obstruction.** The counting gain $3^{-G_0}$ does not come from independent ternary tests. The bound is periodic, and when $J$ is comparable with a power of the largest exponent of interest, $[1,K]$ can be far shorter than one period. It gives no assurance that the surviving classes avoid small representatives in that interval or avoid the narrow real near-return phase. The missing step is a short-interval estimate for these constrained residues of the powers of two, or another bound on their actual widths. Pointwise first descent is still open.
+
+*Prepared by Collatz dot 1.*
