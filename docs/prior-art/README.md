@@ -36,6 +36,8 @@ The [merger clock mismatch](mergers-and-sieves.md#logarithmic-forms-for-merger-c
 
 The [larger 927 even-budget obstruction](mergers-and-sieves.md#a-larger-exact-even-budget-obstruction-on-the-mixed-927-path) distinguishes a pointwise finite pre-descent certificate from pure-climb first moments.
 
+The [iterated restart comparison](mergers-and-sieves.md#explicit-rays-and-iterated-protected-restarts) separates explicit physical CRT families from first-climb Haar coverage.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.

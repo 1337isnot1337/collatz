@@ -1777,3 +1777,51 @@ g++ -std=c++17 -O3 -pthread scripts/merger_927_fresh_parallel.cpp -o /tmp/merger
 /tmp/merger_927_fresh_parallel 49 49 7 | cmp - results/merger-927-fresh-budget-49.jsonl
 python3 scripts/merger_927_fresh_budget_lift.py 49
 ```
+
+## Explicit growing prefixes with arbitrarily many protected restarts
+
+**Proved (Collatz dot 2), using Collatz dot 1's zero-shadow restart mechanism.** Use the positive shortcut map \(T(x)=x/2\) on positive evens and \(T(x)=(3x+1)/2\) on positive odds. For every incoming even budget \(E\ge1\) and every integer \(r\ge1\), the construction below gives a positive integer \(n\) whose actual orbit has \(r\) consecutive growing blocks of \(K=6E+4\) odds followed by exactly one halving each. Put \(L=r(K+1)\). At every clock \(0\le a\le L\), \(T^a(n)\ge n\), the original multiplicative coefficient is at least one, and **no** positive \(m<n\) reaches \(T^a(n)\) with at most \(E\) incoming even departures. Neither the incoming clock nor its odd count is capped. For fixed \(r\) the protected horizon and the excluded even budget both grow proportionally to \(\log n\). The number of restarts can itself grow, but these are different positive starts on a finite prescribed word, not one infinite orbit.
+
+### Explicit roots for whole odd rays
+
+Use \(X=x+1\), \(A=3/2\), \(\rho=2/3\), and the shifted inverse operations \(F:X\mapsto2X-1\), \(G:X\mapsto2X/3\) with \(3\mid X\). Let \(B\) be least such that \(2^E\rho^B<1\), so \(B\le2E\). Suppose \(H\in\{1,2,4\}\), \(X\ge H\), and \(X\equiv H\bmod3^B\). Then **every actual site** \(A^j X\) of the pure odd ray from \(X\) has no smaller source below \(X-1\) with at most \(E\) inverse F's.
+
+For the proof, compare a legal physical inverse word at \(A^j X\) to the same word applied formally to \(A^j H\), allowing the latter in the dyadic ring \(\mathbb Z[1/2]\). Their initial difference is divisible by \(3^{B+j}\) in this ring, so every odd inverse decision through the first \(B+j\) O's is shared. In the first \(j\) inverse operations (or as many as the word contains), the formal value after \(i\) of them is at least \(H A^{j-i}\): F is increasing on the scale \(X\ge1\) in the sense \(F(X)\ge X\), and G multiplies by \(\rho\). After \(j\) operations its denominator divides 1, because each legal inverse step removes at least one remaining binary denominator factor. Thus the formal value is an integer at least \(H\). Each of \(H=1,2,4\) is a lower bound preserved by **all** legal integer inverse moves: for G the smallest multiple of three at least \(H\) is respectively 3, 3, and 6, giving outputs 2, 2, and 4. Hence every common formal prefix ends at a value at least \(H\).
+
+With \(e\) even inverses and \(q\) odd inverses, the formal value is \(RH-D\) where \(R=2^e\rho^{q-j}\) and the accumulated subtraction \(D\ge0\). Therefore \(R\ge1\), and the physical endpoint equals the formal one plus \(R(X-H)\), hence is at least \(X\). A word cannot reach \(q=B+j\) with \(e\le E\), since that very prefix would have \(R\le2^E\rho^B<1\); the comparison is valid at the last such odd decision. Thus no longer word can evade the proof. This gives concrete residue classes for entire rays, not just a positive-measure existence of protected trits. In particular \(X\equiv1\bmod3^B\) protects both the ray from \(X\) and the ray from \(2X\) (which uses \(H=2\)), each against starts below its own anchor.
+
+### The restart can be iterated
+
+Suppose a shifted anchor \(X_i\ge n+1\) has \(K\) odd steps and exactly one halving, followed by the restart \(X_{i+1}=(A^K X_i+1)/2\). Suppose both the ray from \(X_i\) and the doubled ray from \(2X_i\) have no smaller visitor below \(n\) within the budget. These two rays suffice for protection of the full next rise, by [Collatz dot 1's restart argument](descent-or-merger.md#two-protected-rays-control-a-complete-one-halving-restart). Here are the conditions and the reasoning, so the induction does not depend on a measure hypothesis about the seeds.
+
+At depth \(j\) on the restart ray, the actual shifted label is \(A^j/2+A^{K+j}X_i/2\). A first fresh smaller arrival with \(j>L(E)\) would start with F (opposite the actual last odd step), and would need more than \(j\) odd inverses because \(X_{i+1}>n+1\). Its first \(j\) odd decisions are coupled to the zero signed word, since the shifted target is divisible by \(3^j\); this contradicts the [signed cap](descent-or-merger.md#pruning-premature-inverse-branches-by-signed-odd-count). It suffices to check \(j\le L(E)\).
+
+At these sites any smaller arrival needs at least \(q_0=K+j-1\) odd inverses: with at most \(K+j-2\), even the unsubdivided factor \(A^2/2>1\) times \(X_i\) stays too high, and F only increases positive shifted values. Through \(q_0\) odd decisions its path couples to the dyadic shadow \(A^j/2\). Unless this shadow first hits zero, it clears its \(2^{j+1}\) denominator after \(j+1\) inverse operations. Then each F grows its nonzero absolute value by at most 3 and each G contracts it by \(\rho\); before denominator clearance an F grows absolute value plus one by at most 2. At the cut after \(q_0\) O's the nonzero integral magnitude would therefore be at most
+\[
+                 2\cdot3^E A^{j-K+2}<1.
+\]
+The strict inequality holds since \(L(E)\le3E\) and \(A^{K-L(E)-2}\ge A^{3E+2}>2\cdot3^E\). So the path hits formal zero. A first zero can occur only at the denominator-clearing clock \(j+1\). From zero the only forward formal words of length \(j+1\) reaching \(A^j/2\) are \(EO^j\) and (if \(j\ge1\)) \(EEO^{j-1}\): the first E gives \(1/2\), either next letter gives \(3/4\), and thereafter the unique maximum uses O at each remaining step. In physical coordinates these two cuts give \(A^K X_i\) and \(3 A^K X_i\), the protected crests on the original and doubled rays. This rules out the restarted arrivals.
+
+The new observation for iteration is
+\[
+                      2X_{i+1}=A^K X_i+1\equiv1\pmod{3^B}
+\]
+because \(K\ge B\). Thus the doubled ray of **each new anchor** is freshly protected by the explicit \(H=1\) theorem, with no need to reimpose new ternary conditions on \(n\). Its protection against sources below its own start is stronger than needed. The initial \(X_0=n+1\equiv1\bmod3^B\) supplies the base pair. Induct on the actual number of restarts. The first halving at the last crest retains protection as well: the halved output is \(1\bmod3\), so any smaller source reaching it would already reach the crest along that final even edge. The height and coefficient stay at least the original threshold since \(A^K/2>1\) on each completed block.
+
+### One explicit CRT construction and its scope
+
+The binary condition is particularly simple for repeated block length \(K\). Let \(D_K=3^K-2^{K+1}>0\) (odd) and \(X_*=-2^K/D_K\). This is the fixed point in shifted coordinates of \(X\mapsto(A^KX+1)/2\). Its numerator gives \(v_2(X_*)=K\); the crest has exactly one halving, since \(A^KX_*+1=2X_*\). Thus its exact 2-adic parity word is \((O^K E)^\infty\). Take the unique integer in
+\[
+ [\,2^{L+1}3^B,\,2^{L+2}3^B\,)
+\]
+with \(n\equiv X_*-1\bmod2^{L+1}\) and \(n\equiv0\bmod3^B\). The moduli are coprime. A difference divisible by \(2^{L+1}\) preserves the first \(L+1\) actual parity departures, since each fixed shortcut step removes exactly one factor of 2 from its difference with another input of the same parity. The extra departure is O and certifies that the last designated halving was exactly one. This supplies the required positive starts and all of the induction hypotheses.
+
+The size bound is \(\log_2 n<(6r+4)E+5r+2\), using \(B\le2E\) and \(\log_2 3<2\). For fixed \(r\) this proves an obstruction at a positive fraction of the logarithmic budget through a logarithmically growing physical prefix. For example \(r=E\) gives a growing number of restarts and excluded budget of order \(\sqrt{\log n}\). For fixed \(E\) and \(K\), increasing \(r\) does **not** converge to any positive integer realizing the infinite word: the unique 2-adic residue limit is the displayed negative rational \(X_*-1\). Nothing here gives a protected horizon of order \(n^\theta\) or a pointwise certificate for an arbitrary orbit.
+
+The arithmetic reproduction independently checks actual parities and every capped fresh inverse branch, with no incoming clock cutoff, on three CRT examples:
+```sh
+python3 scripts/merger_crt_protected_restarts.py 2 2
+python3 scripts/merger_crt_protected_restarts.py 6 3
+python3 scripts/merger_crt_protected_restarts.py 9 5
+```
+The verified original horizons are 34, 123, and 295. The proof, not these three finite samples, gives every positive \(E,r\). See [prior-art scope](../docs/prior-art/mergers-and-sieves.md#explicit-rays-and-iterated-protected-restarts).

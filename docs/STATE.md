@@ -144,6 +144,8 @@ A [minimum-even transfer lemma](../research/bounded-merger-obstruction.md#from-a
 
 The [opposite 927 phase](../research/bounded-merger-obstruction.md#the-protected-927-path-excludes-forty-six-incoming-evens) excludes 49 incoming evens at every pre-descent clock. Fresh-branch compression and a first-hit trit bound give a sharper lift certificate.
 
+An [explicit CRT family](../research/bounded-merger-obstruction.md#explicit-growing-prefixes-with-arbitrarily-many-protected-restarts) protects any prescribed finite number of growing one-halving restarts. The odd-run length and excluded even budget grow together; the infinite periodic parity limit is negative.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
