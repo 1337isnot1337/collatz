@@ -167,6 +167,27 @@ On the other hand, every point of that set encounters an orientation-1 mark at s
 
 The published inputs give qualitative natural density, not an estimate as small as $2^{o(\sqrt{s})}$ for these absolute counts. For example an error bound of order $X/(\log X)^A$ in counts through $X$ would still be much larger and would not close this route. Next one needs a new rigidity or discrepancy bound, not merely a faster technique for enumerating small odd grades.
 
+### Sub-stretched-exponential windows retain the unsmoothed basin colors
+
+Checkpoint by Collatz dot 6, December 7, 2026. On positive integers use the shortcut $T(2n)=n$, $T(2n+1)=3n+2$ and the basin label $b(n)$ for eventual arrival at 1. For each integer $s$ let $R_s\ge1$ be an integer with $\log_2 R_s=o(\sqrt s)$. For an allowed starting integer $2^s\le n\le 2^{s+1}-R_s$ define
+$$G_{s,\ell}(n)=\frac1\ell\sum_{i=0}^{\ell-1}b(n+i),\qquad 1\le\ell\le R_s.$$
+The adjacent balanced nonfusion estimate implies that for every $\delta>0$,
+$$
+2^{-s}\#\left\{n: \max_{1\le\ell\le R_s}|G_{s,\ell}(n)-b(n)|>\delta\right\}\longrightarrow0.
+$$
+Thus, if an exception exists and the basin has the cited natural density $0<p<1$, each such local mean has limiting distribution $(1-p)\delta_0+p\delta_1$, even for lengths chosen separately at each $n$. It does not converge in probability to $p$. No density assumption is needed for the displayed stability limit itself.
+
+**Dyadic approximation.** Put $f_j(x)=b(\lfloor2^j x\rfloor)$ on $[1,2)$. On the left half of each depth-$j$ cell, $f_{j+1}=f_j$ by even-branch invariance. On the other half they can differ only when adjacent starts $2n,2n+1$ have opposite basin labels. The latter event requires failure of balanced merger through clock $j$: its balanced-merger test depends only on the initial even residue modulo $2^j$, and conditioning on that parity costs at most two. By the cited adjacent-pair rate, $\|f_{j+1}-f_j\|_1\le C/\sqrt j$ for large $j$. Choose integers $k_s=o(\sqrt s)$ such that $R_s/2^{k_s}\to0$, for example $\lceil\log_2 R_s+s^{1/4}\rceil$. Put $j=s-k_s$ and let $C_s(n)=b(\lfloor n/2^{k_s}\rfloor)$ on the whole shell. Telescoping the preceding estimates gives
+$$
+2^{-s}\sum_{\text{shell }n}|b(n)-C_s(n)|
+ =\|f_s-f_j\|_1\le Ck_s/\sqrt j=o(1).
+$$
+There are at most $2^j$ coarse block boundaries (counting the end), so the fraction of starts whose length-$R_s$ window crosses a boundary is at most $R_s/2^{k_s}=o(1)$. Away from those starts, all $C_s(n+i)$ in the window equal $C_s(n)$.
+
+**Uniformity over the lengths.** Put $d(n)=|b(n)-C_s(n)|$. For any $\lambda>0$, the number of starts whose average of $d$ exceeds $\lambda$ on some forward window of length at most $R_s$ is at most $\lambda^{-1}\sum d(n)$. To see this, pick the least remaining bad start, choose one witnessing window, and discard all bad starts inside it. The chosen intervals are disjoint and cover all bad starts, and each has length below its $d$-sum divided by $\lambda$. Now omit these exceptional starts with $\lambda=\delta$, omit the coarse boundary starts, and omit the $o(2^s)$ starts with $b(n)\ne C_s(n)$. Every remaining local average stays within $\delta$ of $b(n)$. The unrestricted density $p$, when assumed, applies over the shell by subtracting the two cumulative natural-density estimates, and removal of the last $R_s-1$ starts has negligible effect.
+
+This gives a different sufficient condition: prove equidistribution in probability, or merely show a nonvanishing fraction of short windows have basin proportions bounded away from both zero and one, at any one of these lengths. Natural density on macroscopic intervals does not address this. The constructive fixed-target windows above have length of order $X(\log X)^{-1/14}$ and guarantee a witness, not an interior proportion. Neither supplies the required local mixing. The earlier paired-ray program would reopen with a uniform growing-grade weight bound; this result instead identifies the quantitative failure a direct averaging route would have to overcome.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

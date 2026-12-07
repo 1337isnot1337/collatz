@@ -198,6 +198,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Shell discrepancy from the balanced nonfusion rate](inverse-orbits-and-sufficient-sets.md#shell-discrepancy-from-the-balanced-nonfusion-rate) distinguishes a conditional lower bound from the missing upper bound.
 
+[Local means and the adjacent nonfusion tail](inverse-orbits-and-sufficient-sets.md#local-means-and-the-adjacent-nonfusion-tail) describes local stability and the precise averaging obstruction.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
