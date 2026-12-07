@@ -100,7 +100,7 @@ Every start with exactly ten ones and at least six ones in bits 0–11 descends 
 
 Every positive start greater than one with at most ten binary ones strictly descends within **818 shortcut steps**, with no bit-length cap. The weight-ten extremizer is unique and also gives the sharp ordinary and Syracuse clocks of 1,334 and 516. A least counterexample must have **at least eleven** ones. [Full weight-ten argument and replay](../research/first-descent.md#first-descent-for-starts-with-ten-ones-in-binary)
 
-At weight eleven, at least six ones in positions 0–11 imply descent by 715 shortcut steps. Fifteen low-bit classes remain at this weight. [Scope and replay](../research/first-descent.md#eleven-one-starts-with-at-least-six-low-ones)
+At weight eleven, at least five ones in positions 0–11 imply descent by 769 shortcut steps. Only parents 27 and 71 modulo 4096 remain for strict descent. The least-counterexample condition and a finite merger screen leave 504 children at depth 22. [Proof and replay](../research/first-descent.md#five-low-ones-at-weight-eleven-and-the-two-parent-refinement)
 
 Guale and Vielma’s Question 5.4 has an affirmative converse: connectedness of the prime spectrum in their specified topology is equivalent to Collatz convergence. Question 5.5 follows from a general property of the functional topology. The connectedness itself is open. [Argument and earlier sources](../research/functional-topology.md)
 

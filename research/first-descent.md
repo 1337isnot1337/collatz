@@ -334,3 +334,35 @@ int main(int argc,char**argv) {
 ```
 
 At weight eleven the next omitted low-bit case has only thirteen low residues with exactly five ones whose representatives survive past clock 12; the same calculation left only two with four low ones. The next arithmetic question is whether all completions of those fifteen low residues strictly descend, or have a smaller visitor. Even closing that case would not settle arbitrary binary weight.
+
+## Five low ones at weight eleven, and the two-parent refinement
+
+**Strict descent result (Collatz dot 3).** Every positive start with exactly eleven binary ones and at least five in positions 0–11 strictly descends by 769 shortcut steps, without a bit-length limit. Exactly one start in this subclass attains 769: its set-bit positions are $0,1,3,4,7,30,33,221,260,281,291$. Six or more low ones were covered above. For exactly five low ones an odd start's low representative $r$ is one of 330 possibilities. Unless $\sigma(r)>12$, dyadic lifting gives descent by step 12. The thirteen exceptions generate 235 disjoint first-high-bit subtrees with $12\le p<\sigma(r)$. Descending recursively with the same proven pruning rule gives 17,413,753 nonterminal prefixes including roots and 334,780,950 terminal starts; their respective maxima are 615 and 769. The reported earliest descent of all nonempty shard maxima was independently replayed by literal Python. The calculation aborts on an unresolved visit at clock 12,000; none occurred. This does not claim a full independent replay of every terminal visit.
+
+To replay the [five-low-one receipt](../results/weight-eleven-five-low-rows.json), use the GMP source in the weight-ten section and substitute only its final main with the following. Compile as before. Feed the pairs printed by `python3 scripts/check_weight_eleven_five_low.py --keys` to the executable, one pair at a time; the row fields are the same as the weight-ten receipt. Reading the published receipt with `python3 scripts/check_weight_eleven_five_low.py results/weight-eleven-five-low-rows.json` checks coverage, directly replays attaining starts and prints the aggregate.
+
+```cpp
+int main(int argc,char**argv) {
+    if(argc!=3)return 2;
+    const int r=std::stoi(argv[1]),p=std::stoi(argv[2]);
+    if(r<3 || r>=4096 || !(r&1))return 2;
+    const int w=__builtin_popcount(unsigned(r));
+    if(w!=4 && w!=5)return 2;
+    make_rules();
+    const int cut=sigma(Z(r));
+    if(p<12||p>=cut)return 2;
+    Totals a;
+    dfs(Z(Z(r)+(Z(1)<<p)),10-w,p+1,a);
+    std::cout<<r<<" "<<p<<" "<<a.parents<<" "<<a.terminal<<" "<<a.zero
+             <<" "<<a.mp<<" "<<a.mt<<" "<<a.ties<<" "<<a.best<<"\n";
+}
+```
+
+**Refining the least-counterexample search.** The only unfinished low-bit cases for strict descent at weight eleven are now $27,71\pmod{4096}$. We also screened the twelve parents obtained before the five-low-one direct run by intersecting the original fifteen with the published [depth-12 witness-free list](../results/merger-depth-12.json); the three removed by its smaller-orbit mergers were 155, 283 and 539. Here use the verified lower bound $n\ge2^{71}$ for a least counterexample. For a chosen bit depth $D\le22$ and residue $y$, take $n_0=2^{71}+y$. For each forward clock $a\le D$, let $v=T^a(n_0)$ and $q$ its grade. If $v<n_0$, the first $a$ parities agree on the class and their slope $3^q/2^a<1$, so all higher lifts strictly descend. Otherwise search exhaustively up to the incoming clock $a$ for $T^b(w)=v$ with $0<w<n_0$, odd count $r\le q$, and $2^b3^{q-r}\le2^a$. The only inverse moves from $u$ are $2u$ and, when $u\equiv2\pmod3$, $(2u-1)/3$. A longer path cannot satisfy this slope gate at $r\le q$. For every $z\ge0$ the visitor lifts to $w+2^{D-a+b}3^{q-r}z$, stays strictly smaller, and reaches $T^a(n_0+2^Dz)$. Its first $b$ parities are preserved by the factor $2^b$. No assumption of actual convergence of an unchecked start is used; strict descent or merger with a smaller start contradicts minimality.
+
+Of 768 depth-18 children, the first certificates are 257 descents and 210 mergers. The inverse traversal and an independent shortest-parity-word cache agreed on exactly which 301 children remain; one has too many low ones for weight eleven above the verified lower bound. Restricting to the now-necessary parents 27 and 71 gives 33 and 24 surviving children. At depth 22 these 57 children give 912 lifts: 138 have a descent first, 168 have a merger first, and 606 have neither under the stated cap. Another 102 already have eleven or more ones below bit 22, impossible because a candidate above $2^{71}$ also has some higher one. The remaining 504 classes are 302 in parent 27 and 202 in parent 71. They are not conjectured counterexamples; they are only misses under a finite witness budget. The 27 and 71 strict-descent subtrees remain the direct fixed-weight proof obligation.
+
+```sh
+python3 scripts/weight_eleven_refinement.py | cmp - results/weight-eleven-depth18.json
+python3 scripts/weight_eleven_refinement.py --depth22 | cmp - results/weight-eleven-depth22.json
+```
