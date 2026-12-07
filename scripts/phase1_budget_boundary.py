@@ -30,8 +30,8 @@ def main():
                 raise ValueError(("four sites", n_periods, z, lo))
             extra = None
             if n_periods >= 15:
-                extra = minimum(targets[0], n_periods+3)
-                if (extra[0] < s) != (s % 3 == 0 or s % 9 == 5):
+                extra = [minimum(x, b+1) for x, b in zip(targets, budgets)]
+                if any((m < s) != (s % 3 == 0 or s % 9 == 5) for m, _ in extra):
                     raise ValueError(("extra budget", n_periods, z, extra))
             print(json.dumps([n_periods, z, s, lo, extra]))
 
