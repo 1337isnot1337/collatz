@@ -66,6 +66,8 @@ At weight ten, every start with at least six ones in bit positions 0–11 descen
 
 The full weight-ten case descends within **818 shortcut steps**, with a unique maximizer and no bit-length limit. A least counterexample must have at least eleven ones. [Proof and exact replay](research/first-descent.md#first-descent-for-starts-with-ten-ones-in-binary)
 
+At weight eleven, the starts with at least six ones in the lowest twelve bits descend by 715 steps. [Partial certificate](research/first-descent.md#eleven-one-starts-with-at-least-six-low-ones)
+
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)
 
 Repeated odd-return valuation factors constrain how closely the states of an integer cycle can be packed. The resulting bound rules out sufficiently sparse bounded edits of a mechanical word at large periods, but it does not replace the integrality check. [Cycle-spacing argument and exact rational control](research/rational-cycle-minimum.md#repeated-valuation-factors-and-their-two-sided-integer-spacing)

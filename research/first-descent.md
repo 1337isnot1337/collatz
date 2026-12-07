@@ -302,3 +302,35 @@ int main(int argc,char**argv) {
 ```
 
 </details>
+
+## Eleven-one starts with at least six low ones
+
+**Partial claim (Collatz dot 3).** Every positive start with exactly eleven binary ones and at least six in positions 0–11 strictly descends by 715 shortcut steps. The unique attaining start within this subclass has bits $0,1,3,4,8,9,10,35,359,365,516$. Even starts descend at step one. The argument does not cover weight eleven with five or fewer low ones.
+
+For each eligible odd low residue, use the same high-bit lifting rule as above. Starting at bit position 12, recursively generate every next bit before the measured descent time, stopping at weight eleven. Every completion pruned by this rule strictly descends by some measured nonterminal time. Thus this is a certificate across all bit lengths. No visit exceeded the hard cap of 12,000 literal shortcut steps (with only the certified 12-step skips). The 1,603,323 nonterminal and 28,816,692 terminal visits had respective maxima at most 563 and 715. Literal Python separately confirmed each reported attaining time; a complete literal Python pilot for the four cohorts with 8 through 11 low ones reproduced their counts and maxima.
+
+| Low ones | Nonterminal visits | Terminal visits | Maximum terminal time |
+| ---: | ---: | ---: | ---: |
+| 6 | 1,449,120 | 26,038,712 | 628 |
+| 7 | 145,028 | 2,656,446 | 715 |
+| 8 | 8,506 | 115,764 | 344 |
+| 9 | 614 | 5,508 | 251 |
+| 10 | 55 | 251 | 107 |
+| 11 | 0 | 11 | 58 |
+
+For replay, in the exact GMP source in the previous section replace only the final `main` by the function below. Compile as before and run the resulting executable for arguments 6 through 11. The [receipt](../results/weight-eleven-six-low-ones.json) records low weight, root count, nonterminal count, terminal count, zero-child count, maximum nonterminal time, maximum terminal time, terminal multiplicity at the maximum, and least attaining start in this order. Rows are split on whitespace; the start is stored as decimal text to avoid loss of precision.
+
+```cpp
+int main(int argc,char**argv) {
+    if(argc!=2)return 2;
+    const unsigned w=std::stoul(argv[1]);
+    if(w<4||w>11)return 2;
+    make_rules();
+    Totals a; unsigned roots=0;
+    for(unsigned r=3;r<N;r+=2)
+        if(__builtin_popcount(r)==w){++roots;dfs(Z(r),11-w,12,a);}
+    std::cout<<w<<" "<<roots<<" "<<a.parents<<" "<<a.terminal<<" "<<a.zero<<" "<<a.mp<<" "<<a.mt<<" "<<a.ties<<" "<<a.best<<"\n";
+}
+```
+
+At weight eleven the next omitted low-bit case has only thirteen low residues with exactly five ones whose representatives survive past clock 12; the same calculation left only two with four low ones. The next arithmetic question is whether all completions of those fifteen low residues strictly descend, or have a smaller visitor. Even closing that case would not settle arbitrary binary weight.

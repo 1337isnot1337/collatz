@@ -98,6 +98,8 @@ Every start with exactly ten ones and at least six ones in bits 0–11 descends 
 
 Every positive start greater than one with at most ten binary ones strictly descends within **818 shortcut steps**, with no bit-length cap. The weight-ten extremizer is unique and also gives the sharp ordinary and Syracuse clocks of 1,334 and 516. A least counterexample must have **at least eleven** ones. [Full weight-ten argument and replay](../research/first-descent.md#first-descent-for-starts-with-ten-ones-in-binary)
 
+At weight eleven, at least six ones in positions 0–11 imply descent by 715 shortcut steps. Fifteen low-bit classes remain at this weight. [Scope and replay](../research/first-descent.md#eleven-one-starts-with-at-least-six-low-ones)
+
 Guale and Vielma’s Question 5.4 has an affirmative converse: connectedness of the prime spectrum in their specified topology is equivalent to Collatz convergence. Question 5.5 follows from a general property of the functional topology. The connectedness itself is open. [Argument and earlier sources](../research/functional-topology.md)
 
 ## Results for open Left to Solve hypotheses
@@ -155,6 +157,8 @@ Janik’s proposed one-step squared-norm mixing bound fails on eight residues. I
 For the board’s stronger parity test, every start with at most nine ones admits a prefix with $27q\le17t$ within 707 shortcut steps. Here $q$ counts odd inputs and $t$ counts all shortcut departures. The extremizer differs from the strict-descent extremizer. [Thresholds, exact maxima and replay](../research/left-to-solve-hypotheses.md#the-two-parity-thresholds-in-the-wikipedia-growth-branch)
 
 ### Bounded-even visitors to a one-halving crest
+
+A slope-safe smaller-visitor search with a finite incoming clock cap needs only the shortest incoming word at each endpoint and odd count. Deleting loops preserves admissibility, including at periodic endpoints. [Proof and exact cache](../research/descent-or-merger.md#one-shortest-visitor-per-parity-grade-suffices)
 
 For an odd start whose first complete block rises and has exactly one final halving, every nonempty incoming path to that endpoint must pass through the crest immediately before its last step. A smaller visitor with at most four even departures either passes through the original start, gives an existing smaller-preimage witness, or requires the start to be congruent to 273 or 592 modulo 729. The two classes have explicit smaller paths meeting the start's first shortcut. Outside this budget, and at later endpoints, existence of a smaller visitor or strict descent is still unproved. [Proof, signed cutoff and exact replay](../research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest)
 
