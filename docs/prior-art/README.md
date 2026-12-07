@@ -175,3 +175,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Replaying native orbit windows](github-repositories.md#replaying-windows-from-the-same-actual-orbit) separates copied words from independent inverse-word selectors.
 
 [External word banks](github-repositories.md#external-word-banks-and-finite-state-visitor-languages) distinguishes finite visitor languages from finite descriptions of the map.
+
+[Contracting-block comparison](github-repositories.md#contracting-blocks-versus-swapping-adjacent-letters) separates disjoint grouping from reordering parity words.

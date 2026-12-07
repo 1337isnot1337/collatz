@@ -90,6 +90,8 @@ Even with external windows from any verified library with maximum transient $M$,
 
 For one mixed 927 lift, seed ceiling 447 is exactly the first external library that gives a three-window witness. Ceiling 256 needs four windows; the opposite-phase reference still has none in four at ceiling 1024. [Exact external-bank thresholds](../research/bounded-merger-obstruction.md#a-sharp-external-bank-threshold-on-the-mixed-927-lift)
 
+Removing any set of disjoint contractive parity blocks still leaves a growing required number of odd steps on the protected 27 lifts. Adjacent opposite-parity pairing gives exact minima six and twelve on two 927 families. [Uncancelled odd bounds](../research/bounded-merger-obstruction.md#uncancelled-odd-steps-after-contracting-blocks)
+
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
 
 On the explicit 27 lifts with a real visitor at clock one and first descent at 59, the minimum number of incoming odd runs before descent tends to infinity. A fixed-root $S$-unit argument gives this for each fixed cap, with ineffective onset. The same phenomenon holds on a second explicit family with first descent at the optimal odd-start clock two. On that last family the least start admitting one run is doubly exponential in the protected ternary depth. The concrete 927 mixed witness requires exactly seven odd runs. [Full-window run obstruction](../research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor)

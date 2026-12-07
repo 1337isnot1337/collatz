@@ -1009,3 +1009,36 @@ python3 scripts/merger_927_external_bank.py 1024 4 1 | cmp - results/merger-927-
 ```
 
 The arguments are the inclusive library seed ceiling, the allowed number of windows, and the reference index (mixed or opposite-phase). Monotonicity of the libraries and the two adjacent ceilings 446 and 447 certify the minimum seed ceiling; no claim about an untested smaller or larger library is needed. The pointwise task left open is choosing a library or nonperiodic word generator from the particular unresolved start, with guaranteed success rather than empirically useful coverage.
+
+### Uncancelled odd steps after contracting blocks
+
+The external-bank limitation can be stated for a visitor's **actual parity word**, independently of where its pieces were found. Let $T$ be the positive shortcut map. Fix a finite collection of nonempty affine parity words $W(x)=a_W x+c_W$ with $a_W<1$ and choose a fixed floor $H\ge2$ so that every $W(H)\le H$. Such a floor exists for any finite contractive collection. Factor an incoming word into some of these blocks (disjoint occurrences) and leftover single letters. Let $J$ count odd letters outside the blocks, and put
+$$
+ \Lambda=\sum_{\text{chosen blocks }W}\log(1/a_W),\qquad
+ \kappa=\max_W\frac{\#O(W)}{\log(1/a_W)}.
+$$
+Take $\kappa=0$ for an empty collection. If a smaller visitor into the pre-descent window of $N=27+2^{59}3^B u$, $u\ge1$, is so factored, it must satisfy
+$$
+ J>\frac{B-\kappa\log 2}{1+\kappa\log(3/2)}
+$$
+for all sufficiently large $B$ (depending on the fixed floor and dictionary). The lower bound applies to **every** such factorization; it does not restrict the number of blocks.
+
+Indeed on $U(x)=\max(x-H,0)$ each chosen block has $U(W(x))\le a_W U(x)$, and a single even step does not increase $U$. A single odd step has $U(T(x))\le(3/2)U(x)+(H+1)/2$. Therefore the terminal shifted height from a source $m<N$ is at most
+$$
+ (3/2)^J e^{-\Lambda}U(m)+(H+1)((3/2)^J-1).
+$$
+If the additive term is at least $(N-H)/2$, the asserted bound follows for all sufficiently large $B$ from $N\ge2^{59}3^B$. Otherwise reaching height at least $N$ forces $(3/2)^J e^{-\Lambda}>1/2$, or $\Lambda<J\log(3/2)+\log2$. The total incoming odd count satisfies $q\le J+\kappa\Lambda$. But $q>B$ by the 27 reference shadow at every original clock before descent. These inequalities give the claim. In particular unlimited reuse of a fixed list of contractive blocks cannot replace a growing budget of genuine expanding steps outside those blocks.
+
+**Adjacent opposite parities.** The two blocks `OE` and `EO` contract with slope $3/4$ and fix or lower the common floor $H=2$. Pair any disjoint adjacent unlike letters of the actual incoming word, with no restriction that a pair came from the $1,2$ cycle. Every such pairing leaves more than $B\log_2(4/3)-1$ unpaired odd letters on the 27 lifts. This gives the same growth obstruction as the library bound but now applies directly to any witness and its best possible adjacent pairing. The grouping is different from exchanging two neighboring letters, which generally changes the affine offset and may destroy legality.
+
+For a concrete smaller-start search with threshold $N$ and proposed cap $J_0$, suppose $3((3/2)^{J_0}-1)<(N-2)/2$. The even letters outside pairs contract $U$ by at least a factor of two, while pairs have factor $3/4$. Thus if the word has $e$ evens, its multiplicative factor in the upper bound is at most $(3/2)^{J_0}(3/4)^e$. A visitor needs this to exceed $1/2$. Taking the largest $e$ passing the exact integer inequality
+$$ 2\cdot3^{J_0+e}>2^{J_0}4^e $$
+therefore supplies a complete even cap $E$, and $q\le J_0+E$ supplies a complete odd cap. A greedy left-to-right pairing maximizes the number of disjoint unlike pairs: if the first eligible edge is not taken, replacing a competing next edge by it never loses a pair. Induction reduces to the remaining suffix. The same count is obtained by reading in reverse. The inverse census keeps one pending letter and the committed unpaired odd count accordingly. It does **not** discard paths that retrace the true predecessor: deleting a common suffix can break a pair and increase this particular cost.
+
+**Exact applications.** The minimum unpaired odd count is **six** for $1289946015$ (first achievable at clock 48), and **twelve** for $180500631575004063$ (first achievable at clock ten). The whole-window exclusions at caps five and eleven use 17,406 and 1,080,688 inverse states, respectively. The published positive words achieve the corresponding upper bounds. At caps six and twelve the derived odd caps are 16 and 31. Thus these exact minima and first meeting clocks under their respective caps transfer to $1289946015+2^{54}3^{16}t$ and $180500631575004063+2^{111}3^{31}t$, $t\ge0$. The reference words preserve legality under those strides. If a legal reference word had a strictly contracting relative slope without a smaller physical source, its source would have to lie at most at the floor of the site divided by the original slope. The exact pools here are the source plus the next three, and the source plus the next two, respectively. The replay follows those seven fixed integers to 1 and finds no such strict-slope visits. Therefore all reference exclusions lift. At the opposite-phase reference and its $3^{131}$ shadow the already verified 24-even exclusion also rules out any visitor with at most sixteen unpaired odd letters, since the corresponding derived even cap is 24.
+
+```sh
+python3 scripts/merger_927_unmatched_odds.py | cmp - results/merger-927-unmatched-odds.json
+```
+
+The computation uses only the two specified references, their actual first descent windows, the derived exact clock-component limits, and the finite larger-source pools. The quantitative lower bound is not a sufficient condition: a word with enough unpaired odds may still be illegal on the actual ternary digits or miss the smaller height threshold. Those are the pointwise gaps.
