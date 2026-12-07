@@ -162,6 +162,8 @@ A cube-root cut recovers the missed 19-adic factor in one family. Another family
 
 For coprime clocks, a polynomial norm bounds numerator cancellation without cutting the word. It excludes dense families whose discrepancy ranks lift in one or a few intervals, but not arbitrary words. [Norm bound, exact replay and gap](../research/rational-cycle-minimum.md#a-norm-bound-from-intervals-of-lifted-discrepancy-ranks)
 
+When the norm exceeds D, a two-level lifted interval still gives a signed-clock gcd bound that is often much smaller than D. [Exact reduction and replay](../research/rational-cycle-minimum.md#a-signed-clock-gcd-that-survives-norm-excess)
+
 Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
 
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)

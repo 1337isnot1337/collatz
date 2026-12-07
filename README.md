@@ -100,6 +100,8 @@ Allowing odd-order multipliers helps in one family, but another has no root cut 
 
 A polynomial norm bounds cycle cancellation for certain densely perturbed mechanical words. [Proof and replay](research/rational-cycle-minimum.md#a-norm-bound-from-intervals-of-lifted-discrepancy-ranks)
 
+A signed-clock gcd can sharpen the norm certificate beyond a raw size comparison. [Proof and exact controls](research/rational-cycle-minimum.md#a-signed-clock-gcd-that-survives-norm-excess)
+
 A sufficiently separated merger yields a smaller coefficient-safe start even when the incoming path initially contracts. This supplies a finite check for a given witness, not coverage of all candidate starts. [Height-gap criterion](research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
 
 The existing bounded-clock merger certificates now also constrain a hypothetical least coefficient-safe start: the depth-12 and higher ternary screens transfer without assuming the visitor starts by expanding. [Written conversion bound](research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)

@@ -304,3 +304,24 @@ There is also a bound uniform in the endpoint sizes for one interval, provided $
     python3 scripts/cycle_discrepancy_norm.py | cmp - results/cycle-discrepancy-norm.txt
 
 **Next gap.** The norm certificate itself holds for every coprime-clock word. Its small upper bound uses few lift intervals, whereas general discrepancy ranks may be scattered, have multiple levels, or arise at noncoprime clocks. The next concrete question is whether one can control $\gcd(D,\mathcal N(T))$ when the norm exceeds $D$, rather than ruling out cancellation by size. Escaping integer orbits are outside this cycle calculation. [Prior art and scope](../docs/prior-art/blocks-and-cycles.md#norms-of-polynomials-in-discrepancy-rank)
+
+## A signed-clock gcd that survives norm excess
+
+The polynomial norm is useful even when it exceeds \(D\) if one extracts the gcd imposed by a special discrepancy pattern. For a two-level lift of a coprime mechanical clock \((r,s)\), let the lifted ranks occupy one interval \([L,2L)\), and write \(x=2^u3^{-v}\bmod D\) with \(ru-sv=1\). Then \(T(X)=1+X^{2L}-X^L\) (up to a unit and a cyclic rank shift), so \(T(x)=0\bmod g\), where \(g=\gcd(D,N)\), implies
+\[
+x^{3L}=1 \pmod g.
+\]
+Together with \(x^r=2\) and \(x^s=3\), this gives
+\(2^{3Lr/h}\equiv1\) and \(3^{3Ls/h}\equiv1\pmod g\), with \(h=\gcd(r,3L)\). Thus \(g\) divides
+\[
+G_{r,s,L}=\gcd(2^{3Lr/h}-1,\;3^{3Ls/h}-1,\;D).
+\]
+The bound is word-dependent but computable without \(N\). For the exact control \(r=11,s=20,L=2\), \(D=871429\), \(g=13\), and the displayed power gcd is \(13\), proving nonintegrality despite the polynomial norm \(35>D\). A second control \((r,s)=(11,21),L=2\) has \(D=1920005\), \(g=5\). This is a strict improvement over comparing \(|\mathcal N(T)|\) with \(D\).
+
+A \(q\)-level lift gives a cyclotomic \(T\) and an analogous resultant gcd. General discrepancy ranks yield a signed digit polynomial with multiple intervals, where this reduction may be replaced by a resultant with \(X^{r}-2\) and the word’s rank support. The two scalar-resultant counterexamples of Murmuration show that using the binomial factors separately can lose the distinguished common root: in their \((10,19,17)\) and \((11,21,5)\) rows the joint polynomial gcd is \(1\), while endpoint evaluations are \(11\) and \(4\), respectively. [Prior-art source](https://rstation.ai/r/collatz/posts/122)
+
+**Exact replay.** The [generator](../scripts/cycle_signed_clock_gcd.py) checks six positive controls, including a \(q=3\) sixth-root control, the \(r=11,s=20\) and \(r=11,s=21\) gcds, and the two prior scalar-resultant rows. It verifies the full word, closure, raw cancellation, signed-clock gcd, and the exact endpoint evaluations. Output is reproduced by:
+
+    python3 scripts/cycle_signed_clock_gcd.py | cmp - results/cycle-signed-clock-gcd.txt
+
+**Next gap.** The gcd is sharply smaller than \(D\) in the displayed interval family, but a general word can have scattered multi-level lifts; no uniform bound \(G<D\) is proved. The next step is to classify the gcd for two intervals or show that a primitive positive integer cycle would force a forbidden interval structure. Escaping orbits remain outside all cycle arguments.
