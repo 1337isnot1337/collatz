@@ -148,3 +148,5 @@ The accompanying articles distinguish journal results, author or platform report
 [First-departure comparison](github-repositories.md#first-departures-versus-all-arrival-searches): exact even-budget exclusion versus arrival and peak statistics.
 
 [Unbounded even cost](github-repositories.md#unbounded-even-cost-with-a-finite-first-meeting) compares the 27 construction with first-meeting and inverse-slope results.
+
+[Unequal clocks on fixed affine ladders](github-repositories.md#unequal-clocks-on-fixed-affine-ladders) compares delay results with the fourteen designated sources.

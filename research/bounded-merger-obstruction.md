@@ -654,3 +654,40 @@ python3 scripts/collatz_27_uniform_inverse_blocks.py | cmp - results/collatz-27-
 ```
 
 This replay scans the full unit residue tables through $3^9$ and reconstructs four explicit positive witnesses. The next issue is pointwise: fitting the final $2q$ odd inverses uses freely chosen new ternary digits. For a given positive start those digits are already fixed, so this construction cannot substitute for a selector based on its actual later orbit.
+
+### Unequal-clock delay for all fourteen ladder sources
+
+Use the positive shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. A merger with a positive $m<n$ transfers convergence in a strong induction. The earlier fourteen-arm ladder obstruction concerned equal restart clocks with the specified odd-count difference. The following result protects the same one-halving branch against unequal clocks too, for a starting-value-dependent and unbounded incoming window. It concerns the designated ladder sources only.
+
+Take the previously used opposite-phase reference $n_*=10573308525478815$. It first descends at clock 165, to $9437829151263479$. Fix $D\ge418$ and $t\ge0$ and put
+$$N=n_*+2^D3^6t,\qquad M_k=(T^{12}(N)+1)/2^{2k-1}-1,\qquad 1\le k\le14.$$
+All starts still have exact odd tail $H=28$, one halving at the crest, and first descent at clock 165. Indeed the binary increment preserves the first 165 original parities, the tail and its exit, and the reference coefficient is at least one for each $a<165$ and below one at 165. Each $M_k$ is a positive smaller source, and if $m_k=M_k$ at $t=0$ and $\Delta=N-n_*$,
+$$M_k=m_k+\gamma_k\Delta,\qquad
+\gamma_k=3^8/2^{\nu_k},\qquad \nu_k=11+2k.$$
+Consequently the incoming path from $M_k$ shares with $m_k$ every parity bit through the first $D-\nu_k$ departures. This is a lifted *word*, not an assumption that the lifted source itself reaches 1 in the corresponding time.
+
+**No early affine crossing.** Write $x_a=T^a(n_*)$, $y_b=T^b(m_k)$, and let $f_a,g_b$ be the homogeneous coefficients of their respective words. The lifted heights agree at a comparison $(a,b)$ in the shared prefix exactly when $(f_a-\gamma_k g_b)\Delta=y_b-x_a$. The finite replay traces each $m_k$ through its first visit to 1 (the latest arrival is at clock 403), and compares every earlier incoming site with all 165 original sites. None of the reference heights coincide. If the slopes are equal, this suffices. If the slopes are unequal, the replay checks the unique rational crossing parameter and finds no positive integer $\Delta$ on any of the fourteen arms. The required parity precision to preserve each path through its first reference 1 is $\max_k(\nu_k+b_k)=418$, where $b_k$ is the first visit to 1 for $m_k$.
+
+For any remaining shared-prefix clock $b_k\le b\le D-\nu_k$, the reference is alternating between 1 and 2. Since $g_{b_k}m_k\le1$ by the nonnegative forward intercept, one has $\gamma_k g_b\le 3\gamma_k/(2m_k)<1$ on this interval. The reference height is at most 2, so the lifted height is strictly below $N$. This proves there is no ladder merger into the original pre-descent window at any incoming clock $b\le D-\nu_k$. At the reference $t=0$ there is no such merger at **any** incoming clock, because the remaining states stay in the cycle below the original.
+
+**There is a further climb after the bits run out.** For $t\ge1$ set $L_k=D-\nu_k$ and $j=\lfloor(L_k-b_k)/2\rfloor$. Each reference lap in the alternating tail multiplies the coefficient by $3/4$. Hence
+$$
+T^{L_k}(M_k)+1
+ \le 3+\frac{3\gamma_k}{2m_k}(3/4)^j\Delta
+ <4N(3/4)^j .
+$$
+For the last inequality, $(3/4)^j\Delta\ge(3/4)^{D/2}2^D\ge1$ and $3\gamma_k/(2m_k)<1$. Every later step can increase shifted height by at most $3/2$. To meet any original pre-descent state, which has height at least $N$, at some $b=L_k+r$ therefore requires $(3/2)^r>(4/3)^j/4$. In particular every such incoming clock on every arm satisfies
+$$
+ b>D-39+\left\lfloor\frac{D-418}{2}\right\rfloor\log_{3/2}(4/3)-\log_{3/2}4 .
+$$
+On the sequence $t=1$ this is $(\log 3)/(2\log(3/2))\,\log_2 N-O(1)$, about $1.355\log_2 N$. The exclusion does not depend on synchronization or on an incoming even budget.
+
+The end of the known prefix is an exact pointwise reduction. If $q_k$ is the number of reference odds by $L_k$, and $r_k\in\{1,2\}$ is its cycle phase there, then
+$$T^{L_k}(M_k)=r_k+3^{14+q_k}t.$$
+For odd $t$ the very next parity is opposite to the reference. Covering those real incoming continuations would require controlling orbits of the displayed positive integers with their actual value of $t$. This calculation neither controls those later rises nor excludes mergers from other types of smaller sources; it shows why merely allowing different clocks on the ladder is not a short pointwise substitute.
+
+```sh
+python3 scripts/merger_927_asynchronous_ladder.py | cmp - results/merger-927-asynchronous-ladder.json
+```
+
+The replay stops the original at its first descent and each reference source at 1 (rejecting a trajectory not resolved by clock 2000). It uses exact rational comparisons over the finite prefix rectangle; the rest of the growing time window is a consequence of the explicit cycle coefficients. The affine crossing comparison follows the method of rStation [paper 204 v1, Proposition 1](https://rstation.ai/problems/collatz/papers/204/v1); there the illustrative construction concerns one designated pair and fixed finite clocks, whereas here the fixed original pre-descent window, fourteen competing sources and the extra post-prefix climb are used.

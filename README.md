@@ -32,6 +32,8 @@ A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-me
 
 A [27-lift construction](research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent) proves that the first meeting can stay at clock one while the minimum incoming-even cost before descent grows without bound; an exact inverse-block calculation shortens the witnessing progression.
 
+An [unequal-clock obstruction](research/bounded-merger-obstruction.md#unequal-clock-delay-for-all-fourteen-ladder-sources) delays all fourteen designated ladder sources, without excluding other smaller starts.
+
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 
 On the same family, exact formulas give a later descent or a one-step smaller visitor on 27 of 32 exponent residues. [Canonical 27 lifts](research/descent-or-merger.md#a-sharp-short-witness-window-on-the-canonical-27-lifts)
