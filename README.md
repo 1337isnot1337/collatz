@@ -198,6 +198,8 @@ Even with arbitrary earlier runs, one shared terminal opening occurs at only $H^
 
 Successive shared-opening groups leave an uncovered gap measured from the end of each span. This gives an all-earlier-runs covering bound through the stated terminal-opening cutoff, without charging the span twice. [Span-paid covering](research/descent-or-merger.md#the-uncovered-gap-after-a-shared-opening-does-not-shrink-with-its-span)
 
+At a shared target grade, a synchronized earlier run can replace a late terminal run using fewer evens. This gives one cover for early openings and a specified late class with a long earlier run. [Common-target replacement](research/descent-or-merger.md#a-late-terminal-run-can-be-replaced-when-its-earlier-opening-synchronizes)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
