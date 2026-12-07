@@ -20,6 +20,8 @@ Actual forward height records satisfy a different pointwise restriction: long co
 
 Every allowed ternary limit occurs for varying-start records, even with independently prescribed binary future parities. The missing ingredient is consistency along one fixed start. [Realization and boundary](research/first-descent.md#odd-clock-windows-and-realization-of-the-allowed-record-limits)
 
+Bounded gaps between records would force a nonintegral ternary limit on an escaping orbit. This follows from the exact transitions between negative cycle phases. [Coherence of consecutive records](research/first-descent.md#bounded-record-gaps-would-force-a-nonintegral-ternary-limit)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

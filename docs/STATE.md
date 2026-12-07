@@ -34,6 +34,8 @@ Every sufficiently high forward height record on an individual unbounded orbit h
 
 Counting the record window in odd steps extends the shell bound to starts up to $Y^{\log_3 2}/2$. Every point of the compact set is realized as a ternary limit of varying-start positive records, even with arbitrary logarithmically many future parities prescribed. A fixed-start argument needs more than these local data. [Odd windows and joint realization](../research/first-descent.md#odd-clock-windows-and-realization-of-the-allowed-record-limits)
 
+An unbounded orbit with bounded gaps between successive height records must have a nonintegral ternary record limit. Otherwise coherence of consecutive record words traps them on a negative cycle and signed parity uniqueness contradicts positivity. [Fixed-orbit obstruction](../research/first-descent.md#bounded-record-gaps-would-force-a-nonintegral-ternary-limit)
+
 For genuine successive tail minima of an escaping orbit, a two-log bound and disjoint block budgets give a power saving in the count of excursions confined below a fixed multiple of their starting height. Mismatch bands pay a stronger cost from the correction alone. Close endpoints do not imply such confinement for a finite segment, even with a logarithmically long rising continuation after the return. [Clock bounds and excursion control](../research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 ## A smaller-start merger as an induction witness
