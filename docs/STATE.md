@@ -1,5 +1,7 @@
 # Research state
 
+A bounded-switch inverse bridge of length linear in $h$ cannot start and end with ternary reserve at least $h$ unless it spends all but $o(h)$ of that reserve in its initial odd run (or has no even inverse). The proof replays a legal negative shadow from shifted zero. [Reserve renewal](../research/descent-or-merger.md#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count)
+
 Unused legal odd inverses at separated cuts contribute their full ternary precision to the signed restart bound, even on words with many switches. A pure even bridge renewing reserve $h$ needs a length divisible by $2\cdot3^{h-1}$. [Ternary reserves](../research/descent-or-merger.md#unused-legal-odd-inverses-also-count-at-separated-cuts)
 
 Any positive $N$-step segment with boundedly many odd runs has $\log_2(x+1)\ge N-o(N)$, even without a no-descent hypothesis. For high distinct-state segments with many runs, the grouped binary product still charges selected macroscopic pure runs, minus the intervening prefix draw-ups. [Bounded-run duration](../research/first-descent.md#a-bounded-number-of-odd-runs-has-a-sharp-logarithmic-duration) · [Macroscopic pure runs](../research/first-descent.md#macroscopic-pure-runs-still-cost-duration-when-other-runs-are-numerous)

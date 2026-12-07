@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Reserve renewal](research/descent-or-merger.md#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count): bounded-switch bridges cannot renew deep ternary precision without first spending it.
+
 [Ternary reserves](research/descent-or-merger.md#unused-legal-odd-inverses-also-count-at-separated-cuts): odd inverses that could have been taken at separated cuts also constrain the signed merger budget.
 
 [Bounded-run duration](research/first-descent.md#a-bounded-number-of-odd-runs-has-a-sharp-logarithmic-duration): finitely many odd runs force the full logarithmic height rate, and [macroscopic runs](research/first-descent.md#macroscopic-pure-runs-still-cost-duration-when-other-runs-are-numerous) can constrain segments with many switches.
