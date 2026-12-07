@@ -545,6 +545,33 @@ Conversely, for any $a>0$ satisfying the congruence, $n=1+4^k(4a-2)/3^k$ is an i
 **First uncovered case.** At an even reduced index $n=2t$, the first step gives $(3t+2,t)$ and the right count falls three behind. The next step is on the same parity on both arms and gives $(3u+c,u)$ with $c=1$ if $t$ is even and $c=2$ otherwise. Three more steps could recover balance only if all three are odd on the right and even on the left; that would require $u\equiv-1\bmod8$ and $3u+c\equiv0\bmod8$, which is impossible for $c=1,2$. There is thus no recovery through the first five steps after this even reduced index, and the new unresolved local state is the rank-three deficit at $(3u+c,u)$. This classification in particular captures all recoveries through total clock 12 for the specified single odd extension of the specified merger. It gives no bound on branches that pass the even-index gate, or on other kinds of extensions. No computational claim is used; the case split and congruence prove the dictionary.
 
 
+### A first balance barrier beyond the even adjacency gate
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd inputs. A paired return must land at $(a,9a-1)$ with equal accumulated odd counts. At the even-index gate of the preceding section, after two further steps the pair has the form $(L,R)=(3u+c,u)$ for $c=1$ or $2$ and a left odd-count lead of three. The argument below applies to **every** such positive state, with this prescribed initial count lead, whether or not an inverse word realizes it.
+
+**Barrier until the first catch-up.** At each step put $k=\text{left count}-\text{right count}-2$ and $D=(L+1)-3^k(R+1)$. At the gate $k=1$ and $D=c-2\le0$. If the outgoing parities of $L,R$ are $\ell,r$, respectively, then
+$$k'=k+\ell-r,\qquad
+D'=\bigl(3^\ell D+(1-\ell)-3^{k'}(1-r)\bigr)/2.$$
+This follows since in the $n+1$ coordinate a branch is $n+1\mapsto (3^\ell(n+1)+1-\ell)/2$. Before the first $k=-2$, the following are invariant: $D\le0$ if $k\ge0$, and $E=3D\le1$ if $k=-1$.
+
+For $k\ge0$ both-odd, both-even, and left-only odd transitions preserve $D\le0$ directly. On a right-only odd transition $D$ is an odd integer (the two $n+1$ coordinates have opposite parity), so $D\le-1$ and $D'=(D+1)/2\le0$, including if $k'=-1$. For $k=-1$, if the two parities agree, $E=3(L+1)-(R+1)$ is even, hence $E\le0$. Both odd take $E$ to $3E/2\le0$; both even take it to $(E+2)/2\le1$. A left-only odd step gives $k'=0$, $D'=(E-1)/2\le0$. This completes the induction up to the first $k=-2$ (if it exists). That first catch-up comes from $k=-1$ with a right-only odd step, and $E_{-2}:=9D'=(3E+9)/2\le6. Equivalently the right state at first catch-up satisfies
+$$R\ge9L+2.$$
+The paired section would require $E_{-2}=9$, i.e. $R=9L-1$. Therefore equalizing the counts for the first time can never itself finish this recovery.
+
+**Exact route to recovery on the very next step.** Holding $k=-2$, a both-even step takes $E_{-2}$ to $(E_{-2}+8)/2\le7$. A both-odd step takes it to $3E_{-2}/2$. So recovery one step after first catch-up is possible exactly if at catch-up $E_{-2}=6$ and the left state is odd. The final approach must have come from $k=-1,E=1$, and the last transition into $E=1$ there could only be both-even from $E=0$. In coordinates this gives the forced three-step chain, with $v\ge0$,
+$$
+(8v+4,24v+14)\ \longrightarrow\
+(4v+2,12v+7)\ \longrightarrow\
+(2v+1,18v+11)\ \longrightarrow\
+(3v+2,27v+17).
+$$
+The first two states have $k=-1$; the third is the first $k=-2$ in this route. Conversely if the first of these states is reached before ever visiting $k=-2$, the displayed parities give the recovery. In particular its paired root is $2\bmod3$.
+
+The sharp first-catch-up boundary is attained in the original family. Take $x=63462=102+128\cdot495$ and $R_0=9x-1$. Through clock 18 the explicit parity words are $011001011010000001$ and $100000100000111011$. At clock eight the states are $(20081,20080)$, so this is the even-index case; the clock-15 states are $(1412,4238)$ with counts $(6,5)$. Clocks 16, 17, 18 then follow the displayed chain with $v=176$: the first catch-up after the gate is at 17, and clock 18 reaches $(530,4769)$ with counts $(7,7)$. The parity words check that no earlier clock after the gate catches up; clock two was the earlier unequal-endpoint equal-count clock. In particular one cannot strengthen the barrier to $R>9L+2$, nor rule out the even-index case entirely.
+
+The next step is to bound fixed-root weight of later returns, which can stay at equal count for longer or visit other slopes before recovering. The barrier does not bound how long reaching first catch-up takes, or the count of words realizing the exact three-step approach.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

@@ -158,6 +158,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Odd adjacency recovery dictionary](inverse-orbits-and-sufficient-sets.md#odd-adjacency-after-a-recovered-merger-window) separates a summable family from the new even-index gate.
 
+[First count catch-up barrier](inverse-orbits-and-sufficient-sets.md#an-exact-signed-barrier-at-the-first-count-catch-up) uses a deterministic signed coordinate rather than a coalescence probability.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
