@@ -612,6 +612,40 @@ python3 scripts/two_block_cycle_bound.py | cmp - results/two-block-cycle-bound.t
 
 A fixed-root nonperiodic survivor is not excluded. The exact new obstruction it must clear is summability of reciprocal prefix multipliers together with **every** modular branch condition. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#cycle-and-summability-bounds-for-the-two-block-map)
 
+### A fixed-root repetition barrier and a sparse-source counting bound
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut $T(n)=n/2$ on evens and $T(n)=(3n+1)/2$ on odds. In the two-block inverse model, $u=27w+20$ is the left node at a return and $y=4w+3$. The partial map on $w\ge0$ and its legal residue classes are as above. Its two rules in $y$ are $y'=(8/9)y-1/9$ and $y'=(32/27)y-1/9$. Write $\beta=32/27$. The open fixed-root question is whether a positive integer admits a **nonperiodic** infinite orbit of this partial map. The following constraints do not require an assumption about which basin either original anchor lies in.
+
+**Repeated words require ternary precision at the actual root.** A block word of length $L$ with $s$ five-step symbols has total shortcut time $H=3L+2s$ and odd count $Q=2L+s$. Its rule on $y$ is $F(y)=(2^H y-C)/3^Q$ for an integer $C>0$. Its fixed point is $C/(2^H-3^Q)$. If this same word is followed $m$ times from a value $y_i$ on a nonperiodic orbit, then
+$$
+3^{mQ}\ \mid\ (2^H-3^Q)y_i-C.
+$$
+Indeed, after subtracting the rational fixed point, $F^m$ multiplies the difference by $2^{Hm}/3^{Qm}$, and $2^H-3^Q$ is prime to three. The integer on the right cannot be zero: an exact return to $y_i$ under the legal word would make the deterministic orbit periodic from that point. The negative offsets in the $L$ affine rules give
+$$
+0<C/3^Q\le \tfrac19\sum_{k=0}^{L-1}\beta^k < (3/5)\beta^L.
+$$
+It follows from $\max(2^H,3^Q)\le3^Q\beta^L$ that
+$$
+(m-1)Q\log3\le L\log\beta+\log(y_i+3/5).
+$$
+This excludes arbitrarily long square prefixes at a single root; it does not exclude long repetitions with varying starting integers, which the previous exact congruence examples already realize.
+
+There is also a constraint on **separated** repeats. If the same length-$L$ word starts at two depths $i<j$, its affine offset cancels, so $3^Q\mid y_j-y_i$. The two values are distinct on a nonperiodic infinite orbit of this deterministic map, and hence $|y_j-y_i|\ge3^{2L}$. Since $0<y_t\le y_0\beta^t$, for any real $c<2\log3/\log\beta$ all length-$L$ words starting at $0,\ldots,\lfloor cL\rfloor$ are distinct for sufficiently large $L$. The factor complexity (the number of distinct length-$L$ words anywhere in the itinerary) is at least $\lfloor cL\rfloor+1$. If a survivor's five-step frequency tends to the critical $\theta=\log(9/8)/\log(4/3)$, then the prefix multiplier formula instead gives $\log y_t=o(t)$. For every fixed $c>0$ the same comparison then applies, so the factor complexity divided by $L$ tends to infinity at critical frequency. This does not rule out a high-complexity itinerary.
+
+**A pointwise record-height lower bound from variable-length cylinders.** Let $\rho>1$ be the real root of $\rho^3=\rho+1$ and $\delta=\log_3\rho$. For each integer $b\ge1$, stop a symbolic word the first time its total odd count is at least $b$, counting two or three per letter. The number $M_b$ of such stopping words satisfies $M_b=M_{b-2}+M_{b-3}$ with $M_j=1$ for $j\le0$. Induction gives $M_b\le\rho^{b+2}$: the only nonpositive indices reached are $-2,-1,0$, and $\rho^{-2}+\rho^{-3}=1$ gives the recurrence inequality. Each stopping word has total odd count $Q\ge b$ and is realized in one source class modulo $3^{Q+1}$, by the previous fixed-word lifting proof.
+
+Take a real $X\ge3$ and choose $b=\lfloor\log_3 X\rfloor$. Each such class has at most one positive left root $u\le X$, since $3^{b+1}>X$. Thus the set of left roots up to $X$ that could support infinite two-block histories has cardinality at most $\rho^2 X^\delta$. This counts possible integer roots, unlike a bound in limiting density alone. Every boundary of a nonperiodic infinite integer orbit supplies a distinct such root. For $U_n=\max_{0\le i<n}u_i$ this forces
+$$
+U_n\ge (n/\rho^2)^{1/\delta}
+     =(n/\rho^2)^{\log 3/\log\rho}.
+$$
+The exponent is about $3.91$. This is a lower bound on record height, not on every $u_n$. Since $u_j<(27y_0/4)(4/3)^{k_j-\theta j}$, it also gives
+$
+\max_{0\le j<n}(k_j-\theta j)
+ \ \ge\ \frac{\log n}{\delta\log(4/3)}-O_{y_0}(1).
+$
+This is stronger than summability alone: the symbolic count $k_j=\lfloor\theta j+2\log j/\log(4/3)\rfloor$ for sufficiently large $j$ has legal binary count increments and summable reciprocal multipliers, but cannot meet this record bound since $1/\delta>2$. The bound still does not contradict the available exponential upper bound. Neither it nor the repetition constraint establishes an infinite integer survivor or rules out the remaining fast or high-complexity possibilities. A next step is to impose these prefix requirements on the same nested residue classes rather than bounding each separately. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

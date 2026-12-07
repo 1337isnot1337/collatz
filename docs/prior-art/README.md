@@ -120,6 +120,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Integer sign barriers](inverse-orbits-and-sufficient-sets.md#integer-sign-barriers-and-forward-crossing-comparisons): unequal-rank inverse crossings versus forward finite merger and shell results.
 - [Small integer-gap returns](inverse-orbits-and-sufficient-sets.md#bounded-integer-gap-returns-and-fixed-word-cells): fixed-word cell lifting versus a pointwise infinite integer orbit.
 - [Two-block survival](inverse-orbits-and-sufficient-sets.md#cycle-and-summability-bounds-for-the-two-block-map): fixed-root summability and a specialized Farey cycle bound.
+- [Fixed-root repetition and cylinder counting](inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts): pointwise growth and factor complexity versus forward dictionary bounds.
 
 ## Search scope and replays
 

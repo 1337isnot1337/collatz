@@ -200,6 +200,8 @@ Two small-gap return words can keep the normalized gap shrinking for arbitrarily
 
 A fixed integer surviving both block rules forever must meet a summability condition; any cycle would need at least 29,906,536,378 blocks using the published verification bound. [Two-block survival and cutoff](research/left-to-solve-hypotheses.md#a-summable-survival-condition-and-a-cycle-cutoff-for-the-two-block-system)
 
+For a nonperiodic survivor, the record must grow at least on the order of $n^{3.90}$, and repeated factors force ternary precision at its actual starting value. [Fixed-root restrictions](research/left-to-solve-hypotheses.md#a-fixed-root-repetition-barrier-and-a-sparse-source-counting-bound)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)
