@@ -210,6 +210,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [A compatible artificial labeling with small odd defects](inverse-orbits-and-sufficient-sets.md#a-compatible-artificial-labeling-with-small-odd-defects) records the obstruction to replacing exact odd invariance by a nonsummable error estimate.
 
+[Pointwise boundary matching under logarithmic rotation](inverse-orbits-and-sufficient-sets.md#pointwise-boundary-matching-under-logarithmic-rotation) records the stronger exact transport and the unresolved boundary clusters.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

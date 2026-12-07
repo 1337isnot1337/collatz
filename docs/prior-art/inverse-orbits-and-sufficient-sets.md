@@ -306,3 +306,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### A compatible artificial labeling with small odd defects
 
 [Leen’s adjacent-pair theorem](https://doi.org/10.5281/zenodo.23268751) concerns real shortcut orbit mergers. [Lagarias–Soundararajan, equation (5.11)](https://arxiv.org/pdf/math/0509175) supplies the Diophantine bound used to keep the synthetic stripe frequencies polynomial. The construction preserves even inheritance exactly and has quantitative rotation and odd defects; it is not invariant under the true odd shortcut and says nothing about the existence of a Collatz exception. [Construction and scope](../../research/left-to-solve-hypotheses.md#a-cross-shell-countermodel-with-nearly-summable-odd-rule-errors).
+
+### Pointwise boundary matching under logarithmic rotation
+
+The [pinned Left to Solve H3 reduction](https://github.com/lefttosolve2/open-math-agents/blob/bbac2d305061f7a2e753c5f9e9f2579fe2e65817/proofs/CollatzConjecture.collatz_conjecture.R3.H1.R3.H3.lean) gives the dyadic boundary recurrence; [Lagarias–Soundararajan, (5.11)](https://arxiv.org/pdf/math/0509175) give the Diophantine input via Rhin. The matching here is a pointwise support statement away from mixed cells, not a balanced merger or a numerical census. [Written argument](../../research/left-to-solve-hypotheses.md#exact-rotation-matching-for-isolated-boundaries-away-from-mixed-cells).
