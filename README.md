@@ -200,6 +200,8 @@ Successive shared-opening groups leave an uncovered gap measured from the end of
 
 At a shared target grade, a synchronized earlier run can replace a late terminal run using fewer evens. This gives one cover for early openings and a specified late class with a long earlier run. [Common-target replacement](research/descent-or-merger.md#a-late-terminal-run-can-be-replaced-when-its-earlier-opening-synchronizes)
 
+Mixed opening types switch in opposite directions equally often up to one boundary. Charging the two directional gaps together extends the joint cover past the one-gap cutoff. [Paired mixed gaps](research/descent-or-merger.md#opposite-mixed-opening-gaps-can-be-charged-in-pairs)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
