@@ -1,5 +1,6 @@
 """Replay the dyadic shadow at the exact bounded-even cutoff on 27 lifts."""
 
+import argparse
 import json
 
 RESIDUES = (5, 9, 17, 21, 25)
@@ -31,8 +32,10 @@ def root(b, tail):
     return u, v, d, p
 
 
-def enumerate_words(b, tail):
+def enumerate_words(b, tail, half_shifted=False):
     u, initial, d, p0 = root(b, tail)
+    if half_shifted:
+        d *= 2
     nodes = max_odd = equal_slope = bad = 0
     initial_t = POW3[EXPONENT_FLOOR]
 
@@ -60,10 +63,15 @@ def enumerate_words(b, tail):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--half-shifted", action="store_true",
+                        help="audit the second-halving companion in the two unresolved classes")
+    half = parser.parse_args().half_shifted
+    residues = (17, 25) if half else RESIDUES
     cutoff = signed_cutoff(0, 0)
     print(json.dumps(dict(even_cap=EVEN_CAP, exponent_floor=EXPONENT_FLOOR,
                           signed_cutoff=cutoff,
-                          rows=[enumerate_words(b, cutoff) for b in RESIDUES]),
+                          rows=[enumerate_words(b, cutoff, half) for b in residues]),
                      indent=2))
 
 
