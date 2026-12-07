@@ -1850,7 +1850,7 @@ No formal forward word of length \(h+2\) from zero reaches \(A^h/4\), for any in
 
 A position beyond the word length is also impossible. This excludes the G-first case. The only forward zero-cut words are therefore \(EO^JEE\) and \(EEO^{J-1}EE\). Removing them from the physical target exposes respectively the shifted crests \(A^K X\) and \(3A^K X\), both on the two protected rays of the preceding anchor. The original smaller visitor would reach one of those crests with no larger even budget, a contradiction. This avoids assuming any protection for a downward ray.
 
-**Why the usual half-start does not supply a shortcut here.** After a restart by one halving the odd anchor \(w\equiv1\bmod3\). Its usual half-companion \(u=(w-1)/2\) is divisible by three and is above \(n\) in these long-restarter families. Every positive ancestor of \(u\) is an even doubling chain: an odd departure gives \(2\bmod3\), and forward halving of a unit stays a unit. Thus even an unrestricted pullback through that specific half-companion cannot supply a smaller ancestor. The two-cut proof is stronger: it covers all other potential lower-cost entrances to the second halving as well. A third halving or the next new odd departure is not certified here.
+**Why the usual half-start does not supply a shortcut here.** After a restart by one halving the odd anchor \(w\equiv1\bmod3\). Its usual half-companion \(u=(w-1)/2\) is divisible by three and is above \(n\) in these long-restarter families. Every positive ancestor of \(u\) is an even doubling chain: an odd departure gives \(2\bmod3\), and forward halving of a unit stays a unit. Thus even an unrestricted pullback through that specific half-companion cannot supply a smaller ancestor. The two-cut proof is stronger: it covers all other potential lower-cost entrances to the second halving as well. The next new odd departure is not certified here; see the additional forced-halving observations below.
 
 Exact arithmetic reproduction:
 ```sh
@@ -1871,3 +1871,8 @@ g++ -std=c++17 -O3 -pthread scripts/merger_927_fresh_parallel.cpp -o /tmp/merger
 /tmp/merger_927_fresh_parallel 53 53 8 | cmp - results/merger-927-fresh-budget-53.jsonl
 python3 scripts/merger_927_fresh_budget_lift.py 53
 ```
+
+
+### Where the next new reverse branch is
+
+For a variant prescribing more terminal halvings, the same proof automatically covers the third and fifth whenever they occur (the output is \(1\bmod3\), so only the actual even predecessor is allowed). For \(J\ge2\), the fourth is protected as well, by the [elementary fourth-halving check](descent-or-merger.md#the-second-halving-is-a-sharp-boundary-for-the-actual-rise). If \(c\) is the final unshifted crest, the alternative odd predecessor of \(c/16\) is \((c-8)/24\), a multiple of 3 because \(c\equiv-1\bmod9\). It exceeds \(n\): \(c+1\ge A^{K+J}(n+1)/2\) and \(K+J\ge18\), so \(c>24n+8\). Its only inverse ancestors are even doublings. The actual predecessor at the third halving was already protected. All of these outputs exceed \(n\) under the same size bound. Thus for the variant with a longer actual fall and \(J\ge2\), it is the **sixth halving** (or a new odd departure if the fall ends sooner) that presents the first additional branch not covered by these arguments. The CRT parity selection can prescribe these extra E's without changing the prior protection.
