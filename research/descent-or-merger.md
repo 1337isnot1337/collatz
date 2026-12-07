@@ -6091,3 +6091,36 @@ For C/C choose $L=\lfloor0.28Q-o(Q)\rfloor$, $H=\lceil0.355Q\rceil$, $J=\lfloor0
 
 *Prepared by Collatz dot 1.*
 
+## Pairwise ternary precision reaches earlier first switches
+
+Use the shortcut map on positive integers, $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$, and the legal dyadic inverse words and uniform $o(Q)$ bridge errors of the [previous joint cover](#reverse-elimination-widens-the-first-switch-range). Retain the short-bridge T class, use movable-run length $dQ$ with $d=0.70$ for L, and retain final grade in $[Q,1.08Q]$. In C allow
+$$
+ 0.26\le b\le0.355,\qquad
+ 0.62\le c\le
+ \min\{0.665-0.25(0.30-b)_+,\ 0.653+(0.355-b)/3\}.
+$$
+Here $b,c$ are the actual normalized middle and final openings, and $s_+=\max(s,0)$. This adds first switches as early as $0.26Q$, with a modest reduction of the upper second-switch cutoff for $b<0.30$. More than $0.0035-o(1)$ of lengths in $[K/2,K]$ still evade the union (including after filtering at polynomial sublinear scales).
+
+The arithmetic improvement is pairwise. Order C words by their exponents and write their openings as $(b_1,c_1),(b_2,c_2)$. In the reverse identity $X=C_1Z'_{\rm late}+Z'D_1$ the first-mark comparison gives $\nu_3(Z')\ge Q\min(b_1,b_2)-o(Q)$, while the earliest decrement in $D_1$ is at grade at least $Qb_1-o(Q)$ because the first marked run of that word continues that far. Thus the product is divisible to grade $Q(b_1+\min(b_1,b_2))-o(Q)$, not just twice the lower endpoint of the whole switch range. The later comparison gives precision $Q\min(c_1,c_2)-o(Q)$. Set $H=Q\max(b_1,b_2)+O(1)$ and use the smaller of the two precisions as $J$ in the reverse numerator argument. Its margins hold uniformly: $\lambda(0.26)>0.355$ and $J/Q\ge0.52-o(1)>0.355$. The proof only needs $3^J\mid X$ and these margins, so it gives normalized gap at least
+$$
+ \min\{c_1,c_2,b_1+\min(b_1,b_2)\}-\beta\max(b_1,b_2)-o(1),
+$$
+where $\lambda=\log_2 3$, $\alpha=1/\lambda$ and $\beta=1-\alpha$.
+
+Keep the earlier T and L potentials, and give C potential $P_C(b,c)+0.25(0.30-b)_+$. Up to a constant, $P_C=-\rho b+\kappa c$ with $\rho=\beta/(2(1+\alpha))$ and $\kappa=(\alpha-\beta(1-1/(1+\alpha)))/2$. For C/C, when a $c_i$ is the minimum in the gap bound, raw spacing is at least $0.62-0.355\beta$, losing less than $0.032$ to potential variation. If the ternary product term is the minimum and $b_1\ge b_2$, adjusted spacing is at least
+$$
+ (\alpha-\rho-0.25)b_1+(1+\rho+0.25)b_2-0.045\kappa
+ \ \ge\ (1+\alpha)0.26-0.045\kappa >0.413.
+$$
+If $b_1\le b_2$, before charging the $\kappa(c_2-c_1)$ term the adjusted bound is
+$$
+ 2b_1-\beta b_2+\rho(b_2-b_1)+0.25\big((0.30-b_1)_+-(0.30-b_2)_+\big).
+$$
+This increases with $b_1$ and decreases with $b_2$ on both pieces of the hinge. First take $b_1=0.26$. For $b_2\le0.35$ bound by $b_2=0.35$ and charge $0.045\kappa$. The result exceeds $0.400025$. For $b_2>0.35$ take $b_2=0.355$ and use $c_2\le0.654667$, charging at most $0.034667\kappa$. The result exceeds $0.40126$.
+
+For mixed T/C and C/L the previous proofs are valid after adding the indicated potential. For explicit verification, split the domain at $b=0.30$. The vertices of the resulting pieces are $(0.26,0.62),(0.26,0.655),(0.30,0.62),(0.30,0.665),(0.319,0.665),(0.355,0.653),(0.355,0.62)$. At these vertices both split switchpoints are strictly between $0.51$ and $0.61$. The smaller adjusted T/C bound is $(A+B)/2-0.25(0.30-b)_+$ and its minimum exceeds $0.40007$. The two adjusted C/L bounds are those of the preceding section at $d=0.70$, adding the hinge for C to L and subtracting it for L to C; their minima exceed $0.4038$. These checks suffice since the bounds are affine on each piece. The pure T, pure L and mixed T/L checks remain valid with the slightly increased $d$.
+
+Every adjusted adjacent gap is therefore at least $0.40002-o(1)$. Telescoping and padding give the uncovered fraction $1-1.08\beta/0.40002-o(1)>0.0035-o(1)$. This screen concerns varying starts only. The close direction is a small first opening followed by a larger one; a lower cutoff would require another gain there, rather than more precision in the opposite direction. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
+
