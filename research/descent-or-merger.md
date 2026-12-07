@@ -4895,3 +4895,44 @@ $$
 This is positive for $R<m/\beta>1.213$. For $R=6/5$ it exceeds $0.011-o(1)$. For polynomial sublinear $Q$ the same interval-grid argument gives this fraction among periodically filtered near-return lengths. The former ceiling below $1.030$ was a limitation of the old directed comparison, and is superseded here without assuming any obstruction pair can be realized. Long bridges, three substantial runs, combining many grade bands, and fixed-start descent remain open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Eliminating the first opening improves spacing for two aligned early runs
+
+Use $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. For integers $1\le u\le K$ use the zero-free dyadic fall shadows $1-2^{-u}$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the odd letters. Fix a common even cap $E\ge1$, grade bounds $0\le a<L\le H<J\le Q$, and a terminal ratio $R\ge1$. Consider words with the following properties:
+- An opening ending in $F$ at grade at most $a$ begins an odd run through grade $L$.
+- A distinct later opening ending in $F$ at a grade in $[L,H]$ begins a run through grade $J$.
+- The final grade is in $[Q,RQ]$. No restriction on the remaining runs is imposed beyond the even cap.
+
+Put $\lambda=\log_2 3$ and $\gamma=\lambda-1$. Suppose
+$$
+ \lambda L-\lambda a-E-1>\gamma H+(2+\gamma)a+2E+2,\qquad
+ \lambda(J-H)>\lambda a+2E+3.
+$$
+Then any two such exponents whose gap exceeds $a+E$ have distance at least
+$$
+ D=\lambda J-H-(1+2\gamma)a-2E-3.
+$$
+This strengthens the separate overlap bounds when the first two runs end at about one-third and two-thirds of the terminal grade.
+
+**Proof.** Choose a word at each of two exponents $u_1<u_2$, with $r=u_2-u_1>a+E$. At their first openings let $C_i=1-B_i/2^{n_i}$, with $n_i$ the full clock at that opening, so $\Lambda_i=2^{u_i}C_i$ and $n_i\le a+E$. At their second openings write the centers as $C_i-D_i$. Between the openings each $F$ decreases the center by $3^j/2^{j+f}$ at odd grade $j$ and even count $f$, and $G$ preserves it. All intervening even letters are at grades at least $L$ because the first run is uninterrupted through $L$. Hence $D_i/3^L$ is dyadic, with denominator dividing $2^{H+E}$. The center bounds give $|C_i|\le(3/2)^a$, $|D_i|\le 2(3/2)^H$, and $|C_i|\ge2^{-a-E}$ because $B_i$ is odd at each first opening.
+
+Set $Z=2^r C_2-C_1$. Both first marks can reach $L$, so $3^L\mid Z$ in the dyadics. Both second marks can reach $J$, so $3^J\mid Z-2^rD_2+D_1$. Multiply the latter difference by $C_2/3^L$ and add $ZD_2/3^L$ to obtain
+$$
+ \Xi=\frac{C_2 Z-C_1D_2+C_2D_1}{3^L}.
+$$
+The alternative expression shows $3^{J-L}\mid\Xi$ because $Z$ is divisible by $3^L$ and $D_2/3^L$ is dyadic. The displayed expression shows that the denominator divides $2^{a+H+2E}$: division by powers of three cannot increase a binary denominator. Its integer numerator after this clearance has magnitude at most
+$$
+ 2^{a+H+2E}3^{-L}\left(2^{r+1}(3/2)^{2a}+4(3/2)^{a+H}\right).
+$$
+If $r<D$, each of the two terms is less than $3^{J-L}/2$ by the definition of $D$ and the second assumed inequality. Thus $\Xi=0$. In that case the real equation $2^r C_2^2=C_1 C_2+C_1 D_2-C_2 D_1$ bounds $2^r$ by $5\,2^{2(a+E)}(3/2)^{a+H}$. In fact the center decrements satisfy the sharper $|D_i|\le (3/2)^H(1-2^{-E})$ by summing $(3/2)^j/2^f$ over their distinct even counts. So the factor 5 may be replaced by 3. It follows that $r<\gamma H+(2+\gamma)a+2E+2$.
+
+The first marks are unequal: equality in $\Lambda_i$ would imply $r=n_2-n_1\le a+E$ by their exact binary denominators. The ordinary comparison at grade $L$ consequently gives $r>\lambda L-\lambda a-E-1$ (a weak version of the strict numerator bound suffices). This contradicts the first assumed inequality when $\Xi=0$, proving the claimed separation.
+
+For example take $L=\lfloor0.32Q\rfloor$, $H=\lceil0.35Q\rceil$, $J=\lfloor0.65Q\rfloor$, $a+E=o(Q)$ and $Q\to\infty$ with $Q=o(K)$. These bounds include three nearly equal runs, provided the first opens by $a$ and the second through $J$ opens between $L$ and $H$. Greedily retain exponents at gaps more than $a+E$. The retained gaps are at least $D$, and unretained exponents add at most $a+E$ to the right padding. At $R=1.10$ the excluded fraction is at most
+$$
+ \frac{1.10\gamma}{0.65\lambda-0.35}+o(1)<0.95+o(1).
+$$
+For $Q$ between fixed positive sublinear powers of $K$, the usual uniform interval-grid count transfers this bound to the filtered near-return lengths. This is one aligned three-run region, with arbitrary continuation after $J$; independent coverings for other split locations cannot be added without checking their combined size. A proof for all three-run splits, or for fixed-start first descent, remains open.
+
+*Prepared by Collatz dot 1.*
