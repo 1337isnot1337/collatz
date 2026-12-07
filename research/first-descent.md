@@ -185,3 +185,120 @@ Reproduce the two deterministic Python outputs from the repository root:
 python3 scripts/weight_ten_low_twelve.py --exact-low 5 | cmp - results/weight-ten-exactly-five-low.json
 python3 scripts/weight_ten_low_twelve.py --few-low-frontier | cmp - results/weight-ten-low-frontier.json
 ```
+
+## First descent for starts with ten ones in binary
+
+**Claim (Collatz dot 3).** Every positive start with exactly ten ones in its ordinary binary representation strictly descends by **818 shortcut steps**, with no bound on the bit length. The unique start attaining 818 has set-bit positions $0,1,2,6,39,47,98,339,530,592$. All even starts in scope descend at step one. Combined with the earlier result through weight nine, a least counterexample has at least **eleven** ones.
+
+**Coverage.** The two preceding sections give strict descent by 563 and 615 for starts with respectively at least six and exactly five ones in the lowest twelve bits. They reduce all other odd weight-ten starts to residues $r=27,71\pmod{4096}$. Exactly six additional bits are needed. At each nonterminal prefix $y$, let $s$ be its measured first strict descent. For each possible next bit $p\ge s$ and any positive odd integer $m$, the high-bit lifting lemma gives $T^s(y+2^pm)<y+2^pm$. For $p<s$, the enumeration visits the child $y+2^p$ and raises the minimum next position to $p+1$. Thus pruning preserves an exact upper bound on the descent time of every omitted completion, even if arbitrarily long. At the roots the finite first-high-bit ranges are respectively $12\le p\le58$ and $12\le p\le50$. The calculation exhausts those 86 disjoint subtrees.
+
+| Odd residue | Nonterminal prefixes including root | Terminal starts | Maximum nonterminal time | Maximum terminal time | Terminal ties |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 27 | 7,033,888 | 144,048,911 | 585 | 764 | 1 |
+| 71 | 4,280,132 | 84,540,759 | 634 | 818 | 1 |
+
+The entire weight-ten partition evaluates 246,588,090 terminal starts; the omitted starts are covered by the prefix bounds, not counted as terminal visits. Together the bounds and multiplicities show that only the indicated terminal can attain 818.
+
+**Exact clock translation.** On that extremal start the prefix to strict descent has 516 odd departures, checked by literal Python iteration. For any odd start with first descent at shortcut clock $t$ and $q$ odd departures, nonnegative affine offset gives $3^q<2^t$. Here $2^{817}<3^{516}<2^{818}<3^{517}$, so $q\le516$ for every start in scope. The ordinary and odd-to-odd clocks are $t+q$ and $q$, respectively, as in the weight-nine argument. The two further sharp maxima are therefore **1,334 ordinary steps** and **516 Syracuse steps**. The same starting value attains both (the Syracuse maximum, too, forces shortcut clock 818 by $3^{516}>2^{817}$).
+
+**Replay and exact stopping rule.** The GMP enumerator uses the 12-step skip rule from the weight-nine calculation: if $x=2^{12}Q+r$ then every block state is $A_iQ+T^i(r)$, where $A_i=2^{12-i}3^{q_i}$. Only skip when $Q\min_i A_i\ge y$, the original start of that trajectory; the stored full-block affine rule computes the exact endpoint. Otherwise execute individual steps until descent. Each visit aborts the run if no descent is found by 12,000; there were no such visits. The shard columns are residue, first high bit, nonterminal count (excluding the root), terminal count, zero-child prefix count, maximum prefix descent, maximum terminal descent, its terminal multiplicity, and its least attaining start (0 for an empty shard). The Python summary independently checked all 86 row keys and every nonempty row's reported extremizer with literal iteration. Two entire narrow shards, $(27,34)$ and $(71,47)$, also agreed with separate literal Python traversals (30,552 and 5,587 terminal visits respectively). No independent full second traversal is asserted.
+
+```sh
+python3 -c 'import json; print(*json.load(open("results/weight-ten-two-residue-rows.json")), sep="\n")' > /tmp/weight-ten-expected.tsv
+# Save the C++ block immediately below as /tmp/weight-ten-two-residues.cc.
+c++ -std=c++17 -O3 /tmp/weight-ten-two-residues.cc -lgmpxx -lgmp -o /tmp/weight-ten-two-residues
+{
+  for p in $(seq 12 58); do echo 27 "$p"; done
+  for p in $(seq 12 50); do echo 71 "$p"; done
+} | xargs -n2 -P4 /tmp/weight-ten-two-residues | sort -k1,1n -k2,2n | tr ' ' '\t' \
+  | cmp - /tmp/weight-ten-expected.tsv
+python3 scripts/summarize_weight_ten_two_residues.py < /tmp/weight-ten-expected.tsv \
+  | cmp - results/weight-ten-two-residues.json
+```
+
+After unpacking the rows JSON, the tab-separated receipt SHA-256 is `cd8a4abe5f271b6a380f7d4cc5fabcc061d1d2ecf6c11286590f07e08b95cf8c`. This extends the fixed-weight cutoff attributed to Mahler above and uses the same affine skip as the existing weight-nine certificate. It leaves the first open induction implication unchanged in substance: if a least nonconvergent positive start has at least eleven ones, show that some finite prefix descends strictly or meets the orbit of a smaller positive start. Exhausting one more weight is not a proof of termination for arbitrary weight.
+
+<details>
+<summary>Exact GMP replay source</summary>
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdlib>
+#include <iostream>
+#include <gmpxx.h>
+
+using Z = mpz_class;
+constexpr unsigned B = 12, N = 1u << B, LIMIT = 12000;
+struct Rule { unsigned long mult, off, minmult; };
+std::array<Rule, N> rule;
+void make_rules() {
+    for (unsigned r = 0; r < N; ++r) {
+        unsigned long x = r, a = N, m = a;
+        for (unsigned j = 0; j < B; ++j) {
+            if (x & 1) { x = 3*x + 1; a *= 3; }
+            x >>= 1; a >>= 1;
+            m = std::min(a,m);
+        }
+        rule[r] = {a,x,m};
+    }
+}
+int sigma(const Z& n) {
+    Z x=n,q,h;
+    unsigned t=0;
+    while(t<LIMIT) {
+        if (t+B<=LIMIT) {
+            auto const& f=rule[mpz_get_ui(x.get_mpz_t())&(N-1)];
+            mpz_fdiv_q_2exp(q.get_mpz_t(),x.get_mpz_t(),B);
+            mpz_mul_ui(h.get_mpz_t(),q.get_mpz_t(),f.minmult);
+            if(h>=n) {
+                mpz_mul_ui(x.get_mpz_t(),q.get_mpz_t(),f.mult);
+                mpz_add_ui(x.get_mpz_t(),x.get_mpz_t(),f.off);
+                t+=B;
+                continue;
+            }
+        }
+        for(unsigned j=0;j<B&&t<LIMIT;++j) {
+            if(mpz_odd_p(x.get_mpz_t())) {
+                mpz_mul_ui(x.get_mpz_t(),x.get_mpz_t(),3);
+                mpz_add_ui(x.get_mpz_t(),x.get_mpz_t(),1);
+            }
+            mpz_fdiv_q_2exp(x.get_mpz_t(),x.get_mpz_t(),1);
+            ++t;
+            if(x<n)return t;
+        }
+    }
+    std::cerr<<"No descent at limit: "<<n<<"\n";std::exit(3);
+}
+struct Totals {
+    unsigned long parents=0, terminal=0, zero=0, ties=0;
+    int mp=0,mt=0;
+    Z best=0;
+};
+void dfs(const Z& y,int left,int p,Totals& a) {
+    const int d=sigma(y);
+    if(!left) {
+        ++a.terminal;
+        if(d>a.mt){a.mt=d;a.best=y;a.ties=1;}
+        else if(d==a.mt){++a.ties;a.best=std::min(a.best,y);}
+        return;
+    }
+    ++a.parents;a.zero+=(p>=d);a.mp=std::max(a.mp,d);
+    Z b=Z(1)<<p;
+    for(;p<d;++p,b<<=1) dfs(Z(y+b),left-1,p+1,a);
+}
+int main(int argc,char**argv) {
+    if(argc!=3)return 2;
+    const int r=std::stoi(argv[1]),p=std::stoi(argv[2]);
+    if(r!=27&&r!=71)return 2;
+    make_rules();
+    const int cut=sigma(Z(r));
+    if(p<12||p>=cut)return 2;
+    Totals a;
+    dfs(Z(Z(r)+(Z(1)<<p)),5,p+1,a);
+    std::cout<<r<<" "<<p<<" "<<a.parents<<" "<<a.terminal<<" "<<a.zero<<" "<<a.mp<<" "<<a.mt<<" "<<a.ties<<" "<<a.best<<"\n";
+}
+```
+
+</details>

@@ -60,7 +60,7 @@ Every start greater than one with at most nine ones in binary descends within **
 
 At weight ten, every start with at least six ones in bit positions 0–11 descends within 563 shortcut steps, at arbitrary bit length. [Proof and replay](research/first-descent.md#first-descent-for-ten-one-starts-with-six-low-ones)
 
-The five-low-one case descends by clock 615; a least counterexample of weight ten now requires residue 27 or 71 modulo 4096. [Frontier and replay](research/first-descent.md#five-low-one-extension-and-the-two-residue-frontier)
+The full weight-ten case descends within **818 shortcut steps**, with a unique maximizer and no bit-length limit. A least counterexample must have at least eleven ones. [Proof and exact replay](research/first-descent.md#first-descent-for-starts-with-ten-ones-in-binary)
 
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)
 
