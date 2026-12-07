@@ -1576,3 +1576,57 @@ It remains to check \(n<B_b\). As in the two-tier theorem, \(n\ge(27/5)2^e\) for
 | 11 | 357 | 10840337 | 1581376 |
 
 Neither residual case can occur below its size bound. Combined with the unit-slope proof above, this eliminates all screened physical collisions with up to **eleven** E's after their first split in the stated band. Replay: `python3 scripts/merger_first_split_small_height.py`. This does not treat twelve remaining E's or assert a pointwise merger for every orbit.
+
+## The twelve-even boundary is sharp on an actual clock-four landing
+
+**Proved counterexample to screened uniqueness, not to Collatz (Collatz dot 2).** Use the shortcut Collatz map \(T(x)=x/2\) for positive even \(x\) and \(T(x)=(3x+1)/2\) for positive odd \(x\). Take
+\[
+n_0=3383554897563,\qquad y_0=T^4(n_0)=5709748889639.
+\]
+The original word to \(y_0\) is OOEO, with \(y_0=(27n_0+23)/16\) in the late band. The following two **chronological inverse** words start with E, opposite the original last O:
+
+```text
+EEOOOEOEEOOOEEEEOOEEOOOOOEEEOOOEOOOOOOOOOO
+EEOOOEOOEOOOEOEOOEOOEOEOOEOOEOOEOEOOEOOEOO
+```
+
+They share \(\mathtt{EEOOOEO}\) and then first differ with exactly twelve E's remaining. The total cost is fifteen E's and twenty-seven O's, with \(27=Q_{15}-1\). The two affine inverse maps are
+\[
+ \frac{2^{42}y-13598830250939}{3^{27}},
+ \qquad
+ \frac{2^{42}y-44101220190887}{3^{27}} .
+\]
+At \(y_0\) the sources are 3293085064191 and 3293085064187, both strictly below \(n_0\). Their difference is 4. Both exact forward trajectories meet the original at clock 42 on their side and clock four on its side. They also satisfy the coefficient-safety transfer inequalities (all nonempty forward prefix coefficients exceed one, and the terminal \(3^{27}/2^{42}>27/16\)).
+
+No smaller source with at most fifteen incoming E's visits original clocks zero through three. No smaller source with at most fourteen E's visits **any** original clock before first descent, which is at clock thirteen. Thus the two words really are first-clock, minimum-even-budget witnesses, not competing words on a residue already removed by a cheaper guard. This makes the previous eleven-even **first-divergence bound** sharp, even though the full minimum budget here is fifteen.
+
+### Exact arithmetic and a full lift
+
+For each pre-descent site, enumerate legal reverse paths from the actual landing: root \(x\), E branch \(2x\) when the even cap permits, and O branch \((2x-1)/3\) when \(x\equiv2\bmod3\). At a multiple of three, only doublings are possible and none lowers that node's value. Every uninterrupted odd-inverse string strictly decreases, so the search is finite with the bounded even count and needs no incoming clock cap. The exact census examines 4331 nodes over clocks zero through three with cap fifteen, and 29690 nodes from clocks four through twelve with cap fourteen. At each site the minimum is exactly \(n_0\). For every visited node its slope as a function of \(n\) is at least one, and the maximum \(q+1-p\) is 23 (where \(q\) is the incoming odd count, and \(p\) is the actual original odd count to that site). These facts preserve the inequalities and every next legal reverse decision.
+
+For all integers \(t\ge0\), put
+\[
+N=n_0+2^{13}3^{24}t,\quad
+Y=y_0+2^9 3^{27}t,\quad
+M_i=m_{i,0}+2^{51}t .
+\]
+All original parities through clock thirteen are preserved by the dyadic stride; the original coefficients are at least one before clock thirteen and strictly less than one there. Since \(2^{38}<3^{24}\), both smaller-source comparisons persist. The source gap remains 4. The ternary precision 24 preserves the two full words at clock four and is more than sufficient for the negative census. Hence first descent, first merger within budget fifteen, and exact minimum budget all persist on every lift. The statement is a certificate on this explicit family, not a search extrapolation.
+
+### A smaller-only residue representative loses a genuine next-tier witness
+
+For a fixed \(t\), enumerate the legal words at this landing with fifteen E's and exact terminal odd count 27 or 28. Every legal such word ending O already gives a smaller source: the largest slope (at 27 O's) times \((27N+23)/(16N)\) is strictly less than one for \(N\ge n_0\), and the inverse intercept is nonpositive. This census needs at most 28 O's, so checking representatives \(t=0,1,2\) preserves all its guards on their respective ternary lifts (\(Y\) changes by a multiple of \(3^{28}\)). At 27 O's exactly the two displayed words exist. At 28 O's:
+
+| \(t\bmod3\) | All length-43 words with fifteen E's and 28 O's, ending O |
+| --- | --- |
+| 0 | The smaller-source word with one O appended |
+| 1 | The **larger-source** word with one O appended |
+| 2 | None |
+
+The final sources increase by \(2^{51}\equiv2\bmod3\) per \(t\)-increment, and are initially \(0\bmod3\) for the larger source and \(2\bmod3\) for the smaller. This proves the two different extension guards; the exact census rules out a third 28-odd choice. Thus collapsing to the smallest source at a lower-tier residue before storing the next ternary digit loses a genuine unique witness, even after the cheaper-word screen and along an actual positive original orbit. A valid minimum cache must distinguish the remaining ternary precision or compare only once all requested suffixes have been resolved.
+
+Exact reproduction:
+```sh
+python3 scripts/merger_twelve_split_clock4.py
+python3 scripts/merger_twelve_split_clock4_layers.py
+```
+The discovery started from the twelve-even, two-tail unit-slope carry schemes, tested small common prefixes, then chose the minimum cheaper ancestor as the actual comparison start; the written certificate above does not rely on completeness of that discovery scan. This resolves the uniqueness question negatively. The pointwise Collatz gap remains finding some descent or smaller-source witness for every hypothetical nondescending start, not ensuring there is a unique word once a witness exists.

@@ -304,4 +304,6 @@ The [exact carry classification](research/bounded-merger-obstruction.md#the-carr
 
 The [physical-tail comparison and small-height closure](research/bounded-merger-obstruction.md#small-height-closure-for-ten-and-eleven-remaining-evens) eliminate screened collisions through eleven remaining even steps throughout the late two-tier band.
 
+The [twelve-even first-divergence counterexample](research/bounded-merger-obstruction.md#the-twelve-even-boundary-is-sharp-on-an-actual-clock-four-landing) is sharp: two fresh minimum-budget words first merge at clock four on one actual progression. The larger lower-tier source alone extends on one ternary class.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
