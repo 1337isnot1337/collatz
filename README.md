@@ -146,6 +146,8 @@ The repeatable calibration has a finite height range on any escaping orbit; its 
 
 An infinite fixed disagreement cone forces matching real inverse limits on two unit histories. A finite forward-closed table can supply a rational-interval cover, but separation remains open, and the convex hulls overlap in five unit classes modulo 9. [Proof and gap](research/left-to-solve-hypotheses.md#a-finite-first-exit-table-for-inverse-limit-separation)
 
+The signed prefix gap can dismiss one arm's delayed continuations, but cannot yet exclude matches with infinitely many parity differences. [Arithmetic gate](research/left-to-solve-hypotheses.md#a-signed-lattice-gate-for-the-overlapping-exit-branches)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)

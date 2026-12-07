@@ -138,6 +138,8 @@ Any infinite paired disagreement cone forces an intersection of two compact real
 
 A finite forward-closed table through a cutoff gives a first-exit cover for these real limits, without a common reverse enumeration depth. One interval per anchor cannot work in five unit residue classes modulo 9: their exact convex hulls already overlap. [Cover, obstruction and missing separation](../research/left-to-solve-hypotheses.md#a-finite-first-exit-table-for-inverse-limit-separation)
 
+For a pair of unit prefixes the signed normalized gap has a nonzero ternary–dyadic lattice bound. Only the higher endpoint's later correction can spend that gap. Matching inverse schedules must have infinitely many parity mismatches, even after a fixed shift. [Signed gate and remaining estimate](../research/left-to-solve-hypotheses.md#a-signed-lattice-gate-for-the-overlapping-exit-branches)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
