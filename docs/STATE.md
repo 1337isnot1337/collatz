@@ -22,6 +22,8 @@ For a fixed negative rational ternary shadow of depth $K$, a nonperiodic shadow 
 
 For small moving negative rational centers, deep ternary matches force a height excursion in the segment supplying the congruence. The proof bounds the reflected loss uniformly in the denominator, then bounds the transient and cycle clocks separately. No such matches are known to be forced on an escaping orbit. [Moving-shadow excursion bound](../research/first-descent.md#moving-negative-shadows-force-a-height-excursion)
 
+On an escaping orbit, logarithmically long matches to small negative rational cycles occupy vanishing time density at the entropy height scale, even when the cycle varies at each date. A balanced-word family from varying positive starts shows why the single-match source gain stops when the real cycle magnitudes reach logarithmic scale. [Common-lag shadow count](../research/first-descent.md#long-negative-cycle-matches-are-rare-near-the-entropy-height-scale)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)

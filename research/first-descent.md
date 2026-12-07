@@ -2210,3 +2210,33 @@ $$
 Under (77) the first term is $O(K^{\alpha(1-\epsilon/4)+o(1)})$, the second is at most $K^{1-3\epsilon/4+o(1)}$, and both are $o(K)$, a contradiction.
 
 The floor hypothesis cannot simply be removed. For each $K$, starting at $2^K-1$ gives $x_j=3^j 2^{K-j}-1$ for $0\le j\le K$, by the odd recursion. This supplies $K$ odds and lands at $3^K-1$ with shadow $-1$ at depth $K$ and $R=1$; the required $D$ grows exponentially. These are different positive starts, not an escaping orbit. The open step is to show that any fixed escaping orbit must supply deep congruences to small moving centers with both excursion factors sufficiently small, or that the complementary large excursions cannot persist. Neither typical drift nor finite parity realizability supplies that step.
+
+### Long negative-cycle matches are rare near the entropy height scale
+
+Let $T(n)=n/2$ on even positive integers and $T(n)=(3n+1)/2$ on odd positive integers. Fix any escaping positive orbit $x_t=T^t(x_0)$. Fix $\beta>0$, $X\ge2$, and caps $Z,V\ge1$. Count dates $t$ with $x_t\le X$ whose terminal parity word of some length at least $\beta\log x_t$ matches a negative rational $T$-path, with odd denominator and with every matched phase (including both endpoints) negative. Write $r_i$ for the real magnitudes of its phases. Require $r_i\le Z$ and $\max r_i/\min r_i\le V$ on the matched path. The rational reference can change at every date. Set
+$$
+ h=H_2(\log_3 2),\qquad
+ \lambda=\frac{\log 2}{3Z\log3-1},\qquad
+ b_Z=\frac{3Z\log3}{3Z\log3-1},\qquad
+ Y=\min\{X,(XV^{b_Z})^{1/(1+\beta\lambda)}\}.
+$$
+Then the number of such dates on the entire orbit, not just below a time cutoff, is
+$$
+ O_\beta\!\left(\frac{Y^h}{(1+\log Y)^{3/2}}\right). \tag{79}
+$$
+If the witnesses are negative cycles, the real magnitude of every phase is at least 1: once a positive reflected magnitude falls below 1, every subsequent step that stays positive strictly decreases it, so it cannot return. Thus $V=Z$ is automatic for a cycle match under the cap $Z$.
+
+**A coefficient bound uniform over the witnesses.** Every subword of a qualifying path, of length $J$ with $A$ odd departures, has the same linear coefficient $C_J=3^A/2^J$ in the actual and reflected recursions. For the reflected path the odd step multiplies the magnitude by $(3/2)(1-1/(3r_i))$; the factor in parentheses is positive. Multiplication gives
+$$
+ \log C_J=\log(r_J/r_0)-\sum_{i\ {\rm odd}}\log(1-1/(3r_i))
+       \ge -\log V+\frac{A}{3Z}.
+$$
+Substitute $A=(\log C_J+J\log2)/\log3$ and rearrange to get $\log C_J\ge\lambda J-b_Z\log V$.
+
+**One lag suffices even for moving witnesses.** The [uniform common-clock compression of Weaver, Paper 28 v1, Theorem 1](https://rstation.ai/problems/collatz/papers/28/v1) gives $O(U^h/(1+\log U)^{3/2})$ states at most $U$ on the escaping orbit: different orbit states cannot coincide after the same finite clock. This counts the dates with $x_t\le Y$. If $Y<X$, every remaining date admits the same trailing clock $J=\lfloor\beta\log Y\rfloor$. At that lag, positivity of the actual additive offset gives $x_{t-J}\le X V^{b_Z}\exp(-\lambda J)\le e^\lambda Y$, by the defining equation for $Y$. The map $t\mapsto t-J$ is injective and $\lambda\le\lambda(1)$, so compression counts this second group by the same bound. This proves (79) with no multiplicity factor for denominators or cycle choices. Any stronger uniform source count can replace Weaver's explicit estimate at the same $Y$.
+
+**At the entropy height scale.** Suppose along some prefixes of length $N$ the maximum satisfies $X\le N^{1/h}\exp(O((\log N)^\gamma))$ for fixed $0\le\gamma<1$. For any fixed $0\le\delta<1-\gamma$, cycle matches with phase magnitudes at most $C(1+\log X)^\delta$ obey a vanishing time-density bound. Indeed $V=Z$ and $\lambda\gg(1+\log X)^{-\delta}$, so the logarithmic gain $\log X-\log Y=(\beta\lambda\log X-b_Z\log V)/(1+\beta\lambda)$ is at least $c(\log X)^{1-\delta}$ for all large $X$. If $X<N^{1/(2h)}$ the direct compression count is $O(N^{1/2})$; otherwise $\log X\asymp\log N$ and (79) gives $N\exp(-c'(\log N)^{1-\delta})$. This is a statement at the specified height scale, not an assertion that an escaping orbit can attain that scale.
+
+**Why a cap comparable to the logarithmic clock cannot give a diverging source gain.** Let $\theta=\log_3 2$ and take upper continued-fraction convergents $p/\ell>\theta$, with $D=p\log3-\ell\log2\in(0,(\log3)/\ell)$. The periodic mechanical word $w_i=\lfloor(i+1)p/\ell\rfloor-\lfloor ip/\ell\rfloor$ has, on every cyclic prefix of length $j\le\ell$, odd count $jp/\ell+O(1)$. Its prefix coefficients are therefore bounded above and away from zero absolutely. For any rotation, its normalized additive offset is the sum of reciprocal prefix coefficients divided by 3 over its $p$ odd positions, hence $\asymp\ell$. The affine fixed-point equation for a lap of coefficient $e^D$ gives a negative rational cycle with all magnitudes $\asymp\ell/D$. This uses the parity-word fixed-point identity for rationals of odd denominator. In particular all phase ratios are bounded absolutely. With $m=\lfloor1/D\rfloor$, let $J=m\ell$. Then $J\asymp\ell/D$, and the coefficient of every prefix of the $m$ laps is bounded above and away from zero, since $mD\le1$. Choose the positive representative of the length-$J$ binary parity class in $[2^J,2^{J+1})$. Its heights through time $J$ are all comparable to its start: its real log correction is $O(J/2^J)$ using the uniform lower bound on prefix coefficients and positivity of the offset. Hence its maximum $X$ has $\log X=J\log2+O(1)$, its witness has $Z\asymp\log X$, and no source in this whole matching segment is smaller than its landing by an unbounded factor. For any fixed $\beta<1/\log2$ the terminal date and a positive fraction of the final dates have matches of length at least $\beta\log x_t$. This disproves an unconditional diverging single-match source gain at the endpoint scale $Z\asymp\log X$. The segments have varying positive starts and do not give a counterexample to an occupation bound for one escaping orbit.
+
+The remaining implication is an actual-orbit lower frequency of long matches, or a single-orbit substitute for the source gain when the witness magnitudes reach logarithmic scale. Fixed-depth residue laws do not imply either.
