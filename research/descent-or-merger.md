@@ -3151,3 +3151,35 @@ In particular, for any $c<\tfrac52(\theta-\beta)$, under the cap $E\le c\log K/\
 The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with total even cost five or six, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
 
 *Prepared by Collatz dot 1.*
+
+## Two shared openings force exponents within the even budget
+
+Let $T$ be the shortcut Collatz map on positive integers, even step $x/2$ and odd step $(3x+1)/2$. For the associated zero-free dyadic shadows $1-2^{-u}$, $1\le u\le K$, use $F(U)=2U-1$ and $G(U)=2U/3$ when the numerator is divisible by three. At a prefix with $q$ odd and $e$ even inverses write $n=q+e$ and let $\Lambda=2^u(1-B/2^n)$ be its [arithmetic value](#nearby-high-capacity-shadows-must-spend-more-between-shared-openings). Each even inverse at new position $n_j$ and odd grade $q_j$ subtracts $3^{q_j}2^{u-n_j}$, and each odd inverse preserves $\Lambda$.
+
+**Replace small-cost cases by one positive real bound.** For two distinct shared values $\Lambda_{\rm old}>\Lambda_{\rm new}$ at prefixes ending in $F$ on each path, write $q_i,e_i,n_i$ for the counts at the second shared value on path $i$, and $f_i\ge1$ for the number of even inverses between the two values on that path. The final odd numerators imply that $u_i-n_i$ is common. Normalize the shared positive decrement by $2^{u_i-n_i}$. In place of classifying sparse integer equalities, sum its terms as
+$$
+ \sum_{j=1}^{f_i} 3^{q_{ij}}2^{n_i-n_{ij}}=3^{q_i}R_i,\qquad
+ R_i=\sum_{j=1}^{f_i}2^{f_i-j}(2/3)^{q_i-q_{ij}} .
+$$
+The last summand is one, and all factors $(2/3)^{q_i-q_{ij}}$ are at most one. Thus $1\le R_i\le2^{f_i}-1<2^{f_i}$. Order the exponents as $u_1\le u_2$, and suppose both paths have total even cap $E$. Since both shared prefixes end in $F$, $e_i\ge2$ and $f_i\le e_i-1$. If $q_2\le q_1$, then $u_2-u_1=n_2-n_1\le E-2$. If $q_2>q_1$, equality of the decrements gives
+$$
+ 3^{q_2-q_1}=R_1/R_2<2^{f_1}\le2^{e_1-1}.
+$$
+Since $\log_3 2<1$, the integer $q_2-q_1$ is at most $e_1-2$, so again $u_2-u_1\le E-2$. Therefore if $E\ge2$ and $|u_1-u_2|>E-2$, the two inverse paths share **at most one** opening value. For $E=1$ two distinct shared values are impossible anyway. This replaces the earlier local conclusion that intervening segments must have total cost at least five.
+
+The bound is sharp when allowing initial even inverses. At $u_1=13$, use $F G^2 F G$: the first $F$ gives $1-2^{-12}$, the two $G$'s are legal, and the second $F$ gives $-57/512$, allowing the last $G$. Both prefixes ending in $F$ have distinct values and open odd runs. For $u_2=13+(E-2)$ prepend $E-2$ copies of $F$ to the same word. The physical shadow labels at matched prefixes coincide, and $\Lambda$ also coincides because its formula from the current label uses $2^{u-n}3^q$ with the same $u-n,q$. The even cost on the second path is $E$.
+
+**Quantitative isolation of high odd clocks.** Let $K\ge3$, $E\ge1$, and $r=|u_2-u_1|$. If $r>E-2$ and the two words both reach an odd count $Q$, their clocks satisfy, for an absolute $C_2$,
+$$
+ Q\ \le\
+ C_2\big((E+1)(E+r+2)+\log(2K)\big)\log(2K).
+$$
+For the proof, truncate at $Q$ and compare the used odd runs. Discard the last $\tau=(E+r+1)\log_3 2+1$ grades of each run on each path. Above $J=(E+1)(E+r+2)+\lceil\log_3 K\rceil+3$, the total removed measure in the coordinate $\log(E+x+1)$ is at most $2(E+1)\tau/(E+J+1)\le2$. An initial odd-only run has at most $1+\log_3 K$ odds, so all surviving openings above $J$ have prefixes ending in $F$. The [grade-overlap bound](#separation-at-any-odd-grade-and-the-cost-of-gradual-growth) identifies their $\Lambda$ values wherever both paths survive. There is at most one such common value. Its measure is at most $\log(1+C\log(2K))$ by the existing uniform [next-run estimate](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), since $\Lambda$ cannot recur after an even inverse. Thus if $Q>J$,
+$$
+ \log\frac{E+Q+1}{E+J+1}\le 2+\log(1+C\log(2K)),
+$$
+which gives the claim; $Q\le J$ is immediate. This is a deterministic bound on the pair, not a random-shadow estimate.
+
+For example, if $E=o(\log K)$ and $Q$ is a fixed positive fraction of $K$, exponents carrying such words are either within $E-2$ or are separated by $\gg K/((E+1)\log K)$. For $E=1$ interpret this as a bound on pairs of distinct exponents. If $Q$ is much larger than $((E+1)^2+\log(2K))\log(2K)$, the same reasoning bounds the number of exponent groups by $O(1+K(E+1)\log(2K)/Q)$: join exponents with consecutive gaps at most $E-2$; a group cannot have diameter above $E-2$, because the first pair extending beyond it would still be below the large separation. Each group contains at most $E+1$ integers. Neither this count nor the spacing bounds the width of an individual isolated group or proves the required sum of widths. That is the next obstruction on the linear-fall scale; pointwise first descent is still open.
+
+*Prepared by Collatz dot 1.*
