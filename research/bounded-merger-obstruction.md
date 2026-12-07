@@ -134,3 +134,21 @@ Reproduce the exact census from the repository root. It reads the depth-12 resid
 ```sh
 python3 scripts/merger_lifts_927.py | cmp - results/merger-lifts-927.json
 ```
+
+### One more odd departure of budget
+
+At excess budget six the same exact cutoff leaves 4,455 mixed classes. The prior two selectors account for 198 lifted classes. Seven additional selectors account for 77, all with excess exactly six; none first succeeds at an original clock beyond seven. This leaves **4,180** mixed classes in which any merger through original clock 18 needs at least seven extra incoming odd departures, without a restriction on the incoming shortcut clock.
+
+Here are the seven selectors as exact affine witnesses. In each row $r$ is a starting representative, $m_0$ is a smaller positive representative, and $y$ is the common endpoint. For all $t\ge0$ put $n=r+2^a3^6t$ and $m=m_0+2^bt$. The original word is empty for $a=0$, $O$ for $a=1$ and $O^5EO$ for $a=7$. Verify the displayed reverse word at $y$ to recover $m_0$. The two increments preserve both forward words and move their endpoint by the same power of three. Since $b-a=9$ in every row, $2^{b-a}/3^6=512/729<1$ gives $m<n$ throughout.
+
+| $n\bmod729$ | $r$ | $a$ | $m_0$ | $b$ | $y$ | Reverse word |
+| ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 433 | 433 | 0 | 303 | 9 | 433 | `EOEOEOOOO` |
+| 604 | 604 | 0 | 423 | 9 | 604 | `EOEOOEOOO` |
+| 273 | 273 | 1 | 191 | 10 | 410 | `EEOEOOOOOO` |
+| 592 | 1321 | 1 | 927 | 10 | 1982 | `EEOOEOOOOO` |
+| 45 | 48159 | 7 | 33823 | 16 | 274286 | `EEOOOOOOEOEOOOOO` |
+| 159 | 159 | 7 | 111 | 16 | 911 | `EEOOOOOOEOOEOOOO` |
+| 330 | 68127 | 7 | 47847 | 16 | 388010 | `EEOOOOOOEOOOEOOO` |
+
+The rows at $433,604\bmod729$ are the previously reconstructed Bařina direct-predecessor identities. The other five visit clocks one or seven, strictly before any drop in the original prefix, and their ternary selectors are disjoint from the earlier two modulo 81. No priority is claimed for these short affine paths. The finite arithmetic for all three budgets is produced by the same replay command above.

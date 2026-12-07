@@ -65,6 +65,95 @@
           33
         ]
       ]
+    },
+    {
+      "excess_cap": 6,
+      "classes": 4455,
+      "some_lift": 275,
+      "all_lifts": 275,
+      "kinds": [
+        [
+          0,
+          6,
+          4,
+          10,
+          "",
+          "EOEOOO",
+          99
+        ],
+        [
+          0,
+          9,
+          6,
+          433,
+          "",
+          "EOEOEOOOO",
+          11
+        ],
+        [
+          0,
+          9,
+          6,
+          604,
+          "",
+          "EOEOOEOOO",
+          11
+        ],
+        [
+          1,
+          10,
+          6,
+          273,
+          "O",
+          "EEOEOOOOOO",
+          11
+        ],
+        [
+          1,
+          10,
+          6,
+          592,
+          "O",
+          "EEOOEOOOOO",
+          11
+        ],
+        [
+          7,
+          13,
+          4,
+          60,
+          "OOOOOEO",
+          "EEOOOOOOEOOOO",
+          99
+        ],
+        [
+          7,
+          16,
+          6,
+          45,
+          "OOOOOEO",
+          "EEOOOOOOEOEOOOOO",
+          11
+        ],
+        [
+          7,
+          16,
+          6,
+          159,
+          "OOOOOEO",
+          "EEOOOOOOEOOEOOOO",
+          11
+        ],
+        [
+          7,
+          16,
+          6,
+          330,
+          "OOOOOEO",
+          "EEOOOOOOEOOOEOOO",
+          11
+        ]
+      ]
     }
   ]
 }

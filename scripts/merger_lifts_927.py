@@ -79,7 +79,7 @@ def main():
                                     for _, x, d, _, _ in trace[1:]):
                     raise SystemExit("unproved climbing hypothesis")
     summaries = []
-    for L in (3, 5):
+    for L in (3, 5, 6):
         modulus = BINARY*3**L
         count, full, kinds = 0, 0, Counter()
         for i in remaining:
@@ -93,7 +93,7 @@ def main():
                     if hit:
                         b, q, rev, all_lifts = hit
                         full += all_lifts
-                        kinds[a, b, q-s, r % 81, word, rev] += 1
+                        kinds[a, b, q-s, r % 3**max(0, q-s), word, rev] += 1
                         break
         summaries.append({"excess_cap": L, "classes": count,
                           "some_lift": sum(kinds.values()), "all_lifts": full,
