@@ -156,6 +156,8 @@ Every positive gain on the projected odd clock is a rational-center cancellation
 
 Long odd openings after short prefixes force nearby fall exponents to share an exact dyadic value and exhausted odd clock, even with different prefixes. This bounds the union of their translated intervals at one scale. [Local synchronization](research/descent-or-merger.md#a-long-opening-synchronizes-nearby-fall-exponents)
 
+Distinct dyadic values force essentially disjoint odd-grade intervals even after long histories; a polynomial odd clock at sublogarithmic even cost requires many runs long relative to their own earlier histories. [Grade separation and growth bound](research/descent-or-merger.md#separation-at-any-odd-grade-and-the-cost-of-gradual-growth)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
