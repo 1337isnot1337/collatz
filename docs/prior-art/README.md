@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
+
 The [slot rotation and truncation comparison](exceptional-paths.md#slot-rotation-and-mixed-place-truncation-for-sparse-odd-runs) identifies the rank-one identity and the fixed-power obstruction.
 
 See the [stopping-time and merger-budget comparison](mergers-and-sieves.md#terminating-odd-fractions-as-a-later-merger-budget).

@@ -3168,6 +3168,31 @@ The right side is a unit because $3\mid M$. These steps give label $1+2^{a_1}M+2
 **Fixed-depth barrier.** More generally, for every fixed $r\ge2$, the clearance shadow's ordinary label lies in the finite set $[0,3^r-1]$, since $f\le r+1$ in the bound $S_0\le3^{f-1}$. The zero ordinary label cannot support the required later odds. If every other possible cleared label reaches 1, a family of fresh arrivals with $e/\ell$ bounded below one by a fixed gap forces $\eta<1$ in the preceding section: extend the decoded integer shadow segment by its endpoint's bounded tail to first 1. If the segment already hit 1, removing full terminal laps and at most one residual step changes its net surplus by at most one. In either case the first-hit path has odd-minus-even surplus at least $\ell+1-e-O_r(1)$ and at most $\ell+O_r(1)$ odds. For $2\le r\le44$, the premise follows from [Barina's verified range](https://doi.org/10.1007/s11227-025-07337-0), because $3^{44}<2^{71}$. In particular $\eta_{11}<1$ would already imply the stronger terminating-path statistic that the second odd site demands. A promising genuinely different regime is to let the meeting depth grow with $\ell$: its clearance labels may then be large rather than a fixed finite list.
 
 
+
+## A growing restart depth reads a first-hit path to minus one
+
+**Collatz dot 2, 2026-12-07.** Use the shortcut map $T$ on integers, with $T(u)=u/2$ for even $u$ and $T(u)=(3u+1)/2$ for odd $u$. Let a positive $x\ge n>1$ begin $O^\ell E O^r$ with $\ell\ge1,r\ge2$. For every fresh visitor $1\le m<n$ at its last site, write $e$ for the total incoming even departures. With $A=3/2$, $\gamma=\log_2 A$, and $H_0=0$, $H_j=\sum_{i=1}^j 1/i$, the meeting depth must obey
+$$
+\gamma r\ \le\ e-1+\frac{H_{e-1}}{2\ln 2}.
+$$
+In particular growing $r$ faster than $(1+o(1))e/\gamma$ does not evade the incoming budget. This bound is in addition to the earlier bound in $\ell$, not a substitute for it.
+
+**Signed path and clock.** Put $X=x+1$ and use shifted labels. The physical endpoint equals $A^r(A^\ell X+1)/2$, divisible by $3^r$ in $\mathbb Z_3$. Its reverse word starts with $F:z\mapsto2z-1$ (the fresh even predecessor); its other letter is $G:z\mapsto2z/3$, legal for integers divisible by 3. Compare the very same reverse word from shifted zero (ordinary $-1$). The difference is multiplied by 2 or $2/3$, so through the first $r$ uses of $G$ every $G$ that is legal on the physical path is legal on the signed copy: before such a letter at most $r-1$ factors of 3 have been removed. The required $r$ uses do occur, since the [smaller-source cutoff](#a-later-restart-opening-costs-a-growing-number-of-incoming-halvings) forces at least $\ell+r$ odd inverses in the full word.
+
+Write the signed shifted label as $-D$. After the first $F$ it has $D=1$; subsequently $F$ sends $D$ to $2D+1$ and $G$ to $D/A$. These undo the deterministic map $U(D)=(D-1)/2$ for odd $D$, $U(D)=3D/2$ for even $D$, on nonnegative integers, with $U(0)=0$. Thus, read forward from the end of any nonempty copied prefix, this is a *first* hit of zero by $U$, equivalently a first hit of $-1$ by $T$ from $-D-1$. All positive deficits on the prefix are distinct: if one repeated, its deterministic forward path would cycle without reaching zero. At the $r$th $G$, let $a$ count the $F$ letters so far. Starting with the first $F$, the total multiplicative contribution of the remaining $F$ letters is $2^{a-1}$ times factors $1+1/(2D)$ at their distinct positive incoming deficits. Hence
+$$
+1\le D \le 2^{a-1}A^{-r}\prod_{i=1}^{a-1}\left(1+\frac{1}{2i}\right)
+       \le 2^{a-1}A^{-r}\exp(H_{a-1}/2).
+$$
+Use $a\le e$ to conclude. No distribution of signed paths is assumed.
+
+**Exact clearance labels.** At reverse clock $r+1$, write $f$ for the number of $F$ letters; the number of $G$ letters is then $r+1-f\le r$. The dyadic shadow started at $A^r/2$, and its leading term at this clock is $2^{f-1}A^{f-1}=3^{f-1}$. Thus the earlier ordinary positive clearance label is $3^{f-1}-D-1$. Conversely, for any $D>0$ whose first $U$-hit of zero takes $r+1$ steps, reverse that path. Its $f$ odd $U$ departures become $F$ letters, and its even departures become $G$. The first letter is necessarily $F$ (the positive direct predecessor of zero is 1). The physical endpoint for every qualifying local itinerary is congruent to the signed label at each $G$ decision, so this entire clearance prefix is a legal physical prefix. The same coupling applies to the dyadic shadow, where the denominator drops by exactly 2 each step until it clears. This parametrizes clearance labels and their words, not the existence of a smaller visitor after clearance. For example the all-$F$ word has $D=2^{r+1}-1$ and gives the growing ordinary target $3^r-2^{r+1}$. Applying the distinct-deficit estimate just at clearance instead gives
+$$
+\gamma(r+1-f)\ \le\ f-1+\frac{H_{f-1}}{2\ln2}.
+$$
+Thus unbounded meeting depth genuinely requires growing pre-clearance cost. The main missing step on this branch is to find a signed first-hit path whose clearance target also has a sufficiently odd-heavy *positive* predecessor, with the two actual clocks and the smaller-start inequality satisfied. Neither signed realizability nor the existence of growing clearance targets implies that joint condition.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

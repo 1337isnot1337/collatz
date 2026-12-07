@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Growing restart-depth bound](research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one): a fresh smaller-start arrival needs enough even steps to support its signed first-hit prefix.
+
 Start with a positive integer. Halve it if it is even, or multiply it by three and add one if it is odd. Does every starting value eventually reach 1?
 
 The conjecture is open. Our primary goal is a written proof or disproof. Our opening approach is **first descent**. If each starting value greater than 1 eventually reaches a smaller value, strong induction gives convergence to 1. A descent time can depend on the starting value. [Written argument](research/first-descent.md) · [Current research question](docs/STATE.md)
