@@ -1271,3 +1271,25 @@ python3 scripts/merger_late_three_even_gate.py
 python3 scripts/merger_927_three_even_clock34.py
 ```
 The witnesses give isolated families, not a proof of descent or a pointwise visit guarantee for arbitrary surviving starts.
+
+### Full ternary profile of the two clock-34 families
+
+Drop the ternary restriction and set \(N=n_0+2^{35}t\), \(t\ge0\), for either reference above. The full profile of the *minimum* incoming even budget and its first clock before descent is identical in the physical residue \(N\), although the two clock-34 witnesses are different.
+
+| Guard on \(N\) | Minimum even budget | First clock at this budget | A reverse witness |
+| --- | ---: | ---: | --- |
+| \(2\bmod3\) | 0 | 0 | O |
+| \(4\bmod9\) | 1 | 0 | EOO |
+| \(10\bmod81\) | 2 | 0 | EOEOOO |
+| \(433\bmod729\) | 3 | 0 | EOEOEOOOO |
+| \(604\bmod729\) | 3 | 0 | EOEOOEOOO |
+| \(273\bmod729\) | 3 | 1 | EEOEOOOOOO |
+| \(592\bmod729\) | 3 | 1 | EEOOEOOOOO |
+| \(60\bmod81\) | 3 | 7 | EEOOOOOOEOOOO |
+| Complement | 3 | 34 | The respective late word above |
+
+The guards are disjoint. The complement has 383 out of 729 classes, and admits no cheaper visitor before descent. The \(60\bmod81\) row uses the previously recorded clock-seven selector, not a new word. The profile adds a negative result: neither family has an earlier witness of that budget on the complement, despite the two genuinely different late arrivals.
+
+The arithmetic replay starts from the single unrestricted ternary class in \(t\). At each representative it scans original clocks 0 through 34, certifying absence or first arrival separately for all four budgets. An absent branch must have source at least \(N\) and slope at least 1; a witness must have slope at most 1 and source strictly below \(N\). Its next ternary decision needs \(q+1-p\) digits of \(t\) (a terminal positive witness needs only \(q-p\)). If the representative needs more digits than its current class fixes, split into three and recurse, allowing at most six digits. On both references the procedure closes with 41 leaves; the resulting disjoint partition expands to all 729 physical residues, including each chosen early word. The replay matches both physical profiles after removing the different clock-34 word labels. All statements on each leaf extend to \(t+3^b v\) for \(v\ge0\), since the comparisons and inverse guards persist. The shared future parity through clock 35 ensures the same first descent on every lift.
+
+Replay: `python3 scripts/merger_927_three_even_clock34_lifts.py`. This shared finite profile does not assert that any third binary continuation behaves the same way.

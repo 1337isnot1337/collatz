@@ -257,3 +257,5 @@ The [one-even landing gate](research/bounded-merger-obstruction.md#a-sharp-one-e
 A [two-even landing gate](research/bounded-merger-obstruction.md#a-sharp-two-even-gate-at-a-mixed-late-landing) characterizes the first shallow visitor in a mixed late height band. On a full 927 lift, 44 of 81 ternary classes first meet with that budget at clock 50; none of those admits one even before descent.
 
 The [three-even landing classification](research/bounded-merger-obstruction.md#six-three-even-gates-at-a-mixed-late-landing) leaves six exact residue gates after cheaper visitors are excluded. Two 927 lift families first meet within that budget at clock 34.
+
+Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

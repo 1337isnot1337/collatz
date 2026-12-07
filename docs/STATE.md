@@ -104,6 +104,8 @@ A [two-even landing gate](../research/bounded-merger-obstruction.md#a-sharp-two-
 
 The [three-even landing classification](../research/bounded-merger-obstruction.md#six-three-even-gates-at-a-mixed-late-landing) leaves six exact residue gates after cheaper visitors are excluded. Two 927 lift families first meet within that budget at clock 34.
 
+Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
+
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
 
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
