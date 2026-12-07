@@ -48,6 +48,8 @@ The incoming path need not expand before a merger. If the path from a smaller vi
 
 For a hypothetical least coefficient-safe start, every ordinary smaller-start merger with both clocks at most 44 is an exclusion, even if the incoming prefix contracts. This transfers the existing depth-12 and ternary screens (169,056 remaining coarse classes) and the documented 3-step/41-step witness. It does not bound the clock needed for any remaining start. [Bounded-clock conversion](../research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)
 
+An exact capped merger screen over all 144 retained binary parents reduces the coarse count from 169,056 to **159,894** classes modulo $4096\cdot2187$. It allows original clock up to 12 and seven extra incoming odd steps; the affine bound limits the incoming clock to 23. This is a union relative to the coarse baseline, overlapping some previously recorded selectors, not coverage of the survivors. [Congruence proof and replay](../research/descent-or-merger.md#early-merger-screen-at-seven-extra-odd-departures)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

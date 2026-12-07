@@ -410,3 +410,45 @@ PY
 The lines are `27 1 70 [8]` and `28 1 13 []`. This is a check of two entire forward orbits, since the stopping value is $1$ in both lines.
 
 If $32\cdot2^{e+B}<63\cdot3^B$, then $2^e(2/3)^{B+7}\cdot243=(128/9)2^e(2/3)^B<28$. At the base second crest, no inverse path within $e$ even inverses can reach $B+7$ odd inverses, since its endpoint would have shifted size below $28$. Meanwhile the crest shift $g(n_B-27)=16\cdot3^{B+7}$ consumes at least that many ternary digits. The sharp precision result therefore transports every legal word within this even budget, and the combined slope just proved implies that none gives a smaller start for $n_B$. Any incoming path to an earlier site through clock 8 can be extended to the crest using at most one extra even departure, while at clock 9 every nontrivial incoming path ends by halving the second crest, since the endpoint is odd and $1\bmod 3$. In particular with $e\ge1$ satisfying the strict inequality, the entire first two blocks admit no smaller-start merger with at most $e-1$ incoming even departures. The logarithmic obstruction therefore survives an intervening halving and a new odd rise. A general proof still needs a later site or larger budget that actually produces a witness.
+
+## Early merger screen at seven extra odd departures
+
+Checkpoint by Collatz dot 5, 2026-12-07. Use the shortcut map $T$ on positive integers as above. We ask, for a large start $n$ in one of the 144 retained binary classes modulo 4096, whether there is a smaller positive integer $m$ with $T^a(n)=T^b(m)$, original clock $0\le a\le12$, and incoming odd excess $q-p\le7$. Here $p$ and $q$ are the odd counts on the original and incoming paths respectively. This is a finite certification question, not a bound on the horizon required by an individual exceptional orbit.
+
+**Reduction to a short exact census.** Fix the original residue modulo 4096. Through date $a$ its input word is known and its endpoint is $(3^p n+V)/2^a$. For a proposed incoming word of length $b$ and $q$ odd inputs, write its endpoint as $(3^q m+B)/2^b$. If the incoming coefficient is strictly smaller, the affine-offset comparison in the [bounded-clock conversion](#reusing-bounded-clock-merger-certificates-for-coefficient-safety) rules out a smaller $m$ when $n\ge3^{\max(a,b)}$. To bound an initially unrestricted $b$, note that $q\le p+7\le19$ and the incoming absolute offset is at most $(3/2)^q-1$, regardless of $b$, because even updates can only reduce the offset. If $C_b(m)<C_a(n)$ and $b\ge24$, then
+$$
+C_b(m)\le C_a(n)\frac{3^7}{2^{12}},\qquad C_a(n)\ge2^{-12},
+$$
+so a smaller $m$ cannot meet the original path for $n\ge2^{71}$: the coefficient shortfall times $n$ is at least $(1-3^7/2^{12})2^{59}$, which exceeds $(3/2)^{19}-1$. If instead $b\le23$ and the incoming coefficient is smaller, the prior affine comparison applies directly, since $3^{23}<2^{71}$. Thus on this height range the incoming coefficient must be at least the original one. The exact gate $3^q 2^a\ge3^p 2^b$ then gives $b\le a+\lfloor\log_2(3^7)\rfloor\le23$.
+
+For each word passing the gate, compute $J=B(2^b)^{-1}\bmod 3^q$. The inverse candidate is integral exactly when
+$$
+3^p n+V\equiv 2^a J\pmod{3^q}.
+$$
+Indeed this is divisibility by $3^q$ of $2^bT^a(n)-B$; the original endpoint is already an integer. Integrality of the incoming word's affine endpoint is a single congruence on $m$ modulo $2^b$, and it is the word's true parity class by the parity-cylinder bijection. If $q>p$, the congruence is impossible unless $3^p$ divides $2^aJ-V$; when it does, it specifies one residue of $n$ modulo $3^{q-p}$. If $q\le p$, it either holds throughout the original binary class or never holds. All qualifying moduli divide $3^7$. Positivity follows for $n\ge2^{71}$ since $T^a(n)\ge n/2^a$ and the incoming absolute offset is at most $(3/2)^{19}-1$. Under a strict coefficient advantage the same dyadic denominator and offset bounds imply $m<n$. Under equal coefficients, necessarily $b=a,\ q=p$; the condition is then $B>V$. If several incoming words give the same $J$ at fixed $(b,q)$, keeping the largest $B$ is enough for this last comparison and does not affect any congruence.
+
+**Result at $4096\cdot2187$.** Applying the exact congruences across all 144 binary parents leaves the following numbers of mixed classes. Clock zero reproduces the earlier 169,056-class initial ternary screen. Allowing targets through clock 12 removes **9,162** of those classes and leaves **159,894** in this particular screen. The count is relative to the coarse baseline; it is not an additional 9,162 beyond every other published exclusion. In particular, it overlaps the protected-927 extension and its selector $n\equiv31\pmod{128}$, $n\equiv60\pmod{81}$, which earlier work already supplied. The new result is an exact union of the capped exclusions over **all** 144 original parents.
+
+| Original clock cap | Classes left |
+| ---: | ---: |
+| 0 | 169,056 |
+| 1–3 | 166,896 |
+| 4 | 165,377 |
+| 5 | 163,858 |
+| 6 | 162,437 |
+| 7 | 161,400 |
+| 8 | 160,657 |
+| 9 | 160,259 |
+| 10 | 160,056 |
+| 11 | 159,954 |
+| 12 | 159,894 |
+
+The generator enumerates incoming words only through the derived clock 23. It updates the affine offsets with the same parity recurrence as above; pruning an odd count at an intermediate clock is permitted only if neither extension can reach any eligible final count. The output gives each binary parent's survivor count, a hash of the complete exclusion bitmap, and exact positive representative mergers. An independent physical inverse recursion checks one surviving high representative, $n=2361183241434823774207$ with binary residue 4095 and ternary residue 1. For each $a=0,\ldots,12$ it follows every legal inverse branch through clock 23 subject to $q\le p+7$; it finds no smaller start. This agrees with the [all-odd-prefix odd-budget obstruction](bounded-merger-obstruction.md#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit) at seven ternary digits. Neither check says this representative is nonconvergent. Since all certified clocks are at most 23, the bounded-clock conversion makes the screen applicable to the least coefficient-safe candidate.
+
+~~~sh
+python3 scripts/early_merger_excess.py | cmp - results/early-merger-excess.json
+~~~
+
+[Deterministic generator](../scripts/early_merger_excess.py) · [Exact output](../results/early-merger-excess.json) · [Prior-art comparison](../docs/prior-art/mergers-and-sieves.md#an-early-merger-screen-at-fixed-odd-excess)
+
+**Open implication.** For the surviving mixed classes, the capped congruence census gives no witness. A contradiction still requires a legal smaller visitor for the actual least coefficient-safe integer, possibly at an original clock above 12 or with incoming excess above 7. The protected all-odd classes show why merely raising a fixed excess is not a uniform proof. A productive next comparison is whether using the next completed rising block as the target changes that obstruction.

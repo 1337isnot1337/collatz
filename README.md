@@ -68,6 +68,8 @@ The clock of a paired return is bounded by its odd budget. The complete all-cloc
 
 A finite-state recurrence now counts paired inverse branches through any specified odd budget without scanning every binary cylinder at the full clock bound. [Counting argument and replay](research/left-to-solve-hypotheses.md#exact-finite-state-count-by-odd-budget)
 
+A capped early-merger census reduces the coarse screen for the least coefficient-safe start to 159,894 classes modulo $4096\cdot2187$. It is not a uniform merger guarantee. [Exact census and replay](research/descent-or-merger.md#early-merger-screen-at-seven-extra-odd-departures)
+
 ## Repository layout
 
 | Path | Contents |
