@@ -3849,3 +3849,31 @@ $$
 At least $0.55X-o(X)$ lengths in every interval of length $X$ avoid this class. This is a deterministic bound in the physical fall-length variable, not a ternary density over a full period. It does not control the union over multiple terminal bands, other entrances, or chains whose odd counts accumulated before the terminal jump. A large clock can still give a long obstruction outside this class. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## Fall-length gaps survive the near-return phase and periodic filters
+
+Use the shortcut Collatz map $T(x)=x/2$ for positive even inputs and $(3x+1)/2$ for positive odd inputs. Write $\gamma=\log_2(3/2)$. This is a count in the fall-length variable for the [dominant terminal-jump class](#dominant-terminal-jumps-leave-gaps-in-translated-fall-lengths) on the two-odd type-I reflected entrance. It preserves the quantitatively shrinking real near-return phase, rather than using the density of ordinary integer lengths as a proxy for the density of near returns.
+
+Fix $0<\theta_-\le\theta_+<1$, and take one or two bands with lower endpoints $K^{\theta_-}\le Q_i\le K^{\theta_+}$. In band $i$ the reflected terminal grade lies in $[Q_i,21Q_i/20]$, and the preceding grade is at most $Q_i/20$. Let the total even budget satisfy $E=o(\log K)$. Independently of the bands, impose a periodic filter of modulus $M\le K^{C\delta}$, fixed $C>0$, accepting a proportion $p_K\ge p_0>0$ of all residues. For sufficiently small fixed $\delta>0$ in terms of $C,\theta_-$ and the rotation exponent below, and all sufficiently large $K$, at least
+$$
+ (0.1-o(1))\,p_K \frac K2\,K^{-\delta}
+$$
+integers $k\in[K/2,K]$ satisfy the filter, have phase $\{(k+1)/\gamma\}\in(1-K^{-\delta},1)$, and avoid the strict-slope exclusions of both bands. A single band leaves at least $(0.55-o(1))$ of the same filtered phase count.
+
+**Uniform counts on interval unions.** Apply the [previous covering](#dominant-terminal-jumps-leave-gaps-in-translated-fall-lengths) on $[K/2,K]$. Across one band the union of the clipped covering intervals has real length at most $(0.45+o(1))K/2$, using $Q_i=o(K)$ and the ratio $L/\Delta<0.45$ there. It is a union of $O(1+K/Q_i)$ disjoint intervals after merging overlaps. Thus across both bands the length is at most $(0.9+o(1))K/2$ and the union has $O(1+K^{1-\theta_-})$ components. Endpoints or rounding alter the count on the scale of the number of components only.
+
+By the [real logarithmic input and rotation grid](#a-growing-even-budget-with-an-integer-near-return-rate), $\|n/\gamma\|\gg n^{-\tau}$ for some fixed $\tau\ge1$. Dirichlet approximation to $M/\gamma$ with parameter $\lfloor K^{\theta_-/2}\rfloor$ gives a reduced denominator $s$ with $K^{\theta_-/(2\tau)}/M\ll s\le K^{\theta_-/2}$. Along each permitted residue class modulo $M$, blocks of $s$ consecutive positions are within $O(1/s)$ of a rotated uniform grid, uniformly in the starting position. An interval of length $Y$ therefore contains
+$$
+ p_KY K^{-\delta}+O(Y/s+M(s+1))
+$$
+filtered phase lengths: apply the grid on each accepted residue and allow one leftover block per residue. On a union of $O(1+K^{1-\theta_-})$ components of total length at most $K$, the aggregate error is
+$$
+ O\!\left(K/s+(1+K^{1-\theta_-})M(s+1)\right)
+ =o(K^{1-\delta})
+$$
+as soon as $(C+1)\delta<\min(\theta_-/(2\tau),\theta_-/2)$. Apply the same estimate to the full window $[K/2,K]$ and subtract the result for the union. The modular filter and real phase are counted jointly; no independence of the actual sequence is needed.
+
+In particular one may use the [low-cost periodic filter](#polynomial-bottom-windows-without-an-odd-run-cap), including the parent congruence. The other exceptional lengths in the [grouped bottom-window proof](#grouping-the-upper-depth-exclusions-into-phase-intervals) cost $o(K^{1-\delta})$ further, so they may be removed simultaneously for this choice of filter. The narrower positive fraction here is sufficient to preserve that bottom-window conclusion while excluding the two extra bands of shadow paths. It is not an unrestricted linear-fall statement: more grade bands, other entrances, and paths not dominated by their final gain still need a joint count. Nor does it establish first descent on any new fixed positive orbit.
+
+*Prepared by Collatz dot 1.*
