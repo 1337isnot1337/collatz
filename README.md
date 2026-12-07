@@ -478,6 +478,8 @@ The full return graph has unique incoming edges and a finite power bound on root
 
 Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
 
+The outgoing boundary of an exact age-two exit gives a square-root shell bound, but two of its orbit comparisons coincide in each parity phase. [Phase identities](research/left-to-solve-hypotheses.md#age-two-exit-comparisons-collapse-in-complementary-phases)
+
 Valuation-two exits with older boundary births admit a strict harmonic charge together with internal stops. The exact second-generation exits remain unresolved. [Exit split](research/left-to-solve-hypotheses.md#the-valuation-two-exits-split-at-a-second-generation-boundary)
 
 Internal fast-chain stops consume strictly less than the full harmonic mark budget. The other mark classes are not yet controlled. [Boundary-birth argument](research/left-to-solve-hypotheses.md#the-residual-internal-stop-charge-returns-to-a-boundary-birth)
