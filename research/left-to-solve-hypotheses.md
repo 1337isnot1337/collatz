@@ -259,6 +259,45 @@ where interior logarithms are natural. The comparison series is bounded by the c
 
 The remaining task is to bound the first-mark weight below the displayed valuation cutoff. For the $8u+5$ class the concrete next gap is to control returns through the two even representatives without charging the same odd birth back to itself with total weight at least one. Neither a fixed cap on valuation nor the existence of a directed transition on a specified core is asserted. No computation or formal build was used.
 
+### Fast odd-mark chains have a sharp terminal weight loss
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Let $b$ be any binary labeling invariant under $T$, and mark $n$ when $b(n)=b(n+1)\ne b(2n+1)$. Consider only marked $n=8u+5$ with $u\ge0$. Write $t=3u+2$. In the preceding transfer to an even mark, the smaller choice $2t$ maps to the adjacent boundary with right endpoint $q=9u+8$; the larger choice $4t$ maps to the boundary with right endpoint $q'=18u+14$. The even-mark boundary map is the one proved above. If the smaller choice is made, any birth of its boundary has index at most $(q-1)/2$. And if the larger choice is made with birth age at least two, the birth index is at most $(q'-1)/4$. In both cases the birth index is at most $9n/16+1$.
+
+The remaining case, called a fast edge here, is the larger choice with boundary age one. The boundary is the right child of its birth (since $q'$ is even), at the marked index
+$$
+ s=(q'-2)/2=9u+6=(9n+3)/8,\qquad s+3=(9/8)(n+3).
+\tag{10}
+$$
+The two marks have the same orientation color, by the right-child rule. Continue taking fast edges only while the current index is a marked $5\bmod8$ start with such an edge. The terminal is the last mark reached by fast edges (including the initial mark if no edge is taken). A terminal outside $5\bmod8$ is allowed. Every fast edge reduces $v_2(n+3)$ by three, so the chain always stops, though its index grows. Its terminal $s$ satisfies $s+3\le(n+3)^{\log_8 9}$.
+
+**Exact two-color transport within the class.** Write $w=u+1$, so $n=8w-3$. By the preceding $5\bmod8$ calculation the mark condition is
+$$
+ A(w)=B(w)\ne C(w),\qquad
+ A(w)=b(3w-1),\quad B(w)=b(9w-1),\quad C(w)=b(27w-7).
+$$
+Here $27w-7=9(3w-1)+2$, the shortcut image of $6(3w-1)+1$. If the next index from (10) is still $5\bmod8$, then $8\mid w$ and the new parameter is $w'=9w/8$. The branch on $3w-1$ is three odds, and the branch from $27w-7$ is odd, even, odd, so
+$$
+ T^3(3w-1)=81w/8-1,\qquad T^3(27w-7)=243w/8-7.
+$$
+These give $B(w')=A(w)$ and $C(w')=C(w)$. Also $3w-1$ is odd, so the larger even image is mandatory. From a marked $n$ with $8\mid w$, the next index is a mark exactly when $A(w')=A(w)$; in that case the target boundary is its right child, so the edge is indeed fast. Thus the opposite arm is preserved and the precise unresolved event between two in-class links is a change on the $A$ arm, not a fresh unconstrained choice on both arms.
+
+**Harmonic cost of a terminal.** Define $K(s)=\lfloor v_3(s+3)/2\rfloor$ and $W(s)=(9/8)^{K(s)}$. Any source reaching $s$ in $k$ fast edges has
+$$
+ n_k+3=(8/9)^k(s+3),\qquad 0\le k\le K(s).
+$$
+There is at most one source at each $k$. For $k\ge1$, the candidate has $n_k+3\ge8^k$ and $n_k\equiv5\bmod8$, so $n_k+1\ge (n_k+3)/2$ (also true for $k=0$). Summing the geometric weights yields
+$$
+ \sum_{k=0}^{K(s)}\frac{1}{n_k+1}\le \frac{18W(s)}{s+3}.
+\tag{11}
+$$
+All the arithmetic candidates exist, although they need not be actual marks. The deepest candidate alone has weight at least $W(s)/(s+3)$, so the multiplier in (11) has the right order for the arithmetic inverse map.
+
+A sharp density form is available. For any set $S$ of terminals let $\delta_j=2^{-j}\#(S\cap[2^j,2^{j+1}))$, for integers $j\ge0$. On the full shell, the fraction with $K(s)\ge k$ is $O(9^{-k})$ uniformly in $j,k$: the class is $s\equiv-3\bmod9^k$, and if it intersects the shell, $9^k\le2^{j+1}+2$. Put $\theta=\log_9 8$. If $\delta_j>0$, split the weighted shell sum into $K(s)\le K_0$ and $K(s)>K_0$, with $K_0=\lfloor\log_9(1/\delta_j)\rfloor$. Normalizing by $2^j$, the two contributions are at most $\delta_j(9/8)^{K_0}$ and $O(8^{-K_0})$, respectively, by the tail count and a geometric sum. Both are $O(\delta_j^\theta)$. Empty shells contribute zero. By (11), summability of $\sum_j\delta_j^\theta$ for the actual terminal set controls all the marked sources in this class; ordinary terminal harmonic summability does not give this estimate just by counting.
+
+**Counterexample to ignoring the multiplier.** At integer shell $j$ put $k_j=\lceil a\log_9 j\rceil$ for fixed $1<a\le1/\theta$, and take every even endpoint $s$ in the shell with $9^{k_j}\mid s+3$. These arithmetic endpoints have shell harmonic mass $\asymp 9^{-k_j}\asymp j^{-a}$ by the exact progression modulo $2\cdot9^{k_j}$. Their $k_j$-step arithmetic preimages have shell-of-origin total weight $\gg 8^{-k_j}\asymp j^{-a\theta}$. They are distinct across all shells: if two forward chains from the same $n$ reached two different even endpoints, the earlier endpoint would be an intermediate positive iterate in the other's arithmetic chain and therefore $5\bmod8$, a contradiction. Thus the endpoints have finite harmonic mass but the arithmetic sources have infinite mass. This counterexample does not assign actual basin labels or claim that these sources realize any fast edge in the marked graph.
+
+The unresolved step is now to bound the density or weighted harmonic mass of the actual terminal set (or use the preserved $C$ arm to improve (11) for true edges). Finite chain length, an unweighted mass estimate at the terminals, and the two arithmetic congruences alone are insufficient. Odd indices outside $5\bmod8$ also remain. No computation or formal build was used.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

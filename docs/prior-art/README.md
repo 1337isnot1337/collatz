@@ -352,6 +352,8 @@ The [odd-only harmonic reduction](inverse-orbits-and-sufficient-sets.md#the-odd-
 
 The [odd-core valuation compression](inverse-orbits-and-sufficient-sets.md#odd-core-valuation-compression) distinguishes the classical rising-block identity from the first-mark harmonic bound and its unresolved pointwise input.
 
+The [fast mark-chain terminal estimate](inverse-orbits-and-sufficient-sets.md#fast-mark-chain-terminal-weights) distinguishes actual color transport from the arithmetic obstruction to using an unweighted endpoint sum.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

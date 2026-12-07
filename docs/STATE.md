@@ -414,6 +414,8 @@ The mixed-triple harmonic criterion now needs only odd indices. The even mark ma
 
 Odd marks require $n+1=2^{v+1}y$ with odd $y\equiv(-1)^{v+1}\bmod4$, so their candidate indices have density $1/4$. Each core's first marked valuation carries at least $15/16$ of its odd mark mass; the explicitly summable high-valuation tail can be discarded. [Valuation compression and exact side transfer](../research/left-to-solve-hypotheses.md#odd-marks-compress-to-one-valuation-per-odd-core).
 
+The increasing $5\bmod8$ mark transfer has finite fast chains, but endpoints can amplify the harmonic weight by $(9/8)^{\lfloor v_3(s+3)/2\rfloor}$. Shell densities $\delta_j$ of terminals suffice with $\sum_j\delta_j^{\log_9 8}<\infty$; a disjoint arithmetic family rules out merely unweighted summability as a generic argument. [Fast-chain proof and obstruction](../research/left-to-solve-hypotheses.md#fast-odd-mark-chains-have-a-sharp-terminal-weight-loss).
+
 The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)
