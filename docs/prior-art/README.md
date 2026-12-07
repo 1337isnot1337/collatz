@@ -336,3 +336,5 @@ The [strip occupation moment comparison](exceptional-paths.md#strip-occupation-m
 The [bridge synchronization comparison](exceptional-paths.md#arithmetic-synchronization-of-short-bridges-between-rising-landings) separates global contraction-clock counts and single-word rotations from collinearity of short returns on one segment.
 
 The [two-departure negative-cycle comparison](mergers-and-sieves.md#a-second-departure-after-the-negative-cycle-break) distinguishes pointwise capped arrival exclusion from density and supplied word lifts.
+
+The [clock-word comparison](exceptional-paths.md#rational-catalan-multiplicity-at-one-actual-return-clock) distinguishes the classical rotation count, rational-cycle ordering, and physical finite suffix minima on positive integer paths.
