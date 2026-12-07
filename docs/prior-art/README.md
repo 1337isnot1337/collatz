@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [slot rotation and truncation comparison](exceptional-paths.md#slot-rotation-and-mixed-place-truncation-for-sparse-odd-runs) identifies the rank-one identity and the fixed-power obstruction.
+
 See the [stopping-time and merger-budget comparison](mergers-and-sieves.md#terminating-odd-fractions-as-a-later-merger-budget).
 
 The [sparse-floor control comparison](exceptional-paths.md#a-sparse-floor-control-with-growing-window-meanders) separates the rare local laws from an actual integer-orbit near-floor lower bound.
