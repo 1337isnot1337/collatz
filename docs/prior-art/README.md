@@ -6,7 +6,7 @@ The GitHub repository audit covers all 305 results on the pinned main branch of 
 
 The [rational record-limit comparison](exceptional-paths.md#rational-record-limits-versus-prescribed-rational-cycles) separates rational cycles with prescribed parity from ternary limits of a single integer orbit, where a formal edge can introduce a power-of-two denominator.
 
-The [two-run S-part comparison](exceptional-paths.md#two-adjacent-odd-runs-and-s-parts) uses a published squarefree-polynomial bound; it is distinct from the wave-pair prime-discovery result.
+The [two-run S-part comparison](exceptional-paths.md#two-adjacent-odd-runs-and-s-parts) uses a published squarefree-polynomial bound; it is distinct from the wave-pair prime-discovery result. The [multi-run refinement](exceptional-paths.md#fixed-multi-run-windows-and-the-subspace-theorem) uses the rational form of the Subspace Theorem, not repeated-word rank.
 
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 

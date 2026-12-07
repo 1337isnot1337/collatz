@@ -588,3 +588,39 @@ $$
 Equivalently if $E(t)$ counts even departures among the first $t$ shortcut inputs of an unbounded positive orbit, then $\liminf_{t\to\infty} E(t)/\log t\ge 2/\log(\log_2 3)$. The time of $n_i$ relative to $n_0$ is exactly $i+S_i$; times between $n_i$ and $n_{i+1}$ have at least $i$ even departures and are at most the latter time. This is a pointwise necessary logarithmic lower bound, not a positive density of even inputs. In the three-clock model it excludes run counts with geometric growth above $\sqrt{\log_2 3}$, but it does not exclude $a_i\to\infty$ with, for example, linear growth of the lengths: the resulting inequality on $S_i$ allows that scale and does not establish that any such prescribed sequence is realizable.
 
 **Limit of a one-pair argument.** For any integers $a,b\ge2$, impose $X\equiv2^{a+1}\pmod{2^{a+2}}$ and $X\equiv1+3^b\pmod{3^{b+1}}$. CRT supplies a representative $X\in[M,2M)$, $M=2^{a+2}3^{b+1}$. Then $X_i=X$ is the middle value of a genuine pair of successive runs of lengths $b,a$: take $X_{i-1}=2^{b+1}(X-1)/3^b$, which has exact two-adic valuation $b+1$ because $X-1$ is odd, and apply the displayed recurrence twice. All the corresponding starts are positive. At this middle value $2^{a+1}3^b\asymp X$. Thus no exponent strictly below one works uniformly in (1) just from the two adjacent runs. A further restriction must use a longer chain along one fixed positive start, not a stronger bound on the two congruences alone.
+
+### Arbitrary fixed run windows force superlogarithmically many even steps
+
+Use the positive shortcut map and the shifted even-departure variables of the preceding section: $X_i=n_i+2$ and $a_i=v_2(X_i)-1$. For every fixed integer $L\ge1$ and every $\eta>0$, there is a constant $C(L,\eta)$ such that **every positive orbit segment**, whenever it contains the indicated $L$ preceding odd runs and the indicated following run, satisfies
+$$
+2^{a_i+1}\,3^{B_i}\le C(L,\eta) X_i^{1+\eta},
+\qquad B_i=\sum_{j=i-L}^{i-1}a_j. \tag{2}
+$$
+In particular along any individual unbounded positive orbit, if $E(t)$ counts even departures through the first $t$ shortcut inputs, then
+$$
+\lim_{t\to\infty} \frac{E(t)}{\log t}=+\infty .
+$$
+This improves the fixed constant in the two-run bound. It does not yield a positive lower density of even departures, and it does not preclude the three-clock model.
+
+**Finite-window proof of (2).** Put $A_0=1$ and $A_h=\prod_{j=i-h}^{i-1}(3^{a_j}/2^{a_j+1})$ for $1\le h\le L$, all at the chosen endpoint. They are positive rational $\{2,3\}$-units, meaning their numerators and denominators involve only those primes. The affine identity is
+$$
+R_i:=X_i-\sum_{h=0}^{L-1}A_h=A_L X_{i-L}.
+$$
+Thus $|R_i|_3\le3^{-B_i}$, and $|X_i|_2=2^{-(a_i+1)}$, with $|p|_p=p^{-1}$. Each $X_{i-h}\le2^h X_i$ by the lower bound $X_{j+1}\ge X_j/2$, and $A_h/X_i\le1/X_{i-h}$ by positivity of the affine offsets.
+
+Suppose an infinite sequence of finite histories makes the ratio in (2) unbounded. It must have an infinite subsequence with $X_i\to\infty$ on which the ratio exceeds one: for bounded $X_i$, all $X_{i-h}$ and all valuations in the fixed window are bounded. On this subsequence every $X_{i-h}\to\infty$ for $0\le h\le L$, since finitely many bounded integer values at that location have only finitely many possible images after $h$ even departures. For each of the finitely many adjacent ratios $A_{h+1}/A_h$ with $0\le h<L-1$, pass to a subsequence on which its corresponding integer run length is constant or tends to infinity. Group consecutive $A_h$'s separated by constant ratios. Choose the first term $U_k$ of each group as its representative, in their original order, so $U_1=1$. Then $\sum_{h=0}^{L-1} A_h=\sum_{k=1}^s c_k U_k$ for fixed positive rational coefficients $c_k$. The quotient $U_{k+1}/U_k\to+\infty$ across groups, since at least one intervening run length tends to infinity and the fixed multipliers are positive. Also every $U_k/X_i\to0$.
+
+Apply the Schmidt–Schlickewei $p$-adic Subspace Theorem to $v=(X_i,U_1,\ldots,U_s)$, using coordinate forms at the real and two-adic places, and the coordinate forms with the first form replaced by $X-\sum_k c_kY_k$ at the three-adic place. All three lists consist of linearly independent forms. Clear denominators by multiplying by $2^D$, where $D$ is the largest denominator exponent among the $U_k$; the resulting integer vector $w$ is primitive. In fact the coordinate from $U_1=1$ is $2^D$ and one coordinate from the largest denominator is odd. Moreover $\|w\|_\infty\ll_L X_i^{L+1}$, since $2^D$ is a product of at most $L-1$ factors $2^{a_j+1}\le X_j\le 2^L X_i$, and $U_k\le X_i$. The product of the absolute values of these forms over the three places is invariant under the clearing factor $2^D$, and the $\{2,3\}$-unit coordinates contribute exactly one. The product is therefore
+$$
+X_i\,|X_i|_2\,|R_i|_3
+\le \frac{X_i}{2^{a_i+1}3^{B_i}}<X_i^{-\eta}.
+$$
+This is at most $\|w\|_\infty^{-\delta}$ for all sufficiently large $X_i$, with $\delta=\eta/(2(L+1))>0$. Thus one proper rational subspace contains infinitely many of the vectors $w$. A nonzero rational linear relation on that subspace holds also for $v$. Dividing by $X_i$ and taking the real limit shows the first coefficient vanishes. Among the remaining nonzero coefficients divide by the $U_k$ having largest index; the separation of successive representatives shows this coefficient also vanishes, a contradiction. All subsequence selections are for a fixed $L$, and the argument is ineffective.
+
+**Single-orbit consequence.** Set $\lambda=\log_2 3$ and $S_i=\sum_{j<i}a_j$ on a fixed unbounded orbit. The logarithmic identity of the preceding section gives $\log_2 X_i=(\lambda-1)S_i-i+O_{n_0}(\log(i+1))$. Insert this in (2) and use $a_i+\lambda B_i=S_{i+1}+(\lambda-1)S_i-\lambda S_{i-L}$. For all sufficiently large $i$,
+$$
+S_{i+1}\le\lambda S_{i-L}+\eta(\lambda-1)S_i.
+$$
+Use $L+1$ initial terms and induct with a trial upper bound $C r^i$, where $r>1$ solves $r^{L+1}=\lambda+\eta(\lambda-1)r^L$. Letting $\eta\downarrow0$ shows $\limsup_{i\to\infty}(i+S_i)^{1/i}\le\lambda^{1/(L+1)}$. Now take $L\to\infty$, after taking the limit in $i$ for each fixed $L$. It follows that $\log(i+S_i)=o(i)$. The shortcut time of the $i$-th even departure is $i+S_i$ up to a fixed initial segment, and arbitrary times are sandwiched between two adjacent such times. This proves the asserted limit. No growing-window estimate has been assumed.
+
+**Sharpness for fixed-length local histories.** Even with $L$ fixed and arbitrarily large, the exponent one in (2) cannot be reduced uniformly over finite positive orbit segments. Prescribe preceding lengths $b_1,\ldots,b_L\ge2$ in reverse order and a following length $a\ge2$. Inverting the consecutive even-departure map at the last value $X$ gives $Y=2^{b_1+1}(X-1)/3^{b_1}$; integrality is one residue modulo $3^{b_1}$. Allowing $X$ to vary by $3^{b_1}$ moves $Y$ by $2^{b_1+1}$, a ternary unit. Repeating, each successive inversion uniquely refines the residue modulo the next factor $3^{b_j}$. Independently prescribe $X\equiv2^{a+1}\pmod{2^{a+2}}$, and take a CRT representative in $[M,2M)$ for $M=2^{a+2}3^{b_1+\cdots+b_L}$. Every backward step produces a positive even value with exact two-adic valuation $b_j+1$, since the later value is even and its shifted difference $X-1$ is odd; each new value is at least $2^{b_j+1}$. The runs are all genuine and the left side in (2) is $M/2$. Thus a next improvement in time needs either estimates uniform when the history length grows with the height, or a separate restriction using how the histories overlap along one fixed start. This bound alone still allows, for example, linearly increasing odd-run lengths.
