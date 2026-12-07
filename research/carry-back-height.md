@@ -44,3 +44,39 @@ $$
 This rules out such a near-optimal carry-back at a sufficiently deep corridor on any individual positive orbit, without assuming a parity distribution. It does not rule out a longer inverse word or a different companion, and it does not force occurrence of the seven-halving motif. If sublinearly many post-cut evens spread through every macroscopic part of the clock, there may be no holes to save any precision in this argument. 
 
 This is a real finite obstruction, not just a choice of abstract marks. In the sharp $h=1,q=2$ construction take $m=\lfloor A/2\rfloor$ and keep the same first $A$ inverse odds. Choose any integers $e\to\infty$ with $e=o(A)$, and set $b=\lceil(m+e)\log_{3/2}2\rceil+1$. After the cut insert $e$ evens at odd clocks $j_i=\lfloor i b/(e+1)\rfloor$ for $1\le i\le e$, and finish the $b$ odds. Terminal integrality in (98) is one ternary class for $t$ modulo $3^b$, since its coefficient after clearing powers of two is a ternary unit. Impose the same independent binary condition as in the physical seven-halving construction. The Chinese remainder theorem permits arbitrarily large positive $t$ satisfying both conditions. All inverse branches are then legal because any ternary denominator, once present, could not be cleared by later inverse branches. The final shifted state is at most $2^{m+e}(2/3)^b(w+1)<w+1$, since all inverse affine offsets from the cut are nonpositive. These successful words have sublinear slack and normalized gaps tending uniformly to zero. Thus a bound on the number of post-cut evens alone cannot force a macroscopic hole, even for actual finite positive histories. A new step would have to control the arithmetic of those spread-out evens, force a usable cut by another mechanism, or bypass this companion.
+
+## The actual previous packet blocks spending only its digits
+
+Keep the preceding positive shortcut map and notation. Suppose $w$ itself follows an earlier odd start $w_-$ that takes exactly $P\ge1$ odd steps to its first even state and then exactly $g\ge1$ halvings to $w$. Put $w_-+1=2^P t_-$, $H=h+q$, $c_g=1-2^{-g}$, and
+$$
+ B_*=\left\lfloor (A-H-2)\frac{\log2}{\log(3/2)}\right\rfloor .
+$$
+If $A\ge12(H+g+1)$, every legal inverse word from the positive companion $y$ to a state at most $w$ uses strictly more than
+$$
+ A+\min(P,B_*)  \tag{99}
+$$
+odd inverses. No condition on the placement or number of evens in the extra word is needed. In particular, along any family with $P=(1+o(1))A$ and $H+g=o(A)$, the necessary odd clock is $(2-o(1))A$, rather than just the sharp one-packet lower constant $1+\eta$. The earlier CRT examples did not require the start $w$ to have this particular incoming packet.
+
+**Transfer an integer shadow after the first clock.** Suppose there is a successful word with $r\le A+B_*$ odds and $M$ evens. The [one-packet result](first-descent.md#carrying-a-smaller-companion-across-the-previous-corridor-has-a-sharp-extra-clock) rules out $r<A$ under this hypothesis on $A$. Write the final physical shifted value as $u_{\mathrm{ref}}+K(w+1)$ with $K=2^{M-H}(3/2)^{A-r}$ and $u_{\mathrm{ref}}$ the negative reference defined there. The loss is bounded by $2^M$, and
+$$
+ \frac{2^M}{K(w+1)}\le 2^{H-A}(3/2)^{r-A}\le 1/4.
+$$
+Success then gives $K\le4/3$ and $M\le H+(r-A)\log_2(3/2)+\log_2(4/3)<A$. At the cut of the first $A$ odd inverses, let $M_A$ be its even count and $d_A$ the positive integer magnitude of the negative reference. The actual incoming packet gives the exact identity
+$$
+ w+1=c_g+2^{-g}3^P t_- .
+$$
+Define a second, positive shifted shadow at that cut by $U_* = 2^{M_A-H}c_g-d_A$. It is integral, since $M_A-H-g\ge(A-H)/2-2-H-g\ge2$ by the one-packet even bound and the stated size hypothesis. To see positivity, the reflected product estimate there gives
+$$
+ d_A\le (4/3)^3(3/2)^{H-A}(9/4)^{M_A}.
+$$
+Since $M_A\le M<A$, and $c_g\ge1/2$, division by $2^{M_A-H}c_g$ bounds the ratio by $2\cdot 3^H(3/4)^{A-3}<1/2$. The size hypothesis makes the positive term at least four, so $U_*\ge2$ is the shift of a positive integer.
+
+The physical and shadow shifted values at the cut differ by $2^{M_A-H-g}3^P t_-$. At each further inverse even, their difference doubles; at each inverse odd it multiplies by $2/3$, with legality in both paths whenever the pre-step difference is divisible by three. Both paths therefore stay positive integers for any copied suffix with at most $P$ odd inverses. If the whole remaining suffix fits that clock, its shadow ends at $u_{\mathrm{ref}}+Kc_g<4/3$, because the reference remains negative. This contradicts the lower bound two for a positive shifted integer, proving (99).
+
+More precisely, if $A+P<r\le A+B_*$, let $M_P$ be the total even count at the $P$th extra odd inverse. That intermediate shadow is still a positive integer in shifted coordinates, so $K_Pc_g>2$ at that cut. Comparing $K/K_P=2^{M-M_P}(2/3)^{r-A-P}$ with $K\le4/3$ gives
+$$
+ (r-A-P)\log(3/2)>(M-M_P)\log2+\log(3/2)+\log(1/c_g).
+$$
+Thus evens after exhaustion of the already available digits also cost extra odd time. A separate quick obstruction applies to any word with the same $A$-odd prefix when $U_*\equiv1\bmod3$: the physical shifted value has the same residue because $P\ge1$, so the physical unshifted state is divisible by three, and every inverse continuation is a doubling. For example, with $h=1,q=2$ and the cycle prefix $EEE(OEO)^{A/2}$ for even $A$, its reflected magnitude is six and $U_*=2^{A/2-g}(2^g-1)-6$. If $g$ is odd and $A\equiv2\bmod4$, this is $1\bmod3$. The prefix is therefore unusable for carry-back, although other prefixes have not been excluded at all clocks.
+
+This proof uses the ternary digits of one genuine earlier packet, not a distribution hypothesis and not the clock gaps of (97). Beyond the $P$th extra odd step the transported shadow need no longer follow the physical word. The open step is to bound the new digits or find a different source; neither every carry-back nor a single escaping orbit is excluded.

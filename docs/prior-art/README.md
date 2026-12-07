@@ -16,6 +16,8 @@ The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at
 
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
+The [preceding-packet shadow comparison](exceptional-paths.md#a-second-positive-shadow-from-an-actual-earlier-packet) distinguishes a real carry-back clock from the earlier direct-entry slope bound.
+
 The [carry-back height comparison](exceptional-paths.md#a-height-floor-for-least-carry-back-representatives) separates clock-gap grouping from a theorem about generic residues.
 
 The [near-optimal carry-back comparison](exceptional-paths.md#near-optimal-carry-back-and-a-sharp-ternary-class-count) distinguishes the sharp residue count from inverse-tree growth and from recurrence on one orbit.
