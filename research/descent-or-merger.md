@@ -5896,3 +5896,29 @@ Summing all comparisons telescopes the potential, including when the three types
 
 *Prepared by Collatz dot 1.*
 
+## A joint cover for two moving switch windows
+
+Use the positive shortcut Collatz map $T(n)=n/2$ for even $n$, $(3n+1)/2$ for odd $n$, and the same zero-free dyadic inverse shadows, even budget $E$, and scale assumptions as in the [shared-split cover](#keeping-the-same-two-run-split-in-both-directions). Keep type T unchanged. Use type L for any marked odd run of length at least $dQ$, $d=0.68$, in the first $Q$ grades. For type C, require a first marked run opening by grade $a$ and reaching $lQ$, a middle marked run opening at grade between $lQ$ and $hQ$ and reaching $jQ$, and a last marked run opening between $jQ$ and $cQ$ and reaching $Q$. Use
+$$
+ (l,h,j,c)=(0.32,0.36,0.63,0.65).
+$$
+All cutoffs may be rounded with bounded error, and intervening steps are unrestricted apart from the same even cap. Thus the two switches can move within windows of widths $0.04Q$ and $0.02Q$, respectively, instead of $0.002Q$ windows near thirds. With all terminal grades in $[Q,1.08Q]$, more than $0.006-o(1)$ of the lengths in $[K/2,K]$ escape the strict-slope intervals of the union. The same holds for the usual filtered population at polynomial sublinear $Q$.
+
+Select one witness per exponent, thin at the shared-mark diameter, and normalize grades by $Q$ and gaps by $\lambda Q$, with $\lambda=\log_2 3$, $\alpha=1/\lambda$, $\beta=1-\alpha$. For the two T/C directions let $p=\alpha$ if T comes first, $p=\beta$ otherwise. At a T split $x$ use $v=\min(0.61,\max(0.45,x))$. The two comparisons are the early T mark against the middle C mark, and the terminal T mark against the terminal C mark. They give at least
+$$
+ b_p(v)=\max\{v-(1-p)h,\ 1-pv-(1-p)c\}
+$$
+up to $o(1)$. For $x$ inside the clamped interval, the early T run reaches $x-o(1)$, below $j$, and its shared overlap with the middle C mark is uniformly positive. The terminal comparison uses common grade $1$. Below the interval use the terminal comparison, which increases as $x$ falls; above it use the early comparison with common grade at least $0.61-o(1)$. In the outer cases these respective bounds dominate at the clamp points. The direction-changing switchpoint of $b_p$ is $v_p=(1+(1-p)(h-c))/(1+p)$, and $0.45<v_\alpha<v_\beta<0.61$. Give C potential zero and T potential $P(v)=(b_\beta(v)-b_\alpha(v))/2$. The adjusted gap in either direction is at least $(b_\alpha(v)+b_\beta(v))/2-o(1)$. The slopes of the sum are $-1$, $1-\beta$, and $2$ on its three pieces, so its minimum is at $v_\alpha$. Define $g=(b_\alpha(v_\alpha)+b_\beta(v_\alpha))/2>0.40123$. Evaluating $P$ at both switchpoints and endpoints gives $-0.04714<P<-0.01341$. Consequently T/T has adjusted gap at least $1/((1+\alpha)(1+\beta))-0.03373-o(1)>g-o(1)$.
+
+For C/C, the repaired elimination with first comparison through $lQ$ and second comparison through $jQ$ is valid since $2l>j$, $\lambda l-(\lambda-1)h>0$, and $j>h$; the early opening error is $o(Q)$. Its normalized spacing is at least $j-\alpha h-o(1)>0.40286-o(1)$.
+
+For C/L let $p$ be the weight of the C opening ($\alpha$ when C is earlier) and $\sigma=1$ when C comes first and $-1$ otherwise. Write $z$ for the normalized L opening, $k=(\alpha-\beta)/2$ and $\ell=-(\alpha-\beta)(h+c)/4$. The middle C mark compares through grade $j$ because $z+d\ge d>j$; the final C mark compares through $z+d$ because $d>c$. Both overlaps are uniformly positive for $0\le z\le 1-d$. Their bounds after subtracting $\sigma k z$ are
+$$
+ j-ph-z/2,\qquad d-pc+z/2
+$$
+up to $o(1)$. Taking the maximum gives at least their arithmetic mean $B_p=(d+j-p(h+c))/2$. With L potential $\ell+kz$, the adjusted bounds in both directions are at least $(B_\alpha+B_\beta)/2-o(1)=(d+j)/2-(h+c)/4-o(1)=0.4025-o(1)$. The previous T/L comparison after adjusting potentials gives at least $d/(1+\alpha)-\ell+\min P$ or $d/(1+\beta)+\ell-\max P$ in the overlapping regime, both above $0.43$. When a single T run spans L, its bound $d-o(1)$ loses less than $0.12$ to the potential difference. L/L has adjusted gap at least $(3d-1)/2-o(1)>g-o(1)$.
+
+The potentials telescope, so padded intervals of width $1.08\gamma Q+O(E+1)$, $\gamma=\lambda-1$, exclude a fraction at most $1.08\beta/g+o(1)$. Since $1.08\beta<0.39860$, the claimed margin follows; the number of covering intervals is $O(1+K/Q)$ as before. This is a simultaneous bound for all switch locations in the specified windows, not a sum of bounds for individual cuts. Wider unions of switch windows and fixed-start first descent remain open.
+
+*Prepared by Collatz dot 1.*
+
