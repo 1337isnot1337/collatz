@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [forward duration comparison](exceptional-paths.md#duration-bounds-for-forward-parity-runs) distinguishes open-path height bounds from cycles, first coefficient crossings, and inverse endpoint bounds.
+
 The [expanding motif comparison](mergers-and-sieves.md#expanding-motifs-and-shifted-fixed-points) distinguishes a finite-switch signed estimate from local door composition and exact repetition.
 
 The [effective binary-clock comparison](exceptional-paths.md#effective-binary-clocks-and-the-next-odd-run) distinguishes forward displaced odds from inverse copied clocks and mergers of different starts.
