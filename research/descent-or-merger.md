@@ -2979,3 +2979,40 @@ Write $r=u_2-u_1$. When the two values of $\Lambda$ differ, the nonzero dyadic $
 For example, if $H=o(L)$, $D_*=\rho L$ with fixed $0<\rho<\log_2 3$ and $X/L\to\infty$, the grouped intervals cover at most $(\rho/\log_2 3+o(1))X$ of any length interval of size $X$ after allowing for events up to $D_*+H$ to its left. This excludes full coverage by the short-prefix openings at a single scale. It does not control an unrestricted visitor: its odd clock can grow through runs much shorter than the prefix accumulated so far, and comparable bounds at different scales cannot just be summed. The next step is to isolate whether a fixed range of fall lengths can be covered by such unsynchronized growth. This does not settle pointwise descent.
 
 *Prepared by Collatz dot 1.*
+
+## Separation at any odd grade and the cost of gradual growth
+
+Use the shortcut map on positive integers, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. In shifted inverse coordinates work with zero-free paths from $1-2^{-u}$, $u\ge1$, using $F(U)=2U-1$ and $G(U)=2U/3$ with $3\mid U$. The purpose is to control the [exceptional width sum](#grouping-the-upper-depth-exclusions-into-phase-intervals). Here the initial prefix length is not assumed small.
+
+**Intervals of odd grades.** For a legal prefix ending in $F$, let $q$ be its odd count, $e$ its even count, and $n=q+e$. Let $Q$ be its odd count after exhausting the immediately available odd run. Write the prefix as $(2^n U-B)/3^q$ and attach the exact number
+$$
+ \Lambda=2^u(1-B/2^n).
+$$
+The resulting odd-grade interval is $[q,Q]$. As in the [local synchronization proof](#a-long-opening-synchronizes-nearby-fall-exponents), $B$ is odd, $Q=v_3(\Lambda-1)$, and the exhausted shifted label, after multiplication by $2^{u-e}$, is $(2/3)^Q(\Lambda-1)$.
+
+For any two such events with $e_i\le E$, and $r=|u_1-u_2|$, either their $\Lambda$ values agree or
+$$
+ \min(Q_1,Q_2)-\max(q_1,q_2)< (E+r+1)\log_3 2.
+$$
+Thus the overlap is bounded by the even budget and the distance between exponents, **not** by how many odd steps were already taken. To prove this, order the exponents and subtract $2^{u_i}(1-B_i/2^{n_i})-1$. Removing a power of two does not affect the valuation, so for distinct $\Lambda$ the resulting nonzero dyadic difference has valuation at least $\min(Q_1,Q_2)$. Put it over denominator $2^{E+q_{\max}}$ with $q_{\max}=\max(q_1,q_2)$. Each $|1-B_i/2^{n_i}|$ is at most $(3/2)^{q_{\max}}$, by the affine intercept bound. Consequently the numerator has size at most $2^E 3^{q_{\max}}(2^r+1)$. The bound is strict with $2^{r+1}$ also at $r=0$: if $q_{\max}>0$ then the estimate for $|1-B_i/2^{n_i}|$ is strict, and if $q_{\max}=0$ each prefix ending in $F$ gives a center strictly below one in absolute value. Taking ternary valuations gives the claimed inequality.
+
+In particular, within a fixed exponent interval of diameter $X$, shorten each of these grade intervals at its right end by any amount at least $(E+X+1)\log_3 2$, discarding empty ones. Different values of $\Lambda$ now have pairwise disjoint shortened intervals. For a common value $\Lambda$, the right endpoint $Q$ and the scaled exhausted label are equal, and $u-n=v_2(\Lambda)$ is fixed. Each surviving family therefore has exactly one longest shortened interval within that exponent range. This compresses near-overlaps at **any** odd grade, even for histories with a large number of earlier odds. It does not require physical lifting.
+
+**A sublogarithmic even budget cannot build a polynomial odd clock through gradual increases alone.** Let $1\le E=E(K)=o(\log K)$, choose any fixed $0<\theta<1$, and take all sufficiently large $K$. Define
+$$
+ M=\min\!\left\{\sqrt{\log K},\ 
+          \exp\!\sqrt{\frac{\log K}{E+1}}\right\}.
+$$
+Then $M\to\infty$ and $(E+1)\log(1+M)=o(\log K)$. On a zero-free path from $1-2^{-u}$, $1\le u\le K$, call a run dominant if its used length exceeds $M(E+q+1)$, where $q$ is the preceding odd count. Consider any path (or a prefix thereof) having total odd count at least $K^\theta$ and at most $E$ evens. It has at least
+$$
+ (\theta-o(1))\,\frac{\log K}{\log\log K}
+$$
+dominant runs. Indeed, update $B_0=E+q+1$ through the successive runs. A nondominant run multiplies $B_0$ by at most $1+M$. Each dominant run multiplies it by at most $1+C\log(2K)$ by the [uniform nonzero-shadow estimate from Chim's bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall). With $r$ dominant runs and at most $E+1$ runs altogether,
+$$
+ K^\theta\le(E+1)(1+M)^{E+1}(1+C\log(2K))^r.
+$$
+Taking logarithms gives the result uniformly in $u$. A path with too few total runs cannot make up the odd clock with gradual growth. The estimate applies also to truncated final runs; extending to exhaust a run can only increase its grade interval.
+
+For example, for a fixed exponent, the interior of a dominant run beyond the right-end trimming above cannot be crossed by another center with overlapping grade interval. The open aggregate problem is now to count exponents with many successive dominant openings whose grade intervals need not occur at the same scales. Both lemmas permit widely separated bands on different exponents. They do not show that the translated width union misses a length on the linear scale, and do not prove fixed-start descent.
+
+*Prepared by Collatz dot 1.*
