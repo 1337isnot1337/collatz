@@ -84,6 +84,8 @@ Copying a single actual orbit window reconstructs the clock-48 witness, but cann
 
 On the mixed 927 reference the exact minimum is four concatenated native windows from the whole orbit, or five from the part observed by first descent. Both minima hold on a specified growing-prefix family. [Complete bank search and transport](../research/bounded-merger-obstruction.md#concatenating-native-windows-has-exact-cost-four-or-five)
 
+On explicit 27 lifts, the minimum number of native windows needed before descent grows logarithmically with the start, despite a real clock-one visitor. The opposite-phase 927 reference also rules out four windows from its entire itinerary. [Unbounded copy cost](../research/bounded-merger-obstruction.md#unbounded-copy-cost-even-with-a-real-visitor)
+
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
 
 On the explicit 27 lifts with a real visitor at clock one and first descent at 59, the minimum number of incoming odd runs before descent tends to infinity. A fixed-root $S$-unit argument gives this for each fixed cap, with ineffective onset. The same phenomenon holds on a second explicit family with first descent at the optimal odd-start clock two. On that last family the least start admitting one run is doubly exponential in the protected ternary depth. The concrete 927 mixed witness requires exactly seven odd runs. [Full-window run obstruction](../research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor)

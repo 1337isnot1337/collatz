@@ -8,9 +8,11 @@ from merger_927_asynchronous_ladder import T
 
 
 def main():
-    n=180500631575004063
-    R=int(sys.argv[1])
-    cut=int(sys.argv[2]) if len(sys.argv)>2 else None
+    opposite="--opposite" in sys.argv
+    args=[a for a in sys.argv[1:] if a!="--opposite"]
+    n=10573308525478815 if opposite else 180500631575004063
+    R=int(args[0])
+    cut=int(args[1]) if len(args)>1 else None
     if n%3!=0:
         raise ArithmeticError("clock zero needs separate handling")
     x,p=[n],[0]
@@ -21,19 +23,22 @@ def main():
         raise ArithmeticError("reference did not first hit 1")
     I=len(x)-1
     D=next(a for a,y in enumerate(x) if y<n)
-    known=[(0,3),(159,167),(159,168),(110,119)]
-    known_early=[(0,1),(45,54),(46,53),(55,63),(8,12)]
-    word="".join("O" if y%2 else "E" for j,k in known for y in x[j:k])
-    if word!="".join("O" if y%2 else "E" for j,k in known_early for y in x[j:k]):
-        raise ArithmeticError("early five-window decomposition differs")
-    m0=178071159596635807
-    y=m0
-    for c in word:
-        if y%2!=(c=="O"):
-            raise ArithmeticError("known four-window word has the wrong parity")
-        y=T(y)
-    if y!=x[10] or m0>=n:
-        raise ArithmeticError("known four-window witness failed")
+    known_receipt=known_early=None
+    if not opposite:
+        known=[(0,3),(159,167),(159,168),(110,119)]
+        known_early=[(0,1),(45,54),(46,53),(55,63),(8,12)]
+        word="".join("O" if y%2 else "E" for j,k in known for y in x[j:k])
+        if word!="".join("O" if y%2 else "E" for j,k in known_early for y in x[j:k]):
+            raise ArithmeticError("early five-window decomposition differs")
+        m0=178071159596635807
+        y=m0
+        for c in word:
+            if y%2!=(c=="O"):
+                raise ArithmeticError("known four-window word has the wrong parity")
+            y=T(y)
+        if y!=x[10] or m0>=n:
+            raise ArithmeticError("known four-window witness failed")
+        known_receipt=[10,m0,known,word]
     mx=max(x[a]*2**a//3**p[a] for a in range(D))
     target={x[a]:(a,p[a]) for a in range(D)}
     bigger=[]
@@ -129,7 +134,7 @@ def main():
     print(json.dumps({"n":n,"first_one":I,"first_descent":D,"segment_cap":R,
                       "height_caps":H,"cycle_odd_cap":Q,"last_window_clock":len(x)-1,
                       "candidate_comparisons":tested,"first":found,
-                      "larger_source_pool":bigger,"known_four":[10,m0,known,word],"known_five_early":known_early},indent=2))
+                      "larger_source_pool":bigger,"known_four":known_receipt,"known_five_early":known_early},indent=2))
 
 
 if __name__=="__main__":
