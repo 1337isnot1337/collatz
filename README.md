@@ -50,6 +50,8 @@ On two remaining canonical 27-lift classes, a long rise with exactly 7, 13, 17 o
 
 If the first fall has exactly one halving, neither of those two classes admits a smaller-start merger within 25 incoming even steps anywhere in the next rise, however long it lasts. [Two-crest reduction and exact replay](research/descent-or-merger.md#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise)
 
+After a one-halving restart, the first halving off the second crest still excludes mergers with up to 26 incoming even steps. Thirteen exact second rise–fall patterns do supply smaller visitors just after the fall. [Explicit words and scope](research/descent-or-merger.md#explicit-smaller-visitors-after-the-second-falling-block)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
