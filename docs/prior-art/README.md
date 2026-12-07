@@ -12,6 +12,8 @@ The [repeated-window comparison](exceptional-paths.md#repeated-windows-and-mixed
 
 The [rational proxy overlap comparison](exceptional-paths.md#comparing-rational-proxies-on-a-common-positive-history) distinguishes gluing two nearby rational proxies from rounding a single prescribed cycle. Its two-defect refinement uses the Corvaja–Zannier gcd theorem to distinguish repetition from unequal lengths.
 
+The [three- and four-defect comparison](exceptional-paths.md#three-defect-coprimality-and-a-four-defect-exception) uses Levin's multivariate gcd theorem and records a primitive four-defect exception to full-size denominators.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.

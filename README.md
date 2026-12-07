@@ -30,6 +30,8 @@ Growing windows can be handled when they repeat a bounded-length template; arbit
 
 Enough binary and ternary overlap forces two small-denominator record windows to have the same negative rational cycle. A positive orbit cannot follow a glued chain forever. [Exact gluing obstruction](research/first-descent.md#gluing-bounded-gap-record-windows-by-their-rational-fixed-points) Two unequal defects already force a nearly full denominator. [Two-defect formula](research/first-descent.md#exactly-two-defects-large-cancellation-forces-a-repeated-template)
 
+The nearly-full denominator bound extends to nonrepeated three-defect windows, but a primitive four-defect family shows exact large cancellation. [Results and scope](research/first-descent.md#exactly-three-defects-full-denominator-except-for-a-repeated-single-run)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)
