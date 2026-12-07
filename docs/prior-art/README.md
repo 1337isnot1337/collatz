@@ -10,6 +10,8 @@ The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at
 
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
+The [seven-halving comparison](exceptional-paths.md#a-seven-halving-exact-reset-and-shorter-gap-obstruction) separates an early exact reset from ordinary mergers after retracing the new odd run.
+
 The [exact ternary reset comparison](exceptional-paths.md#exact-ternary-reset-at-a-last-odd-fork) isolates the maximum of a forced dyadic path from general adjacent coalescence.
 
 The [second inverse clock comparison](exceptional-paths.md#leaving-an-odd-corridor-and-the-second-inverse-clock) distinguishes an arbitrary corridor fork from the two-path fresh restart criterion.
