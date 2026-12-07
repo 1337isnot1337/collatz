@@ -223,3 +223,20 @@ $$
 k=v_3(4x+2),\qquad Y=(2/3)^k(4x+2),\qquad Z=(2/3)^{v_3(2Y-1)}(2Y-1).
 $$
 There is such a visitor departing from the reverse rise before $x$ if and only if $\min(Y,Z)-1<n_0$. To prove the comparison, with no further even inverse the smallest reachable shifted value is $Y$. If the optional even inverse is placed before the maximum $k$ odd inverses, its input is divisible by 3 and its output is $-1\bmod3$. No more odd inverses can follow, and this last even inverse increased a value already at least $Y$. If the even inverse is placed at $Y$, take the longest legal odd tail to reach $Z$. Both minima are realized by actual inverse words. This criterion charges two or three even departures, and it makes no assumption that the local $x$ is the global minimum. When the block has one final halving it also decides the corresponding bypasses to the endpoint, with one additional even departure.
+
+### Two remaining even inverses can be optimized greedily, but three cannot
+
+For a positive shifted input $X\ge2$ put $M(X)=(2/3)^{v_3(X)}X$ and $F(X)=2X-1$. With at most two even inverse operations, the least shifted predecessor is
+$
+\min(Y_0,Y_1,Y_2),\qquad
+Y_0=M(X),\quad Y_1=M(F(Y_0)),\quad Y_2=M(F(Y_1)).
+$
+To see why a premature first even inverse is unnecessary, let $W$ be its input. Then $3\mid W$ and $F(W)\equiv-1\bmod3$, so either the path stops above $M(X)$ or the second even inverse immediately follows. If $v_3(W)\ge2$, then $F(F(W))=4W-3$ has valuation one, and its maximal odd continuation gives $8W/3-2>W\ge M(X)$. If $v_3(W)=1$, then $Y_0=2W/3$ and $4W-3=3F(Y_0)$. Its maximal odd continuation is $2Y_1$, also dominated. Thus the first even inverse may be delayed to $Y_0$. The preceding one-even argument applies to the remaining even inverse.
+
+This gives an exact crest-bypass minimum with at most four even inverses. In the signed model $L(4)=1$: the only first odd inverse within this budget follows either $EE$ or $EEEE$, and there is no second. The cut shifted values are therefore $4x+2$ with up to two even inverses remaining, or $16x+6$ with none remaining. The minimum is the smaller of the displayed greedy minimum at $X=4x+2$ and $M(16x+6)$. Compare it with $n_0+1$ for a smaller visitor. If the original block has one final halving, this covers bypasses to its endpoint with at most five even departures.
+
+The same greedy claim for three remaining even inverses is false. From shifted target $411$, always exhausting each available odd chain gives successive shifted minima $274,547,1093,2185$, so its best is $274$. The legal reverse word $EEOEOOOOOOO$ instead takes
+$
+411,821,1641,1094,2187,1458,972,648,432,288,192,128 .
+$
+The branches are genuine positive Collatz predecessors in the shifted convention, and every odd inverse in the word is integral. Therefore any extension beyond two remaining even inverses must retain some premature departures, not simply raise the greedy budget.
