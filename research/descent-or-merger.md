@@ -3640,3 +3640,33 @@ Restricting the denominator of the fraction to those multiples having $v_3(V_v)=
 **Scope of the obstruction.** The counting gain $3^{-G_0}$ does not come from independent ternary tests. The bound is periodic, and when $J$ is comparable with a power of the largest exponent of interest, $[1,K]$ can be far shorter than one period. It gives no assurance that the surviving classes avoid small representatives in that interval or avoid the narrow real near-return phase. The missing step is a short-interval estimate for these constrained residues of the powers of two, or another bound on their actual widths. Pointwise first descent is still open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Large terminal jumps at a common cut are spaced in short intervals
+
+Use the shortcut Collatz map $T(x)=x/2$ on positive even inputs and $(3x+1)/2$ on positive odd inputs. As in the [full-period count](#counting-the-decoded-split-over-a-full-ternary-period), restrict this lemma to the reflected type-I entrance
+$$
+ Z_v=V_v=\frac{2^v+8}{9\cdot 2^v},\qquad v\equiv0\bmod6,\qquad v_3(V_v)=0 .
+$$
+The reflected inverses are $F_+(V)=2V+1$ and $G(V)=2V/3$ when the numerator is divisible by three. Fix integers $E\ge1$, $H_0,W\ge0$, and $J>H_0+W$. Consider all exponents admitting a [record chain](#record-odd-grades-use-only-packets-legal-from-zero) of even cost at most $E$, with preceding grade $H\in[H_0,H_0+W]$ and terminal grade at least $J$. Set
+$$ \Delta=(J-H_0-W)\log_2 3-E-\log_2(10/9). $$
+
+**Pairwise dichotomy.** For any two chosen realizations at $v_1\le v_2$, let $C_i=N_i/2^{D_i}>0$ be their final aggregate centers in lowest terms, and let $r=v_2-v_1$. Either
+$$
+ r=D_2-D_1,\qquad 2^{D_2}+9N_2=2^{D_1}+9N_1 ,
+$$
+or $r>\Delta$. In particular if the denominators agree and the exponents differ, the gap is greater than $\Delta$.
+
+For the proof put $S=\max(D_1,D_2)$, $H_*=\max(H_1,H_2)$ and $R_i=2^{S-D_i}(2^{D_i}+9N_i)$. The [denominator formula](#the-reduced-denominator-recovers-the-last-record-cut) gives $1\le D_i-H_i\le E$, and the aggregate real bound gives $C_i<(3/2)^{H_i}$. Hence $0<R_i<10\cdot2^E3^{H_*}$. The terminal congruence $v_3(Z_{v_i}+C_i)\ge J$, after multiplying by $9\cdot2^{S+v_i}$, says
+$$
+ 2^{v_i}R_i+8\cdot2^S\equiv0\pmod{3^{J+2}}.
+$$
+Subtract and divide by $2^{v_1}$. If $2^rR_2-R_1$ is nonzero, its absolute value is at least $3^{J+2}$ and strictly less than $2^r 10\cdot2^E3^{H_*}$. This gives $r>\Delta$. If it is zero, the factors $2^{D_i}+9N_i$ are odd since $D_i\ge1$ and $N_i$ is odd. Comparing their binary valuations gives $r=D_2-D_1$, and their odd parts agree. This uses a bounding argument for the difference of the two centers, not any distribution of powers of two in a short interval.
+
+**Finite-interval consequence.** If $\Delta>0$, select one realization for each eligible exponent and order the exponents in any interval of length $X$. Group consecutive exponents if their gap is at most $\Delta$. Within each group the equality case propagates: $v-D$ and $2^D+9N$ are constant. Each group therefore has diameter at most $W+E-1$, and contains at most $1+\lfloor(W+E-1)/6\rfloor$ exponents. Different groups have gaps greater than $\Delta$. The resulting upper bound on the eligible exponent count is
+$$
+ (1+X/\Delta)\bigl(1+\lfloor(W+E-1)/6\rfloor\bigr).
+$$
+For example, if the preceding grades lie in a fixed-width window and $J-H_0$ is a fixed positive fraction of $K$, this gives only $O(1)$ groups in $[1,K]$ for $E=o(K)$. Unlike the full-period density estimate, this applies on the actual exponent interval and separates groups at the scale of the terminal gain itself. It does not bound the union over all preceding grades, nor how much of a near-return phase is lost to a single long protected-range obstruction. The missing step is to control the spread of the preceding grades or to sum these groups over varying cuts. Pointwise first descent remains open.
+
+*Prepared by Collatz dot 1.*
