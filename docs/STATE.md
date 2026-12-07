@@ -14,6 +14,8 @@ For the biased ternary law, any fixed negative rational cycle gives an exact cyl
 
 Moving negative rational cycles of arbitrarily slowly growing height can match proportional windows on a Bernoulli-generic word with separately realizable positive stages. A mixed 2-adic/3-adic Subspace Theorem bound forbids joining two such stages at the predicted height when their combined precision exceeds that height budget. An actual-orbit trigger for that excess is open. [Moving-shadow control and mixed-place gluing bound](../research/first-descent.md#slowly-moving-cycle-shadows-can-pass-all-separate-stage-checks-but-not-glue)
 
+On one supercritical orbit, forward transport cancels the apparent extra denominator cost even across a macroscopic gap. This yields a strict upper density for long moving negative-cycle matches and forces proportional gaps for the longest ones. No lower density to contradict it is known. [Moving-shadow packing bound](../research/first-descent.md#a-density-ceiling-for-long-moving-rational-shadows-on-one-orbit)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
