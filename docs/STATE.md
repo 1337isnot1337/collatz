@@ -1,5 +1,7 @@
 # Research state
 
+For a fixed positive number of even inverses after the power-of-two split, the previous linear budget requires an additional positive constant times $\ell/\ln(2+\ell)$, not just a bounded error. The positive block cofactors pay for the gap in Matveev's bound. The one-even leading coefficient is still below one. [Logarithmic gap](../research/descent-or-merger.md#a-logarithmic-gap-from-the-fixed-block-restart-budget)
+
 At the first $r$ odd inverses of a fresh restart arrival, the signed deficit and positive shifted shadow sum to a power of two. The positive continuation with a fixed even budget has an explicit odd-count bound. Zero additional evens forces cost above $1.5849\ell$; one forces at least $0.9718\ell-O(1)$. [Power-of-two split](../research/descent-or-merger.md#complementary-signed-and-positive-labels-split-at-a-power-of-two)
 
 The exact unrestricted budget for a fresh restart merger is the minimum of signed clearance evens plus positive predecessor evens at the required odd clock. A fixed canonical phase removes precisely the pairs whose cut ordinary label is a multiple of three; the others lift with bounded overhead. [Two-path criterion](../research/descent-or-merger.md#the-exact-two-path-criterion-for-a-fresh-restart-merger)

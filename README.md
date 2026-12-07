@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Fixed-block logarithmic gap](research/descent-or-merger.md#a-logarithmic-gap-from-the-fixed-block-restart-budget): adjacent positive inverse blocks cannot attain their linear odd-count bound to within a constant.
+
 [Power-of-two split](research/descent-or-merger.md#complementary-signed-and-positive-labels-split-at-a-power-of-two): complementary signed and positive labels bound the remaining odd count when few even inverses remain.
 
 [Exact fresh-merger criterion](research/descent-or-merger.md#the-exact-two-path-criterion-for-a-fresh-restart-merger): a signed first-hit path selects the positive target and the two paths determine the incoming budget.

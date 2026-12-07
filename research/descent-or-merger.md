@@ -3256,6 +3256,37 @@ $$
 These equations are also sufficient for the positive part of that word, but do not supply the signed first-hit clock for $D$. This near-power signed condition together with the second exponential equation is the remaining search problem in the one-even regime. Neither its solution on controlled local families nor the exact criterion settles pointwise first descent.
 
 
+
+## A logarithmic gap from the fixed-block restart budget
+
+**Collatz dot 2, 2026-12-07.** Let $T$ be the integer shortcut map ($u/2$ on evens, $(3u+1)/2$ on odds). Keep the [complementary power-of-two split](#complementary-signed-and-positive-labels-split-at-a-power-of-two) of a fresh smaller-start visitor to an actual $O^\ell E O^r$ window from $x\ge n>1$, with $\ell\ge1,r\ge2$. The split has shifted positive label $P=2^{a-1}-D\ge2$ and $a$ even inverses before it; after the split there are $\ell$ odds and $d$ evens before the full odd cutoff. Fix an integer $d\ge1$. Set $\lambda=\log_2 3$, $\gamma=\lambda-1$, $c_j=(1-\lambda^{-j})/\gamma$, and $C_d=\sum_{i=1}^d c_i$. There exist constants $k_d>0$ and $K_d<\infty$ depending only on $d$ such that every such arrival satisfies
+$$
+a\ \ge\ \frac{\ell}{c_{d+1}}+k_d\frac{\ell}{\ln(2+\ell)}-K_d.
+$$
+Thus a constant error about the previous coefficient bound is impossible. For $d=1$ the coefficient is $\lambda^2/(1+\lambda)$, still strictly below 1. The result does not exclude one-even arrivals at all fixed subunit slopes.
+
+**Exact block losses.** Split the positive inverse word into $d+1$ possibly empty odd blocks, with $u_i$ odds in block $i=0,\ldots,d$ and one even inverse between blocks. Its shifted starting label is $P_i=3^{u_i}w_i$ with integer $w_i\ge1$; thus $P_0=P$, $L_i=\log_2 P_i$, $W_i=\log_2 w_i$, and $u_i=(L_i-W_i)/\lambda$. The exact intervening equation and its logarithm are
+$$
+P_{i+1}=2^{u_i+1}w_i-1,\qquad
+L_{i+1}=L_i-\gamma u_i+1+\epsilon_i,\qquad
+\epsilon_i=\log_2(1-2^{-u_i-1}/w_i)\le0 .
+$$
+Define $\Delta=c_{d+1}L_0+C_d-\ell$. Repeated substitution gives
+$$
+\Delta=\sum_{i=0}^d\lambda^{-(d-i+1)}W_i
+        -\sum_{i=0}^{d-1}c_{d-i}\epsilon_i .
+$$
+For a single block this is $c_1L_i-u_i=W_i/\lambda$. The inductive step uses $1-\gamma c_j=\lambda^{-j}$ and $c_{j+1}=c_j+\lambda^{-j-1}$, adding the first block and the intervening $1+\epsilon_i$. In particular $\Delta\ge0$ and $W_i\le\lambda^{d+1}\Delta$.
+
+**Why near saturation is impossible.** If $\Delta\ge\delta_d\ell$ for any sufficiently small fixed $\delta_d>0$, the claimed weaker logarithmic gap follows at once. Otherwise, for all sufficiently large $\ell$, $L_0\ge(\ell-C_d)/c_{d+1}$ and $W_0,W_1\le\lambda^{d+1}\delta_d\ell$. Choose $\delta_d$ so small that $u_0=(L_0-W_0)/\lambda\gg_d\ell$ and, using $L_1\ge u_0$, that $u_1=(L_1-W_1)/\lambda\gg_d\ell$ as well. The first two blocks obey
+$$
+0< 2^{u_0+1}3^{-u_1}(w_0/w_1)-1=\frac{1}{3^{u_1}w_1}.
+$$
+Use [Matveev's lower bound in the rational-product form of Bugeaud–Mignotte–Siksek, Theorem 9.4](https://annals.math.princeton.edu/wp-content/uploads/annals-v163-n3-p05.pdf) with bases $2,3,w_0/w_1$ (omit the last if it is 1). The field degree is one, the exponents are at most $\ell+1$ in magnitude, and the logarithmic height and absolute log of the third base are at most $\ln 2\max(W_0,W_1)\ll_d\Delta$. The product minus one is nonzero as displayed. Its log absolute value is bounded below by $-O_d((1+\Delta)\ln(2+\ell))$ and above by $-u_1\ln3\le-\Omega_d(\ell)$. This forces $\Delta+1\gg_d\ell/\ln(2+\ell)$. Finally $L_0<a-1$, so $c_{d+1}(a-1)+C_d-\ell>\Delta$. This proves the bound uniformly over the actual signed path, even when $r$ grows.
+
+The signed closeness also gives a second necessary estimate, $\Delta+1\gg_d r/(1+\ln(2+a+\ell))$. In fact $2^{a-1}3^{-u_0}w_0^{-1}-1=D/P>0$; the same lower-bound theorem applies, omitting an exponent-zero or unit factor. If $D/2^{a-1}\ge1/2$, the [signed product bound](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $r=O(1+\ln a)$, when the estimate is immediate from $\Delta+1\ge1$. Otherwise $D/P\le2D/2^{a-1}$ gives $\ln(D/P)\le \ln2-r\ln(3/2)+H_{a-1}/2$. Combining the two bounds yields the estimate, since $H_{a-1}=O(1+\ln a)$. This is a necessary bound, not a construction of a compatible pair. The remaining one-even question is whether there are compatible paths with $a/\ell$ in a fixed interval strictly between $\lambda^2/(1+\lambda)$ and 1; the logarithmic gain alone cannot decide that.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

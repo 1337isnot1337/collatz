@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [fixed-block logarithmic comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes variable-cofactor logarithms from earlier fixed-base power-landing estimates.
+
 The [power-of-two split comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) separates common parity and standard block identities from the complementary signed-clock constraint.
 
 The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) contrasts the variable signed clearance target with fixed-root stopping-time certificates.
