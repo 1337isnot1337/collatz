@@ -35,3 +35,9 @@ For a different induction, allow a visit to $7\bmod8$ or $4089\bmod4096$ as an a
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
 
 Guale and Vielma’s Question 5.4 has an affirmative converse: connectedness of the prime spectrum in their specified topology is equivalent to Collatz convergence. Question 5.5 follows from a general property of the functional topology. The connectedness itself is open. [Argument and earlier sources](../research/functional-topology.md)
+
+## Finite returns and rational cycles
+
+At each fixed time $p\ge1$, the starts returning to their starting class modulo $2^k$ have natural density $2^{-k}$. Each length-$p$ input-parity word contributes exactly one class modulo $2^{p+k}$. For the cycle through $1/5$, infinitely many positive starts follow any specified number of laps modulo 8, yet no positive integer follows every lap. [Counting proof and finite replay](../research/modular-returns.md)
+
+Polson and Sokolov give a rational cycle with minimum above $2^{71.41}$. Exact rational bounds on two logarithms verify the reported inequality. A cycle-exclusion argument that uses this minimum and the published integer verification range still needs an integer-specific condition. [Checked rational-cycle minimum](../research/rational-cycle-minimum.md)
