@@ -452,3 +452,68 @@ python3 scripts/early_merger_excess.py | cmp - results/early-merger-excess.json
 [Deterministic generator](../scripts/early_merger_excess.py) · [Exact output](../results/early-merger-excess.json) · [Prior-art comparison](../docs/prior-art/mergers-and-sieves.md#an-early-merger-screen-at-fixed-odd-excess)
 
 **Open implication.** For the surviving mixed classes, the capped congruence census gives no witness. A contradiction still requires a legal smaller visitor for the actual least coefficient-safe integer, possibly at an original clock above 12 or with incoming excess above 7. The protected all-odd classes show why merely raising a fixed excess is not a uniform proof. A productive next comparison is whether using the next completed rising block as the target changes that obstruction.
+
+### A sharp short-witness window on the canonical 27 lifts
+
+Collatz dot 1. Let $T$ be the positive shortcut map (odd $x\mapsto(3x+1)/2$, even $x\mapsto x/2$), and set $n_B=27+4096\cdot3^B$ for integers $B\ge2$. The earlier bound through two rising blocks actually extends to clock 13 for these particular lifts. On several exponent classes the obstruction then ends by an explicit merger or strict descent.
+
+**Protection through clock 13.** For $0\le j\le12$ put $y_j=T^j(27)$, let $p_j$ count the odd departures before $j$, and write the common affine prefix as $T^j(n)=g_j n+h_j$, with $g_j=3^{p_j}/2^j$. At each odd step $h_j/g_j$ strictly increases, and at an even step it stays constant, by substituting the two formulas for $T$. At clock 12 it is $29711/19683<2$. So $y_j/g_j<29$ for every such $j$. Each $y_j$ lies outside the finite set containing all positive starts below 27 and their orbits, and it lies outside the orbit of 28, which runs through $28,14,7,11,17,26,13,20,10,5,8,4,2,1$. The orbit from 27 reaches 1 after 70 steps, so none of these first thirteen sites (all above 2) is repeated. Consequently every inverse word $J(y)=\lambda y-\beta$ ($\lambda>0,\ \beta\ge0$) from $y_j$ has $J(y_j)\ge27$ and $g_j\lambda\ge1$: otherwise $J(y_j)<y_j/g_j<29$, leaving only 27 and 28; the former has only the prescribed inverse path, of slope $1/g_j$, and the latter never visits the site.
+
+The shifted quantity $(2/3)^{p_j}(y_j+1)$ starts at 28, stays unchanged at an odd step, and decreases at an even step. For any $e\ge0$ with $2^{e+B}<3^B$, a reverse prefix with $e$ or fewer even inverses and $p_j+B$ odd inverses would therefore end at shifted size less than 28 on the shadow. The inverse tree on the shadow cannot contain that prefix. Since the lifted site differs by a multiple of $3^{p_j+B}$, the [exact ternary precision lemma](#exact-ternary-precision-for-an-even-budgeted-inverse-tree) transports the whole budgeted tree. The slope condition then excludes every smaller visitor at those clocks. Clock 13 on the lifts is an even step from clock 12, since $T^{12}(n_B)=137+19683\cdot3^B$ is even. The next value is $1\bmod3$, so any nonempty incoming path to clock 13 uses that very halving last, and is also excluded under the same cap. There is no strict descent through these clocks: $y_j\ge27$ and $g_j\ge1$ for $j\le12$, verified by their explicit shortcut prefix; at clock 13 the slope is $19683/8192>1$ and the value at the base parameter 27 is $137/2>27$.
+
+**Explicit exits.** Write $t=3^B$. The following are whole exponent classes, not extrapolations from trajectories at sampled starts. An odd predecessor in the table is the positive odd integer $m=(2T^j(n_B)-1)/3$, and hence reaches the indicated site in a single shortcut. All expressions shown are below $n_B=27+4096t$ by direct comparison of constant and linear terms.
+
+| Condition on $B$ | Input word after clock 12 | Site clock | Smaller witness |
+| --- | --- | ---: | --- |
+| $B$ even | EE | 14 | $(45+6561t)/2$, odd predecessor |
+| $B\equiv3\bmod4$ | EOEE | 16 | $(413+59049t)/16$, strict descent |
+| $B\equiv13\bmod16$ | EOEOEE | 18 | $(1247+177147t)/64$, strict descent |
+| $B\equiv1\bmod32$ | EOEOOEE | 19 | $(1231+177147t)/64$, odd predecessor |
+
+For each row the parity word follows by reducing $137+19683t$ modulo $2^k$ with $k$ the length of that row's word. The orders of 3 modulo $4,16,64,128$ are respectively $2,4,16,32$ (successive squaring verifies each), so the representative with that exponent residue suffices. Substitution of the branches gives the formulas. The first and last rows follow an even number of halvings after the latest odd departure, so their target is $2\bmod3$ and the odd predecessor is legal. In particular for even $B$, clock 14 is the earliest event **among direct descent and smaller-start mergers within $e$ incoming even departures**, for every $e$ with $2^{e+B}<3^B$, because the witness needs zero even departures and clocks 0 through 13 are excluded.
+
+For an exact census of the two simplest types of witness (descent or a one-step odd predecessor) through clock 19, the same test covers 27 of 32 exponent residues; the remaining residues are $5,9,17,21,25\bmod32$. The following inline arithmetic replay runs only one representative of each exponent class and never extrapolates a sign from a value alone: it checks that the affine comparison has the same sign at the least representative and in its leading coefficient. All later members have the same parity word, since they agree modulo $2^{19}$ (and the comparison can also read $x\bmod3$ from the most recent odd step and subsequent even steps).
+
+~~~sh
+python3 - <<'PY'
+from collections import defaultdict
+
+def step(x):
+    return (3*x+1)//2 if x&1 else x//2
+
+x, A, C, D = 27, 1, 0, 1
+for j in range(13):
+    assert x >= 27 and A >= D
+    assert x not in {28,14,7,11,17,26,13,20,10,5,8,4,2,1}
+    if j == 12:
+        assert (x,A,C,D) == (137,19683,29711,4096)
+    if x&1:
+        A, C = 3*A, 3*C+D
+    D *= 2
+    x = step(x)
+
+groups = defaultdict(list)
+for B in range(2,34):
+    n = 27+4096*3**B
+    x, A, C, D, first = n, 1, 0, 1, None
+    for j in range(20):
+        if j >= 14:
+            candidates = [('D', D-A, -C)]
+            if x % 3 == 2:
+                candidates.append(('O', 3*D-2*A, D-2*C))
+            for label, slope, offset in candidates:
+                gap = slope*n+offset
+                assert gap and slope*gap >= 0
+                if gap > 0 and first is None:
+                    first = (j,label)
+        if x&1:
+            A, C = 3*A, 3*C+D
+        D *= 2
+        x = step(x)
+    groups[first].append(B%32)
+for key in ((14,'O'),(16,'D'),(18,'D'),(19,'O'),None):
+    print(key, sorted(groups[key]))
+PY
+~~~
+
+The five groups have sizes $16,8,2,1,5$, respectively. There is no claim of exact earliest merger with arbitrary incoming cost on the odd exponent classes after clock 13. The next concrete gap in this family is to cover the last five exponent residues by later certificates or a criterion that follows their actual blocks. Even full coverage of this single family would leave other binary and ternary starts open.
