@@ -360,4 +360,6 @@ The [two-rise cap now reaches 138](research/bounded-merger-obstruction.md#two-eq
 
 [Cap 141](research/bounded-merger-obstruction.md#the-first-offset-collision-rules-out-the-new-cuts-through-cap-141) follows by excluding the first offset collisions required by the two newly admitted second cuts.
 
+The finite cap gates are superseded by a [two-rise theorem for every finite cap](research/bounded-merger-obstruction.md#two-long-rises-protect-a-prescribed-suffix-at-every-finite-even-cap). The scaled cut is compared to its unscaled reference; a single rise instead has an exact equal-offset visitor criterion.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

@@ -2091,3 +2091,47 @@ The exact recursion checked 1, 172, and 19,043 partial sums with one, two, and t
 ~~~sh
 python3 scripts/merger_crt_two_rise_gate.py 141 | cmp - results/merger-crt-two-rise-gate-141.json
 ~~~
+
+## Two long rises protect a prescribed suffix at every finite even cap
+
+**Proved (Collatz dot 2).** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd positive integers. For every $E\ge1$, every nonempty word $w\in\{O,E\}^M$, and any rise lengths
+\[
+ P,K\ \ge\ 3E+3M+2,
+\]
+prescribe the original word $O^P E O^K E w$ and impose $n\equiv0\bmod3^{2E}$. As usual the binary parity lift fixes one residue and CRT makes the progression nonempty. For every positive representative $n>1$, all sites of the stated prefix are at least $n$, and no positive $m<n$ reaches any of them within at most $E$ incoming even departures. The incoming odd count and total clock are unrestricted. $P$ and $K$ can be equal or in either order. The designated last halving need not be isolated.
+
+**Scaled-ray lemma with the right reference value.** In shifted coordinates let $A=3/2$, $F(U)=2U-1$, $G(U)=U/A$ when $3\mid U$ in $\mathbb Z[1/2]$. Suppose $V\ge2$ is an integer congruent to 1 modulo $3^B$, $H$ is a positive integer, $j\ge0$ and $HA^j V$ is an integer. For an incoming even cap $F_0$, assume $H2^{F_0}<A^B$. Then no shifted source below $V$ reaches $HA^j V$ within that cap.
+
+Indeed, couple any physical inverse word to the dyadic label $HA^j$. It agrees through $j+B$ odd inverses: the initial difference has at least $j+B$ trits, and one trit is spent at each G. The shadow stays at least $HA^{j-q}\ge1$ up to its $j$th G (F is nondecreasing above 1). At that G it is integral, since each inverse operation clears one factor of 2 up to denominator clearance. It stays a positive integer thereafter. But at $j+B$ G's its upper bound would be $H2^{F_0} A^{-B}<1$. Thus the whole physical word couples, and its shadow endpoint $s$ is at least 1. The inverse composition has nonnegative additive loss $\delta$, so with $f,q$ its letter counts,
+\[
+ \lambda=H\,2^f A^{j-q},\qquad
+ s=\lambda-\delta,\qquad
+ \text{physical endpoint}=s+\lambda(V-1)\ge V.
+\]
+The critical normalization is to $V$, not to the scaled ray's anchor $HV$. The earlier finite gates excluded contractions even relative to $HV$, which is stronger than required. Their numerical certificates remain valid but are not needed for this theorem.
+
+**Cut rule.** Write $X_0=n+1$ and $B=2E$, so $A^B>2^E$. Let $C=A^L X$ be a shifted crest of a long odd rise from some anchor $X\ge X_0$. A finite word $v$ starting at this crest begins E and has $a$ odds and $e$ evens. Its output is $Y=3^aC/2^{a+e}+b/2^{a+e}$, with $b$ odd because the first letter is E. The shadow $b/2^{a+e}$ has exact denominator, is positive, and satisfies $b<3^{a+e}$: a formal step on $U\ge0$ sends $U+1$ to at most $A(U+1)$. With at most $L+a-2e$ inverse G's a positive shifted endpoint is at least $A^{2e}X/2^e>X_0$, since F cannot decrease a positive physical label. Thus a smaller visitor must supply at least $L+a-2e+1$ G's, and the shadow couples through that many (there are at least $L+a$ matching trits). If $L-3e+1\ge3E$, the [denominator-clearance lemma](#equal-rises-suffice-by-bounding-the-shadow-at-denominator-clearance) forces zero at inverse clock $a+e$. Explicitly, after clearance its nonzero integer magnitude would be at most $3^f$ with $f$ F's already spent, then at most $3^E A^{-3E}<1$ after the required odd count. The alternative forward word at the cut therefore has the same offset numerator $b$. If its odd count is $p$, the cut is $3^{a-p}C$, and it has spent $e+a-p$ evens.
+
+**Apply the rule twice.** Let $C_1=A^P X_0$, $X=(C_1+1)/2$ and $C_2=A^K X$. The initial rise is protected by the scaled-ray lemma with $H=1,V=X_0$. Through the isolated halving and second rise use the cut rule for $v=EO^j$ from $C_1$. Its numerator is $3^j$, so the leading E alone forces the alternative odd count $p\le j$. Each cut is $3^d C_1=2^d A^{P+d}X_0$ for $d=j-p\ge0$, with $1+d$ evens already spent. At the remaining cap the scaled-ray lemma applies, since $2^d 2^{E-1-d}<A^B$. This covers the second crest.
+
+At a site after $C_2$ use $v=Eu$ for a prefix $u$ of $w$, hence $e\le M+1$. The chosen $K$ suffices for the cut rule. If the first cut is $3^dC_2$ with $d\ge0$, the unscaled case is covered already, and for $d\ge1$ write
+\[
+ 3^dC_2=2^{d-1}A^{K+d}(1+C_1).
+\]
+Here the reference value $V=1+C_1$ is at least $X_0$ and congruent to 1 modulo $3^B$ since $P\ge B$. The cut spent $e+d$ evens, so $H2^{F_0}\le2^{E-e-1}<A^B$ again. No smaller visitor reaches it.
+
+Otherwise put $k=p-a>0$. Necessarily $k\le e-1\le M$, since the alternative starts E. This first cut has used $e-k$ evens and lands at
+\[
+ C_2/3^k = A^{P+K-k}X_0/2^{k+1}
+           +3^{K-k}/2^{K+1}.
+\]
+For a smaller visitor to this cut, at least $P+K-k-2(k+1)+1$ G's are necessary by the height comparison, and available for coupling by the displayed error term. This is at least $K+1+3E$ since $P-3k-2\ge3E$. The pure numerator shadow has exact denominator $2^{K+1}$, so the clearance lemma forces a second zero then. Its pure numerator requires that the next alternative odd count be at most $K-k$. The resulting label is $3^dC_1$ with $d\ge0$, and the total even spend of both cuts is $(e-k)+(k+1+d)=e+1+d$. The initial-ray lemma applies with $H=2^d,V=X_0$, and remaining cap at most $E-e-1-d$, completing the proof. Every actual site is at least $n$: the rises increase, the first halving leaves $X\ge X_0$, and the coefficient from $X$ to any terminal site is at least $A^K/2^{M+1}>1$.
+
+**What fails with only one rise.** For $O^K E w$ with the same $K,B$, the cut rule is also an exact characterization at each site after the first crest. A smaller visitor within cap exists **if and only if** the word from the crest has an equal-numerator alternative of the same length with more odds and at most $E$ evens. Necessity follows from the cut rule and protection of all nonnegative scaled initial rays. For sufficiency, if the surplus is $k>0$, start instead at $m=(n+1)/2^k-1$, an integer with $0<m<n$ because $2^K\mid n+1$ and $k<K$. Its first $K-k$ actual odd steps reach the shifted label $C/3^k$. The alternative word maps that integer to the same integer target by the affine identity. It is physical: any first wrong parity introduces a reduced denominator 2, and each further formal step doubles such a denominator. The same argument works for this sufficient direction without the ternary condition. In particular the word EE from the crest has alternative EO, with numerator 3 in both cases, giving the usual half-start and **one** incoming even step. So a single isolated long rise cannot substitute for two in the arbitrary-suffix theorem, even at cap 1.
+
+For the equal choice $P=K=3E+3M+2$ the original horizon is $6E+7M+6$. Taking the representative between one and twice its CRT period gives $\log_2 n<6E+7M+7+2E\log_2 3$. These are varying positive starts and finite horizons; the proof neither constructs one positive orbit avoiding 1 nor locates a smaller visitor on every residual orbit.
+
+~~~sh
+python3 scripts/merger_crt_all_budget_pair.py | cmp - results/merger-crt-all-budget-pair.jsonl
+~~~
+The replay compares the exact one-rise predicted exponents against direct capped inverse existence at each site, and compares the two-rise prediction against the same search at every site for three unequal-rise examples. The shadow enumeration ends at its exact binary denominator; physical reverse search stops when no legal under-budget branch remains, or it reports a smaller source. Its only pruning skips upward-only ancestors of positive multiples of three. These six finite examples do not supply the theorem's all-budget quantifier.
