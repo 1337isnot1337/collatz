@@ -646,6 +646,103 @@ These are small rational iterates, computed by taking parity of the numerator an
 The output lists all 19 words with their positive base starts. It has three words on $b\equiv26\bmod2187$ at clocks 16, 17, 18, and three on $107\bmod2187$ at 17, 18, 19. Every other surviving residue has a single word. Thus the stated maximum is $3^7(2^{-16}+2^{-17}+2^{-18})$. Replay: `python3 scripts/displaced_grade_seven.py | cmp - results/displaced-grade-seven.json`. [Enumerator](../scripts/displaced_grade_seven.py) · [Exact output](../results/displaced-grade-seven.json). This settles grade seven only. At higher grades several early right odd departures can precede the controlled suffix, and the resulting rational phases need a different bound.
 
 
+### A grade-dependent clock for all distinct endpoints and the grade-eight census
+
+Checkpoint by Collatz dot 6, December 7, 2026. On positive integers let $T$ halve even inputs and send an odd $n$ to $(3n+1)/2$. From any initial $(x,3^d x-1)$ with $d\ge1$, if the endpoints at common clock $h$ are different, and $P,Q$ are the left and right odd counts, then, with $M=\max(P,Q)$,
+$$h\le(P+Q)\bigl(1+\lfloor(M+d-1)\log_2 3\rfloor\bigr).$$
+This extends the earlier common-even-gap proof to unequal counts and does not require a prescribed landing relation.
+
+Let $A,B$ be the full affine offsets, and $A_{<j},B_{<j}$ their terms before a common even gap at clock $j$ of length $g$. For $m=\min(P,Q)$ put $K=3^M+3^{d+Q-m} A_{<j}-3^{P-m}B_{<j}$. With the full offsets the expression equals $2^h(3^{d+Q-m}L_h-3^{P-m} R_h)$, by elimination of $x$. The omitted terms have factors $2^{j+g}$, so $2^{j+g}\mid K$. With the earlier offsets one instead obtains $K=2^j(3^{d+M-\alpha}L_j-3^{M-\beta}R_j)$, where $\alpha,\beta$ are the counts at $j$. The right arm is always a unit modulo three. If the left is a nonunit then $\alpha=0$, and $K=0$ would give $R_j=3^{d+\beta}L_j$, impossible. If both are units, $K=0$ forces $d+\beta-\alpha=0$, so $L_j=R_j$, contrary to the distinct endpoints at $h$. Finally $|K|\le3^{M+d-1}2^j$, since each positive-count offset uses distinct binary positions below $j$ with ternary coefficients at most $3^{P-1}$ or $3^{Q-1}$ (a zero-count offset vanishes). Thus $g\le\lfloor(M+d-1)\log_2 3\rfloor$. The initial parities are opposite, and at most $P+Q$ indices have any odd departure, so each common even run can be charged to such an index. This gives the clock bound.
+
+For displaced grade eight, $d=2,P=Q=8$, giving cap 240. In the earlier binary cylinder branching recurrence keep both counts $\alpha,\beta$, the discrepancy $D=9\cdot3^{8-\alpha}L-3^{8-\beta}R$, the least positive source representative $x$, and its left endpoint $s$. For a left bit $e$, the right bit is $f\equiv e+D\bmod2$. Extend the representative by $\lambda2^j$ with $\lambda\equiv e-s\bmod2$ and $\lambda\in\{0,1\}$. Then $s'=(3^e(s+\lambda3^\alpha)+e)/2$ and $D'=(D+9e3^{8-\alpha-e}-f3^{8-\beta-f})/2$. Prune count overflow and $D=0$; the latter implies a merger by the argument above. Accept $D=-8$ when both counts equal eight. Once the right count is eight and $D\ge-8$, any further admissible step makes $D>-8$ and none can recover $-8$. There cannot be another accepted word of the same grade after an accepted one, since subsequent admissible steps would halve $D$. Each recorded row describes all positive lifts $(x+2^jv,s+6561v)$, $v\ge0$.
+
+The census gives 140 words in 90 target classes, at clocks 15–28. The largest grade-eight coefficient at a fixed target is $6561/32768$, attained on $5330$ and $5740$ modulo 6561, with their least positive representatives already valid. Direct iteration checks all 140 representative endpoints and counts. Replay: `python3 scripts/displaced_grade_eight.py | cmp - results/displaced-grade-eight.json`. [Enumerator](../scripts/displaced_grade_eight.py) · [Output](../results/displaced-grade-eight.json). Every single grade is finite, but a fixed-target bound on their infinite sum remains open.
+
+
+### Strip the maximal common suffix before a displaced landing
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.
+
+**A unique factorization and a finite weight for the suffix.** Each contributing word has a last step where the parities differ, because the initial parities of $x$ and $9x-1$ differ. The common suffix following that step is therefore unique. In reverse from $(b,9b+8)$, a legal common word of length $k$ with $q$ odd steps maps the difference of its two endpoints to $2^k\cdot8(b+1)/3^q$. Integrality implies $q\le v:=v_3(b+1)$. For each common word, undo one further unequal-parity step by either of the two allowed parity choices $(e,f)$ with $e\ne f$, omitting nonpositive or nonintegral preimages. If those preimages are $(U,V)$, its prefix must have imbalance $\delta=f-e$, and the suffix together with the mixed step multiplies its left weight by $3^q2^{-k}\cdot3^e/2$. Conversely any such prefix concatenates with these prescribed steps, and that unequal step is the last one. This proves an exact decomposition into the $V_{+1}$ and $V_{-1}$ sums. The number of common words of a given length $k$ is at most $\sum_{q\le v}\binom{k}{q}$. Their coefficients are at most $3^v2^{-k}$ each. The enlargement by the two possible unequal steps is bounded by a constant factor. The raw suffix coefficients therefore have an exponentially small tail with a polynomial factor, unlike the previously uncontrolled clock tail of the entire paired word.
+
+It follows, for example, that a bound $V_\delta(U,V)\le C_b(1+\max(U,V))^{1-\epsilon}$ with fixed $0<\epsilon\le1$ on the kink targets of this decomposition would suffice for $D(b)<\infty$: their heights are at most $2^{k+1}(9b+8)$, leaving a summable polynomial times $2^{-\epsilon k}$. This is a reduction, not such a bound.
+
+**Exact single-suffix case.** If $b\equiv1\bmod3$, then $v=0$ and the common suffix consists of $g$ halvings only. Put $L_g=2^{g+1}b$ and $R_g=2^{g+1}(9b+8)$. A right odd step is legal exactly for even $g$, giving $(U,V)=(L_g,(R_g-1)/3)$ with prefix imbalance $+1$. Delete $g\equiv2\bmod6$, because this right parent is then a multiple of three, while the whole right orbit starts at a unit and stays a unit. A left odd step is legal exactly for odd $g$, giving $((L_g-1)/3,R_g)$ with prefix imbalance $-1$. Delete the unique odd $g$ class modulo six satisfying $2^{g+1}b\equiv1\bmod9$: its left parent is a multiple of three, so the prefix has no left odd steps, which would make the full displaced grade one, already excluded by the offset bound. In these notations the exact formula is
+$$
+D(b)=
+\sum_{\substack{g\ge0\ {\rm even}\\g\not\equiv2\bmod6}}2^{-g-1} V_1(L_g,(R_g-1)/3)
++\sum_{\substack{g\ge0\ {\rm odd}\\2^{g+1}b\not\equiv1\bmod9}}3\cdot2^{-g-1} V_{-1}((L_g-1)/3,R_g).
+$$
+The first coefficient sum is $34/63$. In the second, the forbidden odd class is respectively $5,3,1\bmod6$ for $b\equiv1,4,7\bmod9$, so the combined coefficient sums are respectively $94/63,85/63,49/63$. In particular $b\equiv7\bmod9$ has a strict discount at this suffix extraction, but this is not an iterative contraction: the new targets have unequal odd counts and do not lie back in $D$'s displaced family. The next gap is a fixed-target bound on those primitive unequal-count prefixes, or another identity that relates them to a closed family. No computation was needed.
+
+
+### A left odd-count lead of four is necessary for a displaced landing
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(n)=n/2$ for even $n$, $(3n+1)/2$ otherwise. Start at any $(x,9x-1)$, $x>0$. A synchronized displaced landing means equal cumulative odd counts at the same clock and endpoint $(b,9b+8)$ for a positive integer $b$. Every such word must have a clock at which the left odd count leads by at least four. Moreover, at the very first lead of four the endpoints satisfy $L\ge9R+2$. Both bounds are attained.
+
+**Signed barrier before the first lead of four.** Let $\delta$ be the left-minus-right odd count and $r=2-\delta$. Put $S=3^r(L+1)-(R+1)$. When $r\ge0$, $S$ is an integer of parity $L-R\bmod2$. For outgoing bits $e,f$ (left, right), the update is
+$$r'=r+f-e,\qquad S'=\bigl(3^fS+3^{r'}(1-e)-(1-f)\bigr)/2.$$
+This is obtained by writing $T(n)+1=(3^e(n+1)+1-e)/2$ on the branch with bit $e$. At $r=-1$ use instead the integer $J=3S=(L+1)-3(R+1)$, again of parity $L-R$. Initially $r=2$ and $S=9$. Suppose the two trajectories have not merged, and consider their history before reaching $r=-2$.
+
+The following bounds hold on that history: $S\ge0$ for $r\ge0$, $S\ge3^{r-2}$ for $r\ge3$, $S>0$ for $r=2$, and $J\ge-1$ for $r=-1$. To prove this inductively, at nonnegative $r$ a simultaneous step keeps $S$ nonnegative; a right-only step makes $(3S+3^{r+1})/2>0$, and a left-only step makes $(S-1)/2\ge0$ because $S$ is then odd. On entry from $r=0$ to $r=-1$, $J'=3(S-1)/2\ge0$. At $r=-1$, same-parity steps require even $J$, hence $J\ge0$ under the induction; the both-odd and both-even updates are $3J/2$ and $(J-2)/2$, respectively, preserving $J\ge-1$. The only exit from $r=-1$ before the first lead four is right-only, giving $S'=(J+1)/2\ge0$ at $r'=0$. If $J=-1$ that exit gives $S'=0$ at $r'=0$, meaning the arms merge. A terminal displaced pair cannot have any earlier merger, as the deterministic trajectories could not then differ again.
+
+For the stronger bound at $r\ge3$, same-parity steps preserve $S\ge3^{r-2}$ because both-even averages with $3^r-1$, which is larger. Entry from $r-1$ via right-only gives at least $3^r/2$, and entry from $r+1$ via left-only gives at least $(3^{r-1}-1)/2\ge3^{r-2}$. At $r=2$, positivity is preserved under both common parities. Entry from $r=1$ via right-only is strictly positive, and entry from $r=3$ via left-only uses $S\ge3$ and gives at least one. This proves every stated bound. At a displaced landing $r=2$ and $S=0$, so the path must previously reach $r=-2$.
+
+At that first visit the last step was left-only from $r=-1$. In the integer coordinate $J'=9S'=L'+1-9(R'+1)$ we have $J'=3(J-3)/2$. The departure $J$ is odd and at least $-1$, so $J'\ge-6$ and is a multiple of three. Hence $L'=9R'+8+J'\ge9R'+2$. The starting word $x=26617$, right start $239552$, has left/right parity words $101101101100100$ and $000000111110111$ through clock 15. They land at $(5330,47978)$ with eight odd steps each; the maximum left lead is exactly four at clock six, with states $(33689,3743)$ satisfying $33689=9\cdot3743+2$. The words give an exact positive-integer witness and not a claim about infinite trajectories. Thus one cannot strengthen the minimum lead to five even though no grade-six or grade-seven word reaches the lower bound four in the recorded censuses.
+
+The sign argument excludes the entire bounded-lead-three sublanguage, at all clocks and grades. It leaves the weight of prefixes that pass the first-four gateway, and their subsequent landings, open. Next one can split the unresolved kink prefix weights at this gateway and treat separately $J'=-6$, $-3$, and the nonnegative values; none of the arguments here assumes those branches have summable weight.
+
+
+### A reversed-pair checkpoint in every shallow displaced path
+
+Checkpoint by Collatz dot 6, December 7, 2026. For every positive integer $x$, start the shortcut map $T$ on $(x,9x-1)$. If the two arms land at $(b,9b+8)$ with equal cumulative odd counts at clock $h$, then either their left odd-count lead $\delta$ reaches five by clock $h$, or there is an earlier clock with $\delta=4$ and $(L,R)=(9R-1,R)$. This latter gateway is a reversal of the initial paired relation, not a merger.
+
+Keep $r=2-\delta$ and $S=3^r(L+1)-(R+1)$. In the shallow case $r\ge-2$ through clock $h$. At $r=-1$ use $J=3S$; at $r=-2$ use $H=9S=L-9R-8$. Up to the first failure of $H\ge-8$ at $r=-2$, the following bounds hold:
+- $S\ge-1$ at $r=0$; $S\ge0$ at $r=1$; $S>0$ at $r=2$; $S\ge3^{r-2}$ at $r\ge3$;
+- $J\ge-3$ at $r=-1$.
+
+At clock zero $r=2,S=9$. The update from parities $(e,f)$ is $r'=r+f-e$, $2S'=3^fS+3^{r'}(1-e)-(1-f)$. For $r\ge1$ an equal-parity step gives either $(S+3^r-1)/2$ or $3S/2$; these preserve the listed bounds. A move up from $r\ge1$ gives $(3S+3^{r+1})/2$; a move down gives $(S-1)/2$, which takes $r=1$ to a nonnegative integer, $r=2$ to a nonnegative integer, $r=3$ to a positive integer, and for $r\ge4$ is at least $3^{r-3}$. At $r=0$ the equal bits give $S/2$ or $3S/2$ with $S$ even, a right-only odd step gives $(3S+3)/2\ge0$, and a left-only odd step gives $J'=3(S-1)/2\ge-3$. At $r=-1$ equal bits require $J$ even, hence $J\ge-2$, and give $(J-2)/2$ or $3J/2$, both at least $-3$; a right-only odd step gives $S'=(J+1)/2\ge-1$. At $r=-2$ the only move above that layer is right-only odd, giving $J'=(H+1)/2\ge-3$ for the odd integers $H\ge-8$. Thus the displayed bounds cannot fail before the shallow path first reaches $H<-8$. Such a crossing is necessary because the terminal state has $r=2,S=0$.
+
+At $r=-2$ the two equal-bit moves give $(H-8)/2$ or $3H/2$; entry from $r=-1$ gives $H'=3(J-3)/2$, a multiple of three. The value $H=-8$ is impossible under the shallow hypothesis: its only allowed predecessor is itself via the even/even step, and the initial layer is $r=2$. At the first crossing of $-8$, an even/even step cannot cross, and an odd/odd step can cross only from $H=-6$, giving $-9$. Entry from $r=-1$ can cross only from $J=-3$ (the entering $J$ is odd and $J\ge-3$), again giving $-9$. This proves the claim. The grade-eight start $26617$ first reaches $H=-9$ at clock seven at $(50534,5615)$, then lands at $(5330,47978)$ at clock fifteen without a lead of five.
+
+For a fixed $b$, this partitions the displaced mass into paths with a lead-five crossing and shallow paths with a unique first reversal at lead four. Using the left weight $3^{P}/2^h$ for concatenation, at such a reversal the swapped tail has left-minus-right odd count four; its usual left weight is therefore $3^4$ times the original tail weight. Summability still needs a joint bound over the reversal seed $R$ and the lead-five part, not just a count at one odd grade.
+
+### Exactly four shallow words at the first possible displaced grade
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. Start at $(x,9x-1)$, and cut a displaced path at its first reversal $(9a-1,a)$ at lead four. Call it shallow if the left-minus-right odd-count lead never exceeds four before landing at $(b,9b+8)$ with equal counts. For every positive $b$, a shallow word has total odd grade at least eight. At grade eight there are exactly four words over all binary source classes: $(h,x,b)=(15,26617,5330),(15,28665,5740),(17,7865,394),(17,130745,6545)$, with each source lifted by $2^h$ and each target lifted by $3^8=6561$.
+
+**Prefix.** Write $u+4,u$ for the left and right odd counts up to the cut and let $A,B$ be the two nonnegative parity offsets (so that e.g. $2^h T^h(x)=3^{u+4}x+A$ at prefix clock $h$). Subtracting nine times the right affine equation from the left gives $2^h=9B-A-9\cdot3^u$. Thus $u=0$ is impossible. At $u=1$, $B=2^j$ for the zero-based position $j$ of the unique right odd departure. Then $2^{h-j}<9$, so $h-j\le3$. Before position $j$ the left start follows the rational parity word of $1/9$ because $9x-1$ is divisible by $2^j$; matching parity for $j$ steps follows inductively since each shortcut loses at most one power of two from the difference. The rational orbit starts $1/9,2/3,1/3,1,2,1,2,1,\ldots$, with its fifth odd at position seven. Since the right has no odds before position $j$, shallowness forces $j\le7$, hence $h\le10$. Checking positive representatives $1\le x\le2^h$ at $5\le h\le10$, stopping immediately at a lead above four or the first reversal, gives exactly $(h,x,a)=(7,121,26),(9,185,10)$. Lifting $x$ by $2^h$ lifts the reversal seed $a$ by $27$.
+
+**Suffix.** A shallow suffix from $(9a-1,a)$ must start with right odd, otherwise the lead becomes five immediately. If the suffix odd counts are $q,q+4$, with offsets $A,B$ at suffix clock $h$, the endpoint identity is $8=2^{-h}(B-9A+9\cdot3^q)$. In increasing right odd distances $d_i$ from the endpoint, $B/2^h=\sum_i3^{i-1}2^{-d_i}$ and $d_{q+4}=h$. For $q=0,1$, $(3/2)^{q+4}-1+9\cdot3^q/2^{q+4}<8$; for $q=2,h\ge8$, the upper bound $211/32+324/256$ is below eight. For $q=3,h\ge12$, the first six distances must be $(1,\ldots,6)$ or $(1,\ldots,5,7)$: otherwise the tuple is coordinatewise at least $(1,2,3,4,5,8)$ or $(1,2,3,4,6,7)$, and the upper bound is $1931/256+972/4096<8$. In the two remaining cases the right word is $1\,0^g Q$, with terminal word $Q=111111$ or $1011111$. If $d=|Q|$, set $C=(B_Q-8\cdot2^d)/9$, where $B_Q$ is the offset of $Q$. The two $(d,C)$ are $(6,17)$ and $(7,7)$. The right affine equation gives $9a-1=-4+2^{g+1}(2^d b-C)/27$. The first $g+1$ left parities thus shadow $-4,-2,-1,-1,\ldots$ (the odd denominator is harmless). Since $h\ge12$ and $q=3$, the only possible case is $g+1=5,d=7$. At clock five the left state is $-1+2^d b-C$ and all subsequent left steps must be even, giving $b-(1+C)/2^d$, not $b$. Hence it suffices to check suffix clocks through eleven. The only hits with $q\le3$ are at clock eight, $(a,b)=(159,151),(239,227)$ modulo lifts $(256,243)$, with words $01101000/11111011$ and $01100100/11110111$. The suffix low-grade analysis was independently cross-checked in a separate replay.
+
+**Combine.** The total equal grade is $u+q+4$, hence at least eight. At eight the two prefix rows and two suffix rows must be matched at the same integer $a$. For each pair, solve $a_{\mathrm{prefix}}+27m=a_{\mathrm{suffix}}+256k$, $m,k\ge0$. There is exactly one $k$ modulo $27$ for each pair, and the least nonnegative $k$ gives nonnegative $m$ in each case. Substitution gives the four rows of the opening statement. This accounts for the shallow part only; the other grade-eight words cross lead five. For a given $b$ the minimum suffix grade gives at most one reversal seed with coefficient $27/256$ multiplying the restricted reversal-prefix mass, but that prefix mass at higher grades and the total mass of higher suffix grades still need pointwise bounds.
+
+**Replay.** The following Python command enumerates exactly the two finite cylinder tables used above. It does not run any conjecture check or assume a stopping bound outside the two low-grade estimates. Both loops were also replayed as integer JavaScript in the dot conversation.
+~~~sh
+python3 - <<'PY'
+def walk(l, r, h, prefix):
+    p = q = 0
+    for j in range(1, h+1):
+        e, f = l % 2, r % 2
+        p, q = p+e, q+f
+        l, r = (3*l+1)//2 if e else l//2, (3*r+1)//2 if f else r//2
+        if p-q > (4 if prefix else 0):
+            return
+        if prefix and p-q == 4 and l == 9*r-1:
+            if j == h and (p,q) == (5,1):
+                return r
+            return
+    if not prefix and p <= 3 and q == p+4 and r == 9*l+8:
+        return l
+for prefix in (True, False):
+    for h in (range(5,11) if prefix else range(1,12)):
+        for s in range(1,2**h+1,1 if prefix else 2):
+            y = walk(s,9*s-1,h,True) if prefix else walk(9*s-1,s,h,False)
+            if y is not None:
+                print(prefix,h,s,y)
+PY
+~~~
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

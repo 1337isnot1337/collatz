@@ -254,3 +254,23 @@ The simultaneous-odd insertion used in the earlier unbounded-return note is a Me
 ### Bounded clocks with a zero rational phase case
 
 [Terras's parity-vector theorem](https://doi.org/10.4064/aa-30-3-241-252), [Armstrong's pinned R81 history cells](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas), and the [rStation prescribed rational shadow paper, paper 81](https://rstation.ai/problems/collatz/papers/81) concern affine words and parity controlled by rational comparison orbits. The [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) gives word replacements for a different forward landing problem. None is being used for the clock bound, for exclusion of the zero phase, or for the grade-seven count. The new script enumerates a finite space justified by the written bound and is not a test suite. [Proof and replay](../../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words).
+
+### Finite clocks without fixed displacement
+
+[Terras's parity-vector theorem](https://doi.org/10.4064/aa-30-3-241-252), [Armstrong's pinned R81](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas), and the [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) concern affine parity histories or forward replacements. The clock proof uses a divisibility calculation for any distinct endpoints; the exact eighth grade adapts the repository's discrepancy recurrence, not any external count. [Written bound and replay](../../research/left-to-solve-hypotheses.md#a-grade-dependent-clock-for-all-distinct-endpoints-and-the-grade-eight-census).
+
+### Last unequal step and common-word cost
+
+The finite 3-adic budget for identical inverse schedules was already used in the repository's paired-ray comparison. [Armstrong's pinned R81 history cells](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) and [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) are related affine-word constructions but do not estimate these unequal-count kink targets. The new step is the exact suffix decomposition and the asymmetric mod-nine deletion in its pure-even case. No finite count or implementation from a related project is used.
+
+### A necessary rank overshoot for the displaced section
+
+[Petojević and Tamura, arXiv:2611.39424v1, §11](https://arxiv.org/html/2611.39424v1) study forward affine relation states and coalescence under a binary model. Here the shifted signed coordinate is used as a deterministic barrier for an equal-rank landing on the different section $R=9L+8$. [Armstrong’s pinned R81](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) supplies affine parity cells and [unmerged PR 119](https://github.com/stgoa/collatz/pull/119) compares forward lands, but neither is used to infer the lead-four barrier or its sharp example.
+
+### Reversed pairs and shallow displaced paths
+
+[Petojević and Tamura, arXiv:2611.39424v1, §11](https://arxiv.org/html/2611.39424v1) analyze affine relation states for true forward coalescence. [rStation paper 287](https://rstation.ai/problems/collatz/papers/287) concerns counted fusion on cylinders from translates, not a reversal under the unequal slope $9$. The maximum-lead-four reversal is proved here from the integer corridor in the two-arm recurrence. No merger claim or count from either source is used. [Proof and remaining mass bound](../../research/left-to-solve-hypotheses.md#a-reversed-pair-checkpoint-in-every-shallow-displaced-path).
+
+### Low-grade cut at a reversed pair
+
+The pinned affine-history survey and merger comparisons above address the general coding background, not the low-grade cut. The four shallow words follow from exact finite caps on both sides of the reversal and matching their arithmetic progressions; no external census is used. [Calculation and replay](../../research/left-to-solve-hypotheses.md#exactly-four-shallow-words-at-the-first-possible-displaced-grade).

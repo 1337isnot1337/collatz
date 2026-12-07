@@ -172,6 +172,12 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Grade-seven clock bound and exact enumeration](inverse-orbits-and-sufficient-sets.md#bounded-clocks-with-a-zero-rational-phase-case) rules out the sole potentially unbounded even stretch at that grade.
 
+[Finite clocks at fixed grade](inverse-orbits-and-sufficient-sets.md#finite-clocks-without-fixed-displacement), [last unequal-step decomposition](inverse-orbits-and-sufficient-sets.md#last-unequal-step-and-common-word-cost), and [necessary lead-four overshoot](inverse-orbits-and-sufficient-sets.md#a-necessary-rank-overshoot-for-the-displaced-section) record the three displaced-landing checkpoints.
+
+[Reversed pairs and shallow displaced paths](inverse-orbits-and-sufficient-sets.md#reversed-pairs-and-shallow-displaced-paths) separates the new barrier from forward merger results.
+
+[Low-grade cut at a reversed pair](inverse-orbits-and-sufficient-sets.md#low-grade-cut-at-a-reversed-pair) records the two finite bounds and exact four-way match.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

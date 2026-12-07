@@ -228,6 +228,16 @@ The full paired inverse mass over all generations has ternary fractional moments
 
 The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
 
+Every fixed displaced odd grade has a quadratic clock bound; grade eight has 140 words on 90 seed classes. [General clock and census](research/left-to-solve-hypotheses.md#a-grade-dependent-clock-for-all-distinct-endpoints-and-the-grade-eight-census)
+
+The common suffix can be summed after extracting the last unequal-parity step, reducing the sum to unequal-count prefixes. [Exact decomposition](research/left-to-solve-hypotheses.md#strip-the-maximal-common-suffix-before-a-displaced-landing)
+
+Every displaced landing requires a left odd-count lead of at least four. At its first occurrence the left endpoint is at least nine times the right plus two. [Sharp barrier](research/left-to-solve-hypotheses.md#a-left-odd-count-lead-of-four-is-necessary-for-a-displaced-landing)
+
+A displaced path whose odd-count lead never exceeds four must pass through the original paired relation with the arms reversed. [Reversal gateway](research/left-to-solve-hypotheses.md#a-reversed-pair-checkpoint-in-every-shallow-displaced-path)
+
+Split at the first reversal: the shallow paths start at grade eight, with exactly four words at that grade. [Exact low-grade split](research/left-to-solve-hypotheses.md#exactly-four-shallow-words-at-the-first-possible-displaced-grade)
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)
