@@ -182,6 +182,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Low-grade cut at a reversed pair](inverse-orbits-and-sufficient-sets.md#low-grade-cut-at-a-reversed-pair) records the two finite bounds and exact four-way match.
 
+[Ternary exclusions in the reversal graph](inverse-orbits-and-sufficient-sets.md#ternary-exclusions-in-the-reversal-graph) removes the unbounded local ray and identifies the three earlier target lines.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

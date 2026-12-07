@@ -274,3 +274,7 @@ The finite 3-adic budget for identical inverse schedules was already used in the
 ### Low-grade cut at a reversed pair
 
 The pinned affine-history survey and merger comparisons above address the general coding background, not the low-grade cut. The four shallow words follow from exact finite caps on both sides of the reversal and matching their arithmetic progressions; no external census is used. [Calculation and replay](../../research/left-to-solve-hypotheses.md#exactly-four-shallow-words-at-the-first-possible-displaced-grade).
+
+### Ternary exclusions in the reversal graph
+
+The published affine coalescence framework [Petojević–Tamura, arXiv:2611.39424v1, §11](https://arxiv.org/html/2611.39424v1) provides background for coupled parity states, but not this fixed-reversal weight bound. Deleting a graph state whose left arm is divisible by three after an odd departure is an exact orbit invariant; it rules out a positive local inverse ray as a continuation of the prescribed initial line. [Proof and remaining prefix targets](../../research/left-to-solve-hypotheses.md#ternary-exclusion-removes-the-unbounded-inverse-ray-before-a-shallow-reversal).
