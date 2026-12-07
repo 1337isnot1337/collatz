@@ -397,3 +397,20 @@ $$
 on all but $O(H^{-1/4})$ of those one-halving residues, before descent. Taking $k=1$ instead gives the smaller missed fraction $O(H^{-1/2})$. For each fixed $K,H$, letting the restart deadline grow without the before-descent constraint gives relative natural density one of lifts with a counted merger from this seed.
 
 The protected uniform theorem was a pointwise statement **before** the restart; the density transfer is not a pointwise escape **after** it. The opposite-phase example still fails for every ladder seed in the simultaneous balanced formulation. A universal proof now needs a different source family or genuinely start-dependent meetings that cover the exceptional lifts, not another assumption that the counted synchronization rate makes the exceptions empty.
+
+### A cofactor shift cannot fill the missed classes in the same safe window
+
+One way to seek a different source is to change the odd cofactor of a halved seed. In the one-halving branch put $u=(x_0+1)/2^H$, so $c+1=3^H u\equiv3\pmod4$ and $4y+1=3^{H+1}u$. Fix $1\le j\le H-1$ and an integer $\ell$ with $u'=u+2\ell>0$. Start the alternative path at $m'=2^{H-j}u'-1$, using $H-j$ odd departures. The even state reached is $z=3^{H-j}u'-1$. Take its next two actual steps: either two halvings ($\epsilon=0$) or a halving and one odd departure ($\epsilon=1$). Write $w'$ for the result. In the shifted coordinate $4x+1$ this gives
+$$
+ 4w'+1=3^{H-j+\epsilon}(u+2\ell),\qquad
+ 4y+1=3^{s}(4w'+1)-2\ell3^{H+1},\qquad s=j+1-\epsilon.
+$$
+For $\ell=0$ this construction yields exactly the existing ladder, with duplicates: odd $j$ gives $s=j+1$ and even $j$ gives $s=j$. For $\ell\ne0$ it supplies **no balanced meeting within $d_H=\lfloor H\log_2(3/2)\rfloor$ restart steps**, even if $m'<n$.
+
+Indeed, in a balanced meeting at common clock $d$, let the odd counts of $w',y$ be $p,q$ with $p-q=s$. In the earlier shifted formula equality would require
+$$
+ S_y-3^s S_{w'}=2\ell3^{H+1}.
+$$
+For a word of length $d$ and exactly $p$ odds, the largest possible $S$ occurs with the odds last and is strictly less than $4\cdot2^{d-p}$. To see the maximum, exchange adjacent odd-even into even-odd; only the next prefix term changes, and it increases. The resulting upper bound follows from the geometric sum with ratio $2/3$. Thus $3^sS_{w'}<4(3/2)^s2^d$ since $p\ge s$, and $S_y<2^d$. Here $s\le H$ and $2^d\le(3/2)^H$. Both sums are nonnegative, so the magnitude of their difference is less than $4(9/4)^H<2\cdot3^{H+1}$. This contradicts any nonzero integer $\ell$. The clock-zero case has both sums zero as well.
+
+This is also a limit on fixed-word identities on whole arithmetic subprogressions for these shifted seeds: the affine slope ratio $3^s$ forces equal restart clocks and the same counted offset by unique factorization. It does not exclude individual unbalanced meetings, genuinely later visits, or sources with a different kind of prefix. To improve the fixed safe-window certificate on the exceptional lifts, simply perturbing the odd cofactor of a pure odd run before its two-step restart is therefore not enough.

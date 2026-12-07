@@ -116,6 +116,8 @@ A fixed disagreement cone meets every doubling ray only finitely often, strength
 
 A ladder of smaller sources improves finite coverage after the 927 restart; an exact exceptional lift still defeats simultaneous balanced certification along the whole ladder. [Ladder proof and census](research/bounded-merger-obstruction.md#smaller-source-ladder-on-the-one-halving-branch)
 
+A parity-offset bound rules out repairing the fixed-window restart by changing only the smaller seed's odd cofactor. [Proof and limits](research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
+
 ## Repository layout
 
 | Path | Contents |
