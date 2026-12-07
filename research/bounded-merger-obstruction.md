@@ -1293,3 +1293,72 @@ The guards are disjoint. The complement has 383 out of 729 classes, and admits n
 The arithmetic replay starts from the single unrestricted ternary class in \(t\). At each representative it scans original clocks 0 through 34, certifying absence or first arrival separately for all four budgets. An absent branch must have source at least \(N\) and slope at least 1; a witness must have slope at most 1 and source strictly below \(N\). Its next ternary decision needs \(q+1-p\) digits of \(t\) (a terminal positive witness needs only \(q-p\)). If the representative needs more digits than its current class fixes, split into three and recurse, allowing at most six digits. On both references the procedure closes with 41 leaves; the resulting disjoint partition expands to all 729 physical residues, including each chosen early word. The replay matches both physical profiles after removing the different clock-34 word labels. All statements on each leaf extend to \(t+3^b v\) for \(v\ge0\), since the comparisons and inverse guards persist. The shared future parity through clock 35 ensures the same first descent on every lift.
 
 Replay: `python3 scripts/merger_927_three_even_clock34_lifts.py`. This shared finite profile does not assert that any third binary continuation behaves the same way.
+
+## Four-even gates split at an exact landing height
+
+**Proved classification (Collatz dot 2).** For the positive-integer shortcut map \(T(x)=x/2\) on even \(x\), \(T(x)=(3x+1)/2\) on odd \(x\), let \(n\ge160\), \(a\ge1\), and \(y=T^a(n)\) satisfy \(3n/2\le y\le243n/128\). Assume no positive \(m<n\) reaches \(y\) with at most three incoming even departures. The following table classifies all **fresh** smaller-source visits using four even departures, where the first reverse step differs from the original predecessor. If no earlier clock admits a smaller source with at most four evens, the table is exact for the first such clock as well.
+
+A row beginning E requires an odd original predecessor, and one beginning O an even original predecessor. In each row \(w\) has eight O's and the nine-O word is \(w\mathtt{O}\).
+* An eight-O visitor is available exactly when \(y\equiv r_8\bmod6561\), the row is not high-only, and \(4096y-C_8<6561n\). Its source is \((4096y-C_8)/6561\).
+* A nine-O visitor is available exactly when \(y\equiv r_9\bmod19683\), with source \((8192y-C_9)/19683\). Use it when the eight-O word does not yet reach below \(n\); if both qualify the eight-O prefix is already a smaller source. For a high-only row, the no-cheaper hypothesis also implies \(16y-23\ge27n\). The \(r_9\) congruence is exactly the permission to append one more O, not merely the \(r_8\) congruence.
+
+| Eight-O inverse prefix \(w\) | \(r_8\) | \(C_8\) | \(r_9\) | \(C_9\) | High-only |
+| --- | ---: | ---: | ---: | ---: | --- |
+| EEOEOEOOOOOO | 2768 | 6881 | 2768 | 20323 | No |
+| EEOEOOEOOOOO | 3947 | 7169 | 17069 | 20899 | No |
+| EEOEOOOEOOOO | 2435 | 7601 | 8996 | 21763 | No |
+| EEOEOOOOEOOO | 167 | 8249 | 6728 | 23059 | No |
+| EEOEOOOOOEOO | 3326 | 9221 | 3326 | 25003 | No |
+| EEOOEOEOOOOO | 3332 | 7553 | 16454 | 21667 | No |
+| EEOOEOOEOOOO | 1820 | 7985 | 8381 | 22531 | No |
+| EEOOEOOOEOOO | 6113 | 8633 | 6113 | 23827 | No |
+| EEOOEOOOOEOO | 2711 | 9605 | 2711 | 25771 | No |
+| EEOOOEOEOOOO | 4178 | 8561 | 17300 | 23683 | Yes |
+| EEOOOEOOEOOO | 1910 | 9209 | 15032 | 24979 | Yes |
+| EEOOOEOOOEOO | 5069 | 10181 | 11630 | 26923 | Yes |
+| OEEEOEOOOOOO | 308 | 8417 | 308 | 23395 | No |
+| OEEEOOEOOOOO | 1487 | 8705 | 14609 | 23971 | No |
+| OEEEOOOEOOOO | 6536 | 9137 | 6536 | 24835 | No |
+| OEOEEOEOOOOO | 6203 | 9857 | 12764 | 26275 | Yes |
+| OEOEEOOEOOOO | 4691 | 10289 | 4691 | 27139 | Yes |
+| OEOEOEOEOOOO | 488 | 10865 | 13610 | 28291 | No |
+| OEOEOEOOEOOO | 4781 | 11513 | 11342 | 29587 | No |
+| OEOEOEOOOEOO | 1379 | 12485 | 7940 | 31531 | No |
+| OEOEOOEOEOOO | 1757 | 12377 | 14879 | 31315 | No |
+| OEOEOOEOOEOO | 4916 | 13349 | 11477 | 33259 | No |
+| OEOOEOEOEOOO | 6473 | 13529 | 13034 | 33619 | Yes |
+| OEOOEOEOOEOO | 3071 | 14501 | 9632 | 35563 | Yes |
+
+**Completeness.** In \(X=x+1\) the four E's subtract at most \(8+4+2+1=15\). With at most seven O's, a four-even output is at least \(2048(y+1)/2187-16>n\) at the stated lower edge. With nine O's it is already smaller, since \( (8192/19683)(243/128)=64/81<1\) and its unshifted intercept is negative. If the seventh O arrives before the fourth E, its at-most-three-even prefix already gives a smaller source since \( (1024/2187)(243/128)=8/9\). Thus every qualifying minimal word is one of the eight-O or nine-O truncations, with all four E's placed before the seventh O. A nonfresh word instead drops its first step to visit the actual previous site.
+
+Use the affine recurrence and divisibility argument in the [three-even proof](#six-three-even-gates-at-a-mixed-late-landing). Screen the 210 placements of four E's in the seven gaps before the seventh O. Discard \(r_8\not\equiv2\bmod3\), which cannot be fresh. Then check cheaper words with at most three E's, up to seven O's and ending O, using their affine forms \( (Ay+B)/D\): \(243A\le128D,\ B<0\) makes them always smaller when legal, and \(160(3A-2D)+2B\ge0,\ 3A\ge2D\) makes them never smaller. This leaves the 24 displayed, distinct \(r_8\)'s. As in the three-even case, the only additional compatible height restrictions are failure of O (already assumed) and failure of OEOO in the seven high-only rows. In those rows, \(16y-23\ge27n\) implies \(4096y-C_8\ge6561n\), since \(351n+5888-C_8\ge0\) for \(n\ge160\). This leaves 17 possible eight-O rows and all 24 nine-O extensions. There is no numerical approximation in either cutoff.
+
+**Coefficient-safe transfer at the additive boundary.** The retained forward words have every nonempty prefix coefficient \(>1\), as can be read from the table via reversing each word. For nine O's the terminal coefficient is \(19683/8192>y/n\). For eight O's let \(c_a\) be the original coefficient, and suppose all original prefix coefficients are at least 1. The original start must be odd, and the contribution of its first odd departure to the landing's additive term is \(c_a/3\ge1/3\); all other contributions are nonnegative. The selected \(m\) is also odd (its first forward step is O), so \(n-m\ge2\). Consequently
+\[
+ c_a n\ \le\ y-1/3
+ = (6561/4096)m+C_8/4096-1/3
+ < (6561/4096)n,
+\]
+because the largest eight-O \(C_8\) among the retained rows is 13349, and \(3(13349-2\cdot6561)<4096\). Thus the coefficient-safe transfer applies even when the physical landing is slightly above \(n\) times the forward terminal coefficient. The missing implication remains that every actual orbit avoiding descent must hit some qualifying landing, with a budget that may depend on the start.
+
+### The same eight-odd prefix succeeds on one orbit and fails on another
+
+The mixed row \(r_8=6113\) is witnessed on both sides of its height threshold. Both starts are in the one-halving 927 family. Below the threshold, \(n=52413343\) reaches \(y=78620015\) at clock one and the prefix EEOOEOOOEOOO returns \(49082087<n\). Above the threshold, \(n=513590175\) reaches \(y=833896091\) at clock 31 and that same prefix returns \(520597223>n\). Its ninth O is legal and yields \(347064815<n\), so arrival needs 13 incoming steps rather than 12. This example requires a genuine height comparison: the row is not high-only, and the eight-O congruence holds on both sides. A third start realizes a high-only row:
+
+| Start | Landing clock and value | Source | First descent clock | Original stride | Smaller-source stride |
+| ---: | --- | ---: | ---: | --- | --- |
+| 52413343 | 1, 78620015 | 49082087 | 18 | \(2^{18}3^7\) | \(2^{29}\) |
+| 513590175 | 31, 833896091 | 347064815 | 46 | \(2^{46}3^4\) | \(2^{28}3^{15}\) |
+| 1359807391 | 34, 2483848766 | 1033769703 | 35 | \(2^{35}3^4\) | \(2^{14}3^{17}\) |
+
+On each row add the respective stride times any integer \(t\ge0\). Original parities are fixed through first descent. The exact incoming word and size comparison persist: its slope in the original start is \(2^{4+q-a}3^{p-q}<1\), with \(p\) the original odd count at the meeting. On the two upper-side rows the eight-O prefix slope in the original start is at least 1, so its failure persists. To certify first clock and minimum budget, the replay exhausts the fresh search with cap four before the stated clock and with cap three from that clock to first descent. Counts (four-cap, three-cap) are \((9,63),(192,55),(221,11)\). Every ruled-out branch has value at least \(n\) and slope at least 1; the bound \(q+1-p\le b\), where \(b\) is the ternary exponent of the start stride, preserves each needed inverse guard. There is no incoming clock cap. These families verify the distinction in the table, not coverage of arbitrary starts.
+
+Exact arithmetic, from the repository root:
+```sh
+python3 scripts/merger_late_four_even_gate.py
+python3 scripts/merger_927_four_even_height_boundary.py
+```
+
+### At any fixed budget only two terminal odd counts need consideration
+
+The same reduction does not require a separate growth estimate for each budget. Fix an integer \(e\ge1\) and define \(Q_e=\min\{q\ge0:2^e(2/3)^q(243/128)\le1\}\); use the same definition for \(Q_0\). On this band let \(n\ge(27/5)2^e\) and assume no source smaller than \(n\) reaches the landing with fewer than \(e\) even departures. A first smaller source on an \(e\)-even reverse path has only \(Q_e-1\) or \(Q_e\) O's, and all E's occur before the \(Q_{e-1}\)-th O. In fact the maximum shifted loss is \(2^e-1\). At \(q=Q_e-2\), minimality of \(Q_e\) gives \(2^e(2/3)^q(3/2)>32/27\); every such prefix with \(q\) or fewer O's stays strictly above \( (32/27)n-2^e\ge n\). At \(Q_e\), the upper-band slope is at most one and the negative unshifted intercept makes it strictly smaller. Fewer than \(e\) E's at \(Q_{e-1}\) would already give a cheaper smaller source. This gives an exact finite candidate method on each sufficiently large-height band, but no pointwise bound on the budget a nondescending orbit must need.

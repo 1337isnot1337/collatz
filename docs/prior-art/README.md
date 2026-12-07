@@ -12,6 +12,8 @@ The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-land
 
 The [three-even landing comparison](mergers-and-sieves.md#three-even-mixed-late-landing-classification) distinguishes an actual-height gate from a pure-rise fall-length result.
 
+The [four-even boundary comparison](mergers-and-sieves.md#the-four-even-mixed-late-height-boundary) separates height-sensitive fresh arrivals from matched-depth inverse minimality.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.

@@ -110,6 +110,8 @@ A [two-even landing gate](../research/bounded-merger-obstruction.md#a-sharp-two-
 
 The [three-even landing classification](../research/bounded-merger-obstruction.md#six-three-even-gates-at-a-mixed-late-landing) leaves six exact residue gates after cheaper visitors are excluded. Two 927 lift families first meet within that budget at clock 34.
 
+The [four-even height boundary](../research/bounded-merger-obstruction.md#four-even-gates-split-at-an-exact-landing-height) has 17 possible eight-odd rows and 24 nine-odd extensions. The same inverse prefix succeeds on one 927 trajectory and is too large on another, where its ninth odd inverse finishes the merger.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
