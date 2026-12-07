@@ -1,5 +1,7 @@
 # Research state
 
+Combining both directional elimination bounds handles three-run first switches down to $0.255Q$ under a tighter second-switch window and leaves over $0.0018-o(1)$ of filtered lengths uncovered in the $[Q,1.08Q]$ joint band. [Elimination crossover](../research/descent-or-merger.md#switching-elimination-directions-at-the-crossover)
+
 A contracting repeated inverse motif forces $3^{Nq}$ to divide an explicit positive affine expression in the split label. This excludes the equally dispersed symbolic obstruction from subunit arrivals for $m\ge3$, but does not cover small irregular changes to the repeated motif. [Repeated-motif divisibility](../research/descent-or-merger.md#repeated-inverse-motifs-recover-the-lost-ternary-divisibility)
 
 In a fresh subunit restart arrival, any fixed number of selected odd runs, including the two end runs, have combined length $Q$ satisfying $(\log_2 3)Q+\log_2(3/2)r\le\ell+o(\ell)$ even if arbitrarily many short runs intervene. Bounded grouping loses the ternary gain in an explicit evenly dispersed pattern. [Separated run bound](../research/descent-or-merger.md#separated-large-odd-runs-contribute-to-the-signed-split-bound)
