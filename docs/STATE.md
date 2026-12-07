@@ -1,5 +1,7 @@
 # Research state
 
+A single spacing bound admits three-run switches anywhere in $[0.32Q,0.36Q]$ and $[0.63Q,0.65Q]$, together with two-run short bridges and $0.68Q$ movable runs. It leaves over $0.006-o(1)$ of filtered lengths uncovered in $[Q,1.08Q]$. [Moving switch windows](../research/descent-or-merger.md#a-joint-cover-for-two-moving-switch-windows)
+
 Substituting the signed split power into every block endpoint forces linear radical gain for subunit arrivals with three even inverses left and restart depth above $(0.465434\ldots+\eta)\ell$. A sharp real model still permits the shallower range; exclusion of the deep integer family by $abc$ is conditional. [Signed mixed-window constraint](../research/descent-or-merger.md#the-signed-endpoint-forces-a-radical-gain-at-deep-three-even-restarts)
 
 Keeping the actual two-run split in both directional comparisons widens the balanced-thirds joint band from $[Q,1.05Q]$ to $[Q,1.07Q]$ with movable-run cutoff $0.63Q$ and more than $0.002-o(1)$ of filtered lengths still uncovered. [Shared split](../research/descent-or-merger.md#keeping-the-same-two-run-split-in-both-directions)
