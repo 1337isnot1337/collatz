@@ -1281,3 +1281,42 @@ $$
 Since $hL\log 2=h\log X+O(1)$, $\log(1/\delta)=O(\log L)$ in the nontrivial regime, and $B=O(1+\Delta_++\log L)$, rearrangement gives $\delta^3 L\ll (1+\Delta_++\log L)^3$, which is (22).
 
 **Consequence and limitation.** At $X=N^{1/h}(\log(2N))^A$ the low return proportion is $O_A(\log\log N/(\log N)^{1/3})$. More generally for every fixed $0<\alpha<1/3$, along any hypothetical unbounded orbit the times $t$ with $x_t\le (t+1)^{1/h}\exp((\log(t+2))^\alpha)$ have asymptotic density zero: up to $N$ they are included in the low-return set for the same increasing cutoff evaluated at $N$, to which (22) applies. This is a statement about the temporal distribution of an individual orbit, not about the density of starting integers. It bounds the frequency of such returns, but supplies no argument that a hypothetical escape must have more of them than (22) permits.
+
+### Sharper low-return bound from the exponential strip occupation moment
+
+Under the hypotheses of (22), a stronger bound is
+$$
+\delta\ \ll\ \frac{\big(1+\Delta_++\log\log(3X)\big)^{3/2}}{\sqrt{\log(2X)}}.
+\tag{24}
+$$
+In particular at $X=N^{1/h}(\log(2N))^A$ the fraction of visits below $X$ is $O_A((\log\log N)^{3/2}/\sqrt{\log N})$.
+
+**Strip occupation estimate.** Let $S_j$ be the sum of centered Bernoulli$(\theta)$ increments through time $j$, started at an arbitrary real value, and let $I$ be any real interval of length $2H$. Write $V_K=\sum_{j<K}\mathbf 1_{S_j\in I}$. By the same binomial maximal-atom bound as above,
+$$
+\sup_z\mathbb E_z V_K\le A_K:=C_\theta(1+H)\sqrt K
+$$
+for a fixed $C_\theta$ and all $K\ge1$. For every integer $m\ge1$, expand the $m$th moment, order the indices weakly and bound by $m!$ times the ordered sum. Conditional on the penultimate index and the history through that time, summing the last index costs at most $A_K$ by the Markov property; the last index may equal the previous one, which is why the bound includes time zero. Iterating yields $\sup_z\mathbb E_z V_K^m\le m! A_K^m$. Thus for every block of length at most $K$,
+$$
+\sup_z\mathbb E_z e^{V_K/(2A_K)}\le2
+$$
+(where the occupation in the exponent is truncated for a shorter block). Choose $K=\lceil C'_\theta(1+H)^2/\rho^2\rceil$ with $C'_\theta$ large enough that $\rho K/(2A_K)\ge 2\log2$. Multiplying conditional moment bounds over consecutive blocks of length $K$ and the remainder gives
+$$
+\Pr\left\{\sum_{j<L}\mathbf1_{S_j\in I}\ge\rho L\right\}
+\le 2\exp\!\left(-c_\theta\frac{\rho^2 L}{(1+H)^2}\right)
+\quad(0<\rho\le1).
+\tag{25}
+$$
+This keeps the quadratic cost rather than the cubic cost in (23); the earlier one-block bound used the trivial maximum $K$ for the occupation, instead of its exponential moment at the expected-occupation scale.
+
+**Application to low returns.** Repeat the selection in (22) with $L=\lceil\log_2(X+1)\rceil$, this time dismissing $\delta<L^{-1/2}$ as already sufficient. All deletion costs used in that proof remain $o(\delta N)$ in its nontrivial regime $L\asymp\log N$. The resulting $\gg\delta N$ distinct words have $\rho=c_0\delta$, $H=O(1+B)$, and terminal centered count at least $-H$. Their Bernoulli probabilities are therefore at least $\exp(-hL\log2-O(1+B))$. Using (25) now gives
+$$
+\log(c_2\delta N)\le hL\log2+O(1+B)-c_3\frac{\delta^2 L}{(1+B)^2}.
+$$
+As $B=O(1+\Delta_++\log L)$, $\log(1/\delta)=O(\log L)$, and $hL\log2=h\log X+O(1)$, this proves (24). For every fixed $0<\alpha<1/3$ the fraction below $N^{1/h}\exp((\log N)^\alpha)$ is consequently $O((\log N)^{-(1-3\alpha)/2})$.
+
+**Local cluster form.** For any $1\le Y\le X$, set $B=\log(X/Y)$. In a finite segment of distinct states, consider length-$L$ windows that start in a fixed integer interval $J_0\subseteq[Y,X]$ of width less than $2^L$, make at least $r\ge1$ visits to $[Y,X]$ among their first $L$ positions, and end at height at least $Y$. The number of these windows is at most
+$$
+C\,2^{hL}\exp\!\left(C(1+B)-c\,\frac{r^2}{L(1+B)^2}\right).
+\tag{26}
+$$
+Indeed equal parity words imply equal starts because the source interval has width less than $2^L$. The same uniform reciprocal budget puts the centered count in $[-H,H]$ whenever the window visits the band, and bounds the terminal centered count below by $-H$ for $H=O(1+B)$. Apply (25) with $\rho=r/L$ and the same terminal Bernoulli-probability bound. The exponent gives information when the number of visits is large relative to $(1+B)\sqrt L$; it does not constrain isolated returns at that scale. In particular the exponent $1/3$ of the stretched-exponential height gain has not changed, nor has this supplied a reason why a single hypothetical escaping orbit must repeatedly produce a dense cluster of low returns.

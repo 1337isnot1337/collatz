@@ -324,3 +324,5 @@ The [growing modulus comparison](exceptional-paths.md#growing-modulus-and-a-corr
 The [temporal height comparison](exceptional-paths.md#from-uniform-spatial-sparsity-to-a-further-temporal-height-cost) records the compression input and why a further height gain for a chronological segment does not improve the general spatial compression bound.
 
 The [low-return comparison](exceptional-paths.md#chronological-low-returns-through-unrestricted-excursions) distinguishes temporal quantiles, original-height occupation, and spatial compression.
+
+The [strip occupation moment comparison](exceptional-paths.md#strip-occupation-moments-and-the-quadratic-return-penalty) credits the probabilistic antecedent and separates the sharper deterministic cluster count from a missing recurrence theorem.
