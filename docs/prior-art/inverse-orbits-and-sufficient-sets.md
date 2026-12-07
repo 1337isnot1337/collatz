@@ -370,3 +370,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Binary logarithms and repeated root shadows
 
 [Yu, Acta Arithmetica 89 (1999), Theorem 1](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf#page=2) handles the two rational unit factors in the actual binary difference. This differs from the real-logarithm bounds in the rational-shadow discussion and from [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`, which addresses paired orbit replacements. The present bound is uniform over all parity words of a short preparatory clock but does not control later or nonperiodic suffixes. [Proof](../../research/left-to-solve-hypotheses.md#a-logarithmic-bound-on-repeated-shadows-after-a-short-opening).
+
+### Joint residual-rank finiteness for linked fixed targets
+
+[Evertse–Schlickewei–Schmidt, Theorem 1.1 (Annals 2002, arXiv v1)](https://arxiv.org/pdf/math/0409604#page=2) is used on a single coupled equation, with distinct right-offset ternary valuations proving nondegeneracy for large enough initial binary valuation. This is not multiplication of two marginal arrival probabilities. [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`, instead concerns finite replacements for adjacent nonmergers. An explicit merged family shows why the low-valuation remainder cannot simply ignore the targets' labels. [Proof and scope](../../research/left-to-solve-hypotheses.md#joint-fixed-target-finiteness-with-bounded-residual-odd-ranks).

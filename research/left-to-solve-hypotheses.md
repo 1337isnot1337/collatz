@@ -1117,6 +1117,37 @@ If $B=0$, or if $v_2(B)\ne v_2(QA)$, the valuation of the right-hand side is at 
 
 This argument leaves openings of order $k/\log k$ or longer, moving comparison rationals of sufficiently large height, and nonperiodic descending words. In particular it does not prove nor disprove that the residual family ever reaches a fixed right target. To reuse a periodic suffix to close the height gap, one would need a new construction at one of those scales.
 
+
+### Joint fixed-target finiteness with bounded residual odd ranks
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T(2n)=n$ and $T(2n+1)=3n+2$ on positive integers. Fix positive integers $A,B,d$ and nonnegative integer budgets $P_*,R_*$. For any positive $x$, put $v=v_2(x)$, $y=2^{-v}x$. Starting at $(x,3^d x-1)$, after $v$ steps the pair is
+$$
+(y,3^{d+v}y-1).
+$$
+The left takes $v$ even steps, and on the right the value plus one is multiplied by $3/2$ at every one of the first $v$ steps, all odd. Suppose the two arms starting at this new pair hit $A,B$ at possibly different clocks $U,H$, with at most $P_*,R_*$ odd departures respectively. There are only finitely many such $x$ if $A,B$ have opposite labels for eventual arrival at 1. For the subfamily with actual left odd count $p\le d+v$, finiteness holds without the label assumption, with a bound on the number of starts depending only on $P_*,R_*$.
+
+**An exact coupled equation.** Write $p,r$ for the actual odd counts, and $\ell_1<\cdots<\ell_p$ and $w_1<\cdots<w_r$ for the zero-based odd positions in the two residual words. Let $C_L=\sum_{i=1}^p3^{p-i}2^{\ell_i}$ and $C_R=\sum_{j=1}^r3^{r-j}2^{w_j}$. These offsets come from the exact affine formula: a new odd departure adds a power of two to the numerator, and all later odd departures triple that contribution. Eliminating $y$ by $3^p y=2^U A-C_L$ gives
+$$
+2^H B=A\,2^U 3^{r+d+v-p}-3^{r+d+v-p}C_L-3^r+C_R.
+$$
+
+**Nondegeneracy for $p\le d+v$.** Expand all the terms on the right. Every term in $C_R$ is positive and has a distinct ternary valuation in $0,\ldots,r-1$, while every other term has valuation at least $r$. Thus a subsum containing any term from $C_R$ cannot vanish by the unique least valuation. A subsum using no such term has only negative terms unless it contains the first positive term. That first term strictly exceeds the sum of the magnitudes of all negative terms, since the difference is
+$$
+3^{r+d+v}y-3^r>0
+$$
+for $y\ge1$ and $d+v\ge1$. There is therefore no vanishing nonempty subsum, including if a budget is zero.
+
+Divide the equation by $B2^H$. The resulting $N=p+r+2$ multiplicative variables, after putting all fixed factors into the coefficients, are
+$$
+3^v2^{U-H},\qquad (3^v2^{\ell_i-H})_{i=1}^p,\qquad
+2^{-H},\qquad (2^{w_j-H})_{j=1}^r.
+$$
+They lie in a group of rank at most $N+1$: one may take independent factors of two on all coordinates, and one common factor of three on the first $p+1$ coordinates. The last displayed singleton recovers $H$; the first coordinate recovers $v$ from its ternary valuation and then recovers $U$ from its binary valuation. All odd positions are subsequently recovered, so the tuple determines $y$ and $x$. [Evertse–Schlickewei–Schmidt, Theorem 1.1](https://arxiv.org/pdf/math/0409604#page=2) gives at most $\exp((6N)^{3N}(N+2))$ such tuples for each $p,r$, uniformly in $A,B,d$. Summing over the fixed budgets proves the subfamily claim.
+
+**The remaining small valuations with opposite labels.** If $p>d+v$, then $v<P_*$. The full odd budgets through the two arrivals are at most $P_*$ and $R_*+P_*$, since only the right arm adds the initial $v$ odd departures. Opposite labels rule out a meeting at any common clock. The preceding extremal lag-area clock bound therefore bounds the earlier arrival clock by a constant depending on $P_*,R_*,d$. Every shortcut step is at least a halving, so that earlier arrival forces $x\le2^{\mathrm{constant}}\max(A,B)$. This handles the remaining finitely many $x$. The hypothesis cannot in general be dropped. For $d=1$, the pair $(3,8)$ meets at 2 after four shortcut steps with odd counts $2,1$, respectively. For every integer $m\ge0$, the lift $x=3+16m$ preserves the two four-bit words, and both endpoints are $2+9m$ (the right input changes by $48m$, and its slope is $3/16$). Take $m=(2^{1+6j}-2)/9$ for any integer $j\ge0$; then both arms continue by even steps to 1. These infinitely many starts have $v=0$, $p=2>d+v$, and fixed budgets $P_*=2$, $R_*=1$ with $A=B=1$.
+
+Thus allowing the left arm finitely many inverse odd branches, instead of a pure dyadic ray, does not allow an infinite linked family with bounded right residual rank at fixed opposite targets. This does not rule out individual witnesses or any family with at least one growing residual budget. The open step is to control or construct compatible moving words at growing budgets, rather than demonstrate separate residues or separate arrivals.
+
 ### Strip the maximal common suffix before a displaced landing
 
 Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ on positive integers halve even inputs and take $(3n+1)/2$ on odd ones. For distinct positive integers $U,V$ and $\delta\in\{-1,0,1\}$, let $V_\delta(U,V)$ denote the sum over all equal-clock prefixes from $(x,9x-1)$ to $(U,V)$ with left-minus-right odd count $\delta$. Use left weight $3^P/2^h$, where $P$ is the left odd count. This is an extended nonnegative sum, not an assumption that it is finite. Write $D(b)=V_0(b,9b+8)$.

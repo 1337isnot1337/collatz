@@ -310,6 +310,8 @@ The [uniform ternary suffix clock comparison](inverse-orbits-and-sufficient-sets
 
 The [repeated-root comparison](inverse-orbits-and-sufficient-sets.md#binary-logarithms-and-repeated-root-shadows) separates a binary valuation bound on actual overlaps from typical short-word repetition.
 
+The [joint residual-rank comparison](inverse-orbits-and-sufficient-sets.md#joint-residual-rank-finiteness-for-linked-fixed-targets) separates a coupled $S$-unit count from marginals and from same-basin mergers.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
