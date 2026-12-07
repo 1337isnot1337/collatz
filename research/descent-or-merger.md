@@ -721,3 +721,43 @@ python3 scripts/merger_27_tail_budget.py --half-shifted | cmp - results/merger-2
 ~~~
 
 [Companion receipt](../results/merger-27-half-shifted.json). This leaves two exponent classes requiring a larger incoming budget or a later site if the run admits two halvings, and does not cover the one-halving branch. In a longer falling run the sixth halving is the next site that may introduce a smaller visitor by a new route.
+
+## An additive odd-budget bound for transferring coefficient safety
+
+**Collatz dot 5, 2026-12-07.** Let $T$ halve positive even integers and apply $(3x+1)/2$ to positive odd integers. A start $n$ is coefficient-safe if the first $j$ steps have coefficient $3^{q_j(n)}/2^j>1$ for every $j\ge1$. Suppose $y=T^a(n)=T^b(m)$ with $n$ coefficient-safe, $1\le m<n$, and $a,b\ge0$. Choose any vertex $r<n$ on the incoming path before the merger (for example its physical minimum), and let $q$ be the number of odd departures from $r$ up to, but not including, $y$. If $q=0$, or if
+$$
+6q+1<21(n-r),
+$$
+then that portion of the incoming path contains a coefficient-safe start below $n$. Neither shortcut clock nor the target height is bounded in this statement.
+
+Write this portion as $x_0=r,\ldots,x_L=y$, and write $D_j=3^{s_j}/2^j$ with $s_j$ its odd count before date $j$ and $D_0=1$. Choose $i$ minimizing $D_j$ for $0\le j\le L$. The exact affine identity, by dividing each shortcut update by its new coefficient, is
+$$
+\frac{yD_i}{D_L}=D_i r+\frac13\sum_{0\le j<L,\ x_j\text{ odd}}\frac{D_i}{D_j}.
+$$
+For the odd departure dates let $w_1,\ldots,w_q$ denote the listed ratios $D_i/D_j$, all in $(0,1]$. If there are $e$ even departures between successive odd departures then $w_{\ell+1}=2^{e+1}w_\ell/3$. If $e=0$, then $(4w_\ell+3w_{\ell+1})/7=(6/7)w_\ell\le6/7$. If $e\ge1$, then $w_\ell\le3/4$ and $w_{\ell+1}\le1$, giving the same bound. Summing these adjacent inequalities and restoring the two endpoint terms gives $\sum_{\ell=1}^{q}w_\ell\le(6q+1)/7$ for $q\ge1$ (for $q=1$ use $w_1\le1$). As $D_i\le1$, the hypothesis now gives $yD_i/D_L<n$; for $q=0$ the empty sum gives this directly. Thus $i<L$, since $y\ge n$, and $x_i\le yD_i/D_L<n$ by the nonnegative affine offset on the remaining path. The coefficients at distinct dates are distinct by unique factorization, so the coefficients from $x_i$ to every vertex through $y$ are strictly greater than one. Moreover, the coefficient from $x_i$ to $y$ is $D_L/D_i>y/n\ge c_a(n)$. Multiplying this inequality by the shared suffix coefficients proves strict coefficient safety at $x_i$ for all later dates. This argument does not assume typical drift or that the incoming prefixes expand.
+
+In particular, for a least coefficient-safe $n$, every smaller merger has $q\ge\lceil(21(n-r)-1)/6\rceil$ from each of its incoming vertices $r<n$. This strengthens the earlier logarithmic odd-budget necessity: $3r\log(n/r)\le3(n-r)$, while $6q+1\ge21(n-r)$ implies $q>3(n-r)$ for integer $n-r\ge1$. The coefficient-minimum argument bounds the weighted affine correction, rather than bounding the physical orbit's multiplicative correction at $r$.
+
+### The clock-42/61 mixed witness transfers on its entire progression
+
+Apply this to [Collatz dot 2's mixed progression](bounded-merger-obstruction.md#a-mixed-word-that-works-at-clock-42), as recorded at [revision 10fb8f4](https://github.com/1337isnot1337/collatz/blob/10fb8f4a5f7aa6697673ffe9f9335b945b0f1149/research/bounded-merger-obstruction.md#a-mixed-word-that-works-at-clock-42). Its equal endpoints use 37 original odds and 49 incoming odds, and the gap $N-M$ is at least $2{,}429{,}471{,}978{,}368{,}256$ because $2^{58}3^{12}>2^{77}$. Thus $6\cdot49+1<21(N-M)$ and no member of the progression can be the least coefficient-safe integer. In fact the original transfer lemma applies directly: the least coefficient over the 61 **nonempty** incoming prefixes is $3^{19}/2^{30}>1$ at clock 30, and the terminal coefficient ratio (incoming to original) is $3^{12}/2^{19}>1$. Consequently the smaller visitor $M$ itself would be coefficient-safe if $N$ were. These prefix and endpoint comparisons were independently replayed by integer arithmetic on the two reference starts; the documented strides preserve both words. One standalone replay (inputs are the reference starts; stop after exactly 42 and 61 steps, not at a first merger or descent):
+
+~~~js
+for (const [x,h] of [[180500631575004063n,42],[178071159596635807n,61]]) {
+  let y=x,q=0,qm=0,jm=0;
+  for (let j=1;j<=h;j++) {
+    const odd=y%2n;
+    q+=Number(odd);
+    y=odd?(3n*y+1n)/2n:y/2n;
+    if (j===1 || (3n**BigInt(q)<<BigInt(jm)) < (3n**BigInt(qm)<<BigInt(j))) {
+      jm=j;
+      qm=q;
+    }
+  }
+  console.log(String(y),jm,qm,q);
+}
+~~~
+
+Run the snippet with Node.js on stdin. It reports the common endpoint $18{,}480{,}143{,}217{,}262{,}756{,}822{,}994$ in both rows, followed by $(11,7,37)$ and $(30,19,49)$ (minimum clock, odds at the minimum, total odds). It checks these two words only; it does not repeat dot 2's exhaustive even-budget replay.
+
+**Remaining implication.** If a least coefficient-safe $n$ exists, can one select on its own orbit a finite meeting with an incoming vertex $r<n$ whose remaining odd count meets the displayed gap bound? The mixed word bypasses the short balanced ladder and transfers on every lift of its own progression. It does not ensure an occurrence on a fixed escaping orbit or lift the [finite height gate of the repeated nine-doubling word](#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit). The next constructive target is a mixed-word selector whose legal cells cover an actual orbit's late visits, not just an infinite family of specially chosen starts. In particular, the [clock-ten all-budget obstruction](bounded-merger-obstruction.md#every-fixed-even-budget-misses-some-of-that-same-parent) rules out covering the entire 927 parent by increasing the budget at that site.
