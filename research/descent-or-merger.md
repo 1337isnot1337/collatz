@@ -1978,6 +1978,32 @@ Use the weakly nonnegative lattice estimate of [Caravenna and Chaumont (2013), P
 Take $L=\lfloor\log_2 K\rfloor+2$ for sufficiently large $K$, so $K/2<P\le K$ and at most two full periods bound the count of passing prefix classes. There are at most $L-1$ extra small exponents $k<L$, absorbed in the claimed bound. A zero-reaching seed necessarily has a positive first integer, and each qualifying first hit contributes only boundedly many translated clocks; the clock law has $r=e_0+k+O(1)$ with $e_0\ge0$, so a clock at most $K$ only uses $k=O(K)$. These are upper bounds. To show infinitude one must identify an actual sequence of growing exponents whose long prefixes lead into the basin of zero, not merely parity words that satisfy the relaxed barrier. In particular at precision much beyond $\log_2 K$ a full modular period already exceeds the exponent range.
 
 
+
+### Integer power seeds must pay an unbounded extra even cost
+
+**Proved (Collatz dot 2).** On the nonnegative integers use the reflected shortcut $O(X)=3X/2$ when $X$ is even and $E(X)=(X-1)/2$ when $X$ is odd. For $\ell\ge1$ start at $X_0=3^\ell$, and if the orbit first reaches zero let $e_0$ count its $E$ departures to that hit. The clock statistic in the absorbing comparison is $J=e_0-\ell$. Set $\gamma=\log_2(3/2)$. For every hitting exponent, as $\ell$ grows,
+\[
+ J-\gamma\ell\ \gg\ \frac{\log\ell}{\log\log\ell}.
+\]
+Moreover, for fixed $0<\alpha<1/2$ and real $D$, the number of hitting exponents $\ell\le K$ satisfying
+\[
+ J\le\gamma\ell+\alpha\gamma\log_2\ell+D
+\]
+is $O_{\alpha,D}(K^{H_2(\alpha)}/\sqrt{1+\log K})$, where $H_2$ is binary entropy. This is a restriction on early-rank hits, not an upper bound on **all** hits of zero by integer power seeds.
+
+**Exact height accounting.** The shift $X+1$ is halved exactly at $E$. On $O$ the factor is $(3X/2+1)/(X+1)=3/2-1/(2(X+1))\ge1$. If a first zero hit occurs, multiplying the factors down to $X+1=1$ and taking binary logs gives the identity
+\[
+ e_0=\log_2(3^\ell+1)+\sum_{i:\,O}\log_2\left(\frac{3X_i/2+1}{X_i+1}\right).
+\]
+In particular $X_i+1\ge(3^\ell+1)2^{-i}$. For any prefix of length $L\le\frac12\ell\log_2 3$ all heights in the prefix are exponentially large in $\ell$; no such prefix can have reached zero. If $q_L$ is the number of $O$ departures in it, the displayed sum is at least $\gamma q_L-O(L3^{-\ell/2})$, using the mean value bound for the logarithm near $3/2$.
+
+**A deterministic growing toll.** For the first $L=\lfloor\ell\log_2 3/2\rfloor$ steps, write $X_j=(3^{\ell+q_j}-B_j)/2^j$, $B_0=0$, where $q_j$ is the odd-departure count of the ordinary shifted shortcut (the number of $O$ letters here). Under $O$, $B_{j+1}=3B_j$; under $E$, $B_{j+1}=B_j+2^j$. Thus $0\le B_j\le3^j$ by the geometric sum. If a run of length $a$ starts at $j$ then an $O$ run requires $2^a\mid X_j$ and an $E$ run requires $2^a\mid X_j+1$. Apply the rational two-factor $2$-adic valuation estimate of [Yu, in Bugeaud's formulation, Theorem G](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf#page=6) to $3^{\ell+q_j}-B_j$ or $3^{\ell+q_j}-(B_j-2^j)$, respectively. For odd nonzero subtraction term $V$, use $3^{\ell+q_j}V^{-1}-1$; an even term gives valuation zero and $V=\pm1$ reduces to the elementary formulas for $3^n\pm1$. Both expressions are nonzero because $X_j>0$. Uniformly for $j<L$, this gives $j+a+1\le C(j+1)\log(\ell+2)$ (the exponent is at most $\ell+L$ and the log-height of the second factor is $O(j+1)$). Thus $m$ successive constant-letter runs covering the prefix satisfy $L+1\le[C\log(\ell+2)]^m$. They alternate and each $O$ run contributes at least one $O$, so $q_L\ge(m-1)/2$. Apply the height accounting to obtain the first claim. In particular a bounded additive correction to the simple lower bound $J\ge\gamma\ell$ never suffices for arbitrarily large hitting exponents.
+
+**Count near the earliest possible ranks.** Partition the exponents into blocks $2^s\le\ell<2^{s+1}$, and take $L=s+2$ for large $s$. The early-rank inequality implies $q_L\le\alpha s+O_{\alpha,D}(1)$ by height accounting. This entire block is one exponent period for $3^\ell\bmod2^L$. Powers of 3 cover just the two classes $1,3\bmod8$ with all lifts, and the finite reflected parity bijection makes the last $s-1$ bits fair after fixing the first three, as in the fractional count. The number of words in either cylinder with at most $\alpha s+O_{\alpha,D}(1)$ odd bits is $O_{\alpha,D}(2^{sH_2(\alpha)}/\sqrt{s})$: the binomial terms through the threshold sum to a fixed multiple of the last term by their ratios, and Stirling's formula bounds that term for fixed $\alpha$. Sum these geometrically growing block bounds through $\lfloor\log_2 K\rfloor$ and absorb small blocks into the constant.
+
+**Limit and next step.** The sign-survival barrier of the fractional argument cannot give a global count here: nonnegativity is invariant for integer starts, and the growing initial height makes that barrier vacuous on the accessible short periods. The present argument instead charges the *actual* odd steps to the even budget of a hypothetical hit. It leaves open whether infinitely many powers hit zero with larger rank. A more targeted next question is whether a growing family can be forced into a known negative-integer cycle or into the zero basin using arithmetic of the long prefix beyond the exact modular period.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

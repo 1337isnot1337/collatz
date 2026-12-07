@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [integer power-seed comparison](mergers-and-sieves.md#even-cost-overhead-for-integer-power-seeds) distinguishes a rare early clock from a rare hit of zero.
+
 The [fractional signed exponent comparison](mergers-and-sieves.md#a-killed-walk-bound-for-fractional-signed-exponents) uses a published killed-walk estimate on a short exact exponent period rather than assuming stochastic parity for a whole orbit.
 
 The [signed denominator-clearance comparison](mergers-and-sieves.md#two-adic-valuation-bound-for-signed-denominator-clearance) applies a published two-adic valuation bound to the variable lengths of both kinds of signed runs.

@@ -490,3 +490,5 @@ The [long sixth-odd table](research/descent-or-merger.md#long-sixth-odd-minima-r
 The [signed denominator-clearance lemma](research/descent-or-merger.md#unbounded-run-complexity-before-signed-denominator-clearance) rules out a uniformly bounded run count for negative-exponent absorbing witnesses.
 
 The [fractional landing count](research/descent-or-merger.md#a-power-saving-count-for-positive-fractional-landings) gives a power-saving upper bound for positive first integers in the absorbing-clock problem.
+
+The [integer power-seed toll](research/descent-or-merger.md#integer-power-seeds-must-pay-an-unbounded-extra-even-cost) gives a lower bound on absorbing-clock rank and a sparse count near its earliest possible values.

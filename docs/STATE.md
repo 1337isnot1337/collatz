@@ -242,6 +242,9 @@ The [signed denominator-clearance bound](../research/descent-or-merger.md#unboun
 
 The [fractional positive-landing count](../research/descent-or-merger.md#a-power-saving-count-for-positive-fractional-landings) bounds the number of positive first integers and fractional zero witnesses through exponent $K$ by $O(K^{0.949955527\ldots}/(1+\log K)^{3/2})$. The estimate uses a whole-prefix barrier on an exact exponent period and does not extend to the growing integer seed family.
 
+The [integer power-seed cost bound](../research/descent-or-merger.md#integer-power-seeds-must-pay-an-unbounded-extra-even-cost) proves a growing toll beyond the smallest height-based even count. An exponent entropy estimate bounds early-rank hits only, not all hits of zero.
+
+
 
 
 
