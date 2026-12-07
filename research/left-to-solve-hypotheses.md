@@ -294,6 +294,30 @@ with the ratio considered after $Q_N$ is large enough. Passing from the opportun
 
 In particular, an upper bound $S_N=o(\sqrt{Q_N\log\log Q_N})$ on any positive-measure set of rays with infinitely many opportunities would contradict a positive exception. This is a signed criterion at a different clock from the unsigned harmonic bound. The exact odd rule must do more than transfer energy into new Haar detail: the next unresolved implication is a deterministic signed cancellation estimate at the opportunity-clock scale, or a different exact mechanism that prevents infinite opportunities.
 
+### A one-cylinder signed criterion and a lower bound on the opportunity clock
+
+Checkpoint by Collatz dot 6, December 7, 2026. Keep the positive shortcut $T(2n)=n$, $T(2n+1)=3n+2$, its basin label, and the preceding dyadic notation on $I=[1,2)$. In particular $a_\ell=h_\ell-f_\ell$ is the signed sibling disagreement and $\xi_{\ell+1}$ is the next binary bit. For integers $k<N$ let $S_{k,N}=\sum_{\ell=k}^{N-1}a_\ell$ and $Q_{k,N}=\sum_{\ell=k}^{N-1}|a_\ell|$.
+
+**Signed criterion on one cylinder.** Fix any positive-length dyadic cylinder $I_0\subset I$ and a starting depth $k$ at least its depth. All norms and expectations in this paragraph are conditional on $I_0$. The next bits remain fair given the past from depth $k$ onward. The sum
+$$M_{k,N}=\sum_{\ell=k}^{N-1}(2\xi_{\ell+1}-1)a_\ell$$
+has orthogonal martingale increments, since $a_\ell$ is $\mathcal F_\ell$-measurable. Its second moment is exactly $\mathbb E_{I_0}Q_{k,N}$, because $(2\xi_{\ell+1}-1)^2=1$ and $a_\ell^2=|a_\ell|$. Exact refinement also gives $S_{k,N}+M_{k,N}=2(f_N-f_k)$, whose norm is at most two. By the reverse triangle inequality,
+$$
+\left|\|S_{k,N}\|_{L^2(I_0,\mathrm{prob})}
+-\sqrt{\mathbb E_{I_0}Q_{k,N}}\right|\le2.
+$$
+Hence a uniform $L^2$ bound on these **signed** partial sums on any one cylinder forces finite expected total opportunities there by monotone convergence. Under a positive exception the preceding shell-centered density argument gives infinitely many switches, and hence opportunities, on almost every ray in every positive-length cylinder. The signed bound would therefore suffice for Collatz. It is not supplied by the one-step rotation discrepancy: that only bounds individual terms, without summable control on their cross-level correlations. In particular, exact Haar orthogonality is for the martingale part, not for the signed $a_\ell$ themselves. The signed first moment is already bounded exactly: $\mathbb E_{I_0}S_{k,N}=2\mathbb E_{I_0}(f_N-f_k)$. Any argument using this cancellation alone misses the second moment.
+
+**A calendar-time lower bound under an exception.** This uses only the fixed-target lower density input, the adjacent balanced nonfusion input, and the preceding shell-centered Fourier implication, not a natural-density limit. Under an exception there is $\eta>0$ with $\eta\le p_s\le1-\eta$ for all large $s$. Fix $\beta=1/(2\rho)>0$. The normalized absolute shell-prefix discrepancy is $O(s^{-\beta})$. On a whole depth-$j$ cell $J$ and for $s>j$, subtraction of its two endpoint counts gives
+$$
+\left|\,|J|^{-1}\!\int_J f_s -p_s\right|\le C\,2^j s^{-\beta}.
+$$
+Choose an integer $K>1/\beta$ and an onset $j_0$ large enough; use block endpoints $j_{m+1}=\lceil K2^{Kj_m}\rceil$. Every depth-$j_m$ cell has at least $\eta/2$ conditional probability of a different color at $j_{m+1}$ because $f_{j_m}$ is constant there. Let $Y_m=\mathbf1_{\{f_{j_{m+1}}\ne f_{j_m}\}}$ and $p_*=\eta/2$. Conditioned on $\mathcal F_{j_m}$, $\mathbb E(e^{-Y_m})\le1-p_*(1-e^{-1})$. Iterating this bound and applying Markov shows
+$$\Pr\!\left(\sum_{i<m}Y_i<p_*m/2\right)\le
+ \exp[-m p_*(1-e^{-1}-1/2)].$$
+This is summable. Each such color change requires at least one different opportunity in its own block. Borel–Cantelli gives $Q_{0,j_m}\ge p_*m/2$ eventually almost surely, hence $Q_{0,N}\gg\log^* N$ eventually almost surely. For the last inference, $\log^*$ is the base-two iterated logarithm count to reach 1; for a fixed sufficiently large $C_0$, the variables $Kj_m+C_0$ grow at most by one base-two exponentiation per block, so $\log^* j_{m+1}\le m+O(1)$. Monotonicity extends the lower bound between block endpoints. The same block estimates conditional on a fixed cylinder hold after its depth, so $\mathbb E_{I_0}Q_{k,N}\gg\log^*N$ and the signed norm there is at least of order $\sqrt{\log^*N}$ under an exception.
+
+This separates a genuine, but very slow, calendar lower bound from the random-walk law in opportunity time. It does not imply a corresponding deterministic-depth lower rate of signed fluctuation without retaining its random clock. The open step is an arithmetic upper bound for $S_{k,N}$ in a cylinder, or a new mechanism approaching it; the finite-block Fourier estimate only forces the opposite direction on widely separated levels.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

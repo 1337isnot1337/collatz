@@ -234,6 +234,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Haar detail and predictable disagreement clocks](inverse-orbits-and-sufficient-sets.md#haar-detail-and-predictable-disagreement-clocks) records the exact energy balance and signed criterion.
 
+[Signed second moments and the calendar opportunity clock](inverse-orbits-and-sufficient-sets.md#signed-second-moments-and-the-calendar-opportunity-clock) records the exact norm comparison and the conditional slow growth bound.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

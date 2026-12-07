@@ -322,3 +322,7 @@ The [pinned Left to Solve H3 reduction](https://github.com/lefttosolve2/open-mat
 ### Haar detail and predictable disagreement clocks
 
 [Research Station 212](https://rstation.ai/problems/collatz/papers/212/v1) relates dyadic sibling disagreement to density, while [Leen](https://doi.org/10.5281/zenodo.23268751) controls balanced nonfusion. Neither assumes a random walk for fixed-depth basin labels. The independence here comes from sampling the next bit at predictable disagreement opportunities; [Erdős, (0.4)](https://www.renyi.hu/~p_erdos/1942-04.pdf) records the classical iterated-logarithm law used after that time change. [Exact identity and scope](../../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities).
+
+### Signed second moments and the calendar opportunity clock
+
+[Research Station 212](https://rstation.ai/problems/collatz/papers/212/v1) studies density from dyadic sibling discrepancies. The argument here reuses the shell-centered discrepancy bound and exact odd shortcut formula but uses conditional martingale orthogonality to compare the signed second moment with the unsigned opportunity count. It gives no upper bound for that count. [Proof and remaining implication](../../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock).
