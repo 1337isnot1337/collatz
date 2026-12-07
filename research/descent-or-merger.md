@@ -2212,6 +2212,63 @@ Now fix a choice of the bounded exponent and its family. Its positive prefixes w
 **Positive merger scope.** For example, on the physical $27+4096\cdot3^k$ progression the shifted coefficient is $A=4096$, with center $C=28$. Pair it with the smaller-start candidate family $27+5\cdot3^\ell$ (consider only pairs that do give a smaller positive start). The respective prime-to-six parts of $A$ are 1 and 5. For each fixed $R$ only finitely many pairs can meet with at most $R$ even runs on both incoming prefixes, even when both arrival clocks are free. No assertion is made about origins outside those fixed exponential families or paths of unbounded run complexity. The argument does not prove universal positive descent.
 
 
+## Direct power landings require a low visit or exponential time
+
+Use $O(X)=3X/2$ for even labels and $E(X)=(X+\varepsilon)/2$ for odd labels. For $\varepsilon=-1$ the path is required to have positive labels (the reflected map, with zero excluded). For $\varepsilon=+1$ take $X\ge2$, the positive shortcut in coordinates $X=n+1$. Fix integers $A>0$ and $C$. Suppose a path from $X_0=A3^k+C$ ends at $X_i=A3^\ell+C$ for integers $k,\ell\ge0$ and $i\ge1$; no restriction is made on the number or lengths of runs. Write $M=\min_{0\le t\le i} X_t$. Then there is a constant $K_C$ depending only on $C$ such that
+$$
+M\le K_C(i+1)^{5.117}.
+$$
+In particular if the landing is a running minimum, $i+1\gg_C (A3^\ell+C)^{1/5.117}$. This includes a direct landing from one member of the positive $27+4096\cdot3^k$ progression to another that is a running minimum, using shifted $A=4096,C=28$. There is no assumed fixed ratio of $k$ to $\ell$.
+
+Indeed, let $q$ count $O$ through clock $i$, and let $\eta_t=-\log(1-C/X_t)$ at the two endpoints. For $M\ge 2|C|+2$ the absolute value of $\eta_t$ is at most $2|C|/M$. The exact multiplicative identity is
+$$
+\log(X_i/X_0)=q\log3-i\log2+\sum_{t<i:\ E}\log(1+\varepsilon/X_t).
+$$
+Since $X_t\ge M\ge2$, each summand has absolute value at most $2/M$. Subtract the endpoint logs $\log(A3^k)$ and $\log(A3^\ell)$ to get
+$$
+0<\big|(k+q-\ell)\log3-i\log2\big|\le(4|C|+2i)/M.
+$$
+The strict inequality is unique factorization, since $i\ge1$. Use the published [Wang–Wu linear-independence estimate](https://doi.org/10.1016/j.jnt.2014.03.007), in its two-log specialization $|g\log3-i\log2|\gg \max(1,|g|,i)^{-4.117}$ for integer pairs other than $(0,0)$. The exponent $4.117$ is chosen slightly above $4.11633052\ldots$; see also the formulation for the ratio of the logs in [Fan–Queffélec–Queffélec, §1.2](https://ems.press/content/serial-article-files/47663#page=3). If the absolute log gap is at least 1, the upper bound already implies $M\le4|C|+2i$. Otherwise $|g|\le(i\log2+1)/\log3$, so the lower log bound is $\gg(i+1)^{-4.117}$. Rearranging proves the claim. The cases $M<2|C|+2$ are absorbed into the constant. This does not bound the first landing time from above. For any family with clocks subexponential in $\ell$, a landing at $A3^\ell+C$ must instead come after a visit to a much smaller label, as the bound on $M$ shows.
+
+### Complete one-run classification in the reflected powers
+
+For $X_0=3^k$, $k\ge0$, all positive power landings at a nonzero time using at most one $E$-run have $(k,\ell,i)=(1,0,1),(2,2,3),(3,2,3)$. Since the start is odd, the word must have the form $E^bO^r$, $b\ge1$. The case $k=0$ hits zero immediately. For $k\ge1$, $v_2(3^k+1)$ is 1 for even $k$ and 2 for odd $k$, so $b\in\{1,2\}$. A landing is equivalent to
+$$
+3^r(3^k+1-2^b)=2^{b+r}3^\ell .
+$$
+If $b=1$, the numerator factor $3^k-1$ is a ternary unit, so $\ell=r$ and $3^k-1=2^{1+r}$. For odd $k$ its binary valuation is 1 and this forces $k=1,r=0$. For even $k=2m$, $(3^m-1)(3^m+1)$ is a power of 2 only if the two positive even factors, separated by 2, are 2 and 4. Thus $k=2,r=2$. If $b=2$ then $k$ is odd; $k=1$ lands at zero instead of a power. Otherwise the factor is $3(3^{k-1}-1)$ of ternary valuation 1. Then $\ell=r+1$ and $3^{k-1}-1=2^{2+r}$, giving $k=3,r=1$ by the same factorization. Each resulting word is legal: the paths are $3,1$; $9,4,6,9$; and $27,13,6,9$. The third path also refutes the assumption that a direct lower power landing is necessarily a running minimum, because 6 precedes 9.
+
+### Finite direct-landing check
+
+As a bounded observation, for $1\le k\le350$ and a target list $3^\ell$, $1\le\ell\le2500$, excluding $\ell=k$, the first recorded target within 5000 steps is lower for each of the 347 seeds that hit a target. The three without a target are 1, 2 and 4 as exponents. In 206 of the 347 the path went below its target earlier. This checks neither unlisted powers nor subsequent hits. To reproduce the range and stop rules:
+ 
+~~~
+python3 - <<'PY'
+p = {3**j: j for j in range(1,2501)}
+none, hits, up, dip = [], 0, 0, 0
+for k in range(1,351):
+    x = low = 3**k
+    for i in range(1,5001):
+        x = (x-1)//2 if x%2 else 3*x//2
+        if not x:
+            none.append(k)
+            break
+        j = p.get(x)
+        if j is not None and j != k:
+            hits += 1
+            up += j>k
+            dip += low<x
+            break
+        low = min(low,x)
+    else:
+        none.append(k)
+print(none, hits, up, dip)
+PY
+~~~
+ 
+For signed zero-hit transport the outstanding issue is not just finding record landings: an incoming orbit that has already fallen well below its eventual power target is compatible with the theorem. Neither the finite check nor the bound guarantees any lower power arrival at all. For the positive route, one still needs to force either an actual low visit or a smaller-start arrival for every surviving orbit, not just paths whose endpoints happen to lie on the chosen progression.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

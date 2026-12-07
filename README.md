@@ -530,3 +530,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Signed zero-hit clock skew](research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) explains why simultaneous mergers alone cannot propagate a known zero hit to infinitely many powers.
 
 [S-unit finiteness for merger clocks](research/descent-or-merger.md#a-bounded-number-of-even-runs-cannot-sustain-unequal-clock-bridges) rules out infinite unequal-clock transport with both run counts bounded.
+
+[Direct power landings](research/descent-or-merger.md#direct-power-landings-require-a-low-visit-or-exponential-time) give a height-versus-clock restriction for returns to a fixed exponential family.
