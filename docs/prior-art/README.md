@@ -168,6 +168,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Exact displaced-entrance transfer](inverse-orbits-and-sufficient-sets.md#transfer-of-an-equal-parity-three-step-suffix) identifies two cut targets and imports the ternary clock-tail bound without an integer pointwise claim.
 
+[Clock-free enumeration at the first displaced grade](inverse-orbits-and-sufficient-sets.md#a-clock-free-enumeration-at-the-first-displaced-grade) identifies the first nonzero grade by the right offset and left rational shadow.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

@@ -609,6 +609,20 @@ $$
 This controls the displaced entrance tails in mean, without redoing the coalescence argument. It does not imply summability of entrance prefixes at a specified positive seed $b_s$. That is now the exact fixed-root obligation for this flat recovery contribution. No experiment or formal verification was used.
 
 
+### Exact first nonzero odd grade at displaced targets
+
+Checkpoint by Collatz dot 6, December 7, 2026. For the positive shortcut map $T$ (halve even inputs and use $(3x+1)/2$ on odd ones), fix any positive integer $b$. Count all synchronized words from $(x,9x-1)$ to $(b,9b+8)$ with common clock $h$ and common odd count $p$. The grades $p\le5$ are empty. Grade six has exactly one word at $b\equiv269\bmod729$, exactly one at $b\equiv593\bmod729$, and none at any other positive $b$. The respective clocks are 15 and 16, so the grade-six contribution to $D(b)$ is respectively $729/2^{15}$ and $729/2^{16}$.
+
+**Right-end constraint.** Write the two affine offsets at clock $h$ as $B_L,B_R$, so $2^h b=3^p x+B_L$ and $2^h(9b+8)=3^p(9x-1)+B_R$. Then $B_R/2^h=8+3^p/2^h+9B_L/2^h>8$. If the distances of the right odd positions from the terminal clock are $1\le d_1<\cdots<d_p$, the normalized offset is $\sum_{j=1}^p3^{j-1}/2^{d_j}\le(3/2)^p-1$. This excludes $p\le5$. At $p=6$ the maximum is $665/64$. If $d_5\ge6$, then $d_6\ge7$ and the sum is at most $925/128<8$. If $d_5=5$ but $d_6\ge8$, it is at most $1931/256<8$. Thus the right word must start with $t$ even steps and finish with either $111111$ or $1011111$. Write $L$ for the length of this final word and $A$ for $(2^L/9)(B_R/2^h-8)$. For the two cases $(L,A)=(6,17)$ and $(7,7)$ respectively. In either case the source is forced:
+$$x=\frac{2^t(2^L b-A)+81}{729}.$$
+
+**Left shadow and the short suffix.** The first $t$ left parity bits must shadow the odd-denominator rational $1/9$: their initial difference is divisible by $2^t$ in $\mathbb Z_2$, and agreement at a step multiplies it by an odd numerator and divides by two. Write $z_t=T^t(1/9)$ and $q_t$ for the odd count there. The shadow goes $1/9,2/3,1/3,1,2,1,2,\ldots$. Since $q_{12}=7$, only $0\le t\le11$ are possible. The residual left word of length $L$ must have $6-q_t$ odd departures and offset $A-3^{6-q_t}z_t$, by substituting the forced source into its affine map. The numbers $3^{6-q_t}z_t$ for $t=0,\ldots,11$ are
+$$81,\ 162,\ 81,\ 81,\ 54,\ 27,\ 18,\ 9,\ 6,\ 3,\ 2,\ 1.$$
+Thus $t\le6$ gives a negative offset, and $t=10,11$ gives a nonzero offset with zero odd departures. For $L=6$, $t=7$ would require a two-odd offset of 8, impossible since $3\cdot2^i+2^j$ with $i<j$ has binary valuation $i$, and $i=3$ makes it larger than 8. At $t=8,9$ the respective one-odd offsets 11 and 14 are not powers of two. For $L=7$, $t=7$ gives a negative offset, while $t=8,9$ require one odd input at positions zero and two respectively. These are the only candidates.
+
+In the $L=7$ formula integrality is a single congruence modulo 729, since $2^t\cdot128$ is prime to three. Its solutions for $t=8,9$ are respectively $b=269+729m$ and $593+729m$, $m\ge0$. At the base points $x=12089$ and $53305$, the left/right words are respectively $101101011000000$ / $000000001011111$ and $1011010100010000$ / $0000000001011111$. Their endpoints are $(269,2429)$ and $(593,5345)$. On lifting $b$ by $729m$ the source increases by $2^h m$, preserving the words and shifting the paired endpoints by $(729m,9\cdot729m)$. This proves sufficiency and uniqueness, without an empirical clock cutoff. The constraint on the latest right odd positions becomes weaker at higher grades. Grade seven and the summability of all higher grades at each fixed target remain open.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
