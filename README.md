@@ -190,6 +190,8 @@ Two fixed grade windows jointly screen paths using one common run or two separat
 
 The split can move: sharing a terminal opening at distant exponents forces an impossible equality with an earlier run when the bridge is short. This jointly screens split grades up to $0.55Q$ in the stated band. [Moving-split bound](research/descent-or-merger.md#a-moving-split-cannot-widen-a-shared-terminal-opening)
 
+Even with arbitrary earlier runs, one shared terminal opening occurs at only $H^{o(1)}$ exponents when the even cost is $o(\log H)$. The proof forces distinct preterminal breaks at separated distance scales. This controls population, not width. [Shared-opening count](research/descent-or-merger.md#shared-terminal-openings-occupy-few-exponents)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
