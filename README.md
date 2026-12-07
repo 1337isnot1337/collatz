@@ -22,7 +22,7 @@ Every allowed ternary limit occurs for varying-start records, even with independ
 
 Bounded gaps between records would force a nonintegral ternary limit on an escaping orbit. This follows from the exact transitions between negative cycle phases. [Coherence of consecutive records](research/first-descent.md#bounded-record-gaps-would-force-a-nonintegral-ternary-limit)
 
-More precisely, bounded record gaps on an escaping orbit require either a ternary irrational limit or rational limits with unbounded powers of two in their denominators. [Rational limit obstruction](research/first-descent.md#bounded-record-gaps-and-rational-denominators)
+More precisely, bounded record gaps on an escaping orbit require either a ternary irrational limit or rational limits with unbounded powers of two in their denominators. [Rational limit obstruction](research/first-descent.md#bounded-record-gaps-and-rational-denominators) [Three-clock recurrence](research/first-descent.md#the-three-clock-model-and-its-exact-integer-recurrence)
 
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
