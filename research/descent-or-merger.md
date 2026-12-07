@@ -3815,6 +3815,15 @@ For negative integer shifted labels the [folded bounded-switch positive-rate pro
 
 The conclusion concerns one bridge whose two endpoints both have deep reserve. It does not assert that reserve-rich points recur or that mixed bridges with growing switch count cannot renew them.
 
+
+**Exact cost without a switch bound.** More generally, let the starting label have reserve at least $h$ and let the bridge contain $q$ odd inverses and $b$ even inverses, with terminal reserve at least $\max(0,h-q)$. Write $u$ for the initial odd run, and suppose a first $F$ occurs before the $h$th odd inverse (so $u<h$). If $q<h$, append $h-q$ odd inverses to the actual bridge; otherwise cut at its $h$th odd inverse. Replay this legal prefix from shifted zero as above. Its negative tail begins at $-1$, has exactly $h-u$ odd inverses and at most $b-1$ even inverses, and has distinct negative labels. To see distinctness, each inverse branch goes to a state whose unique forward step returns to its source: $F$ produces an odd shifted label and an integral $G$ produces an even one. A repeated negative state before the known forward hit of zero would trap the forward path in a negative cycle.
+
+In magnitudes $G$ multiplies by $2/3$, and $F$ multiplies a positive magnitude $v$ by $2(1+1/(2v))$. The distinct inputs to the latter factors are distinct positive integers, so the final magnitude is at most $2^{b-1}(2/3)^{h-u}\exp(H_{b-1}/2)$, with $H_0=0$. It is at least one, giving the unconditional inequality
+$$
+\log_2(3/2)(h-u)\le b-1+\frac{H_{b-1}}{2\ln 2}.
+$$
+This transfers the signed first-hit even-step cost to any interval of a positive inverse path, without a bounded-switch hypothesis or a hypothesis that the terminal reserve alone is as large as the initial reserve.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
