@@ -29,6 +29,66 @@ From the repository root, reproduce the committed certificate with the following
 python3 scripts/merger_sieve.py | cmp - results/merger-depth-12.json
 ```
 
+## What higher powers of three remove
+
+Bařina’s Table 1 gives the percentages eliminated modulo $3^k$ through $k=6$, but prints the actual classes only through $k=3$. The depth-12 notes already give the modulo-9 identities and replay the binary sieve. The following higher-power witnesses make the next increments available for an independent implementation or a hand check. Throughout, $T$ is the shortcut map. [Bařina (2025), §3.2, Table 1](https://doi.org/10.1007/s11227-025-07337-0)
+
+For all $h\ge0$, the following are exact affine identities. Read O and E as the input parities of consecutive shortcut steps.
+
+| Newly excluded target | Smaller predecessor | Word |
+| --- | --- | --- |
+| $3h+2$ | $2h+1$ | O |
+| $9h+4$ | $8h+3$ | OOE |
+| $81h+10$ | $64h+7$ | OOOEOE |
+| $729h+433$ | $512h+303$ | OOOOEOEOE |
+| $729h+604$ | $512h+423$ | OOOEOOEOE |
+
+For example, $7\to11\to17\to26\to13\to20\to10$. For start $64h+7$ the same six parities hold, and four odd steps multiply the coefficient of $h$ by 81 over the six halvings. Every entry is **reached from a smaller positive start**. Once the smaller start is known to converge, the target converges as well. The target’s own first-descent time need not be the length of the word.
+
+Here is an exhaustive description for the specific test “a fixed word with at most $a$ odd inputs has a uniformly smaller predecessor for the entire target progression.” To replicate, start with no defeated classes at modulus 1. At each $a$ lift the previous classes to modulus $3^a$. For $k\ge a$ with $2^k<3^a$, iterate each $0\le s<2^k$ for $k$ shortcut steps. Whenever exactly $a$ inputs were odd, include the terminal residue $t=T^k(s)$. The identity $T^k(2^kh+s)=3^ah+t$ proves the witness. For $a\ge1$ the affine constant is positive, so $t>s$ under the strict multiplier inequality. Also $0\le t<3^a$, by inducting on the steps with bound $T^j(s)<3^{a_j}2^{k-j}$, where $a_j$ is the odd count through step $j$. Conversely a fixed branch gives such an affine pair, and a multiplier $3^a<2^k$ cannot produce a uniformly smaller predecessor for all $h$. Equality is impossible for positive $a,k$. This enumerates only the stated fixed-word rule.
+
+| Maximum odd count $a$ | Modulus | Excluded targets | New target classes after lifting |
+| ---: | ---: | ---: | ---: |
+| 1 | 3 | 1 | 1 |
+| 2 | 9 | 4 | 1 |
+| 3 | 27 | 12 | 0 |
+| 4 | 81 | 37 | 1 |
+| 5 | 243 | 111 | 0 |
+| 6 | 729 | 335 | 2 |
+| 7 | 2187 | 1013 | 8 |
+| 8 | 6561 | 3039 | 0 |
+
+The first six rows reproduce the printed percentages. The final two extend the finite calculation. At $a=7$ the eight new source/target pairs $(s,t)$ are $(191,205),(303,325),(859,919),(927,991),(935,1000),(1019,1090),(1095,1171),(2031,2170)$. Each gives $T^{11}(2048h+s)=2187h+t$. No priority is claimed for the residue lists.
+
+**Effect on the repository's depth-12 census.** The combined binary tests leave $226-82=144$ residues modulo 4096. Since 4096 and 729 are coprime, each such residue has exactly $729-335=394$ surviving lifts modulo $4096\cdot729$. That gives **56,736** candidate classes. At the same resolution the old modulo-9 sieve leaves $720\cdot81=58,320$. The higher-power witnesses remove 1,584 additional classes. A further lift to modulus $4096\cdot2187$ leaves $144\cdot1174=169,056$ candidates, an additional 1,152 eliminations relative to lifting the modulo-729 result. The three-step merger family below lies entirely in multiples of 3. A word containing an odd shortcut cannot end in a multiple of 3, because its last odd step gives a nonzero residue modulo 3 and subsequent halvings preserve that property. Thus that family survives every one of these initial ternary predecessor filters. Whether filtering saves elapsed time depends on its cost. Bařina’s own Table 6 measured modulo 9 faster than modulo 3 on the chosen CPU (214.8214 vs 245.0160 seconds) but slower on the chosen GPU (4.2992 vs 4.0477 seconds). [Bařina, §5 and Table 6](https://doi.org/10.1007/s11227-025-07337-0)
+
+Reproduce the fixed-word counts from the repository root, using the recorded number of remaining binary classes.
+
+```python
+import json
+from pathlib import Path
+
+data = json.loads(Path("results/merger-depth-12.json").read_text())
+binary_count = data["binary_classes_remaining"]
+excluded = set()
+for odd_count in range(1, 9):
+    modulus = 3**odd_count
+    lifted = {r + j*(modulus//3) for r in excluded for j in range(3)}
+    excluded = set(lifted)
+    for length in range(odd_count, modulus.bit_length()):
+        for start in range(1 << length):
+            end, count = start, 0
+            for _ in range(length):
+                if end % 2:
+                    end = 3*end + 1
+                    count += 1
+                end //= 2
+            if count == odd_count:
+                excluded.add(end)
+    print(odd_count, len(excluded), len(excluded - lifted),
+          binary_count * (modulus - len(excluded)))
+```
+
 ## Arbitrarily many complete blocks can grow
 
 For any $r\ge1$ put $n=2\cdot8^r-5$. For $0\le i\le r$, the $i$th block endpoint is
