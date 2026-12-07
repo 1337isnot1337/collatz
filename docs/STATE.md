@@ -660,6 +660,8 @@ Capping the potential at the greatest possible downward loss extends the all-spl
 
 Canceling the exponent shift before denominator clearance gives a stronger pairwise spacing bound. It bypasses the earlier method ceiling and extends the all-split short-bridge band to ratio 1.20. [Asymmetric clearing](../research/descent-or-merger.md#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band)
 
+Eliminating the common exponent multiplier between two opening congruences strengthens the spacing for aligned early runs, including three nearly equal runs with arbitrary continuation after the second mark. [Aligned-run elimination](../research/descent-or-merger.md#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 Six and eight consecutive signed power seeds can first share a common endpoint at every clock from 59 and 86 respectively. Deep lifts from a finite reference catalog have finite components even with added bounded-clock bridges, at sufficient precision. The common tails remain uncertified. [Constructions and bridge bound](../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks)
