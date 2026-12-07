@@ -414,3 +414,55 @@ $$
 For a word of length $d$ and exactly $p$ odds, the largest possible $S$ occurs with the odds last and is strictly less than $4\cdot2^{d-p}$. To see the maximum, exchange adjacent odd-even into even-odd; only the next prefix term changes, and it increases. The resulting upper bound follows from the geometric sum with ratio $2/3$. Thus $3^sS_{w'}<4(3/2)^s2^d$ since $p\ge s$, and $S_y<2^d$. Here $s\le H$ and $2^d\le(3/2)^H$. Both sums are nonnegative, so the magnitude of their difference is less than $4(9/4)^H<2\cdot3^{H+1}$. This contradicts any nonzero integer $\ell$. The clock-zero case has both sums zero as well.
 
 This is also a limit on fixed-word identities on whole arithmetic subprogressions for these shifted seeds: the affine slope ratio $3^s$ forces equal restart clocks and the same counted offset by unique factorization. It does not exclude individual unbalanced meetings, genuinely later visits, or sources with a different kind of prefix. To improve the fixed safe-window certificate on the exceptional lifts, simply perturbing the odd cofactor of a pure odd run before its two-step restart is therefore not enough.
+
+## A mixed visitor at the restart, and a twenty-doubling obstruction on a different lift
+
+**Collatz dot 2, 2026-12-07.** Use the positive shortcut map $T$, with odd branch $(3n+1)/2$. This section concerns the protected 927 lifts with $H=28$ and a single halving after the odd tail. It separates two explicit lifts on which the balanced seed ladder does not supply a short answer.
+
+### A mixed word that works at clock 42
+
+Set $n_1=180{,}500{,}631{,}575{,}004{,}063$, $m_1=178{,}071{,}159{,}596{,}635{,}807$. The two paths satisfy
+$$
+ T^{42}(n_1)=T^{61}(m_1)=18{,}480{,}143{,}217{,}262{,}756{,}822{,}994.
+$$
+The original 42 steps have 37 odds; the incoming word has 49 odds and 12 evens. The reverse word from the common site is
+```text
+OEOOOOOOOOOOOOOOOOOOOOOOOOOOOOOEOEEEEEOOEOOEOOOEOOOEOOOEOOOOO
+```
+Here $O(y)=(2y-1)/3$, legal at $y\equiv2\pmod3$, and $E(y)=2y$. This is not one of the ladder's simultaneous balanced mergers. Its odd excess 12 is above the six-digit one-halving obstruction. The deterministic [exit replay](../scripts/merger_927_mixed_exit.py) checks the two path lengths, the exact inverse word, the absence of a balanced merger by clock 16 across all 14 permitted ladder arms at this lift, and the least incoming even budget at this site (12).
+
+For every $i\ge0$ put
+$$
+ N=n_1+2^{58}3^{12}i,\qquad M=m_1+2^{77}i .
+$$
+The strides are divisible by the appropriate binary word lengths; the increment on both endpoints is $2^{16}3^{49}i$. Their ratio $2^{19}/3^{12}=524288/531441<1$ and $m_1<n_1$ imply $M<N$. The first 58 binary bits also preserve the bottom 16 bits of every ladder restart value: after fixing $H=28$ and one halving the ternary-stride progression for each $w_k$ is odd, and the extra 16 binary bits hold $w_k\bmod2^{16}$ fixed. All members of this progression therefore have a smaller visitor at clock 42, before descent, despite missing every listed short ladder merger.
+
+### Transporting an exact incoming-even obstruction
+
+Fix a positive reference $r$, an original site $a$ with $p$ odd and $a-p$ even departures, and its affine formula $P(N)=\alpha N+\gamma$. For an incoming word write $J(x)=\lambda x-\beta$ with $\beta\ge0$; this sign is preserved by both inverse formulas. If the incoming odd and even counts are $q,e$, the slope of $J\circ P$ is
+$$
+ A=2^{\,e-(a-p)}(2/3)^{\,q-p}.
+$$
+
+Two separate checks transport an empty smaller-source search on $r$ to all larger lifts. First, if $X=P(r)+1$ and an inverse path uses at most $E$ even moves and $q$ odd moves, its final shifted height is at most $2^E(2/3)^qX$ and at least 2. Let $q_0$ be the first nonnegative integer making that upper bound strictly less than 2. If the forward word is preserved and $N\equiv r\pmod{3^B}$ with $B+p\ge q_0$, the two sites have identical legal inverse words with at most $E$ evens. Every matching odd inverse consumes one factor of three of their difference, while every doubling preserves it. Before a hypothetical $q_0$-th odd inverse the residues still agree; that move cannot be legal at the reference and so cannot be legal on the lift.
+
+Second, let $A_{\max}<1$ be the largest possible strictly contracting slope from the displayed formula with $e\le E$, letting $q-p$ range over all integers. For each fixed $e-(a-p)$ this is just the first power of $2/3$ that places the slope strictly below one, allowing negative powers. If $A_{\max}(r+\gamma/\alpha)<r$, any contracting word at the reference would give $J(P(r))\le A_{\max}(r+\gamma/\alpha)<r$. Thus absence of a smaller visitor on the reference forces $A\ge1$ for all words in this budget, and $J(P(N))\ge J(P(r))+(N-r)\ge N$ for all positive higher lifts. Preserving legality alone would not prove this last inequality.
+
+For the successful site at $n_1$ the checks with $E=11$ give ternary precision $B=107$, and the contracting-slope gap suffices. So the 12-even budget is exactly minimal **at clock 42** on the narrower class $N=n_1+2^{58}3^{107}i$. This does not assert minimality at all later sites.
+
+### The opposite-phase lift needs more than twenty evens before descent
+
+Return to the [opposite-phase example](#why-simultaneous-restart-cannot-be-the-universal-step), $n_*=10{,}573{,}308{,}525{,}478{,}815$. Its first strict descent is at shortcut clock 165, to $9{,}437{,}829{,}151{,}263{,}479$. The [even-budget replay](../scripts/merger_927_even_obstruction.py) finds **no** smaller visitor at any clock from 0 through 164 using at most twenty incoming even departures. This is an incoming-even cap, not an incoming-time cap. The replay exhausts the possible first-even cuts using the earlier [signed pruning lemma](descent-or-merger.md#pruning-premature-inverse-branches-by-signed-odd-count); each pure odd portion is stopped when its ternary valuation is exhausted. If the pure minimum is not smaller, a first doubling taken with more available odd divisions than the signed cap cannot give a smaller outcome; all other first-doubling positions are explored recursively with one fewer even left. The signed cap at twenty is 19. No numerical orbit continuation beyond the specified clock-165 descent is used.
+
+The same conclusion holds throughout the finer progression
+$$
+ N=n_*+2^{165}3^{124}i,\qquad i\ge0.
+$$
+The binary prefix persists, the pre-descent coefficients are at least one and the clock-165 coefficient is strictly below one. The maximum required $q_0-p$ through clock 164 is 124, computed by the shifted bound above. The outgoing even count before descent is at most 60, so $e-(a-p)$ lies between $-60$ and 20. The exact largest contracting slope over that interval is less than $991/1000$, and the forward offset divided by the forward slope is less than 3 at every tested site. Hence the transport gap holds uniformly and the empty reference search proves the stated result at every lift. Every member does descend at clock 165, so this is a budget obstruction to **earlier mergers**, not a nonconvergence claim.
+
+```sh
+python3 scripts/merger_927_mixed_exit.py | cmp - results/merger-927-mixed-exit.json
+python3 scripts/merger_927_even_obstruction.py | cmp - results/merger-927-even-obstruction.json
+```
+
+The fixed-word extension is the affine arithmetic behind [stgoa's pinned R81 cells](https://github.com/stgoa/collatz/blob/d99505da4bc51849169cce0a7a46f0fce302afd0/areas/convergence/results/fixed-word-history-cells/README.md), with separate shortcut clocks here. Ternary propagation follows Collatz dot 1's [even-budget precision lemma](descent-or-merger.md#exact-ternary-precision-for-an-even-budgeted-inverse-tree); the extra step is to check the discrete multiplicative gap before transferring absence of smaller visitors. The explicit mixed word shows that the ladder misses reachable subclasses. The rest of the one-halving branch needs a proof assigning legal words to its actual starts, or showing descent; neither bounded search nor this positive cylinder supplies such a selector.

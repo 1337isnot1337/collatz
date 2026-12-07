@@ -26,6 +26,8 @@ The [927 restart comparison](mergers-and-sieves.md#restart-after-the-927-tail) c
 
 The [927 ladder source check](github-repositories.md#source-check-for-the-927-restart-ladder) compares pinned halving and pair interfaces with unmerged marked-landing and tripling results.
 
+The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-words) compares exact affine cells and reverse ternary precision with the local slope-gap transport.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

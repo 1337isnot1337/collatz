@@ -80,6 +80,8 @@ The sharp nine-even detour can be repeated to give arbitrarily small visitors wi
 
 The repeatable nine-even visitor cannot be smaller once its anchor reaches $x+7\ge2(n+1)^{3/2}$. On an escaping orbit this cuts off the rule after a finite initial portion. With the core unchanged and the incoming extension all odd, the prepended blocks must be powers of OEO. [Height barrier and fixed-point proof](../research/descent-or-merger.md#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit)
 
+A mixed incoming word gives a clock-42 smaller visitor on 927 lifts missed by every short balanced ladder arm. A different explicit progression first descends at clock 165 and has no earlier smaller visitor using at most twenty incoming evens. The latter uses an exact ternary precision and a separate affine slope gap. [Two certificates and limits](../research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
