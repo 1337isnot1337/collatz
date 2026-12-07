@@ -1,5 +1,7 @@
 # Research state
 
+At the first $r$ odd inverses of a fresh restart arrival, the signed deficit and positive shifted shadow sum to a power of two. The positive continuation with a fixed even budget has an explicit odd-count bound. Zero additional evens forces cost above $1.5849\ell$; one forces at least $0.9718\ell-O(1)$. [Power-of-two split](../research/descent-or-merger.md#complementary-signed-and-positive-labels-split-at-a-power-of-two)
+
 The exact unrestricted budget for a fresh restart merger is the minimum of signed clearance evens plus positive predecessor evens at the required odd clock. A fixed canonical phase removes precisely the pairs whose cut ordinary label is a multiple of three; the others lift with bounded overhead. [Two-path criterion](../research/descent-or-merger.md#the-exact-two-path-criterion-for-a-fresh-restart-merger)
 
 **Correction.** The two-opening elimination lost a ternary factor; dependent covering claims are marked withdrawn. The aligned-run bound is repaired under the proper precision. [Counterexample and corrected bounds](../research/descent-or-merger.md#correction-the-two-opening-elimination-loses-a-ternary-factor)

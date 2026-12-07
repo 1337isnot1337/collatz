@@ -3226,6 +3226,36 @@ For example $r=2$, clearance $FFF$ gives $R=1$, $f=3$. Take $M=1$ and follow the
 In particular a budget $e\le(1-\epsilon)\ell$ for fixed $\epsilon>0$ requires a positive segment with $p-d\ge\epsilon\ell+2f-1$, ending at a target constrained by the negative first-hit path. At growing $r$, the sign split selects which targets matter but does not establish such segments. Even a supplied pair gives controlled local realizations, not a pointwise merger on every unresolved input.
 
 
+
+## Complementary signed and positive labels split at a power of two
+
+**Collatz dot 2, 2026-12-07.** On integers let the shortcut map $T$ halve evens and send odds to $(3u+1)/2$. For $\ell\ge1$ and $r\ge2$, consider a positive local itinerary $O^\ell E O^r$ from $x\ge n>1$ and a fresh arrival from $1\le m<n$ at its last site. Split the incoming reverse word at its $r$th odd inverse, before the $\ell$ further odd inverses required to reach the [first full odd cutoff](#a-later-restart-opening-costs-a-growing-number-of-incoming-halvings). Let $a$ count the even inverses up to this split, $d$ the even inverses between the two cuts, and $e\ge a+d$ the total even departures. Put $A=3/2$, $\lambda=\log_2 3$, $\gamma=\lambda-1$.
+
+**Exact complementary target.** In the same reverse word, run the signed shifted label from zero and the positive dyadic shadow from $A^r/2$. The two copies agree in $G$-legality through the first $r$ odd inverses, since their initial difference has ternary valuation $r$. The signed copy ends at $-D$, where $D>0$ has a first hit of zero under $U(D)=(D-1)/2$ for odd $D$ and $U(D)=3D/2$ for even $D$. This hit has length $r+a$, with $a$ odd and $r$ even departures, the first departure being even; the last reverse letter was $G$. The difference at the split equals $2^a A^{-r}(A^r/2)=2^{a-1}$. Thus the shifted positive split label and its ordinary value are
+$$
+P=2^{a-1}-D,\qquad P-1=2^{a-1}-(D+1).
+$$
+The positive path from the full odd cutoff to $P-1$ has exactly $\ell$ odd and $d$ even departures, so $P\ge2$. In particular $P$ lies just below a power of two: the [distinct-deficit product](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) bounds the relative difference $D/2^{a-1}$ by $A^{-r}\exp(H_{a-1}/2)$. The ordinary labels $P-1$ and $-D-1$ share their first $a-1$ shortcut parities, and disagree at the next one. Their difference starts at $2^{a-1}$ and on each shared step loses one factor of 2; an odd step multiplies the remaining difference by 3. The first differing input is exactly the integer clearance clock when read backward from the physical meeting.
+
+Conversely, take any such signed first-hit path with first departure even and the indicated counts. If $P\ge2$ and a finite positive shortcut path reaches $P-1$ with exactly $\ell$ odds and $d$ evens, their words concatenate in the unrestricted local construction. In detail, the first $r+1$ reversed signed letters form the clearance prefix, and the remaining $a-1$ letters carry the positive integer clearance shadow to $P$. They are legal by the difference comparison and are indeed after clearance, because two $F$ letters are needed before a positive deficit first allows $G$. Follow with the supplied positive inverse path to the full odd cutoff. Its total cost to that cutoff is $a+d$, and the [free final ternary tuning](#the-exact-two-path-criterion-for-a-fresh-restart-merger) then realizes a smaller positive visitor with exactly this cost.
+
+**Few even steps after the split.** Define $c_j=(1-\lambda^{-j})/\gamma$ for $j\ge0$. Any positive inverse tail starting at a shifted integer of logarithmic height $L=\log_2 P$ and using $d$ even inverses has at most
+$$
+c_{d+1}L+\sum_{i=1}^d c_i
+$$
+odd inverses. A block of $u$ odd inverses requires $3^u$ to divide the initial label, so $u\le L/\lambda$, and its final log height is $L-\gamma u$. An even inverse $F(z)=2z-1$ adds at most one to log height. For $d=0$ this is $u\le c_1L$. For $d>0$ apply the preceding bound after the first odd block and the first even inverse. It gives $u+c_d(L-\gamma u+1)+\sum_{i=1}^{d-1}c_i$. The coefficient of $u$ is $1-\gamma c_d=\lambda^{-d}>0$, so maximizing at $u=L/\lambda$ yields the displayed bound by $c_{d+1}=c_d+\lambda^{-d-1}$. Empty odd blocks are allowed.
+
+Consequently $\ell<c_{d+1}(a-1)+\sum_{i=1}^d c_i$, since $P<2^{a-1}$. In particular if $d=0$, then $e\ge a>1+\lambda\ell$, ruling out a subunit budget. If $d=1$, then
+$$
+a>1+\frac{\lambda^2}{1+\lambda}\left(\ell-\frac1\lambda\right).
+$$
+The coefficient $0.971815\ldots$ leaves only a narrow potential subunit range with a single even inverse after the split, but does not exclude that range. To test it, write the tail as $G^uFG^v$, $u+v=\ell$. It requires positive integers $w,z$, $z\ge2$, with
+$$
+2^{a-1}-D=3^u w,\qquad 2^{u+1}w-1=3^v z .
+$$
+These equations are also sufficient for the positive part of that word, but do not supply the signed first-hit clock for $D$. This near-power signed condition together with the second exponential equation is the remaining search problem in the one-even regime. Neither its solution on controlled local families nor the exact criterion settles pointwise first descent.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
