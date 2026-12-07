@@ -26,7 +26,7 @@ Unrestricted inverse slopes are not determined by finite ternary precision. On a
 
 A separate [crest-merger checkpoint](research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest) classifies early bypasses with a bounded number of even departures. It does not bound the arrival time of an unrestricted smaller visitor.
 
-The local half-start merger after a rise and two halvings does not automatically transfer across a high previous block. The exact same-prefix replay has a signed legality test and a large provable odd-count barrier. [Proof and replay](research/descent-or-merger.md#when-a-crests-half-start-can-be-pulled-through-the-original-prefix)
+The local half-start merger after a rise and two halvings does not automatically transfer across a high previous block. A signed legality test limits same-prefix replay; after an odd preceding fall a high anchor can block every path through that companion. [Proof and replay](research/descent-or-merger.md#when-a-crests-half-start-can-be-pulled-through-the-original-prefix)
 
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 

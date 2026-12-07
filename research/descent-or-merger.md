@@ -1071,3 +1071,19 @@ python3 scripts/half_start_signed_replay.py | cmp - results/half-start-signed-re
 ~~~
 
 **Remaining step.** A high anchor with two halvings always has the local half-start. When $c_t(n)\ge2$ and the exact signed pullback fails, a strict whole-orbit slope witness needs a *different* incoming prefix to that companion (one with terminal coefficient greater than $c_t(n)/2$), or another excursion site. Neither the local identity nor closeness to a future minimum supplies that prefix.
+
+### An odd preceding fall closes every route through that companion
+
+Keep the same map and the same terminal word from the local companion $m$. If a different positive start $s$ first reaches $m$ in $h$ steps, its whole relative reverse slope against the original path from $n$ is
+$$
+\frac{c_t(n)}{2c_h(s)}.
+$$
+Thus the exact best ratio **through this companion** is $c_t(n)V(m)/2$, using the [minimum inverse slope $V$](#inverse-slope-minima-are-not-controlled-by-finite-ternary-precision). Any further lap at the shared target, if periodic, makes this ratio larger, not smaller.
+
+Suppose the anchor $x$ is the end of a previous complete block $O^A E^b$, with $A\ge1$. Its crest is $-1\bmod3$. If $b$ is odd then $x\equiv1\bmod3$ and the companion $m=(x-1)/2$ is divisible by three. Every inverse path from $m$ is then all doublings, so $V(m)=1$. If $c_t(n)\ge2$, **no prefix at all** routed through that companion is a strict witness, even with unbounded time. This applies in particular to the family $O^A E O^k EE$ above.
+
+If $b$ is even, then $x\equiv2\bmod3$. In this case one can undo $j=v_3(x+1)=v_3(m+1)\ge1$ consecutive odd steps from $m$, giving a legal path and effective gain $2(3/2)^j$ relative to the local branch. It certifies a strict relative witness if $c_t(n)<2(3/2)^j$. To make the gate explicit, write the previous crest as $3^A u-1$. Then
+$$
+v_3(x+1)=v_3(3^A u+2^b-1).
+$$
+When $A>1+v_3(b/2)$, the two summands have unequal valuations and the latter valuation is exactly $j=1+v_3(b/2)$ by $v_3(4^e-1)=1+v_3(e)$. This counts the guaranteed all-odd prefix to the companion, not every mixed route in the even-fall case. At an odd preceding fall with high prefix slope, the next route must use another branch or another target rather than any prehistory of this companion.
