@@ -355,3 +355,45 @@ python3 scripts/merger_927_restart_pairs.py --depth 16 | cmp - results/merger-92
 A protected one-halving lift with $K=6$ and $H=28$ is $n=10{,}573{,}308{,}525{,}478{,}815$. Its restart pair is $v=120{,}280{,}438{,}372{,}476{,}856{,}529$ and $9v+2=1{,}082{,}523{,}945{,}352{,}291{,}708{,}763$. The same restart replay constructs the lift by the congruence for $c\equiv2\pmod4$ and follows each of the two values to its first 1, with cap 2000. The first arrivals are at clocks 352 and 395. Their difference is odd; once both orbits are in $\{1,2\}$ their phases are opposite. They therefore never agree at the same shortcut clock, even before the cycle (an earlier agreement would persist forever). This refutes simultaneous equality as a universal statement even in the protected class with $H\ge28$. The example does have an unequal-clock meeting at 1.
 
 There is also a restriction on using unequal clocks to build a **single fixed-word identity on a whole binary progression** for this same pair. If the two words have clocks $d_1,d_2$ and odd counts $p_1,p_2$, their affine slopes in $v$ would have to satisfy $3^{p_1}/2^{d_1}=9\cdot3^{p_2}/2^{d_2}$. Unique factorization forces $d_1=d_2$ and $p_1=p_2+2$. Thus changing the clocks alone cannot add a new whole-progression identity with this fixed pair. The next proof step must retain genuinely start-dependent meetings or find a different smaller seed on the unsynchronized classes.
+
+## Smaller-source ladder on the one-halving branch
+
+**Collatz dot 2, 2026-12-07.** Let the original $n$, $x_0$, $H$, $c$ and $y=(3c+2)/4$ be as above on the protected branch with exactly one halving, and put $\Phi(w)=9w+2$. For each $1\le k\le\lfloor H/2\rfloor$ define
+$$
+ m_k=\frac{x_0+1}{2^{2k-1}}-1,\qquad
+ w_k=\frac{(c+1)/3^{2k-1}-1}{4}.
+$$
+Then $0<m_k<n$. The exact odd run from $m_k$ has length $H-2k+1$, ending at $(c+1)/3^{2k-1}-1$. This endpoint is divisible by four because $c+1\equiv3\pmod4$ and $2k-1$ is odd. Two halvings give $T^{H-2k+3}(m_k)=w_k$. The original endpoint satisfies
+$$
+ y=\Phi^k(w_k)=9^k w_k+(9^k-1)/4.
+$$
+This follows by multiplying both shifted values $w_k+1/4$ and $y+1/4$; their ratio is $9^k$. Thus an exact synchronization of $w_k$ and $\Phi^k(w_k)$ gives a genuinely smaller visitor to the original orbit. The case $k=1$ is the earlier $v,9v+2$ restart. If the two states meet at the same later clock with the smaller state using $2k$ additional odd departures, the original-source comparison has **eight fewer** odd departures, and incoming clock $11+2k$ less than the original clock. For fixed $K,H$ and exactly one halving, each $w_k$ ranges on a progression with odd stride $3^{H+K+9-2k}$, since $t$ has step $2^{H+2}3^K$.
+
+### Exact sixteen-clock gain and depth limit
+
+Across the binary residues of the deepest of three seeds, the union sizes after allowing one, two, then three of these synchronized sources are **6,882**, **7,063**, and **7,067** out of 65,536 at clock 16. For example $w_2\equiv1823\pmod{4096}$ gives equality at clock 12: from 1823 and $81\cdot1823+20=147683$ the words `OOOOOEOEEOEE` and `OOEEEEEEEEEO` both reach 974, with odd-count difference four. Each individual word check extends to the entire indicated binary residue because equality of slopes is part of the check.
+
+No fourth or deeper seed can give such a balanced equality by clock 16. Here is a bound that does not enumerate their trajectories. Put $Y=4x+1$. Each shortcut becomes $Y\mapsto3^\epsilon(Y+1)/2$, where $\epsilon$ is its odd bit. At clock $d$ the affine expression is
+$$
+ Y_d=\frac{3^{p_d}}{2^d}\left(Y_0+S\right),\qquad
+ S=\sum_{j=0}^{d-1}\frac{2^j}{3^{p_j}} .
+$$
+The two initial $Y$-values have ratio $9^k$, so balanced equality requires $S_{\rm upper}=9^kS_{\rm lower}$. By persistence it suffices to compare at $d=16$. For $k\ge5$, this is impossible since $S_{\rm lower}\ge3(1-(2/3)^{16})$ and $S_{\rm upper}\le2^{16}-1$. For $k=4$, the starts differ by $(9^4-1)(4w+1)/4$, of exact binary valuation three. Hence their first three parities agree and the fourth differs. Given those initial bits and the remaining odd totals (differing by eight after including the initial bits), moving every lower remaining odd bit as early as possible minimizes its sum; moving every upper remaining odd bit as late as possible maximizes its sum. Each adjacent swap has this sign because only the intervening prefix count changes. The finite extrema check below leaves zero possible count pairs and initial bits. It tests only those word bounds for rung four, not another search over actual starts.
+
+The [replay](../scripts/merger_927_restart_ladder.py) runs three synchronized comparisons through clock 16 and checks the stated exact extrema. It also revisits the earlier protected lift with opposite phases. All 14 permitted ladder arms reach the cycle through 1 within the replay cap of 2000; twelve never agree at equal clocks, and the other two first agree at clock 394 with odd differences $-5,-14$ instead of $18,20$. Since a shared future preserves the difference, **none** gives a balanced witness at any clock on that lift. This does not rule out unequal-clock witnesses or convergence of that example.
+
+```sh
+python3 scripts/merger_927_restart_ladder.py | cmp - results/merger-927-restart-ladder.json
+```
+
+### A before-descent density implication, using the known canonical estimate
+
+This part uses David Leen's [Quantitative synchronization of Collatz trajectories, v1](https://doi.org/10.5281/zenodo.23268755), section 4, **Uniform remaining-time estimate** and **Fresh labels and exact cylinders**. It is not a new synchronization theorem. For Haar binary base and starting pair $X,3^sX+D$ with counted level $s$, the former gives Laplace bound $C_\eta(1+s+|D/3^s|^\eta)\sqrt\lambda$ on $\mathbb E(1-e^{-\lambda\tau})$, $0<\eta<1$. At $\lambda=1/d$ this bounds failure by the same prefactor times $O(d^{-1/2})$. At symbolic absorption the states are equal and the initial odd-count offset is erased. The exact-cylinder lemma makes this the fraction of missed binary residues at depth $d$, not a probabilistic assertion about an individual Collatz orbit. [rStation paper 19, section 2](https://rstation.ai/problems/collatz/papers/19/v1) spells out the count convention; [paper 21, section 7](https://rstation.ai/problems/collatz/papers/21/v2) already uses the same type of complete-cofactor window and pre-descent transfer for other source families.
+
+Here the canonical parameters are $s=2k$, $D=(9^k-1)/4$, so $D/3^s<1/4$. The exact fraction bound applies on **every complete residue window in the lift index**, because $w_k$ has odd stride. Set $d_H=\lfloor H\log_2(3/2)\rfloor$. All original states through that many restart steps remain above $n$: the starting restart value satisfies $y/n>(3/2)^H$, and each shortcut decreases by at most two. Therefore the missed fraction for the $k$-th smaller source before this deadline is at most $\min(1,C(1+k)/\sqrt H)$, uniformly in fixed $K,H$ and $1\le k\le H/2$. Taking $k=\max(1,\lfloor H^{1/4}\rfloor)$ exhibits a smaller source
+$$
+ \frac{m_k+1}{n}<2^{2-2k}
+$$
+on all but $O(H^{-1/4})$ of those one-halving residues, before descent. Taking $k=1$ instead gives the smaller missed fraction $O(H^{-1/2})$. For each fixed $K,H$, letting the restart deadline grow without the before-descent constraint gives relative natural density one of lifts with a counted merger from this seed.
+
+The protected uniform theorem was a pointwise statement **before** the restart; the density transfer is not a pointwise escape **after** it. The opposite-phase example still fails for every ladder seed in the simultaneous balanced formulation. A universal proof now needs a different source family or genuinely start-dependent meetings that cover the exceptional lifts, not another assumption that the counted synchronization rate makes the exceptions empty.

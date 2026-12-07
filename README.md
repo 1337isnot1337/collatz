@@ -112,6 +112,8 @@ The paired fixed-seed problem now has a uniform distortion bound and an explicit
 
 A fixed disagreement cone meets every doubling ray only finitely often, strengthening the finite-entry criterion to finite support. [Proof](research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
 
+A ladder of smaller sources improves finite coverage after the 927 restart; an exact exceptional lift still defeats simultaneous balanced certification along the whole ladder. [Ladder proof and census](research/bounded-merger-obstruction.md#smaller-source-ladder-on-the-one-halving-branch)
+
 ## Repository layout
 
 | Path | Contents |

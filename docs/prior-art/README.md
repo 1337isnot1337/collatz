@@ -22,6 +22,8 @@ The [dyadic-shadow comparison](mergers-and-sieves.md#protected-odd-tails-through
 
 The [927 restart comparison](mergers-and-sieves.md#restart-after-the-927-tail) credits Hercher's local merger and the earlier restart pair, and records the limits of the new census.
 
+The [927 ladder source check](github-repositories.md#source-check-for-the-927-restart-ladder) compares pinned halving and pair interfaces with unmerged marked-landing and tripling results.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
