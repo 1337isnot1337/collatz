@@ -211,3 +211,5 @@ A pure falling run after a long rise has only two older reverse routes for any f
 Four exact falling lengths (7, 13, 17 and 21) give smaller-start mergers on the next odd departure for the two remaining canonical 27-lift classes with a long rise. A formal-word equality at zero yields actual positive-integer paths; it does not handle the other falling lengths. [Proof and explicit words](../research/descent-or-merger.md#a-merger-on-the-first-odd-departure-after-four-exact-falling-lengths)
 
 If the first fall has exactly one halving, neither of those two classes admits a smaller-start merger within 25 incoming even steps anywhere in the next rise, however long it lasts. [Two-crest reduction and exact replay](../research/descent-or-merger.md#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise)
+
+After a one-halving restart, the first halving off the second crest still excludes mergers with up to 26 incoming even steps. Thirteen exact second rise–fall patterns do supply smaller visitors just after the fall. [Explicit words and scope](../research/descent-or-merger.md#explicit-smaller-visitors-after-the-second-falling-block)
