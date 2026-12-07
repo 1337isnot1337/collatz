@@ -300,4 +300,6 @@ A [cheaper companion theorem](research/bounded-merger-obstruction.md#every-four-
 
 The [exact carry classification](research/bounded-merger-obstruction.md#the-carry-classification-eliminates-five--and-six-even-first-splits) eliminates all screened first-divergence collisions with five or six even steps remaining. An analytic suffix bound constrains a surviving pair at every budget.
 
+The [physical-tail comparison](research/bounded-merger-obstruction.md#exact-late-band-collisions-are-eliminated-through-nine-remaining-evens) extends this through nine remaining evens, and through eleven above explicit start-size bounds.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
