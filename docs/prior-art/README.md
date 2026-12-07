@@ -246,6 +246,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 The [endpoint covariance comparison](inverse-orbits-and-sufficient-sets.md#endpoint-covariance-and-sparse-binary-refinement) distinguishes cancellation of signs from summability of unsigned failures in the pinned adjacent-merger drafts.
 
+The [three-level rotation support comparison](inverse-orbits-and-sufficient-sets.md#three-level-rotation-support-and-calendar-time-examples) separates an exact odd-step constraint from conditions that permit the slow synthetic opportunity clock.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
