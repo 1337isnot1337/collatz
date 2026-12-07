@@ -36,6 +36,8 @@ A complementary bound shows that many close odd-fall returns block the full scal
 
 A different mixed path can enter the second rise directly after any preceding fall length on selected binary and ternary classes. The two cuts explain its growing cost and why this is not an orbitwise selector. [Direct-entry construction](research/descent-or-merger.md#signed-and-positive-cuts-for-direct-entries-into-an-odd-rise)
 
+Two specified odd fall classes even force a fixed-word direct bypass without an extra ternary condition on the start. It is not known whether an escaping orbit must hit a qualifying fall. [Forced bypasses](research/descent-or-merger.md#two-odd-fall-classes-force-the-direct-bypass-without-a-ternary-choice)
+
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.

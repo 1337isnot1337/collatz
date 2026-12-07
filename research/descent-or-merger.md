@@ -1400,3 +1400,30 @@ python3 scripts/interior_rise_entries.py | cmp - results/interior-rise-entries.j
 ~~~
 
 **Open step.** The signed/positive coupling proves a growing odd cost for unbudgeted direct entries, and the construction chooses ternary data to pay that cost. Neither part forces the extra odd inverses, or any different bypass, on a fixed escaping start.
+
+### Two odd fall classes force the direct bypass without a ternary choice
+
+There is a more rigid construction on two fall classes, requiring **no separate congruence on the positive cofactor**. Keep the original block $O^A E^b$ from $r$ to $n$ and then $j$ odd steps to the meeting site. Take any fixed signed inverse prefix from reflected 1 with $f$ even inverses and exactly $j$ odds, starting even, and reflected endpoint $w$. At its cut the actual shifted label and its shadow are
+$$
+Z=2^f(n+1)+1-w=2^{f-b}3^A v+K-2^{f-b},\qquad K=2^f+1-w.
+$$
+When $A\ge d$ the next $d$ pure odd inverses are legal if and only if $K2^b\equiv2^f\bmod3^d$. If $3\nmid K$, this selects exactly one class of $b\bmod 2\cdot3^{d-1}$. The odd tail gives a positive source with shifted value $(2/3)^dZ$, and the whole relative slope against $n$ is $\alpha=2^{f+d}/3^d$.
+
+Here are two exact templates; gap lists give the number of even inverses before each signed odd inverse.
+
+| Signed gaps | $(j,f,w)$ | $d$ | Required previous fall length $b$ | $b\bmod486$ |
+|---|---:|---:|---:|---:|
+| $(4,3)$ | $(2,7,59)$ | 13 | $140043\bmod1062882$ | 75 |
+| $(6,0,3)$ | $(3,9,155)$ | 17 | $67740059\bmod86093442$ | 407 |
+
+The two signed traces are $1,11,59$ and $1,43,29,155$ at the successive odd inverses. The constants $K$ are respectively 70 and 358. The [exact modular replay](../results/forced-rise-bypasses.json) verifies the selected powers of two and records $\alpha=2^{20}/3^{13}$ and $2^{26}/3^{17}$, both below $2/3$. If $1\le C=3^A/2^{A+b}<3/2$, the whole slope from $r$ is $C\alpha<1$, and the affine source is below $r$ for all sufficiently large members of the prescribed binary cylinder (its offset is fixed and the slope is strictly below one). Every incoming prefix expands, since the forward path starts with $d$ odds and $(3/2)^d>2^f$, and all original prefixes expand provided $C>1$. These witnesses therefore transfer coefficient safety if the original start had it.
+
+There is no hidden replay of the preceding fall. As in the general construction, equality of an earlier original vertex and an incoming vertex as affine functions requires its odd and even counts to be the corresponding count differences. Here $b>f$, so no tie is possible in the first rise, nor in the second rise before the meeting (which would need no even inverses). The preceding fall has grade $A$, so a tie there would need exactly $j$ inverse odds. The only such incoming cut has $f$ evens and value $2^f n+(2^f-w)$; the corresponding original fall vertex is $2^f n$. Their difference is nonzero. Thus each earlier coincidence is confined to finitely many representatives, and all sufficiently large members avoid every earlier original site.
+
+The indicated fall lengths are outside the [actual one-, two- and three-even landing selectors](#exactly-what-a-third-incoming-even-step-unlocks): both fail their congruences, and the second residue is $5\bmod6$, a class entirely missed by those three-even paths. The reflex is not to add evens at the old landing; the path here enters after two or three odd steps into the next rise. For either progression take $A=\lceil b/\log_2(3/2)\rceil$ for large $b$. Some increasing subsequence has $C\to1^+$ by irrational rotation, and positive parity cylinders allow arbitrarily large $r$ with the required next odd steps. Thus this gives arbitrarily high near-returns and strict direct witnesses with **constant** odd counts 15 or 20, even while $A$ grows. The congruence forces the witness after the selected falls; it does not force either class on a fixed exceptional orbit.
+
+~~~sh
+python3 scripts/forced_rise_bypasses.py | cmp - results/forced-rise-bypasses.json
+~~~
+
+The replay uses only the two signed gap lists and odd-tail counts in the table. It stops after the listed signed odd inverses and a modular power computation; the general positive-cylinder statement follows from the ternary coupling and the displayed affine identity, not from enumerating large starts.
