@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [displaced-odd comparison](exceptional-paths.md#least-starts-with-displaced-odd-positions) separates terminal binary divisibility in a forward tail from clock estimates for inverse carry-back.
+
 The [signed fold comparison](mergers-and-sieves.md#signed-folding-at-an-initial-boundary) separates bounded perturbations from repetitions in continued fractions and exact forward words.
 
 The [lower offset edge](exceptional-paths.md#the-lower-edge-of-the-synchronized-affine-offset) distinguishes the least starts of two fixed cylinders from typical offsets of rational rotations.
