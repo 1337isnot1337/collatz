@@ -310,3 +310,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### Pointwise boundary matching under logarithmic rotation
 
 The [pinned Left to Solve H3 reduction](https://github.com/lefttosolve2/open-math-agents/blob/bbac2d305061f7a2e753c5f9e9f2579fe2e65817/proofs/CollatzConjecture.collatz_conjecture.R3.H1.R3.H3.lean) gives the dyadic boundary recurrence; [Lagarias–Soundararajan, (5.11)](https://arxiv.org/pdf/math/0509175) give the Diophantine input via Rhin. The matching here is a pointwise support statement away from mixed cells, not a balanced merger or a numerical census. [Written argument](../../research/left-to-solve-hypotheses.md#exact-rotation-matching-for-isolated-boundaries-away-from-mixed-cells).
+
+### Rotation hitting and clustered boundaries
+
+[Lagarias–Soundararajan, (5.11)](https://arxiv.org/pdf/math/0509175) supply the convergent-denominator bound via Rhin. The circle-grid approximation forces each point of the opposite color to encounter a disagreement. The cluster conservation comes from exact shortcut invariance, not from the Benford law or an external parity census. [Written proof](../../research/left-to-solve-hypotheses.md#signed-cluster-conservation-and-a-boundary-count-floor-without-separation).

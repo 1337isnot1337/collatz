@@ -242,6 +242,8 @@ Exact doubling plus nearly summable rates of odd-rule violations still permit la
 
 The exact odd rule matches separated shell boundaries by sign under logarithmic rotation, except near mixed cells. A sparse separated shell with no mixed births over two levels is impossible. [Boundary matching and gap](research/left-to-solve-hypotheses.md#exact-rotation-matching-for-isolated-boundaries-away-from-mixed-cells)
 
+The exact odd rule conserves signed jump counts across boundary clusters. With both colors at positive shell proportion, it forces an exponential lower bound on the number of boundaries and nearby mixed cells, without a spacing assumption. [Cluster bound and cancellation obstruction](research/left-to-solve-hypotheses.md#signed-cluster-conservation-and-a-boundary-count-floor-without-separation)
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

@@ -214,6 +214,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Pointwise boundary matching under logarithmic rotation](inverse-orbits-and-sufficient-sets.md#pointwise-boundary-matching-under-logarithmic-rotation) records the stronger exact transport and the unresolved boundary clusters.
 
+[Rotation hitting and clustered boundaries](inverse-orbits-and-sufficient-sets.md#rotation-hitting-and-clustered-boundaries) records the separation-free counting bound and loss through cancellation.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
