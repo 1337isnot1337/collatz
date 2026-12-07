@@ -36,6 +36,8 @@ Research Station paper 178 gives a progression of starts whose third iterate mee
 
 For a different induction, allow a visit to $7\bmod8$ or $4089\bmod4096$ as an alternative to descent or a hit on 1. Some event then occurs within 29 shortcut steps for every start. The bound is sharp. An orbit may qualify by visiting a marked class while still above its starting value. [Derivation and witness](../research/first-descent.md#a-sharp-29-step-bound-when-two-residue-visits-count)
 
+A smaller-start merger also transfers the stronger infinite coefficient condition if the smaller start's incoming prefixes all expand and its final coefficient dominates the original prefix's coefficient. Two ternary progressions are thereby excluded from the least coefficient-safe start, should one exist. Extending this to arbitrary such starts is open. [Transfer lemma and two parity words](../research/descent-or-merger.md#a-merger-that-transfers-a-positive-prefix-coefficient)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

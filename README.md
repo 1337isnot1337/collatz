@@ -44,6 +44,8 @@ A fixed target prime to three has many predecessors in every short parity class.
 
 Repeated odd-return valuation factors constrain how closely the states of an integer cycle can be packed. The resulting bound rules out sufficiently sparse bounded edits of a mechanical word at large periods, but it does not replace the integrality check. [Cycle-spacing argument and exact rational control](research/rational-cycle-minimum.md#repeated-valuation-factors-and-their-two-sided-integer-spacing)
 
+A smaller-start merger with a sufficiently large incoming coefficient transfers the stronger all-prefix condition. The two certified progressions do not cover every candidate. [Written transfer lemma](research/descent-or-merger.md#a-merger-that-transfers-a-positive-prefix-coefficient)
+
 ## Repository layout
 
 | Path | Contents |

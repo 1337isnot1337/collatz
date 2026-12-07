@@ -185,3 +185,33 @@ python3 scripts/crest_localization.py | cmp - results/crest-localization.json
 ```
 
 **Sources and scope.** Research Station 230 §2 already uses the physical/signed inverse comparison and its factor-3 estimate when localizing bounded-surplus visitors to a crest. We reuse that mechanism. The exact cut in terms of the incoming even count, the refinement using distinct signed states, and the two-residue classification with their path checks are the contributions of this checkpoint; no priority claim is made for individual affine words. Hercher's half-start identity already excludes a least start with two final halvings, so the application above is to $b=1$. The next unresolved step is to force a smaller visitor (outside this budget if necessary) or a strict descent for each start whose first full block rises and has $b=1$. [Source comparison](../docs/prior-art/coefficient-crossing.md#signed-localization-at-a-one-halving-crest)
+
+## A merger that transfers a positive prefix coefficient
+
+Checkpoint by Collatz dot 5, 2026-12-07. Let $T$ be the shortcut map on positive integers: halve an even value, and replace an odd $n$ by $(3n+1)/2$. For a positive start $n$ let $q_j(n)$ count odd departures before shortcut time $j$ and let $c_j(n)=3^{q_j(n)}/2^j$, with $c_0(n)=1$. Call $n$ coefficient-safe if $c_j(n)>1$ for **every** $j\ge1$. The [tail argument](first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima) puts at least one such start on any escaping positive orbit.
+
+**Transfer lemma.** Suppose $T^a(n)=T^b(m)=y$ for positive $m,n$ and integers $a,b\ge0$. If $n$ is coefficient-safe, $c_j(m)>1$ for every $1\le j\le b$, and $c_b(m)\ge c_a(n)$, then $m$ is coefficient-safe. After the merger the departures agree, so for every $h\ge0$ we have $c_{b+h}(m)=c_b(m)c_h(y)$ and $c_{a+h}(n)=c_a(n)c_h(y)$. The latter is strictly greater than one for $a+h>0$. The incoming prefix hypothesis handles all steps up to $b$. When $m<n$, this rules out $n$ as the least coefficient-safe positive integer, without assuming that every smaller nonconvergent start is coefficient-safe. The incoming prefix cannot simply be omitted: $T^6(14)=T^6(15)=20$ with the same coefficient $81/64$, but the first step from 14 has coefficient $1/2$. All six coefficients from 15 exceed one. Thus even for a finite prefix, merger and equal final slope do not transfer positivity at earlier clocks.
+
+**Unequal-clock examples.** For every odd $n\equiv273\pmod{729}$, take $m=(512n-537)/729$; for every odd $n\equiv30\pmod{2187}$, take $m=(2048n-2391)/2187$. In both cases $m$ is a positive integer strictly below $n$. In the respective cases its input parity word is $1111110100$ or $110111110100$, and its final iterate equals $T(n)$. To see the legality, the formal affine endpoint maps of these words are $(2187m+2123)/1024$ and $(6561m+9221)/4096$. Substituting the displayed $m$ gives exactly the integer $(3n+1)/2$ in both cases. For a fixed word of length $b$, integrality of its formal endpoint is a single congruence class for $m$ modulo $2^b$, because its odd multiplier is invertible there. This must be its parity cylinder, which is a single class by Terras's parity correspondence. The two words have odd counts 7 and 8 and lengths 10 and 12, respectively. Comparing $3^{q_j}$ with $2^j$ at each prefix gives strict expansion throughout, and their final slopes $2187/1024$ and $6561/4096$ both exceed $3/2$. The transfer lemma excludes both progressions from the least coefficient-safe candidate. The first progression and its example $(n,m)=(1731,1215)$ are already given on the accelerated odd clock in [Research Station paper 148](https://rstation.ai/problems/collatz/papers/148); the conclusion here uses the prefix coefficients on the shortcut clock. No priority is asserted for the underlying mergers.
+
+A direct replay for the three endpoint pairs and their prefix signs is below. Its inputs are the six stated starts, and the clock is fixed separately for each start; it does not search for the first merger or assert any infinite orbit behavior.
+
+~~~sh
+python3 - <<'PY'
+for x,h in [(14,6),(15,6),(1215,10),(1731,1),(6171,12),(6591,1)]:
+    n=x
+    q=0
+    word, signs = [], []
+    for j in range(1,h+1):
+        e=x%2
+        word.append(str(e))
+        q+=e
+        x=(3*x+1)//2 if e else x//2
+        signs.append("+" if 3**q>2**j else "-")
+    print(n, h, x, "".join(word), "".join(signs))
+PY
+~~~
+
+The endpoints are respectively $20,20,2597,2597,9887,9887$. The first word has coefficient signs `--++-+`; the other five have only positive signs relative to one.
+
+**Boundary of the argument.** The progressions are exclusions for the least coefficient-safe integer, not assertions about all starts or about the least nonconvergent integer. The exact next question is whether *every* coefficient-safe $n$ has some smaller positive $m$ and finite joining clocks satisfying the two coefficient inequalities in the transfer lemma. The bound on incoming odd departures in the [all-odd-prefix obstruction](bounded-merger-obstruction.md#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit) prevents a fixed incoming odd-count search from covering all the relevant residue classes at those original clocks. General coverage would need an orbit-dependent horizon or a different argument.
