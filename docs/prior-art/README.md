@@ -74,6 +74,8 @@ The same comparison attributes the counted absorption input used for the three e
 
 The [later phase-1 comparison](mergers-and-sieves.md#two-more-negative-five-exit-sites) separates the exact four-site even-budget boundary from negative-cycle density laws.
 
+The [fixed-excess phase-1 comparison](mergers-and-sieves.md#fixed-excess-above-the-phase-1-even-budget) credits the trit-cut precedent and distinguishes an exact residue sieve from a density bound.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.

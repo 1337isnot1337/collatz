@@ -190,6 +190,8 @@ On phase 1, a [physical inverse bound](../research/descent-or-merger.md#the-phas
 
 The [next phase-1 boundary](../research/descent-or-merger.md#two-later-phase-1-sites-and-the-first-extra-budget-residue) classifies four consecutive physical sites at budgets $N+2$ and $N+3$. A further even opens exactly one extra shifted-start class modulo 9 at all four sites. At the second halving, a smaller arrival avoiding the original start exists at the larger cap exactly when $9\mid n+1$.
 
+At two extra evens, the [four-site modulo-81 classification](../research/descent-or-merger.md#two-extra-evens-give-an-exact-modulo-81-classification) distinguishes ordinary smaller arrivals from those bypassing the original start. For the second halving, [every fixed excess has an effective finite sieve](../research/descent-or-merger.md#every-fixed-excess-even-budget-has-a-finite-phase-1-sieve), with a lower period threshold that depends on the excess.
+
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 The [negative-five trit cost](../research/descent-or-merger.md#the-negative-five-deficit-has-an-optimal-trit-clearing-cost) is exactly one doubling per two odd inverses; in the odd case the smaller source can occur before the matching trits are exhausted.
