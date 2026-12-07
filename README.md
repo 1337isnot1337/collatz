@@ -40,6 +40,8 @@ A refinement of the bounded-merger obstruction gives an explicit lower bound on 
 
 The incoming odd-step obstruction also applies to certified lifts after a halving. Twelve residual families have explicit lower bounds, including lifts with fixed valuation at 3. [Written argument and census](research/bounded-merger-obstruction.md#one-odd-departure-after-the-first-halving)
 
+Four later mergers bypass the protected sites on finer binary subclasses before the original orbit has descended. [Certificates](research/bounded-merger-obstruction.md#later-mergers-bypass-four-protected-sites)
+
 Every start greater than one with at most nine ones in binary descends within **634 shortcut steps**, with a unique maximizer. The calculation extends Cassian Mahler’s published search through weight eight. Hence a least counterexample must have at least ten ones. [Proof and reproducible enumeration](research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Prior art](docs/prior-art/stopping-times.md#the-weight-nine-frontier)
 
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)

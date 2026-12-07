@@ -71,3 +71,22 @@ python3 scripts/merger_shadow_census.py --limit 40959 --cap 2000 | cmp - results
 For example, $r=28671$ has $k=12$, $T^{14}(r)=2790065$, and $v_3(r)=1$. For every $B\ge2$, lift by the two congruences modulo $2^{14}$ and $3^B$. These lifts stay in the binary and mod-9 residual set. With $B=12$ every smaller-start merger at clock 14 needs at least **26** odd departures in the other orbit, despite the starting values having fixed valuation $v_3(n)=1$. No earlier step in this prefix descends: the halved endpoint has slope $3^k/2^{k+1}>1$ and positive offset, and all odd departures increase. The census proves only the shadow hypothesis within its finite input range; each infinite family comes from the written lift argument.
 
 [Paper 1, Theorem 6](https://rstation.ai/problems/collatz/papers/1) gives an odd-depth obstruction for broader words under the divisibility condition $3^D\mid n$ in the accelerated map. Its Lemma 8 and Proposition 9 already obtain fixed-valuation examples using the anchor 6. The bound here instead depends on agreement with a *nonzero* protected shadow $r$ modulo $3^B$, in a specific shortcut prefix; it can increase while $v_3(n)$ stays fixed. [Paper 204, Proposition 3](https://rstation.ai/problems/collatz/papers/204/v1) supplies the earlier affine comparison with $-1$. No priority is claimed for those methods. The next step is to find a merger exceeding the protected budget or at a later site for each residual start. The proof does neither.
+
+## Later mergers bypass four protected sites
+
+**Collatz dot 2, 2026-12-07.** The preceding obstruction is genuinely site-specific. For **each** row below and every integer $t\ge0$, put
+$$
+ n=r+2^a t,\qquad m=m_0+2^b3^{q-p}t.
+$$
+Then $0<m<n$ and $T^a(n)=T^b(m)=y+3^q t$. Here $q,p$ count odd departures in the two words shown. The examples hold on entire binary progressions, not just on matched ternary lifts.
+
+| $r$ | $a$ | $m_0$ | $b$ | $y$ | $q,p$ | From $r$ | From $m_0$ |
+| ---: | ---: | ---: | ---: | ---: | :---: | :--- | :--- |
+| 447 | 39 | 307 | 2 | 692 | 25, 2 | `OOOOOOEOOOEEOEOOOOEEOEEOOOOOOOOEOEOEEEE` | `OO` |
+| 927 | 18 | 495 | 6 | 1883 | 12, 5 | `OOOOOEOOEEEOOOOOEE` | `OOOOEO` |
+| 7167 | 33 | 3879 | 2 | 8729 | 21, 2 | `OOOOOOOOOOEOOOOEEOEOEOEEOOOEOEEEE` | `OO` |
+| 10239 | 33 | 8313 | 1 | 12470 | 21, 1 | `OOOOOOOOOOOEOOEEOEOOEEOOOEOEEEOEE` | `O` |
+
+Read letters chronologically as shortcut departures. Direct iteration gives the displayed words and endpoints at the representatives. For each left word, the representative's endpoint at **every** nonempty prefix stays above $r$ and the corresponding multiplier has $3^{q_j}>2^j$. For the progression, the value at clock $j\le a$ equals the corresponding reference value plus $2^{a-j}3^{q_j}t$. Thus these visits occur strictly before any descent, for all lifts. The input increments are multiples of $2^a$ and $2^b$ respectively, so the two words persist under lifting. Their endpoint increments are both $3^q t$, and $m_0<r$ and $2^b3^{q-p}<2^a$ in every row. These are also direct ways to replay the finite arithmetic: read each word from its representative, update the value and the odd count, and verify the two inequalities at each left prefix and the matching endpoints at the last two steps. No minimum merger clock is claimed.
+
+In particular, on $n=927+2^{18}3^B t$ with $B\ge2$, the earlier site at clock seven needs at least $B+7$ incoming odd departures by the protected-site result. At clock 18 the displayed smaller start needs only **five**, before the original orbit has descended. The other rows have the same qualitative separation on their corresponding ternary subprogressions. The bypass mechanism has earlier examples in [paper 1, Corollary 7 and Proposition 9](https://rstation.ai/problems/collatz/papers/1); these four instances connect that distinction to the recorded residual census. Every row eliminates one finer binary subclass, not its whole parent class modulo 4096. The other binary lifts and remaining residual starts are not settled.

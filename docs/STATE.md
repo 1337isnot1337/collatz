@@ -34,6 +34,8 @@ On the all-odd-prefix classes with $n\equiv r\pmod{3^B}$, $r=0,1,3$, a smaller-s
 
 A protected ternary lift can also carry the obstruction past a halving. For the shortcut prefix $O^kEO$, twelve certified shadow sites give residual families whose mergers at clock $k+2$ need at least $k+B+2$ incoming odd departures when the lift matches $B$ ternary digits of the shadow. The bound can grow at fixed ternary valuation. [Argument and census](../research/bounded-merger-obstruction.md#one-odd-departure-after-the-first-halving)
 
+Four later mergers bypass the protected sites while the original orbit is still above its start, giving exact witnesses on finer binary subclasses. For the 927 lift the later witness needs five incoming odd departures. [Affine certificates](../research/bounded-merger-obstruction.md#later-mergers-bypass-four-protected-sites)
+
 Research Station paper 178 gives a progression of starts whose third iterate meets the 41st iterate of a smaller start. The progression occupies one finer subclass in each of 113 of the 720 residual classes. At the initial example, 158079, a census of all smaller starts gives an exact first merger time of three. [Derivation and replay](../research/descent-or-merger.md#a-three-step-merger-with-a-long-path-from-the-smaller-start)
 
 For a different induction, allow a visit to $7\bmod8$ or $4089\bmod4096$ as an alternative to descent or a hit on 1. Some event then occurs within 29 shortcut steps for every start. The bound is sharp. An orbit may qualify by visiting a marked class while still above its starting value. [Derivation and witness](../research/first-descent.md#a-sharp-29-step-bound-when-two-residue-visits-count)
