@@ -456,6 +456,42 @@ This excludes infinite matching even at the equality case and gives the finite-h
 
 **Why rank words alone cannot force a contradiction.** For any two positive unit anchors, any prescribed infinite ordered list of left-only and right-only odd events, and any $\epsilon>0$, there are genuine positive no-return inverse histories with exactly those exclusive events in that order and total absolute normalized gap change less than $\epsilon$. Before event $k$, take $e$ common evens, then take the odd predecessor on the prescribed arm and an even predecessor on the other. The odd arm admits every sufficiently large $e$ in some residue class modulo six: powers of two cycle through the units modulo nine, and the pre-odd state may be $2$ or $8\bmod9$ to ensure a positive unit odd predecessor. Choose $e$ large enough that both new nodes exceed both anchors and that the single signed contribution is less than $\epsilon 2^{-k}$. Iterating gives the claim; the even waits permit arbitrary delay without changing rank. This construction does not yield matching limits. It shows why a rank-band or rank-word argument needs actual timing: the same legal slip sequence can have too little discounted weight to close any prescribed nonzero gap. The next open question is whether the forced short-gap clusters at a fixed opposite-color pair can spend the full signed gap. [Source comparison](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#paired-spacing-versus-one-arm-inverse-policies)
 
+### Exact spending under an odd-count ceiling
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Consider two permitted unit inverse histories at the opposite-color anchors $a$ and $9a-1$. At any common depth let $r=q_R-q_L-2$, $A=9\cdot3^{q_L}/2^d$ and $\Delta=L_R(d)-9L_L(d)$. The signed **spend** means the decrease in this gap. An odd right step contributes positively, an odd left step negatively; at a matched infinite limit the total future signed spend must equal the current gap.
+
+**A one-sided potential, including its exact exceptional charge.** Fix an integer $b\ge1$ and consider any continuation staying in $r\le b$. Define
+$$
+f_b(r)=2^{r-b+1}(3^b-1)-3^r.
+$$
+This is positive for $r\le b$: since $2^{r-b}\ge3^{r-b}$, the first term is at least $2(1-3^{-b})3^r>3^r$. Use $A f_b(r)$ as the potential. For one reverse step let the slack be old potential minus signed spend minus new potential. The four parity choices give:
+
+| Reverse step | New $(A,r)$ | Signed spend | Slack divided by $A$ |
+| --- | --- | --- | --- |
+| Both even | $(A/2,r)$ | $0$ | $f_b(r)/2$ |
+| Right odd only | $(A/2,r+1)$ | $A3^r/2$ | $0$ |
+| Left odd only | $(3A/2,r-1)$ | $-A/2$ | $(2^{r-b}(3^b-1)-3^r+1)/2$ |
+| Both odd | $(3A/2,r)$ | $A(3^r-1)/2$ | $1/2-2^{r-b}(3^b-1)$ |
+
+The right-only row is allowed only for $r<b$. The left-only row is nonnegative, with equality only at $r=b$: for $k=b-r>0$, the numerator equals $(3^k/2^k-1)3^r+1-2^{-k}>0$. Telescoping therefore bounds total signed spend by initial potential plus the sum of the positive charges
+$$
+A\max(0,\,2^{r-b}(3^b-1)-1/2)
+$$
+on simultaneous odd steps. No lower bound on rank is required. For infinite permitted histories the sums converge: the absolute signed corrections are bounded by the two single-arm corrections, and the charges by a constant times $A$, whose sum converges by the shifted clock identity.
+
+With simultaneous odd steps forbidden, this is sharp **in the symbolic relaxation that ignores integer legality**: first take right-only steps until $r=b$, then repeat left-only followed by right-only. Every slack is zero and the potential tends to zero because each two-step repeat multiplies its scale by $3/4$. At $r=0$ the relaxed maximum is $A$ for $b=1$ but already $3A$ for $b=2$. One cannot remove the rank restriction merely by invoking legality of single odd predecessors: with aligned initial weights normalized to one, the positive unit nodes $(u_L,u_R)=(16,17)$ admit two right-only odd steps, giving $(64,7)$ and signed spend $1/2+3/4>1$. These are local integer histories of the same basin, not an actual disagreement cone.
+
+**Rank one needs simultaneous odd steps, with a nonzero budget.** Suppose $r=0$ and $\Delta>0$ at some depth; opposite colors imply $\Delta\ge A$ by the nonzero lattice. If the future rank never exceeds 1, then $f_1(0)=f_1(1)=1$ and the positive charges can occur only on simultaneous odd steps begun at $r=0$ or $r=1$. In fact any matching continuation must pay positive charges totaling at least
+$$
+\eta=\frac A4(3/4)^K,
+\qquad K=\min\bigl(\nu_3(u_R-2),\,\nu_3(u_L-1)\bigr),
+$$
+where $u_i$ are the initial inverse nodes. Neither node is 1 or 2 because each would reach only the trivial cycle, and neither anchor can lie on that cycle.
+
+To prove the bound, the initial zero-slack exclusive pattern is right-only then left-only, repeating. Its two-step actions on the right and left, respectively, are $(4u-2)/3$ and $(4u-1)/3$. Their fixed points are 2 and 1. The discrepancies from these fixed points multiply by $4/3$ at each two-step repeat, so at most $K$ complete repeats can be integral on both arms. The first deviation is therefore within $2K+2$ steps. At the start of that step the current scale is at least $(A/2)(3/4)^K$. If the deviation is simultaneous odd, its positive charge is at least half its scale. Otherwise its nonnegative slack is at least half its scale (an even pair at rank 0 or 1, or a left-only step at rank 0; a right-only step at rank 1 is disallowed). In the simultaneous case the budget has already reached $\eta$; in the other case telescoping loses at least $\eta$ of the initial potential $A$. A required spend of at least $A$ then forces charges totaling at least $\eta$. Without such charges, the limit gap stays positive by at least $\Delta-A+\eta$.
+
+With $\Delta<0$, swap the two **scaled** arms, replace $r$ by $-r$, and apply the same bound to the positive gap $-\Delta$. Thus at any aligned depth a matching continuation must either reach a rank lead of at least two in the required direction, or use a simultaneous odd step at the aligned rank or the first rank in that direction. The unrestricted separation step is open. It now requires controlling actual simultaneous odd charges or the larger rank excursions, not merely the spacings of exclusive odd events. [Prior-art scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#rank-ceiling-potentials-versus-one-arm-optimization)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

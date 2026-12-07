@@ -172,6 +172,8 @@ An exact discounted sum specifies which arm must take a future odd-count lead to
 
 Any matching pair that repeatedly returns to rank zero needs infinitely many adjacent odd events somewhere on its two arms. The effect of those clusters at a fixed seed remains open. [Spacing bound](research/left-to-solve-hypotheses.md#a-spacing-obstruction-for-paired-inverse-odd-events)
 
+At equal weighted odd counts, a match requires either a larger odd-count lead in the needed direction or a simultaneous odd event at a near-aligned rank. [Rank ceiling](research/left-to-solve-hypotheses.md#exact-spending-under-an-odd-count-ceiling)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)

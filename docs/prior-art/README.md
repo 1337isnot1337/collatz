@@ -108,6 +108,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Signed lattice gates](inverse-orbits-and-sufficient-sets.md#signed-lattice-gates-and-shared-inverse-schedules): a two-node congruence specialization, not a density or landing theorem.
 - [Discounted parity ranks](inverse-orbits-and-sufficient-sets.md#discounted-ranks-versus-single-arm-ballot-bounds): a real two-anchor identity versus single-arm ballot and modular results.
 - [Paired inverse spacing](inverse-orbits-and-sufficient-sets.md#paired-spacing-versus-one-arm-inverse-policies): real two-arm correction bounds versus one-arm entropy and finite forward checks.
+- [Rank-ceiling potentials](inverse-orbits-and-sufficient-sets.md#rank-ceiling-potentials-versus-one-arm-optimization): exact two-arm symbolic spending and the integer saturation obstruction.
 
 ## Search scope and replays
 
