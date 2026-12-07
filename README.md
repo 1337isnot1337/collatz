@@ -536,3 +536,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [S-unit finiteness for merger clocks](research/descent-or-merger.md#a-bounded-number-of-even-runs-cannot-sustain-unequal-clock-bridges) rules out infinite unequal-clock transport with both run counts bounded.
 
 [Direct power landings](research/descent-or-merger.md#direct-power-landings-require-a-low-visit-or-exponential-time) give a height-versus-clock restriction for returns to a fixed exponential family.
+
+[Thirteen canonical rebound patterns](research/descent-or-merger.md#thirteen-later-rebound-cylinders-have-smaller-starts-outside-the-original-progression) give smaller starts off the original exponential progression before strict descent.

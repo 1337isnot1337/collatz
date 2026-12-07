@@ -2331,6 +2331,70 @@ When $s=1$ there is a direct explanation and three additional cases. In unshifte
 The short fixed suffixes do not prove that an arbitrary second rise and fall has such a word, nor do they handle a prescribed start that avoids all these pairs. These are variable-clock induction witnesses for precisely the subclasses stated.
 
 
+## Thirteen later rebound cylinders have smaller starts outside the original progression
+
+Use the positive shortcut $T(n)=n/2$ at even $n$, $(3n+1)/2$ at odd $n$. Let $n=27+4096\cdot3^B$, $B\ge25$, $B\bmod32\in\{17,25\}$, and set $Y=T^{19}(n)+1$. Require the following *actual* itinerary from clock 19: a rise of length $a\ge45$, one halving, a rise of length $s$, an exact fall of length $k$, and then its first rebound. For each pair $(s,k)$ below, the rebound has a smaller positive visitor $m=Y/2^d-1$ which is not on the $n$ progression, and every original state through the rebound is at least $n$.
+
+| $s$ | $k$ | $d$ | Formal word $W$ |
+|---:|---:|---:|---|
+| 11 | 25 | 8 | `EOOOOEEOOOOEEOOEOOOOEEEOEEEOOEEOEEOOEE` |
+| 12 | 28 | 6 | `EOOEOEEEEOOEEEOOEEEOEEOOOOEEEOOOEOOOEOEEEE` |
+| 12 | 29 | 8 | `EOOOOEEOOOOEOEEEOOOEOOOEEEEOEEOEEOEEEOEOOEE` |
+| 13 | 21 | 4 | `EOOOEOOEOEOEOEEEOOEEOEEOOOOEOEOEEOEE` |
+| 13 | 28 | 6 | `EOOEOEEEEOOEEOEEOOOEEEEOOOOEEEOOOEOOOEOEEEE` |
+| 13 | 29 | 8 | `EOOOOEEOOOOEOOOOEOOEEEEOEOEEOEEOEEOEEEOEOOEE` |
+| 14 | 21 | 4 | `EOOOEOOEOEOEOEOOEEOEEOEEOOOOEOEOEEOEE` |
+| 14 | 28 | 8 | `EOOOOEEOOOOEOOEOEEEEEOEEOOOOEEEOOOEOOOEOEEEE` |
+| 15 | 28 | 8 | `EOOOOEEOOOOEOOEEOEEOOEEEEOOOOEEEOOOEOOOEOEEEE` |
+| 19 | 29 | 4 | `EOOOEOOEOEOEOEOEOEOEEOEOOOEOOOEEEEOEEOEEOEEEOEOOEE` |
+| 20 | 29 | 4 | `EOOOEOOEOEOEOEOEOEOEOOOEEOOEOOOEEEEOEEOEEOEEEOEOOEE` |
+| 21 | 28 | 4 | `EOOOEOOEOEOEOEOEOEOEOEEEOOOEEEEOOOOEEEOOOEOOOEOEEEE` |
+| 22 | 28 | 4 | `EOOOEOOEOEOEOEOEOEOEOEOOEEOOEEEEOOOOEEEOOOEOOOEOEEEE` |
+
+Here is the exact transport. Put $Y=2^a u$ with odd $u>0$, use shifted formal maps $E(X)=(X+1)/2$, $O(X)=3X/2$, and $L=s+k+2$. After the crest reached from clock 19, the word on the original side is $EO^sE^kO$. Its endpoint at zero is
+$$
+H=\frac{3(2^{s+k+1}+3^s-2^{s+1})}{2^L}.
+$$
+The table gives $W(0)=H$, $|W|=L$, and $\#O(W)=s+1+d$. Thus from shifted start $Y/2^d$, take $a-d$ odd steps to $3^{a-d}u$, then apply $W$. The endpoint is $H+3^{a+s+1}u/2^L$, exactly the positive integer shifted rebound on the original side. The dyadic denominator of every formal intermediate must be one: its suffix has a power-of-two denominator and leading numerator a power of 3, so an uncancelled factor two could not disappear from the intermediate denominator in reaching the known integer endpoint. Hence every letter is parity-legal. This proves the meeting at clocks $19+a+L$ and $a-d+L$.
+
+For both classes the shifted clock-19 label is $(4096\cdot3^{13}3^B+V)/2^{19}$ with $V=46952448$ or $46821376$. This gives $Y/4<n+1$ by comparing the constant and power coefficients, so $d\ge4$ certainly gives $m<n$. Also $a-d\ge37$, hence $m$ is positive and $m\equiv-1\bmod4096$, unlike $n$. The least value through the two blocks, after clock 19, is bounded below in shifted coordinates by $\min(Y,(3/2)^{a+s}Y/2^{k+1})=Y$; the equality uses $a+s\ge56$, $k\le29$, and $3^{56}>2^{86}$. The earlier clock-19 argument gives no strict descent through clock 19. These are feasible for every fixed choice of $a,s,k$ here in both exponent classes: the prescribed appended parity word refines the clock-19 dyadic residue, and taking the exponent in a fixed class modulo 32 realizes exactly all refinements of that residue by the order of 3 modulo powers of two.
+
+Every listed $W$ ends in $E$, whereas the original rebound ends in $O$, so the exhibited path enters by the other predecessor at the rebound. The earlier [small-shadow suffix criterion](#small-rebound-shadows-make-the-visitor-coefficient-safe) also applies to every row: $a-d\ge6$ and $H<199/128$ (the smallest $k$ is 21 and the largest $s$ is 22, giving $(3/2)^s/(2\cdot2^k)<7/192$). Thus if such an $n$ is coefficient-safe, so is the smaller $m$. The strict terminal coefficient comparison excludes $n$ as the asymptotic-height minimizer in its class if the class escapes. Neither implication assumes that any positive orbit actually escapes.
+
+**Exact scope of the search.** It exhausts words of length $L$ from zero for $11\le s\le34,\ 2\le k\le30$, returning a word with the most $O$ letters at each target or none, then keeps those with $d\ge2$. The recurrence works on the shifted numerator $N$ with denominator $2^j$. Undoing $E$ subtracts $2^{j-1}$; undoing $O$ divides by 3 if integral. The target numerator is odd, so it has exact denominator $2^L$, and a word reaching it cannot contain a leading zero-producing $O$. After the first $E$, the value is at least $1/2$, on which $O\ge E$; the maximum at clock $j$ is therefore the trace $EO^{j-1}$, with numerator $3^{j-1}$. This gives the exact pruning in the following replay. It returns only the thirteen pairs above; in particular it gives no matches for $s=16,17,18$ in this $k$ range. A no-match excludes only this shadow architecture, not an actual smaller visitor.
+ 
+~~~sh
+python3 - <<'PY'
+from functools import cache
+@cache
+def best(N, j):
+    if j == 0:
+        return (0, '') if N == 0 else None
+    if not 0 < N <= 3**(j-1):
+        return None
+    opts = []
+    x = best(N-2**(j-1), j-1)
+    if x is not None:
+        opts.append((x[0], x[1]+'E'))
+    if N % 3 == 0:
+        x = best(N//3, j-1)
+        if x is not None:
+            opts.append((x[0]+1, x[1]+'O'))
+    return max(opts, key=lambda p:p[0], default=None)
+for s in range(11, 35):
+    for k in range(2, 31):
+        best.cache_clear()
+        L = s+k+2
+        N = 3*(2**(s+k+1)+3**s-2**(s+1))
+        ans = best(N, L)
+        if ans is not None and ans[0] >= s+3:
+            print(s,k,ans[0]-s-1,ans[1])
+PY
+~~~
+ 
+The next open point for these positive lifts is to obtain an actual incoming path in a blocked cylinder, or an orbit-dependent descent or later site that cannot avoid all usable mergers. The finite expansion of a sufficient template does not fill that gap.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

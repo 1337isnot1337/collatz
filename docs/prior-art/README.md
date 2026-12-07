@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [later rebound search comparison](mergers-and-sieves.md#later-rebound-offset-matches-in-the-canonical-exponential-lifts) distinguishes discovering a matched suffix from transporting a supplied history.
+
 The [negative-cycle mass comparison](exceptional-paths.md#local-ternary-mass-at-negative-rational-cycles) distinguishes the phase-specific asymptotic from a global maximum-density rate and from inverse-minimal cylinders.
 
 The [signed rational shadow comparison](exceptional-paths.md#signed-rational-shadows-and-the-transient-before-a-cycle) separates finite cycle identities from the transient cost in a congruently transported suffix.
