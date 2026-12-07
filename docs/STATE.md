@@ -10,7 +10,7 @@ $$
 m = \frac{3^a u-1}{2^b}.
 $$
 
-For $n=15$, the prefix rises to 80, then four halvings bring it to 5. For $n=7$, the prefix rises to 26 and one halving leaves 13, still above 7. A second block reaches 5. These examples give a test for any argument about successive blocks. It must allow an individual block to end above its input.
+For $n=15$, the prefix rises to 80, then four halvings bring it to 5. For $n=7$, the prefix rises to 26 and one halving leaves 13, still above 7. A second block reaches 5. Simons and de Weger use this same block transition. Rozier and Terracol’s Lemma A.1 shows that a single block from an odd start $n>1$ descends exactly when $3^a<2^{a+b}$. For a start that fails this test, we need to control what later blocks do relative to the original start. [Block transition and prior work](SOURCES.md#odd-runs-followed-by-halvings)
 
 For an original odd start $n>1$, write the current block endpoint as $(An+B)/D$, with initial values $(A,B,D)=(1,0,1)$. A block with exponents $(a,b)$ sends any eligible current value $x$ to $(3^a x+3^a-2^a)/2^{a+b}$. The coefficients therefore update as
 

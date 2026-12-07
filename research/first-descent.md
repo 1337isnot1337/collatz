@@ -25,7 +25,7 @@ Fix a depth $d$ and a residue $r$ modulo $2^d$. For starts in this class and $0\
 | Even | $(a,b)$ |
 | Odd | $(3a,3b+2^j)$ |
 
-A start survives through depth $d$ if each of these iterates is at least $n$. A prefix with $a\ge2^j$ imposes no restriction because $b\ge0$. Each remaining prefix requires $n\le\lfloor b/(2^j-a)\rfloor$. Intersecting the bounds with $n\ge2$ and $n\equiv r\pmod{2^d}$ gives all surviving starts in the class.
+A start survives through depth $d$ if each of these iterates is at least $n$. A prefix with $a\ge2^j$ imposes no restriction because $b\ge0$. Each remaining prefix requires $n\le\lfloor b/(2^j-a)\rfloor$. Intersecting the bounds with $n\ge2$ and $n\equiv r\pmod{2^d}$ gives all surviving starts in the class. Terras gives the affine formula and the parity-class correspondence in Theorems 1.1–1.2. [Terras (1976)](https://doi.org/10.4064/aa-30-3-241-252)
 
 For example, $3\mapsto5\mapsto8\mapsto4\mapsto2$ under $T$. Every $n\equiv3\pmod{16}$ follows these same four parities and has $T^4(n)=(9n+5)/16<n$. The start $27$ survives twelve steps, ending at $137$. The certificate shows that every start congruent to $27$ modulo $4096$ also survives twelve steps.
 
@@ -33,4 +33,4 @@ At $d=12$, exactly **226 of 4096** residue classes survive in full. Every $n\ge2
 
 ## Open step
 
-Even starts descend immediately. For odd starts, write $n=2^a u-1$ with $u$ odd and $a\ge1$. The first $a$ shortcut steps reach the even integer $3^a u-1$. Let $b$ be the exponent of $2$ dividing that integer. After the following $b$ halvings, the orbit is at $(3^a u-1)/2^b$. Thus one such block gives strict descent precisely when $3^a u-1<2^b n$. For $n=27$, the first block ends at $31$ and the criterion fails. A route through these blocks must account for several successive blocks and prove a drop below the original start at some finite time depending on that start.
+Even starts descend immediately. For odd starts, write $n=2^a u-1$ with $u$ odd and $a\ge1$. The first $a$ shortcut steps reach the even integer $3^a u-1$. Let $b$ be the exponent of $2$ dividing that integer. After the following $b$ halvings, the orbit is at $(3^a u-1)/2^b$. Thus one such block gives strict descent precisely when $3^a u-1<2^b n$. For $n>1$, Rozier and Terracol’s Lemma A.1 lets us test the coefficient alone for this block. A coefficient $3^a/2^{a+b}<1$ implies descent, and the nonnegative offset gives the converse. For $n=27$, the first block ends at $31$ and the criterion fails. A route through these blocks must account for several successive blocks and prove a drop below the original start at some finite time depending on that start. [Block transition and prior work](../docs/SOURCES.md#odd-runs-followed-by-halvings)

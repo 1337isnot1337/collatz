@@ -10,7 +10,7 @@ Count the forced halving after an odd step as part of the same step. For any $k 
 
 ## Depth-12 certificate
 
-Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. The computation uses the affine formula for each parity sequence, so it covers every member of each class. [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
+Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
 
 For example, every start $16q+3$ has fourth shortcut iterate $9q+2$, which is smaller. The smallest representative in the survivor list is 27. Its first descent occurs at step 59, when it reaches 23.
 
