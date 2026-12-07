@@ -98,6 +98,8 @@ Within the 5 modulo 6 fall branch, at least 311/320 of length residues block sma
 
 On one explicit class of arbitrarily long near-returns, the first odd rebound admits a 14-even smaller visitor even though 28 evens do not suffice at the landing. A refinement also gives a 293-even landing witness. [Proof and exact shadow census](research/descent-or-merger.md#a-first-rebound-can-beat-a-much-larger-landing-budget)
 
+For lengths equal to 5 modulo 6, a finite test decides the strict symbolic one-step bypass with a single incoming odd run. Even without an even budget its covered ternary share is essentially 3 to the power −22. [Decision and coverage bound](research/descent-or-merger.md#a-finite-test-and-a-coverage-bound-for-the-one-step-template)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
