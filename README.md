@@ -108,6 +108,8 @@ On a protected valuation-1-or-2 prefix, a smaller visitor that deviates from the
 
 The paired fixed-seed problem now has a uniform distortion bound and an explicit finite first-entry gap criterion. No cutoff satisfying the criterion is known in general. [Proof and gap](research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
 
+A fixed disagreement cone meets every doubling ray only finitely often, strengthening the finite-entry criterion to finite support. [Proof](research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
+
 ## Repository layout
 
 | Path | Contents |
