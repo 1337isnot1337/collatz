@@ -2559,6 +2559,99 @@ PY
 This exhausts one six-odd mechanism. The next step is to let the splitting defect vary or admit tails with different odd counts, rather than increasing $k$ or $b$ blindly in the exhausted fixed-defect search.
 
 
+## Varying the rebound split gives 126 fresh-tail patterns
+
+Keep the positive shortcut and the canonical starts $n=27+4096\cdot3^B$, $B\ge25$, $B\bmod32\in\{17,25\}$, from the preceding sections. Let $Y=T^{19}(n)+1$. After clock 19 use the itinerary $O^aEO^sE^kOE^bO$, with exact falling lengths $1,k,b$, and $a\ge60$. There is an explicit smaller start in each of the catalogued cylinders below. A *fresh tail* here means the displayed incoming word ends by the other predecessor at the second rebound; it does not rule out an earlier visit by some smaller start.
+
+Use shifted formal branches $E(X)=(X+1)/2$, $O(X)=3X/2$, and the earlier defect $D_j=2^j(Z_j-1)$ from zero: $E$ leaves the defect unchanged and $O$ updates it to $3D_j+2^j$. For a split choose fixed integers $r\ge0$, $u\ge1$, $C\ge0$, put $q=r+2$, and require $2^u\mid 3^q C+18$. Find a formal prefix of length $s+u$ and defect $3^{s-r}+C2^s$ with $s\ge r$ and with odd count $s-r+d$, $d\ge2$. Write $M=(3^q C+18)/2^u>0$. A tail of exactly $q$ odd positions $t_1<\cdots<t_q$ changes the split defect to
+$$
+3^{s+2}+2^s\!\left(3^q C+2^u\sum_{j=1}^q3^{q-j}2^{t_j}\right).
+$$
+Thus the exact tail condition to match the second rebound is
+$$
+M+\sum_{j=1}^q3^{q-j}2^{t_j}=3\cdot2^K+2^L,\qquad
+K=k+1-u\ge0,\quad L=K+b+1,\quad 0\le t_1<\cdots<t_q\le L.
+$$
+The nonnegative $K$ condition follows from the valuation of $3\cdot2^{k+1}+2^{k+b+2}$. The tail has length $L+1$. The full alternative word has $s+2+d$ odds. Consequently taking $a-d$ initial odds from $m+1=Y/2^d$, then this alternative word, gives the same integer shifted endpoint and forces parity legality exactly as in the earlier shared-tail proof.
+
+**Each fixed split has only finitely many fresh triples $(s,k,b)$.** A prefix reaching its odd numerator $3^{s-r}+(2^u+C)2^s$ cannot have an initial zero step; its first $E$ contributes at least $3^{s-r+d}$. Hence $(3/2)^s\le3^r(2^u+C)/8$. To bound $K$, start from $M$ and successively add the weight $3^{q-j}$ at the current binary valuation. Each such step strictly raises that valuation. As soon as a candidate deviates from the forced index, later strictly larger indices cannot increase the valuation above its previous value. Thus the greedy final valuation is a bound on $K$.
+
+For each of those finitely many $K$, set $D=3\cdot2^K-M$. For large $L$ the residual is $2^L+D$. While $D\ne0$, the next position is forced at $v_2(D)$, and one replaces $D$ by $D-w2^{v_2(D)}$ for the next odd weight $w$. This remains valid until the list of weights is exhausted or $D=0$, if $2^L>|3\cdot2^K-M|\prod_w(1+w)$, since $2^{v_2(D)}\le|D|$ for $D\ne0$. The only way the residual can finish at zero in this range is if the low residual vanishes just before the final weight 1, and the final position is $L$. In that case the preceding weights, all at least 3, give a positive sum equal to $3\cdot2^K-M$. Their positions must be strictly less than $K$. Hence the last $b$ even letters and the final odd in the original word also occur verbatim at the end of the visitor word. Strip these common injective letters to see that the merger already took place at the first rebound. The same solution then works for every $b\ge1$, not just large $b$. This proves finite freshness without a cap on either fall. A finite collection of such splits still supplies only finitely many fresh triples, regardless of the first rise $a$.
+
+**Four exact split catalogs.** The prefix search is restricted here to $16\le s\le24$, written as $s:d$; the tail search in each row is exhaustive for $k,b\ge1$. “Inherited $k$” means all $b\ge1$ reuse a first-rebound witness.
+
+| $r$ | $u$ | $C$ | Prefixes $s:d$ | Fresh $(k,b)$ | Inherited $k$ |
+|---:|---:|---:|---|---|---:|
+| 5 | 15 | 20362 | 19:4, 20:4 | (14,17), (18,11), (19,9), (20,13), (21,9), (22,7), (24,7), (25,5), (26,5), (27,3), (28,1) | 29 |
+| 5 | 22 | 5885834 | 16:2, 17:6, 18:8, 19:8, 20:8, 21:8 | (21,17), (22,19), (24,9), (25,9), (27,9), (28,7), (30,7), (31,5), (32,5), (33,3), (34,1) | 35 |
+| 6 | 15 | 17710 | 17:4, 18:4 | (14,17), (15,23), (17,15), (18,17), (19,11), (22,11), (23,15), (25,9), (26,5), (27,5), (28,5), (29,3), (30,1) | 31 |
+| 6 | 16 | 83246 | 21:4, 22:4 | (15,15), (16,23), (17,13), (19,11), (21,9), (24,5), (27,1) | 28 |
+
+Their union contains 126 distinct fresh triples, 107 not in the preceding six-odd split's catalogue, and 12 distinct pairs $(s,k)$ with first-rebound witnesses obtained by stripping the shared suffix. These counts compare only the displayed split catalogues, not all previously known witnesses. In all the fresh cases $k+b+1\le42$, $a+s\ge76$, and $3^{76}>2^{118}$, so even the bottoms of the displayed falls are above the original start. For inherited cases strip the final $E^bO$ before using the height comparison, so only $k+1\le36$ matters. Also $Y/4<n+1$, and $d\le8<a$ in this table, so every $m$ is positive and strictly smaller. As in the preceding proofs all fixed finite itineraries are realized on binary refinements in both exponent classes. The integer replay below reproduces the table and the complete finite tail search, applying the proven symbolic rule beyond its bound.
+
+~~~sh
+python3 - <<'PY'
+from functools import cache
+from math import prod
+def v(x):
+    return (abs(x)&-abs(x)).bit_length()-1
+@cache
+def best(N,j):
+    if j==0: return (0,'') if N==0 else None
+    if not 0<N<=3**(j-1): return None
+    u=best(N-2**(j-1),j-1)
+    p=best(N//3,j-1) if N%3==0 else None
+    opts=[(u[0],u[1]+'E')] if u is not None else []
+    if p is not None: opts.append((p[0]+1,p[1]+'O'))
+    return max(opts,key=lambda t:t[0],default=None)
+fresh=set()
+inherited=set()
+for r,u,C in ((5,15,20362),(5,22,5885834),(6,15,17710),(6,16,83246)):
+    q=r+2
+    M=(3**q*C+18)//2**u
+    assert M*2**u==3**q*C+18
+    ws=[3**i for i in range(q-1,-1,-1)]
+    x=M
+    for w in ws: x+=w<<v(x)
+    rows, old = {}, {}
+    for K in range(v(x)+1):
+        D=(3<<K)-M
+        cap=(abs(D)*prod(1+w for w in ws)).bit_length()
+        d=D
+        ts=[]
+        for w in ws:
+            if not d: break
+            t=v(d); ts.append(t); d-=w<<t
+        k=K+u-1
+        if not d and len(ts)==q-1:
+            old[k]=ts
+            continue
+        for L in range(K+2,cap):
+            R=D+(1<<L); ts=[]
+            for w in ws:
+                if R<=0: break
+                t=v(R)
+                if t>L or (ts and t<=ts[-1]): break
+                ts.append(t); R-=w<<t
+            if R==0 and len(ts)==q:
+                rows[k,L-K-1]=ts
+    pq=[]
+    for s in range(16,25):
+        best.cache_clear()
+        z=best(3**(s-r)+(2**u+C)*2**s,s+u)
+        if z is None or z[0]<s-r+2: continue
+        d=z[0]-s+r
+        pq.append((s,d))
+        for k,b in rows: fresh.add((s,k,b))
+        for k in old: inherited.add((s,k))
+    print(r,u,C,pq,sorted(rows),sorted(old))
+print(len(fresh),len(inherited))
+PY
+~~~
+
+No finite enlargement of the catalog proves a pointwise selector. The open step is to force a moving split, or an incoming path that is not represented by this common-defect factorization, along a given surviving positive orbit.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

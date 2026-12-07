@@ -552,3 +552,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Shared delayed-rebound tails](research/descent-or-merger.md#a-shared-tail-supplies-thirty-five-delayed-smaller-start-mergers) give 35 explicit pre-descent merger patterns on the canonical progression.
 
 [Six-odd shared tail classification](research/descent-or-merger.md#the-six-odd-shared-tail-has-exactly-nine-fresh-fall-pairs) closes the earlier fixed split for all fall lengths.
+
+[Variable rebound splits](research/descent-or-merger.md#varying-the-rebound-split-gives-126-fresh-tail-patterns) cover 126 displayed fresh-tail patterns but cannot give a universal selector with finitely many fixed splits.

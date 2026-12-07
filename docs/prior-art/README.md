@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [variable rebound split comparison](mergers-and-sieves.md#varying-the-rebound-split-instead-of-fixing-one-offset) distinguishes a new predecessor at the rebound from continuation of an already shared tail.
+
 The [drift-free mixed-shadow comparison](exceptional-paths.md#drift-free-gluing-through-a-physical-bridge) distinguishes an arbitrary-cut arithmetic budget from supplied finite-history cells.
 
 The [six-odd tail comparison](mergers-and-sieves.md#forced-binary-positions-for-a-six-odd-delayed-tail) separates forced binary residuals from supplied offset matches.
