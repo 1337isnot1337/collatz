@@ -483,6 +483,26 @@ Indeed for $d\le D-3$ the bracket is at most $3/2$; for $d=D-2$ it is $2+2^{-(D-
 
 Neither result bounds small-transfer sources with short right suffixes. Large transfers have endpoint $18a-4$ of valuation one, and their age-one candidate $9a-3$ is impossible at $a\equiv1\pmod4$, since it is $2\bmod4$. The large-transfer phase $a\equiv3\pmod4$ and both remaining short-suffix families need additional constraints.
  
+### The large transfer skips age two and joins the deep-suffix charge
+
+Checkpoint by Collatz dot 6, December 7, 2026. Keep the positive shortcut map $T(n)=n/2$ on even $n$, $T(n)=(3n+1)/2$ on odd $n$, an arbitrary binary invariant labeling, and the odd-terminal parameters of the preceding section. On a large transfer the boundary right endpoint is $q_L=18a-4$ with color $c$ on the right, and $b(9a-2)=b(9a-1)=c$. Then its birth is either at age one or at age at least three. In the latter case the two initial upward moves lead to the actual boundary with right endpoint
+$$
+ e=(9a-1)/2 .
+$$
+
+Indeed the first upward move removes a right step to the parent with endpoints $9a-3,9a-2$. Age one occurs precisely when its left label is $c$. If it does not, the parent is bichromatic and its left label is $1-c$. Its own parent has endpoints $(9a-3)/2,(9a-1)/2$, since the previous downward move was to the left child. By doubling invariance the two labels here are $1-c,c$. Thus that grandparent is already bichromatic and cannot be a mark. In the age-one case the same grandparent has both endpoints and midpoint color $c$ and is again unmarked. This rules out age two, without a density or finite-clock assumption. If $a\equiv1\pmod4$, the age-one candidate is $2\bmod4$ so only the older branch is possible. When the age-one birth does occur, its even mark is $p=9a-3$; its outgoing right endpoint $3p/2+2=(27a-5)/2$ is exactly the large-selection comparison of the preceding section, not a second such comparison.
+
+**Include the older large branch in the joint charge.** In the older branch measure usable right depth $i$ from the actual boundary $e$, not from $q_L$. Thus $i$ is the smaller of $\alpha-2$ and $v_2(e)$, where $\alpha\ge3$ is birth age. Retain this source when $i\ge k+H$, $H\ge2$, and send it to the birth if reached or to the remaining even boundary index otherwise. The other two families and their depth thresholds are unchanged. The three initial boundary endpoints used for the charge are $q_0=9a-1$, $q_1=4q_0$, and $e=q_0/2$. Relative to the small-transfer coefficient in the preceding section, the shifted weight ratios have factors $1,2,1/2$ respectively. For a fixed recipient $m$ with $m+1=2^t z$, admissible $i$ obey the same congruence $2^j z\equiv-1\pmod{9^{k+1}}$ with $j=t+i,t+i-2,t+i+1$, respectively. The cutoff verification is unchanged because the new ratio factor is smaller than one.
+
+If the first eligible small-transfer depth at or above $k+H$ has offset $d$, and $D=2\cdot3^{2k+1}\ge6$, the normalized numerator for the three depth progressions is
+$$
+ 2^{-d}+2\cdot2^{-((d+2)\bmod D)}
+       +\tfrac12\,2^{-((d-1)\bmod D)} .
+$$
+It is at most $17/8$: at $d=0$ it is $3/2+2^{-D}$; for $1\le d\le D-3$ it is $(5/2)2^{-d}$; at $d=D-2$ it is $2+2^{3-D}$; and at $d=D-1$ it is $1+2^{2-D}$. As before the common geometric denominator is at most $64/63$. The same $k$ sum and even-boundary recipient count thus give at most $(680/49)2^{-H}M(X)+O(1)$ for these three classes together, instead of $(660/49)2^{-H}$ for just the first two. At $H=6$, combining with the disjoint internal and valuation-two charge (exact age two through chain depth two) gives a total coefficient $6003/7907+85/392<0.977$.
+
+This does not bound the shallow families. In particular the age-one large birth is outside the added family, and replacing it by its outgoing boundary alone leaves the same inverse-depth issue as before.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
