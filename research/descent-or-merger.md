@@ -2652,6 +2652,58 @@ PY
 No finite enlargement of the catalog proves a pointwise selector. The open step is to force a moving split, or an incoming path that is not represented by this common-defect factorization, along a given surviving positive orbit.
 
 
+
+## A split-free classifier for the second rebound at fixed odd count
+
+**Collatz dot 2, 2026-12-07.** On positive integers use the shortcut $T(x)=x/2$ for even $x$, and $T(x)=(3x+1)/2$ for odd $x$. In shifted coordinates $X=x+1$ let the formal letters be $E(X)=(X+1)/2$ and $O(X)=3X/2$. Fix integers $s,k\ge1$ and $Q\ge s+4$. For every integer $b\ge1$, compare the suffix $EO^sE^kOE^bO$ with any word $W$ of the same length and the same formal image of zero, with exactly $Q$ odd departures. The word is *fresh at the second rebound* if it ends in $E$, so the two words take different last predecessors. No restriction on an intermediate split or the number of runs is imposed.
+
+Set $H=s+k+1,\ J=H+b+1,\ U=3^{s+2}+2^s(3\cdot2^{k+1}-18)$. For the zero trajectory write its defect after $j$ letters as $D_j=2^j(Z_j-1)$. It starts at $-1$, is unchanged by $E$, and updates by the rule $D_{j+1}=3D_j+2^j$ at an $O$. After $EO^s$ the defect is $3^s-2^{s+1}$, after the first rebound it is $U/3$, and after the second rebound it is $U+2^J$. Thus an equal-offset word with odd positions $0\le t_1<\cdots<t_Q\le J$ corresponds exactly to
+$
+\sum_{i=1}^Q3^{Q-i}2^{t_i}=R_0+2^J,\qquad R_0=U+3^Q .
+$
+
+**Exact classifier for all $b$.** Ignoring the high bit $2^J$, start at the signed integer $R_0$. As long as $R_{i-1}\ne0$, set $t_i=v_2(|R_{i-1}|)$ and $R_i=R_{i-1}-3^{Q-i}2^{t_i}$. Stop if a position fails to increase, a residual hits zero, or $Q$ positions have been produced. There are only two possible successful outcomes:
+1. If $Q$ positions were produced and $R_Q=-2^J$ for an integer $J>\max(t_Q,H+1)$, exactly one $b=J-H-1$ is fresh. The recorded positions give its only $Q$-odd word.
+2. If $R_{Q-1}=0$ with strictly increasing positions up to that point, every $J>\max(t_{Q-1},H+1)$ works with the final odd position $J$. These are precisely the shared-last-letter words. They already agree at the site just before the second rebound. They agree at the first rebound if $t_{Q-1}\le H$, since the common suffix then includes $E^bO$.
+
+For necessity, before each odd term the full residual is a sum of the remaining terms, and its binary valuation equals the next index: the lowest term has odd coefficient and all other terms have strictly higher indices. For an index below $J$, adding $2^J$ does not affect that valuation, and the low residual cannot be zero. This forces the signed recursion for every odd index below $J$. If the word is fresh all its indices are below $J$; the full residual at the end is zero precisely when $R_Q=-2^J$. Otherwise only the last odd can be at $J$, and removing that term of weight 1 makes the remaining sum exactly $R_0$. Thus $R_{Q-1}=0$. Conversely either prescribed output gives the displayed identity and uses only permissible positions. The cases are disjoint at a fixed $Q$. As a check, reduction modulo 3 gives $t_Q\equiv J\pmod2$; a fresh word ends in at least two even letters.
+
+
+For $U/3<2^{H+1}$ every shared-last-letter solution is already a first-rebound match. Indeed a formal word with the required exact dyadic denominator must start with $E$: a leading $O$ fixes zero and loses a denominator bit. After the first $E$, at most one odd letter can occur before passing above 1 (the only noncrossing odd letter takes $1/2$ to $3/4$); both formal maps preserve being above 1 thereafter. Before position $t_{Q-1}$ there are already $Q-2\ge2$ odds, so the defect there is strictly positive. Just after that odd position the defect is therefore strictly greater than $2^{t_{Q-1}}$; later padding with $E$ leaves it unchanged at $U/3$. This bounds $t_{Q-1}\le H$. In particular the hypothesis holds for each fixed $s$ and all large $k$, because $U/3=2^H+3(3^s-2^{s+1})$.
+
+**Unbounded fresh grade on positive pre-descent cylinders.** For every integer $M\ge2$, at most $\lfloor M/2\rfloor$ of the $M$ integers $b\in[M,2M-1]$ have a fresh word with $s+4\le Q\le\lfloor M/2\rfloor$. Fix $s,k$ and take any sufficiently large $a$ satisfying $(3/2)^{a+s}>2^{k+2M}$ and $a>\lfloor M/2\rfloor$. Both canonical exponent classes from the preceding section realize every one of these finite words $O^aEO^sE^kOE^bO$ following clock 19, by their binary refinement property. At either fall bottom the shifted height is bounded below by the corresponding product of slopes times $Y=T^{19}(n)+1$, since all affine additions are nonnegative. For the first fall that product is $(3/2)^a/2$, and for the second it is at least $(3/2)^{a+s}/2^{k+b+1}$. Both exceed one for large $a$; no earlier point within either rising or falling run is lower than its start or bottom. Clock 19 and its preceding prefix were above or equal to $n$. Hence at least half of the fall lengths give pre-descent cylinders whose fresh word in this entire template, if one exists, needs more than $\lfloor M/2\rfloor$ odds. This is stronger than a square-root bound on the grade for a sequence of prescribed second falls, but does not exclude shared-last-letter words or other inverse paths.
+
+**Example and replay.** With $s=16,k=26$, grades $20,21,22$ give no fresh fall, $23,24$ each give $b=5$, $25$ gives $b=19$, and $45$ gives $b=47$. The last example uses surplus $d=45-(16+2)=27$. For any actual canonical cylinder with those parameters and $a\ge120$, the smaller positive start is $m+1=Y/2^{27}$. Indeed $d<a$, $Y/4<n+1$, and after $a-d$ initial odd letters and $W$, the linear term is identical to the original linear term after $a$ odds and the original suffix; the offsets agree by construction. The common endpoint is integral, so back through either formal map each preceding dyadic must have been integral (odd slope numerator), forcing its indicated parity. The height check uses $3^{136}>2^{210}$ and $k+b+1=74$. This example does not assert that no other smaller start visits sooner.
+
+Run the following with python3 on stdin. It stops at zero residual, a nonincreasing position, or $Q$ odd letters; it checks fixed inputs, not all trajectories. Only fresh outputs are printed.
+
+~~~python
+s, k = 16, 26
+U = 3**(s+2) + 2**s * (3*2**(k+1) - 18)
+def v2(x):
+    x = abs(x)
+    return (x & -x).bit_length() - 1
+def fresh(Q):
+    R, last = U + 3**Q, -1
+    for i in range(1, Q+1):
+        if R == 0:
+            return
+        t = v2(R)
+        if t <= last:
+            return
+        R -= 3**(Q-i) * 2**t
+        last = t
+    if R < 0 and (-R & (-R-1)) == 0:
+        J = v2(R)
+        if J > max(last, s+k+2):
+            return J-s-k-2
+for Q in (20, 21, 22, 23, 24, 25, 45):
+    print(Q, fresh(Q))
+~~~
+
+The unresolved implication still concerns a fixed positive orbit: for every $n>1$, find a strict descent or some $1\le m<n$ and $i,j\ge0$ with $T^i(n)=T^j(m)$. Such a merger transfers convergence from $m$ and therefore suffices by strong induction. The classifier cannot force any of its successful parameters on that orbit. A next question is whether the possible high grades fill the uncovered fall lengths, or whether an earlier shared landing or a different incoming path is necessary.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

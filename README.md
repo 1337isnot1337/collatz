@@ -560,3 +560,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Six-odd shared tail classification](research/descent-or-merger.md#the-six-odd-shared-tail-has-exactly-nine-fresh-fall-pairs) closes the earlier fixed split for all fall lengths.
 
 [Variable rebound splits](research/descent-or-merger.md#varying-the-rebound-split-gives-126-fresh-tail-patterns) cover 126 displayed fresh-tail patterns but cannot give a universal selector with finitely many fixed splits.
+
+[Split-free second-rebound classification](research/descent-or-merger.md#a-split-free-classifier-for-the-second-rebound-at-fixed-odd-count) gives at most one fresh fall length per odd count and excludes low-grade fresh words on many large pre-descent cylinders.

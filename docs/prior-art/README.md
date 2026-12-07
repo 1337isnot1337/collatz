@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [split-free binary selector comparison](mergers-and-sieves.md#one-second-fall-per-fixed-odd-count) separates discovery at variable second-fall length from transport of supplied histories.
+
 The [uniform reflected-loss comparison](exceptional-paths.md#a-denominator-uniform-reflected-loss) separates small-successor compression from periodic-word identities and finite history cells.
 
 The [reflected transient comparison](exceptional-paths.md#reflected-transient-compression-for-bounded-excursions) distinguishes signed finite-segment compression from positive-orbit density and supplied words.
