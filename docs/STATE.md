@@ -400,6 +400,8 @@ Both discrepancy bounds now use each shell’s own mean. The Fourier upper bound
 
 Even preserving doubling and every direct pair meeting inside each consecutive triple through $B(j\log_2 j)^{2/3}$, a binary countermodel has full first covers for both orientations. A forced four-step equality creates an opposite-color quarter-cell after each chosen fork. The missing input is a nonlocal constraint, such as the exact odd rule, not just a rearrangement of local certificates. [Countermodel](../research/left-to-solve-hypotheses.md#local-merger-certificates-alone-permit-full-first-covers).
 
+The main fork cannot carry the mixed-triple harmonic mass by itself. Each fork mark maps to an adjacent boundary with right endpoint $8\bmod12$, and tracing that boundary to its birth gives $F(X)\le3N(X)+3$ for fork and nonfork masses. Summability on the seven nonfork residues now suffices. [Boundary charge](../research/left-to-solve-hypotheses.md#the-main-fork-charges-at-most-three-times-the-nonfork-harmonic-mass).
+
 The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)

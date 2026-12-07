@@ -152,6 +152,45 @@ Each uses exactly two odd steps, so this pair is forced once $t_{j+2}\ge4$. The 
 
 This countermodel preserves doubling and all the specified local certificates. It can also honor any prescribed finite list of odd-rule equalities: choose the initial all-one grid deep enough to contain both normalized points of each prescribed edge, then start the construction. It does not impose the global identity $g(2n+1)=g(3n+2)$, all longer mergers, or nonlocal comparisons outside the triples. In particular it does not label any actual nonconvergent Collatz orbit. To reopen the first-cover approach at these clocks, one needs constraints tying *different* triples (or a proof using longer certificates), not just a sharper way to combine the local exclusions already imposed here.
 
+### The main fork charges at most three times the nonfork harmonic mass
+
+Checkpoint by Collatz dot 6, December 7, 2026. On positive integers use $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Let $b:\mathbb N_{>0}\to\{0,1\}$ be any labeling with $b(T(n))=b(n)$ for every positive $n$. Call $n$ marked if $b(n)=b(n+1)\ne b(2n+1)$, where the last label also equals $b(3n+2)$. Split the truncated mark mass into $F(X)$, summed over marked $1\le n\le X$ with $n\equiv4\bmod8$, and $N(X)$, summed over all other marked $1\le n\le X$, both with weight $1/(n+1)$. For every real $X\ge1$,
+$$
+F(X)\le 3N(X)+3.
+\tag{5}
+$$
+Thus summability on the seven nonfork residues alone suffices in the mixed-triple harmonic criterion. In particular, under the previous fixed-target inputs, a positive Collatz exception would force divergent harmonic mass **outside** the main finite-clock fork.
+
+**An exact conversion to an adjacent boundary.** For $n=8u+4$, put $A=3u+2$. The two outer starts $n,n+1$ both reach $A$: the paths through three shortcut steps are $(8u+4,4u+2,2u+1,3u+2)$ and $(8u+5,12u+8,6u+4,3u+2)$. The midpoint start $2n+1=16u+9$ reaches $12u+7$ after the transitions through $24u+14$. Put $m=12u+7=4A-1$; its right neighbor $m+1=4A$ has color $b(A)$. Therefore $n$ is marked exactly when the adjacent cell indexed by $m$ has different endpoint colors. Its right endpoint has the source orientation color. Writing $q=m+1$, the image phase is $q\equiv8\bmod12$ and the original weight is exactly
+$$
+\frac1{n+1}=\frac3{2q-1}.
+\tag{6}
+$$
+This is a bijection between fork indices and boundaries with this right-endpoint phase, not an estimate of short-clock nonmeeting.
+
+**The boundary has one birth.** Regard the interval with index $m$ as the cell at depth $\lfloor\log_2 m\rfloor$ on $[1,2]$, with endpoint labels $b(m),b(m+1)$. Its children have indices $2m,2m+1$ and share the midpoint label $b(2m+1)$. A bichromatic cell has exactly one bichromatic child, with the same left-to-right colors. A monochromatic cell gives no bichromatic children unless it is marked, when it gives two, with opposite signed jumps. The root is monochromatic since $b(2)=b(1)$. Thus each boundary descends uniquely along one of two strands born at a marked cell, and a strand has exactly one boundary at each subsequent depth. If the target has index $m$ and its birth has index $s$, its age $r$ is the number of refinements since $s$ and $s=\lfloor m/2^r\rfloor\le(3/4)n+1/2<n$ for fork $n\ge4$. This also places the birth below the same cutoff $X$.
+
+**A weighted phase bound on a strand.** A cell with right endpoint index $q$ has right endpoint indices $2q-1,2q$ on its left and right children. The target phase requires divisibility by four, so if the age is at least two the last two descents must both be right. Two consecutive depths cannot both have the target phase on one strand: the second would have to be a right descent, and $q\equiv2\bmod3$ would change to $2q\equiv1\bmod3$. Consequently, when the first possible age on a strand is $r_0$, the sum of $2^{-r}$ over its qualifying ages is at most $2^{-r_0}/(1-1/4)$.
+
+At age one only the right child can qualify; it does so only if $2(s+1)\equiv8\bmod12$, or $s\equiv3\bmod6$. At age two only the right strand can qualify, by the child word $\mathrm{RR}$, and its right index $4(s+1)$ is $2\bmod3$ only for $s\equiv1\bmod3$. At age three the permissible words are $\mathrm{RRR}$ and $\mathrm{LRR}$; their right indices are $8(s+1)$ and $4(2s+1)$, which are $2\bmod3$ only for $s\equiv0$ and $s\equiv2\bmod3$ respectively. Hence:
+ 
+| Birth phase | Earliest possible age, right strand | Earliest possible age, left strand | Upper bound on the sum over both strands |
+| --- | ---: | ---: | ---: |
+| $s\equiv3\bmod6$ | 1 | 4 | $3/4$ |
+| $s\equiv0\bmod6$ | 3 | 4 | $1/4$ |
+| $s\equiv1\bmod3$ | 2 | 4 | $5/12$ |
+| $s\equiv2\bmod3$ | 4 | 3 | $1/4$ |
+
+An entry 4 is a lower bound, not a claim that every branch qualifies then. A fork birth is even, so cannot occupy the first row. Also the right strand has the same orientation color as the birth (the right endpoint is that color), and the left strand has the opposite one. The decisive phase restriction is therefore on entire strands, not independent counts of two adjacent survival events.
+
+**Summation at the original weight.** For a birth at $s$ and a descendant at age $r$, $q\ge2^r s+1$ because its index is at least $2^r s$. By (6) the charged weight per descendant is at most $(3/2)2^{-r}/s$. A fork birth contributes at most $(5/8)/s$ in total; any nonfork birth contributes at most $(9/8)/s$. Uniqueness of the birth and injection of $n\mapsto m$ justify summing these charges. Since $1/s=1/(s+1)+1/[s(s+1)]$ and the last terms sum to one over $s\ge1$,
+$$
+F(X)\le \tfrac58 F(X)+\tfrac98 N(X)+\tfrac98.
+$$
+This gives (5); the table can lower the coefficient $3$ on nonfork births in its other three rows to $1$, $5/3$, and $1$ respectively. In particular $N(X)\ge (F(X)+N(X)-3)/4$. For the true basin labeling, the existing harmonic equivalence then makes bounded $N(X)$ sufficient for Collatz, and universal convergence would make both masses zero.
+
+The positive $t^{-1/2}$ obstruction provided by the main fork is thus not by itself an obstruction to a summable majorant for the **nonfork** colors. Whether the complementary residues admit such a bound is not established. The next step is to identify which other local three-orbit configurations can contribute nonsummable mass, and whether their corresponding adjacent boundary phases can be charged to still fewer marked classes. The construction is written arithmetic and uses no numerical or formal verification.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

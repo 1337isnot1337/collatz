@@ -338,6 +338,8 @@ The [balanced fixed-target counting law](inverse-orbits-and-sufficient-sets.md#c
 
 The [local-certificate countermodel](inverse-orbits-and-sufficient-sets.md#a-local-certificate-model-with-two-full-first-covers) separates actual Collatz disagreement from what can be ruled out using short triple comparisons alone.
 
+The [main-fork boundary charge](inverse-orbits-and-sufficient-sets.md#charging-the-main-fork-to-older-boundary-births) distinguishes the short-clock lower-tail example from an exact relation between fork and nonfork basin marks.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
