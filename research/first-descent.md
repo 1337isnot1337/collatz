@@ -366,3 +366,51 @@ Of 768 depth-18 children, the first certificates are 257 descents and 210 merger
 python3 scripts/weight_eleven_refinement.py | cmp - results/weight-eleven-depth18.json
 python3 scripts/weight_eleven_refinement.py --depth22 | cmp - results/weight-eleven-depth22.json
 ```
+
+## A clock cost for confined excursions between tail minima
+
+**Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.
+
+Write $\nu=7.616$. [Rhin's asymptotic two-log bound, as recorded by Waldschmidt, §9](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LIL.pdf#page=106), with a smaller constant to absorb finitely many coefficients, gives
+$$
+|L_g-L_i|=|q\log 3-(g-i)\log2|\ \ge c(g-i)^{-\nu}
+$$
+for every nonempty segment, where $q$ is its odd count. Here $0\le q\le g-i$, and the form is never zero by unique factorization. The argument also works with the more conservative effective exponent $13.3$.
+
+**General clock budget.** Fix $Y\ge2$ and $M\ge2Y$. Consider any selection of $N$ blocks between consecutive physical suffix minima, with both endpoint heights in $[Y,2Y]$ and with the entire block at heights at most $M$. The selected time intervals $[i,g)$ are disjoint, and every input is at least $Y$ by the suffix-minimum property. Their height intervals $[x_i,x_g)$ are disjoint too. Summing the logarithmic identity over the selected blocks gives
+$$
+c\sum (g-i)^{-\nu}\le \sum |L_g-L_i|
+\le \sum \log(x_g/x_i)+\sum(E_g-E_i)
+\le \log2+O(Y^{-\eta}\log(2Y)).
+$$
+The sum $S$ of the selected lengths is at most the number of orbit states at heights in $[Y,M]$, hence $S\ll M^{1-\eta}\log(2M)$, using distinctness. For $\ell=g-i$, Jensen's inequality for $t^{-\nu}$ gives $N^{\nu+1}\le S^\nu\sum\ell^{-\nu}$ when $N>0$. Therefore the number of confined blocks is
+$$
+N\ll \bigl(M^{1-\eta}\log(2M)\bigr)^{\nu/(\nu+1)}.
+$$
+For any fixed $A\ge2$, taking $M=AY$ beats the general orbit-point count in the dyadic shell by a power of $Y$. It does not bound the number of blocks that leave $[Y,AY]$.
+
+**Mismatched bands pay with correction alone.** In the earlier allocation, each run of consecutive physical suffix minima that are not coefficient minima starts at a physical minimum $i$ and ends at the next coefficient minimum $g$. On this block $L_g<L_i$ and $x_g>x_i$, so
+$$
+c(g-i)^{-\nu}+\log(x_g/x_i)\le E_g-E_i .
+$$
+The disjoint time intervals give, without any height ceiling, $\sum_{x_i\ge Y}(g-i)^{-\nu}\ll Y^{-\eta}\log(2Y)$. Each individual block also has $E_g-E_i\le(g-i)/(3x_i)$, forcing $g-i\gg x_i^{1/(\nu+1)}$. Restricting to bands starting at heights at least $Y$ and staying at heights at most $M$, the same length budget and Jensen inequality yield
+$$
+N_{\rm bad}\ll
+\bigl(M^{1-\eta}\log(2M)\bigr)^{\nu/(\nu+1)}
+\bigl(Y^{-\eta}\log(2Y)\bigr)^{1/(\nu+1)}.
+$$
+In particular, for $M=AY$ this is $O_A(Y^{1-\eta-1/(\nu+1)}\log(2Y))$. Neither this nor the logarithmic width bound charges an unconfined block to time spent below $M$.
+
+### Close endpoints do not give a finite-window excursion ceiling
+
+Here is a positive-integer finite control for the missing confinement step. Put $\gamma=\log_2(3/2)$. Use arbitrarily large denominators $k$ of continued-fraction convergents $e/k<\gamma$, so $0<k\gamma-e<1/k$ and $e\ge1$. By parity-cylinder bijectivity there is a residue modulo $2^{k+e}$ realizing $k$ odd shortcuts followed by $e$ even shortcuts. Take the representative $x$ in $[2^{k+e},2^{k+e+1})$. If $z$ is the final value and $u$ the peak, then
+$$
+z=2^{k\gamma-e}(x+1)-2^{-e},\qquad u=(3/2)^k(x+1)-1 .
+$$
+Thus $x<z$ and $z/x\to1$ over these choices. For sufficiently large $k$, $z<T(x)$ as $T(x)/x>3/2$. Every interior rise point is at least $T(x)$; each interior falling point is at least $2z$. The endpoints are therefore consecutive physical suffix minima **of this truncated segment**, and yet
+$$
+u\ge 2^{-\beta}x^{1+\beta},\qquad \beta=\log_3(3/2)>0,
+$$
+since $x<2^{k+e+1}\le2\cdot3^k$. In particular no fixed multiplicative ceiling follows merely from close endpoints and the intervening strict height inequalities. These words have expanding prefix coefficients and are not examples of mismatch. Nothing here ensures that their final endpoints are suffix minima of an infinite orbit.
+
+**Remaining step.** To turn the budget into an obstruction on an escaping orbit, one needs a pointwise restriction on its *unconfined* excursions between genuine future minima, or an independent way to turn some high excursion into descent or a slope-improving merger. The finite controls show that closeness of the two heights and the enclosed positivity alone cannot justify ignoring large excursions.

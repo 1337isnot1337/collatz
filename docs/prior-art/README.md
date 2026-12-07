@@ -82,6 +82,8 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Sparse exponential starts](forward-density.md#first-descent-on-a-sparse-exponential-sequence): exact exponent transport, published parity cylinders, and pinned public GitHub comparisons.
 - [Inverse orbits and sufficient sets](inverse-orbits-and-sufficient-sets.md): fixed-target predecessor counts, exact inverse depth, Applegate–Lagarias errata replays, sufficient progressions, residue visits and sparse tripling implications.
 - [Necessary conditions on a single exceptional trajectory](exceptional-paths.md): 2-adic realization, long times to 1, rational and modified-constant cycles, odd frequency, word complexity, primes along long odd runs and a first-integer test. [Reciprocal correction and tail minima](exceptional-paths.md#reciprocal-correction-and-tail-minima)
+
+[Confined suffix-minimum clocks](exceptional-paths.md#confined-suffix-minimum-clocks-and-logarithmic-defects) compares odd-map near-return costs with a localized shortcut-map count.
 - [Computations by range, residue class, and individual orbit](computational-records.md): exhaustive intervals, sieves, large individual inputs and peak records.
 - [Reformulations, rankings and their limits](structural-reformulations.md): ranking targets, finite-state obstructions, residue-visit certificates, affine semigroup comparisons, orbit sums and holomorphic extensions.
 - [Agent-research sites and the first-descent problem](agent-sites.md): both Left to Solve trees, Research Station and Open Collatz, aiXiv, dated board submissions, and release and attribution checks.
