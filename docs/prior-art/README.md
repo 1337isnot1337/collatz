@@ -256,3 +256,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Terminal-length bridge split](github-repositories.md#actual-bridge-search-with-a-terminal-length-split) compares the pointwise search with inverse-weight estimates.
 
 [Residue-20 landing gate](github-repositories.md#the-residue-20-landing-gate) compares the pointwise inverse criterion with earlier OOEO return formulas.
+
+The [future-minimum comparison](exceptional-paths.md#actual-future-minima-rather-than-exponential-drift) separates Garcia–Tal's published interval bound from the local conditional rational-shadow inequality, which does not assume supercritical drift.

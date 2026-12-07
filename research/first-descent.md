@@ -959,3 +959,40 @@ $$
 q^2 (D_t+|z|)\,3^{-B_t}.
 $$
 For algebraic $K$, the primitive-pair Subspace Theorem argument above removes all exceptional lines for large $t$: the ratios tend to $K$, and equality with rational $K$ again violates two-adic integrality. Thus for each $\eta>0$, $3^{B_t}\ll_{\eta,K,q,\varepsilon} e^{(\beta-\alpha+2\varepsilon)t}3^{\eta o_t}$. Divide the logarithm by $t$, use $o_t\le t$, then send $\eta,\varepsilon$ to zero. This proves (9) under drift bounds rather than record-gap bounds. For a hypothetical zero-frequency of even steps it still leaves the case in which all matching odd bursts are sublinear in time, as well as the case of transcendental normalization.
+
+### Rational shadow bounds from the actual future minimum
+
+Let $x_0$ be any positive integer whose orbit under the shortcut map $T$ is unbounded. Write $x_t=T^t(x_0)$, $o_t=\#\{j<t:x_j\text{ odd}\}$, $c_t=3^{o_t}/2^t$, and $m_t=\min_{j\ge t}x_j$. No state repeats, since a repeated state gives a periodic, bounded tail; thus $m_t\to\infty$. The translated-interval estimate already used in [the tail correction](#a-logarithmic-height-bound-for-mismatched-tail-minima), with its exponent $0<\eta<1$, gives
+$$
+\sum_{j\ge t} \frac1{x_j}\ll m_t^{-\eta}\log(2m_t).
+$$
+Since $\log(x_{j+1}/c_{j+1})-\log(x_j/c_j)$ equals $\log(1+1/(3x_j))$ on odd steps and zero otherwise, $K=\lim x_t/c_t\in(0,\infty)$ exists. If $D_t=Kc_t-x_t$, exponentiating the logarithmic tail sum and using $e^u-1=O(u)$ for bounded $u\ge0$ yields
+$$
+0\le D_t\ll x_t m_t^{-\eta}\log(2m_t).
+\tag{10}
+$$
+This estimate needs neither a bound on record gaps nor a positive lower exponential drift.
+
+Suppose $K$ is algebraic. Fix $\varepsilon>0$. For all sufficiently late anchors $t$, let an arbitrary finite matching window $[s,v)$ contain $t$ ($s\le t\le v$). By matching we mean there are rational phases $z_j$ for $s\le j\le v$ with odd denominator, following the same shortcut branches as the integer orbit, with parity read in $\mathbb Z_2$. Require that $z_s\in\mathbb Z_3$, that the reduced denominator $q$ of the anchor phase $z_t$ be prime to six, and that $z_t\ne x_t$. No periodicity, bounded phase size, or fixed $q$ is required. If $B$ is the number of odd departures in this window, then
+$$
+3^B\ll_{\varepsilon,K}
+q^2\bigl(1+|z_v|+x_v m_v^{-\eta}\log(2m_v)\bigr)
+\bigl(q3^{o_t}(1+|z_t|/c_t)\bigr)^\varepsilon .
+\tag{11}
+$$
+
+To prove (11), write $z_t=p/q$, $h=v-t$, $b_-=o_t-o_s$, $b_+=o_v-o_t$. By the assumption $z_s\in\mathbb Z_3$, the shared past multiplies the integer–rational difference by $3^{b_-}/2^{t-s}$, giving $v_3(qx_t-p)\ge b_-$. For the future, the endpoint phase has odd denominator, giving $v_2(qx_t-p)\ge h$. Over the reals,
+$$
+Kc_t-x_t+z_t=(D_v+z_v)\,2^h/3^{b_+}.
+$$
+Put $U=2^t(qx_t-p)$ and $V=q3^{o_t}$. Both are nonzero integers. With real forms $U-KV,V$ and coordinate forms at $2$ and $3$, the product of absolute values is at most $q^2|D_v+z_v|\,3^{-B}$ by the two valuations and the real identity. The real norm of the pair is at most a constant depending on $K$ times $q3^{o_t}(1+|z_t|/c_t)$, since $x_t/c_t\le K$. Passing to a primitive pair does not increase the product. Schlickewei's Subspace Theorem says that pairs with product smaller than the inverse $\varepsilon$-power of their norm lie on finitely many rational lines. **Every** fixed line with nonzero finite ratio $U/V$ can be removed uniformly as $t\to\infty$, because $v_2(U/V)\ge t+h$. This also removes a line $U=KV$ if $K$ is rational. Neither coordinate axis occurs. Thus the product is at least the inverse $\varepsilon$-power of the displayed norm bound for all sufficiently large $t$, uniformly over the allowed matching windows. Substituting (10) proves (11).
+
+For a fixed rational cycle of denominator prime to six, setting $t=v$ gives the rate bound
+$$
+\limsup_{v\to\infty}\frac{B_v}{v}
+\le \frac{1}{\log 3}\limsup_{v\to\infty}
+\frac{\log x_v-\eta\log m_v}{v}
+$$
+along any infinite sequence of matching endpoints. Indeed $1\le m_v\le x_v\le(x_0+1)(3/2)^v$ and $c_v\to\infty$, so the logarithmic factors cost $o(v)$ and then $\varepsilon\downarrow0$. In particular, if the odd-input frequency has a limit, it is at least $\log_3 2$ since $c_v\to\infty$. If the limit is exactly $\log_3 2$, then $\log x_v=o(v)$ and any fixed rational cycle matching a positive fraction of the elapsed clock in odd departures forces transcendence of $K$. For frequencies strictly above the threshold, the previous supercritical estimate (9) can be stronger; one can use the smaller error bound when both are available.
+
+A long matching window is not a consequence of (10). For example, for each length $L$ the signed all-odd word is realized by $2^L-1$, but that finite realization varies the positive start with $L$ and proves nothing about repeated long shadows on a single orbit. The open implication is to show either that an escaping integer orbit must furnish windows violating (11) when its $K$ is algebraic, or that the dynamics supplies independently incompatible restrictions on its $K$. Neither algebraicity nor the needed coverage by matching windows has been established.
