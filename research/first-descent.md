@@ -868,3 +868,27 @@ $$
 \qquad\text{in }\mathbb Q_2 .
 $$
 This comes from grouping the sum of reciprocals of prefix multipliers by $j=kn+r$, and does not assert that any such schedule has an integer realizer. One growing slot can be rotated to the last position, making every $D_r=0$ so all arguments collapse to one, in agreement with the packet result. With two or more growing slots, generally there are several argument classes modulo powers of the base. The cited 1989 theorem does **not** cover two inequivalent points here: already at two points and derivative order zero its cutoff is $(5-\sqrt{17})/4<1/4$, while $\gamma>1/3$ by $2^3<3^2$. A stronger multipoint result, a special functional identity, or some separate dynamical restriction is needed. In particular the proof does not rule out general run lengths tending to infinity.
+
+#### Uniform bound on arithmetic stretches, even when the first length varies
+
+Fix the shortcut word $W$ and the positive increment $d$. The finite-shadow estimate can be made uniform in the initial odd-run length $a$: for any $a\ge0$ and any positive start $x$, if the first $N$ packets $W O^{a+dj}$, $0\le j<N$, are exact, then
+$$
+N\ll_{W,d}1+a+\sqrt{\log(2+x)}.
+$$
+The constants are effective. This is not obtained by letting $a$ vary in a theorem whose constants were allowed to depend on it.
+
+Write $a=a_0+dk$ with $0\le a_0<d$ and $k\ge0$. Start the template indexing hypothetically at $a_0$ without requiring any positive trajectory to have realized its first $k$ packets. With the preceding notation put $z_0=(B(3/2)^{a_0})^{-1}$, $q=(3/2)^d$, $V_j=z_0^j q^{-j(j-1)/2}=2^{H_j}/3^{S_j}$, where
+$$
+H_j=j(h+a_0)+d j(j-1)/2,\qquad S_j=j(s+a_0)+d j(j-1)/2.
+$$
+The packet series at index $k$ is $T_q(z_0 q^{-k})$, and its exact identity
+$$
+V_k T_q(z_0 q^{-k})=T_q(z_0)-\sum_{j<k}V_j
+$$
+follows directly by shifting the series index. Apply the earlier finite congruence at index $k$ and multiply by $V_k$. It follows that
+$$
+v_2\!\left(V_k(x+1)-c\sum_{j<k}V_j+cT_q(z_0)\right)\ge H_{k+N}.
+$$
+All rational coefficients are integral after multiplication by $3^{S_k}$ and the fixed odd denominator of $c$; the multiplication does not change the valuation. The maximum of the resulting coefficients is $O_{W,d}(3^{S_k}(x+1))$, because the $V_j$'s are bounded and summable in the real absolute value, uniformly over the $d$ possibilities for $a_0$. With $c\ne0$, apply Väänänen–Wallisser to these integer linear coefficients at the fixed rational argument $qz_0$. This gives $H_{k+N}\ll_{W,d}1+S_k+\log(2+x)$, which implies the claimed bound after taking square roots. For $c=0$ the congruence itself gives $H_{k+N}-H_k\le\log_2(x+1)$, and also gives the claimed bound.
+
+**A restriction along one orbit.** Number the even-departure values of any positive orbit with infinitely many even departures, and let $a_i$ be the odd run between the $i$-th and the next. If $a_i\le C(i+1)$ for all large $i$, then for each fixed integer $b$ and $d\ge1$, the number of indices $i<J$ where $a_i\ne b+di$ is $\gg\log J$ as $J\to\infty$, with constants allowed to depend on the start and the chosen schedule. In fact the value $x_i$ at even departure $i$ has $\log(2+x_i)=O(i^2+1)$: each odd shortcut multiplies the shifted value $x+1$ by $3/2$, whereas each even shortcut weakly decreases it. Thus a stretch matching $b+di$ exactly from index $i$, with $W=E$ and $a=b+di$, lasts at most $C'(i+1)$ packets by the uniform estimate. There must be infinitely many discrepancies. Consecutive sufficiently late discrepancy indices $j,j'$ satisfy $j'-j-1\le C'(j+2)$, so $j'+2\le(C'+2)(j+2)$. Induction bounds the $m$-th discrepancy index by a constant times $(C'+2)^m$, giving the logarithmic lower bound. The result excludes agreement with a fixed arithmetic schedule up to errors whose successive indices have unbounded ratios. It does not exclude regular bounded oscillations, arbitrary linear-scale runs, or escaping orbits in general.

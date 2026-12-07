@@ -36,7 +36,7 @@ The quarter-scale cancellation in the four-defect example is optimal among primi
 
 At any fixed prime departure count, nonrepeated windows instead retain nearly the full denominator. [Prime-window bound](research/first-descent.md#prime-numbers-of-even-departures-retain-the-full-denominator)
 
-A separate two-adic argument excludes any eventual sequence of fixed packets with a single arithmetically growing all-odd run. [Infinite-word obstruction](research/first-descent.md#a-single-growing-odd-corridor-per-packet-cannot-persist)
+A separate two-adic argument excludes any eventual sequence of fixed packets with a single arithmetically growing all-odd run. [Infinite-word obstruction](research/first-descent.md#a-single-growing-odd-corridor-per-packet-cannot-persist) A uniform version forces at least logarithmically many deviations from any fixed arithmetic schedule when run lengths are at most linear on the even-departure clock. [Deviation bound](research/first-descent.md#uniform-bound-on-arithmetic-stretches-even-when-the-first-length-varies)
 
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
