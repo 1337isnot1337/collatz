@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+**Correction.** The two-opening elimination lost a ternary factor; dependent covering claims are marked withdrawn. The aligned-run bound is repaired under the proper precision. [Counterexample and corrected bounds](research/descent-or-merger.md#correction-the-two-opening-elimination-loses-a-ternary-factor)
+
 [Growing restart-depth bound](research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one): a fresh smaller-start arrival needs enough even steps to support its signed first-hit prefix.
 
 Start with a positive integer. Halve it if it is even, or multiply it by three and add one if it is odd. Does every starting value eventually reach 1?
@@ -222,15 +224,15 @@ Capping the potential at the greatest possible downward loss extends the all-spl
 
 Canceling the exponent shift before denominator clearance gives a stronger pairwise spacing bound. It bypasses the earlier method ceiling and extends the all-split short-bridge band to ratio 1.20. [Asymmetric clearing](research/descent-or-merger.md#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band)
 
-Eliminating the common exponent multiplier between two opening congruences strengthens the spacing for aligned early runs, including three nearly equal runs with arbitrary continuation after the second mark. [Aligned-run elimination](research/descent-or-merger.md#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs)
+For aligned early runs, a repaired comparison through twice the first overlap gives the weaker valid band bound. [Aligned-run elimination](research/descent-or-merger.md#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs)
 
-Moving the second mark to the terminal run leaves the intermediate split grades free in the stated region. Some ordered sign pairs also force the wider gap without the first-overlap condition. [Moving intermediate splits and sign gaps](research/descent-or-merger.md#comparing-the-first-and-terminal-openings-allows-moving-intermediate-splits)
+Withdrawn: the moving-intermediate split cover assumed an unjustified ternary precision. [Moving intermediate splits and sign gaps](research/descent-or-merger.md#comparing-the-first-and-terminal-openings-allows-moving-intermediate-splits)
 
-An eliminated short gap transfers terminal ternary precision back to the first mark. One isolated earliest even step makes this sign-free and removes the long first overlap in the stated band. [Precision transfer](research/descent-or-merger.md#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark)
+Withdrawn: the unconditional terminal-to-first precision transfer assumed the same lost ternary factor. [Precision transfer](research/descent-or-merger.md#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark)
 
-A cutoff at the first valuation that cannot carry forward bounds all intervening ternary cancellations by a term linear in the even budget. The isolated-even hypothesis is unnecessary in the precision-transfer band. [Linear cancellation bound](research/descent-or-merger.md#early-even-step-cancellations-cost-only-linearly-many-ternary-places)
+The ternary valuation of intervening even-step decrements exceeds the first even grade by at most a linear term in their count. The earlier covering application is withdrawn. [Linear cancellation bound](research/descent-or-merger.md#early-even-step-cancellations-cost-only-linearly-many-ternary-places)
 
-Short gaps between retained exponents can only go from an early to a late first break. This orientation gives a joint cover for arbitrary first breaks when the terminal opening is bounded as stated. [Oriented short-gap cover](research/descent-or-merger.md#short-gaps-run-only-from-early-to-late-first-breaks)
+Withdrawn: the generic first-break covering used the invalid elimination. [Oriented short-gap cover](research/descent-or-merger.md#short-gaps-run-only-from-early-to-late-first-breaks)
 
 ## Depth-12 certificate
 
