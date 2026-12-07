@@ -76,6 +76,8 @@ The [later phase-1 comparison](mergers-and-sieves.md#two-more-negative-five-exit
 
 The [fixed-excess phase-1 comparison](mergers-and-sieves.md#fixed-excess-above-the-phase-1-even-budget) credits the trit-cut precedent and distinguishes an exact residue sieve from a density bound.
 
+The [signed-residue comparison](mergers-and-sieves.md#two-signed-residues-and-their-physical-budget-obstructions) distinguishes two exact physical cap exclusions from conditional first-meeting density.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.
