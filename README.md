@@ -12,6 +12,8 @@ Count the forced halving after an odd step as part of the same step. For any $k 
 
 For a hypothetical nonperiodic orbit, the suffix minima of the coefficient are also suffix minima of the height. The thresholds where the two classifications disagree have a power-saving bound in logarithmic height measure. This is a necessary condition, not a proof that an orbit descends. [Tail-minimum comparison](research/first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima)
 
+A separate [crest-merger checkpoint](research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest) classifies early bypasses with a bounded number of even departures. It does not bound the arrival time of an unrestricted smaller visitor.
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
