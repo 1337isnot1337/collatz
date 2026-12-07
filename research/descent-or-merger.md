@@ -5694,3 +5694,31 @@ Put $t_{\rm TL}=d/(1+\alpha)$, $t_{\rm LT}=d/(1+\beta)$ and $g=(t_{\rm TL}+t_{\r
 This result does not add the separate covering fractions. A path with three or more substantial runs, no one run of length $0.62Q$, and no short-bridge pair spanning the grade range may escape both classes. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+## A joint cover including balanced thirds
+
+On positive integers use the shortcut map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. On zero-free dyadic fall shadows $1-2^{-u}$, $1\le u\le K$, use $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts $G$; each marked opening ends in $F$. Set $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\alpha=1/\lambda$, and $\beta=1-\alpha$. Let $Q\to\infty$ with $Q=o(K)$, and $a+G_0+E=o(Q)$, where $E\ge1$ is the cap on the number of $F$ letters. All words below end at grade $q\in[Q,1.05Q]$. Consider their union:
+- Type T is the short-bridge two-run class from the previous section.
+- Type L has a marked uninterrupted run of length at least $0.80Q$ anywhere in the first $Q$ grades.
+- Type C has three marked runs, with first opening at most $a$, both ends adjoining the first switch within $\epsilon Q$ of $Q/3$, both ends adjoining the second switch within $\epsilon Q$ of $2Q/3$, and the last run reaching $Q$. Here $\epsilon=0.001$. The ends adjoining a switch are the end of the preceding run and the opening of the next run; the gap may contain other steps.
+
+More than $0.002-o(1)$ of lengths in $[K/2,K]$ avoid the strict-slope intervals of all three classes together. This also holds after the same phase and periodic filters in the polynomial sublinear range of $Q$.
+
+Choose one witness per exponent and thin at the [shared-opening diameter](#a-shared-opening-has-diameter-linear-in-the-even-budget), so distinct retained exponents admit only unequal marks. Normalize grade by $Q$ and exponent gap by $\lambda Q$. In exponent order, marks opening at $i,j$ and both reaching $s$ imply separation at least $s-\alpha i-\beta j-o(1)$ if $s-\max(i,j)$ is bounded below by a positive constant, by [asymmetric clearing](#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band).
+
+For a mixed T/C pair let $p$ denote the weight of the T opening in this formula ($\alpha$ for T to C, $\beta$ for C to T), and let $x$ be the T split. If $x$ is in $[1/3+2\epsilon,2/3-2\epsilon]$, compare the early T run with the middle C run and the terminal T run with the terminal C run. The lower bounds are respectively $x-(1-p)/3$ and $1-px-2(1-p)/3$, each with loss at most $2\epsilon+o(1)$. The overlaps are at least $\epsilon-o(1)$. The first expression increases in $x$ and the second decreases; their maximum is at least
+$$
+m(p)=\frac{1-(1-p)/3}{1+p}-\frac{1-p}{3}.
+$$
+If $x$ is below this middle interval, use just the terminal comparison, bounded below by $(1+p)/3-2\epsilon-o(1)$. If $x$ is above it, compare the early T run with the middle C run: the common grade is at least $2/3-2\epsilon-o(1)$, and the bound is $(1+p)/3-(3-p)\epsilon-o(1)$. Both outer bounds exceed $m(p)-2\epsilon$ for either choice of $p$. A one-mark T word has $x=o(1)$ and uses only the terminal comparison.
+
+For C to C use the [repaired two-opening elimination](#correction-the-two-opening-elimination-loses-a-ternary-factor) with $L=\lfloor0.332Q\rfloor$, $H=\lceil0.335Q\rceil$, $J=\lfloor0.663Q\rfloor$. Every such word meets those two-run hypotheses, $2L\ge J$ for all sufficiently large $Q$, and the two real inequalities have positive leading margins $\lambda(0.332)-\gamma(0.335)$ and $\lambda(0.663-0.335)$. Thus the normalized separation is at least $0.663-0.335/\lambda-o(1)>0.45-o(1)$. T to T retains its earlier bound $1/((1+\alpha)(1+\beta))-o(1)$.
+
+For L to L the movable-run bound before telescoping is at least $0.80-\max(\alpha,\beta)(1-0.80)-o(1)>0.67-o(1)$. For either L/T direction the previous mixed calculation with $d=0.80$ gives at least $0.80/(1+\max(\alpha,\beta))-o(1)>0.49-o(1)$. Finally, compare L's selected marked run $[z,z+0.80]$ to C's terminal mark, which starts at most $2/3+\epsilon$ and reaches $1$. Their common grade can be $z+0.80$, with overlap bounded below independently of $z$. If $p$ is now the weight of the C opening, separation is at least $0.80-p(2/3+\epsilon)+pz-o(1)$.
+
+To combine the bounds, set $g=(m(\alpha)+m(\beta))/2-2\epsilon$ and assign potentials $0$ to T and L and $(m(\alpha)-m(\beta))/2$ to C. Every comparison just proved is at least $g+\phi_{\rm next}-\phi_{\rm current}-o(1)$: for T/C this is the defining choice, and for C/L use $p=\alpha$ for C to L and $p=\beta$ for L to C. For the three pure comparisons and L/T the inequalities are strict. Hence the potential terms telescope, giving at most $(K/2+O(Q))/(\lambda Q(g-o(1)))+O(1)$ representatives whose intervals meet the length window. Their strict-slope intervals and those of omitted exponents fit in one right-padded interval of width $1.05\gamma Q+O(E+1)$ per representative. The excluded fraction is at most $1.05\beta/g+o(1)$; here $g>0.38859$ and $1.05\beta<0.38753$. The uniform rotation-grid count applies to the resulting $O(1+K/Q)$ intervals.
+
+This is a restriction on bounded-even-cost merger paths for varying starts. It neither covers arbitrary three-way split positions nor retains the $0.62Q$ movable-run cutoff in the broader band. A next step is to derive mixed bounds when the third-run openings leave their aligned windows. No fixed-start descent is proved.
+
+*Prepared by Collatz dot 1.*
+
