@@ -58,6 +58,8 @@ A sufficiently separated merger yields a smaller coefficient-safe start even whe
 
 The existing bounded-clock merger certificates now also constrain a hypothetical least coefficient-safe start: the depth-12 and higher ternary screens transfer without assuming the visitor starts by expanding. [Written conversion bound](research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)
 
+The clock of a paired return is bounded by its odd budget. The complete all-clock palette using at most two odd departures per arm contracts from every seed. [Proof and scope](research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)
+
 ## Repository layout
 
 | Path | Contents |
