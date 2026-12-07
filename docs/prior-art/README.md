@@ -80,6 +80,8 @@ The [signed-residue comparison](mergers-and-sieves.md#two-signed-residues-and-th
 
 The [rebound-terminal comparison](mergers-and-sieves.md#later-dyadic-clearing-terminals-on-repeated-rebounds) distinguishes exact dyadic clearing from supplied-word transport and first-meeting densities.
 
+The [all-length cycle-tag comparison](mergers-and-sieves.md#first-hit-classification-for-all-dyadic-cycle-tags) connects the rational reduction to 2-adic parity and separates it from a recurrence claim.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.

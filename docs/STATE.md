@@ -196,6 +196,8 @@ Two [ternary shadow exclusions](../research/descent-or-merger.md#two-distinct-te
 
 On the minus-seven residual class, the [twelve-rebound extension](../research/descent-or-merger.md#twelve-later-rebounds-preserve-the-minus-seven-exclusion) protects all 37 consecutive sites starting at the second exit halving, allowing one more incoming even per original rebound period. The dyadic classification introduces exactly one additional cycle terminal.
 
+The [all-length terminal classification](../research/descent-or-merger.md#the-two-cycle-terminals-are-the-only-ones-at-any-rebound-length) shows that no new cycle or zero tag appears at later rebounds. Signed first hits reduce the proof to 724 seeds. For a positive start it protects every site of an arbitrarily prescribed finite rebound window under the stated cofactor congruences and even cap.
+
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 The [negative-five trit cost](../research/descent-or-merger.md#the-negative-five-deficit-has-an-optimal-trit-clearing-cost) is exactly one doubling per two odd inverses; in the odd case the smaller source can occur before the matching trits are exhausted.
