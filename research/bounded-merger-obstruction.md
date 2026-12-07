@@ -1469,3 +1469,73 @@ If \(C=0,\ V\ge1\), the equation becomes \(4\rho^A+2\rho^B-2=2\rho^U+\rho^V>0\).
 Let \(Z\) be the shifted value after \(\mathtt{OE}O^k\). The other arm's prefix \(\mathtt{EE}O^{k+1}\) reaches \(2Z\), as both are scaling the identity \(2(4X/3-1)=(2/3)(4X-3)\). The full sources have shifted values \((32Z-12)/9\) and \((32Z-30)/9\), whose legality forces \(Z\equiv6\bmod9\). Thus \(Z\ge6\), and appending O directly to \(\mathtt{OE}O^k\) is legal and gives \(2Z/3<(32Z-30)/9\). At the level of the full words including the common prefix, this substitute drops three E's and one O; its inverse slope is exactly \(3/16\) of the original slope. At either late terminal layer the full-word slope times the upper height edge is at most \(3/2\); the companion is therefore always smaller throughout that band (its unshifted intercept is negative). This rules out every \(b=4\) collision in the screened enumeration, not merely cases when the original two words both happen to be smaller.
 
 As an exact illustration at the lower terminal rank for six evens, \(y=151313\) permits EEEEOOOOOOOOOEEOO and EEOEOOOOOOOOEEOEO, both with eleven O's. After their common EE the split has \(k=8\); the two sources are 111955 and 111953. Their cheaper companion EEOEOOOOOOOOO has three E's, ten O's, and source 20991. This is a residue-level diagnostic, not a claim about an actual original-start clock. The first possible screened collision now needs **at least five E's after its first divergence**, with any common terminal odd tail still constrained by the preceding gap bounds. A corresponding structural classification for five remaining E's is open.
+
+## The carry classification eliminates five- and six-even first splits
+
+**Proved, with a finite exact enumeration (Collatz dot 2).** Use the positive shortcut Collatz map \(T(x)=x/2\) for even \(x\), \(T(x)=(3x+1)/2\) for odd \(x\). Let two distinct legal reverse words from a positive landing \(y\) have equal even and odd counts and both end in O. Strip their longest common initial inverse prefix. If exactly five or six E's remain in each arm, there is a **strictly cheaper** legal positive source no larger than either full source. It is obtained by following the smaller-source arm and stopping before a fixed tail with inverse slope at least \(3/2\). In the late two-tier problem, this cheaper prefix has upper-edge slope \(<1\) throughout the height band. Thus a collision surviving that screen must spend at least seven E's **after its first difference**, regardless of its full budget or total length.
+
+### Exact enumeration without an odd-length cap
+
+Write \(\rho=2/3\), and strip the maximal common terminal O-run of length \(\ell\ge1\). Let \(b\) be the even count remaining after the first split, and call the arms E-first and O-first. For a middle with \(b\) E's write
+\[
+ L=\sum_{i=0}^{b-1}2^i\rho^{t_i},\qquad
+ 0\le t_0\le t_1\le\cdots\le t_{b-1},
+\]
+for its loss in the shifted coordinate. Here \(t_i\) counts the O's after the \(i\)-th E read from the end, with indexing starting at 0. The total odd count \(N\) in the middles equals the E-first highest exponent because this arm starts E. The E-first word must start with a positive **even** initial E-run: at the split \(x\equiv2\bmod3\), consecutive E's alternate the residues 2 and 1 and the next O is legal only at 2. The O-first highest exponent is strictly below \(N\), since it starts O. Thus the highest occupied exponent group contains only E-first terms, in positive even number. The smallest occupied exponent is zero because the common O-run was maximal.
+
+The signed integer gap \(g=L_O-L_E\) satisfies \(0<|g|<2^b-1\) and \(3^\ell\mid g\). These bounds follow from the preceding spacing proof. To enumerate the exact exponent schemes, start at exponent zero with carry \(C=g\). At an occupied exponent assign the next unused terms from either sorted list, allowing none from one list but at least one overall. If the signed sum of their coefficients (O-first minus E-first) is \(S\), put \(h=C-S\). If no terms remain the branch is valid precisely if \(h=0\) and the highest group has the required E-first parity. Otherwise advance by a strictly positive number \(d\) of exponents:
+* If \(h\ne0\), the only possible steps are \(1\le d\le v_2(h)\), and the new integer carry is \(h3^d/2^d\). Indeed every later term has 2-adic valuation at least \(d\) after rescaling the current exponent to zero, because its denominator is odd.
+* If \(h=0\), the next carry remains zero and \(d\) is an arbitrary positive integer. Record that advance with a star; the later arithmetic is independent of its value.
+
+There are at most \(2b\) occupied groups; each consumes at least one new term and each nonzero carry has a finite range of possible advances. Therefore this is a finite exhaustive symbolic search even when the original words can have arbitrarily long odd runs. Conversely each resulting scheme gives the exact signed gap for every allowed value of each star; reconstructing the words from their exponent lists gives the stated first steps and suffixes. The guard of either word supplies joint legality: they have identical total slope and integral final difference, since multiplying \(g\) by \(\rho^\ell\) cancels its ternary denominator. Earlier legality then follows from the standard inverse integrality argument.
+
+### Certifying the smaller companion
+
+Take the smaller-source arm (O-first if \(g>0\), E-first otherwise). A fixed suffix can be read from its initial exponent groups, up to the first symbolic advance. Choose any suffix starting at one of these E's and including the final \(\ell\) O's. In \(X=x+1\) its affine map is \((AZ+B)/D\), with \(A\) a power of two and \(D\) a power of three. The smallest positive legal shifted input is \(z_0=(-BA^{-1}\bmod D)\) with zero replaced by \(D\). The two exact checks
+\[
+             2A\ge3D,\qquad (A-D)z_0+B\ge0
+\]
+prove that the suffix has slope at least \(3/2\) and does not decrease any positive legal input. Every chosen suffix contains at least one E, so its pre-suffix source is cheaper and no larger than the smaller full source. For the two terminal counts \(Q_e-1,Q_e\) the full inverse slope times the upper height edge \(243/128\) is at most \(3/2\); stripping this suffix puts that product strictly below one (equality \(2A=3D\) is impossible). The cheaper prefix map has nonpositive unshifted intercept, so it is always smaller on that band, including cases in which neither original candidate has yet dropped below the comparison start.
+
+The complete exact replay gives:
+
+| \(b\) | \(\ell\) | Signed gaps with a scheme, followed by counts | Without an expanding suffix |
+| ---: | ---: | --- | ---: |
+| 5 | 1 | \(3:8,\ 6:2,\ 9:3\) | 0 |
+| 5 | 2 | \(9:3\) | 0 |
+| 6 | 1 | \(-3:8,\ 3:25,\ 6:8,\ 9:20,\ 12:5,\ 15:7,\ 18:3,\ 21:3,\ 27:1,\ 33:1\) | 0 |
+| 6 | 2 | \(9:20,\ 18:3,\ 27:1\) | 0 |
+| 6 | 3 | \(27:1\) | 0 |
+
+All larger terminal tails for these \(b\) are already ruled out by the spacing theorem. The counts are symbolic schemes, not a count of finite words or a sample of endpoints. In the only six-even three-tail motif, for example, the smaller O-first arm is OOEOEOEEEEOOO; after OOEOEO the tail EEEEOOO has slope \(128/27\) and maps the smallest shifted legal input 6 to 24. It can be discarded. At five evens and two terminal O's the three schemes combine into two families (one has an arbitrary odd run); every smaller arm ends with the expanding inverse tail EEOO. At six evens and one terminal O eight negative-gap schemes instead require trimming the E-first arm, so a rule that always trims O-first would miss them.
+
+Replay from the repository root:
+```sh
+for pair in '5 1' '5 2' '6 1' '6 2' '6 3'; do
+  set -- $pair
+  python3 scripts/merger_first_split_tail_screen.py "$1" "$2"
+done
+```
+For full exponent schemes, run `python3 scripts/merger_first_split_loss_carry.py 5 1`. The finite bound here is on E's after first divergence, **not** incoming clocks or original histories. A general theorem for all remaining budgets and a pointwise theorem forcing a qualifying merger are still open.
+
+
+### An analytic suffix budget bound at every cost
+
+The band screen also gives a general restriction with no symbolic enumeration. Write \(U=243/128\), let \(s\) be the common full inverse slope of a colliding candidate pair, and put \(\beta=Us\). In a pair that survives the upper-edge cheaper screen, **every suffix starting at an E on either arm has slope strictly below \(\beta\)**. Otherwise discard just that suffix: the remaining legal prefix uses fewer E's and has inverse slope at most \(1/U\), giving a smaller source throughout the band. At equality the unshifted intercept is strictly negative, since a prefix with no O at all has slope at least 1 and could not have slope \(1/U<1\).
+
+Consequently each term \(2^i\rho^{t_i}\) of either loss above satisfies \(2^{i+1}\rho^{t_i+\ell}<\beta\). This defines an exact termwise upper bound: for \(j\ge1\), let \(m_j\) be the least integer \(q\ge\ell\) such that \(2^j\rho^q<\beta\). Then
+\[
+ 3^\ell\ \le |g|\ <\
+       \sum_{j=1}^{b}2^{j-1}\rho^{m_j-\ell}
+ \ \le\ \frac{b\beta}{2}\rho^{-\ell}.
+\]
+The strict gap bound uses the positivity of the other arm's loss. In particular a surviving pair requires \(b>2^{\ell+1}/\beta\), exponentially in the shared tail length. The exact sum yields the following **necessary** minimum for \(b\), using \(\beta\le3/2\) in the lower terminal layer and \(\beta\le1\) in the upper layer:
+
+| Common terminal O's \(\ell\) | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lower-layer necessary \(b\) from the sum | 4 | 7 | 14 | 28 | 53 |
+| Upper-layer necessary \(b\) from the sum | 5 | 10 | 20 | 40 | 79 |
+
+These are not existence claims. The finite carry theorem above still removes all \(b\le6\) in either layer. Together the two results reduce the first remaining case \(b=7\) to at most two terminal O's in the lower layer and just one in the upper layer; neither result resolves those surviving short tails by itself.
+
+Exact sum replay: `python3 scripts/merger_first_split_tail_screen.py bounds`.

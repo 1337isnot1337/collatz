@@ -122,6 +122,8 @@ The [first-divergence restrictions](../research/bounded-merger-obstruction.md#fi
 
 A [cheaper companion theorem](../research/bounded-merger-obstruction.md#every-four-even-first-split-has-a-cheaper-companion) eliminates every collision that separates with four even departures left, independently of the full word length.
 
+The [exact carry classification](../research/bounded-merger-obstruction.md#the-carry-classification-eliminates-five--and-six-even-first-splits) eliminates all screened first-divergence collisions with five or six even steps remaining. An analytic suffix bound constrains a surviving pair at every budget.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)

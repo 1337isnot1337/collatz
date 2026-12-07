@@ -22,6 +22,8 @@ The [residue collision comparison](mergers-and-sieves.md#screened-ternary-residu
 
 The [first-divergence comparison](mergers-and-sieves.md#first-divergence-spacing-and-the-negative-five-cycle) distinguishes a negative-cycle affine-loss obstruction from occupation bounds.
 
+The [finite-carry comparison](mergers-and-sieves.md#finite-loss-carries-and-the-expanding-suffix-screen) distinguishes a finite signed-loss enumeration from infinite endpoint carries.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
