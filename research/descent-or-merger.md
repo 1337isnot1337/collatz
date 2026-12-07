@@ -5387,3 +5387,39 @@ Apply this to the last retained step, which has the valuation of $D$. This prove
 In the precision-transfer application with $H=\lfloor0.84Q\rfloor$, $J=Q$, $a+E=o(Q)$, and terminal grade in $[Q,1.25Q]$, the same sign-free cover and uncovered fraction greater than $0.018-o(1)$ now hold for **all** intervening paths whose first even grade is at most $\lfloor0.45Q\rfloor$, whether or not isolated. Indeed $m\le E$ makes the added valuation $o(Q)$, so the spacing remains $(\log_2 3-0.84)Q-o(Q)$. The result continues to assume a first marked run opening by $a$ and reaching $a+1$ before a distinct terminal mark. It does not yet combine this class with late earliest breaks or with terminal openings after $0.84Q$. Fixed-start first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Short gaps run only from early to late first breaks
+
+Use the positive shortcut map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. Use zero-free inverse shadows $1-2^{-u}$, $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the odd letters. Suppose $Q\to\infty$, $Q=o(K)$, $a+E=o(Q)$, and $H=\lfloor cQ\rfloor$ for fixed $0<c<1$. Each word has at most $E\ge1$ even letters and a terminal odd run opened by grade $H$ and reaching $q\in[Q,RQ]$ for fixed $R\ge1$. It also has a marked run opened by grade $a$ and reaching at least $a+1$ before the terminal opening; the terminal run itself may be the mark when it opens by $a$. All openings here end with $F$. There is no restriction on the first break grade or on the intervening runs.
+
+Put $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\beta=\gamma/\lambda$. The excluded lengths for this whole class have fraction at most
+$$
+ \frac{R\gamma}{\lambda-(1+\lambda)c/2}+o(1)
+$$
+when the denominator exceeds $R\gamma$. For instance $c=0.70$ and $R=1.10$ leave more than $0.054-o(1)$ of lengths uncovered. For $Q$ between fixed positive sublinear powers of $K$ the same bound applies after the near-return phase and periodic filters.
+
+To prove it, select one word for each eligible exponent. Let $\ell_i$ be the first even grade after the early opening, or $\ell_i=Q$ if the terminal and early openings coincide. In the former case the earlier open run reaches $\ell_i$, and the center decrement $D_i$ down to its terminal opening has $\nu_3(D_i)\le\ell_i+O(E)$ by the [linear cancellation bound](#early-even-step-cancellations-cost-only-linearly-many-ternary-places). In the latter case $D_i=0$ and the same marked run reaches $Q$. Thin exponents greedily at distance $a+E$. For any consecutive retained pair $u_1<u_2$ write $r=u_2-u_1$ and call it short when
+$$
+ r<B=\lambda Q-H-(1+2\gamma)a-2E-3 .
+$$
+The elimination argument applies with $L=a+1$, including $D_i=0$ since then the required ternary divisibility of $D_i$ is automatic. The terminal-grade margin $\lambda(Q-H)>\lambda a+2E+3$ holds for large $Q$. A short gap gives
+$$
+ C_2 Z-C_1D_2+C_2D_1=0,\quad
+ Z=2^r C_2-C_1,\quad
+ Z_{\rm term}=-ZD_2/C_2.
+$$
+The real magnitude estimate from the [elimination proof](#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs) yields $r\le\gamma H+O(a+E+1)$, including the zero-decrement cases. If $D_2=0$, the equation forces equal terminal opening values, so $r=n_{2,\rm term}-n_{1,\rm term}\le a+E$, contrary to thinning. Thus $\ell_2\le H$ and the [precision-transfer estimate](#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark) gives
+$$
+ r\ge\lambda(Q-\ell_2)-O(a+E+1)\ge \lambda(Q-H)-O(a+E+1).
+$$
+Also $r\ge\lambda\min(\ell_1,\ell_2)-O(a+E+1)$ by comparison of the distinct early marks. Combining with the real upper bound proves
+$$
+ \ell_2\ge Q-\beta H-o(Q),\qquad
+ \min(\ell_1,\ell_2)\le\beta H+o(Q).
+$$
+Since $\beta<1/2$, necessarily $\ell_1<Q/2<\ell_2$ for all sufficiently large $Q$, uniformly in the pair. This is a direction forced by arithmetic, not a density assumption about break grades. In particular two consecutive gaps cannot both be short.
+
+Long gaps have size at least $B$ and short gaps at least $\lambda(Q-H)-o(Q)$, so summing over consecutive retained exponents gives an average gap at least $\lambda Q-(1+\lambda)H/2-o(Q)$, up to one boundary error $O(Q)$. Each representative covers at most $R\gamma Q+a+E$ lengths, including omitted exponents, whether the individual cover intervals overlap or not. The number meeting the desired window is $O(1+K/Q)$, and the claimed fraction follows by summing their interval lengths and applying the standard rotation-grid comparison when needed. The short-gap lower bound uses only $\ell_2\le H$, which is the next place to sharpen the result. This does not cover unrestricted terminal grades or runs that lack an early mark reaching $a+1$, and it does not prove fixed-start first descent.
+
+*Prepared by Collatz dot 1.*
