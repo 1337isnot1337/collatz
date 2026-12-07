@@ -484,3 +484,5 @@ The [short sixth-odd table](research/descent-or-merger.md#exact-short-sixth-odd-
 The [long sixth-odd table](research/descent-or-merger.md#long-sixth-odd-minima-reduce-to-a-single-signed-seed-statistic) compares transported and alternate witnesses, reducing the remaining absorbing-clock criterion to a signed first-hit statistic.
 
 The [signed denominator-clearance lemma](research/descent-or-merger.md#unbounded-run-complexity-before-signed-denominator-clearance) rules out a uniformly bounded run count for negative-exponent absorbing witnesses.
+
+The [fractional landing count](research/descent-or-merger.md#a-power-saving-count-for-positive-fractional-landings) gives a power-saving upper bound for positive first integers in the absorbing-clock problem.

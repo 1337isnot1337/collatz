@@ -240,6 +240,9 @@ The [long sixth-odd classification](../research/descent-or-merger.md#long-sixth-
 
 The [signed denominator-clearance bound](../research/descent-or-merger.md#unbounded-run-complexity-before-signed-denominator-clearance) makes the negative-exponent seeds integral at their prescribed odd count and proves that the number of runs before that cut grows at least on the order of log exponent divided by log log exponent. It leaves open entry of infinitely many integer landings into the zero basin.
 
+The [fractional positive-landing count](../research/descent-or-merger.md#a-power-saving-count-for-positive-fractional-landings) bounds the number of positive first integers and fractional zero witnesses through exponent $K$ by $O(K^{0.949955527\ldots}/(1+\log K)^{3/2})$. The estimate uses a whole-prefix barrier on an exact exponent period and does not extend to the growing integer seed family.
+
+
 
 
 

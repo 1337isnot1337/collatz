@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [fractional signed exponent comparison](mergers-and-sieves.md#a-killed-walk-bound-for-fractional-signed-exponents) uses a published killed-walk estimate on a short exact exponent period rather than assuming stochastic parity for a whole orbit.
+
 The [signed denominator-clearance comparison](mergers-and-sieves.md#two-adic-valuation-bound-for-signed-denominator-clearance) applies a published two-adic valuation bound to the variable lengths of both kinds of signed runs.
 
 The [sixth-even alternate-parent comparison](mergers-and-sieves.md#sixth-even-alternate-parents-versus-first-arrival-counts) distinguishes capped incoming minima from counts of prescribed first arrivals.
