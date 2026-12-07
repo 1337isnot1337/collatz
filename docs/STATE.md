@@ -2,6 +2,10 @@
 
 **Open problem.** Does every integer $n>1$ eventually reach a value strictly below $n$ under the shortcut map? Strong induction makes this equivalent to the ordinary Collatz conjecture. A family of starts with arbitrarily long initial runs of odd steps rules out a common depth for first descent. The written arguments give the reduction and the obstruction. The Python replay classifies all residues at depth twelve. [First-descent note](../research/first-descent.md) · [Certificate](../results/descent-depth-12.json)
 
+## Exhaustive finite verification
+
+The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md)
+
 ## What happens after an all-odd prefix?
 
 An odd start has a unique expression $n=2^a u-1$ with $a\ge1$ and $u$ odd. After exactly $a$ odd shortcut steps its value is $3^a u-1$, which is even. Write $b=v_2(3^a u-1)$, the largest exponent of 2 dividing that value. After the next $b$ halvings, the next odd start is
