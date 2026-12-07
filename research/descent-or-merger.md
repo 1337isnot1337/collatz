@@ -1115,6 +1115,36 @@ Every reflected endpoint has $D\ge4$: the labels 1, 2, and 3 are the shifted ver
 
 The physical endpoint at minimum cost is therefore $2^{3r}u-4$ for $b=2r$ or $2^{3r+2}u-6$ for $b=2r+1$. In the latter case, for $r\ge1$, stopping one odd inverse earlier at the end of the $r$th lap already gives the **smaller** shifted value $3\cdot2^{3r}u-4$. Thus minimizing the cost to exhaust matching trits is not the same as minimizing the physical ancestor. The precise next problem is to combine such stop rules with mixed suffix realizability or find a witness that leaves the negative-five phase. This comparison neither bounds arbitrary paths after the trit margin is exhausted nor asserts that every smaller visitor has to consume that margin.
 
+## Phase locking delays a prescribed smaller merger across arbitrarily many runs
+
+**Proved (Collatz dot 2).** In the positive shortcut map, there are explicit binary cylinders with a specified smaller source about one half or one eighth of the original source, whose first meeting **measured by the larger of the two clocks** occurs only after arbitrarily many alternating runs. The original path does not descend before that meeting. The number of periods is prescribed; the starting integers vary with it. This concerns the displayed pair, not the first meeting with any smaller start or the least original clock allowing arbitrary extra incoming time.
+
+**Phase-locking identity.** In shifted coordinates let $P,Q$ be rotations of one negative-integer cycle, fixing shifted labels $-B_0,-C_0$ respectively. They have the same length and homogeneous multiplier $\lambda$. If $3^k\mid B_0$, put $\Delta=C_0-B_0/3^k$. The relation
+\[
+ X+B_0=3^k(Z+C_0),\qquad\text{equivalently }X=3^k(Z+\Delta)
+\]
+is invariant under applying $P$ to $X$ and $Q$ to $Z$, any number of times. To terminate the lock, take a pair of suffixes $v,W$ of equal length with $k$ more odds in $W$ and numerator difference $B(W)-B(v)=3^{\#O(W)}\Delta$. Then $v(X)=W(Z)$. This extends the one-prefix negative-cycle construction by putting a phase on **each** arm and explicitly deferring the offset cancellation to the terminal words.
+
+The two choices below use a single even step on the incoming arm before locking. Put $n=2^ku-1$ and $m=2u-2\Delta-2$ (so $m+1=2u-2\Delta-1$). The pure rise from $n$ reaches shifted $3^ku$, and the incoming E from $m$ reaches shifted $u-\Delta$. This initializes the relation. For any specified period count $N$, choose the unique binary class of $u$ making the original word $O^kP^Nv$ physical. Equivalently impose
+\[
+ 3^{k+\#O(P^Nv)}u+B(P^Nv)\equiv0\bmod 2^{|P^Nv|}.
+\]
+All sufficiently large positive representatives have $0<m<n$. The alternate endpoint is the same integer by the affine identities, so all alternate parities are also physical: after a first wrong parity, a reduced power-of-two denominator could never disappear.
+
+| $k$ | $B_0,C_0,\Delta$ | $P$ | $Q$ | $v$ | $W$ | $B(v),B(W)$ | $N$ |
+| ---: | --- | --- | --- | --- | --- | --- | --- |
+| 2 | $9,4,3$ | EOO | OOE | EEEEEE | OEEEEO | $63,90$ | $\ge29$ |
+| 4 | $81,16,15$ | EOOOEEEOOOO | OOOOEOOOEEE | EEOEEEEEEEE | OEEEEOEOOEO | $2049,5694$ | $\ge75$ |
+
+The first row uses $m=(n+1)/2-8$, with meeting clocks $3N+8,3N+7$. The second uses $m=(n+1)/8-32$, with clocks $11N+15,11N+12$. At these thresholds the original homogeneous prefix coefficients are at least one: in the first period the minimum relative coefficient is $1/2$ in the first row and $27/128$ in the second, absorbed by the preceding pure rise. Whole periods expand by $9/8$ and $2187/2048$ respectively. The minimum on each terminal word is its final multiplier ($1/64$ and $3/2048$); the stated values of $N$ suffice by integer comparison. All actual prefix heights therefore stay above the original start.
+
+**First mutual meeting.** Fix $N$. All but finitely many representatives have no repeated values on either arm through the endpoint: within a single arm different clocks have distinct rational slopes (unique factorization in $3^p/2^t$), so equality at two clocks excludes at most one parameter. In two repetition-free arms with a common endpoint at clock gap $s$, any earlier meeting must have the same gap. Otherwise, advancing the earlier common value to the earlier of the two terminal clocks would give a repeat on the other arm before its terminal clock. Here $s=k-1$, so aligned clocks start the phase words together. Through the aligned periods, the original slope as a function of $u$ has ratio $3^{g}$ to the alternate slope, where $g=k+\#O(\text{original partial period})-\#O(\text{alternate partial period})$. Its values are $(1,1,2)$ after the successive letters in the first row and $(3,3,3,3,3,2,1,1,2,3,4)$ in the second. On the terminal word $g$ stays positive until the last letter, when it is zero. Thus every earlier aligned equality again excludes at most one $u$. Before the phase starts, the original aligned site is at or above $n$ and the alternate is at or below $m$. This excludes every earlier meeting within the recorded arms on all sufficiently large representatives. To minimize the larger clock, also allow up to $s$ more incoming steps. An earlier original site reached in those extra steps would give an original repeat by clock $A+s$, where $A$ is the original terminal clock. Such repeats again exclude only finitely many representatives: there are finitely many possible $s$-letter continuations and distinct clock slopes in each. Nothing here excludes a recurrence at an arbitrarily later clock.
+
+~~~sh
+python3 scripts/merger_phase_locked_delays.py | cmp - results/merger-phase-locked-delays.json
+~~~
+The replay checks four representatives at period counts 29, 70, 75, and 105, stopping at the displayed clocks and checking that the only common recorded state is the endpoint. The binary residue is calculated before choosing each representative. Fixed-orbit continuation does not follow: repeating the original phase forever after the pure rise would force the negative rational initial value $-1-B_0/A^k$ by binary parity uniqueness. The next concrete question is whether all exit phases in one such finite lock can be covered before the original drop, not merely the displayed binary exits.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 

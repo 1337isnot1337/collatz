@@ -68,6 +68,8 @@ The [rational-zero comparison](mergers-and-sieves.md#a-rational-zero-in-a-mixed-
 
 The [post-crest run comparison](mergers-and-sieves.md#post-crest-run-counts-at-bounded-odd-part) records the two-logarithm input and the fixed-threshold obstruction.
 
+The [paired phase comparison](mergers-and-sieves.md#paired-negative-phases-and-delayed-mutual-meetings) distinguishes the designated-pair construction from delayed first meetings over all smaller sources.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.

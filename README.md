@@ -388,6 +388,8 @@ The [mixed rebound trichotomy](research/descent-or-merger.md#mixed-pure-falls-an
 
 A [two-adic run bound](research/descent-or-merger.md#late-fixed-threshold-phase-mergers-need-many-alternating-runs) shows why a fixed fall/rebound stencil cannot produce late visitors below a fixed threshold with bounded negative phase deficits. Such a mixed suffix must cross a growing number of runs.
 
+The [two-phase construction](research/descent-or-merger.md#phase-locking-delays-a-prescribed-smaller-merger-across-arbitrarily-many-runs) gives prescribed smaller pairs meeting only after arbitrarily many alternating runs in the larger-clock metric. These vary the starting integer and do not force a merger on a fixed orbit.
+
 [Small-even deficit bounds](research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
