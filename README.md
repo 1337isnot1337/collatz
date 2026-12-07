@@ -462,3 +462,5 @@ Two distinct 927 continuations have an [identical shallow ternary profile](resea
 The [short fifth-site merger certificate](research/descent-or-merger.md#exact-short-clock-fifth-site-merger-costs) gives exact capped minima on the phase-1 shell, without bounding later or more expensive mergers.
 
 The [short sixth-even certificate](research/descent-or-merger.md#exact-short-sixth-even-costs-with-an-alternate-parent) compares both predecessor routes and gives exact minima within its stated even-step budget.
+
+The [long sixth-even table](research/descent-or-merger.md#five-new-long-clock-sixth-even-mergers) gives five additional whole-class witnesses and completes the stated sixth-even classification.

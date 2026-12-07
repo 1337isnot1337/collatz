@@ -1849,6 +1849,42 @@ The shifted residue $x+1\bmod3$ starts at 0 at the lock break and uses $E:r\maps
 **Replay and next gap.** Run `python3 scripts/phase1_sixth_even_census.py | cmp - results/phase1-sixth-even-census.json`. The output uses the first eight fields of the fifth-site rows, followed by the counts of improved and newly paying residues modulo the row modulus and then $[a,\ell,R,c,P]$ tags. The scan follows each signed seed for exactly $t+1$ steps; the separate root predicate terminates at its documented cut and tail bounds. The frequency counts refer to finite binary and ternary congruence cells, not a probability or convergence conclusion. The next exact local implication is to handle every $t\ge75$ on these sixth-even branches. The three-phase legal $G$-first table has $|R|\le258$, $c\ge-3$, and no absorbing target, so tagging it needs only the nonzero cutoff and persistent phase analysis; the $F$-first branch retains the existing fifth-site absorbing criterion where applicable. The global implication, existence of a merger on each fixed positive orbit for some finite site and budget, remains open.
 
 
+
+### Five new long-clock sixth-even mergers
+
+**Proved within budget (Collatz dot 2).** Use the positive shortcut $T(x)=x/2$ for even $x$, $(3x+1)/2$ for odd $x$, in the phase-1 shell of the short sixth-site classification. For every $t=v_2(w+1)-1\ge75$, $N\ge\max(1700,100(t+17))$, and actual six-letter suffix $\sigma$ ending in $E$, take the cap $N+18+e$, with $e$ the original even count from $x_2$ through that suffix. Incoming odds are unrestricted. The last step can carry a smaller visitor through the original fifth site, adding exactly one to that site's minimum, or through the alternate odd parent. In addition to the nine unconditional transports and the phase-two conditional-in-clock transport $EEEEOE$, exactly the following five new suffixes pay on the whole compatible cofactor class:
+
+| Lock clock | Suffix | Minimum incoming evens | Paying alternate tag |
+|---|---|---:|---|
+| $3r$ | EEOOEE | $N+r-7$ | $(-6,1)$ |
+| $3r$ | EOEEEE | $N+r-10$ | $(-9,1)$ |
+| $3r+2$ | EEEOEE | $N+r-9$ | $(-9,1)$ |
+| $3r+2$ | EEOOEE | $N+r+1$ | $(-9,2)$ |
+| $3r+2$ | EOOOEE | $N+r$ | $(-9,2)$ |
+
+Thus 14 long-clock phase/suffix pairs pay unconditionally, one inherits the fifth-site absorbing-clock condition with its finite cost increased by one, and the remaining pairs are excluded within budget. Where the absorbing-clock condition pays it is also independent of the cofactor.
+
+**Cutoff for the alternate route.** The six-letter signed table for $G$-first prefixes contains 57 phase/suffix/prefix rows and 29 distinct targets, all negative, with $|R|\le258$ and $c\ge-3$. Every target enters 0, the shifted negative-five three-cycle, or the shifted negative-seventeen eleven-cycle in at most 27 steps. For a nonperiodic target, a hit is a first hit. At an eleven-cycle target remove $L$ complete loops after the first positive hit; for the other cases set $L=0$ and consider only the first positive hit in the three-cycle. The shortened signed integer segment then has distinct even inputs in ordinary coordinates. Reflect shifted magnitudes: at a literal $E$ the factor correcting a pure halving is $1-1/D$ for odd magnitude $D\ge3$, so the product of distinct such factors is at least $1/(t+2)$. At $\ell\ge0$ the seed has magnitude at least $3^\ell$; at $\ell<0$ discard the denominator-clearing segment with exactly $-\ell$ odds and use integer magnitude at least one. In either case the shortened segment gives
+\[
+ |R|\ge\frac{3^{b_t+c}}{2^{t+1}(t+2)}(2048/2187)^L.
+\]
+With $s=\lfloor t/33\rfloor$, $L\le3s+3$, $3^{b_t+c}/2^{t+1}\ge(9/8)^{\lfloor t/3\rfloor}/8$, and $(9/8)^{11}(2048/2187)^3=3$, this implies
+\[
+ 3^s(2048/2187)^3\le2064(33s+34).
+\]
+Exact multiplication falsifies the inequality at $s=13$, and its left side triples while the right side grows by less than three thereafter. Consequently $t<429$ for all nonpersistent hits and for first positive hits underlying any qualifying persistent tag. Returning to the same phase of the three-cycle after three steps adds two odds on both sides of the tag comparison, so there is no missed later qualification of a tag that fails at its first positive hit for that target and phase.
+
+**Physical comparison.** The signed replay's 80 nonpersistent hits end at $t=39$; the 19 persistent rows start by $t=60$. Apart from the five paying tags in the table, the long alternate branch has only $(-6,9)$ and $(-9,\ell)$ for $\ell=9,10,12,13,15,18$, on $EEEEEE$ and $EOEEEE$ at phase zero. Those roots cannot pay: after clearance they have the same remaining budget $N+19-\ell$ as before, so the existing 17-trit frontier exclusion for $6\le\ell\le13$ and the empty cut interval for $\ell\ge14$ apply. The three low tags leave exact remaining costs $N-11,N-15,N-5$, respectively, by the low-root formula, then add $e-1+\ell$. Each of the five paying cells had no paying original predecessor, so none of these minima competes with a transported minimum. The exceptional $EEEEOE$ uses the original predecessor only, because the fifth $O$ has shifted residue zero. There is no alternate absorbing target to assess.
+
+Run `python3 scripts/phase1_long_sixth_even.py | cmp - results/phase1-long-sixth-even.json` from the repository root. The replay uses the full count range $-144\le\ell\le290$ for the legal-prefix table and follows each seed through the 429 steps of the proved finite window. It also gives the structural target paths and the cutoff comparison. These results close the sixth-even bounded-site classification, not the sixth-odd case or a merger on every fixed positive orbit.
+
+**Next reduction, for a sixth odd departure.** For any odd positive $x$ with $y=T(x)\ge n$, a smaller visitor must enter the reverse doubling ray from $y$ through an odd parent. Otherwise its source is $2^j y\ge n$. Since $y\equiv2\bmod3$, such a parent is legal at depths $2k$ only, and equals $(2\cdot4^k y-1)/3=4^k x+(4^k-1)/3$. Thus
+\[
+ M_n(y)=\min_{k\ge0}\left(2k+M_n\bigl(4^k x+(4^k-1)/3\bigr)\right).
+\]
+At an even budget $B$, only $0\le2k\le B$ contributes. The $k=0$ term is exactly the known predecessor and the new work is to control the $k\ge1$ parents or decode their $F$-first prefixes without scanning $O(N)$ possible ray depths.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
