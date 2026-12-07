@@ -54,6 +54,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Integer spacing and factor complexity in cycles](blocks-and-cycles.md#factor-complexity-and-integer-spacing): forward-window precedents, two-sided spacing, and the scope of the sparse-edit comparison.
 
 - [Signed crest localization with a bounded incoming even count](coefficient-crossing.md#signed-localization-at-a-one-halving-crest): attribution to Research Station 230 and the exact one-halving crest comparison.
+- [Ternary precision for inverse trees](coefficient-crossing.md#inverse-tree-precision-at-a-fixed-even-budget): compare fixed-depth trees and ternary lifts with sharp precision for a fixed even budget.
 
 [Two-sided residue windows](blocks-and-cycles.md#exact-residue-windows-and-relative-shadowing) gives the source comparison for the integer congruences and the limits of independent real approximations.
 
