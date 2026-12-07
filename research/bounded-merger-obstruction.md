@@ -1971,3 +1971,33 @@ The exact replay uses the same finite first-meeting search, with staggered rise 
 ~~~
 
 The open question now is whether this second cut can be forced on a *single actual orbit* without the externally prescribed rise-length advantage $P-K$; the CRT families by themselves do not supply recurring advantageous pairs or rule out arbitrary-cost visitors.
+
+## Equal rises suffice by bounding the shadow at denominator clearance
+
+**Proved (Collatz dot 2).** For every $E\ge1$, $r\ge3$, and nonempty $w\in\{O,E\}^M$, choose
+\[
+ K\ge\max(6E+4,\,3E+M+1,\,2M+4),\qquad B=4E.
+\]
+For the positive shortcut map $T(x)=x/2$ on even $x$, $T(x)=(3x+1)/2$ on odd $x$, the positive CRT cylinder prescribing $(O^KE)^r w$ and $n\equiv0\bmod3^B$ has no visit from any $0<m<n$ within incoming even cap $E$ at any of the indicated original sites. All these sites remain at or above $n$. As above, the last designated E need not be isolated: the specified word may start with more halvings. There is no required difference between the rise lengths.
+
+**Clearance lemma.** In shifted labels let $A=3/2$, $F(z)=2z-1$ and $G(z)=z/A$, with $G$ legal when $3\mid z$ in $\mathbb Z[1/2]$. Suppose a legal inverse word starting at a shadow $H=b/2^L$ of exact binary denominator $2^L$ ($L\ge1$, $0<b\le3^L$) uses at most $E$ letters $F$ and at least $L+3E$ letters $G$. Then the shadow hits zero at inverse clock $L$. Each inverse operation clears exactly one power of two while there is a denominator, so no earlier zero is possible. At clock $L$, if $f$ letters were F, the value is exactly
+\[
+ z_L=b/3^{L-f}-D_f,\qquad 0\le D_f\le2^f-1.
+\]
+For the latter bound the additive loss is doubled and increased by one on F and shrunk by $1/A$ on G, starting at zero. Both nonnegative terms in the difference are at most $3^f$. If the resulting integer is nonzero, it stays nonzero under legal inverses, with $|F(z)|\le3|z|$ and $|G(z)|=|z|/A$. At or before the indicated odd count, after at least $3E$ further G's, its absolute value is at most $3^E A^{-3E}<1$, impossible. Keeping the **actual** count $L-f$ before clearance avoids the previous exponentially large pre-clearance estimate.
+
+**Applying it to both cuts.** Write $X_-$ and $X$ for the shifted anchors of the penultimate and last long rises. The earlier protected-restart proof works up through the last crest $C=A^K X$, and the earlier upward-ray proof applies to both anchors: each has already completed at least one restart, hence exceeds $A^B(n+1)$ and agrees with $1/2$ modulo $3^B$. For both anchors there is also the stronger height reserve $X_-,X>2^{M+1}(n+1)$ because the growth at each restart is greater than $A^K/2>2^{M+1}$. Denote the penultimate crest by $C_-=A^K X_-$.
+
+For any prefix $u$ of $w$, use the shifted shadow of $v=Eu$, with length $L=a+e$ and $a$ odds. The first E gives exact denominator $2^L$. Since a formal forward step from a nonnegative label sends $z+1$ to at most $A(z+1)$, its numerator satisfies $0<b<3^L$. The physical label $Y$ is at least $A^{K+a}X/2^e$. Therefore any inverse path to a smaller start needs **more** than $K+a$ odd inverses: with at most that many, even ignoring the increasing F operations, the label would remain at least $X/2^e>n+1$. It matches the shadow through the first $K+a$ odd inverses, which is at least $L+3E$ since $K-e\ge3E$. The clearance lemma gives the first zero cut. If the cut has no odd surplus, it goes to a protected nonnegative scaled ray of $X$, as above.
+
+Otherwise let $k$ be the positive first-cut odd surplus; $1\le k\le M$. The physical cut $C/3^k$ is at least $A^{2K-k}X_-/2^{k+1}$. Its shadow is $3^{K-k}/2^{K+1}$ with exact denominator and $2K-k$ matching trits. The height reserve now requires more than $2K-k$ odd inverses to reach a smaller source. But $2K-k\ge K+1+3E$, so the same lemma forces the second zero cut, after $K+1$ more inverse steps. As before its pure numerator forces an upward exponent $d'\ge0$ at the older crest; the combined even cost is $e+1+d'$, so this ray of $X_-$ is protected. This proves the equal-rise assertion for every suffix prefix.
+
+The finite arithmetic replay independently checks the capped first visitors at original clocks through 70, 118, and 178 and includes the explicit second-halving downward entrance. All six earlier replay rows remain byte-identical.
+~~~sh
+{
+  python3 scripts/merger_crt_prescribed_suffix.py 3 3 E equal
+  python3 scripts/merger_crt_prescribed_suffix.py 5 3 EEEEEEEEEEEEO equal
+  python3 scripts/merger_crt_prescribed_suffix.py 8 3 EEEEEEOEEEEEEEEEOOO equal
+} | cmp - results/merger-crt-equal-suffix.jsonl
+~~~
+For example $r=3,M=3E,K=6E+4$ gives $21E+15$ original clocks and a CRT representative with $\log_2 n<29E+16$. It is still a finite obstruction with varying $n$, not a claim of recurring prescribed patterns on a single orbit. With only two rises the older anchor is the original start and loses its extra height. The next exact question is whether the pure-numerator decoder even permits the necessary upward cut at that anchor within the budget.

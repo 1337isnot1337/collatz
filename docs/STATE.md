@@ -156,6 +156,8 @@ An [arbitrary finite-suffix construction](../research/bounded-merger-obstruction
 
 A [second cut](../research/bounded-merger-obstruction.md#a-second-cut-removes-the-terminal-odd-cushion) removes that odd lead-in when the preceding rise is sufficiently longer: downward cuts then reduce to upward rays of the previous anchor.
 
+[Equal rises suffice](../research/bounded-merger-obstruction.md#equal-rises-suffice-by-bounding-the-shadow-at-denominator-clearance) once the signed value is bounded at the exact instant its denominator clears. Three equal rises can protect an arbitrary specified finite suffix under the even cap.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
