@@ -162,6 +162,8 @@ Nearby fall exponents reaching a large odd clock must share many openings. Well-
 
 A positive real bound now shows that two shared openings force the exponents within $E-2$, with a sharp example. Outside this distance, two high-capacity shadows must be separated on the order of their odd clock divided by $(E+1)\log K$, once that exceeds the low-clock terms. [Quantitative isolation](research/descent-or-merger.md#two-shared-openings-force-exponents-within-the-even-budget)
 
+In the reflected falling shadow, every new record in the odd count comes from a packet legal from zero. Its internal odd count and look-back are bounded by its even cost, so the record search has only exponentially many packet sequences in that budget. This does not bound the largest gain at a fixed fall exponent. [Record-packet proof](research/descent-or-merger.md#record-odd-grades-use-only-packets-legal-from-zero)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
