@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [expanding motif comparison](mergers-and-sieves.md#expanding-motifs-and-shifted-fixed-points) distinguishes a finite-switch signed estimate from local door composition and exact repetition.
+
 The [effective binary-clock comparison](exceptional-paths.md#effective-binary-clocks-and-the-next-odd-run) distinguishes forward displaced odds from inverse copied clocks and mergers of different starts.
 
 The [displaced-odd comparison](exceptional-paths.md#least-starts-with-displaced-odd-positions) separates terminal binary divisibility in a forward tail from clock estimates for inverse carry-back.

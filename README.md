@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Expanding motifs](research/descent-or-merger.md#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word): long pure-even runs do not evade the signed bound when the number of runs is bounded.
+
 [Effective displaced clocks](research/first-descent.md#effective-bounds-on-the-first-displaced-odd-positions) constrain dispersed suffixes with small cofactors; [successive odd runs](research/first-descent.md#the-next-odd-run-strengthens-the-terminal-binary-condition) give a stronger height floor for a sparse bridge followed by a long odd run.
 
 [Displaced odd steps](research/first-descent.md#displaced-odds-and-the-least-start-floor-above-offset-one): moving a bounded number of odds preserves the full least-start height rate, even for some offsets bounded away from one.
