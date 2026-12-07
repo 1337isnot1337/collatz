@@ -504,3 +504,5 @@ The [fractional landing count](research/descent-or-merger.md#a-power-saving-coun
 The [integer power-seed toll](research/descent-or-merger.md#integer-power-seeds-must-pay-an-unbounded-extra-even-cost) gives a lower bound on absorbing-clock rank and a sparse count near its earliest possible values.
 
 The [power-seed synchronization obstruction](research/descent-or-merger.md#bounded-depth-synchronization-cannot-propagate-to-infinitely-many-power-seeds) bounds connected components of the signed seed merger graph at fixed depth.
+
+In the signed auxiliary map, an explicit construction produces power seeds that first merge after an arbitrarily long wait, but does not certify their common tail. [Growing-clock merger](research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)

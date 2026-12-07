@@ -2027,6 +2027,35 @@ Short synchronized families do exist. For every $k\equiv211\bmod512$ with $k\ge2
 **Scope.** Transport from a known zero-hitting seed or a known cycle by chaining a fixed finite depth of such mergers can cover only finitely many seed exponents, even when some relations themselves hold on infinite progressions of pairs. To prove an infinite zero-hit or cycle family by transport, the clock depth must be unbounded, or one needs an additional argument certifying infinitely many different bounded-depth components. The latter is still open; this is a limitation of the transport strategy, not a result about the positive Collatz conjecture itself.
 
 
+## Two signed power seeds can first merge at arbitrarily late clocks
+
+Let $D$ act on nonnegative integers by $O(X)=3X/2$ for even $X$ and $E(X)=(X-1)/2$ for odd $X$. This is the reflected shift of the ordinary shortcut $T$ on nonpositive inputs via $X=-n-1$ for $n\le-1$. Here $O$ refers to the odd shortcut departure before reflection, not the parity of $X$.
+
+**Proposition.** For every integer $r\ge 0$, there is an explicit residue class of exponents $k$ containing infinitely many $k>41+r$ such that $3^k$ and $3^{k+4}$ first meet at clock $H=41+r$ in both orbits. More precisely, they coincide there and there is no coincidence at clocks $0\le i,j\le H$ with $(i,j)\ne(H,H)$.
+
+The two finite reference orbits from $a=337$ and $b=27297=81a$ hit zero with 13 $E$'s in 21 steps and 20 $E$'s in 29 steps respectively. The words, written in chronological order through the first zero, are
+$
+\begin{array}{c|c|c|c}
+X_0 &\text{word}&\#E&\text{terminal}\\ \hline
+337&\mathtt{EOOOEEEOEOOEOEEEOEEEE}&13&0\\
+27297&\mathtt{EOOOOEOEEOEEEOOEEEOEEEEEEEEEE}&20&0
+\end{array}
+$
+These are exact integer identities under the stated map. Append eight $O$'s at zero for the first reference to bring both clocks to 29. If $\delta=3^k-a$ is a positive multiple of $2^{29}$, the two power seeds follow these padded words. Indeed, a difference divisible by $2^s$, $s\ge1$, guarantees the same parity and after one step leaves a difference divisible by $2^{s-1}$, with multiplier $1/2$ or $3/2$. Their clock-29 labels are thus $3^{16}\delta/2^{29}$ and $3^{13}\delta/2^{29}$. If $v_2(\delta)=29+r$, both take another $r$ consecutive $O$'s. At clock $29+r$ the pair, smaller label first, is $(x,27x)$, where $x=3^{13+r}\delta/2^{29+r}$ is odd.
+
+Choose the power exponent by
+$
+3^k\equiv337+2^{29+r}\bigl(649\cdot 3^{-(13+r)}\bigr)\pmod{2^{41+r}},
+$
+where the parenthesized odd residue is evaluated modulo $2^{12}$. The right side is $1\bmod8$, so this is a unique class of $k\bmod 2^{39+r}$. To see this, for $s\ge3$ the powers of 3 have order $2^{s-2}$ modulo $2^s$, by $v_2(3^{2^m}-1)=m+2$ for $m\ge1$ (square successively from $3^2-1=8$). Their inclusion in the $1,3\bmod8$ units and the equal sizes give surjectivity onto those residues. Take any $k>41+r$ in the class. The congruence gives the exact valuation and $x\equiv649\bmod4096$.
+
+At $(649,27\cdot649)$ the twelve letters on the two sides are $\mathtt{EOOEOOEEOOEE}$ and $\mathtt{EEOOEEEEEEEO}$. For a word $w$ of length $j$, write its integer numerator as $3^{q(w)}z-B(w)$, where $q$ counts $O$, $B(\varnothing)=0$, and at index $j$ the updates are $B\mapsto3B$ for $O$ and $B\mapsto B+2^j$ for $E$. The two words have $q=6,3$ and both have $B=6177$. The difference divisibility argument gives the same words for $(x,27x)$, hence both finish at $(729x-6177)/4096$.
+
+To check first meeting, for any coincidence of the two power seeds with $i,j\le H$, multiply the affine formula by $2^H$. The difference of the two scaled offsets has magnitude less than $3^H$, since $0\le B(w)\le3^{|w|}-2^{|w|}$ by the update rule. But it is divisible by $3^k>3^H$. Thus it vanishes and the leading terms agree separately, forcing $i=j$ by comparing powers of 2. A common-clock meeting by $29+r$ would persist there, contradicting $x\ne27x$. For a common-clock meeting at relative clock $u<12$ after $29+r$, separate the leading terms and offsets on the *full* words using the same argument. With the prefix labels $x=3^{13+r}(3^k-a)/2^{29+r}$ and $27x$, equal full leading terms force the two local coefficients on $x$ to agree, so the two local offsets would also agree. This would give a coincidence for the residue representative $(649,17523)$, whose clock $0,\ldots,11$ differences (second minus first) are $16874,8437,3894,5841,9491,4381,1644,822,411,1,-306,-153$. None is zero.
+
+**Scope and remaining gap.** At a simultaneous meeting here the first path has four fewer $E$'s than the second, because their leading powers must agree. If the common tail ever hits zero then both seeds have the same $J=e_0-k$, using their respective exponents. The two reference orbits do not certify that the common tail hits zero: it starts at an unbounded positive label instead of zero. Also, the construction only pairs $k\equiv4\bmod8$ with $k+4\equiv0\bmod8$, as reduction modulo 32 shows. Its own edges therefore form disjoint pairs, even with unbounded clocks. To transport a zero hit to infinitely many exponents, one still needs additional joining mechanisms forming an infinite connected component containing a certified zero-hit seed, or an independent argument certifying infinitely many of the common tails. This is a signed auxiliary result, not a proof of positive Collatz descent.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
