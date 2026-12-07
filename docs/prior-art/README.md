@@ -202,6 +202,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Local means and the adjacent nonfusion tail](inverse-orbits-and-sufficient-sets.md#local-means-and-the-adjacent-nonfusion-tail) describes local stability and the precise averaging obstruction.
 
+[Quantitative logarithmic rotation on shells](inverse-orbits-and-sufficient-sets.md#quantitative-logarithmic-rotation-on-shells) separates the Diophantine estimate from the missing small-scale basin mixing.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

@@ -298,3 +298,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### Local means and the adjacent nonfusion tail
 
 [Leen’s adjacent-pair theorem](https://doi.org/10.5281/zenodo.23268751) is an equal-clock balanced-merger estimate, not a bound on local basin densities. [Research Station 212](https://rstation.ai/problems/collatz/papers/212/v1) supplies related dyadic rigidity, and [Armstrong’s pinned R81 repository](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) illustrates finite affine parity histories. The local-mean result here passes from the pair bound to dyadic $L^1$ stability and then a discrete maximal estimate; no repository census or additional equidistribution theorem is used. [Proof](../../research/left-to-solve-hypotheses.md#sub-stretched-exponential-windows-retain-the-unsmoothed-basin-colors).
+
+### Quantitative logarithmic rotation on shells
+
+[Lagarias–Soundararajan, equation (5.11)](https://arxiv.org/pdf/math/0509175) quote Rhin’s linear-form bound, used here only to control gaps between convergent denominators. Their Benford theorem concerns typical finite orbits, not the basin-label shell discrepancy. [Leen’s adjacent balanced merger estimate](https://doi.org/10.5281/zenodo.23268751) supplies the other quantitative input; the shell deduction and stripe countermodel do not use repository parity counts. [Proof](../../research/left-to-solve-hypotheses.md#the-odd-rule-yields-quantitative-logarithmic-rotation-not-short-scale-mixing).
