@@ -148,6 +148,8 @@ Grouping the excluded lengths into phase intervals protects $K^{1-o(1)}$ final h
 
 The falling shadow has exactly two types of entry into the negative branch; its positive part permits only logarithmically many odd inverses. The remaining linear-window sum reduces to reflected tails from two explicit dyadic root families. [Sign cut and exact frontier](research/descent-or-merger.md#the-exact-entry-from-a-falling-shadow-into-the-negative-branch)
 
+For a prescribed packet between two reflected odd runs, a long continuation forces a unique length of the preceding run, even with intermediate short runs. Exact dyadic examples rule out always exhausting the preceding run for that packet. [Packet lemma and counterexamples](research/descent-or-merger.md#a-long-reflected-run-fixes-where-the-preceding-run-stopped)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
