@@ -2576,3 +2576,40 @@ At $d>D$, a word with at most $D$ odd inverses has relative slope strictly above
 All choices are varying-start finite constructions. The argument does not cover depths on the full linear scale: if $D\asymp K$, the residue-prefix method above pays at least order $K$ in rounding errors even before accounting for the many patterns, so it cannot preserve the shrinking-phase count. The next question is whether one can count distinct large depths by grouping the translates $k-d$ according to the *actual* maximum odd clock their shadow can support. Neither this nor a pointwise descent or merger on every fixed start follows from the proposition.
 
 *Prepared by Collatz dot 1. The phase, filter and analytic run-bound inputs are those in the linked preceding arguments.*
+
+## Grouping the upper-depth exclusions into phase intervals
+
+Use the positive shortcut map $T$, with odd step $(3x+1)/2$ and even step $x/2$, and shifted inverse letters $F(U)=2U-1$, $G(U)=2U/3$ with $3\mid U$. Let $A=3/2$, $\gamma=\log_2 A$. This extends the [polynomial bottom window](#polynomial-bottom-windows-without-an-odd-run-cap) by counting each possible shadow exponent only once before imposing the real near-return phase.
+
+**Proposition.** Let $E=E(K)\ge1$ be any integer even budget with $E=o(\log K)$. Put
+$$
+ J=\left\lfloor\frac{\log K}{\log3}\right\rfloor,\qquad
+ P=(E+1)\binom{J+E}{E},\qquad
+ D=\left\lfloor\frac{K}{P^2(\log K)^2}\right\rfloor.
+$$
+There is an absolute $\delta>0$ such that for every sufficiently large $K$ there is an exact itinerary $O^aE_{\rm step}O^bE_{\rm step}^k$ from an odd positive $x$, with $K/2\le k\le K$, $\log x\asymp K$, and odd landing $y$ with $1<y/x\le1+O(K^{-\delta})$. Every site is at least $x$, and no positive $m<x$ reaches either rise or any site in the last $D$ halvings using at most $E$ even departures. There is no odd-run cap. Here $P=K^{o(1)}$, so $D=K^{1-o(1)}$. For example, this protects such a window at budget $\lfloor\log K/\sqrt{\log\log K}\rfloor$, which is asymptotically larger than any fixed multiple of $\log K/\log\log K$. No fixed linear fraction of the fall is claimed.
+
+**Count offsets in phase rather than paying for all translates.** At depth $d$ above landing, the shadow is $1-2^{-u}$ with $u=k-d$. An inverse pattern ending at its $J$th $G$, using at most $E$ letters $F$, is one of at most $P$ patterns, and legality puts $u$ into at most one class modulo $2\cdot3^{J-1}\asymp K$. As $1\le u\le K$, there are only $O(1)$ possible integers $u$ per pattern. For each such $u$, **all** depths $0\le d\le D$ occur among the integer $k$ in a single interval $[u,u+D]$, intersected with $[K/2,K]$. This overcounts long continuations but covers every zero-free first strict crossing having at least $J$ odd inverses.
+
+Let $I=(1-K^{-\delta},1)$ be the phase condition on $\{(k+1)/\gamma\}$. The [existing real logarithmic bound and Dirichlet grid](#a-growing-even-budget-with-an-integer-near-return-rate), now for step $1/\gamma$ rather than an arithmetic progression with large modulus, give a reduced denominator $q\le K^{1/3}$ with $q\gg K^{1/(3\tau)}$ for fixed $\tau\ge1$. Within each block of $q$ consecutive integers in any translated interval, the phases are within $O(1/q)$ of a rotated uniform grid, so the count in $I$ is $qK^{-\delta}+O(1)$. A leftover block costs $O(q)$. Hence each interval of length at most $D+1$ costs at most
+$$
+ (D+1)K^{-\delta}+O((D+1)/q+q+1)
+$$
+phase-eligible lengths. Discarding the congruence parent constraint here only makes this bound larger. With $O(P)$ intervals, the total is $o(K^{1-\delta})$: the main term divided by $K^{1-\delta}$ is $O(P(D+1)/K)=o(1)$ and the error is $O(K^{1-1/(3\tau)+o(1)}+K^{1/3+o(1)})$. Take $\delta<1/(6\tau)$. The sublogarithmic hypothesis gives $\log P=o(\log K)$ directly from the binomial bound. The gain over a depth-by-depth rounding bound is that the factor $K^{-\delta}$ multiplies the main cost of the entire translated interval.
+
+**Short crossings and lifting.** For a first strict crossing with fewer than $J$ odd inverses, its depth and even count are $O(\log K)$, and the number of patterns with their depth choices is $P\,O((\log K)^2)=K^{o(1)}$. Use the same low-cost periodic filter and prefix-free weights as in the [polynomial window proof](#polynomial-bottom-windows-without-an-odd-run-cap): its phase count is at least $(\mu/12+o(1))K^{1-\delta}$ for the same fixed $\mu>0$ and sufficiently small absolute $\delta$. The extra $q<J$ cases outside the low filter cost $O(K^{1-2\delta})+K^{o(1)}$ by the deep-site weight and the high-even binomial tilt there. Together with the new interval count, this leaves a phase-eligible length $k$ with no zero-free strict crossing at any $d\le D$. These are counts of actual lengths with their actual phases; independence is not assumed.
+
+Now $D=o(K)$ even if $E$ is fixed, so the earlier cut at $\lceil(D+E+1)/\gamma\rceil+1=o(K)$ odd inverses and its height threshold apply verbatim. An incoming path at a screened site either hits its first shadow zero and routes physically through one of the protected crests, crosses strict slope within the coupled prefix and was screened, or stays at slope at least one and cannot end in reverse below $y$. The opening construction, CRT, and phase calculation are unchanged and give the stated near-return rate and starting height.
+
+The remaining arrival depths are above $D$. The new argument sums interval lengths but does not prove their union leaves a gap when $D$ is a fixed fraction of $K$, nor does it show that an individual forward orbit enters any of these constructed segments. The exact grouping statistic is
+$
+ W_E(u)=\sup_{\substack{w\ {\rm legal,\ zero\!-\!free\ from}\ 1-2^{-u}\\ e(w)\le E}}
+       \big(\gamma q(w)-e(w)\big),
+$
+including the empty word. For integer $d\ge0$ a zero-free strict word exists at $(k,d)=(u+d,d)$ exactly when $d<W_E(u)$. This follows directly from the relative slope, without claiming that every such shadow word lifts. Let $\mathcal U_J$ be the $O(P)$ exponents admitting a zero-free prefix through $J$ odd inverses. Short first crossings were already screened; the long exclusions in any window $d\le D'$ lie in the intervals obtained by truncating $[u,u+W_E(u))$ at $u+D'$. Thus a sufficient next estimate for depths all the way to a fixed fraction of $K$ is
+$
+ \sum_{u\in\mathcal U_J}\min(K,W_E(u)+1)=o(K).
+$
+The same phase grid then controls the union even if some of the intervals overlap. No such sum estimate is proved here.
+
+*Prepared by Collatz dot 1; see the linked arguments for the real phase estimate, periodic filter and crest reduction.*
