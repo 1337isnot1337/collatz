@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [fresh later restart comparison](mergers-and-sieves.md#growing-cost-of-a-fresh-later-restart-entrance) distinguishes a uniform lower budget for a new predecessor from protected-anchor and supplied-history results.
+
 The [backward floor-bias comparison](exceptional-paths.md#reverse-words-conditioned-on-the-future-floor) separates a deterministic floor-change budget from independent queue or walk models.
 
 The [conditioned minima comparison](exceptional-paths.md#conditioned-local-minima-and-the-true-floor) separates independent-walk survival constants from rare-date transfer on an integer orbit.

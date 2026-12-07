@@ -3007,6 +3007,85 @@ for E,L,D,phases,tail in (
 The exact integer recurrence gives both discrepancy lists empty in each case. Finally $X-E>n+1$ for large enough tuned canonical lifts; the normalized affine-loss bound promotes the blocked relative slopes to actual no-arrival statements. On the successful branch $F^2G^\ell$ reaches exactly $3X$, so the extra terminal odd inverse and the smaller seed formula are unchanged for all $\ell$. The original sites remain above $n$ since $A^\ell/2>1$ for $\ell\ge2$. No part of the finite verification or the depth reduction forces such a ternary phase to occur at an arbitrary fixed positive orbit. The next gap is whether the remaining ternary phases can be handled by a later meeting site without presupposing the occurrence of one of these selected phases.
 
 
+
+## A later restart opening costs a growing number of incoming halvings
+
+**Collatz dot 2, 2026-12-07.** Let $T$ be the positive shortcut map, halving even inputs and taking $(3x+1)/2$ at odd inputs. From a positive bottom $x\ge n>1$, suppose the actual itinerary starts $O^\ell E O^r$, with $\ell\ge1$ and $r\ge2$. A *fresh* visitor at the last site uses the even predecessor instead of the last original odd predecessor. Set $X=x+1$, $A=3/2$, and $\gamma=\log_2 A$. We prove the necessary bound
+$$
+2^{e-1}A^{-\ell}\ge2
+$$
+on the number $e$ of incoming even departures of any fresh visitor from $1\le m<n$. If $e\le\ell-4$, the right-hand side strengthens to $17$. Both bounds are uniform in $r$, with no incoming odd cap. We then construct fresh visitors at $r=2$ in phases where the earlier seven-even method does not open, first with $e=\ell+5$ and then with $e=\ell-19$.
+
+**Physical obstruction, independent of the later odd depth.** In shifted coordinates the target is $A^{\ell+r}X/2+Z$ with $Z=A^r/2$. Run its reverse word on the shadow $Z$ with $F(z)=2z-1$ and $G(z)=2z/3$ when the ternary numerator is divisible by 3. The shadow agrees in legality through the first $\ell+r$ odd inverses, because the initial perturbation has valuation at least $\ell+r$. A fresh word starts in reverse with $F$. For a prefix of $h\le r+1$ reverse letters using $f\ge1$ even inverses, its affine leading term on $Z$ is $2^{f-1}A^{r-h+f}\ge3^{f-1}$, and its nonpositive offset has magnitude at most $2^f-1\le3^{f-1}$. Thus the shadow is nonnegative. Its odd dyadic numerator remains odd before the exact denominator clears at clock $r+1$, so it is then strictly positive before that clock.
+
+At clearance the shadow cannot be zero. Otherwise the reversed prefix, read forwards from zero in the two shifted formal branches, has length $r+1$ and reaches $A^r/2$. Its first letter must be $E$ to attain the exact denominator. At the next letter both choices give $3/4$. From that point the maximal possible value uses only $O$ and is strictly reduced by any $E$, since both maps are strictly increasing and $O(z)>E(z)$ at the maximal label $z\ge3/4$. Thus every word reaching $A^r/2$ ends in $O$ for $r\ge2$, contrary to the initial reverse $F$. At clearance the positive integer shadow $S_0$ is at most $3^{f-1}$, and it stays positive on all subsequent legal inverse steps. If a putative visitor stops before reaching $q=\ell+r$ odd inverses, its shadow is still nonnegative and the physical shifted label is at least $2^{e-1}A^{\ell+r-q}X>X$, impossible. Therefore it must reach that odd count.
+
+Write $e_*$ for the evens used at the first prefix with $q=\ell+r$. Since the clearance clock used $r+1-f$ odds, another $\ell+f-1\ge1$ odds have occurred on positive integers. The shadow at that cut is at most
+$$
+S\le 3^{f-1} 2^{e_*-f} A^{-(\ell+f-1)}
+    =2^{e_*-1}A^{-\ell}\le2^{e-1}A^{-\ell}.
+$$
+It cannot be 1: shifted 1 is ordinary zero and its only legal forward step is the fixed even branch, whereas the trajectory segment from $S$ to $S_0$ has at least one odd step. Hence $S\ge2$. If $S\le16$, every finite forward prefix from ordinary $S-1$ has odd-minus-even count at most four. The small exact check is: for each $m=1,\dots,15$, start count zero, update it by $+1$ on odd and $-1$ on even, and stop at the first 1; also include one extra odd step at 1 to cover the subsequent $1,2$ cycle. Across these inputs all stops occur by 13 steps and the maximum is four. But the segment from $S$ to $S_0$ has surplus at least $\ell+f-1-(e_*-f)\ge\ell+1-e$, which is at least five if $e\le\ell-4$. Thus $S\ge17$ in that case. This physical argument also excludes paths whose final relative slope is not strictly below one; it does not rely on an asymptotic height margin.
+
+**A constructive later arrival.** Prescribe $O^\ell E OO$ and write $X=2^\ell u$. At the second odd after the halving the shifted target is $9(3^\ell u+1)/8$. Apply reverse $F^4G$ to reach $2+4\cdot3^{\ell+1}u$, then $(FG)^{\ell+1}$ to reach $2+4^{\ell+2}u=2+2^{\ell+4}X$. Indeed $FG$ sends $2+v$ to $2+4v/3$ whenever $3\mid v$. Choose $t=\lfloor(\ell+4)\log_A2\rfloor+2$ and impose
+$$
+X\equiv-2^{-(\ell+3)}\pmod{3^t}.
+$$
+Then another $t$ reverse odds are legal and give the positive seed
+$$
+m+1=A^{-t}(2+2^{\ell+4}X).
+$$
+Its coefficient against $X$ is less than $1/A$, so $m<n$ for sufficiently large canonical lifts if $5/4<h_b<4/3$. The incoming even count is exactly $\ell+5$. It is fresh because its first reverse letter is $F$.
+
+For each fixed $s\ge2$ and odd second-fall length $b$, choose $v=19$ when $b\equiv1,3\bmod6$, or $v=7$ when $b\equiv5\bmod6$. Choose arbitrarily large $\ell$ in the unit progression
+$$
+2^{\ell+3}\equiv -(v+1)^{-1}\pmod{3^{12}}.
+$$
+These $\ell$ are odd because the right-hand side is 1 modulo 3. Take them large enough that $t\ge12$. The desired $x$ residue modulo $3^t$ then reduces to $v\bmod3^{12}$. Since $(2^{b+1}v-1)/3$ is a ternary unit, the [earlier fall tuning](#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) realizes this phase by a progression of $k$ with arbitrarily large choices having $5/4<h_b<4/3$. Select the finite binary itinerary by refinement in either canonical exponent class. The whole displayed original window stays above $n$.
+
+**The earlier seven-even entrances remain closed.** The finite reduction from the [arbitrary-rise opening proof](#the-same-first-restart-opening-follows-a-rise-of-arbitrary-length) applies to any $X$ unit. At $v=7,19$, the old-rise tests at depths 0 through 18 and the first post-halving odd test at $\ell=13$ have no relative slope below one with $E=7,L=12$. An exact replay using that section's python3 stdin function is:
+~~~python
+for v in (7,19):
+    old = [j for j in range(19)
+           if prefixes(3**j*(v+1),2**j,j,0,7,12)]
+    new = prefixes(3**14*(v+1)+3*2**13,2**15,14,1,7,12)
+    print(v,old,new)
+~~~
+Both lists are empty for both inputs. The small surplus computation above can be reproduced with python3 on stdin as well:
+~~~python
+bound, longest = 0, 0
+for m in range(1,16):
+    x, d, steps = m, 0, 0
+    while x != 1:
+        d += 1 if x%2 else -1
+        bound = max(bound,d)
+        x = (3*x+1)//2 if x%2 else x//2
+        steps += 1
+    bound, longest = max(bound,d+1), max(longest,steps)
+print(bound,longest)
+~~~
+The output is 4, 13. The earlier finite reduction copies this result to every $\ell\ge13$, and the physical normalized loss is at most seven there, while $X-n-1$ tends to infinity. Thus there is no smaller arrival within that budget through the first restart odd step. At the second restart odd step, no arrival with seven evens can be fresh once $\ell\ge13$ by the bound above; a nonfresh arrival would already reach the preceding site. Nonetheless the explicit $\ell+5$-even path does merge there. 
+**Save 24 evens by leaving the trivial shadow cycle early.** After the same initial $F^4G$, replace the $\ell+1$ copies of $FG$ by $\ell+1-p$ copies, followed by a legal reversed shortcut path from ordinary 1 to a fixed ordinary value $M$ whose forward path to 1 takes $p$ odd and $d$ even departures. Assume $\ell+1\ge p$. The block has exactly $\ell+1$ odds, so it couples entirely to the shifted shadow from 2; at its end that shadow is $M+1$ and the physical shifted label is
+$
+M+1+2^{\ell+4-(p-d)}X .
+$
+The block's inverse even count together with the initial four is $e=\ell+5-(p-d)$. Take $M=3711$, whose ordinary shortcut path to first 1 uses $(p,d)=(87,63)$, so $p-d=24$. The following is the exact replay (python3 on stdin), stopping at 1 or after 500 steps:
+~~~python
+x, p, d = 3711, 0, 0
+for _ in range(500):
+    if x == 1:
+        break
+    if x%2:
+        x = (3*x+1)//2
+        p += 1
+    else:
+        x //= 2
+        d += 1
+print(x,p,d)
+~~~
+It prints 1, 87, 63. The number $M+1=3712$ is a ternary unit. Choose $\ell\ge86$ sufficiently large in the progression $2^{\ell-20}\equiv-3712(v+1)^{-1}\bmod3^{12}$ for the same $v=7,19$. Choose $t=\lfloor(\ell-20)\log_A2\rfloor+2\ge12$ and tune $X\equiv-3712\,2^{-(\ell-20)}\bmod3^t$ by the same choice of $k$. Now append $t$ odd inverses to the last displayed physical label. Its inverse slope against $X$ is less than $1/A$, and the integer path is legal since the first $\ell+1$ odds read the shadow and the final $t$ odds read the imposed residue. This gives the claimed $\ell-19$ even count at the same later site, preserving the seven-even exclusions. The remaining quantitative gap is to improve the leading coefficient of this upper budget, rather than save only a constant, or find a witness on an arbitrary fixed unresolved orbit instead of selecting the phase.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
