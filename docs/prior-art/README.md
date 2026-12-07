@@ -136,6 +136,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Projected doubling blocks](inverse-orbits-and-sufficient-sets.md#pure-doubling-blocks-in-projected-paired-returns) distinguish exact same-grade compression from nesting across odd inverse steps.
 
+[One-odd projected extensions](inverse-orbits-and-sufficient-sets.md#a-cross-grade-projected-edge-with-one-odd-departure) separate contraction on delayed branches from a legal expanding edge; forward merger claims do not bound its fixed-root occupation.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

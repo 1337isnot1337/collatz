@@ -452,6 +452,30 @@ For the first test, $2^d\equiv1\bmod9$ follows since both right starts are $-1\b
 When $F(a)$ is nonperiodic, all projected right words with a given positive odd core lie on one such unambiguous doubling chain: the time to $F(a)$ is unique and if two same-core right starts differ by $2^d$, the larger hits the smaller by halving before its hit on $F(a)$. For a disagreement root with a periodic right anchor, the earlier distortion estimate allows only finitely many extra laps, so the compression can instead be applied on each fixed-lap class. This separates repetitions within a grade from nesting across different odd grades. It gives no summability of the earliest witnesses on successive grades and no bound on the corresponding expected occupation under the canonical inverse law. The next gap is between consecutive qualifying blocks that contain a new odd inverse step. No computation or formal build was used.
 
 
+### One odd step on the right inverse projection
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T:\mathbb N_{>0}\to\mathbb N_{>0}$ halve even inputs and send an odd $n$ to $(3n+1)/2$. Write $F(x)=9x-1$. Fix any positive anchor $a$ and any synchronized witness $(x,h,p)$: the left and right starts $x,F(x)$ reach $a,F(a)$ at clock $h$ with $p$ odd departures each. A right inverse extension containing exactly one odd departure increases the grade to $p+1$. The question is whether such extensions pay a uniformly contracting amount before pursuing longer jumps.
+
+**Exact test.** Write the new right forward prefix as $j$ even steps, one odd, then $k$ even steps, with $j,k\ge0$ and $d=j+k+1$. For $y=F(x)$ its source must be $y'=(2^d y-2^j)/3$. This is a legal positive prefix with $y'\equiv-1\bmod9$ exactly when
+$$2^j(2^{k+1}y-1)\equiv-3\pmod {27}.$$
+Indeed the congruence makes $(2^{k+1}y-1)/3$ a positive odd integer, which is the source after $j$ halvings; its odd step gives $2^k y$. The new left source is
+$$x'=(2^d y+3-2^j)/27.$$
+For the left $d$-step prefix, use the shortcut map over rationals with odd denominator, with parity determined by the numerator. Put $\xi=(3-2^j)/27$ and let $r$ be its odd count through clock $d$. Since $x'-\xi=2^dy/27$, their first $d$ parity bits agree: at step $i<d$ the difference still has binary valuation at least $d-i$, by induction. Consequently the necessary and sufficient test for $(x',h+d,p+1)$ is that $T^d(\xi)+3^r y/27$ reaches $a$ after another $h$ steps with $p+1-r$ odd departures; a negative odd budget is impossible. This test does not assume a first return or opposite basin labels.
+
+**A strict bound except at one edge.** For all $y$ the sum of coefficient ratios $3\cdot2^{-d}$ over *all* congruence-legal pairs $(j,k)\ne(0,0)$ is less than $2/5$, so the same holds for actual delayed witnesses. To evaluate the sum exactly, reduction modulo 3 first forces $k$ even; reduction modulo 9 excludes $k\equiv2\bmod6$ because the expression then has ternary valuation at least two. For each remaining $k$ the unit $(2^{k+1}y-1)/3\bmod9$ fixes $j\bmod6$ uniquely via the order of 2 modulo 9. The resulting minimal pairs $(j,k)$ for $0\le k<18$, in increasing $k$, are
+$$\begin{array}{c|rrrrrr}
+y\bmod27&\multicolumn{6}{c}{(j,k)}\\ \hline
+8 &(4,0)&(1,4)&(0,6)&(5,10)&(2,12)&(3,16)\\
+17&(2,0)&(3,4)&(4,6)&(1,10)&(0,12)&(5,16)\\
+26&(0,0)&(5,4)&(2,6)&(3,10)&(4,12)&(1,16)
+\end{array}$$
+Each row expands by adding multiples of six to $j$ and multiples of eighteen to $k$ independently. Divide its sum of $3\cdot2^{-j-k-1}$ by $(1-2^{-6})(1-2^{-18})$ and subtract $3/2$ in the last row to remove only $(0,0)$. For an integer comparison, the row numerators over the common denominator $(2^6-1)(2^{18}-1)=16515009$ are respectively $2754864$, $6531084$, and $1088829/2$ after subtraction. All three ratios are less than $2/5$. This bound is deliberately enlarged by allowing some paths that go through a multiple of three.
+
+The omitted edge is real: $3\mid x$ is its integrality condition and $x'=2x/3$. For $a=5$, the witness $(45,8,3)$ has parity words $10010100$ and $00100011$, and the witness $(30,9,4)$ has $011110000$ and $100100011$. Direct evaluation gives endpoints $(5,44)$ for both, and the right start $269$ maps to $404$ in one odd step. Their ratio is $3/2$, refuting unconditional one-grade coefficient contraction for all synchronized witnesses. The shorter witness visits the section earlier, and this example does not assert opposite basin labels. Repeating the omitted edge $m$ times requires $3^m\mid x$, and replaces $x$ by $(2/3)^m x$; this follows by iterating the exact formula. A delayed edge can reset the valuation: fixing any legal $(j,k)$ and varying $x$ in its admissible residue class modulo 3 changes $x'$ by $2^d$ per increment of 3, so legal positive left sources after that edge have arbitrarily high ternary valuation. This last statement concerns the congruence alone, not the witness test.
+
+Thus delayed one-grade jumps alone contract, but chains can interleave them with amplified runs of immediate odd steps. The next step is to use the left landing test to control the valuation at a true delayed witness, rather than trying to bound it from the right projection congruence. Jumps that skip grades and the fixed-anchor occupation bound remain open. The example is an exact parity-word check, not a bound inferred from orbit sampling; no formal build or test suite was used.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

@@ -200,6 +200,8 @@ The full paired inverse mass over all generations has ternary fractional moments
 
 The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
 
+For right extensions with one new odd departure, the delayed candidates have total relative coefficient below $2/5$. The immediate edge can contribute $3/2$ on its own, so the left landing test must control runs of that edge. [Cross-grade calculation](research/left-to-solve-hypotheses.md#one-odd-step-on-the-right-inverse-projection)
+
 On a projected inverse doubling block, later right witnesses are spaced by six or more steps, with an exact odd-budget test on the left arm. Keeping only the first per grade loses at most a factor $64/63$ in right-projected coefficient mass. [Compression and cross-grade gap](research/left-to-solve-hypotheses.md#compressing-projected-overlaps-along-a-doubling-block)
 
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
