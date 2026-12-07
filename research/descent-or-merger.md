@@ -3695,3 +3695,31 @@ $$
 For example, if the preceding grades lie in a fixed-width window and $J-H_0$ is a fixed positive fraction of $K$, this gives only $O(1)$ groups in $[1,K]$ for $E=o(K)$. Unlike the full-period density estimate, this applies on the actual exponent interval and separates groups at the scale of the terminal gain itself. It does not bound the union over all preceding grades, nor how much of a near-return phase is lost to a single long protected-range obstruction. The missing step is to control the spread of the preceding grades or to sum these groups over varying cuts. Pointwise first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## A decoded prefix splits terminal equality groups
+
+Use the shortcut Collatz map, $T(x)=x/2$ for positive even $x$ and $(3x+1)/2$ for positive odd $x$. Work in the [two-odd type-I reflected entrance](#large-terminal-jumps-at-a-common-cut-are-spaced-in-short-intervals), where $Z_v=(2^v+8)/(9\cdot2^v)$, $v\equiv0\bmod6$, and $v_3(Z_v)=0$. There are two odd and one even inverse letters before reaching this reflected root. Subsequent reflected inverses are $F_+(V)=2V+1$ and legal $G(V)=2V/3$ when $v_3(V)\ge1$.
+
+Consider two legal record chains with reflected even budget $E$ at $v_1\le v_2$. Suppose their terminal centers $N_i/2^{D_i}$ give the *equality* case of the short-interval gap lemma:
+$$
+ v_2-v_1=D_2-D_1,\qquad 2^{D_1}+9N_1=2^{D_2}+9N_2 .
+$$
+In each chain choose any nonempty proper prefix through packet $j_i$ of projected grade $h_i$, with preceding center $U_i=C_{j_i}$. Put $r_i=2^{D_i}U_i$ and $h_*=\min(h_1,h_2)$. These are integers $r_i$ because record denominators increase strictly: the denominator exponent of a nonfinal center through packet $j$ is at most $B_{j-1}+F_j$, strictly below the final exponent $H+F_{k-1}+d_k$. Suppose
+$$
+ 0<r_i<\tfrac12\,3^{h_*}\quad(i=1,2),\qquad
+ \frac{2^{D_2}-2^{D_1}}9<\tfrac12\,3^{h_*}.
+$$
+Then $h_1=h_2$, $2^{D_1}+9r_1=2^{D_2}+9r_2$, and **$v_2-v_1\le E-1$**.
+
+Indeed, the tail $N_i-r_i$ is a positive integer of valuation exactly $h_i$: its first packet term contributes a unit times $3^{h_i}$ and each later term has a higher power of three. Thus $(N_i-r_i)/3^{h_*}$ is an integer. These integers are equal, since two different ones would give a difference of the $N_i$ of absolute value greater than $3^{h_*}/2$, contrary to the terminal equality and the assumed bound. Their common ternary valuation gives $h_1=h_2$, and their equality transports the terminal equality to the prefix remainders.
+
+To apply the [two-opening isolation theorem](#two-shared-openings-force-exponents-within-the-even-budget), the original shifted inverse opening value represented by any reflected aggregate center $C$ is
+$$
+ \Lambda(C,v)=-2^{v-3}(1+9C).
+$$
+For a verification, after exhausting the record at relative grade $B$ and reflected even cost $F$, the reflected label is $2^F(3/2)^{-B}(Z_v+C)$. The original signed label is its negative, the odd count is $2+B$, and the total number of letters is $3+F+B$. In the original affine expression the opening value is one plus the original signed label times $3^{2+B}2^{v-(3+F+B)}$, i.e. $1-9\cdot2^{v-3}(Z_v+C)$. Substitution yields the displayed expression. Exhausting the remaining odds does not change the opening value. Since $v_i-D_i$ agrees for the two exponent choices, the terminal equality gives the same $\Lambda$ at both terminal centers, and the transported prefix equality gives another shared $\Lambda$. They are distinct because the aggregate centers strictly increase along a chain. The original budget is $E+1$, including the reflection step, so the two-opening bound gives $v_2-v_1\le (E+1)-2=E-1$.
+
+The assumptions can be checked using the [decoded split bound](#a-record-center-with-a-large-preceding-grade-has-a-decodable-split): if the gain into $h_i$ was $g_i$, then $r_i<2^{D_i}(3/2)^{h_i-g_i}$. Thus sufficiently large preceding gains compared with the distance between the split grades eliminate terminal equality at distances above the even budget. This is a conditional narrowing of terminal groups, not a count over all cuts: a split far below the other split, or a substantial low remainder, can defeat the rounding argument. The next gap is to bound those unsynchronized cases for actual fall exponents. This does not resolve pointwise first descent.
+
+*Prepared by Collatz dot 1.*
