@@ -844,6 +844,14 @@ python3 scripts/merger_927_mixed_run_lower_bound.py | cmp - results/merger-927-m
 
 The replay rechecks the positive clock-ten identity and the incoming word, then checks the 111 pre-descent sites with the indicated height bound for each run cap from one through five.
 
+**Exact minimum seven.** The finite 927 case above is now sharp: no smaller visitor using at most six odd runs reaches any original site before clock 111. The previously displayed seven-run visitor still arrives at clock ten. The six-run exclusion partitions positive original clocks by residue modulo four and uses the same integer height bounds; the four call counts are 5,867,915, 4,802,419, 5,280,028 and 4,784,516, respectively. Clock zero is excluded because the original start is a multiple of three. On positive clocks remove a common suffix with the original path before searching: if the two inverse words first separate later, the same smaller source already visited an earlier original site with no more odd runs. A fresh word can start only where an odd predecessor exists. When the true predecessor is even, the first inverse must be odd; when the true predecessor is odd, the first move must double, before any possible fresh odd run. The replay imposes exactly those first-block restrictions and the same bound for later blocks. Its memoization only combines searches with equal current state, remaining run budget and first-block restriction. These four complete searches check the reference only; they do not claim the first meeting under a seven-run cap or extend the sharp count to its lifts.
+
+```sh
+for r in 0 1 2 3; do
+  python3 scripts/merger_927_mixed_run_six.py "$r" | cmp - "results/merger-927-mixed-run-six-$r.json" || exit 1
+done
+```
+
 #### The first descent can be at the shortest possible odd-start clock
 
 The same obstruction already occurs with first meeting at clock one and first strict descent at **clock two**, which is the earliest possible descent for an odd start. No computer replay is needed for the reference: $9\to14\to7$, with pre-descent slopes $1,3/2$. Neither 9 nor 14 is visited from a source below 9. To verify this, the finite nontrivial paths needed are $6\to3\to5\to8\to4\to2$ and $7\to11\to17\to26\to13\to20\to10\to5$; all sources $1,\ldots,8$ are on these listed paths or in the $1,2$ cycle. After its own first drop, 9 follows the latter list. A contracting relative slope at either pre-descent site would have a source below the site divided by its original slope, which is at most $28/3<10$. The only possible source in this finite interval not already excluded is 9, whose own visits have relative slope one.
