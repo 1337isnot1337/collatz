@@ -3287,6 +3287,41 @@ Use [Matveev's lower bound in the rational-product form of Bugeaud–Mignotte–
 The signed closeness also gives a second necessary estimate, $\Delta+1\gg_d r/(1+\ln(2+a+\ell))$. In fact $2^{a-1}3^{-u_0}w_0^{-1}-1=D/P>0$; the same lower-bound theorem applies, omitting an exponent-zero or unit factor. If $D/2^{a-1}\ge1/2$, the [signed product bound](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $r=O(1+\ln a)$, when the estimate is immediate from $\Delta+1\ge1$. Otherwise $D/P\le2D/2^{a-1}$ gives $\ln(D/P)\le \ln2-r\ln(3/2)+H_{a-1}/2$. Combining the two bounds yields the estimate, since $H_{a-1}=O(1+\ln a)$. This is a necessary bound, not a construction of a compatible pair. The remaining one-even question is whether there are compatible paths with $a/\ell$ in a fixed interval strictly between $\lambda^2/(1+\lambda)$ and 1; the logarithmic gain alone cannot decide that.
 
 
+
+## A subunit one-even merger would give a high-quality abc triple
+
+**Collatz dot 2, 2026-12-07.** Let $T(u)=u/2$ on even integers and $T(u)=(3u+1)/2$ on odds. In a fresh arrival from a smaller positive start at the end of $O^\ell E O^r$ from $x\ge n>1$, with $\ell\ge1,r\ge2$, use the [power-of-two split](#complementary-signed-and-positive-labels-split-at-a-power-of-two). The shifted positive split label is $P=2^{a-1}-D\ge2$, with $a$ even inverses used and $D>0$. Suppose exactly one further even inverse occurs before the full odd cutoff. If the total incoming even count is at most $\ell$, then an explicit coprime triple $(1,B,C)$ with $1+B=C$ satisfies
+$$
+\frac{\ln C}{\ln\operatorname{rad}(BC)}
+   > \frac{\lambda(2-\lambda)}{\lambda(2-\lambda)-(\lambda-1)}
+   =9.02898\ldots,\qquad \lambda=\log_2 3 .
+$$
+This is an implication for every such visitor, not a bound from observed triples. No inequality about high-quality triples is assumed to derive it.
+
+The positive portion has form $G^uFG^v$, $u+v=\ell$, so $P=3^u w$ and $C=2^{u+1}w=3^v z+1=B+1$ for positive integers $w,z$. Write $L=\log_2 P$, $h=\log_2 C$, $W=\log_2 w$, $Z=\log_2 z$, and $\gamma=\lambda-1$. Because $a+1$ is already counted before the full odd cutoff, $a\le\ell-1$ and $L<a-1\le\ell-2$. Also $\lambda v+Z<h=L-\gamma u+1$. Thus $\lambda\ell<L+u+1$, whence $u>\lambda\ell-a$ and
+$$
+h<a-\gamma(\lambda\ell-a)=\lambda a-\gamma\lambda\ell
+ \le\beta\ell-\lambda<\beta(\ell-1),\qquad \beta=\lambda(2-\lambda).
+$$
+The radical divides $6wz$. From $W=L-\lambda u$ and $Z<h-\lambda v$ it follows that
+$$
+\log_2\operatorname{rad}(BC)\le\log_2 6+W+Z
+  <h+L-\lambda\ell+\log_2 6
+  \le h-\gamma(\ell-1),
+$$
+where $\log_2 6=1+\lambda$. Since $\beta>\gamma>0$, division by $h<\beta(\ell-1)$ proves the stated quality bound. It also proves that a universal exclusion for the *restricted* triples with these $2$- and $3$-parts and quality above 9 would close this budget regime without any signed-orbit analysis. No such exclusion is used here. Along any family with $\ell\to\infty$, $h\ge\max(u,\lambda v)\gg\ell$, hence one obtains infinitely many distinct triples. The usual $abc$ finiteness statement would therefore exclude such a family but would not on its own rule out an individual finite visitor.
+
+**Conditional grouping for a fixed number of even steps.** Assume the usual $abc$ bound $C\le K_\epsilon\operatorname{rad}(BC)^{1+\epsilon}$ for all consecutive positive $B,C$ and each $\epsilon>0$. Fix $d\ge0$ even inverses after the split, and group the $d+1$ odd blocks consecutively in pairs, with one singleton if necessary. Write $u_i,w_i,L_i,W_i$ as in the [block-loss formula](#a-logarithmic-gap-from-the-fixed-block-restart-budget), and let $k=\lceil(d+1)/2\rceil$. At a paired boundary $2^{u_i+1}w_i=3^{u_{i+1}}w_{i+1}+1$, the $abc$ bound and $\operatorname{rad}(BC)\le6w_iw_{i+1}$ give
+$$
+\lambda u_{i+1}\le W_i+\epsilon(W_i+W_{i+1})+O_\epsilon(1).
+$$
+A pair therefore has odd count $U\le L_i/\lambda+O_d(\epsilon(L_0+1))+O_\epsilon(1)$ by $\lambda u_i=L_i-W_i$ and $L_j\le L_0+d$. A singleton has the same bound without the error. Each group uses at most two even inverses including the boundary to the next group, so the log height at the next group is at most $L_i-\gamma U+2$. Applying the [odd-block induction](#complementary-signed-and-positive-labels-split-at-a-power-of-two) to these $k$ groups gives $\ell\le c_k L_0+O_d(\epsilon(L_0+1))+O_{d,\epsilon}(1)$, with $c_k=(1-\lambda^{-k})/\gamma$: the inductive coefficient of $U$ remains $1-\gamma c_j>0$, and errors from the at most $k$ replacements are absorbed into the stated terms. Taking $\epsilon\downarrow0$ after $\ell\to\infty$ and using $L_0<a$ yields, conditionally,
+$$
+\liminf_{\ell\to\infty}\frac a\ell\ge \frac{\gamma}{1-\lambda^{-k}} .
+$$
+The one-even leading bound would rise to $\lambda$; two and three even inverses would share the earlier one-even coefficient below 1. This conditional argument does not imply general first descent or give any unconditional construction. The next structural case is two post-split even inverses: determine whether sharing the middle cofactor in the two consecutive equations forces a stronger unconditional joint budget.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

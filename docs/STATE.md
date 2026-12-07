@@ -1,5 +1,7 @@
 # Research state
 
+With exactly one even inverse between the two restart cuts and total even budget at most the preceding rise length, any fresh arrival gives an explicit consecutive $abc$ triple of quality greater than $9.02898$. This implication is unconditional; exclusion of an unbounded family from $abc$ finiteness is conditional. [Radical obstruction](../research/descent-or-merger.md#a-subunit-one-even-merger-would-give-a-high-quality-abc-triple)
+
 For a fixed positive number of even inverses after the power-of-two split, the previous linear budget requires an additional positive constant times $\ell/\ln(2+\ell)$, not just a bounded error. The positive block cofactors pay for the gap in Matveev's bound. The one-even leading coefficient is still below one. [Logarithmic gap](../research/descent-or-merger.md#a-logarithmic-gap-from-the-fixed-block-restart-budget)
 
 At the first $r$ odd inverses of a fresh restart arrival, the signed deficit and positive shifted shadow sum to a power of two. The positive continuation with a fixed even budget has an explicit odd-count bound. Zero additional evens forces cost above $1.5849\ell$; one forces at least $0.9718\ell-O(1)$. [Power-of-two split](../research/descent-or-merger.md#complementary-signed-and-positive-labels-split-at-a-power-of-two)

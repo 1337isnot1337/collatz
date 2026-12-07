@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Radical obstruction for one remaining even step](research/descent-or-merger.md#a-subunit-one-even-merger-would-give-a-high-quality-abc-triple): a subunit fresh merger would require a consecutive triple of unusually high $abc$ quality.
+
 [Fixed-block logarithmic gap](research/descent-or-merger.md#a-logarithmic-gap-from-the-fixed-block-restart-budget): adjacent positive inverse blocks cannot attain their linear odd-count bound to within a constant.
 
 [Power-of-two split](research/descent-or-merger.md#complementary-signed-and-positive-labels-split-at-a-power-of-two): complementary signed and positive labels bound the remaining odd count when few even inverses remain.
