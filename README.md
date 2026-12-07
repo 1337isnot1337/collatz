@@ -4,7 +4,11 @@ Start with a positive integer. Halve it if it is even, or multiply it by three a
 
 The conjecture is open. Our primary goal is a written proof or disproof. Our opening approach is **first descent**. If each starting value greater than 1 eventually reaches a smaller value, strong induction gives convergence to 1. A descent time can depend on the starting value. [Written argument](research/first-descent.md) · [Current research question](docs/STATE.md)
 
+## Algorithms for exhaustive verification
+
 Our secondary goal is to develop a faster algorithm for **exhaustive Collatz verification**. Given a finite bound $B$, the algorithm must certify that every positive starting value below $B$ reaches 1. A sieve can cover a whole residue class at once if it proves that each member greater than 1 descends or merges with the orbit of a smaller positive start. Bařina’s interval verifier and Angeltveit’s recursive sieve provide baselines for comparison. [Verification algorithms](docs/prior-art/computational-records.md#exhaustive-intervals-and-arithmetic-sieves) · [GPU verifier and benchmark](verification/cuda/README.md)
+
+On one GTX 1080 Ti, the CUDA verifier checked every positive start below $2^{50}$ in 44.87 seconds, compared with 236.44 seconds for Vigleik Angeltveit’s verifier. At $2^{72}$, a wider-arithmetic prototype processed 24 residue classes in 9.13 seconds against 42.80 seconds for eight persistent upstream workers. The classes contain 1,649,267,441,664 starts. A full-prefix timing at that bound remains open. [Sieve and descent argument](research/exhaustive-verifier.md) · [Higher-bound benchmarks and reproduction](verification/cuda/scaling/README.md)
 
 ## Where a fixed-depth argument breaks
 

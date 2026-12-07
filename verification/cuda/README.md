@@ -11,6 +11,8 @@ The verifier checks every positive start below $2^N$ by strict descent or merger
 
 The three optimized runs took 44.63, 44.87 and 44.88 seconds, measured from process start to exit with `/usr/bin/time -f %e ./collatz-verify`. The median gives a **5.27× speedup** over the fresh upstream control and about **25.1 trillion starts covered per second**. Each run sent 393,369,434,107 starts to the final calculation and returned checksum `622DA198`. The other starts were covered by the sieve. [Machine-readable timings and audit](../../results/cuda-gtx1080ti.json)
 
+Experimental builds for selected classes at 60 and 72 bits have also been compared with the upstream verifier. [Higher-bound measurements and source changes](scaling/README.md)
+
 ## Build and run
 
 From the repository root on a Linux NVIDIA host with CUDA and the GMP C++ development headers and libraries, build for the GPU's compute capability. The GTX 1080 Ti uses `sm_61`, and CUDA 12.9 supports that target. On homelab, `nvcc` is in `/usr/local/cuda/bin`. The CUDA source and its CPU replay are distributed under GPLv3. [License](COPYING)
