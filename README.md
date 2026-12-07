@@ -374,4 +374,6 @@ The [reciprocal budget for equal offsets](research/descent-or-merger.md#equal-of
 
 [Mixed offsets 2 and 4](research/descent-or-merger.md#mixed-deficits-2-and-4-produce-new-smaller-visitors) give exact smaller visitors on additional lifts of the original depth-12 residual classes. Two explicit families merge with $n-4$ at the same clock, via the reflected negative-five cycle.
 
+The [negative-cycle phase identity](research/descent-or-merger.md#other-negative-cycle-phases-give-fixed-gap-visitors) gives more fixed-gap cylinders, including one that merges with $n-16$ at clock 40. It does not prove a pointwise supply of such cylinders.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

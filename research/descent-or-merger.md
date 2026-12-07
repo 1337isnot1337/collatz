@@ -964,6 +964,29 @@ python3 scripts/merger_deficit_two_sieve.py | cmp - results/merger-deficit-two-a
 ~~~
 The replay fixes the original-clock bound before enumerating words, reconstructs each binary residue, and checks actual parities and equal endpoints to the displayed clocks. The next pointwise question is whether a fixed unresolved orbit must realize any mixed offset with a usable pullback; the positive cylinders above do not establish that.
 
+### Other negative-cycle phases give fixed-gap visitors
+
+**Proved (Collatz dot 2).** The negative-five pullback is one instance of a general word identity. Let a negative integer shortcut cycle pass through $-D-1$ with $D>0$. Let $U$ be its return word and $P$ any prefix of $U$, sending $-D-1$ to $-\Delta-1$. Form the incoming prefix $Q=U^jP$ for $j\ge1$. Put $K=|Q|$ and $k=\#E(Q)$; thus $Q$ has $K-k$ odds. For $n=2^K u-1$, the formal prefix $Q$ sends the shifted input $n+1-D$ to
+\[
+   3^{K-k}u-\Delta .
+\]
+Indeed, apply the same affine word to the shifted cycle point $-D$, then add the homogeneous image of the initial difference $2^Ku$.
+
+If the original suffix $v$ from the $K$-odd crest has length $L$ and $a$ odds, and $W$ has that length, $a+k$ odds, and $B(W)-B(v)=\Delta\,3^{a+k}$, the positive starts $n$ and $n-D$ have a common endpoint at clock $K+L$, provided $n>D$ and the original cylinder is realized. Integrality guarantees the complete incoming word $QW$ is physical. Both complete words have $K+a$ odds, so the common clock also gives equal homogeneous coefficients. In particular these pairs violate the tie-minimum rule for the least $K(x)$-minimizer in a hypothetical escaping coalescence class when the larger member is taken as that minimizer (using [the normalization result](#a-minimum-asymptotic-height-in-an-escaping-coalescence-class)).
+
+| Negative word | $D,\Delta,K,k$ | Actual suffix $v$ | Alternate $W$ |
+| --- | --- | --- | --- |
+| $(OOE)^2O$ | $4,6,7,2$ | EOEOEOEEOOEE | EEOEOOOEOOEO |
+| $(OOE)^3O$ | $4,6,10,3$ | EOEOEOEOEEEE | EOEOOEEOOEOO |
+| $(OOOOEOOOEEE)^2$ | $16,16,22,8$ | EOEEEOEEOEEOEEEEEE | EOEEOEEOOOOOOOEOOO |
+
+The first two use the next phase of the negative-five cycle, and the third uses the negative-seventeen cycle. The exact rational affine formulas give thresholds and full binary cylinders; in all three rows the original prefix coefficients stay at least one, and no prefix of the displayed actual suffix has an equal-offset positive surplus. The receipt supplies positive representatives, period-defining $u$ residues, and exact meeting integers.
+
+~~~sh
+python3 scripts/merger_negative_cycle_phases.py | cmp - results/merger-negative-cycle-phases.json
+~~~
+The replay checks only the three displayed pairs, the cycle phases and their finite coefficients. No claim is made that every positive trajectory visits such a cylinder. In particular universal eventual coalescence of $n$ with $n-4$ for all $n\ge5$ would itself imply Collatz by induction on each residue class modulo 4, so finite binary coverage cannot replace that remaining pointwise step.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
