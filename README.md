@@ -178,6 +178,8 @@ On actual short intervals of fall exponents, large terminal jumps from a common 
 
 If two terminal centers give equality and their decoded prefixes leave small enough remainders at a common ternary scale, the equality transports to an earlier opening. Their fall exponents are then within $E-1$, with $E$ the reflected even budget. [Prefix transport](research/descent-or-merger.md#a-decoded-prefix-splits-terminal-equality-groups)
 
+Within a terminal equality group, well-separated fall exponents must occupy disjoint digit windows. A tuned split bounds the group population by exponential in the even budget across a linear band of preceding grades, without bounding the width of individual obstructions. [Digit-window packing](research/descent-or-merger.md#long-prefix-gaps-pack-disjoint-digit-windows-within-a-terminal-equality-group)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
