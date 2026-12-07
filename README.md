@@ -12,6 +12,8 @@ The final even increment bounds the span of any shared opening by a term linear 
 
 An odd run of the stated length can lie anywhere before the common target, even with many steps after it. Directional opening shifts telescope in the summed spacing bound. [Movable long-run cover](research/descent-or-merger.md#a-long-odd-run-can-move-anywhere-before-the-target)
 
+A single mixed-type potential now covers movable long runs and all short-bridge two-run splits together in the same band. [Joint long/two-run cover](research/descent-or-merger.md#one-cover-for-a-movable-long-run-or-a-short-bridge-two-run-path)
+
 [Growing restart-depth bound](research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one): a fresh smaller-start arrival needs enough even steps to support its signed first-hit prefix.
 
 Start with a positive integer. Halve it if it is even, or multiply it by three and add one if it is odd. Does every starting value eventually reach 1?
