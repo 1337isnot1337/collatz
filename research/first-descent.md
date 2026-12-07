@@ -148,3 +148,25 @@ $$
 If the cutoff $Y$ selects an interior minimum in a run, replace $i$ with that index; the same argument applies. All the resulting time intervals $[i,g)$ are disjoint. Their terms occur after the height-minimum index of value $Y$, so all their input values are at least $Y$. Summing the correction budgets proves the bound. In particular, the entire band assigned to any run beginning at $x_i$ ends at a coefficient minimum with value at most $x_i\exp(O(x_i^{-\eta}\log(2x_i)))$.
 
 **What remains.** This controls the total logarithmic width of the mismatched bands, not the existence of an orbit or the number of bad minima. Even integer heights and summable corrections alone do not force the mismatches to terminate: as an abstract control, take $x_{2k}=2^{k+3}$, $x_{2k+1}=2^{k+3}+1$, and increase the correction by $2\log(x_{2k+1}/x_{2k})$ within each pair and by zero between pairs. All these heights are increasing, the corrections sum to a finite value, and the resulting $\log x_j-E_j$ drops within every pair and increases between pairs. This is not a Collatz trajectory; it shows why the budget and positivity alone cannot rule out indefinitely many local mismatches. The next orbitwise gap is to exclude a positive integer $m$ for which $3^{q_h(m)}>2^h$ at every $h\ge1$, where $q_h(m)$ counts the odd departures of its own first $h$ shortcut steps. An escaping orbit necessarily contains such an $m$ at a coefficient minimum. A cycle is a separate case. No computations or test suites were needed for this checkpoint.
+
+## First descent for ten-one starts with six low ones
+
+**Claim.** Every positive integer with exactly ten ones in binary and at least six ones in bit positions 0–11 strictly descends within 563 shortcut steps. The bound is attained at the odd start whose one-positions are 0, 1, 3, 4, 8, 9, 10, 35, 292, 321. Even starts descend at the first step. This is not a bound for all ten-one starts.
+
+**Proof and coverage.** Use the shortcut map and the high-bit lifting argument above, extending the sparse-prefix enumeration from Mahler’s Theorems 1.2, 1.4 and 2.1 and the preceding weight-nine section. Start with each odd residue $y$ in $[1,2^{12})$ having $j$ ones with $6\le j\le 10$. If a completion needs another one and its lowest new one is at position $p$, write the completion as $y+2^p m$ with $m>0$ odd. Let $s$ be the first strict descent of this prefix $y$. The shortcut parity word is constant modulo $2^s$. If $p\ge s$ and $q$ is its odd count, its endpoint is $T^s(y)+3^q2^{p-s}m$. Since $T^s(y)<y$ and the affine offset is nonnegative, $3^q<2^s$, so this endpoint is below $y+2^pm$. Thus every omitted suffix first descends by the measured prefix time $s$. For $p<s$, generate the child $y+2^p$ and repeat with next position at least $p+1$, initially requiring $p\ge12$. At weight ten there are no extra ones and the prefix is the actual start. Every odd start in scope follows exactly one such path up to its first omitted bit or a terminal. This reduction treats arbitrarily high bits, not just a numerical interval.
+
+| Ones in bits 0–11 | Odd residues | Nonterminal prefixes | Terminal starts checked | Maximum terminal descent | Maximum omitted-suffix bound |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 6 | 462 | 84,419 | 1,364,701 | 474 | 395 |
+| 7 | 462 | 9,331 | 135,697 | 563 | 406 |
+| 8 | 330 | 919 | 7,587 | 251 | 157 |
+| 9 | 165 | 165 | 449 | 154 | 81 |
+| 10 | 55 | 0 | 55 | 40 | 0 |
+
+**Exact replay.** Collatz dot 3 computed 1,603,323 strict descents, including 1,508,489 terminal starts. An independent JavaScript BigInt traversal and the Python integer traversal agreed on every table entry and the displayed maximizing start. Both abort rather than discard a node if direct iteration does not find a descent by shortcut clock 12,000; there were no such nodes. Both also check the previously established caps for the weights of nonterminal prefixes. Reproduce from the repository root:
+
+```sh
+python3 scripts/weight_ten_low_twelve.py | cmp - results/weight-ten-low-twelve.json
+```
+
+Consequently a least counterexample with exactly ten ones must have **at most five** in its lowest twelve bits. The next unchecked part of this partition is odd ten-one starts with exactly five low ones. For them there are five high bits to place instead of at most four. No prior-art priority claim is made for this tranche.

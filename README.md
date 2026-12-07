@@ -56,6 +56,8 @@ The finer 927 search proves an incoming odd-step lower bound on remaining classe
 
 Every start greater than one with at most nine ones in binary descends within **634 shortcut steps**, with a unique maximizer. The calculation extends Cassian Mahler’s published search through weight eight. Hence a least counterexample must have at least ten ones. [Proof and reproducible enumeration](research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Prior art](docs/prior-art/stopping-times.md#the-weight-nine-frontier)
 
+At weight ten, every start with at least six ones in bit positions 0–11 descends within 563 shortcut steps, at arbitrary bit length. [Proof and replay](research/first-descent.md#first-descent-for-ten-one-starts-with-six-low-ones)
+
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)
 
 Repeated odd-return valuation factors constrain how closely the states of an integer cycle can be packed. The resulting bound rules out sufficiently sparse bounded edits of a mechanical word at large periods, but it does not replace the integrality check. [Cycle-spacing argument and exact rational control](research/rational-cycle-minimum.md#repeated-valuation-factors-and-their-two-sided-integer-spacing)
