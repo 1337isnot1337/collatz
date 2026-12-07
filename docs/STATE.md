@@ -1,5 +1,7 @@
 # Research state
 
+In a fresh subunit restart arrival, any fixed number of selected odd runs, including the two end runs, have combined length $Q$ satisfying $(\log_2 3)Q+\log_2(3/2)r\le\ell+o(\ell)$ even if arbitrarily many short runs intervene. Bounded grouping loses the ternary gain in an explicit evenly dispersed pattern. [Separated run bound](../research/descent-or-merger.md#separated-large-odd-runs-contribute-to-the-signed-split-bound)
+
 An effective ternary valuation bound forces the copied positive shadow to use at least $(1-\delta-o(1))\log A/\log\log A$ even inverses when the copied clock is proportional to $A$ and the logarithmic defect height is $O(A^\delta)$, $\delta<1$. Spread-out histories and large defects remain. [Effective copied clocks](../research/carry-back-height.md#an-effective-bound-on-the-first-even-clocks-of-the-copied-shadow)
 
 Pairwise ternary precision in the reverse elimination and a switch-dependent hinge extend the joint cover to first switches as early as $0.26Q$, with over $0.0035-o(1)$ of filtered lengths uncovered in the $[Q,1.08Q]$ band. [Pairwise precision](../research/descent-or-merger.md#pairwise-ternary-precision-reaches-earlier-first-switches)

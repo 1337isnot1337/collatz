@@ -3565,6 +3565,44 @@ $$
 $$
 Thus a subunit path cannot hide too many odds in its first few blocks, even if it has arbitrarily many later. Fully dispersed paths are not excluded. No conclusion for one arbitrary positive starting orbit is obtained.
 
+
+## Separated large odd runs contribute to the signed split bound
+
+**Collatz dot 2, 2026-12-07.** Let $T$ halve positive evens and send positive odds to $(3n+1)/2$. In shifted coordinates let $F(Z)=2Z-1$ and $G(Z)=2Z/3$ be the inverse branches. Consider any sequence of legal positive inverse words $G^{u_0}F\cdots F G^{u_d}$ at $P\ge2$, with $\ell=\sum u_i\to\infty$, $d=O(\ell)$, and $P+D=2^A$ for positive integers $D$ and $A=O(\ell)$. The post-split even count $d$ may grow. Fix $K$ and choose at most $K$ internal runs $u_i$ ($1\le i<d$), possibly at different positions in every word. Let $Q$ be their total length plus both end runs $u_0,u_d$ (count the sole run only once when $d=0$). With $\lambda=\log_2 3$, the bound is
+$$
+\log_2 D + d\ \ge\ \lambda Q-o(\ell).
+$$
+The corresponding positive-label bound $\log_2 P+d\ge\lambda Q-o(\ell)$ holds too. For a fresh restart split with a subunit incoming budget $a+d\le\ell$, one obtains
+$$
+\lambda Q+\log_2(3/2)\,r\ \le\ \ell+o(\ell),
+$$
+uniformly for the selected runs, whether or not those runs are consecutive. Here $r$ is the actual restart odd depth. These are necessary conditions for this merger, not pointwise existence of a merger.
+
+**Retain a bounded number of boundaries, not a bounded number of terms.** The case $d=0$ follows from the preceding [fixed count](#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count) and [signed deficit](#the-signed-deficit-also-needs-full-ternary-exponential-size) bounds. Otherwise set $s_i=\sum_{h=0}^i u_h$, $E=\sum_{h=0}^{d-1}(u_h+1)$, $t_i=\sum_{h=i+1}^{d-1}(u_h+1)$ and $B_i=3^{s_i}2^{t_i}$ for $i<d$. Then
+$$
+2^EP=\sum_{i<d}B_i+3^\ell M,\qquad M\ge1.
+$$
+If the claimed bound fails by a fixed fraction of $\ell$, pass to a subsequence on which every selected run either stays bounded or tends to infinity, and drop the bounded ones from the selection. This changes $Q$ by $O(1)$. Group the terms $B_i$ into consecutive groups, starting a new group at each selected index $i$. There are $g\le K+1$ groups; pass to a subsequence with $g$ fixed. For a group with first and last indices $l_j,b_j$, define
+$$
+C_j=\sum_{i=l_j}^{b_j}B_i=2^{t_{b_j}}3^{s_{l_j}}J_j,\qquad
+J_j=\sum_{i=l_j}^{b_j}3^{s_i-s_{l_j}}2^{t_i-t_{b_j}}.
+$$
+$J_j$ is odd because only its last term is odd. If $k_j=b_j-l_j+1$ is the number of terms, then
+$$
+3^{s_{b_j}-s_{l_j}}\le J_j\le 2^{k_j}3^{s_{b_j}-s_{l_j}}.
+$$
+The lower bound uses the last summand; for the upper bound divide each summand by that last summand, obtaining $2^{b_j-i}(2/3)^{s_{b_j}-s_i}\le2^{b_j-i}$. Consequently $\prod J_j\le 2^d3^{\ell-Q}$ since precisely the unselected internal lengths contribute to the differences $s_{b_j}-s_{l_j}$.
+
+**Two place products.** For the positive bound set $X=2^EP$. In the vector $(X,C_1,\ldots,C_g)$ use coordinate forms at $\infty,2$ and at $3$ use $X$ and the successive remainders $X-\sum_{h=1}^j C_h$. These forms are independent. The remainders have $3$-adic orders at least $s_{l_{j+1}}$ for $j<g$, and at least $\ell$ at the last. The real and $2$-adic coordinate products together give at most $P\prod_j(3^{s_{l_j}}J_j)$, since $v_2(C_j)=t_{b_j}$. The form $X$ at $3$ has order at least $s_{l_1}=u_0$. The full place product is thus at most $P\prod_j J_j/3^\ell$.
+
+For the signed bound set $X=2^{E+A}$, $Z=2^E D$ and use the vector $(X,Z,C_1,\ldots,C_g)$. At $3$ use $X$, $X-Z$, and $X-Z-\sum_{h=1}^j C_h$. Again these are independent. The $X-Z$ form is divisible by $3^{s_{l_1}}$ and the other remainders satisfy the same bounds. The product is at most $D\prod_j J_j/3^\ell$. In either case a violation by $\epsilon\ell$ gives a product at most $2^{-\epsilon\ell+O(1)}$, with max norm at most $2^{E+A}$ and $E+A=O(\ell)$. Dividing by any common divisor does not increase the place product. [Schlickewei's theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) gives a fixed nonzero integral relation along a subsequence.
+
+**The exceptional relations cannot hold.** For both vectors, the $2$-adic valuation gaps between consecutive $C_j$ grow: the gap $t_{b_{j-1}}-t_{b_j}$ includes $u_{l_j}+1$ for each $j>1$. All initial coordinates have valuation at least $E$. The last nonzero group coefficient, if its index exceeds one, therefore yields a uniquely lowest valuation in the alleged relation, impossible. The gap between $E$ and $v_2(C_1)$ is $\sum_{h=0}^{b_1}(u_h+1)$. If it tends to infinity it eliminates $C_1$ too. Otherwise along a subsequence the entire first group and its initial block lengths are fixed relative to $B_{b_1}$, and $C_1/B_{b_1}$ is a fixed constant. Then $X/C_1\to\infty$: if $g>1$ use $X\ge B_{l_2}$ and $B_{l_2}/B_{b_1}=(3/2)^{u_{l_2}}/2$; if $g=1$, all lengths except the last are fixed and use $X\ge3^\ell M$. This proves the positive bound.
+
+For the signed bound, the positive bound already proved implies $D/P\to0$ exponentially along a putative signed violation for the same selection. Thus $X/Z\to\infty$, settling the case in which $C_1$ was eliminated. If the first group is fixed relative to its last term and $D\to\infty$, then $Z/C_1\to\infty$ too, excluding any fixed relation by magnitude. If instead $D$ is bounded, pass to a fixed $D$, so $Z/C_1=c_0>0$ is fixed. Omit $Z$ and use the previous ternary forms after substituting $Z=c_0 C_1$ and omitting the form $X-Z$. The determinant changes by the nonzero first-group factor $1+c_0$. The product increases relative to the original bound by at most an absolute constant along this subsequence: the removed $Z$ has fixed real-times-$2$-adic factor and the removed $X-Z$ form previously supplied at least the required $u_0$ valuation; directly, the new product is at most $3^{u_0}\prod_j J_j/3^\ell$, with $u_0$ fixed. It is exponentially small under the same violation hypothesis. Apply the theorem to this reduced vector and eliminate relations as in the positive case. This finishes both bounds.
+
+At a fresh restart split $A=a-1$ and the signed first-hit estimate is $\log_2D\le a-1-\log_2(3/2)r+O(\log(2+a))$. Substituting proves the merger condition above. To see the exact limit of bounded grouping, take the symbolic compositions $d=m-1$, $u_i=m$ for each of the $m$ runs, so $\ell=m^2$. For every fixed $K$, $Q\le(K+2)m=o(\ell)$ while $\prod J_j\ge3^{\ell-Q}$. Thus even the exact group normalization can lose essentially all of the ternary gain, although $d/\ell\to0$. These words do admit legal positive representatives by the ternary congruence, but no small split label or signed arrival is asserted. To treat this pattern one must use arithmetic beyond a bounded choice of cut boundaries, for example the geometric structure of repeated run lengths.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

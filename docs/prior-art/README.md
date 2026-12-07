@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [separated run comparison](mergers-and-sieves.md#separated-runs-and-fixed-dimensional-grouping) distinguishes bounded place-product grouping from digit complexity and copied-clock estimates.
+
 The [effective valuation comparison](exceptional-paths.md#effective-ternary-bounds-for-the-first-copied-even-clocks) distinguishes a two-logarithm height bound from grouped-clock and residue-class results.
 
 The [signed deficit comparison](mergers-and-sieves.md#the-signed-deficit-place-product) distinguishes simultaneous remainders from two-place barriers and single smooth-power differences.

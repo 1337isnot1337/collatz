@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Separated run bound](research/descent-or-merger.md#separated-large-odd-runs-contribute-to-the-signed-split-bound): finitely many separated large odd runs constrain the budget even at a growing total even count.
+
 [Effective copied clocks](research/carry-back-height.md#an-effective-bound-on-the-first-even-clocks-of-the-copied-shadow): the first few even positions obey quantitative bounds on a copied positive shadow; the dispersed-clock case remains open.
 
 [Signed deficit bound](research/descent-or-merger.md#the-signed-deficit-also-needs-full-ternary-exponential-size): a fixed number of inverse blocks forces the deficit itself to have full ternary exponential rate.
