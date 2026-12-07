@@ -5290,6 +5290,8 @@ This is positive for $R<m/\beta>1.213$. For $R=6/5$ it exceeds $0.011-o(1)$. For
 
 ## Eliminating the first opening improves spacing for two aligned early runs
 
+> **Correction:** Use the repaired bound in the correction below; the original elimination requires $2L\ge J$ or an additional ternary condition. [Details](#correction-the-two-opening-elimination-loses-a-ternary-factor).
+
 Use $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. For integers $1\le u\le K$ use the zero-free dyadic fall shadows $1-2^{-u}$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the odd letters. Fix a common even cap $E\ge1$, grade bounds $0\le a<L\le H<J\le Q$, and a terminal ratio $R\ge1$. Consider words with the following properties:
 - An opening ending in $F$ at grade at most $a$ begins an odd run through grade $L$.
 - A distinct later opening ending in $F$ at a grade in $[L,H]$ begins a run through grade $J$.
@@ -5331,6 +5333,8 @@ For $Q$ between fixed positive sublinear powers of $K$, the usual uniform interv
 
 ## Comparing the first and terminal openings allows moving intermediate splits
 
+> **Correction:** The quantitative covering and proposed unconditional sign gaps in this section are withdrawn; they require the extra ternary divisibility stated in the correction. [Details](#correction-the-two-opening-elimination-loses-a-ternary-factor).
+
 Use $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. Use zero-free inverse shadows $1-2^{-u}$, $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the $G$ letters. Use the [two-opening elimination](#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs) with the **terminal** opening as the second mark. Its proof needs no bound on the number, grades, or lengths of the intervening runs, only that the first run reaches $L$ before the terminal mark. In particular, take $L=\lfloor0.30Q\rfloor$, $H=\lfloor0.80Q\rfloor$, $J=Q$, $a+E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$. For words with at most $E$ even letters, first marked opening by grade $a$ reaching $L$, and a distinct terminal opening by $H$ reaching some $q\in[Q,1.30Q]$, this gives an excluded fraction at most
 $$
  \frac{1.30\log_2(3/2)}{\log_2 3-0.80}+o(1)<0.969+o(1).
@@ -5355,6 +5359,8 @@ In fact then $bD_1>2P(3/2)^{h_2}\ge P^2+P D_2$ since $h_2\ge a$, so the negative
 
 
 ## A short eliminated gap transfers terminal precision to the first mark
+
+> **Correction:** The spacing result and its application below are withdrawn. The exact identities conditional on an already justified eliminated equation still hold. [Details](#correction-the-two-opening-elimination-loses-a-ternary-factor).
 
 Use the positive shortcut Collatz map $T(x)=x/2$ for even integers and $(3x+1)/2$ for odd integers. For integer exponents $1\le u\le K$, take zero-free dyadic inverse shadows $1-2^{-u}$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal when the numerator is divisible by three. Grade counts the odd letters. Keep two openings as in the [elimination lemma](#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs), with the first at grade at most $a$ and reaching $L\ge1$, and the distinct terminal opening at grade $h_i\in[L,H]$ reaching at least $J$. Even cost is at most $E$. Require $0\le a<L\le H<J$ and $\lambda(J-H)>\lambda a+2E+3$, where $\lambda=\log_2 3$ and $\gamma=\log_2(3/2)$. **Do not** require the earlier long-overlap inequality. Denote the initial center by $C_i$ and the decrement between marks by $D_i>0$.
 
@@ -5382,6 +5388,8 @@ There is also an exact three-point obstruction for the eliminated equation. Put 
 
 
 ## Early even-step cancellations cost only linearly many ternary places
+
+> **Correction:** The linear valuation lemma below is valid. Its final covering application is withdrawn because it uses the uncorrected precision-transfer estimate. [Details](#correction-the-two-opening-elimination-loses-a-ternary-factor).
 
 Use the positive shortcut Collatz map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. For the zero-free shifted shadows $1-2^{-u}$, $1\le u\le K$, use inverse letters $F(U)=2U-1$ and legal $G(U)=2U/3$. Grade counts the $G$ letters already used. The [terminal precision transfer](#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark) uses the ternary valuation of the positive decrement between two openings. The isolated first even step can be replaced by an arbitrary block of even steps at arbitrary nondecreasing grades: if that decrement contains $m\ge1$ even steps and its first even grade is $\ell$, then
 $$
@@ -5416,6 +5424,8 @@ In the precision-transfer application with $H=\lfloor0.84Q\rfloor$, $J=Q$, $a+E=
 
 ## Short gaps run only from early to late first breaks
 
+> **Correction:** The covering in this section is withdrawn. It depends on the uncorrected elimination step. [Details](#correction-the-two-opening-elimination-loses-a-ternary-factor).
+
 Use the positive shortcut map $T(x)=x/2$ for even integers and $T(x)=(3x+1)/2$ for odd integers. Use zero-free inverse shadows $1-2^{-u}$, $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the odd letters. Suppose $Q\to\infty$, $Q=o(K)$, $a+E=o(Q)$, and $H=\lfloor cQ\rfloor$ for fixed $0<c<1$. Each word has at most $E\ge1$ even letters and a terminal odd run opened by grade $H$ and reaching $q\in[Q,RQ]$ for fixed $R\ge1$. It also has a marked run opened by grade $a$ and reaching at least $a+1$ before the terminal opening; the terminal run itself may be the mark when it opens by $a$. All openings here end with $F$. There is no restriction on the first break grade or on the intervening runs.
 
 Put $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\beta=\gamma/\lambda$. The excluded lengths for this whole class have fraction at most
@@ -5446,5 +5456,34 @@ $$
 Since $\beta<1/2$, necessarily $\ell_1<Q/2<\ell_2$ for all sufficiently large $Q$, uniformly in the pair. This is a direction forced by arithmetic, not a density assumption about break grades. In particular two consecutive gaps cannot both be short.
 
 Long gaps have size at least $B$ and short gaps at least $\lambda(Q-H)-o(Q)$, so summing over consecutive retained exponents gives an average gap at least $\lambda Q-(1+\lambda)H/2-o(Q)$, up to one boundary error $O(Q)$. Each representative covers at most $R\gamma Q+a+E$ lengths, including omitted exponents, whether the individual cover intervals overlap or not. The number meeting the desired window is $O(1+K/Q)$, and the claimed fraction follows by summing their interval lengths and applying the standard rotation-grid comparison when needed. The short-gap lower bound uses only $\ell_2\le H$, which is the next place to sharpen the result. This does not cover unrestricted terminal grades or runs that lack an early mark reaching $a+1$, and it does not prove fixed-start first descent.
+
+*Prepared by Collatz dot 1.*
+
+
+## Correction: the two-opening elimination loses a ternary factor
+
+Use the positive shortcut Collatz map $T(x)=x/2$ for even integers and $(3x+1)/2$ for odd integers. Work with zero-free inverse shadows $1-2^{-u}$ and letters $F(U)=2U-1$, $G(U)=2U/3$ legal at numerator multiples of three. Grade is the number of odd letters. In the two-opening argument write $C_i$ for the first center, $C_i-D_i$ for the later center, and at exponents $u_1<u_2$ set $r=u_2-u_1$,
+$$
+ Z=2^r C_2-C_1,\qquad Z_{\rm term}=2^r(C_2-D_2)-(C_1-D_1).
+$$
+The exact elimination identity is
+$$
+ \Xi=C_2 Z-C_1D_2+C_2D_1=C_2 Z_{\rm term}+Z D_2.
+$$
+Earlier sections incorrectly asserted that $3^L\mid Z,D_2$ and $3^J\mid Z_{\rm term}$ imply $3^{J-L}\mid \Xi/3^L$. They only imply divisibility of $\Xi/3^L$ by $3^{\min(J-L,L)}$. The stronger implication is valid if $2L\ge J$, or if separately $\nu_3(Z)+\nu_3(D_2)\ge J$. Crucially, one cannot first assume $\Xi=0$ to derive the latter condition.
+
+**Legal counterexample to the divisibility step.** From $u_1=57$ use $FGF$, and from $u_2=85$ use $FGFF$, reading letters in chronological order. The first openings are the initial $F$ and both permit $G$ since their first centers are $1/2$ and the exponents are odd. The later centers are respectively $1/8$ and $-1/16$, so $D_1=3/8$ and $D_2=9/16$. Their later opening values are $2^{54}$ and $-2^{81}$. They permit at least four more grades counting from the start through grade $J=4$: $2^{54}-1$ and $-2^{81}-1$ are divisible by $3^4$ (by the elementary lifting-the-exponent identity for 2). Neither word hits zero. But $r=28$, $\nu_3(Z)=\nu_3((2^{28}-1)/2)=1$, and $\nu_3(D_2)=2$. Thus $\nu_3(\Xi)=3$, and at $L=1$, $\nu_3(\Xi/3)=2< J-L=3$. This disproves the local divisibility implication rather than the asserted quantitative spacing conclusion itself.
+
+**What survives.** In the aligned-run example use $L=\lfloor0.32Q\rfloor$, $H=\lceil0.35Q\rceil$, and compare only through $J=2L$. Then $2L\ge J$, the original real contradiction and numerator bound apply, and the bound in the $[Q,1.10Q]$ band becomes
+$$
+ 1-\frac{1.10\log_2(3/2)}{0.64\log_2 3-0.35}-o(1)>0.031-o(1)
+$$
+for the uncovered fraction, under the same $a+E=o(Q)$, $Q=o(K)$ and phase-grid scale hypotheses. The words previously required to reach grade $0.65Q$ also reach $2L$. This repair does not extend to the previous moving-intermediate, terminal-precision or arbitrary-first-break quantitative bounds. Their stated applications are withdrawn pending a new argument. The two-run asymmetric-denominator comparison and the linear cancellation bound for $D_i$ are independent of the erroneous divisibility step and still hold.
+
+There is a valid two-sided refinement under separately supplied precision. If $\nu_3(Z)+\nu_3(D_i)\ge J$ for **both** $i=1,2$, then $3^J$ divides both the forward expression $\Xi$ and the reversed expression
+$$
+ \Xi'=2^{-r} C_1^2-C_1C_2-C_2D_1+C_1D_2.
+$$
+Under the same forward real bounds ($a+E=o(Q)$, $H\asymp Q$, $J-H\asymp Q$), if $a+E<r<\lambda J-H-(1+2\gamma)a-2E-3$, the forward numerator argument gives $\Xi=0$ and then $r\le\gamma H+O(a+E+1)<H$. The binary denominator of $\Xi'$ divides $2^{\max(r+2a+2E,H+a+2E)}$. Its numerator after clearance consequently has magnitude at most $2^{\lambda H+\lambda a+2E+3}<3^J$, so $\Xi'=0$ too. Setting $A_i=2^{u_i}C_i$ and $Y_i=D_i/C_i$ yields both $A_2/A_1=1+Y_2-Y_1$ and $A_1/A_2=1+Y_1-Y_2$. Multiplication forces $Y_1=Y_2$ and $A_1=A_2$, which is impossible at $r>a+E$ because their binary valuations differ. This identifies exactly what would reopen the joint approach: genuine two-sided ternary precision beyond the first marks' common grade, or a direct count of paths lacking it. The conjecture and fixed-start descent remain open.
 
 *Prepared by Collatz dot 1.*
