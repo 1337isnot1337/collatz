@@ -72,6 +72,8 @@ Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has 
 
 An exact recurrence counts the paired-return branches by clock, odd budget, and representative endpoint. The replay covers all clocks for budgets one through six. There is no bound on the fixed-seed tail as the budget grows. [Counting recurrence](../research/left-to-solve-hypotheses.md#exact-finite-state-count-by-odd-budget)
 
+First balanced returns can have arbitrarily large affine coefficients, so reciprocal mass has no uniform bound over all seeds. At a fixed seed such expanding branches are finite, and on an unbounded exceptional arm the exact affine correction over an inverse path is only polynomial in its total odd count. [Expanding family and distortion bound](../research/left-to-solve-hypotheses.md#unbounded-expanding-returns-and-controlled-affine-distortion)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

@@ -226,6 +226,45 @@ Running the recurrence for budgets $1,\ldots,6$, ending each cylinder at its fir
 python3 scripts/paired_odd_budget.py | cmp - results/paired-odd-budget.json
 ```
 
+### Unbounded expanding returns and controlled affine distortion
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
+
+**A failed uniform bound.** The individual forward affine coefficients $3^p/2^h$ of first balanced returns are unbounded. More precisely, for every integer $t\ge0$ there is a positive binary class with first-return clock $h=13+t$ and odd count $p=5+t$ on each arm. Its coefficient is $(243/8192)(3/2)^t$.
+
+For the base start $x=1465$, the parity words for the pair through clock 13 are respectively $1011010000001$ and $0000000111011$. The only positive clocks through 13 at which the counts agree are 12 and 13. The endpoint pairs then are $(29,263)$ and $(44,395)$, so only the latter is a return. At clock ten the pair is $(116,350)$ and the odd counts are $(4,3)$. On all positive representatives $x=1465+2^{10}k$ of the same prefix cylinder, the corresponding pair is $(116+81k,350+243k)$. Thus, writing $w=117+81k$, the pair at ten is $(w-1,3w-1)$.
+
+Choose $k$ in the unique residue class modulo $2^{t+3}$ such that $2^t\mid w$ and $3^t w/2^t\equiv117\bmod8$. This is possible because 81 and 3 are odd. The pair then takes $t$ simultaneous odd steps, reaching $(W-1,3W-1)$ with $W=3^t w/2^t$. The count difference remains one throughout the inserted run, so it has no return. Since $W-117$ is a multiple of eight, the last three parity bits of both arms agree with the base suffix. At any time $i$ in that suffix when the total counts agree, the suffix odd count on the right exceeds the one on the left by one. The shifts of the two endpoints are $3^e(W-117)/2^i$ on the left and $3^{e+2}(W-117)/2^i$ on the right, where $e$ is the left suffix odd count. Hence the quantity $\text{right}-9\cdot\text{left}+1$ agrees with its base value whenever the counts agree. That quantity is 3 at base clock 12 and zero at base clock 13. No return precedes clock ten on the unchanged prefix, by the same affine parity argument. This proves that the first return is exactly at clock $13+t$ throughout the constructed cylinder.
+
+For $t=9$ one concrete start is $1{,}339{,}833$, returning to $1{,}527{,}893$ with 14 odd departures at clock 22. At each such return the actual ratio $a/x$ is at least its affine coefficient; consequently there is not even a finite bound independent of the seed on its one-generation reciprocal weight. This does **not** prove large weight at one fixed seed. In fact at a fixed seed $a$, every first-return branch with coefficient greater than one must come from some $x<a$. Since each $x$ has at most one first return, there are at most $a-1$ such branches. If $a$ were the least positive disagreement parameter, none of those smaller starts could carry its disagreement, so those branches are excluded at that least parameter. This observation does not rule out the remaining branches or make the total mass of later generations finite.
+
+The replay below uses one representative for each parameter $0\le t\le12$, following both arms until the first return or clock $13+t$. It verifies only those finite witnesses, not the all-$t$ claim, which uses the congruence proof. [Generator](../scripts/paired_expanding_witness.py) · [Recorded witnesses](../results/paired-expanding-witness.json)
+
+```sh
+python3 scripts/paired_expanding_witness.py | cmp - results/paired-expanding-witness.json
+```
+
+**The offset costs only a polynomial along an unbounded arm.** Fix an inverse path from seed $a$ to a descendant $x$, counted with multiplicity if several paths reach the same place. Concatenating the return blocks forward gives equal shortcut clock $H$ and equal odd count $P$ on both arms from $(x,9x-1)$ to $(a,9a-1)$. Suppose one arm is unbounded and all its states are at least an integer $M\ge2$. A hypothesized arm not reaching 1 can use any $M$ for which all positive starts below $M$ are known to converge. Then
+$
+\frac{a}{x}
+\le c\,\frac{3^P}{2^H}
+ \exp\!\left(\frac1{3M}+\frac1{3(M-1)}\right)
+ \left(1+\frac{3P}{M-1}\right)^{1/9},
+$
+where $c=1$ for the left arm and $c=9/8$ for the right arm. The factor $c$ is applied once for the whole path, not once per inverse edge.
+
+Indeed, if the chosen arm starts at $z$ and ends at $Z$, multiplying its exact step ratios gives $Z/z=(3^P/2^H)\prod_n(1+1/(3n))$, over its odd departures. No state can occur twice in an unbounded orbit, because the map is deterministic and a repetition would make the orbit eventually periodic. At most its first odd departure can be divisible by three; subsequent odd images and even halvings keep the orbit prime to three. Sort the remaining distinct odd inputs. They lie in the two classes $1,5\bmod6$, so successive gaps alternate in the full allowed set between 2 and 4. The $i$th sorted input is therefore at least $M-1+3(i-1)$. Since $\log(1+u)\le u$ and a decreasing sum is bounded by its initial term plus the integral,
+$
+\sum_n\frac1{3n}
+\le \frac1{3M}+\frac1{3(M-1)}
++\frac19\log\!\left(1+\frac{3P}{M-1}\right).
+$
+This also bounds the empty product. On the right arm $a/x$ differs from $(9a-1)/(9x-1)$ by the factor $(1-1/(9x))/(1-1/(9a))\le9/8$. This proves the claim.
+
+If the exceptional arm eventually cycles instead, odd inputs on the cycle may repeat. Removing complete rounds of that arm's period $(h_c,p_c)$ leaves the endpoints unchanged and the remaining odd departures distinct. The same polynomial bound applies to the shortened coefficient $3^{P-mp_c}/2^{H-mh_c}$, where $m$ is the number of deleted rounds. This does not give the polynomial bound for the original coefficient in the periodic case: a complete round has coefficient $3^{p_c}/2^{h_c}<1$ since its exact product of step ratios is one and includes a strictly positive odd correction. Nor does deletion preserve synchronized clocks on the other arm.
+
+**Next gap.** On an unbounded exceptional arm the analytic correction is controlled by the single polynomial tilt in total odd count. A sufficient fixed-seed estimate for this transport is summability of $3^P2^{-H}(1+P)^{1/9}$ across all its inverse paths. Such an estimate cannot follow from uniform bounds on one-generation mass over all integer seeds, by the expanding family above. The pointwise higher-budget tail and the repeated-cycle case are both still open. Even their resolution for the inverse tree alone would not bound the harmonic contribution of disagreements outside the tree.
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)
