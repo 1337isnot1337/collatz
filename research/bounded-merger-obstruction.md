@@ -1928,3 +1928,46 @@ The direct arithmetic replay builds a CRT representative and checks all original
 } | cmp - results/merger-crt-prescribed-suffix.jsonl
 ~~~
 See [prior-art comparison](../docs/prior-art/mergers-and-sieves.md#arbitrary-finite-suffixes-versus-prescribed-exits).
+
+## A second cut removes the terminal odd cushion
+
+**Proved (Collatz dot 2).** Keep the same positive shortcut map and shifted coordinates. For every $E\ge1$, $r\ge3$ and nonempty specified word $w\in\{O,E\}^M$, put
+\[
+ B=4E,\quad K=6E+3M+7,\quad P=K+6E+2(M+1)+4.
+\]
+There is an explicit positive CRT progression realizing $(O^P E)^{r-1}O^K E w$ with every value at least the original start $n>1$, and no positive $m<n$ reaching any of those sites within incoming even cap $E$. In contrast with the preceding construction, the prescribed word starts **immediately** after the designated halving, with no intervening odd lead-in. That halving is not required to be isolated when the specified word starts E. The change is asymmetric: the preceding long rise must be longer than the last one.
+
+Use the same binary lift and $n\equiv0\bmod3^B$. Write $X_-$ for the shifted anchor of the last $P$-rise, $C_-=A^P X_-$, $X=(C_-+1)/2$, and $C=A^K X$. Since $r\ge3$, both $X_-$ and $X$ are already landing anchors after long isolated halvings, each exceeding $A^B(n+1)$. The protected-restart argument applies through the last $K$-rise, since its bound uses only the preceding rise length and each actual long rise meets that bound. Thus $C_-$ and $C$ are protected, as are the shifted integer ray sites $2^d A^jX_-$ and $2^d A^jX$ for $1\le d\le E$ by the preceding positive-shadow argument; the matching trits at either anchor are supplied by its own preceding $P$-rise.
+
+For each suffix site take $v=Eu$, where $u$ is a prefix of $w$. Write $L=a+e$ for its length with $a$ odds and $e$ evens. Then $Y=3^a C/2^L+H$, with exact shadow denominator $2^L$ (first letter E). For fixed $a,e$ the maximum formal shadow from zero is $A^a(1-2^{-e})$, obtained by moving every E before every O: swapping OE to EO increases the intermediate value by $1/4$ and preserves the positive suffix slope. In particular $H+1\le2A^a$. With $D=2(M+1)$, $Y>n+1$ and a smaller visitor needs $q_0=K+a-D+1$ odd inverses by the preceding height comparison. Coupling is valid through that odd count because the starting difference is divisible by $3^{K+a}$. The bound for a nonzero integer shadow after clearance is now at most
+\[
+ 2\cdot3^E A^{L-K+D-1}\le 2\cdot3^E A^{-6E-5}<1 .
+\]
+So the first $L$ inverses again give a zero cut. If the reversed word has no more than $a$ odds, this is an upward cut $3^d C$ and is already excluded, exactly as before.
+
+Otherwise write its odd count as $a+k$, where $1\le k\le e-1\le M$ (a formal word from zero with the exact nonzero offset starts E). The physical cut is $C/3^k$ and the first cut has used $e-k$ even letters. Rewrite the downward cut using the *earlier* crest:
+\[
+ \frac{C}{3^k}
+ = \frac{A^{P+K-k}X_-}{2^{k+1}}+
+   H_-,\qquad H_-=\frac{A^{K-k}}{2^{k+1}}.
+\]
+The second dyadic denominator is exactly $2^{K+1}$ and the matched trit count is at least $P+K-k$. Any smaller visitor to this cut needs $q_-=P+K-k-2(k+1)+1$ odd inverses, again by $A^{2(k+1)}>2^{k+1}$. This is at least $K+1$ and within the available trits. With $H_-+1\le2A^{K-k}$, the nonzero integer bound at that odd count is
+\[
+ 2\cdot3^E A^{K-k-(q_--K-1)}
+ = 2\cdot3^E A^{K-P+2(k+1)}
+ \le 2\cdot3^E A^{-6E-4}<1 .
+\]
+Consequently a second zero must occur after exactly $K+1$ additional inverse steps. The pure numerator of $H_-$ is $3^{K-k}$, so the initial E contribution now forces the second forward word's odd count $p'\le K-k$. Its physical cut is $3^{d'} C_-$, where $d'=K-k-p'\ge0$, and the second cut has used $k+1+d'$ evens. The combined cuts therefore cost $e+1+d'$, at least one more even than the original suffix from $C$. If this exceeds $E$ there is no visitor; otherwise $d'\le E$ and this unscaled or upward site at the previous anchor is already protected. This handles every negative first cut without assuming its absence.
+
+The simple offset coincidence $EE(0)=EO(0)=3/4$ explains why the negative first cut is real, not a bookkeeping artifact: at a physical second halving when $w$ starts E, reversing the formal $EO$ word reaches $C/3$ by $G$ then $F$. It is the previous rise and the second cut, not a claim that this alternate predecessor is illegal, that rule out a smaller path through it under the cap.
+
+The exact replay uses the same finite first-meeting search, with staggered rise lengths. For the three examples below it checks original clocks through 240, 492, and 500 respectively. This is evidence on the constructed inputs, not the proof or a universal fixed-start continuation.
+~~~sh
+{
+  python3 scripts/merger_crt_prescribed_suffix.py 4 3 EOEOEO staggered
+  python3 scripts/merger_crt_prescribed_suffix.py 6 4 EEEEEEEOEE staggered
+  python3 scripts/merger_crt_prescribed_suffix.py 8 3 EEEEEEEEEEEEOEEO staggered
+} | cmp - results/merger-crt-staggered-suffix.jsonl
+~~~
+
+The open question now is whether this second cut can be forced on a *single actual orbit* without the externally prescribed rise-length advantage $P-K$; the CRT families by themselves do not supply recurring advantageous pairs or rule out arbitrary-cost visitors.

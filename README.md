@@ -340,4 +340,6 @@ A [shortened final rise](research/bounded-merger-obstruction.md#a-shortened-fina
 
 An [arbitrary finite-suffix construction](research/bounded-merger-obstruction.md#any-prescribed-finite-suffix-can-follow-a-protected-restart) extends this past every fixed fall length and to mixed words. Its odd lead-in and height reserve prevent smaller-start arrivals within a prescribed even budget; it says nothing about indefinite protection on one orbit.
 
+A [second cut](research/bounded-merger-obstruction.md#a-second-cut-removes-the-terminal-odd-cushion) removes that odd lead-in when the preceding rise is sufficiently longer: downward cuts then reduce to upward rays of the previous anchor.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

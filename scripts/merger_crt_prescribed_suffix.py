@@ -8,14 +8,21 @@ def step(x):
     return (3*x+1)//2 if x % 2 else x//2
 
 
-def run(E, r, tail):
+def run(E, r, tail, staggered=False):
     M = len(tail)
     if not (1 <= E <= 10 and 2 <= r <= 8 and 1 <= M <= 80):
         raise ValueError("direct replay bounds: 1<=E<=10, 2<=r<=8, 1<=len(tail)<=80")
     if set(tail) - set("EO"):
         raise ValueError("tail must use only E and O")
     K, J, B = 6*E+6*M+7, 2*M, 4*E
-    word = ("O"*K+"E")*r+"O"*J+tail
+    if staggered:
+        if r < 3:
+            raise ValueError("staggered replay needs at least three long rises")
+        K, J = 6*E+3*M+7, 0
+        before = K+6*E+2*(M+1)+4
+        word = ("O"*before+"E")*(r-1)+"O"*K+"E"+tail
+    else:
+        word = ("O"*K+"E")*r+"O"*J+tail
     n, x, stride, modulus = 0, 0, 1, 1
     for c in word:
         if x % 2 != (c == "O"):
@@ -56,10 +63,14 @@ def run(E, r, tail):
             raise ArithmeticError(("wrong parity", a, x))
         prev, x = x, step(x)
         tripler *= 3 if prev % 2 else 1
-    return dict(E=E, r=r, tail=tail, K=K, J=J, B=B, n=n,
-                end_clock=len(word), end=x, nodes=nodes)
+    row = dict(E=E, r=r, tail=tail, K=K, J=J, B=B, n=n,
+               end_clock=len(word), end=x, nodes=nodes)
+    if staggered:
+        row["previous_run"] = before
+    return row
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]),
+    print(json.dumps(run(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3],
+                         len(sys.argv) == 5 and sys.argv[4] == "staggered"),
                      separators=(",", ":")))
