@@ -74,6 +74,7 @@ Each file collects the literature on one question. Extend an existing file befor
 
 - [Signed crest localization with a bounded incoming even count](coefficient-crossing.md#signed-localization-at-a-one-halving-crest): attribution to Research Station 230 and the exact one-halving crest comparison.
 - [Ternary precision for inverse trees](coefficient-crossing.md#inverse-tree-precision-at-a-fixed-even-budget): compare fixed-depth trees and ternary lifts with sharp precision for a fixed even budget.
+- [Localization within a long rising run](coefficient-crossing.md#localization-within-a-long-rising-run): distinguish the bounded-even common-site argument from prior odd-surplus cutoffs and inverse digit budgets.
 
 [Two-sided residue windows](blocks-and-cycles.md#exact-residue-windows-and-relative-shadowing) gives the source comparison for the integer congruences and the limits of independent real approximations.
 
