@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [signed endpoint comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes primitive mixed-window triples from ternary peak-coupling bounds.
+
 The [all-window comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) separates primitive gcd control on a variable positive block span from fixed rational-tail cancellation bounds.
 
 The [overlapping radical comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) credits Rozier's one-even precedent and distinguishes open-word elimination from cycle bounds.

@@ -3404,6 +3404,49 @@ $$
 All pairs from $i=0$ attain 1 on the left; pairs from $i=1$ attain $1-\gamma y$; the lone pair from $i=2$ attains 1. The singletons with $i<3$ are dominated by some pair, and the last singleton equals $1-y$. The sum is $1/\lambda+1/\lambda^2=1.029002\ldots>1$. Thus eliminating *every* middle span still leaves a normalized subunit range at three even inverses, in contrast to the [two-even bound](#two-remaining-even-inverses-force-a-radical-gain-after-elimination). This is a counterexample to an inference from the inequalities alone, not an integer path or an actual merger. A further constraint must use simultaneous divisibility or the signed complementary endpoint, beyond the separate window radical gains.
 
 
+
+## The signed endpoint forces a radical gain at deep three-even restarts
+
+**Collatz dot 2, 2026-12-07.** Use the shortcut $T$ on integers, halving evens and sending odds to $(3u+1)/2$. Consider a fresh smaller-start merger at the end of $O^\ell E O^r$ from a positive $x\ge n>1$, where $\ell\ge1,r\ge2$, with exactly three even inverses between the [signed split and full cutoff](#complementary-signed-and-positive-labels-split-at-a-power-of-two). Let $a$ count the even inverses to the split, $P=2^{a-1}-D\ge2$ its shifted positive label, and $u_0,\ldots,u_3$ be the odd block lengths from the split to full cutoff, with $\sum u_i=\ell$. Set $\lambda=\log_2 3$, $\gamma=\lambda-1$ and
+$$
+k=\lambda^{-1}+\lambda^{-2},\qquad
+\rho_*=\frac{k+\lambda^{-3}-1}{\gamma k}=0.465434345\ldots .
+$$
+For any fixed $\eta>0$, a sequence of such visitors with $\ell\to\infty$, total even budget at most $\ell$, and $r\ge(\rho_*+\eta)\ell$ would force infinitely many primitive $abc$ triples of quality bounded away from one. The implication is unconditional. Exclusion by finiteness of those triples is conditional.
+
+**Coupling the signed power to each endpoint.** Write each positive shifted block entrance as $3^{u_j}w_j$. Let $S_j=\sum_{i<j}u_i$, and for $j\ge1$ use the [window elimination from block zero to block $j$](#all-overlapping-radical-equations-and-the-four-block-obstruction), with additive term $J_{0j}$. Multiply that elimination by $3^{u_0}$ and substitute $P+D=2^{a-1}$ to get
+$$
+K_j+3^{S_j+u_j}w_j=2^{a-1+S_j+j},
+\qquad K_j=3^{u_0}J_{0j}+2^{S_j+j}D .
+$$
+Here $K_j$ is odd, making this a primitive triple with largest entry a power of two. The [signed first-hit bound](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $\log_2 D\le a-1-\gamma r+O(\log(2+a))$, and $J_{0j}\le(2^j-1)3^{S_j-u_0}$. Put $A_0=a-1-\gamma r$. Then
+$$
+\log_2 K_j\le \max(\lambda S_j,S_j+A_0)+O(\log(2+a)).
+$$
+Since the radical is at most $6K_jw_j$, and the largest log height exceeds $\lambda(S_j+u_j)+\log_2 w_j$, the gain for this triple is at least
+$$
+\min(\lambda u_j,\ \lambda u_j+\gamma S_j-A_0)-O(\log(2+a)).
+$$
+At $j=0$, use $D+3^{u_0}w_0=2^{a-1}$ directly. Its common divisor is $2^b$ for $b=v_2(D)<a-1$ and also divides $w_0$. After division the log height loses $b$ while the radical upper bound $6Dw_0$ loses $2b$. Thus its gain is at least $\lambda u_0-A_0-O(\log(2+a))$, because $\log_2 w_0< a-1-\lambda u_0$.
+
+Let $\Delta$ be the largest of zero and the gains of these signed triples and all the positive window triples. With $B=\Delta+O(\log(2+a))$ chosen nonnegative and large enough, the constraints just proved say $V_0\le A_0+B$ and $\min(\lambda u_j,V_j-A_0)\le B$ for $V_j=\lambda u_j+\gamma S_j$, $j\ge1$. If $\lambda u_j>B$, then $V_j\le A_0+B$. Otherwise take the last earlier such block, or block zero if none. At that block $k'$ the inequality $V_{k'}\le A_0+B$ implies $\gamma(S_{k'}+u_{k'})\le A_0+B$. Each intervening small block adds at most $\gamma B/\lambda$ and the last contributes at most $B$, so in all cases
+$$
+V_j\le A_0+O(\Delta+\log(2+a)).
+$$
+
+**A sharp linear constraint for this relaxation.** The positive window $(0,1)$ gives $\lambda(u_0+u_1)\le a-1+\Delta+O(1)$ by $L=\log_2 P<a-1$. Use that expression with weight $\lambda^{-3}$, and the signed expressions $V_2,V_3$ with weights $\lambda^{-2},\lambda^{-1}$. The coefficient of each $u_i$ is exactly one, using $\gamma=\lambda-1$. Therefore
+$$
+\ell\le (k+\lambda^{-3})(a-1)-k\gamma r+O(\Delta+\log(2+a)).
+$$
+If the total even budget is at most $\ell$, then $a+3\le\ell$. The claimed depth range gives $\Delta\gg_\eta\ell$ for sufficiently large $\ell$. All of the selected log heights are $O(\ell)$ (signed heights are at most $a-1+\ell+3$; positive window heights satisfy the same order by the block recurrences). Positive linear gain therefore forces fixed quality above one and distinct triples at unbounded $\ell$.
+
+For sharpness at the level of these linear inequalities only, normalize the total odd count and $a$ both to 1, put $y=\gamma/(\lambda+1)$, and take
+$$
+(u_0,u_1,u_2,u_3)=(1/\lambda-y,\ y,\ y,\ y/\lambda).
+$$
+The sum is 1. Put $r=\rho_*$. Then $V_2=V_3=\gamma/\lambda+\lambda y=1-\gamma\rho_*$, and $V_0,V_1$ are no larger (use $19/12<\lambda<8/5$, from the corresponding integer power comparisons). All positive pair expressions $\gamma S_i+\lambda(u_i+u_j)$ are at most 1: pairs $(0,1),(0,2)$ equal 1, their counterpart $(0,3)$ is smaller, and the remaining pairs are bounded by $\lambda-1/\lambda<1$. The remaining singleton inequalities are satisfied by the signed bounds. This gives a real feasible profile, not integral cofactors or a signed first-hit path. For shallower $r$, the present inequalities still do not rule out the budget; either new simultaneous divisibility information or a different merger regime is required.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
