@@ -875,6 +875,45 @@ python3 scripts/merger_27_one_halving.py | cmp - results/merger-27-one-halving.j
 [Generator](../scripts/merger_27_one_halving.py) · [Receipt](../results/merger-27-one-halving.json). The first new forward step not handled is the next halving off the second crest. The argument excludes no visitor with more than 25 even departures.
 
 
+## Explicit smaller visitors after the second falling block
+
+Use the positive shortcut map $T$: even $x$ goes to $x/2$ and odd $x$ to $(3x+1)/2$. Keep the hypotheses of the [one-halving restart](#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise): $n=n_B$, $B\ge25$, $B\bmod32\in\{17,25\}$, $y=T^{19}(n)$, $Y=y+1=2^a u$ with $a\ge25$ and $u$ odd, and exactly one halving after the rise from $y$. Let $w=(3^a u-1)/2$. Write $s=v_2(w+1)$ for its rising length, $c_2=T^s(w)$ for its even crest and $k=v_2(c_2)$ for its falling length.
+
+**No new visitor on the first halving at even budget 26.** The final odd departure into $c_2$ gives $c_2\equiv2\pmod3$, so $c_2/2\equiv1\pmod3$. An odd departure never outputs this residue, hence every nonempty incoming path to $c_2/2$ must take a final even departure from $c_2$. The previous 25-even exclusion at $c_2$ therefore extends to 26 at this landing. Also the shifted landing is at least $(3/2)^{a+s}Y/4>Y$, so it does not descend below $n$.
+
+**A word that meets on the next odd departure.** In shifted coordinates use $E(X)=(X+1)/2$ and $O(X)=3X/2$, read in forward order. The shadow, starting at zero at the first crest, applies $EO^sE^kO$. Put $L=s+k+2$ and $A=3/2$. The resulting shifted physical and shadow sites are
+$$
+T(c_2/2^k)+1=\frac{A^{a+s+1}Y}{2^{1+k}}+H,\qquad
+H=\frac{3(2^{s+k+1}+3^s-2^{s+1})}{2^L}.
+$$
+Suppose a formal word $W$ of length $L$ has $W(0)=H$, uses $q$ odds, and $d=q-s-1$ satisfies $2\le d<a$. Then
+$$
+T(c_2/2^k)=T^{a-d+L}(m),\qquad m=\frac{Y}{2^d}-1.
+$$
+Indeed $m>0$, and it takes $a-d$ odd departures to shifted $3^{a-d}u$. Multiplication by the alternative word's slope $3^q/2^L$ gives exactly the indicated physical increment above $H$. The target shifted value is an integer since $k$ is exact. Every formal intermediate label is dyadic, and the suffix from it has a power-of-two denominator and odd slope numerator; integrality of the final value forces the intermediate to be integral. Thus every chosen letter has the correct input parity. The clock-19 shifted affine formula gives $Y/4<n+1$ for both classes: the coefficient relative to $n-27$ is $3^{13}/2^{21}<1$, and both clock-19 constants $V$ are less than $28\cdot2^{21}$. So $m<n$.
+
+Here are exact pairs from the second rise and fall. Compute the column $2^LW(0)$ by starting $(N,D)=(0,1)$ and applying $(N+D,2D)$ for $E$, $(3N,2D)$ for $O$. The proof uses only the displayed equalities, not absence of words for other pairs.
+
+| $s$ | Exact $k$ | $W$ | $d$ | Incoming evens | $2^LW(0)$ |
+| ---: | ---: | :--- | ---: | ---: | ---: |
+| 1 | 5 | EOEOOOEE | 2 | 4 | 381 |
+| 2 | 5 | EOOOEOOEE | 2 | 4 | 771 |
+| 3 | 7 | EOOEOOEEOOEE | 2 | 6 | 6177 |
+| 4 | 11 | EOOEEOEOEEEOEOOEE | 2 | 10 | 196755 |
+| 5 | 11 | EOOEEEOOEOOEEEOOEE | 2 | 10 | 393753 |
+| 6 | 13 | EOOOEOOOEEOOOEEEEOOEE | 4 | 10 | 3147531 |
+| 7 | 17 | EOOOEOOEEOEEEEOEOEOOOEEOEE | 4 | 14 | 100669089 |
+| 8 | 17 | EOOEEEEEEOEOEOOOEEEOOOEEOEE | 2 | 16 | 201344739 |
+| 9 | 17 | EOOOEOOEOEEEOEOOOEEEOOOEEOEE | 4 | 14 | 402709161 |
+| 10 | 17 | EOOOEOOEOEOOEEEOOOEEEOOOEEOEE | 4 | 14 | 805477371 |
+
+These are mergers while the original orbit is still above its start: the second fall has its minimum at its endpoint, with shifted value at least $A^{a+s}Y/2^{k+1}>Y$ in every row (check $3^{25+s}>2^{26+s+k}$). The first fall and both rises stay at or above $y$. Each pattern occurs in both exponent classes: the parity-cylinder bijection fixes one refinement modulo $2^{19+1+a+s+k+1}$ of the existing clock-19 residue. If this modulus is $2^\ell$, the values $3^B$ with fixed $B\bmod32$ fill exactly their one residue class modulo 128 within modulus $2^{\ell-12}$, by the order $2^{h-2}$ of 3 modulo $2^h$ for $h\ge3$. Thus arbitrarily large exponents realize every prescribed word.
+
+When $s=1$ there is a direct explanation and three additional cases. In unshifted coordinates $c_2=(3^{a+1}u-1)/4$. The falling block is exactly the final part of the fall of the crest $3^{a+1}u-1$ of the odd run from $2Y-1$. Its effective length is $k+2$. Applying the [four single-fall words](#a-merger-on-the-first-odd-departure-after-four-exact-falling-lengths) there covers $k=5,11,15,19$, giving shifted sources $Y/4,Y/16,Y/64,Y/256$, respectively; they are all below $n+1$. The same coefficient check shows the original orbit stays above $n$ from clock 19 through these meetings.
+
+The short fixed suffixes do not prove that an arbitrary second rise and fall has such a word, nor do they handle a prescribed start that avoids all these pairs. These are variable-clock induction witnesses for precisely the subclasses stated.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
