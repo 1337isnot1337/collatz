@@ -220,6 +220,8 @@ Canceling the exponent shift before denominator clearance gives a stronger pairw
 
 Eliminating the common exponent multiplier between two opening congruences strengthens the spacing for aligned early runs, including three nearly equal runs with arbitrary continuation after the second mark. [Aligned-run elimination](research/descent-or-merger.md#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs)
 
+Moving the second mark to the terminal run leaves the intermediate split grades free in the stated region. Some ordered sign pairs also force the wider gap without the first-overlap condition. [Moving intermediate splits and sign gaps](research/descent-or-merger.md#comparing-the-first-and-terminal-openings-allows-moving-intermediate-splits)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
