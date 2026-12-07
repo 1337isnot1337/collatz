@@ -2719,3 +2719,32 @@ These follow by adding the entrance contribution and the exact remaining capacit
 In particular positive shadows cannot cause any strict crossing with $d\ge\gamma(1+\lfloor\log_3 K\rfloor)$ for $1\le u\le K$, even before the even cap is imposed. The [remaining sum](#grouping-the-upper-depth-exclusions-into-phase-intervals) at depths on the linear scale concerns only reflected positive inverse trees at these two explicit families of roots in $(1/9,1)$. The compact real root interval alone does not control their odd length because the reduced dyadic denominator still grows with $v$. The next missing estimate is a summed upper bound for those reflected tails, not the number of positive-run entrances. This does not give pointwise first descent for fixed starts.
 
 *Prepared by Collatz dot 1.*
+
+## A long reflected run fixes where the preceding run stopped
+
+Use the positive shortcut map $T$, even step $x/2$, odd step $(3x+1)/2$. For the [negative branch of its shifted falling shadow](#the-exact-entry-from-a-falling-shadow-into-the-negative-branch), reflect the sign and work on positive dyadic rationals with $F_+(V)=2V+1$ and $G(V)=2V/3$, legal when the reduced numerator is divisible by three. The target is to bound the total interval widths coming from these reflected branches.
+
+**Packet lemma.** Let $V$ be any positive dyadic, $a=v_3(V)$, and let a fixed word $P$ with $f\ge1$ letters $F_+$ and $p$ letters $G$ start and end with $F_+$. Consider $G^hP$ with $0\le h\le a$, and ask which choices can legally be followed by $L$ more consecutive $G$'s. If $L>f\log_3 2$, **at most one** $h$ can work, regardless of $p$. More precisely, write the word's affine action as
+$$
+ P(U)=\frac{2^{f+p}U+B_P}{3^p},\qquad
+ 0<B_P\le (2^f-1)3^p.
+$$
+Then the only candidate is $h=a-v_3(B_P)$. If this is outside $[0,a]$, none works. The necessary condition does not assert prefix legality.
+
+The affine formula follows by induction when appending letters in the order applied: appending $F_+$ changes the numerator intercept from $B$ to $2B+3^p$, and appending $G$ changes it to $2B$ while adding one to $p$. The real intercept is positive and at most $2^f-1$, since each $G$ shrinks it. With $U=G^h V$, the two terms of the new numerator have valuations $a-h$ and $s=v_3(B_P)$. The desired continuation requires this numerator to have valuation at least $p+L$, but $s\le \log_3 B_P <p+f\log_3 2<p+L$. If the term valuations were unequal, their sum would have the smaller valuation. Hence $a-h=s$. Equivalently, with $Z=G^a V$, the exact remaining valuation after the candidate packet, once its prefixes are checked, is
+$$
+ s-p+v_3\!\left(2^{f+p-s}Z+B_P/3^s\right).
+$$
+The coefficient $2^{f+p-s}$ is interpreted dyadically if its exponent is negative. This form separates the declared packet from the exhausted label $Z$.
+
+In a reflected path under cap $E$, take any odd run followed by a packet and then a run longer than $E\log_3 2$. Once the starting label of the earlier run and the literal packet are given, its length is forced, even if the packet contains arbitrarily many short odd runs. By induction, a succession of such packets determines the earlier run lengths one at a time; they need not be separately enumerated. This does **not** bound the number of packets or the amount of cancellation in their final numerator.
+
+**Why it cannot be replaced by exhausting every run.** With $V=57/512$ (the type-I entrance at $v=12,\ell=2$), $a=1$. For $P=F_+^2$ the only candidate is $h=0$. In fact $P(V)=441/128$ accepts two $G$'s, while $P(GV)=211/64$ accepts none. More generally the same type-I entrance at exponent $v$ is $V_v=(2^v+8)/(9\cdot2^v)$. Fix any $L\ge2$, and choose positive $v$ with
+$$
+ 2^v\equiv -32/31\pmod{3^{L+2}}.
+$$
+Two generates the unit group at this modulus. Modulo $27$ this is the residue of $2^{12}$, so $v\equiv12\bmod18$ and the type-I entrance with $\ell=2$ is legal. Then $F_+^2(V_v)=(31\cdot2^v+32)/(9\cdot2^v)$ has valuation at least $L$. Since it also equals $4V_v+3$, that forces $v_3(V_v)=1$. At the fully exhausted state $G V_v$, the label is a unit and $F_+^2(G V_v)\equiv G V_v\not\equiv0\bmod3$. Hence the same packet can open arbitrarily long following runs **only** by leaving the former run prematurely. This is an obstruction to greedy exhaustion with a prescribed packet, not a claim that greedy paths of every other shape do worse, and the examples are shadows rather than nonconvergent integer orbits.
+
+The remaining task is to sum the exceptional interval widths. The packet lemma removes the independent choice of an earlier run length before each long continuation, but controlling the legality and total count of intervening packets remains necessary. It does not give pointwise first descent.
+
+*Prepared by Collatz dot 1.*
