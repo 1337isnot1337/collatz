@@ -1320,3 +1320,38 @@ C\,2^{hL}\exp\!\left(C(1+B)-c\,\frac{r^2}{L(1+B)^2}\right).
 \tag{26}
 $$
 Indeed equal parity words imply equal starts because the source interval has width less than $2^L$. The same uniform reciprocal budget puts the centered count in $[-H,H]$ whenever the window visits the band, and bounds the terminal centered count below by $-H$ for $H=O(1+B)$. Apply (25) with $\rho=r/L$ and the same terminal Bernoulli-probability bound. The exponent gives information when the number of visits is large relative to $(1+B)\sqrt L$; it does not constrain isolated returns at that scale. In particular the exponent $1/3$ of the stretched-exponential height gain has not changed, nor has this supplied a reason why a single hypothetical escaping orbit must repeatedly produce a dense cluster of low returns.
+
+### Short bridges between rising low landings synchronize their clocks
+
+Let $x_t=T^t(n)$ be the positive shortcut orbit. Consider any finite distinct-state segment and times $t_0<\cdots<t_R$ in it whose landing heights are nondecreasing and all lie in $[Y,X]$, $1\le Y\le X$. Suppose every intervening state is at least $Y$ (no upper bound on an intervening excursion). This holds, for example, for consecutive suffix minima of an unbounded positive orbit. Define $W=\log(X/Y)$, $\theta=\log_3 2$, and for bridge $i$ set $\ell_i=t_{i+1}-t_i$, $a_i$ equal to its odd-departure count, and $d_i=a_i\log3-\ell_i\log2$. Let
+$$
+E=\sum_{t_0\le t<t_R,\ x_t\ {\rm odd}}\log(1+1/(3x_t)).
+$$
+The same dyadic sum from (21) gives $E\ll Y^{h-1}$ with $h=H_2(\theta)$: the common-clock discard at a cutoff $Z$ is $O((1+\log Z)^2)$, whose reciprocal-weighted shell sum above $Y$ is $O(Y^{-1}(1+\log Y)^2)=O_h(Y^{h-1})$.
+
+**Synchronization.** Fix any integer duration cap $D\ge1$. Among bridges with $\ell_i\le D$, discard those with $|d_i|\ge(\log3)/(4D)$. The numbers discarded of positive and negative sign are at most $4DW/\log3$ and $4DE/\log3$, respectively. All undiscarded bridges (if any) have $(a_i,\ell_i)=m_i(p,q)$ for a **single** reduced fraction $p/q$, which is a continued-fraction convergent of $\theta$. Moreover with $d_*=p\log3-q\log2\ne0$ they satisfy
+$$
+\sum_{\rm undiscarded}\ell_i\ \le\
+\frac{q}{|d_*|}\begin{cases}
+W,&d_*>0,\\
+E,&d_*<0.
+\end{cases}
+\tag{27}
+$$
+These bounds apply to arbitrary excursions between the landings and do not require the returns to have positive temporal density.
+
+For the proof let $e_i$ be the sum of logarithmic corrections on the bridge and $g_i=\log(x_{t_{i+1}}/x_{t_i})\ge0$. The exact identity is $d_i=g_i-e_i$. Hence $\sum d_i^+\le W$ and $\sum d_i^-\le E$ even over the full collection, proving the discard bounds. For any two undiscarded bridges the determinant satisfies
+$$
+|a_i\ell_j-a_j\ell_i|
+=\frac{|d_i\ell_j-d_j\ell_i|}{\log3}<1/2.
+$$
+It is an integer, so it vanishes, giving the common reduced pair. Its approximation obeys $|p/q-\theta|=|d_i|/(\ell_i\log3)<1/(4q^2)$ and is therefore a convergent by Legendre's criterion. Irrationality of $\theta$ gives $d_*\ne0$. Summing the same-sign increments $|d_i|=m_i|d_*|$ and using the appropriate budget gives (27). In particular if $4D(W+E)<\log3$, no short bridge is discarded. If $Y\to\infty$ and $X/Y\to1$, neither sign can keep using a member of a fixed finite palette of reduced pairs: both budgets tend to zero while each member has a fixed nonzero $|d_*|$.
+
+**An exact constraint when two clock ratios do differ.** For any two bridges let $F_i=|2^{\ell_i}-3^{a_i}|$ and $\mathcal D=|a_i\ell_j-a_j\ell_i|>0$. Then
+$$
+\gcd(F_i,F_j)\mid\gcd(2^{\mathcal D}-1,\,3^{\mathcal D}-1).
+\tag{28}
+$$
+Indeed any common divisor is prime to six. Modulo that divisor, use $2^{\ell_i}=3^{a_i}$ and $2^{\ell_j}=3^{a_j}$; raising them to $a_j,a_i$ and eliminating the right sides yields the assertion for powers of two, and raising to $\ell_j,\ell_i$ and eliminating the left sides gives it for powers of three. For a bridge from $x$ to $x+d$ the affine numerator is $A=2^\ell d+(2^\ell-3^a)x$. The rational fixed point of its parity word has reduced denominator $F/\gcd(F,d)$ because $F$ is odd. Thus different bridges with determinant one have coprime rational-shadow denominators even after reduction. This imposes an arithmetic distinction, not a proof that those shadows intersect or give smaller-start mergers.
+
+**Scope.** Repeated use of one clock is compatible with finite positive realizations: for any fixed $R$ and arbitrarily small relative width choose an upper convergent $p/q$ of $\theta$ with $q$ large, and prescribe $R$ copies of $O^p E^{q-p}$. By the finite parity bijection every sufficiently large start in one residue class realizes the full word. Each complete endpoint rises since its multiplier is $3^p/2^q>1$, and its intermediate states are above its own entrance because the odds are followed by halvings. As the start grows in that class, the endpoint ratio tends to $(3^p/2^q)^R$, which tends to one as the chosen upper convergent grows. This varies the positive start, and does not prove the synchronized clock can occur infinitely on one orbit. The missing step is to obtain a second incompatible clock or enough short bridges on that one orbit to exhaust (27); arbitrarily long isolated gaps are not covered.

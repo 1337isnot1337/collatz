@@ -330,3 +330,5 @@ The [temporal height comparison](exceptional-paths.md#from-uniform-spatial-spars
 The [low-return comparison](exceptional-paths.md#chronological-low-returns-through-unrestricted-excursions) distinguishes temporal quantiles, original-height occupation, and spatial compression.
 
 The [strip occupation moment comparison](exceptional-paths.md#strip-occupation-moments-and-the-quadratic-return-penalty) credits the probabilistic antecedent and separates the sharper deterministic cluster count from a missing recurrence theorem.
+
+The [bridge synchronization comparison](exceptional-paths.md#arithmetic-synchronization-of-short-bridges-between-rising-landings) separates global contraction-clock counts and single-word rotations from collinearity of short returns on one segment.
