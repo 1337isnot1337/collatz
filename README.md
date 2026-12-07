@@ -54,6 +54,8 @@ Paired odd inverse branches do exist, but the complete clock-nine palette has fi
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
 
+A sufficiently separated merger yields a smaller coefficient-safe start even when the incoming path initially contracts. This supplies a finite check for a given witness, not coverage of all candidate starts. [Height-gap criterion](research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
+
 ## Repository layout
 
 | Path | Contents |

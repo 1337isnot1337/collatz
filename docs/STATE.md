@@ -42,6 +42,8 @@ For a different induction, allow a visit to $7\bmod8$ or $4089\bmod4096$ as an a
 
 A smaller-start merger also transfers the stronger infinite coefficient condition if the smaller start's incoming prefixes all expand and its final coefficient dominates the original prefix's coefficient. Two ternary progressions are thereby excluded from the least coefficient-safe start, should one exist. Extending this to arbitrary such starts is open. [Transfer lemma and two parity words](../research/descent-or-merger.md#a-merger-that-transfers-a-positive-prefix-coefficient)
 
+The incoming path need not expand before a merger. If the path from a smaller visitor has some value $r$ with $r$ times its remaining multiplicative correction below the original start, a finite prefix minimum gives a smaller coefficient-safe seed. The tail estimate makes this automatic for a sufficient sublinear height gap, and the existing five-even crest witness certifies a third progression. An orbit-specific witness for the remaining candidates is open. [Finite certificate and height-gap bound](../research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

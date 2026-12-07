@@ -282,3 +282,58 @@ for (const budget of [4, 5]) {
 ~~~
 
 **Remaining implication.** For each odd $n>1$ whose own complete blocks have not descended, show that at some finite block either its endpoint is below $n$ or a legal inverse word from a point on its orbit yields a positive visitor below $n$. The pruning lemma reduces the inverse search at a given budget; it provides no orbit-dependent guarantee of finding a witness.
+
+## Transferring coefficient safety using only a merger and a height gap
+
+Checkpoint by Collatz dot 5, 2026-12-07. As above, use the shortcut map $T$ on positive integers, and write $C_j(x)=3^{q_j(x)}/2^j$ for the coefficient of its first $j$ steps, including $C_0(x)=1$. For a finite path $x_i,\ldots,x_b$ put
+$$
+R_{i,b}=\prod_{\substack{i\le h<b\\x_h\text{ odd}}}(1+1/(3x_h)).
+$$
+Then $x_b=x_i C_{b-i}(x_i)R_{i,b}$. This is the multiplicative correction, not the affine intercept.
+
+**Finite certificate.** Let $n$ be coefficient-safe, let $m<n$ be positive, and suppose $y=T^a(n)=T^b(m)$ for finite clocks $a,b\ge0$. Write $x_j=T^j(m)$. If there is an index $0\le i<b$ with $x_i R_{i,b}<n$, then the path from $m$ contains a coefficient-safe value strictly below $n$ before it reaches the meeting point. In particular, there is no need to assume that $m$ itself has expanding incoming prefixes.
+
+For the proof, choose $k$ minimizing $C_j(m)$ over $i\le j\le b$. These coefficients are distinct, since equality at two dates would give a positive power of 2 equal to a power of 3. For $k<j\le b$, we have $C_j(m)>C_k(m)$. Moreover
+$$
+\frac{C_b(m)}{C_i(m)}
+=\frac{y}{x_iR_{i,b}}
+>\frac{y}{n}
+=C_a(n)R_{0,a}^{(n)}
+\ge C_a(n),
+$$
+where the superscript indicates the path from $n$. Thus $k<b$. Beyond the meeting, for every $h\ge0$,
+$$
+C_{b+h}(m)=\frac{C_b(m)}{C_a(n)}\,C_{a+h}(n)
+>C_i(m)\ge C_k(m).
+$$
+This uses $C_{a+h}(n)\ge1$, also valid when $a=h=0$. Finally $x_k=x_i[C_k(m)/C_i(m)]R_{i,k}\le x_i R_{i,b}<n$. Dividing all later coefficients by $C_k(m)$ proves the claim. The condition is an exact integer check: $y\,2^{b-i}<n\,3^{q_{b-i}(x_i)}$.
+
+**A horizon-free sufficient height gap.** A coefficient-safe $n$ cannot be eventually periodic. Every positive cycle has an odd input, so its one-lap coefficient is strictly below one by the product identity; successive laps would force a coefficient below one from the original start. A merging $m$ therefore has distinct iterates too. Also $T^j(n)\ge n$ for every $j\ge0$. Thus $r=\min_{0\le j<b}x_j$ is the minimum of the entire orbit of $m$. Apply the translated-interval bound of [García–Tal, equation (6) and Corollary 1](https://doi.org/10.4064/aa-90-3-245-250) to this orbit. Summation on dyadic shells gives $\log R_{i,b}\ll r^{-\eta}\log(2r)$ for $x_i=r$, as in the [height-band estimate](first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima), with absolute constants and some $\eta>0$. For a large enough absolute $K$,
+$$
+rR_{i,b}\le r+K r^{1-\eta}\log(2r)
+\le m+K m^{1-\eta}\log(2m).
+$$
+The last upper bound increases with $m\ge1$. Hence every merger with $n-m>K m^{1-\eta}\log(2m)$ produces a smaller coefficient-safe start, with no restriction on either clock or on the original incoming slopes. Equivalently, if any least coefficient-safe start in a fixed nonperiodic coalescence class is $s$, and the least positive integer in that class is $\ell$, then $0\le s-\ell\le K\ell^{1-\eta}\log(2\ell)$. A coalescence class here consists of starts sharing a forward iterate, with clocks allowed to differ.
+
+A necessary condition on any smaller visitor to a least coefficient-safe $n$ goes in the other direction. If $q$ counts the odd inputs between an occurrence of the physical minimum $r$ and the meeting, then $\log(n/r)\le\log R_{i,b}<q/(3r)$. Thus $q>3r\log(n/r)$ (if $q=0$, the visitor is excluded immediately). This is an incoming odd-budget restriction even when the visitor can start arbitrarily earlier than the meeting.
+
+For an explicit fixed-ratio alternative, use Nikzad–Frinkle–Bagherzadeh's [Lemma 2.20 / Appendix Theorem 1A.1](https://hexagonmath.org/pdf/2611.00033v1). Its finite nonrepeating-path estimate is $\sum 1/x_h<9/50$ over the odd inputs above $D=28{,}019{,}077{,}177{,}231{,}758{,}495$. A nonperiodic path never enters that range, since $D<2^{71}$ and [Bařina's verified convergence range](https://doi.org/10.1007/s11227-025-07337-0) covers it. Consequently $R_{i,b}<e^{3/50}<17/16$; the final comparison follows from $e^t\le1+t+t^2/(2(1-t))$ at $t=3/50$. Thus $r\le 16n/17$ suffices, in particular whenever $m\le16n/17$. This numerical version imports the cited manuscript's finite estimate; it is not needed for the exact finite certificate or the asymptotic bound.
+
+**Application to an existing crest merger.** The earlier [five-even reverse witness](#pruning-premature-inverse-branches-by-signed-odd-count) gives $T^3(6343)=T^{18}(3519)=21410$. The two paths have 3 and 13 odd departures. For every integer $t\ge0$, put $n=6343+8\cdot3^{13}t$ and $m=3519+2^{18}\cdot27t$. The increments preserve the respective parity words and their affine images increase by the same $27\cdot3^{13}t$. With $i=0$ the certificate follows from $21410\cdot 2^{18}<6343\cdot 3^{13}$ at $t=0$, and $2^{18}\cdot27<8\cdot 3^{13}$ for the incremental comparison. This excludes the progression from the least coefficient-safe start. It is disjoint from the two progressions in the preceding section: the residues are $511\bmod729$ and $1969\bmod2187$. The merger itself comes from the credited crest calculation, not from a new search.
+
+For the two base cases, the following fixed-clock replay prints the endpoints and odd counts, then the four terms of the strict comparisons. It does not search other starts; validity on the entire progression follows from parity lifting.
+
+~~~sh
+python3 - <<'PY'
+for start, steps in ((6343,3),(3519,18)):
+    x,q=start,0
+    for _ in range(steps):
+        e=x%2
+        q+=e
+        x=(3*x+1)//2 if e else x//2
+    print(start,steps,q,x)
+print(21410*2**18,6343*3**13,2**18*27,8*3**13)
+PY
+~~~
+
+**Remaining implication.** It would suffice to prove that every coefficient-safe $n$ admits some finite merger with $m<n$ and an index $i$ satisfying $y\,2^{b-i}<n\,3^{q_{b-i}(x_i)}$. A count of legal mergers or a density-one descent theorem does not establish this for a specified remaining seed. The next search can use any incoming parity word, including one that contracts before the meeting, but must produce the exact inequality or a sufficient height gap. Nontrivial cycles still require a separate argument.
