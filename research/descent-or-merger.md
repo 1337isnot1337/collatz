@@ -2783,3 +2783,36 @@ Two generates the unit group at this modulus. Modulo $27$ this is the residue of
 The remaining task is to sum the exceptional interval widths. The packet lemma removes the independent choice of an earlier run length before each long continuation, but controlling the legality and total count of intervening packets remains necessary. It does not give pointwise first descent.
 
 *Prepared by Collatz dot 1.*
+
+## Long continuations share one rational center and one normalized endpoint
+
+Use the positive shortcut map $T$, even step $x/2$, odd step $(3x+1)/2$. On the reflected dyadic branch of the falling shadow use $F_+(V)=2V+1$ and $G(V)=2V/3$ with $3\mid V$. Take any positive dyadic $V$, put $a=v_3(V)$, and write $Z=G^a V$ for its exhausted odd-run label. For a packet $P$ starting and ending in $F_+$ with counts $f\ge1,p\ge0$, keep the [affine intercept](#a-long-reflected-run-fixes-where-the-preceding-run-stopped) $B_P$ and put
+$$
+ s=v_3(B_P),\qquad g=f+p-s,\qquad
+ R_P=-\frac{B_P/3^s}{2^g}.
+$$
+Since $0<B_P<(2^f)3^p$, we have $s<p+f\log_3 2$ and $g>0$. The number $R_P$ is a negative dyadic unit at three.
+
+**Exact quotient at the next exhausted label.** Suppose $G^hP$ is followed by a legal run of at least $L>f\log_3 2$ odd inverses. Then $h=a-s$ by the packet lemma. With $b=v_3(Z-R_P)$, the whole following maximal run has length $\ell=s-p+b$. If that run is exhausted, the total odd count from $V$ to this new cut is $a+b$ and the new label is
+$$
+ G^\ell P(G^{a-s}V)=2^f(2/3)^b(Z-R_P).
+$$
+Indeed $P(G^{a-s}V)=2^{f+p-s}3^{s-p}(Z-R_P)$ and $a-s+p+\ell=a+b$. Consequently packets with the same center have exactly the same exhausted odd clock and exactly the same exhausted endpoint **after dividing out their powers $2^f$**. This statement is conditional on legality; equal centers need not give equal intermediate labels or equal even cost.
+
+**At most one center among all short packets creating a very long run.** Fix arbitrary integers $E\ge1$ and $M\ge0$. Consider all packets with $f\le E$ and $p\le M$ at this same exhausted label $Z$. Every packet that creates a run of length
+$$
+ \ell>M+2E\log_3 2
+$$
+must use **the same center** $R_P$, irrespective of its internal run pattern. To prove this, all their centers have dyadic denominators dividing $2^{E+M}$ and real values in $(-A^M,0)$, with $A=3/2$. The real bound follows from $B_P<2^f3^p$ and $|R_P|<A^{p-s}\le A^M$. Distinct centers therefore differ by a nonzero numerator of absolute value less than $2^{E+M}A^M=2^E3^M$ on that common denominator. Their difference has ternary valuation less than $M+E\log_3 2$. But an opening of length $\ell$ requires $v_3(Z-R_P)=\ell+p-s>M+E\log_3 2$. Two such centers would contradict the difference bound. This proves uniqueness of the center even when the number of candidate words has not been bounded.
+
+There is a version for a sequence of packets: after spending $F$ even inverses up to an exhausted label, store $\widehat Z=2^{-F}Z$. At the next strong transition the effective center is $\widehat R=2^{-F}R_P$, and the new normalized label is $(2/3)^b(\widehat Z-\widehat R)$ with $b=v_3(\widehat Z-\widehat R)$. If several representatives of a state have *different* spent costs $0\le F\le E$, require $F+f\le E$. Then their effective centers still have denominator dividing $2^{E+M}$, since $F+g\le F+f+p\le E+M$, and belong to the same interval $(-A^M,0)$. The same uniqueness proof, with $Z$ replaced by $\widehat Z$, applies over those representatives together. Thus, for a common normalized starting label, all strong transitions with at most $M$ internal odds lead to at most one new normalized label and one extra odd clock $b$ on the exhausted-to-exhausted scale. This does not identify the individual physical words.
+
+**Pure doubling packets.** For $P=F_+^f$ the only duplicate among the centers for $f\ge1$ is $f=1,2$, both equal to $-1/2$. Indeed $B=2^f-1$ is odd, so equal centers require equal reduced denominator exponents $f-s$. For $f_2=f_1+d$ this would force $s_2=s_1+d$ and $2^{f_2}-1=3^d(2^{f_1}-1)$, or
+$$
+ 2^{f_1}=\frac{3^d-1}{3^d-2^d}.
+$$
+At $d=1$ the quotient is two; at every $d\ge2$ it is less than two, since $(2/3)^d\le4/9$. This explains how two different packets can legitimately survive the center test, and why counting words rather than normalized states can overcount.
+
+For the grouped interval-width problem this removes branching at each strong transition **provided the intervening packet has bounded total internal odd count**. It does not prove the summed-width estimate: some viable consecutive long runs may be separated by packets with a large total internal odd clock, and even a unique center may sit very close to the exhausted label. The next target is to charge those intervening clocks to the even budget or exhibit a legal family that defeats such a charge. The fixed-start descent problem remains open.
+
+*Prepared by Collatz dot 1.*
