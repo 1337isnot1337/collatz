@@ -234,6 +234,9 @@ The [short sixth-even alternate-parent census](../research/descent-or-merger.md#
 
 The [long sixth-even classification](../research/descent-or-merger.md#five-new-long-clock-sixth-even-mergers) adds five whole-class alternative-parent families to nine inherited families, and one inherited absorbing branch remains conditional on its clock. The sixth-odd doubling-ray formula is exact, but the non-original parents still need comparison.
 
+The [short sixth-odd classification](../research/descent-or-merger.md#exact-short-sixth-odd-costs-from-the-doubling-ray-alternatives) opens 77 previously empty cells, with exact capped minima on all 1,200 short sixth-odd cells: 364 whole-class, 28 partial, 808 excluded. Three phase/suffix pairs have absorbing targets that must be handled separately at long clocks.
+
+
 
 
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.

@@ -464,3 +464,5 @@ The [short fifth-site merger certificate](research/descent-or-merger.md#exact-sh
 The [short sixth-even certificate](research/descent-or-merger.md#exact-short-sixth-even-costs-with-an-alternate-parent) compares both predecessor routes and gives exact minima within its stated even-step budget.
 
 The [long sixth-even table](research/descent-or-merger.md#five-new-long-clock-sixth-even-mergers) gives five additional whole-class witnesses and completes the stated sixth-even classification.
+
+The [short sixth-odd table](research/descent-or-merger.md#exact-short-sixth-odd-costs-from-the-doubling-ray-alternatives) includes all alternate inverse routes under the cap, with no bound on odd departures.
