@@ -3356,3 +3356,29 @@ At a given normalized state, all gains above $E\log_3 2$ from packets of cost at
 This resolves the earlier unbounded-$p$ obstruction for *first records*, not arbitrary positive-gain packets. It does not bound the size of a gain on even one packet: the dyadic $Z$ already depends on the fall exponent and earlier valuations. In particular a finite packet alphabet does not bound the width of one high-clock group. The next step is to exploit the bounded dyadic centers and bounded look-back to control the succession of large gains as a function of that exponent. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## A single modular candidate for a jump over an odd-grade cut
+
+Use the shortcut Collatz map on positive integers, with even step $x/2$ and odd step $(3x+1)/2$. Work here only with its reflected falling shadows, with positive dyadic label $V$, maps $F_+(V)=2V+1$ and $G(V)=2V/3$ when $v_3(V)\ge1$. Take $Z=G^{v_3(V)}V$ and measure all projected grades relative to the initial one. Fix integers $E\ge1$, $H\ge0$, and write $A=3/2$.
+
+**Aggregate center.** In a sequence of [record packets](#record-odd-grades-use-only-packets-legal-from-zero), let $f_i$ be packet $i$'s even cost, $c_i=-R_i\in2^{-f_i}\mathbb Z\cap(0,1)$ its positive center, and $b_i>0$ its grade gain. Put $F_j=\sum_{i\le j}f_i$, $B_j=\sum_{i\le j}b_i$, and $F_0=B_0=0$. The exhausted label after packet $j$ is
+$$
+ Z_j=2^{F_j}A^{-B_j}(Z+C_j),\qquad
+ C_j=\sum_{i=1}^j 2^{-F_{i-1}} A^{B_{i-1}}c_i,\qquad v_3(Z+C_j)=B_j.
+$$
+The formula follows by substituting $Z_j=2^{f_j}A^{-b_j}(Z_{j-1}+c_j)$, and the valuation follows because $Z_j$ is a unit at three. If $F_j\le E$ and $B_{j-1}\le H$, then
+$$
+ C_j\in2^{-(E+H)}\mathbb Z,\qquad 0<C_j\le A^H(1-2^{-F_j})<A^H.
+$$
+Indeed each denominator divides $2^{F_i+B_{i-1}}$. Also $c_i\le1-2^{-f_i}$, so replacing each $A^{B_{i-1}}$ by $A^H$ leaves a sum telescoping to $1-2^{-F_j}$.
+
+**Compute a bound at the cut without enumerating histories.** Let $L=H+\lfloor E\log_3 2\rfloor+1$, $M=3^L$, and $I$ be the least nonnegative residue of $-2^{E+H}Z$ modulo $M$ (the dyadic denominator is invertible). Any first packet landing above $H$ and at grade at least $L$ has $B_{j-1}\le H$, and its aggregate center gives a positive integer $2^{E+H}C_j<2^E3^H<M$ in that residue class. Thus:
+- If $I=0$ or $I\ge2^E3^H$, **every first crossing of $H$ ends below $L$**.
+- Otherwise there is exactly one *candidate aggregate center* for a first crossing that lands at grade at least $L$, across all packet histories. If such a crossing exists, its grade is exactly $v_3(2^{E+H}Z+I)$, and its exhausted label divided by $2^{F_j}$ is exactly $A^{-B_j}(Z+I/2^{E+H})$. The valuation here is finite because the argument is positive.
+
+Consequently a ceiling for the first ending grade above $H$ is $L-1$ in the first case, and $v_3(2^{E+H}Z+I)$ in the second. Since each crossing spends a nonempty packet, this gives a deterministic upper bound on the total grade after at most $E$ packets: start at $H=0$, update $H$ to the greater of itself and this ceiling, and repeat $E$ times, always with the original $Z,E$. Inductively if a path's grade after $j-1$ packets is at most the prior $H$, its $j$th packet either stays below the cut or is its first crossing. All earlier grades are smaller, so this upper bound does not assume the paths actually attaining successive ceilings are compatible.
+
+The residue's presence alone does not certify a packet crossing. For example, $V=Z=2$, $E=2$, $H=0$ gives $L=2$ and $I=1$ since $-8\equiv1\bmod9$, suggesting the grade-two candidate $1/4$. The only legal nonempty words within the even budget are $F_+$ and $F_+^2$, ending at $5$ and $11$; no odd inverse is possible at any of the three labels. Thus the exact gain is zero. The ceiling replaces all low histories by one modular calculation, but must still be bounded for the actual fall roots; it can overestimate even the first jump. A route to a linear-window result is to bound the ceilings on the candidate fall exponents, or to certify the feasibility of the uniquely selected center before charging its full gain. This lemma does not prove descent for any hitherto unresolved fixed start.
+
+*Prepared by Collatz dot 1.*
