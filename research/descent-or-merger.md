@@ -1816,7 +1816,7 @@ $$
 $$
 Subtracting both costs from $611/1280$ gives the claimed $1787/6400$.
 
-**Physical cut and second halving.** Fix $E\ge1$, choose $H$ least with $A^H>2^{2E}$, and take $s\ge H$ and $X\ge2^E3^H$. A fraction at least $1787/6400$ of the finite length classes then blocks physical smaller visitors $m<x$ within budget $E$ along rays $0\le d\le E$. Indeed a first crossing at depth $j$ needs at most $j+H$ odd inverses, and is coupled by at least $s+j$ ternary digits. The signed positive cuts bound the relevant deviation depth as before. A slope above one has excess at least $3^{-H}$ if the odd count exceeds $j$, and at least one otherwise (except identities that just undo matching steps); its intercept is at least $-(2^E-1)$. Odd inverses cannot pass either kind of anchor, whose shifted label is a unit.
+**Physical cut and second halving.** Fix $E\ge1$, choose $H$ least with $A^H>2^{2E}$, and take $s\ge H$ and $X\ge2^E3^H$. A fraction at least $1787/6400$ of the finite length classes then blocks physical smaller visitors $m<x$ within budget $E$ along rays $0\le d\le E$. Indeed a first crossing at depth $j$ needs at most $j+H$ odd inverses, and is coupled by at least $s+j$ ternary digits. The signed positive cuts bound the relevant deviation depth as before. For a word with an even inverse, a slope above one has excess at least $3^{-H}$ if the odd count exceeds $j$, and at least one otherwise; its intercept is at least $-(2^E-1)$. Pure odd inverses cannot pass an anchor, whose shifted label is a unit, and therefore cannot give a smaller visitor.
 
 Let the complete rise from $x$ have $a$ odd departures, followed by exactly one halving, and assume
 $$
