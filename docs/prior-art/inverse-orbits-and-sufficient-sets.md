@@ -78,6 +78,16 @@ From the repository root, replay the path endpoints, affine coefficients, compar
 python3 scripts/replay_semigroup_tables.py | cmp - results/semigroup-tables.json
 ~~~
 
+A second replay reads Tables 1–2 directly from the arXiv v2 PDF with Poppler. It matches all 28 class-bit strings, 56 exact ratios and 56 four-place approximations. Of the 202 shortcut steps and 22 multiplications in the printed paths, its sole discrepancy is the intermediate value after 10,965. The companion-table replay evaluates all 26 expanded and symbolic products in the published *Monthly* table. Five expressions differ from their left-hand sides, in the four rows described above. [Source audit](../../results/semigroup-source-audit.json) · [Companion-table products](../../results/wooley-table.json)
+
+~~~sh
+python3 scripts/replay_wooley_table.py | cmp - results/wooley-table.json
+curl -fsSL https://arxiv.org/pdf/math/0411140v2 -o /tmp/collatz-math-0411140v2.pdf
+python3 scripts/audit_semigroup_source.py /tmp/collatz-math-0411140v2.pdf | cmp - results/semigroup-source-audit.json
+~~~
+
+Caraiani's Theorem 3.1 gives a direct example of how much information semigroup membership can lose. For the shortcut $5x+1$ map, the multiplicative semigroup of $T(x)/x$ contains $1/n$ for **every** positive $n$. Expanding the identities for $1/3$, $1/7$ and $1/11$ in her Table 1 gives $2^{-12}(8/3)^3(18/7)(28/11)(33/13)=1/13$. Yet the actual orbit is $13,33,83,208,104,52,26,13$. The membership certificate and this cycle coexist for the same start. [Caraiani, Table 1 and Theorem 3.1](https://doi.org/10.1016/j.aam.2010.01.009) · [Author text, p. 7](https://www.ma.imperial.ac.uk/~acaraian/papers/semigroups.pdf#page=7) · [Exact replay](../../results/semigroup-tables.json)
+
 ## Sufficient progressions and residue visits
 
 Kenneth M. Monks proved that every nonconstant arithmetic progression of positive integers is *sufficient*. For each positive start $x$ there is an element of the chosen progression whose forward orbit meets that of $x$. Consequently, convergence of every member of even a single survivor class, such as $27\bmod4096$, would imply convergence of all starts. Descent below the starting value just once is a weaker property. For example, every even start has that property by definition. A proof that each member drops below its own start still needs control of where the smaller values go. [Monks (2006), Theorem 1.1](https://doi.org/10.1090/S0002-9939-06-08567-4)
