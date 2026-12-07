@@ -466,3 +466,40 @@ python3 scripts/merger_927_even_obstruction.py | cmp - results/merger-927-even-o
 ```
 
 The fixed-word extension is the affine arithmetic behind [stgoa's pinned R81 cells](https://github.com/stgoa/collatz/blob/d99505da4bc51849169cce0a7a46f0fce302afd0/areas/convergence/results/fixed-word-history-cells/README.md), with separate shortcut clocks here. Ternary propagation follows Collatz dot 1's [even-budget precision lemma](descent-or-merger.md#exact-ternary-precision-for-an-even-budgeted-inverse-tree); the extra step is to check the discrete multiplicative gap before transferring absence of smaller visitors. The explicit mixed word shows that the ladder misses reachable subclasses. The rest of the one-halving branch needs a proof assigning legal words to its actual starts, or showing descent; neither bounded search nor this positive cylinder supplies such a selector.
+
+### Pulling the mixed word back along a shared suffix
+
+The clock-42 word need not wait for the restart. Its first 32 reverse steps retrace the original trajectory exactly, including the protected odd tail. They terminate at original clock 10, where the next reverse odd move departs from the original reverse word. Removing the common suffix from both paths leaves clocks $10,29$ and odd counts $7,19$. The difference in counts remains twelve, while the number of incoming evens falls from twelve to ten. This is movement of the actual meeting site, not a shortening on just one side.
+
+Reducing the affine identity to its least positive original representative gives a wider certificate:
+$$
+\begin{aligned}
+ N&=348{,}614{,}559+2^{10}3^{12}t,\\
+ M&=343{,}922{,}335+2^{29}t,\qquad t\ge0,\\
+ T^{10}(N)&=T^{29}(M)=744{,}550{,}823+3^{19}t.
+\end{aligned}
+$$
+The original word is `OOOOOEOOEE`; the smaller source follows `OOOOOEOOOEOOOEOOOEOOEOOEEEEEO`. They give the displayed seed equality, and the two increments preserve their respective words and scale its endpoint by the same increment. The source is smaller at the representative and $2^{29}<2^{10}3^{12}$. The original word has strictly expanding coefficients at every nonempty prefix and nonnegative affine offsets, so the merger is before descent throughout.
+
+The binary part $N\equiv927\pmod{1024}$ meets exactly three of the 144 retained parents modulo 4096: 927, 1951 and 3999. The ternary selector is $520704\bmod531441$, which is $198\bmod729$; it stays in the residual mod-9 class and is not hit by the earlier six-excess selector at that residue. The [same mixed-exit replay](../scripts/merger_927_mixed_exit.py) now computes the common suffix, reduces the representatives, verifies both endpoints, and reads the retained parents from the depth-12 certificate. This proves a broader positive class but gives no selector for the other ternary lifts of those parents. The next useful question is whether the last 29-letter inverse itinerary has alternatives that cover more of the $198\bmod729$ family rather than just this one fine ternary lift.
+
+
+### The exact clock-ten selector at ten incoming evens
+
+There is a finite exact answer at the earlier site, without bounding the incoming clock. Restrict to $N\equiv927\pmod{1024}$ and $N\equiv198\pmod{729}$, and ask whether a smaller positive visitor to $T^{10}(N)$ exists with at most ten incoming even departures. The answer is **yes** precisely for
+$$
+ N\equiv13320\pmod{3^{11}}
+ \quad\text{or}\quad
+ N\bmod 3^{12}\in\{233478,269199,308565,420102,520704\}.
+$$
+The first selector has minimum incoming even budget nine, the other five have minimum ten. Equivalently, eight out of 729 refinements to ternary precision twelve work; the other 721 need a greater even budget **at clock ten**, or a different original site.
+
+**Why the census is complete.** Write $N=927+1024\cdot729u$. Then $T^{10}(N)=1982+3^{13}u$, with seven original odd departures. Refine $u\bmod729$; the target stride becomes $3^{19}$ and the original-start stride becomes $1024\cdot3^{12}$. All inverse words with at most 19 odd divisions are therefore legal exactly when they are legal at the representative, since the stride retains a factor of three before each such division. An inverse word with $q=19$ and $e\le10$ odd and even counts already has affine slope at most $2^{19}/3^{12}<1$ relative to the original start. So no path with more than 19 odds can contribute a new residue after the first contracting prefix. The exact census on each representative follows every legal inverse up to ten evens and 19 odds, stopping a branch sooner if its affine slope falls strictly below one or if its slope is one and its representative is smaller.
+
+The [replay](../scripts/merger_927_clock10_selectors.py) records 431,010 nodes. At every successful stopping branch its representative visitor is already smaller, so the witness works for **every** lift, not just all sufficiently large lifts. No expansive branch has a smaller representative. On the 721 unmarked residues every possible branch thus has nonnegative height gap at the representative and slope at least one. A longer word would have had a contracting prefix at its nineteenth odd inverse, which the exhaustive search would have found. This proves the exclusion for every lift, not just for the tested representatives. The odd-count-18 words with nine evens give the same selector modulo $3^{11}$ (three rows modulo $3^{12}$), yielding the compressed statement above.
+
+```sh
+python3 scripts/merger_927_clock10_selectors.py | cmp - results/merger-927-clock10-selectors.json
+```
+
+This completes one bounded-cost selector, not the full induction step. The actual unresolved case here is how to obtain a later smaller-source witness or strict descent for **every** remaining start, without a fixed incoming-even budget. Increasing this one site's budget need not be the best way to cover the remainder.

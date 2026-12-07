@@ -82,6 +82,8 @@ The repeatable nine-even visitor cannot be smaller once its anchor reaches $x+7\
 
 A mixed incoming word gives a clock-42 smaller visitor on 927 lifts missed by every short balanced ladder arm. A different explicit progression first descends at clock 165 and has no earlier smaller visitor using at most twenty incoming evens. The latter uses an exact ternary precision and a separate affine slope gap. [Two certificates and limits](../research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
+Pulling the mixed visitor back through its common suffix gives a clock-ten identity on three retained binary parents. For the shared 198-mod-729 class, an exact selector decides the ten-even incoming budget on all ternary lifts: eight of 729 refinements have a witness and 721 do not. [Complete bounded-cost selector](../research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
