@@ -1227,3 +1227,13 @@ python3 scripts/merger_927_two_even_clock50.py
 python3 scripts/merger_927_two_even_clock50_lifts.py
 ```
 The discovery pass searches indices \(0\le i<100000\) subject to the one-halving and ternary filters; it stops each original orbit at first descent, a cheaper visitor, or clock 300. It is not used to justify the classification or the infinite lift. The exact certificates have no incoming clock cap and are unrelated to a proof of universal descent. See the [prior-art comparison](../docs/prior-art/mergers-and-sieves.md#mixed-late-two-even-landing-gate).
+
+### An actual lift in the new upper band
+
+The residue-236 row is realized by \(n=95912863=927+4096\cdot23416\), with actual clock 61, landing \(168568364\), even original predecessor \(337136728\), and smaller source \(88793211\) following the forward word OOEOOEO. The single-even word OEOO is legal here, but its source \(99892363\) is greater than \(n\), which is why the earlier one-even height test cannot use it. The first descent is clock 62. For every integer \(u\ge0\), the same merger holds on
+\[
+N=95912863+2^{62}3^2u,\quad
+M=88793211+2^8 3^{36}u,\quad
+T^{61}(N)=T^7(M)=168568364+2\cdot3^{41}u.
+\]
+The original coefficient \(3^{39}/2^{61}\) is between \(27/16\) and \(243/128\), and the witness stride ratio is below 1. The exact replay checks 123 fresh nodes to exclude the two-even budget before 61 and four nodes to exclude the one-even budget at 61. The same guard and slope checks as in the preceding certificate preserve all these exclusions at ternary precision 2. Thus the upper-band gate is not merely a formal residue. Command: `python3 scripts/merger_927_two_even_clock61.py`. The remaining residue 182 in the upper band has a conditional local proof but no actual first-two-even example in this search.
