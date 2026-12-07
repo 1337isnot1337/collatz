@@ -20,6 +20,8 @@ A smaller orbit can transfer coefficient safety even when its initial prefixes c
 
 A separate [crest-merger checkpoint](research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest) classifies early bypasses with a bounded number of even departures. It does not bound the arrival time of an unrestricted smaller visitor.
 
+A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
+
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 
 On the same family, exact formulas give a later descent or a one-step smaller visitor on 27 of 32 exponent residues. [Canonical 27 lifts](research/descent-or-merger.md#a-sharp-short-witness-window-on-the-canonical-27-lifts)

@@ -127,3 +127,5 @@ Publication, deposit, revision and discussion have separate dates. For example, 
 For bibliography beyond this project, Lagarias indexes the older literature by topic and annotates proof claims. Consult both volumes under *stopping time*, *coefficient stopping time*, *parity vector*, *ones-ratio*, *trajectory merging*, *inverse tree* and *cycle*. [1963–1999](https://arxiv.org/abs/math/0309224) · [2000–2009](https://arxiv.org/abs/math/0608208) · [Lagarias survey](https://doi.org/10.2307/2322189)
 
 The accompanying articles distinguish journal results, author or platform reports, and computations replayed for this review. External proof-assistant developments were read as mathematical sources. The repository supplies integer-arithmetic replays. The weight-nine computation also has an independent single-step GMP implementation. The large verification ranges and most external computational artifacts retain the evidence and trust boundaries of their cited releases.
+
+[Later fixed-site comparison](github-repositories.md#earlier-meeting-clocks-and-forced-backtracking): fixed-word cells, adjacent survivors, and inverse cost use different scopes from the 927 detour.
