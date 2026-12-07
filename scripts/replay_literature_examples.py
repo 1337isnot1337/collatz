@@ -68,6 +68,21 @@ def merger_table():
     return dict(sorted(counts.items())), over_budget
 
 
+def unmerged_neighbors(depth):
+    missed = 0
+    for residue in range(2**depth):
+        left, right = residue, residue + 1
+        odd_count_difference = 0
+        for _ in range(depth):
+            odd_count_difference += (left % 2) - (right % 2)
+            left, right = shortcut(left), shortcut(right)
+            if left == right and odd_count_difference == 0:
+                break
+        else:
+            missed += 1
+    return missed
+
+
 def check(label, observed, expected):
     if observed != expected:
         raise ValueError(f"{label}: expected {expected}, found {observed}")
@@ -107,4 +122,9 @@ if __name__ == "__main__":
             (11, 945, 4, 38): 2,
             (11, 1172, 4, 47): 2,
         }, 4062),
+    )
+    check(
+        "classes without a balanced adjacent merger at four cutoffs",
+        [unmerged_neighbors(depth) for depth in (4, 8, 12, 16)],
+        [13, 174, 2620, 40295],
     )

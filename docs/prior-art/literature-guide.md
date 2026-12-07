@@ -18,15 +18,16 @@ Updated December 6, 2026 (Chicago). The research question is whether every posit
 
 Left to Solve's open labels describe its own proof graph. Research Station papers have version histories, and a withdrawal or narrowed theorem can change what a search hit means. The dated review below follows individual results through their proof or reduction PRs, manuscript revisions, or numbered statements. The broader project index includes catalog snapshots. [Recent platform checks](recent-agent-research.md) · [Platform survey and catalogs](README.md#guide-to-the-search)
 
+The source comparisons also cover [first-crossing cutoffs and manuscript revisions](coefficient-crossing-frontier.md), [balanced mergers of neighboring starts](balanced-mergers.md), and [ranking functions ruled out by explicit witnesses](finite-ranking-obstructions.md).
+
 ## Scope and replay
 
 The source search followed the classical bibliographies and the references in recent manuscripts, then searched by theorem terminology, author, and alternative names. Terms included *Syracuse*, *open nodes*, *coefficient stopping time*, *circuits*, *paradoxical sequences*, *smaller preimages*, *predecessor density*, *first passage*, *wave-minima*, *unit equations*, and *mixed-base termination*. The exceptional-trajectory section records a case where searching the original conjecture’s title alone missed an earlier argument. The search covers work located by this date. No exhaustive priority determination is implied. [Lagarias’s bibliography through 1999](https://arxiv.org/abs/math/0309224) · [Bibliography for 2000–2009](https://arxiv.org/abs/math/0608208)
 
-From the repository root, run these commands to reproduce the small arithmetic comparisons.
+From the repository root, run this command to reproduce the small arithmetic comparisons.
 
 ```sh
 python3 scripts/replay_literature_examples.py
-make verify
 ```
 
-The first command checks the depth-12 count by odd-input count, Angeltveit’s merger from 79, the 185-step witness in Research Station paper 186, the two individual peak trajectories, and the six first-merger classes in Research Station paper 307. The literature notes identify the separate external claims about exhaustive intervals, model predictions, and large certificates. This review read the mathematical statements of external formalization projects. All local replays use exact Python integer arithmetic. [Replay script](../../scripts/replay_literature_examples.py)
+The script reproduces the depth-12 count by odd-input count, Angeltveit’s merger from 79, the 185-step witness in Research Station paper 186, the two individual peak trajectories, the six first-merger classes in Research Station paper 307, and four cutoffs for balanced adjacent mergers. The literature notes identify the separate external claims about exhaustive intervals, model predictions, and large certificates. This review read the mathematical statements of external formalization projects. All local replays use exact Python integer arithmetic. [Replay script](../../scripts/replay_literature_examples.py)
