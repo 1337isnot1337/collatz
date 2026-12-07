@@ -2240,3 +2240,52 @@ Substitute $A=(\log C_J+J\log2)/\log3$ and rearrange to get $\log C_J\ge\lambda 
 **Why a cap comparable to the logarithmic clock cannot give a diverging source gain.** Let $\theta=\log_3 2$ and take upper continued-fraction convergents $p/\ell>\theta$, with $D=p\log3-\ell\log2\in(0,(\log3)/\ell)$. The periodic mechanical word $w_i=\lfloor(i+1)p/\ell\rfloor-\lfloor ip/\ell\rfloor$ has, on every cyclic prefix of length $j\le\ell$, odd count $jp/\ell+O(1)$. Its prefix coefficients are therefore bounded above and away from zero absolutely. For any rotation, its normalized additive offset is the sum of reciprocal prefix coefficients divided by 3 over its $p$ odd positions, hence $\asymp\ell$. The affine fixed-point equation for a lap of coefficient $e^D$ gives a negative rational cycle with all magnitudes $\asymp\ell/D$. This uses the parity-word fixed-point identity for rationals of odd denominator. In particular all phase ratios are bounded absolutely. With $m=\lfloor1/D\rfloor$, let $J=m\ell$. Then $J\asymp\ell/D$, and the coefficient of every prefix of the $m$ laps is bounded above and away from zero, since $mD\le1$. Choose the positive representative of the length-$J$ binary parity class in $[2^J,2^{J+1})$. Its heights through time $J$ are all comparable to its start: its real log correction is $O(J/2^J)$ using the uniform lower bound on prefix coefficients and positivity of the offset. Hence its maximum $X$ has $\log X=J\log2+O(1)$, its witness has $Z\asymp\log X$, and no source in this whole matching segment is smaller than its landing by an unbounded factor. For any fixed $\beta<1/\log2$ the terminal date and a positive fraction of the final dates have matches of length at least $\beta\log x_t$. This disproves an unconditional diverging single-match source gain at the endpoint scale $Z\asymp\log X$. The segments have varying positive starts and do not give a counterexample to an occupation bound for one escaping orbit.
 
 The remaining implication is an actual-orbit lower frequency of long matches, or a single-orbit substitute for the source gain when the witness magnitudes reach logarithmic scale. Fixed-depth residue laws do not imply either.
+
+### A shared shadow budget in height-concentrated prefixes
+
+Let $T(n)=n/2$ for positive even $n$ and $T(n)=(3n+1)/2$ for positive odd $n$, extended by the same parity rule to rationals of odd denominator. Fix an unbounded positive orbit $x_t=T^t(x_0)$ and a sequence of prefixes of length $N\to\infty$, with $X=\max_{0\le t<N}x_t$ and $W=\log_2 X$. Suppose $W=o(N)$ and, for every fixed $\rho>0$,
+$$
+ W\,\#\{0\le t<N:x_t<X^{1-\rho}\}=o(N). \tag{80}
+$$
+For example, if the orbit's low-state count is $O(U^\sigma)$ up to height $U$, then $X\le N^{1/\sigma+o(1)}$ implies (80). One can take $\sigma=H_2(\log_3 2)$ from the [explicit common-clock estimate](#long-negative-cycle-matches-are-rare-near-the-entropy-height-scale), or substitute a stronger exponent whenever available.
+
+Fix $\beta>0$ and any cap $H=H_N\ge1$ with $\log H=o(\log X)$. Mark a date $t<N$ if the terminal parity word of length at least $\beta\log_2 x_t$ of its actual orbit agrees with a negative rational cycle phase ending at $t$ with arithmetic height $\max(|a|,q)\le H$, in lowest terms. There is no cap on the real magnitude of the phases and no initial assumption on earlier phase heights. Along these prefixes the upper time density of marks is at most
+$$
+ \max(1-2\beta,0). \tag{81}
+$$
+The conclusion gives vanishing density at the half-logarithmic cutoff, not a guarantee that there are any marked dates.
+
+**Selection and phase transport.** It suffices to prove the bound for $0<\beta<1$, by monotonicity. Fix $G\ge1$, then fix a sufficiently small $\rho>0$ compared with $\beta$. Discard marks at distance at most $(G+5)W$ in the prefix from any date with height below $X^{1-\rho}$. This discards $o(N)$ by (80). At each remaining mark choose one witness and truncate it to the common length $J=\lfloor\beta(1-\rho)W\rfloor$. All physical sites on this interval have heights in $[X^{1-\rho},X]$. All phases of its shadow can use the terminal reduced denominator $q$, which is prime to six by the rational periodic affine identity. For a subword from an earlier phase $a_v/q$ to the end $a_t/q$, with odd count $A$, length $g$, coefficient $\Omega=3^A/2^g$ and offset numerator $B$, the affine identity gives
+$$
+ |a_v|\le |a_t|/\Omega+qB/3^A.
+$$
+The physical logarithmic correction $R$ on this subword is $O(W X^{-1+\rho})=o(1)$. The physical identities $1/\Omega=(x_v/x_t)e^R$ and $B/3^A=x_v(e^R-1)$ now bound every inherited numerator by $X^{\rho+o(1)}$, while $q=X^{o(1)}$. These error bounds are uniform in the selected marks.
+
+**Overlap and ordering.** Merge overlapping or touching intervals which follow the same time-aligned rational cycle history into maximal runs. Two different histories overlapping for $r$ steps have different rational phases at the first overlapping time; equal phases would determine the same periodic past and future. By parity uniqueness for odd denominators, the difference of their cross-multiplied numerators is a nonzero integer divisible by $2^r$. Its size is at most $X^{\rho+o(1)}$ by the inherited cap, so $r\le(\rho+o(1))W$. This argument also applies to the merged runs, since the inherited cap holds at all their sites. Every run has length at least $J$, so different runs cannot contain one another when $\rho$ is small. In increasing order of starts $s_i$, their ends are also increasing. Every untrimmed run has length at most $(1+o(1))W$: the binary congruence at its start divides the nonzero integer $q x_{s_i}-a_{s_i}$, which is positive because $a_{s_i}<0$ and is at most $X^{1+o(1)}$.
+
+Trim the end of each run to the next start when they overlap. Use $e_i,L_i=e_i-s_i$ for the trimmed ends and lengths, and $m$ for the number of runs. Then $\sum_i L_i\le N$, each length is at least $J-(\rho+o(1))W$, and $m=O_\beta(N/W)$. Each mark assigned to run $i$ ends at least $J$ steps after its start, so the number of marks assigned to it is at most $L_i-J+(\rho+o(1))W+1$.
+
+**Short gaps share one budget.** If $0\le s_{i+1}-e_i\le G W$, the actual preceding run and intervening bridge stay above $X^{1-\rho}$: the untrimmed right endpoint of the preceding run is a selected mark, and every site in question is within $(G+5)W$ of it. If $K$ is the odd count of the trimmed preceding run, the height identity gives
+$$
+ K\log3=L_i\log2+\log(x_{e_i}/x_{s_i})-R_i
+             \ge (L_i-\rho W)\log2-o(1).
+$$
+Here $K\ge1$ for large $N$. Its end phase supplies $K$ ternary digits by the affine difference identity; the next run supplies $L_{i+1}$ binary digits by parity uniqueness. Use the [arbitrary-cut mixed-place inequality (75)](#mixed-shadow-precision-through-an-arbitrary-bridge-cut), with the cut at the right end of the bridge. The phase numerators are at most $X^{\rho+o(1)}$, denominators $X^{o(1)}$, and the forward normalized offset is at most $X^{\rho+o(1)}$, by the same short-clock estimate above. The condition on shadow height relative to the physical endpoints holds for $\rho<1/2$; the norm scale in (75) is $O_G(\log X)$. The resulting precision budget is $(1+2\rho+o(1))\log X$. Consequently
+$$
+ L_i+L_{i+1}\le(1+3\rho+o(1))W
+$$
+uniformly over the short gaps for fixed $G,\rho$. Uniformity follows by choosing an offending pair for each of infinitely many prefixes if the bound fails with a fixed error.
+
+**Sum by clusters.** Split the runs at the gaps exceeding $G W$, into $c\le1+N/(G W)$ clusters when there is at least one run. Let $U=\sum_i L_i$. Summing the adjacent bounds within clusters counts each length twice except at cluster ends (a singleton is omitted twice). Since each individual length is at most $(1+o(1))W$,
+$$
+ 2U\le m(1+3\rho+o(1))W+O(cW).
+$$
+The earlier per-run count is at most $U-\beta mW+O_\beta(\rho mW)+o(mW)$ in total. Substitute the lower bound for $mW$ from the pair estimate and use $U\le N$ to obtain a fraction of marks at most $\max(1-2\beta,0)+O_\beta(\rho+1/G)+o(1)$, including the discarded dates. Empty run sets need no estimate. Let $\rho\downarrow0$ for each fixed $G$, then $G\to\infty$. This proves (81).
+
+**Independent information bound at entropy saturation.** Under the same assumptions let $\sigma_*=\liminf \log N/\log X$ along the chosen prefixes. Then the upper density is also at most $(h-\sigma_*)/(h\beta)$. In particular it is zero for every fixed $\beta>0$ if $\log N/\log X\to h$. To see this, let $B=\lceil\log_2(X+1)\rceil$ and let $Q$ be the uniform law of the actual length-$B$ terminal words at dates $B\le t<N$. Their starts are distinct integers at most $X$, so the words are distinct by parity uniqueness. Let $P$ be the independent Bernoulli$(\theta)$ law on $B$ bits with $\theta=\log_3 2$. The real height identity gives mean odd count $\theta B+o(B)$ under $Q$: summing the initial-to-terminal log-height differences telescopes to two edge sums of at most $B$ terms of size $\log X$, and the average log correction is $O(B/N)$ by the orbit's summable positive correction. Thus
+$
+ D(Q\Vert P)=h B\log2-\log(N-B)+o(B).
+$
+Use the same deletion of $o(N)$ dates near low heights and the same truncation to $J$ as above. Every retained witness for the last $J$ bits has odd count $\theta J+O(\rho W)+o(1)$ by the real identity and the fact that both endpoints are high. There are $O(H^2)$ possible ending phases; a periodic phase determines its own terminal word. Therefore the event $E$ that the last $J$ bits equal one of these candidate words of the stated weight has $P(E)\le \exp(-h J\log2+O(\rho W)+o(W))$, by the Bernoulli probability of each word and the subpower cap. The data-processing inequality on $\{E,E^c\}$ gives $Q(E)\log(1/P(E))\le D(Q\Vert P)+\log2$; the event if empty needs no estimate. Send $\rho\downarrow0$ to get the bound. This information argument and (81) use different inputs: the former is strongest close to entropy saturation, while the arithmetic pair budget does not charge an entropy deficit at all.
+
+This approach replaces the small real-phase hypothesis of (79) by a subpower arithmetic cap at the ending phase and a condition on the distribution of actual heights. It is not implied by counting the runs individually, which would only give $1-\beta$. The missing implication is a lower frequency of these depth-growing matches on an actual escaping orbit. Neither the height concentration assumption nor the positive realizability of finite parity cylinders provides that frequency.

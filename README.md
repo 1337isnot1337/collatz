@@ -12,6 +12,8 @@ The [moving-shadow excursion bound](research/first-descent.md#moving-negative-sh
 
 The [common-lag shadow count](research/first-descent.md#long-negative-cycle-matches-are-rare-near-the-entropy-height-scale) limits the frequency of long matches with small real cycle phases at the entropy height scale.
 
+The [height-concentrated shadow packing bound](research/first-descent.md#a-shared-shadow-budget-in-height-concentrated-prefixes) gives an upper time density without requiring small real phases.
+
 ## Algorithms for exhaustive verification
 
 Our secondary goal is to develop a faster algorithm for **exhaustive Collatz verification**. Given a finite bound $B$, the algorithm must certify that every positive starting value below $B$ reaches 1. A sieve can cover a whole residue class at once if it proves that each member greater than 1 descends or merges with the orbit of a smaller positive start. Bařina’s interval verifier and Angeltveit’s recursive sieve provide baselines for comparison. [Verification algorithms](docs/prior-art/computational-records.md#exhaustive-intervals-and-arithmetic-sieves) · [GPU verifier and benchmark](verification/cuda/README.md)

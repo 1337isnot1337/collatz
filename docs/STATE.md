@@ -24,6 +24,8 @@ For small moving negative rational centers, deep ternary matches force a height 
 
 On an escaping orbit, logarithmically long matches to small negative rational cycles occupy vanishing time density at the entropy height scale, even when the cycle varies at each date. A balanced-word family from varying positive starts shows why the single-match source gain stops when the real cycle magnitudes reach logarithmic scale. [Common-lag shadow count](../research/first-descent.md#long-negative-cycle-matches-are-rare-near-the-entropy-height-scale)
 
+If the low-height dates of a prefix are sparse enough even after thickening by a logarithmic clock, long moving cycle matches share a precision budget across nearby runs. Their upper time density is at most $\max(1-2\beta,0)$ at length $\beta\log_2 x_t$, with a subpower arithmetic cap only at the ending phase. At entropy saturation a separate information bound gives zero density at every positive depth fraction. [Height-concentrated shadow packing](../research/first-descent.md#a-shared-shadow-budget-in-height-concentrated-prefixes)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)

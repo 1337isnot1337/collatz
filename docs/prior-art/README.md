@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [height-concentrated packing comparison](exceptional-paths.md#packing-shadows-in-height-concentrated-prefixes) distinguishes a one-orbit mixed-place budget from finite-history transport.
+
 The [mixed arrivals comparison](mergers-and-sieves.md#short-mixed-arrivals-between-the-two-rebounds) separates the induced fall-length census from a ternary measure over climb sources.
 
 The [common-lag shadow comparison](exceptional-paths.md#common-lag-counting-for-small-moving-cycle-phases) separates one-orbit occupation from finite balanced-word cycle constructions.
