@@ -2535,3 +2535,32 @@ for an absolute $c>0$. Also $d\le 2^{e'}-1$, since only $E$ can grow the deficit
 Finally, for every fixed bound $H$ there are only finitely many signed integers $-1-d$ with $1\le d\le H$. Each that ever hits $-1$ has one finite first-hitting word and a finite first-hitting odd count. All signed paths from the fork above are such words, read backward, so a cut with $k$ odds cannot have $d\le H$ once $k$ exceeds those finitely many counts. This proves the uniform divergence claim without assuming convergence of other signed orbits.
 
 **Open step.** After this cut the positive and negative labels no longer have a guaranteed common ternary digit: the actual shifted label is $2^{e+k}(U/3^k)-d$, whereas the signed shifted label is $-d$. A further block of odd inverses needs new congruences involving the particular earlier state. To obtain a smaller-start merger from this method one must force such a compatible continuation whose odd clock and real gain beat the earlier physical start, or show that the alternate paths with late forks already suffice. The lower bound is for this specific odd corridor and its earliest detour, not a universal impossibility of mergers.
+
+### Only a last-odd fork gives an exact ternary reset
+
+Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. Suppose $n_-,n$ are successive even departures, with $A\ge1$ odd departures between their dates. Put $X_-=n_-+2$ and $X=n+2$. The odd affine identity after the first even step gives $X-1=(3/2)^A X_-/2$, so $v_3(X-1)\ge A$. Assume the run after $n$ has at least $k\ge1$ odd departures. At the point $k$ odds after $n/2$, the shifted state $u=x+1$ is $(3/2)^k X/2$. In shifted coordinates the inverse even and odd branches are $E(u)=2u-1$ and $O(u)=2u/3$. Start a new inverse word $W$ at this point with $E$, rather than following the actual $k$ odds backward. For the algebra one may apply the affine branches to rational inputs without their parity conditions; a positive integer inverse path additionally requires every branch to be legal.
+
+For a word of length $\ell$ with $r$ inverse odds, its shifted output is
+$$
+ u_W=\frac{2^\ell (3/2)^k X/2-B_W}{3^r},
+ \qquad
+ J_W=2^\ell3^k-2^{k+1}B_W,
+ \tag{93}
+$$
+where $B_W$ is a nonnegative integer with $B_W\le3^r(2^\ell-1)$. Indeed, starting with $u$, at a prefix with $r'$ inverse odds represent the result as $(2^{\ell'}u-B)/3^{r'}$. Appending $E$ doubles $B$ and adds $3^{r'}$; appending $O$ just doubles $B$. The bound follows by induction with the final $r$.
+
+**Complete classification of $J_W=0$.** This equality says $W$ sends the reference shifted value $3^k/2^{k+1}$ to zero. Reverse the word and use the forward affine branches $e(u)=(u+1)/2$ and $o(u)=3u/2$. From zero there can be any initial sequence of $o$'s, staying at zero; the first $e$ goes to $1/2$. Thereafter the reduced power-of-two denominator doubles at every step, since the numerator remains odd under either branch. The target denominator is exactly $2^{k+1}$, so precisely $k$ further branches follow that first $e$. From $1/2$ the first of those branches ties: both give $3/4$. All subsequent states stay above $1/2$, and $o$ is strictly larger than $e$ there, with both maps strictly increasing. The largest endpoint is therefore $3^k/2^{k+1}$ itself, attained exactly by $e(e\ \text{or}\ o)o^{k-1}$ after the initial stationary $o$'s. Reversing again, a word that starts with inverse $E$ is possible only for $k=1$, and then has exactly the form $EEO^p$ for some $p\ge0$. Conversely each such word gives $J_W=0$ for $k=1$.
+
+**The exact reset alone does not beat the earlier entrance.** For $k=1$, after $EE$ the shifted physical state is $3(X-1)$. If $X_-$ is a ternary unit, this allows exactly $A+1$ inverse odds, and their terminal shifted state is
+$$
+ (2/3)^{A+1}3(X-1)=X_-.
+$$
+Both $E$ steps and each of these $O$ steps are legal; the shifted state stays positive and the last state is $n_-+1$, not below $n_-$. Any earlier stop on these pure odds is larger. If the odd run just before $n_-$ is positive, the same packet formula gives $X_-\equiv1\bmod3$. So $n_-+1=X_--1$ is divisible by 3, and every further legal inverse step there is an even doubling: the odd inverse cannot apply to a multiple of 3, and doubling preserves that class. This does not rule out taking a different branch earlier, before reaching that neighbor.
+
+**Cost of a nonexact reset.** For any integer $h\ge0$ with $h\le A+k-r$, if $v_3(u_W)\ge h$, then (93), after multiplication by $2^{k+1}3^r$, gives $v_3(J_W)\ge h+r$. If $J_W\ne0$, the elementary bound $|J_W|\le2^{\ell+k+2}3^{\max(k,r)}$ consequently implies
+$$
+ \ell\log_3 2\ \ge\ h-(k-r)_+-(k+2)\log_3 2. \tag{94}
+$$
+In particular, if $k,\ell=o(A)$ along a family, then matching $h$ of order $A$ necessarily uses the exact reset, since $r\le\ell$ and $A+k-r=A-o(A)$. More generally to obtain even a fixed fraction of the available incoming digits with $k=o(A)$, any nonexact reset must use length proportional to $A$. This is a size bound for an affine remainder, not a claim that all length-proportional detours fail.
+
+The remaining local question is whether growing near-resets in (94), or forks earlier in the pure-odd continuation of the exact reset, can use actual earlier residues to land below $n_-$. A positive answer just supplies a local smaller predecessor; to refute a fixed escaping orbit by induction the resulting histories still have to reach below its least start. The classification above concerns exactly the copy of the preceding run's ternary precision, not arbitrary inverse histories.

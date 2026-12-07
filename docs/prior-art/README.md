@@ -8,6 +8,8 @@ The [two-path budget comparison](mergers-and-sieves.md#signed-first-hit-paths-at
 
 The [signed restart comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes the shortcut first-hit clock at a post-halving meeting from accelerated climb estimates.
 
+The [exact ternary reset comparison](exceptional-paths.md#exact-ternary-reset-at-a-last-odd-fork) isolates the maximum of a forced dyadic path from general adjacent coalescence.
+
 The [second inverse clock comparison](exceptional-paths.md#leaving-an-odd-corridor-and-the-second-inverse-clock) distinguishes an arbitrary corridor fork from the two-path fresh restart criterion.
 
 The [growing Padé comparison](exceptional-paths.md#a-denominator-obstruction-for-growing-padé-forms) gives the denominator budget for moving late roots and distinguishes the pinned single-ray application.
