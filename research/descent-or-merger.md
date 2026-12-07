@@ -1411,6 +1411,41 @@ Both inequalities, and the pre-clearance comparison, follow for $N\ge100(D+10)$ 
 The remaining local implication is not the two-tag classification. It is what happens at the actual positive start's first departure from this negative-cycle binary word, or above the allowed even budget. No positive $w$ can remain on that binary word indefinitely, and this argument gives neither a proof nor a counterexample to Collatz.
 
 
+### The first parity break opens exactly two low-budget exit clocks
+
+**Proved (Collatz dot 2, with an exact finite census).** Use the same positive shortcut map $T(x)=x/2$ for even $x$, $(3x+1)/2$ for odd $x$. In the phase-1 shell let $S=n+1=8^{N+1}z-4$, $w=9^Nz$, $z>0$ odd, $x_2=(9w-5)/2$, and let $t=v_2(w+1)-1$. Then the first departure from the negative-five pattern $OEO$ is the departure at $T^t(x_2)$; the site reached by this departure is the **switched site**. Put $e'=\lfloor(t+1)/3\rfloor+\mathbf 1_{t\not\equiv1\bmod3}$, the number of even departures from $x_2$ through the switch. Suppose $S\equiv-7\bmod3^{18}$ and $N\ge100(t+12)$. The switched site is above $n$, and:
+
+- At $t=2$, the minimum incoming even count among positive starts $m<n$ is $N+1$. A shifted source is $m+1=486\cdot8^{N-2}z-4$.
+- At $t=17$, the minimum is **12**. A shifted source is $m+1=2^{2N+6}z$.
+- At every other $t$, no smaller positive source reaches the switched site at even count at most $N+18+e'$.
+
+These are statements at the single specified site, with unrestricted incoming odd clocks. They do not cover the next original departure after the switch or all larger budgets. The valuations and ternary class are compatible by CRT for each indicated $t$ and $N$.
+
+**Reduce the switched tag to a new signed target.** The actual $x_2$ differs from $-7$ by $9(w+1)/2$, of exact valuation $t$ at 2. The parity-cylinder bijection matches the first $t$ departures and forces the next bit to differ. At that next step apply the opposite formal letter to the shadow $H_t$ and the shifted signed value $C_t$. The switched signed value at $w=-1$ is half-integral; it need not itself lie in the odd-denominator shortcut domain. Its inverse by the *same* letter as the actual switch leads back to the old signed cycle phase and preserves the earlier tags. Its inverse by the *other* letter leads to the following rational targets $R$ for the first $d_t=t+1$ steps from $a-3^\ell$:
+
+| $t\bmod3$ | Actual switch | Other inverse | $R$ | Required odd count before that inverse |
+| ---: | --- | --- | --- | --- |
+| 0 | $E$ | $G$ | $-5/3$ | $b_t-1-\ell$ |
+| 1 | $O$ | $F$ | $-28$ | $b_t+1-\ell$ |
+| 2 | $E$ | $G$ | $-1$ | $b_t-1-\ell$ |
+
+Indeed the switched signed values are $-5/2,-27/2,-3/2$. Undo one letter first; the remaining $d_t$-letter comparison now lives in the odd-denominator domain and matches the old affine proof. Conversely, if the signed seed hits $R$ at $d_t$ with the indicated count, append the prescribed other *forward* letter formally, whether or not it has the correct parity on $R$. The switched dyadic endpoint has exact denominator $2^{d_t+1}$, so every intermediate formal label from $a$ has full dyadic denominator at its clock, and the reverse word is legal on the switched dyadic shadow. This proves equivalence and uniqueness per tag on this branch.
+
+The row $R=-5/3$ cannot qualify. Integer seeds cannot reach a denominator 3, and for $\ell=-k<0$ the denominator-3 condition forces the prefix to have exactly $k-1$ odds, inconsistent with $b_t-1+k$ since $b_t\ge2$. The rows $R=-28$ and $R=-1$ are nonperiodic: $-28,-42,-63,-31,-15,-7,-3,-1,0$ is the shifted signed trajectory, and 0 stays fixed. Thus every successful orbit hits its specified $R$ only once. The distinct-input product bound from the all-length argument applies to the integer segment before that hit; for $\ell<0$ discard the denominator-clearing part, leaving $b_t\pm1$ odds. The magnitude at the hit is at least $3^{b_t+c}/(2^{d_t}(t+2))$, with $c=1$ or $-1$ respectively. In phase 1, $3^{b_t+c}/2^{d_t}=(81/4)(9/8)^{\lfloor t/3\rfloor}$ and $|R|=28$; in phase 2 it is $(9/8)(9/8)^{\lfloor t/3\rfloor}$ and $|R|=1$. Both imply the same weaker inequality $(9/8)^{\lfloor t/3\rfloor}\le (8/3)(t+2)$, already shown impossible for $t\ge180$.
+
+For the finite box $0\le t\le179$, $\ell\in[-60,122]$ suffices by the allowed counts. The complete census of $a\in\{0,-4,-6,-9\}$ has no alternate tags except $(-6,2)$ at $t=2$, and $(0,6),(0,7),(-4,6),(-4,7),(-9,5),(-9,8)$ at $t=17$. It evaluates 732 seeds and visits 79,305 states. The inherited tags are still $(-4,2)$ at all clocks and $(-6,5)$ from $t=12$ onward.
+
+**Physical transfer.** Use the preceding pre-clearance and noncycle bounds with $D=t+2$ (the extra formal step still obeys the same magnitude bound). They exclude all smaller arrivals not going through one of these listed tags at the indicated even budget. The inherited tags spend $e'-1+\ell$ evens in clearance, leaving the same roots $9w-4$ or $243w-6$ and the same remaining even budgets as in the protected locked word. Thus neither produces a smaller arrival. This proves the third assertion and leaves only the two exceptional clocks.
+
+At $t=2$, the alternate tag is obtained by the inverse word $GFFF$, giving $9w-6$. Continuing by $G(FGG)^{N-2}$ yields $486\cdot8^{N-2}z-4$ with total $N+1$ evens, and its leading ratio against $S+4$ is $243/256<1$. For at most $N$ evens, after clearance the $D=6$ branch has $f\le N-3$ and $D\le6A^{2f-q}$, $D\ge4$, so $q\le2f+1$ and the $2N+2$ trits never exhaust. Its endpoint is at least
+\[
+ \frac23\big(9(8/9)^f w-6\big)\ \ge\ 6(9/8)^3\,8^N z-4>S .
+\]
+This proves minimality. At $t=17$, the zero tag $(0,6)$ is reached by $GFFFFFGFFGFFGGFFGGF$, with 12 even inverses. Its physical root is $3^6 w$, from which $2N+6$ successive $G$ inverses give the displayed source. With at most 11 evens the only alternate tag whose clearance is affordable is $(-9,5)$, of cost 11, leaving no $F$. Its root $243w-9$ has just two successive legal $G$ inverses (letters at reflected 9, 6, then 4), and ends at $108w-4>S$. Thus 12 is minimal.
+
+**Exact replay.** Run `python3 scripts/phase1_first_switched_step.py | cmp - results/phase1-first-switched-step.json`. The signed census follows each seed for at most 180 steps, stopping at nonnegative values or the known negative cycles once they can no longer hit the two alternate targets. It also builds two positive CRT lifts ($N=20,t=2$ and $N=16,t=17$), checks the first flipped departure, and replays both inverse witnesses with integer legality and the two height inequalities. These small examples only demonstrate the constructions. The uniform exclusions and optimality use the stated large-$N$ threshold.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

@@ -82,6 +82,8 @@ The [rebound-terminal comparison](mergers-and-sieves.md#later-dyadic-clearing-te
 
 The [all-length cycle-tag comparison](mergers-and-sieves.md#first-hit-classification-for-all-dyadic-cycle-tags) connects the rational reduction to 2-adic parity and separates it from a recurrence claim.
 
+The [switched-departure comparison](mergers-and-sieves.md#the-first-mismatched-departure-of-a-negative-cycle-lift) records the odd-denominator reduction at the first parity mismatch and the distinct physical even-budget result.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.
