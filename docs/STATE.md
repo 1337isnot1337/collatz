@@ -64,7 +64,7 @@ Two deeper binary lifts of the shrinking-run construction first descend at clock
 
 Two neighboring shrinking-run lifts instead have smaller visitors at clocks 68 and 47, before first descents at clocks 69 and 53 respectively. Both use a one-step odd predecessor, with exact earlier exclusion under the seven-extra-odd budget; in the second lift the target itself is odd. [Neighboring lifts](../research/bounded-merger-obstruction.md#neighboring-lifts-acquire-a-visitor-before-strict-descent)
 
-For the protected 927 corridor, two or more post-tail halvings always give a smaller-start merger by Hercher's local identity. The one-halving obstruction survives the next odd departure, but a later paired-word screen certifies 6,882 of 65,536 binary subclasses of that branch. [Argument and reproducible coverage](../research/bounded-merger-obstruction.md#smaller-sources-after-the-first-falling-run-of-the-927-corridor)
+For the protected 927 corridor, two or more post-tail halvings always give a smaller-start merger by Hercher's local identity. The one-halving obstruction survives the next odd departure, but a later paired-word screen certifies 6,882 of 65,536 binary subclasses of that branch. An exact protected lift rules out universal equal-clock synchronization of this restart pair. [Argument and reproducible coverage](../research/bounded-merger-obstruction.md#smaller-sources-after-the-first-falling-run-of-the-927-corridor)
 
 ## Binary weight of a least counterexample
 

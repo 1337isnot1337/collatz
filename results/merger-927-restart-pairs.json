@@ -113,5 +113,18 @@
         182
       ]
     }
-  ]
+  ],
+  "unequal_phase": {
+    "ternary_digits": 6,
+    "tail_length": 28,
+    "lift_offset": 3,
+    "start": 10573308525478815,
+    "v": 120280438372476856529,
+    "nine_v_plus_two": 1082523945352291708763,
+    "cap": 2000,
+    "first_one": [
+      352,
+      395
+    ]
+  }
 }

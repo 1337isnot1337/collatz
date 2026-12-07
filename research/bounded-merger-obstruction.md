@@ -349,3 +349,9 @@ of the protected exact-$H$ lifts, uniformly for fixed $K\ge6$ and $H\ge28$. This
 python3 scripts/merger_927_dyadic_shadow.py | cmp - results/merger-927-dyadic-shadow.json
 python3 scripts/merger_927_restart_pairs.py --depth 16 | cmp - results/merger-927-restart-pairs.json
 ```
+
+### Why simultaneous restart cannot be the universal step
+
+A protected one-halving lift with $K=6$ and $H=28$ is $n=10{,}573{,}308{,}525{,}478{,}815$. Its restart pair is $v=120{,}280{,}438{,}372{,}476{,}856{,}529$ and $9v+2=1{,}082{,}523{,}945{,}352{,}291{,}708{,}763$. The same restart replay constructs the lift by the congruence for $c\equiv2\pmod4$ and follows each of the two values to its first 1, with cap 2000. The first arrivals are at clocks 352 and 395. Their difference is odd; once both orbits are in $\{1,2\}$ their phases are opposite. They therefore never agree at the same shortcut clock, even before the cycle (an earlier agreement would persist forever). This refutes simultaneous equality as a universal statement even in the protected class with $H\ge28$. The example does have an unequal-clock meeting at 1.
+
+There is also a restriction on using unequal clocks to build a **single fixed-word identity on a whole binary progression** for this same pair. If the two words have clocks $d_1,d_2$ and odd counts $p_1,p_2$, their affine slopes in $v$ would have to satisfy $3^{p_1}/2^{d_1}=9\cdot3^{p_2}/2^{d_2}$. Unique factorization forces $d_1=d_2$ and $p_1=p_2+2$. Thus changing the clocks alone cannot add a new whole-progression identity with this fixed pair. The next proof step must retain genuinely start-dependent meetings or find a different smaller seed on the unsynchronized classes.
