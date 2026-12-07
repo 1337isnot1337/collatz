@@ -226,6 +226,8 @@ Moving the second mark to the terminal run leaves the intermediate split grades 
 
 An eliminated short gap transfers terminal ternary precision back to the first mark. One isolated earliest even step makes this sign-free and removes the long first overlap in the stated band. [Precision transfer](research/descent-or-merger.md#a-short-eliminated-gap-transfers-terminal-precision-to-the-first-mark)
 
+A cutoff at the first valuation that cannot carry forward bounds all intervening ternary cancellations by a term linear in the even budget. The isolated-even hypothesis is unnecessary in the precision-transfer band. [Linear cancellation bound](research/descent-or-merger.md#early-even-step-cancellations-cost-only-linearly-many-ternary-places)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
