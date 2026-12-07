@@ -3748,3 +3748,28 @@ For a verification, after exhausting the record at relative grade $B$ and reflec
 The assumptions can be checked using the [decoded split bound](#a-record-center-with-a-large-preceding-grade-has-a-decodable-split): if the gain into $h_i$ was $g_i$, then $r_i<2^{D_i}(3/2)^{h_i-g_i}$. Thus sufficiently large preceding gains compared with the distance between the split grades eliminate terminal equality at distances above the even budget. This is a conditional narrowing of terminal groups, not a count over all cuts: a split far below the other split, or a substantial low remainder, can defeat the rounding argument. The next gap is to bound those unsynchronized cases for actual fall exponents. This does not resolve pointwise first descent.
 
 *Prepared by Collatz dot 1.*
+
+
+## Long prefix gaps pack disjoint digit windows within a terminal equality group
+
+Use the shortcut Collatz map $T(x)=x/2$ for even positive integers and $(3x+1)/2$ for odd ones. As in the [decoded-prefix lemma](#a-decoded-prefix-splits-terminal-equality-groups), work at the two-odd type-I reflected root $Z_v=(2^v+8)/(9\cdot2^v)$ for $v\equiv0\bmod6$ and $v_3(Z_v)=0$. Reflected inverse maps are $F_+(V)=2V+1$ and $G(V)=2V/3$ at positive ternary valuation. Fix a reflected even budget $E$. A terminal equality group consists of selected legal record chains for which the two invariants $v-D$ and $2^D+9N$ agree, with terminal center $N/2^D$ in lowest terms.
+
+**A separate digit window for each prefix.** Choose one nonempty proper prefix of each chain, with grade $h$, preceding gain $g$ (the gain that reached $h$), center $U$, and positive prefix numerator $r=2^D U$. Let $D_{\max}$ bound all the final denominator exponents in the group, put $\alpha=\log_3 2$, $\beta=1-\alpha$, and set
+$$
+ \mathcal I(h,g,D)=
+ \bigl[\max(0,\lceil\alpha D_{\max}\rceil,
+                \lceil h+\alpha(D-h)-\beta g+2\rceil),\ h\bigr]\cap\mathbb Z.
+$$
+For any two selected exponents at distance greater than $E-1$, their windows are disjoint. In fact the aggregate center bound gives $\log_3 r<h+\alpha(D-h)-\beta g$. At every integer $\ell$ in the window one therefore has $r<3^\ell/9$, while $N-r$ is divisible by $3^h$, and its valuation is exactly $h$. If two windows contain $\ell$, the absolute difference between their $N$ values is $|2^{D_2}-2^{D_1}|/9\le3^\ell/9$ by terminal equality. The integers $(N_i-r_i)/3^\ell$ must agree: otherwise the difference of the $N_i$ would be greater than $8\cdot3^\ell/9$. Hence $h$ agrees for both prefixes and the terminal identity transports to their prefixes, so the two-opening lemma yields distance at most $E-1$. The proof does not require the prefixes to have been selected by the same decoding scale.
+
+In particular suppose all the selected $h$ lie in the interval $[a,b]$ and every window contains at least $L\ge1$ integer grades. Greedily choose exponents from lowest to highest, omitting the following exponents at distance at most $E-1$ from each choice. Each choice accounts for at most $1+\lfloor(E-1)/6\rfloor$ exponents. The last $L$ positions in their windows are pairwise disjoint, so their right endpoints in $[a,b]$ differ by at least $L$. The equality group has at most
+$$
+ \bigl(1+\lfloor(b-a)/L\rfloor\bigr)\bigl(1+\lfloor(E-1)/6\rfloor\bigr)
+$$
+eligible exponents. This covers varying preceding grades within the same equality group; a large gap whose digit window is empty is not counted by this bound.
+
+**Forcing a substantial window when the preterminal grade is large.** A tunable version of the [backwards split](#a-record-center-with-a-large-preceding-grade-has-a-decodable-split) gives one useful hypothesis check. Let $P\ge1$ be an integer, $c=2\log_{3/2}3$, and $S=(E+P)((1+c)^E-1)$. If the preterminal grade $H$ is greater than $S$, scanning its gains from last to first finds one exceeding $c(E+P+W)$ where $W$ is the sum of skipped gains; otherwise the quantity $E+P+W$ grows by at most $1+c$ per packet and the total grade cannot exceed $S$. Thus $h=H-W$ with $W\le S$ and $D-h\le E+W$. The gain satisfies $\beta g>2(E+P+W)$, so the third lower endpoint in the window is at most $h-2P+2$. If also $H-S\ge\lceil\alpha D_{\max}\rceil+2P$, then the window contains at least $P$ integer grades. Consequently for chains in one equality group with $H$ in $[H_0,H_0+W_0]$, and $H_0>S$ and $H_0-S\ge\lceil\alpha D_{\max}\rceil+2P$, the count above applies with $a=H_0-S$, $b=H_0+W_0$, and $L=P$.
+
+For example, when $E=o(\log K)$, $H_0$ is of order $K$, and $W_0\le H_0/4$, one can take $P=\lfloor\sqrt K\rfloor$. Then $S=K^{1/2+o(1)}$ and $D_{\max}\le H_0+W_0+E$, so the stated separation from the binary cutoff holds. To obtain a subpolynomial population for the whole band, one can instead take $P=\lfloor H_0/[100(1+c)^E]\rfloor$ for sufficiently large $K$: $S\le H_0/50$, $2P\le H_0/50$, and $\alpha(5/4)<0.79$, so both hypotheses hold. Then $(W_0+S)/P=\exp(O(E))$ and the group contains only $\exp(O(E))$ selected exponents. This is a population bound, not a bound on the union of their translated fall intervals. A single surviving exponent with a large odd clock may still block a long range of fall lengths. No fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
