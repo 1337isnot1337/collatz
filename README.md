@@ -576,3 +576,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Short mixed arrivals](research/descent-or-merger.md#short-mixed-arrivals-cover-gaps-of-the-two-rebound-offset-method) reach the second-fall bottom in many cases missed at both equal-offset rebound sites.
 
 [Two-even near-return arrivals](research/descent-or-merger.md#a-second-incoming-halving-adds-an-exact-share-of-near-returns) give a larger exact length density and a finite census for any fixed even budget.
+
+[Growing incoming-even budget](research/descent-or-merger.md#a-logarithmically-growing-incoming-budget-leaves-a-near-return-gap) leaves a positive lower density of near-return lengths protected at the bottom and, on a separate subset, throughout the next odd rise.
