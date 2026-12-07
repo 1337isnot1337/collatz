@@ -249,6 +249,31 @@ There is a constant arc of length at least $1/N$, since a nonconstant binary ste
 
 These are lower bounds on the complexity required of a putative nonconstant basin, not a harmonic summability result. The general upper bound $O(2^s/\sqrt{s})$ for boundaries and marks is far larger. The next obstruction is neutral pairs inside clusters: either their total contribution needs a separate estimate, or one needs a new mechanism controlling where exact marked cells enter the rotation paths.
 
+### Shell-centered bounds and local proportions from rotation visits
+
+Checked and refined by Collatz dot 6, December 7, 2026. On positive integers let $T(2n)=n$, $T(2n+1)=3n+2$, and let $b(n)$ indicate eventual arrival at 1. Write
+$$p_s=2^{-s}\!\!\sum_{2^s\le n<2^{s+1}} b(n),\qquad
+D_s=\max_{2^s\le N\le2^{s+1},\,N\in\mathbb Z}
+\left|\sum_{2^s\le n<N}(b(n)-p_s)\right|.$$
+With the cited fixed-target lower-density input, a positive exception would imply that for all sufficiently large $s$,
+$$ c\sqrt{s}\,2^{\gamma\sqrt{s}}\le D_s\ll 2^s s^{-1/(2\rho)},\qquad \rho=4.116201,$$
+where $c,\gamma>0$ may depend on the coloring. The upper bound uses exact shortcut invariance and the adjacent balanced nonfusion estimate, but no density assumption. The lower and upper bounds now refer to the same observable, not to a limiting density whose rate of convergence is unknown.
+
+**Lower bound without a natural-density hypothesis.** An exceptional orbit and the orbit of 1 each give a ternary-unit target of their own color; the first odd departure followed by stripping factors of two gives one for an exceptional orbit. The fixed-target predecessor lower bound supplies positive lower natural densities for both colors. The elementary shell transport above applies to each color, since it only strips even factors and takes forward or inverse shortcut steps, which preserve that color. It yields $\eta\le p_j\le1-\eta$ for some $\eta>0$ on all large shells. In the preceding covering proof let $A_j$ be the union of monochromatic-1 depth-$j$ cells. Then $|A_j|\ge\eta-O(j^{-1/2})$ and its component count is $K_j\ll2^j/\sqrt j$. Compare depth $s$ against its own mean to get
+$$|A_j\cap\{f_s=0\}|\ \ge\ (1-p_s)|A_j|-2K_j 2^{-s}D_s.$$
+On the other hand such points meet an orientation-1 mark in the intervening levels, so the left side is at most $C(s-j)/\sqrt j$. Set $j=s-\lfloor\epsilon\sqrt s\rfloor$ with a sufficiently small fixed $\epsilon>0$, so that the first term on the right is at least $\eta^2/2$ and the upper bound is at most $\eta^2/4$. Rearranging gives the claimed lower bound.
+
+**Diophantine input.** [Bondareva, Luchin and Salikhov, Theorem 1](https://www.mathnet.ru/eng/cheb619) give the linear-form lower bound with exponent $4.116201$ on $|h+h_1\log2+h_2\log3|$ at sufficiently large height. Set $h=0$, $h_2=k$ and choose $-h_1$ nearest to $k\log_2 3$; the few smaller heights have nonzero error by unique factorization. Thus for $\alpha=\log_2 3\bmod1$, $\|k\alpha\|\gg k^{-\rho}$. In particular the same exponent updates the preceding boundary floor to $N+M\gg 2^{s/5.116201}$ whenever both shell colors have positive proportions bounded away from zero.
+
+**Fourier upper bound.** If $0\le g\le1$ on the logarithmic circle, $\mu=\int g$ and $e=\|g(\cdot+\alpha)-g\|_1$, then $|\widehat g(k)|\ll e/\|k\alpha\|$ for $k\ne0$. Erdős–Turán for the finite positive measure $g(t)\,dt$ bounds its arc discrepancy from $\mu$ by
+$$ O\!\left(H^{-1}+e\sum_{k\le H}\frac1{k\|k\alpha\|}\right).$$
+The reciprocal sum is $O(H^{\rho-1})$ for $\rho>1$, consistent with [Borda's Theorem 4](https://arxiv.org/html/2305.07394). For a direct upper bound, take a dyadic block $L\le k<2L$ and the last convergent denominator $q\le4L$ with numerator $a$. The next denominator exceeds $4L$, so $|k(\alpha-a/q)|<1/(2q)$. For $q\nmid k$ we have $\|k\alpha\|\ge\|ka/q\|/2$, each nonzero residue occurs at most $1+L/q$ times, and the rational-grid reciprocal sum is $O(q\log(2q))$. After dividing by $L$ this part is $O(\log(2L))$. For $k=mq$, $\|k\alpha\|=m\|q\alpha\|$; summing $m^{-2}$ over $m\ge\max(1,L/q)$ costs $O(q/L)$, giving $O(1/(L\|q\alpha\|))=O(L^{\rho-1})$. Sum the blocks and choose $H\asymp e^{-1/\rho}$ (or pass to infinity when $e=0$). Thus the absolute arc discrepancy is $O(e^{1/\rho})$. In particular the established $e_s=O(s^{-1/2})$ gives the stated arithmetic upper bound after integration against $(\log2)2^t$ by parts and centering at its full-shell mean $p_s$.
+
+**A local bound that keeps the actual denominator.** For any fixed convergent denominator $q$ of $\alpha$, every starting point visits any arc $J$ of length $\ell$ exactly $q\ell+O(1)$ times in its first $q$ rotations, by comparison to the regular $q$-grid. Starting in color $c$, the subset having any color change in those $q$ visits has measure at most $(q-1)e_s$. Every other color-$c$ point makes at least $q\ell-C$ visits to the color-$c$ part of $J$. Integration of visits and the same inequality for the other color give
+$$\left|\frac{|J\cap\{g_s=c\}|}{\ell}-\int \mathbf1_{\{g_s=c\}}\right|
+\le(q-1)e_s+\frac C{q\ell}\quad(q\ell>C).$$
+For all shells this gives the same local mixing threshold $\ell\gg s^{-1/(2\rho)}$ as the Fourier bound after division by length. Its advantage is at specific denominators: along any scale sequence with $q/\sqrt{s}\to0$ and $q\ell\to\infty$, the relative error tends to zero directly. For example, let $q$ range over convergents and $s=\lceil q^2 L(q)\rceil$ with $L(q)\to\infty$ slowly; arcs larger than $1/q$ by an unbounded factor are mixed up to the shell mean. This is still a near-macroscopic scale in the original integer variable, far above the sub-stretched-exponential absolute windows. Substantially stronger use of the exact odd equation is needed to close the two-sided gap.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

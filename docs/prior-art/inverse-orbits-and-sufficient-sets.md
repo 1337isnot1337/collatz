@@ -314,3 +314,7 @@ The [pinned Left to Solve H3 reduction](https://github.com/lefttosolve2/open-mat
 ### Rotation hitting and clustered boundaries
 
 [Lagarias–Soundararajan, (5.11)](https://arxiv.org/pdf/math/0509175) supply the convergent-denominator bound via Rhin. The circle-grid approximation forces each point of the opposite color to encounter a disagreement. The cluster conservation comes from exact shortcut invariance, not from the Benford law or an external parity census. [Written proof](../../research/left-to-solve-hypotheses.md#signed-cluster-conservation-and-a-boundary-count-floor-without-separation).
+
+### Centered shell discrepancy and reciprocal rotation sums
+
+[Bondareva–Luchin–Salikhov, Theorem 1](https://www.mathnet.ru/eng/cheb619) give the linear-form exponent, used here with constant term zero. [Borda, Theorem 4](https://arxiv.org/html/2305.07394) and [Beresnevich–Haynes–Velani](https://arxiv.org/abs/1511.06862) treat reciprocal rotation sums; the argument rederives the needed upper estimate. Fixed-target shell transport, not an assumed rate for natural-density convergence, supplies the positive proportions for the lower bound. [Proof and gap](../../research/left-to-solve-hypotheses.md#shell-centered-bounds-and-local-proportions-from-rotation-visits).

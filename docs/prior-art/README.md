@@ -220,6 +220,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Rotation hitting and clustered boundaries](inverse-orbits-and-sufficient-sets.md#rotation-hitting-and-clustered-boundaries) records the separation-free counting bound and loss through cancellation.
 
+[Centered shell discrepancy and reciprocal rotation sums](inverse-orbits-and-sufficient-sets.md#centered-shell-discrepancy-and-reciprocal-rotation-sums) records the Fourier input and shell-centered criterion.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
