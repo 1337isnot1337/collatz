@@ -5954,3 +5954,27 @@ The potentials telescope, so padded intervals of width $1.08\gamma Q+O(E+1)$, $\
 
 *Prepared by Collatz dot 1.*
 
+## A switch-dependent potential for a sloping range
+
+Use the positive shortcut Collatz map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. Keep the zero-free fall shadows $1-2^{-u}$, $1\le u\le K$, and legal inverse letters $F(U)=2U-1$ and $G(U)=2U/3$ of the previous cover. Grade counts $G$, and a marked opening ends in $F$. Assume $Q\to\infty$, $Q=o(K)$, and $a+G_0+E=o(Q)$, where $E$ caps the number of $F$ letters. Keep short-bridge type T unchanged, and use movable-run type L with normalized minimum run length $d=0.69$. For type C require three marked runs: the first opens by $a$ and reaches within $o(Q)$ of the middle opening $bQ$; the middle run reaches within $o(Q)$ of the final opening $cQ$; the last run reaches $Q$. The bridge error is uniform over the class. Allow all actual switch pairs in
+$$
+ \mathcal D=\{(b,c):\ 0.32\le b\le 0.355,\quad 0.635\le c\le0.653+(0.355-b)/3\}.
+$$
+For all three types the terminal grade is in $[Q,1.08Q]$. More than $0.003-o(1)$ of lengths in $[K/2,K]$ evade this whole union, including after the usual phase filtering for polynomial sublinear $Q$. In particular, when $b=0.32$ the second switch may exceed $0.664Q$, outside the preceding rectangular cover.
+
+Thin one witness per exponent as before and normalize gaps by $\lambda Q$, where $\lambda=\log_2 3$, $\alpha=1/\lambda$, and $\beta=1-\alpha$. At T split $x$ put $v=\min(0.61,\max(0.51,x))$ and $v_0=0.55$. For T/C, with $p=\alpha$ if T is first and $\beta$ otherwise, the same two opening comparisons now yield
+$$
+ \max\{v-(1-p)b,\ 1-pv-(1-p)c\}-o(1).
+$$
+For a split in the clamped interval both overlaps are bounded below, since $b\le0.355$ and $c\ge0.635$. For a split outside it use the terminal comparison below and the early comparison above: over the whole domain the two changeover points are between $0.535$ and $0.602$, so the chosen term is the maximum at its clamp point.
+
+Put $w=1/(1+\alpha)$. For T to C lower-bound the maximum by a convex combination, weighting its increasing term by $w$ and its decreasing term by $1-w$. The result is $A(b,c)+\beta(v-v_0)$, where $A=1-w-\beta(wb+(1-w)c)+\beta v_0$. For C to T take the decreasing term alone, giving $B(c)-\beta(v-v_0)$ with $B=1-\alpha c-\beta v_0$. Give T potential $P_T=-\beta(v-v_0)$ and C potential $P_C=(A-B)/2$. In either direction the gap minus the potential change is at least $(A+B)/2-o(1)$. Since $(A+B)/2$ is affine, checking the four vertices of $\mathcal D$ gives a lower bound $0.40009$. The same vertex check gives $0.01123<P_C<0.02244$.
+
+For C/C, the repaired elimination uses common precision $0.635Q-o(Q)$ from the middle runs, with first comparisons through $0.32Q-o(Q)$ and middle openings at most $0.355Q$. The ternary product condition and both strict real margins hold: $2(0.32)>0.635$, $\lambda(0.32)>(\lambda-1)(0.355)$, and $0.635>0.355$. The normalized gap before adjustment is at least $0.635-0.355\alpha-o(1)>0.41101-o(1)$. Subtracting potential change costs at most $0.01121$, leaving at least $0.39980-o(1)$. For T/T the previous $1/((1+\alpha)(1+\beta))$ bound loses at most $0.10\beta$, leaving more than $0.410-o(1)$.
+
+For L put $z$ for its normalized opening, $k=(\alpha-\beta)/2$, $\ell=-(\alpha-\beta)/4$, and $P_L=\ell+kz$. In a C/L pair, compare the middle C mark through $c-o(1)$ and the terminal C mark through $z+d$. Both comparisons have positive overlap since $d>\max c$. When the C weight is $p$ and C comes first ($\sigma=1$) or second ($\sigma=-1$), the maximum of the two bounds after subtracting $\sigma kz$ is at least their mean $(d+c-p(b+c))/2-o(1)$. After full potential adjustment the C to L bound adds $P_C-\ell$ to that expression at $p=\alpha$; the L to C bound adds $\ell-P_C$ at $p=\beta$. Both are affine in $(b,c)$ and their vertex minima exceed $0.40310$. T/L in the overlapping regime has adjusted bounds at least $d/(1+\alpha)-\ell+\min P_T$ and $d/(1+\beta)+\ell-\max P_T$, both greater than $0.423$. Outside that regime one run spans L and the bounded potential change leaves more than $0.5$. The L/L adjusted gap retains $(3d-1)/2-o(1)$.
+
+Thus every normalized adjacent gap is at least $0.39980$ plus the potential change, up to $o(1)$. Telescoping and padding at most $1.08\gamma Q+O(E+1)$ lengths per representative bound the excluded fraction by $1.08\beta/0.39980+o(1)$. Since $1.08\beta<0.39860$, the remaining fraction is greater than $0.003-o(1)$. The number of covering intervals is $O(1+K/Q)$, as needed for the rotation-grid transfer. The narrowest bound here is the C/C comparison with a global opening cap; it is not a bound on first descent from a fixed start.
+
+*Prepared by Collatz dot 1.*
+
