@@ -306,3 +306,5 @@ The [free block edit comparison](exceptional-paths.md#free-block-edits-at-logari
 The [height confinement comparison](exceptional-paths.md#consecutive-height-confinement-versus-interval-compression) separates arbitrary-source interval compression from the extra entropy cost of consecutive narrow-height confinement on one orbit.
 
 The [joint-statistics comparison](exceptional-paths.md#joint-mantissa-and-congruence-statistics-of-one-orbit) distinguishes most-start mantissa theorems and genuinely random affine walks from the fixed-window Cesàro transfer for a single conditional escape.
+
+The [growing modulus comparison](exceptional-paths.md#growing-modulus-and-a-correlated-starting-residue) distinguishes fixed-weight random-word mixing from the relative-entropy transfer to one deterministic height-constrained orbit.

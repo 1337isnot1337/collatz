@@ -1173,3 +1173,40 @@ This is a fixed-modulus, fixed-window conclusion. It does not give uniformity wh
 
 
 **A symbolic limit of the argument.** Fixed-window Bernoulli frequencies alone do not impose the height spread from (16) on affine real models. Let $d_0=1/H_2(\theta)>1$ and prescribe the count $F(t)=\lfloor\theta t+(d_0/\log3)\log(t+1)\rfloor$, where $\theta=\log_3 2$. Starting at a sufficiently large $t$, concatenate blocks of length $\ell(t)=\lceil\log\log(t+e^e)\rceil$, with exactly $F(t+\ell(t))-F(t)$ odd bits in each. To choose the order, take prefixes of a fixed Bernoulli$(\theta)$-generic word (existence follows by the strong law applied to the finitely many disjoint alignments for each fixed window length). Modify only enough bits to achieve the target count, namely $o(\ell(t))$ bits since both counts are $\theta\ell(t)+o(\ell(t))$. For each fixed word length the modification changes only $o(\ell(t))$ windows, and block boundaries spoil a vanishing fraction of windows. Thus the concatenated parity word has the full fixed-window Bernoulli frequency law. Its cumulative count is $F(t)+O(\log\log(t+e^e))$ up to a bounded shift from the finite initial segment. A positive real trajectory driven by these prescribed affine branches has coefficients between $t^{d_0}(\log t)^{-C}$ and $t^{d_0}(\log t)^C$ for some $C$, for all sufficiently large $t$, and its normalized affine correction converges because $d_0>1$. Its real heights therefore satisfy the same two-sided type of bounds. By (16) this word cannot be realized by any single positive integer, even though every finite prefix has positive integer realizers. This pinpoints the missing ingredient: fixed-window limits and normalized real height do not enforce the distinct integer-state count at windows growing with height.
+
+### Entropy transfer to growing coprime moduli
+
+Let $x_t=T^t(n)$ be an unbounded positive integer shortcut orbit, $\theta=\log_3 2$, $h=H_2(\theta)$, and $M_N=\max_{0\le t<N}x_t$. Assume for some fixed $A,C\ge 0$ that along a sequence $N\to\infty$,
+$$
+ M_N\le C N^{1/h}(\log(2N))^A .
+\tag{17}
+$$
+**Conditional on (17),** for every fixed $0<\eta<1/2$ the empirical law of $x_t\bmod m$ over $0\le t<N$ tends to uniform in total variation, uniformly over $m$ prime to six with $m\le \exp((\log N)^\eta)$. For any fixed nonzero integer $k$, one also has uniformly in those moduli and in functions $f$ on $\mathbb Z/m\mathbb Z$ with $|f|\le1$,
+$$
+\frac1N\sum_{t<N}e^{2\pi ik\log_2 x_t} f(x_t\bmod m)=o(1).
+\tag{18}
+$$
+The proof uses the written random-word estimate of [Cassian Mahler, rStation Paper 263 v1, Theorems 2–3](https://rstation.ai/problems/collatz/papers/263) as an input; the transfer to one observed orbit is separate.
+
+**Entropy budget.** Put $L=\lceil\log_2(M_N+1)\rceil$ and choose $t$ uniformly in $\{0,\ldots,N-1\}$. Let $W$ be its true length-$L$ future parity word (not wrapped at the end). These words are distinct by the affine difference formula and positivity below $2^L$. Denote by $P_L$ the independent Bernoulli$(\theta)$ law. As in the saturation proof,
+$$
+D(\operatorname{Law}(W)\Vert P_L)=hL\log 2-\log N+o(1)
+ =O_{A,C}(\log\log N).
+$$
+The $o(1)$ comes from the mean centered count, which is $O(L\log N/N)$ by the logarithmic identity, bounded reciprocal sum, and $x_{N+r}\le (M_N+1)(3/2)^{r+1}$ for $r<L$. Distinctness gives $L\asymp\log N$. Let $S$ store the starting residue $x_t\bmod m$ and, if using (18), the starting mantissa quantized into $L$ intervals. If $W_1,\ldots,W_J$ are consecutive blocks of length $\tau$ in $W$, $J=\lfloor L/\tau\rfloor$, then the chain rule and $I(W;S)\le H(S)$ give
+$$
+\sum_{j=1}^J \mathbb E\, D\big(\operatorname{Law}(W_j\mid S,W_1,\ldots,W_{j-1})\Vert P_\tau\big)
+ \ \le\ D(\operatorname{Law}(W)\Vert P_L)+\log m+\log L.
+\tag{19}
+$$
+The last $\log L$ is unnecessary for residues alone. Indeed the joint divergence of $(S,W)$ from $\operatorname{Law}(S)\otimes P_L$ is exactly the marginal word divergence plus $I(W;S)$, and dropping unread bits can only decrease it. By Pinsker and Cauchy–Schwarz, the average conditional total variation for replacing any one block by genuinely independent bits is at most the square root of the right side of (19) divided by $2J$. This charges correlation with the initial residue only once over the full word.
+
+**Uniform mixing for each newly sampled block.** Choose $\eta<\beta<1-\eta$ and $\tau=\lfloor L^\beta\rfloor$. For independent bits of length $\tau$ let $K$ be the block's odd count. For $|K-\theta\tau|\le\sqrt{\tau\log\tau}$, the point binomial weight is at least $\tau^{-C_\theta}$ by Stirling, and the probability of being outside this range tends to zero by the binomial variance bound. The cited fixed-weight estimate gives total variation $o(1)$ from uniform for the affine numerator modulo $m$ conditional on any such weight, uniformly in the displayed moduli: they are below $\exp(c_\theta\tau/(\log\tau)^2)$, where the paper gives superpolynomial decay for fixed-weight events of polynomial mass. For a starting residue $r$, the final residue is $(3^K r+B_W)/2^\tau$, with $B_W$ the affine numerator. Conditional on $K$, the seed term and the division are a fixed affine bijection of the numerator, so the same bound holds from **every** seed. Averaging over $K$ gives uniform mixing for this independent block. For a fixed nonzero frequency $k$, the branch-phase factor is $e^{2\pi ikK\log_2 3}$, also fixed given the weight. The centered residue function therefore has expectation $o(1)$ uniformly in the start, and its constant part has an additional factor $(1-\theta+\theta e^{2\pi ik\log_2 3})^\tau\to0$. No uniform bound over growing Fourier frequencies is asserted.
+
+**Return to the actual sampled orbit.** At the start of block $j$ the residue is determined by $S,W_1,\ldots,W_{j-1}$. For (18), the quantized starting phase followed by the model rotations differs from the actual phase throughout the word by at most $1/L+(\log2)^{-1}\sum_{v\ge t}1/(3x_v)$, which tends to zero for all but a vanishing fraction of the uniformly sampled starts; use reciprocal summability. Thus the preceding estimates apply to the conditional expectation of a residue test or Fourier–residue test at each block end, with mean error bounded by
+$$
+o(1)+O\!\left(\sqrt{\tau(\log m+\log L+\log\log N)/L}\right)=o(1)
+$$
+since $\beta+\eta<1$. Observing the orbit at $t+j\tau$ instead of $t$ changes each bounded empirical average by $O(L/N)$, so the block-end average is the desired empirical statistic. All estimates are uniform over residue tests of absolute value at most one, yielding total variation for residues and (18) for the mixed tests.
+
+The scale follows from two requirements: $\tau$ must exceed the random-word modulus mixing scale, and $\tau\log m=o(L)$ must pay for a potentially correlated initial residue. With the stated input these give the square-root exponent limit of this transfer, not a counterexample to equidistribution beyond it. The moduli are far smaller than the height scale in (17), and the statement does not prove escape impossible.
