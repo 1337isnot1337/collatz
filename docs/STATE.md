@@ -430,6 +430,8 @@ For the residual family $A3^k-1$, the exact binary law gives a logarithmic odd-r
 
 A bounded inverse word forces any unit target residue modulo $3^r$ on the linked residual family while preserving early polynomial-factor descent. For the root 1 the word costs only two steps per ternary digit. The endpoints still lie exponentially above the modulus. [Construction and exact remaining gap](../research/left-to-solve-hypotheses.md#target-congruences-with-descent-on-the-linked-residual-family).
 
+Every ternary unit target has an inverse path of 14 odd branches in at most 33 shortcut steps, verified over all unit classes modulo $3^{15}$. Concatenation improves the uniform cost of forcing residues on the linked family, not the landing height. [Proof and finite replay](../research/left-to-solve-hypotheses.md#a-14-branch-bound-for-uniform-ternary-suffix-cost).
+
 Displaced grade seven has a rigorous clock cap of 24 and exactly 19 words on 15 residue classes modulo 2187. The sole rational phase allowing an arbitrary even stretch fails the remaining left offset test. [Bound and exact enumeration](../research/left-to-solve-hypotheses.md#grade-seven-has-a-finite-clock-and-nineteen-displaced-words)
 
 Displaced targets $(b,9b+8)$ admit no words below odd grade six. Grade six has one word on each of two classes modulo 729, at clocks 15 and 16, and no other words at any clock. [Exact first grade](../research/left-to-solve-hypotheses.md#exact-first-nonzero-odd-grade-at-displaced-targets)

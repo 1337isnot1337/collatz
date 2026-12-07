@@ -362,3 +362,7 @@ The residue count uses an affine terminal integrality condition, as in the parit
 ### Prescribed ternary congruence under a sampled binary suffix
 
 [Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) provides the finite parity-to-residue comparison. [Tao's Syracuse random-walk paper](https://arxiv.org/abs/1909.03562) uses distribution and approximate transport for logarithmically sampled natural starts; this result is instead a single prescribed finite suffix on an exponent-sampled family. It is not a fixed-integer arrival or a merger of the kind sought in [stgoa draft PR 119](https://github.com/stgoa/collatz/pull/119), audited at `7bab8dc`. [Written proof](../../research/left-to-solve-hypotheses.md#target-congruences-with-descent-on-the-linked-residual-family).
+
+### Uniform ternary suffix clock and typical repetition
+
+[Research Station 118 v1](https://rstation.ai/problems/collatz/papers/118/v1) treats inverse routing with a bound on each exponent and a prescribed destination residue. The calculation here instead minimizes total clock at a prescribed odd rank, leaving the inverse destination free. The rank-14 bound is independently reproduced by an exhaustive finite class recurrence; concatenation, not experimental extrapolation, gives the uniform slope. The alternating-run estimate concerns only the sampled initial word. [Argument and replay](../../research/left-to-solve-hypotheses.md#a-14-branch-bound-for-uniform-ternary-suffix-cost).
