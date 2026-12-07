@@ -313,3 +313,5 @@ Within the 5 modulo 6 fall branch, at least 311/320 of length residues block sma
 On one explicit class of arbitrarily long near-returns, the first odd rebound admits a 14-even smaller visitor even though 28 evens do not suffice at the landing. A refinement also gives a 293-even landing witness. [Proof and exact shadow census](../research/descent-or-merger.md#a-first-rebound-can-beat-a-much-larger-landing-budget)
 
 For lengths equal to 5 modulo 6, a finite test decides the strict symbolic one-step bypass with a single incoming odd run. Even without an even budget its covered ternary share is essentially 3 to the power −22. [Decision and coverage bound](../research/descent-or-merger.md#a-finite-test-and-a-coverage-bound-for-the-one-step-template)
+
+A mixed inverse word uses exactly three evens at the first rebound precisely for fall lengths 467 modulo 486 in the 5 modulo 6 branch, with the stated height and rise hypotheses. Five evens still cannot reach the landing from a smaller source. [Classification and witness](../research/descent-or-merger.md#exact-three-even-mixed-bypass-at-the-first-rebound)
