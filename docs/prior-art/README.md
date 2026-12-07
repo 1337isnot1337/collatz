@@ -62,6 +62,8 @@ The [927 ladder source check](github-repositories.md#source-check-for-the-927-re
 
 The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-words) compares exact affine cells and reverse ternary precision with the local slope-gap transport.
 
+[First-mixed coverings](inverse-orbits-and-sufficient-sets.md#first-mixed-coverings-and-natural-density) distinguish the natural-density input, the dyadic summability argument, and the unmerged adjacent-clock comparison.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

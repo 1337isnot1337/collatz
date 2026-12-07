@@ -174,6 +174,8 @@ Using Lau’s fixed-target bound, every residue modulo $2^k$ contains at least $
 
 Even allowing both forward shortcut prefixes to have any lengths bounded by a common $H$, the two arms $x$ and $9x-1$ can land on fixed opposite-color dyadic rays for only finitely many $x$. A comparison proof using inverse transport therefore needs genuinely new odd branches or orbit-dependent clocks. [Bounded-prefix obstruction](../research/left-to-solve-hypotheses.md#bounded-shortcut-prefixes-do-not-repair-the-two-ray-transport)
 
+If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
+
 Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all first-balanced-return branches through shortcut clock nine generate reciprocal mass less than $6/a$ from a fixed seed $a$, even though one generation can expand. Longer branches and the unrestricted disagreement sum remain open. [Lift theorem and exact replay](../research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has shortcut clock at most $4p(p+1)$. The full all-clock palette with $p\le2$ is uniformly contracting. The pointwise reciprocal contribution from higher odd budgets remains open. [Gap bound and classification](../research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)
