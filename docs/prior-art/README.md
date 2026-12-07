@@ -348,3 +348,5 @@ The [three-departure signed-cycle comparison](mergers-and-sieves.md#a-periodic-s
 The [canonical offset comparison](exceptional-paths.md#additive-offsets-of-a-canonical-return-word) separates conditioned-walk estimates and finite residue censuses from the count of positive rising landings at one contracting clock.
 
 The [post-agreement cut comparison](mergers-and-sieves.md#removing-signed-loops-before-a-physical-trit-cut) separates finite cofactor eligibility at a moving cut from stationary finite-window policies and matched-depth minima.
+
+The [clock-0/3 cofactor census comparison](mergers-and-sieves.md#a-complete-cofactor-class-census-for-two-negative-cycle-exits) separates exact finite cofactor coverage from earlier depth-cost exclusions and nonexhaustive constructions.
