@@ -168,6 +168,8 @@ For a first jump past an odd-grade cut, one modular residue determines the only 
 
 The reduced dyadic denominator of the candidate center confines the last cut to at most the even budget's worth of consecutive odd grades. Peeling packets backward then decides whether the modular candidate is legal without guessing odd lengths. [Cut recovery and feasibility](research/descent-or-merger.md#the-reduced-denominator-recovers-the-last-record-cut)
 
+A sufficiently long preceding gain makes the last cut and earlier center unique: ternary division recovers both, and the remainder must also pass a binary divisibility test. Histories with short gains between large ones remain to be counted. [Mixed-base decoding](research/descent-or-merger.md#a-long-preceding-gain-lets-the-center-be-decoded-in-two-bases)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
