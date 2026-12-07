@@ -220,6 +220,8 @@ At the fifth departure, a [new signed-zero target](../research/descent-or-merger
 
 A [forced-predecessor filter for the fifth even departure](../research/descent-or-merger.md#a-forced-predecessor-filter-for-the-fifth-even-departure) transfers 198 short-clock classifications exactly, including 137 exclusions. It leaves eight long-clock suffixes with an alternative odd parent, and extends to a whole run of halvings by an exact minimum over the alternating odd alternatives.
 
+The [long-lock fifth-departure classification](../research/descent-or-merger.md#nine-whole-class-fifth-exits-and-the-isolated-signed-zero-case) gives nine whole-class suffixes with exact minima for $t\ge75$ and excludes all other suffixes at the stated cap except the absorbing-zero EEEEO branch in phase two. All long fifth-even cases are now classified. At clock 302 the EEEEO witness has sharp cost 142.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.

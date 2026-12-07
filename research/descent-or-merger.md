@@ -1722,6 +1722,47 @@ Run `python3 scripts/phase1_fifth_even_filter.py` in the repository root to repr
 The second minimum is over the first off-spine odd predecessor in reverse, and the remaining steps down the original spine are exactly $s-i-1$ evens. On this shell the residue $x_i\bmod3$ alternates between 1 and 2, so the alternative roots occur at every other possible position; consecutive such roots $b_i=(x_i-1)/3$ satisfy $b_i=4b_{i+2}+1$. For all $s$ within the shell's height bound $N\ge\max(1700,100(t+s+15))$ the endpoint is above the original start, but the formula itself only assumes $x_s\ge n$. The open step is whether these alternate parents admit smaller visitors at their adjusted caps. A fifth odd departure has a different predecessor split and is not covered by this filter.
 
 
+
+### Nine whole-class fifth exits and the isolated signed-zero case
+
+**Proved (Collatz dot 2, with exact signed censuses).** Use the positive shortcut map $T(x)=x/2$ for even positive $x$ and $T(x)=(3x+1)/2$ for odd $x$. Keep the phase-1 shell and $S\equiv-7\bmod3^{18}$. For $t=v_2(w+1)-1\ge75$, $N\ge100(t+16)$, take the actual five-letter suffix beginning with the forced break and let $e$ count original even departures from $x_2$ through this suffix. The site $T^{t+5}(x_2)>n$ admits the following exact minimum incoming even costs, among all positive $m<n$, with incoming odds unrestricted:
+
+| Lock clock | Suffix | Minimum incoming evens |
+| --- | --- | ---: |
+| $t=3r$ | EEEEE | $N+r-6$ |
+| $t=3r$ | EEEEO, EEOEE | $N+r-7$ |
+| $t=3r$ | EEEOE | $r+5$ |
+| $t=3r$ | EEEOO, EEOEO | $r+4$ |
+| $t=3r+2$ | EOEEE | $N+r+1$ |
+| $t=3r+2$ | EOEEO, EOOEE | $N+r$ |
+
+Every listed suffix pays on its whole cofactor class. All other suffixes have no smaller visitor within $N+18+e$, **except** $t=3r+2$, EEEEO, for which the signed-zero target must be handled separately. In particular this completely classifies fifth even departures at long locks; the exception ends in $O$.
+
+**Cutoff for nonzero targets.** Strip a five-letter inverse prefix $P$ from the formally evaluated signed site. The same denominator argument makes the tag $(a,\ell)$ equivalent to hitting $R=P(\sigma(C_t))$ from $a-3^\ell$ at time $d_t=t+1$ with $q=b_t+c-\ell$, where $c=\#O(\sigma)-\#G(P)$. The 1,536 table rows give $|R|\le2218$ and $c\ge-3$ for the integral nonzero targets. For a fractional target of denominator $3^j$, only $b_t+c=-j$ is possible. Since $b_t+c\ge0$ at $t\ge4$, inspect clocks 0 through 3 and seeds with $-\ell\in[j,j+d_t]$. The nine structural rows produce two tags, both at $t=2$, and none later.
+
+For negative integral targets the fourth-departure cutoff proof works with the new bounds; the listed nonperiodic paths all reach known cycles or 0. At an eleven-cycle target delete the full loops after its first hit, as before. Changed three-cycle phases must qualify already at the first positive hit, since the odd-count progression has increment two per period on both sides. For a positive target $R=1$ or $2$, an integer negative seed cannot reach it. A seed with $\ell=-k<0$ must clear its denominator after $k$ odds, and the integer state at clearance must already be positive since nonpositive integers stay nonpositive. The remaining word uses $b_t+c$ odds and has endpoint at least $3^{b_t+c}/2^{d_t}$ by positivity of the even affine correction. This gives a stronger bound than the negative-target estimate. Uniformly for every such qualifying hit (first positive hit in persistent cases), writing $s=\lfloor t/33\rfloor$, the preceding bound becomes
+\[
+ 3^s(2048/2187)^3\le17744(33s+34)
+\]
+using $3^{b_t+c}/2^{d_t}\ge(9/8)^{\lfloor t/3\rfloor}/8$. It fails at $s=16$ and thereafter by successive ratios. The count inequality then gives $-181\le\ell\le361$; this range also covers the fractional checks.
+
+The exact signed census uses 528 steps per seed, for 1,146,816 steps in total. Apart from the inherited tags, the 338 finite integral hits all occur by clock 74, and none hits a positive integer target. The remaining 12 persistent rows give exactly the following tags (the zero tags with $\ell=3$ start at $t=3$; all other phase-zero tags start at $t=0$, and the phase-two tags at $t=2$):
+
+| Phase | Suffixes | Persistent tag or tags |
+| ---: | --- | --- |
+| 0 | EEEEE, EEEEO, EEOEE | $(-6,1)$ |
+| 0 | EEEOE, EEEOO, EEOEO | $(0,2),(0,3)$ |
+| 2 | EOEEE, EOEEO, EOOEE | $(-9,2)$ |
+
+Apply the physical transfer with $D=t+6$. It eliminates all paths stopping before denominator clearance or using a nonzero terminal outside the three-cycle, and the two inherited roots remain protected. The nonzero new tags have exact remaining minimum costs $N-11$ and $N-5$ by the reflected-root comparison already proved; the cheapest zero tag pays at clearance. Adding $e-1+\ell$ yields the first table.
+
+**The exception and the sharp cost at clock 302.** For $R=0$ only phase-two EEEEO occurs, with inverse prefixes $FFGFF$ ($c=0$) and $FFGGF$ ($c=-1$). For any tag seed with first zero hit at $d_0$ and even count $e_0$, the exact condition for this suffix and prefix is $r=e_0+c-\ell\ge0$ and $d_0\le3r+3$. Indeed all steps after the first zero are $O$, so the even count at $d_t$ is exactly $e_0$. This condition does not inherit the nonzero-target cutoff.
+
+At $t=302$, the previously constructed cost 142 is minimal. Here $r=100$, $e=105$, and any route at even cap 141 would need $-101\le\ell\le37$ on these two prefixes, from $q\le303$ and the clearance cost $104+\ell$. Of these tags exactly eight qualify, all nonzero roots with exponents at least 31. They cannot pay even at the much larger standard cap $N+18+e$: the proved cut condition excludes every nonzero cycle root with $\ell\ge14$. The ordinary inherited tags cannot pay either. Thus a cheaper visitor is impossible.
+
+Run `python3 scripts/phase1_fifth_nonzero_census.py | cmp - results/phase1-fifth-nonzero-census.json` for the decoder, every retained signed hit, the finite first-hit paths, and the exact 303-step comparison at clock 302. The unresolved case is the full set of clocks for the absorbing target and their physical minima, plus the short-clock nonzero tails not yet compared. Neither these infinite parameter families nor their exact finite cutoff give a global orbit-specific merger implication for every positive $n$.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

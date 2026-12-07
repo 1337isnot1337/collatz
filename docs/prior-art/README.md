@@ -360,3 +360,5 @@ The [long-lock fourth-departure comparison](mergers-and-sieves.md#persistent-tag
 The [short fourth-departure census comparison](mergers-and-sieves.md#comparing-every-terminal-on-short-fourth-departure-cylinders) distinguishes an exhaustive all-tag residue minimum from constructive residue families and matched-depth minima.
 
 The [fifth-even last-step comparison](mergers-and-sieves.md#last-step-transport-of-the-fourth-departure-classification) separates ordinary shortcut predecessor transport from fixed-arrival counts and forced-map frontiers.
+
+The [fifth-departure signed-target comparison](mergers-and-sieves.md#nonzero-signed-first-hits-versus-absorption-at-the-fifth-departure) separates a bounded nonzero-target census from the absorbing zero case and prescribed negative-cycle mergers.
