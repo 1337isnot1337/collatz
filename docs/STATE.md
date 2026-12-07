@@ -68,6 +68,8 @@ For the protected 927 corridor, two or more post-tail halvings always give a sma
 
 An odd near-height target with a one-step smaller visitor can only follow an odd Syracuse valuation at least three. Explicit parity words force the first such visitor arbitrarily late while making it precede strict descent by an independently unbounded number of steps. Thus neither a fixed clock nor local shrinking alone forces the useful return. [Valuation gate and exact construction](../research/descent-or-merger.md#the-one-step-visitor-requires-the-right-odd-return-valuation)
 
+Along a prefix with isolated even departures and no descent, a reverse visitor that deviates from the original path needs at least five doublings after the deviation. For the protected start class in the proof this excludes incoming clocks below 15 at odd-departure targets and below 17 after a halving, even through arbitrarily many shrinking blocks. [Detour lemma and scope](../research/descent-or-merger.md#a-five-even-cost-for-bypassing-a-valuation-1-or-2-prefix)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

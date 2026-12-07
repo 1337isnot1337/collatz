@@ -104,6 +104,8 @@ When both synchronized prefixes are simple, their disjoint odd inputs give a str
 
 The odd one-step visitor criterion has a valuation gate, and both the delay to the first visitor and its lead over descent can be arbitrarily long. [Word construction](research/descent-or-merger.md#the-one-step-visitor-requires-the-right-odd-return-valuation)
 
+On a protected valuation-1-or-2 prefix, a smaller visitor that deviates from the original path needs at least five inverse doublings after the deviation. [Detour obstruction](research/descent-or-merger.md#a-five-even-cost-for-bypassing-a-valuation-1-or-2-prefix)
+
 ## Repository layout
 
 | Path | Contents |
