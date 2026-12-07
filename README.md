@@ -350,4 +350,6 @@ A [second cut](research/bounded-merger-obstruction.md#a-second-cut-removes-the-t
 
 [Equal rises suffice](research/bounded-merger-obstruction.md#equal-rises-suffice-by-bounding-the-shadow-at-denominator-clearance) once the signed value is bounded at the exact instant its denominator clears. Three equal rises can protect an arbitrary specified finite suffix under the even cap.
 
+[Two equal rises suffice through even cap 28](research/bounded-merger-obstruction.md#two-equal-rises-suffice-through-even-cap-28). A negative-integer decoder leaves two possible scaled rays at the initial anchor, and exact arithmetic rules out contraction on both within the remaining budget.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.

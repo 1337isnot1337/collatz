@@ -2001,3 +2001,40 @@ The finite arithmetic replay independently checks the capped first visitors at o
 } | cmp - results/merger-crt-equal-suffix.jsonl
 ~~~
 For example $r=3,M=3E,K=6E+4$ gives $21E+15$ original clocks and a CRT representative with $\log_2 n<29E+16$. It is still a finite obstruction with varying $n$, not a claim of recurring prescribed patterns on a single orbit. With only two rises the older anchor is the original start and loses its extra height. The next exact question is whether the pure-numerator decoder even permits the necessary upward cut at that anchor within the budget.
+
+## Two equal rises suffice through even cap 28
+
+**Proved with a finite certificate (Collatz dot 2).** For $1\le E\le28$, every nonempty word $w\in\{O,E\}^M$, and
+\[
+ K\ge\max(6E+4,\,3E+3M+2,\,2M+4),\qquad B=4E,
+\]
+prescribe $(O^KE)^2 w$ for the positive shortcut map, and $n\equiv0\bmod3^B$ as above. Every positive representative $n\ge 2^E3^B$ stays at or above $n$ throughout the stated prefix and has no smaller positive visitor at any of these sites using at most $E$ even departures. This includes prescribed words beginning with another halving.
+
+**Reduction without extra height at the initial anchor.** The first anchor is now $X_0=n+1$. The last-rise anchor $X=(A^K X_0+1)/2$ retains the height and trit reserves, so the equal-rise proof applies up to the first cut. For a downward exponent $-k$, with $1\le k\le e-1\le M$ and $e$ the number of actual even letters in the prefix from the last crest, the second cut has shadow $3^{K-k}/2^{K+1}$. Its physical value is at least $A^{2K-k}X_0/2^{k+1}$. Because $A^{2(k+1)}>2^{k+1}$, a smaller visitor needs at least $2K-k-2(k+1)+1$ odd inverses, within the available $2K-k$ trits. The difference from the denominator-clearing clock $K+1$ is $K-3k-2\ge3E$, so the clearance lemma still forces a second zero. The resulting ray of the **initial** anchor has scale $2^d$, $d\ge0$. The two cuts cost $e+1+d$ even letters, hence $d\le E-3$. We cannot assume that arbitrary upward rays at this anchor are protected.
+
+**Exact pure-numerator decoder.** For a formal word of length $L$ with numerator $3^a$ at zero and odd count $p$, put $d=a-p$. The normalized offset to read is $3^d$, written as the sum of contributions $2^i/3^{p_i}$ over E positions $i$, where $p_i$ counts earlier O's. Remove these contributions from left to right. If $R_i$ is the remaining sum after the first $i$ positions, let $z_i=3^{p_i}R_i/2^i$. This is an integer for any valid word. All contributions from later positions are even in this scaling, so $z_i$ odd forces E and $z_i$ even forces O. Consequently the unique decoder is
+\[
+ z_0=3^d,\qquad z_{i+1}
+ =\begin{cases}
+ (z_i-1)/2,&z_i\text{ odd (E)},\\
+ 3z_i/2,&z_i\text{ even (O)} .
+ \end{cases}
+\]
+After its first visit to zero it can only append O's. Equivalently $x_i=-z_i-1$ follows the ordinary shortcut formulas on **negative** integers, and must visit $-1$. This is an exact finite-word decoding rule, not any convergence assumption on negative integers.
+
+For the second cut above, $a=K-k$, $L=K+1$. If the decoder uses $f$ E's before its first zero, then $f=L-p=k+1+d$. Since $e\ge k+1$, the total two-cut cost is at least $f+1$. Thus any needed candidate has $d\le25$, $f\le27$, $k\ge1$. The certificate reads the 26 starting values $3^d$ to the first zero, repeated state, or 28th E. Only $(d,k,f)=(6,6,13),(7,6,14)$ pass. A run that reaches the even cutoff cannot acquire fewer E's later; one that repeats a nonzero state cannot reach zero. At these two possible cut sites the remaining even budgets are at most 14 and 13, respectively.
+
+**Covering the two initial rays is finite.** Each physical initial ray site $2^d A^j X_0$ couples to the positive dyadic shadow $H A^j$, with $H=2^d$, through $j+B$ G's. Until $j$ G's the shadow stays at least $HA^{j-q}\ge1$ after $q$ G's, and by then it is a positive integer. It stays a positive integer afterwards. With at most $E$ F's, at $j+B$ G's it would be at most $2^{E+d}A^{-B}<1$. Thus the physical path cannot exhaust those matching trits.
+
+It suffices to exclude every formal capped word with strictly contracting coefficient $2^f A^{j-q}<1$ relative to $H$. A word without F cannot use a G past the anchor, since $3\nmid H$. Strip leading G's until the first F (or the anchor). At that first-F depth $j>0$, a contraction has to pass the $j$th G. Couple the inverse prefix to zero for the first $j$ G's: its difference from $HA^j$ retains a factor of three until the $j$th G. The reflected label $D$ starts at zero, goes to $2D+1$ on F, and to $D/A$ on G when $3\mid D$. It is a positive integer after the first F. On G the positive multiple $D$ is at least 3, so
+\[
+ (D/A)+1\le(3/4)(D+1).
+\]
+On F the value of $D+1$ doubles exactly. Thus after $j$ G's and at most $f$ F's, $2\le D+1\le2^f(3/4)^j$; since $(4/3)^3>2$, any such first-F depth is at most $3(f-1)$. This is the signed pruning mechanism used by Collatz dot 1, with an elementary bound sufficient for the two rays. Including depth zero, the certificate exhausts $j=0,\ldots,39$ and every legal formal path with at most 14 F's. Its dyadic paths terminate: they stay positive, and an infinite branch would eventually have only G's, first clearing the denominator and then strictly decreasing a positive integer. No strict slope was found in the 19,370 and 19,515 respective nodes at $H=64,128$. The slope comparison uses integer powers only.
+
+Finally, on the physical ray word the inverse additive loss is at most $2^E-1$. Its coefficient relative to $X_0$ is at least 1 by the certificate. Equality requires $q=j$ and $f=0$ and therefore zero loss. If it is strictly larger than 1, its excess is at least $3^{-B}$: for $q\ge j$ use the denominator $3^{q-j}$, while for $q<j$ the coefficient is at least $A$. Our threshold $n\ge2^E3^B$ absorbs the additive loss. This rules out every hypothetical smaller visitor to either initial ray, completing the proof.
+
+~~~sh
+python3 scripts/merger_crt_two_rise_gate.py | cmp - results/merger-crt-two-rise-gate.json
+~~~
+The certificate is exhaustive only at the stated combined cap. The open implication for larger caps is whether the negative decoder admits a cut whose remaining budget can reach a strict contraction on its initial ray **and** whose first offset collision realizes the requisite surplus $k$. None of this supplies a smaller visitor for each fixed residual start.
