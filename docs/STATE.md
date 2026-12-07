@@ -228,6 +228,8 @@ If the first fall has exactly one halving, neither of those two classes admits a
 
 After a one-halving restart, the first halving off the second crest still excludes mergers with up to 26 incoming even steps. Thirteen exact second rise–fall patterns do supply smaller visitors just after the fall. [Explicit words and scope](../research/descent-or-merger.md#explicit-smaller-visitors-after-the-second-falling-block)
 
+Small rebound shadows make the incoming itinerary coefficient-safe whenever the original start is coefficient-safe, under an explicit rise surplus condition. All thirteen earlier rebound witnesses meet it. [Suffix bound and transfer](../research/descent-or-merger.md#small-rebound-shadows-make-the-visitor-coefficient-safe)
+
 For any two-rise prefix separated by one halving, the zero-shadow construction with a pure-odd incoming run cannot improve the slope anywhere on the second fall. At the first rebound, an improving word of odd grade $q$ forces the falling length to be $O(q^2)$ and must arrive by at least two final even steps. Other incoming architectures remain open. [Extremal numerator and gap bound](../research/descent-or-merger.md#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion)
 
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
