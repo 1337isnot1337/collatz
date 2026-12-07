@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Near-minimum offsets](research/first-descent.md#near-minimum-offsets-force-shared-initial-odd-steps): only two words have shifted offset below one, and at critical weight they require starts of exponential rate $2^q$.
+
 [Interrupted repetitions](research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate): finitely many short interruptions and motif switches preserve the exponential lower rate.
 
 [Synchronized gains](research/first-descent.md#equal-gains-cannot-persist-through-a-long-synchronized-run): dyadic residues constrain equal gains; a pointwise reciprocal bound also constrains nonincreasing gains.

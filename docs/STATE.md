@@ -1,5 +1,7 @@
 # Research state
 
+A synchronized expanding word with shifted affine offset below one is one of exactly two shapes. At near-critical weight its least positive start has binary logarithm $q-o(q)$, and two adjacent near-minimum bridges also need enough height for their common initial odd digits. Larger offsets remain open. [Near-minimum offsets](../research/first-descent.md#near-minimum-offsets-force-shared-initial-odd-steps)
+
 Weak crossover gaps cannot occur consecutively. Pairing each with its successor improves the mean-gap bound and widens the joint terminal band to $[Q,1.0825Q]$ with the same $0.255Q$ first-switch cutoff. [Consecutive gap bound](../research/descent-or-merger.md#a-weak-crossover-gap-cannot-be-followed-by-another-weak-gap)
 
 A bounded number of short interruptions in an otherwise repeated contracting inverse motif preserves the full ternary exponential lower rate of the split label. A bounded number of different contracting motifs can also be used in the same word, and the interruption locations need not stay near the ends. Unbounded interruption counts remain unresolved. [Interrupted repetitions](../research/descent-or-merger.md#a-bounded-number-of-short-interruptions-preserves-the-periodic-rate)

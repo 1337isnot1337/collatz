@@ -2671,3 +2671,40 @@ $$
 Indeed the correction on bridge $i$ is $e_i=\log(1+d_i/y_i)-\log\Lambda\ge0$. For a selected $i_j$, replace $d_{i_j}$ in the first term by the smaller $d_*$. On $y_{i_j}\le x\le y_{i_k}$ the magnitude of the derivative of $\log(1+d_*/x)$ is $d_*/[x(x+d_*)]\ge d_*/X^2$. And $y_{i_k}-y_{i_j}\ge(k-j)d_*$ from the selected intervening gains alone. Hence $e_{i_j}\ge e_{i_k}+(k-j)d_*^2/X^2$, which sums to the first inequality. The second is the existing [single-segment reciprocal budget](#short-bridges-between-rising-low-landings-synchronize-their-clocks), not an averaging result over starts. In particular $d_*\ge(\Lambda-1)Y$, so no two nonincreasing gains can occur with $X\le2Y$ and $Y^{1-H_2(\theta)}(\Lambda-1)^2$ sufficiently large.
 
 These are necessary conditions on actual landings. They do not force nonincreasing gains, a common dyadic difference, or the synchronized clock itself. In particular repeating one canonical affine word in a finite parity realization gives strictly increasing gains $d_{i+1}=\Lambda d_i$ for as many bridges as prescribed, with a start that depends on the word list. A bound on that kind of progression at one fixed positive start with increasing clock denominators is still missing.
+
+### Near-minimum offsets force shared initial odd steps
+
+Let $T$ on positive integers be $x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Fix integers $q>p\ge2$ with $\Lambda=3^p/2^q>1$. Use $O,E$ for odd and even forward shortcuts. On each $q$-step word with $p$ odds write $T^q(x)=\Lambda x+\beta$, and set $U=x+1$, $\Gamma=\beta+1-\Lambda$, and $D=2^{p-q}$. In shifted coordinates the endpoint is $\Lambda U+\Gamma$. The following holds for every such word; no distribution over words or low-landing hypothesis is needed.
+
+**The exact subunit classification.** The minimum $\Gamma$ is $1-D$, reached only on $O^pE^{q-p}$. The only other word with $\Gamma<1$ is $O^{p-1}EOE^{q-p-1}$, with $\Gamma=1-D/2$. In particular one cannot use an unshifted offset arbitrarily close to zero to force integer rounding: already $\beta\ge\Lambda-D$. In shifted coordinates the near-subunit interval is real but exponentially narrow in the even count.
+
+Let $t_j$ be the time of the $j$th odd step, with positions numbered from one. Its contribution to $\beta/\Lambda$ is $2^{t_j-1}/3^j$: composing through time $t_j$, the constant $1/2$ is divided by the multiplier $3^j/2^{t_j}$ and then carried to the common endpoint. Since $t_j\ge j$, the minimum of the sum is $1-(2/3)^p$, with equality precisely when $t_j=j$ for every $j$. Now let $k<p$ be the number of initial odds. Every term $j>k$ has at least doubled relative to this minimum. The excess in $\beta/\Lambda$ is therefore at least $(2/3)^k-(2/3)^p$, so
+$$
+ \Gamma\ \ge\ 1+\Lambda\big((2/3)^k-2(2/3)^p\big).
+$$
+For $k\le p-2$ this exceeds one. For $k=p-1$ a delay of $h\ge1$ evens before the final odd gives the exact $\Gamma=1+D((2^h-1)/2-1)$, below one exactly when $h=1$. Both words are realizable by positive integers by the finite parity correspondence.
+
+
+**An exponential floor on the start of either word.** In the two subunit cases the first start has the form $x+1=2^m t$, with $m=p$ for the first word and $m=p-1$ for the second, and respectively
+$
+ 3^p t\equiv1\pmod{2^{q-m}}.
+$
+For the first word, applying the $p$ odds and then the evens to $U$ yields shifted endpoint $(3^p t+2^{q-p}-1)/2^{q-p}$. For the delayed word, the intervening even and the final odd send the state after the $p-1$ odds to $(3^p t+3)/4$, and the remaining $q-p-1$ evens give $(3^p t+2^{q-p+1}-1)/2^{q-p+1}$. These expressions imply the congruence.
+
+For every $\epsilon>0$, for all sufficiently large $q$ with $p/q$ tending to $\log_3 2$, every positive realization of either word has $x+1>2^{(1-\epsilon)q}$. Otherwise $t\le 2^{q-m-\epsilon q}$. On the primitive vectors $(3^p t,1)$ use coordinate forms at $\infty,3$ and the two forms $(X-Y,Y)$ at $2$. The product of the six values is at most $t2^{-(q-m)}\le2^{-\epsilon q}$. Their height is at most $\exp(O(q))$. The [rational $p$-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) puts these pairs in finitely many proper rational subspaces; each such line contains at most one point with second coordinate one, while $3^p t\to\infty$. This contradiction proves the floor. It has the best exponential rate, since each word is realized in one residue class modulo $2^q$. Thus in a range $X+1\le 2^{(1-\epsilon)q}$ the minimum-budget alternative is not merely nonadjacent; it is absent.
+
+**The pointwise pair obstruction.** If two consecutive $q$-step bridges of one positive orbit both have $p$ odds and both have $\Gamma<1$, their starts $y_0,y_1$ have $y_i+1$ divisible by $2^{p-1}$. Indeed $O$ multiplies $U$ by $3/2$, and its legality at each of the first $p-1$ steps is precisely that divisibility, by iteration and oddness of $3$. Their gain is the positive integer
+$$
+ y_1-y_0=(\Lambda-1)(y_0+1)+\Gamma_0,
+$$
+a multiple of $2^{p-1}$. Thus $(\Lambda-1)(y_0+1)>2^{p-1}-1$. In particular, below this threshold, no two successive bridges can both round with a subunit shifted offset, even if their gains are different.
+
+More generally take $1\le \ell\le p$ and a cutoff $G>1-D$ with $G\le 1+\Lambda((2/3)^{\ell-1}-2(2/3)^p)$. By the displayed lower bound each word with $\Gamma<G$ starts with at least $\ell$ odds. In any run of $R$ consecutive bridges of common $(p,q)$ whose starts are at most $X$, if $(\Lambda-1)(X+1)+G\le2^\ell$, two such offsets cannot be adjacent: their first gain would be a positive multiple of $2^\ell$ strictly below $2^\ell$. Pairing consecutive bridges gives the unconditional sum bound
+$$
+ \sum_{i=0}^{R-1}\Gamma_i\ \ge\ R(1-D)+\lfloor R/2\rfloor\big(G-(1-D)\big).
+$$
+The same pairing gives this bound with $G=1$ and $\ell=p-1$ using the exact classification, which is stronger there than using (37). If all landing heights, including the last, are at most $X$, the actual logarithmic correction on bridge $i$ is
+$\log(y_{i+1}/(\Lambda y_i))\ge \beta_i/y_{i+1}\ge(\Gamma_i+\Lambda-1)/X$,
+so this also raises the pointwise floor on the correction budget.
+
+This is an exclusion of consecutive near-minimal offsets in a specified height range. It does not force an escaping orbit to have those offsets, synchronized clocks, or even short bridges. To turn it into a contradiction requires an upper bound on the actual correction budget low enough to force adjacent near-minimal offsets, or a new obstruction for larger offsets.
