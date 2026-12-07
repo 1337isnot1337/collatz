@@ -596,4 +596,6 @@ For a narrow band of terminal grades reached by one dominant final jump on the t
 
 The length gaps for two bands of dominant final jumps survive the shrinking near-return phase and the existing periodic filter. A positive fraction remains, but other bands and inverse paths are still uncontrolled. [Joint phase count](../research/descent-or-merger.md#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters)
 
+Working in the original shifted shadow screens dominant terminal odd runs across every sign entrance jointly. A factor-two band leaves more than 18% of filtered phase lengths when the last run starts by one-twentieth of the lower grade. Earlier long runs and other scales remain uncontrolled. [Entrance-independent covering](../research/descent-or-merger.md#the-dominant-run-covering-holds-jointly-for-every-sign-entrance)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
