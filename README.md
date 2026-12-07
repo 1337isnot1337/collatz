@@ -453,3 +453,4 @@ The [negative-five exit census](research/descent-or-merger.md#the-five-cycle-exi
 [Small-even deficit bounds](research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 Two distinct 927 continuations have an [identical shallow ternary profile](research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
+The [short fifth-site merger certificate](research/descent-or-merger.md#exact-short-clock-fifth-site-merger-costs) gives exact capped minima on the phase-1 shell, without bounding later or more expensive mergers.

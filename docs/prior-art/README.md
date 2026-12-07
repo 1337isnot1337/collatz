@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [fifth-site legality comparison](mergers-and-sieves.md#fractional-signed-targets-versus-physical-inverse-legality) separates formal inverse words on signed rationals from legal inverse moves at positive integer sites.
+
 The scan closed on December 6, 2026, US Central time (December 7 UTC). It found no verified proof or disproof of the full conjecture. The research question is whether every positive start greater than one eventually falls below itself or joins the orbit of a smaller positive start. Either universal statement gives convergence by strong induction. The shortcut map sends an odd input to $(3n+1)/2$. The topic notes specify when a source instead counts ordinary steps or odd-to-odd returns. [Research state](../STATE.md) · [First-descent argument](../../research/first-descent.md)
 
 The GitHub repository audit covers all 305 results on the pinned main branch of Santiago Armstrong’s notebook and 83 additional result IDs in unmerged work. It gives independent arithmetic replays, the open steps in the finite-current and adjacent-merger arguments, and five other repositories found by searching for specific claims. [Audit and search queries](github-repositories.md) · [Result-by-result ledger](stgoa-results.tsv)
