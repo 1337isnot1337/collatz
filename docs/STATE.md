@@ -385,3 +385,5 @@ At least 611/1280 of the same branch blocks strict symbolic entrances on both th
 At least 1787/6400 of the branch blocks strict symbolic entrances on every upward ray. For any fixed even budget this protects the first five actual halvings after a sufficiently long one-halving restart and following rise. [All-ray bound and halving argument](../research/descent-or-merger.md#all-upward-rays-protect-the-second-halving-after-a-restart)
 
 For any fixed incoming even budget, the protected restart-fall window grows linearly in the earlier rise length and places no bound on the restart-rise length. The sixth-halving branch is included under the explicit cutoff. [Proof and cutoff](../research/descent-or-merger.md#a-growing-restart-fall-window-for-a-fixed-even-budget)
+
+A separate lower-fall bound leaves at least 4103/25600 of the 5 modulo 6 branch protected jointly at all symbolic falling sites above the bottom and on the upward rays. Under finite precision it yields a growing physical bottom window. [Proof and scope](../research/descent-or-merger.md#a-uniform-obstruction-at-the-bottom-of-a-long-fall)
