@@ -15,6 +15,7 @@
 #include <sstream>
 #include <string>
 #include <utility>
+#include <type_traits>
 #include <stdexcept>
 #include <vector>
 
@@ -26,15 +27,27 @@ using wide = unsigned __int128;
 #endif
 // Split N starting bits into D host prefix bits, M middle bits and A high bits.
 // P = D + M. The packed sieve looks K further shortcut steps ahead.
-constexpr int N = VERIFY_BITS, A = 9, M = 13, K = 27;
+constexpr int N = VERIFY_BITS;
+constexpr int A = 9, M = 13;
+#ifdef LOOKAHEAD_BITS
+constexpr int K = LOOKAHEAD_BITS;
+#else
+constexpr int K = N == 50 ? 29 : 27;
+#endif
 constexpr int D = N - A - M, P = N - A, block = 128;
 constexpr int first_q = P * 306 / 485 + 1, rows = 16;
 constexpr u32 period = 1u << K, words = period / 32, width = 1u << M;
-constexpr int cap = 4096;
-__host__ __device__ constexpr wide pow3(int e) { return e ? 3 * pow3(e - 1) : 1; }
-static_assert(N >= 40 && N <= 54 && D >= 12 && M >= 5 && M <= 16 && A >= 5 && A <= 15);
-static_assert(pow3(D) * (width + 1) < (wide(1) << 64) && pow3(M) < (wide(1) << 32));
-static_assert(K >= 12 && K <= 28);
+constexpr int cap = N == 72 ? 131072 : 4096;
+__host__ __device__ constexpr wide pow3(int e) {
+    return e ? 3 * pow3(e - 1) : 1;
+}
+static_assert((N >= 40 && N <= 54) || N == 60 || N == 72);
+static_assert(P <= 63 && D >= 12 && M >= 5 && M <= 16 && A >= 5 && A <= 12);
+using Start = std::conditional_t<(N > 64), wide, u64>;
+using PrefixValue = std::conditional_t<(pow3(D) * 2 >= (wide(1) << 64)), wide, u64>;
+using LiftProduct = std::conditional_t<(pow3(D) * (width + 1) >= (wide(1) << 64)), wide, u64>;
+static_assert(pow3(P) * ((1u << A) + 1) < (wide(1) << 120) && pow3(M) < (wide(1) << 32));
+static_assert(K >= 12 && K <= 30);
 void check(cudaError_t r) {
     if (r != cudaSuccess)
         throw std::runtime_error(cudaGetErrorString(r));
@@ -45,7 +58,8 @@ template <class T> T *allocate(size_t n) {
     return p;
 }
 struct Seed {
-    u64 base, value;
+    u64 base;
+    PrefixValue value;
 };
 struct Suffix {
     u32 bits, value;
@@ -59,12 +73,13 @@ struct Result {
     u32 hash[bins];
     unsigned long long count;
     unsigned long long candidates[bins];
-    u64 high[cap];
+    Start high[cap];
 };
 using Groups = std::map<std::array<int, 3>, std::vector<Seed>>;
 // A reverse path with c odd steps in ell total steps takes any compatible
 // target m to a positive predecessor at most m * 2^ell / 3^c.
 constexpr int L = 12;
+static_assert(pow3(L) < (wide(1) << 20)); // Inverse words have length at most 19.
 static_assert(L >= 1 && L <= 13 && first_q >= L);
 constexpr int entries = (int(pow3(L + 1)) - 1) / 2;
 int host_powers[L + 1];
@@ -120,7 +135,7 @@ uint16_t *build_inverse() {
     check(cudaMemcpy(gains, host_gain.data(), entries * sizeof(uint16_t), cudaMemcpyHostToDevice));
     return gains;
 }
-int gain_at(u64 x, int odds) {
+int gain_at(PrefixValue x, int odds) {
     int t = host_powers[std::min(odds, L)];
     return host_gain[(t - 1) / 2 + (x + t - 1) % t];
 }
@@ -128,7 +143,7 @@ bool live(int k, State s) {
     return 485 * s.q > 306 * k && !(s.evens == 2 && 306 * (k - 1) >= 485 * (s.q - 1));
 }
 // Work with x=T^k(n)+1. An even x encodes an odd ordinary input.
-bool advance(int k, State &s, u64 &x) {
+template <class T> bool advance(int k, State &s, T &x) {
     if (!(x & 1)) {
         s.run = (s.run | int(306 * (k + 1) >= 485 * s.q)) & ~2;
         ++s.q;
@@ -152,7 +167,7 @@ void prefixes(int k, Seed seed, State s, Groups &out) {
     }
     for (int bit = 0; bit < 2; ++bit) {
         State child = s;
-        u64 x = seed.value + bit * u64(pow3(s.q));
+        PrefixValue x = seed.value + bit * PrefixValue(pow3(s.q));
         if (advance(k, child, x))
             prefixes(k + 1, {seed.base + (u64(bit) << k), x}, child, out);
     }
@@ -178,7 +193,8 @@ Suffixes suffixes(State s) {
 // Each low word determines the next K parities. Compute its minimum surviving
 // sieve row once, then transpose those thresholds into 16 packed bitmaps.
 __global__ void thresholds(uint8_t *level, const uint16_t *gains) {
-    u32 y = blockIdx.x * blockDim.x + threadIdx.x, parity = 0;
+    u32 index = blockIdx.x * blockDim.x + threadIdx.x;
+    u32 y = (index * u32(pow3(first_q))) & (period - 1), parity = 0;
     u64 x = y;
     int u = 0, inverse_peak = 0;
 #pragma unroll 1
@@ -216,22 +232,29 @@ __global__ void thresholds(uint8_t *level, const uint16_t *gains) {
         peak = max(peak, balance);
     }
     peak = max(peak, inverse_peak);
-    level[y] = max(0, (peak - (485 * first_q - 306 * P) + 484) / 485);
+    level[index] = max(0, (peak - (485 * first_q - 306 * P) + 484) / 485);
 }
-__global__ void pack(const uint8_t *level, u32 *table, u32 stride, int row) {
+// Adjacent rows multiply the lookup stride by three modulo 2^K.
+__global__ void pack(const uint8_t *level, uint8_t *next, u32 *table, int row) {
     u32 i = blockIdx.x * blockDim.x + threadIdx.x;
-    u32 bits = __ballot_sync(0xffffffff, level[(i * stride) & (period - 1)] <= row);
+    u32 bits = __ballot_sync(0xffffffff, level[i] <= row);
     if (!(i & 31))
         table[row * words + i / 32] = bits;
+    if (row + 1 < rows)
+        next[i] = level[(3 * i) & (period - 1)];
 }
 u32 *build_table(uint16_t *gains) {
     auto level = allocate<uint8_t>(period);
+    auto next = allocate<uint8_t>(period);
     auto table = allocate<u32>(size_t(rows) * words);
     thresholds<<<period / 256, 256>>>(level, gains);
-    for (int r = 0; r < rows; r++)
-        pack<<<period / 256, 256>>>(level, table, u32(pow3(first_q + r)), r);
+    for (int r = 0; r < rows; ++r) {
+        pack<<<period / 256, 256>>>(level, next, table, r);
+        std::swap(level, next);
+    }
     check(cudaGetLastError());
     check(cudaFree(level));
+    check(cudaFree(next));
     check(cudaMemcpyToSymbol(inverse_gains, &gains, sizeof(gains)));
     return table;
 }
@@ -266,7 +289,7 @@ __device__ __noinline__ u64 reduce_wide(u64 base, wide x, Result *result) {
     }
     return u64(x);
 }
-__device__ __forceinline__ u32 jump_walk(u64 base, wide initial, Result *result) {
+__device__ __forceinline__ u32 jump_narrow(u64 base, wide initial, Result *result) {
     constexpr u64 safe = (~u64(0) - u64(pow3(J))) / u64(pow3(J)) * (u64(1) << J);
     u64 x = initial >> 64 ? reduce_wide(base, initial, result) : u64(initial);
     while (x > base) {
@@ -280,17 +303,89 @@ __device__ __forceinline__ u32 jump_walk(u64 base, wide initial, Result *result)
     return u32(x);
 }
 
+__device__ __forceinline__ u32 jump_walk(Start base, wide x, Result *result) {
+    if constexpr (N <= 64)
+        return jump_narrow(u64(base), x, result);
+    const u64 base_hi = u64(base >> 32);
+    const u32 base_lo = u32(base);
+    for (;;) {
+        u64 hi = u64(x >> 32);
+        u32 lo = u32(x);
+        if (!(x >> 96)) {
+            // hi < 2^54 keeps a 16-step jump below 96 bits.
+            while (hi < (u64(1) << 54)) {
+                if (hi < base_hi || (hi == base_hi && lo <= base_lo))
+                    return lo;
+                uint2 a = __ldg(&jumps[lo & ((1u << J) - 1)]);
+                u32 shifted = __funnelshift_r(lo, u32(hi), J);
+                u64 bottom = u64(shifted) * a.x + a.y;
+                hi = (hi >> J) * a.x + (bottom >> 32);
+                lo = u32(bottom);
+            }
+            x = (wide(hi) << 32) | lo;
+        }
+        if (x >= (wide(1) << 100)) {
+            auto slot = atomicAdd(&result->count, 1ull);
+            if (slot < cap)
+                result->high[slot] = base;
+            return u32(base);
+        }
+        uint2 a = __ldg(&jumps[u32(x) & ((1u << J) - 1)]);
+        x = (x >> J) * a.x + a.y;
+    }
+}
+
 constexpr int modulus = int(pow3(L));
 constexpr int pre_words = (modulus + (1 << A) + 31) / 32 + 1;
-__device__ u32 preimage_bits[pre_words];
-void initial_preimage_mask() {
-    std::vector<u32> bits(pre_words);
-    u32 step = (u64(1) << P) % modulus;
-    for (int i = 0; i < 32 * pre_words; ++i) {
-        if (!host_gain[(modulus - 1) / 2 + ((u64(i) * step) % modulus)])
-            bits[i / 32] |= 1u << (i % 32);
+constexpr int early_bits = 6;
+static_assert(early_bits >= 2 && early_bits <= D && early_bits <= 12);
+constexpr u32 early_mask = (1u << early_bits) - 1;
+constexpr u32 early_rows = 1u << (early_bits - 2);
+static_assert(early_rows * u64(32 * pre_words) < UINT32_MAX);
+__device__ u32 *preimage_bits;
+__host__ __device__ constexpr u32 odd_inverse(u32 n) {
+    u32 a = 1;
+    for (int j = 0; j < 5; ++j)
+        a *= 2 - n * a;
+    return a;
+}
+__global__ void build_preimage_bits(u32 *bits, const uint16_t *gains) {
+    u32 i = blockIdx.x * blockDim.x + threadIdx.x;
+    u32 r = 4 * blockIdx.y + 3;
+    constexpr u32 step = (u64(1) << P) % modulus;
+    u32 residue = (u64(i) * step) % modulus;
+    bool survives = !gains[(modulus - 1) / 2 + residue];
+    // Choose the common representative of the binary and ternary classes.
+    u64 x = u64(residue) + u64(modulus) * (((r - residue) * odd_inverse(modulus)) & early_mask) + 1;
+    int q = 0;
+    for (int k = 1; survives && k <= early_bits; ++k) {
+        if (x & 1)
+            x = (x >> 1) + 1;
+        else {
+            x = 3 * (x >> 1);
+            ++q;
+        }
+        u32 m = (x - 1) % modulus;
+        survives = 485 * q - 306 * k >= gains[(modulus - 1) / 2 + m];
     }
-    check(cudaMemcpyToSymbol(preimage_bits, bits.data(), bits.size() * sizeof(u32)));
+    u32 mask = __ballot_sync(0xffffffff, survives);
+    if (!(i & 31) && i / 32 < pre_words)
+        bits[blockIdx.y * pre_words + i / 32] = mask;
+}
+u32 *initial_preimage_mask(const uint16_t *gains) {
+    // Ratios are compared with a margin for the additive terms of the
+    // shortcut map, including witnesses with more odd steps than the prefix.
+    for (int s = -19; s <= early_bits; ++s)
+        for (int o = -L; o <= early_bits; ++o)
+            if (485 * o < 306 * s && 1025 * pow3(std::max(o, 0)) * (wide(1) << std::max(-s, 0)) >
+                                         1024 * pow3(std::max(-o, 0)) * (wide(1) << std::max(s, 0)))
+                throw std::logic_error("inadequate early descent margin");
+    auto bits = allocate<u32>(size_t(early_rows) * pre_words);
+    dim3 grid((pre_words * 32 + 255) / 256, early_rows);
+    build_preimage_bits<<<grid, 256>>>(bits, gains);
+    check(cudaGetLastError());
+    check(cudaMemcpyToSymbol(preimage_bits, &bits, sizeof(bits)));
+    return bits;
 }
 __host__ __device__ constexpr u32 inv2p() {
     u64 x = 1;
@@ -299,7 +394,8 @@ __host__ __device__ constexpr u32 inv2p() {
     return x;
 }
 struct Params {
-    u64 first_power, middle_power, last_power_lo, last_power_hi;
+    PrefixValue first_power;
+    u64 middle_power, last_power_lo, last_power_hi;
     u32 middle_inverse, last_inverse;
     int row;
 };
@@ -311,7 +407,10 @@ __global__ void verify(const Seed *seeds, const Suffix *suffix, u32 count, u32 r
     constexpr int groups = block / mask_words;
     __shared__ u64 bases[groups], values_lo[groups], values_hi[groups];
     __shared__ u32 offsets[block / 32];
-    __shared__ uint16_t jobs[block * 32];
+    // Four of every nine high lifts have smaller predecessors at the start.
+    // 2, 5, 8 mod 9 have (2n-1)/3; 4 mod 9 has (8n-5)/9.
+    constexpr int max_jobs = groups * 5 * (((1u << A) + 8) / 9);
+    __shared__ uint16_t jobs[max_jobs];
     u32 t = threadIdx.x, w = t % mask_words, group = t / mask_words;
     __shared__ u32 positions[groups], residues[groups];
     u32 pair = blockIdx.x * groups + t;
@@ -327,7 +426,7 @@ __global__ void verify(const Seed *seeds, const Suffix *suffix, u32 count, u32 r
         Seed seed = seeds[i];
         u32 lift = ((s.bits - u32(seed.value)) * p.middle_inverse) & (width - 1);
         u64 low = seed.base + (u64(lift) << D);
-        u64 high = (seed.value + p.first_power * lift) >> M;
+        PrefixValue high = (seed.value + LiftProduct(p.first_power) * lift) >> M;
         wide value =
             small ? wide(high * p.middle_power + s.value) : wide(high) * p.middle_power + s.value;
         bases[t] = low;
@@ -340,7 +439,9 @@ __global__ void verify(const Seed *seeds, const Suffix *suffix, u32 count, u32 r
         }
         bool covered = 485 * (p.row + first_q) - 306 * P <
                        inverse_gains[(modulus - 1) / 2 + (m ? m - 1 : modulus - 1)];
-        residues[t] = covered ? UINT32_MAX : u32((low % modulus) * u64(inv2p()) % modulus);
+        residues[t] = covered ? UINT32_MAX
+                              : u32((low % modulus) * u64(inv2p()) % modulus) +
+                                    ((u32(low) & early_mask) >> 2) * (32 * pre_words);
         positions[t] = (u32(value) * p.last_inverse) & (period - 1);
     }
     __syncthreads();
@@ -386,7 +487,7 @@ __global__ void verify(const Seed *seeds, const Suffix *suffix, u32 count, u32 r
     wide stride = (wide(p.last_power_hi) << 64) | p.last_power_lo;
     for (int i = t; i < total; i += block) {
         u32 job = jobs[i], src = job >> A, a = job & ((1u << A) - 1);
-        u64 base = bases[src] + (u64(a) << P);
+        Start base = bases[src] + (Start(a) << P);
         wide value = values_lo[src];
         if constexpr (!small)
             value |= wide(values_hi[src]) << 64;
@@ -405,15 +506,17 @@ u32 inverse3(int q) {
         value *= 0xaaaaaaabu;
     return value;
 }
-void replay(u64 n) {
-    mpz_class x(n);
+void replay(Start n) {
+    mpz_class limit;
+    mpz_import(limit.get_mpz_t(), 1, 1, sizeof(n), 0, 0, &n);
+    mpz_class x(limit);
     do {
         if (mpz_odd_p(x.get_mpz_t())) {
             x *= 3;
             ++x;
         }
         x >>= 1;
-    } while (x >= n);
+    } while (x >= limit);
 }
 struct Totals {
     u64 candidates = 0, replays = 0;
@@ -443,8 +546,8 @@ Totals run(const u32 *table, int k, Seed seed, State state) {
             check(cudaMemcpy(suffix, list.data(), list.size() * sizeof(Suffix),
                              cudaMemcpyHostToDevice));
             wide power = pow3(q + j);
-            Params p{u64(pow3(q)), u64(pow3(j)),    u64(power),     u64(power >> 64),
-                     inverse3(q),  inverse3(q + j), q + j - first_q};
+            Params p{PrefixValue(pow3(q)), u64(pow3(j)),    u64(power),     u64(power >> 64),
+                     inverse3(q),          inverse3(q + j), q + j - first_q};
             size_t chunk = (1ul << 30) / list.size();
             for (size_t offset = 0; offset < host.size(); offset += chunk) {
                 u32 jobs = std::min(host.size() - offset, chunk) * list.size();
@@ -488,14 +591,21 @@ Totals case_file(const char *path, const u32 *table) {
     int rows_read = 0;
     while (std::getline(input, line)) {
         std::istringstream fields(line);
-        u64 base, endpoint;
+        u64 base;
+        std::string endpoint_text;
         int k, q, marker, evens;
         std::string extra;
-        if (!(fields >> base >> k >> q >> endpoint >> marker >> evens) || fields >> extra ||
+        if (!(fields >> base >> k >> q >> endpoint_text >> marker >> evens) || fields >> extra ||
             k < 2 || k > D || base >= (u64(1) << k) || (base & 3) != 3)
             throw std::runtime_error("invalid case row");
+        wide endpoint = 0;
+        for (char c : endpoint_text) {
+            if (c < '0' || c > '9' || endpoint > (~wide(0) - (c - '0')) / 10)
+                throw std::runtime_error("invalid case endpoint");
+            endpoint = endpoint * 10 + (c - '0');
+        }
         State state{2, 1, 0};
-        u64 x = ((base >> 2) * 9) + 9;
+        PrefixValue x = (PrefixValue(base >> 2) * 9) + 9;
         bool covered = false;
         for (int j = 2; j < k; ++j) {
             covered |= 485 * state.q - 306 * j < gain_at(x, state.q);
@@ -505,7 +615,7 @@ Totals case_file(const char *path, const u32 *table) {
         if (evens < 0 || state.q != q || x != endpoint || state.run != marker ||
             state.evens != (evens == 0 ? 0 : 2 - evens % 2))
             throw std::runtime_error("case state mismatch");
-        const auto t = covered ? Totals{} : run(table, k, {base, endpoint}, state);
+        const auto t = covered ? Totals{} : run(table, k, {base, x}, state);
         printf("case %d candidates %llu checksum %08X\n", rows_read++,
                (unsigned long long)t.candidates, t.checksum);
         total.include(t);
@@ -518,6 +628,8 @@ int main(int argc, char **argv) {
     try {
         const bool audit = argc == 2 && std::string(argv[1]) == "--audit";
         const bool partial = argc == 3 && std::string(argv[1]) == "--cases";
+        if (N > 54 && !audit && !partial)
+            throw std::runtime_error("experimental width requires --cases FILE or --audit");
         if (argc != 1 && !audit && !partial)
             throw std::runtime_error("usage: verify [--audit | --cases FILE]");
         auto start = std::chrono::steady_clock::now();
@@ -525,10 +637,11 @@ int main(int argc, char **argv) {
         check(cudaGetLastError());
         auto gains = build_inverse();
         u32 *table = build_table(gains);
-        initial_preimage_mask();
-        if (audit)
+        auto preimage = initial_preimage_mask(gains);
+        if (audit) {
+            audit_preimage_mask(preimage);
             audit_computation(table);
-        else {
+        } else {
             const auto t = partial ? case_file(argv[2], table) : run(table, 2, {3, 9}, {2, 1, 0});
             check(cudaDeviceSynchronize());
             printf("scope %s bits %d candidates %llu checksum %08X gmp_replays %llu\n",
@@ -536,6 +649,7 @@ int main(int argc, char **argv) {
                    (unsigned long long)t.candidates, t.checksum, (unsigned long long)t.replays);
         }
         check(cudaFree(table));
+        check(cudaFree(preimage));
         check(cudaFree(gains));
         double seconds =
             std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();

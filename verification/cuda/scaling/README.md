@@ -1,5 +1,7 @@
 # Exhaustive verifier performance on selected residue classes
 
+The table records the first higher-bound experiment. A subsequent tuning pass reran the 72-bit sample and the complete 50-bit prefix. [Current implementation and measurements](../README.md#measured-on-the-gtx-1080-ti)
+
 Each program processes the same disjoint classes of positive starts below the stated bound. A row with prefix $r$ and depth $k$ represents every $r+j2^k<2^N$ for $j\ge0$. The full-prefix benchmark at $2^{50}$ covered every positive start. The higher-bound experiment measures the classes listed below, so it supplies neither a contiguous verification record nor a timing for an entire prefix at those bounds. [Full-prefix benchmark](../README.md) · [Machine-readable scaling results](../../../results/cuda-scaling/summary.json)
 
 | Bound | Classes | Starting values represented | Optimized | Upstream, eight persistent workers | Speedup |

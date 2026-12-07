@@ -21,7 +21,9 @@ void audit_inverse() {
         throw std::logic_error("inverse table disagrees with reverse recurrence");
     printf("inverse entries %d agree\n", entries);
 }
-wide scalar_step(wide x) { return (x & 1) ? (x + 1) / 2 : 3 * (x / 2); }
+wide scalar_step(wide x) {
+    return (x & 1) ? (x + 1) / 2 : 3 * (x / 2);
+}
 int scalar_gain(wide x, int odds) {
     int modulus = host_powers[std::min(odds, L)];
     return host_gain[(modulus - 1) / 2 + int((x + modulus - 1) % modulus)];
@@ -65,14 +67,22 @@ bool scalar_lookahead(wide x, int q) {
 }
 Totals scalar_slice(Seed seed, State start) {
     Totals tally;
-    for (u64 n = seed.base; n < (u64(1) << N); n += u64(1) << D) {
+    for (Start n = seed.base; n < (Start(1) << N); n += u64(1) << D) {
         if (host_gain[(modulus - 1) / 2 + n % modulus])
             continue;
         // Generate the actual shortcut orbit from the start; no affine prefix
         // interpolation, bitmaps, launches, or packed work queues enter this path.
         wide x = wide(n) + 1;
-        for (int j = 0; j < D; ++j)
+        int seen = 0;
+        bool early = false;
+        for (int j = 0; j < D; ++j) {
+            seen += !(x & 1);
             x = scalar_step(x);
+            if (j < early_bits && 485 * seen - 306 * (j + 1) < scalar_gain(x, L))
+                early = true;
+        }
+        if (early)
+            continue;
         int q = start.q, marker = start.run, evens = start.evens;
         bool skip = false;
         for (int j = D; j < P; ++j) {
@@ -112,12 +122,12 @@ Totals scalar_slice(Seed seed, State start) {
     }
     return tally;
 }
-__global__ void audit_high_endpoint(u64 base, wide shifted, Result *result) {
+__global__ void audit_high_endpoint(Start base, wide shifted, Result *result) {
     result->hash[0] = jump_walk(base, shifted, result);
 }
 void audit_wide_handoff() {
     // A known high-excursion start. Derive the endpoint by scalar iteration.
-    constexpr u64 n = 1254251874774375ull;
+    constexpr Start n = N == 72 ? Start((wide(1) << 71) - 1) : Start(1254251874774375ull);
     wide x = wide(n) + 1;
     do {
         x = scalar_step(x);
@@ -134,13 +144,63 @@ void audit_wide_handoff() {
     if (result.count != 1 || result.high[0] != n || result.hash[0] != u32(n))
         throw std::logic_error("high-endpoint handoff failed");
     replay(result.high[0]);
-    printf("high endpoint for %llu replayed to strict descent\n", (unsigned long long)n);
+    if constexpr (N == 72)
+        printf("high endpoint for 2^71-1 replayed to strict descent\n");
+    else
+        printf("high endpoint for %llu replayed to strict descent\n", (unsigned long long)n);
+}
+void audit_preimage_mask(const u32 *device) {
+    std::vector<u32> bits(size_t(early_rows) * pre_words);
+    check(cudaMemcpy(bits.data(), device, bits.size() * sizeof(u32), cudaMemcpyDeviceToHost));
+    u64 removed = 0;
+    constexpr u64 binary_period = 1u << early_bits;
+    for (u32 row = 0; row < early_rows; ++row) {
+        const u32 *words = bits.data() + size_t(row) * pre_words;
+        for (u64 n = 4 * row + 3; n < binary_period * modulus; n += binary_period) {
+            const u32 pos = (n % modulus) * u64(inv2p()) % modulus;
+            const bool stored = (words[pos / 32] >> (pos % 32)) & 1;
+            const bool initial = !scalar_gain(n + 1, L);
+            bool expected = initial;
+            wide x = n + 1;
+            int odds = 0;
+            for (int k = 1; k <= early_bits; ++k) {
+                odds += !(x & 1);
+                x = scalar_step(x);
+                if (485 * odds - 306 * k < scalar_gain(x, L))
+                    expected = false;
+            }
+            if (expected != stored)
+                throw std::logic_error("early mask disagrees with scalar replay");
+            if (initial && !expected) {
+                // Independently check descent for a representative above the
+                // small-start cutoff, using no sieve or jump table.
+                replay(Start(n + binary_period * modulus));
+                ++removed;
+            }
+        }
+        for (u32 i = modulus; i < 32 * pre_words; ++i) {
+            u32 j = i % modulus;
+            if (((words[i / 32] >> (i % 32)) & 1) != ((words[j / 32] >> (j % 32)) & 1))
+                throw std::logic_error("early mask padding disagrees");
+        }
+    }
+    printf("early mask classes %llu agree; %llu additional representatives descended\n",
+           (unsigned long long)early_rows * modulus, (unsigned long long)removed);
 }
 void audit_computation(const u32 *table) {
     audit_inverse();
     audit_wide_handoff();
     Groups groups;
-    prefixes(2, {3, 9}, {2, 1, 0}, groups);
+    // Bound the scalar replay at the two experimental widths. The second
+    // 72-bit sample row supplies a live prefix with a known endpoint.
+    if constexpr (N == 72)
+        prefixes(36, {52957622975ull, 217650040734ull}, {24, 0, 0}, groups);
+    else if constexpr (N == 60)
+        prefixes(24, {(u64(1) << 24) - 1, u64(pow3(24))}, {24, 1, 0}, groups);
+    else
+        prefixes(2, {3, 9}, {2, 1, 0}, groups);
+    if (groups.size() < 4)
+        throw std::logic_error("insufficient live prefix groups for replay");
     const size_t picks[] = {0, groups.size() / 3, 2 * groups.size() / 3, groups.size() - 1};
     for (size_t pick : picks) {
         auto it = groups.begin();

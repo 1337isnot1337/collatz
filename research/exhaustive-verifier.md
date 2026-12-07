@@ -19,6 +19,17 @@ $$\frac{a}{n}\le\frac{3^{q-c}}{2^{k-\ell}}
 
 The build checks with integer arithmetic that $1025\cdot3^o\le1024\cdot2^s$ for every $1\le s\le P+K$ and $o\ge0$ satisfying $485o<306s$. Apply this with $o=q-c$ and $s=k-\ell$, which is positive by the strict pruning condition. For $n\ge2^{17}$ and $q\le P+K<128$, the remaining factor is at most $(1-q/(3n))^{-1}<1025/1024$. Thus $a<n$. The argument tracks the additive terms in the forward orbit and does not depend on a statistical prediction about its parities. The rational score and the descent, path-merging, and odd-even-even sieves used alongside this test come from Angeltveit. [Angeltveit, §§2–4](https://arxiv.org/html/2602.10466v1)
 
+## Combining the first six parities with ternary residues
+
+For each of the 16 starting residues $r\equiv3\pmod4$ modulo 64, the verifier builds a mask indexed by the start modulo $3^{12}$. Two starts in the same pair of classes differ by a multiple of $64\cdot3^{12}$. Through each of the first six steps their parities agree, and at step $k$ their difference is the original difference times $3^q/2^k$. Their endpoints therefore still agree modulo $3^{12}$. The predecessor score computed from one representative applies to the entire class.
+
+Knowing all twelve ternary digits also permits a reverse word with more odd steps than the forward prefix. In the ratio bound above, both $o=q-c$ and $s=k-\ell$ can now be negative. For $-12\le o\le6$ and $-19\le s\le6$ the builder checks every pair satisfying $485o<306s$ by cross-multiplying positive integers as follows.
+
+$$1025\,3^{\max(o,0)}2^{\max(-s,0)}
+\le 1024\,3^{\max(-o,0)}2^{\max(s,0)}.$$
+
+The same additive bound then proves $a<n$ for $n\ge2^{17}$. The small-start replay covers the remaining positive starts. The CPU audit compares all $16\cdot3^{12}=8{,}503{,}056$ mask entries with scalar iteration and follows one representative to strict descent for every class that passes the original-start mask but fails the six-step mask. [CUDA verifier](../verification/cuda/verify.cu) · [CPU replay](../verification/cuda/audit.hpp)
+
 ## Applying certificates to whole classes
 
 Use the shifted value $x=T^d(n)+1$. One shortcut step sends even $x$ to $3x/2$ and odd $x$ to $(x+1)/2$. Write $F$ for this shifted map. At depth $d$, let $r$ be a low-bit prefix with $f$ odd Collatz inputs and $v=T^d(r)+1$. For the lift $n=r+2^dt$, the shifted endpoint is exactly $v+3^f t$.

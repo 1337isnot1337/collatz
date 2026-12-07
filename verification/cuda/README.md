@@ -4,14 +4,14 @@ The verifier checks every positive start below $2^N$ by strict descent or merger
 
 ## Measured on the GTX 1080 Ti
 
-| Full positive range | Implementation | Wall time |
-| --- | --- | ---: |
-| Below $2^{50}$ | Angeltveit CUDA, eight workers on one GPU | 236.44 s |
-| Below $2^{50}$ | This verifier, one process on the same GPU | 44.87 s median |
+| Workload | Previous version | Current version | Upstream control |
+| --- | ---: | ---: | ---: |
+| Every positive start below $2^{50}$ | 44.85 s | **39.22 s** | 236.44 s |
+| 24 selected classes below $2^{72}$ | 9.22 s | **7.19 s** | 42.80 s |
 
-The three optimized runs took 44.63, 44.87 and 44.88 seconds, measured from process start to exit with `/usr/bin/time -f %e ./collatz-verify`. The median gives a **5.27× speedup** over the fresh upstream control and about **25.1 trillion starts covered per second**. Each run sent 393,369,434,107 starts to the final calculation and returned checksum `622DA198`. The other starts were covered by the sieve. [Machine-readable timings and audit](../../results/cuda-gtx1080ti.json)
+The previous and current columns give medians of three full-process wall times for each binary on the same machine, alternating run order across rounds. The upstream values come from the earlier Angeltveit controls. The 72-bit control reuses its tables across cases with eight workers. The 24 classes contain 1,649,267,441,664 starts, half above $2^{71}$. A full-prefix runtime at $2^{72}$ remains open. [Current measurements and audits](../../results/cuda-gtx1080ti-tuned.json) · [Original full-prefix comparison](../../results/cuda-gtx1080ti.json) · [Higher-bound controls and case lists](scaling/README.md)
 
-Experimental builds for selected classes at 60 and 72 bits have also been compared with the upstream verifier. [Higher-bound measurements and source changes](scaling/README.md)
+The full $2^{50}$ run passed 338,438,304,907 starts to the final walk and returned checksum `C52F0283`. The new mask checks the first six parities against ternary predecessor scores. Consecutive packed lookup rows reuse the preceding row in memory, and the 50-bit build looks 29 steps ahead. At 72 bits, most jumps use a 96-bit intermediate with a 128-bit path for larger values. Checksum comparisons use identical sieve settings. [Derivation of the six-step mask](../../research/exhaustive-verifier.md#combining-the-first-six-parities-with-ternary-residues)
 
 ## Build and run
 
@@ -23,9 +23,30 @@ nvcc -std=c++17 -O3 -arch=sm_61 verification/cuda/verify.cu -lgmpxx -lgmp -o col
 ./collatz-verify --audit
 ```
 
-The full run prints the bound, the number of surviving starts handed to the final trajectory calculation, the XOR of their terminal shifted endpoints (low 32 bits), the number of high starts replayed with GMP, and elapsed seconds. A GMP replay contributes the low 32 bits of the original start to the checksum. The program stops with an error if its queue of 4,096 high starts fills beyond capacity. Treat the count and checksum together as replay diagnostics. The audit reconstructs all predecessor scores by a reverse recurrence and compares four entire residue classes with direct scalar CPU iteration. It also exercises the GPU-to-GMP handoff at a known high endpoint.
+The full run prints the bound, the number of surviving starts handed to the final trajectory calculation, the XOR of their terminal shifted endpoints (low 32 bits), the number of high starts replayed with GMP, and elapsed seconds. A GMP replay contributes the low 32 bits of the original start to the checksum. The program reports an error if the exact-replay queue exceeds 4,096 entries per case, or 131,072 at 72 bits. Treat the count and checksum together as replay diagnostics. The audit reconstructs all predecessor scores by a reverse recurrence and compares four entire residue classes with direct scalar CPU iteration. It also checks all 8,503,056 entries of the six-step mask and exercises the GPU-to-GMP handoff at a known high endpoint.
 
-Use `-DVERIFY_BITS=49`, for example, to build for another bound. This implementation specializes in $40\le N\le54$. Larger bounds change the resource requirements. For selected work from Angeltveit's case files, run `./collatz-verify --cases /path/to/cases_tiny`. The input supplies six integers per row as in upstream, with prefix depth at most $D=N-22$. The output identifies a case-file run as selected work. With the supplied 55-case partition, its total reproduces the full-root count and checksum.
+Build with `-DVERIFY_BITS=49`, for example, to change the bound. Full-prefix mode supports $40\le N\le54$. At 60 and 72 bits the current build accepts `--cases FILE` and `--audit`. A case file has six integers per row in Angeltveit’s format, with prefix depth at most $N-22$. At 50 bits the 55-row `cases_tiny` partition reproduces the full-root count and checksum. At the 50-bit default, constructing the 29-step lookahead tables uses 2 GiB of GPU memory plus the remaining verifier data and CUDA context. Compiling with `-DLOOKAHEAD_BITS=27` reduces that table-construction footprint to 512 MiB.
+
+```sh
+nvcc -std=c++17 -O3 -arch=sm_61 -DVERIFY_BITS=72 verification/cuda/verify.cu -lgmpxx -lgmp -o collatz-verify-72
+./collatz-verify-72 --cases verification/cuda/scaling/sample72
+```
+
+## Reproduce the tuning comparison
+
+To run both revisions, use an upstream checkout containing commit `414cf394` and a fresh output directory. Run the commands from the repository root. The driver builds the historical binaries from pinned sources and includes initialization and arbitrary-precision replay in the measured processes.
+
+```sh
+scripts/cuda_scaling/benchmark_tuned.sh /path/to/angeltveit-collatz "$(mktemp -d)"
+```
+
+The original log archive also regenerates the published summary on a machine without CUDA.
+
+```sh
+replay=$(mktemp -d)
+tar -xzf results/cuda-scaling/tuned-measurements.tar.gz -C "$replay"
+python3 scripts/cuda_scaling/summarize_tuned.py "$replay" | cmp - results/cuda-gtx1080ti-tuned.json
+```
 
 ## Reproduce the upstream timing
 
