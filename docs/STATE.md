@@ -54,6 +54,8 @@ At each fixed time $p\ge1$, the starts returning to their starting class modulo 
 
 Polson and Sokolov give a rational cycle with minimum above $2^{71.41}$. Exact rational bounds on two logarithms verify the reported inequality. A cycle-exclusion argument that uses this minimum and the published integer verification range still needs an integer-specific condition. [Checked rational-cycle minimum](../research/rational-cycle-minimum.md)
 
+In an odd-return cycle, repeated valuation factors give a necessary lattice-spacing bound on the cycle’s diameter. Applied near a mechanical valuation word, it excludes sufficiently sparse bounded edits at large periods. A rational control passes all the diameter tests even at the hypothetical denominator one, so actual numerator divisibility is still needed. [Proof, control, and open step](../research/rational-cycle-minimum.md#repeated-valuation-factors-and-their-two-sided-integer-spacing)
+
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
 
 Janik’s proposed one-step squared-norm mixing bound fails on eight residues. Iterating the operator over one complete modular period gives an exact scalar on mean-zero inputs. The calculation concerns the auxiliary operator. A link to drift along every individual Collatz orbit remains open. [Finite counterexample and full-period identity](../research/transfer-operator.md)

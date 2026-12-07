@@ -38,6 +38,8 @@ Every start greater than one with at most nine ones in binary descends within **
 
 A fixed target prime to three has many predecessors in every short parity class. This transport result uses Lau’s fixed-target theorem and does not settle harmonic disagreement or convergence. Bounded shortcut prefixes followed by pure halvings cannot generate infinitely many paired witnesses on fixed opposite-color rays. [Written argument](research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)
 
+Repeated odd-return valuation factors constrain how closely the states of an integer cycle can be packed. The resulting bound rules out sufficiently sparse bounded edits of a mechanical word at large periods, but it does not replace the integrality check. [Cycle-spacing argument and exact rational control](research/rational-cycle-minimum.md#repeated-valuation-factors-and-their-two-sided-integer-spacing)
+
 ## Repository layout
 
 | Path | Contents |

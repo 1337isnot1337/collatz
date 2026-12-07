@@ -46,3 +46,44 @@ assert 133**100 > 100**100 * 2**41
 ```
 
 Bařina’s verification interval concerns positive integers. A method which sees only this period, this halving count, and a rational-cycle minimum bound valid for the constructed word cannot force $M<2^{71}$. Applying a congruence or divisibility condition specific to integer states is a substantive extra step. This comparison places no upper bound on possible integer periods. [Bařina’s published interval](https://doi.org/10.1007/s11227-025-07337-0) · [Hercher’s cycle bounds](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf)
+
+
+## Repeated valuation factors and their two-sided integer spacing
+
+Let $S(x)=(3x+1)/2^{v_2(3x+1)}$ on positive odd integers, or on positive odd rationals with odd reduced denominator, where the valuation of a rational is the valuation of its numerator minus that of its denominator. Let a positive rational cycle of least odd period $r\ge2$ have distinct states $x_i$, valuations $a_i\ge1$, halving total $s=\sum_i a_i$, and common reduced denominator $b$. Indeed $D=2^s-3^r>0$, each $x_i=N_i/D$ by the rotation formula above, and $2^{a_i}N_{i+1}=3N_i+D$; since $\gcd(D,6)=1$, $\gcd(N_i,D)$ is invariant. In particular $z_i=b x_i$ are odd integers. Write $W=\max_i x_i-\min_i x_i$.
+
+**Factor spacing.** Suppose a cyclic valuation factor $u=(u_0,\ldots,u_{\ell-1})$ occurs at $m$ distinct phases. Put $K_j=\sum_{t<j}u_t$ for $0\le j\le\ell$. Then
+$
+ bW\ \ge\ (m-1)\max_{0\le j\le\ell} 2^{1+K_\ell-K_j}3^j .
+\tag{1}
+$
+Indeed for any two occurrences starting at $i,h$, the affine branches along the factor give
+$
+ z_{i+j}-z_{h+j}=\frac{3^j}{2^{K_j}}(z_i-z_h).
+$
+At the far end $j=\ell$, the difference is an even integer. Thus $2^{K_\ell+1}\mid z_i-z_h$, and at cut $j$ each difference is divisible by $2^{1+K_\ell-K_j}3^j$. The $m$ phases at that cut are still distinct. Sort their integer values: a set of $m$ distinct points on one lattice of spacing $L$ has diameter at least $(m-1)L$. This also covers the empty factor ($\ell=0,m=r$). The maximum over cuts combines the integrality gained from the common past and the divisibility imposed by the common future. Dropping $3^j$, maximizing only at the starting cut and taking $m=2$ gives the usual repeated-prefix spacing in the odd clock.
+
+### A sparse-edit bound near a mechanical valuation word
+
+For a given $r,s$, let $a_i^0=\lfloor(i+1)s/r+\theta\rfloor-\lfloor i s/r+\theta\rfloor$ for some real $\theta$, including cyclic factors across the seam. Suppose the actual word differs from this one in $h$ positions. Put $\delta=1-3^r/2^s>0$ and let $H$ be the span (maximum minus minimum) of the centered prefix sums $\sum_{i<t}a_i-ts/r$, $0\le t\le r$.
+
+For every positive integer cycle of least odd period $r\ge 2$ and every such comparison word,
+$
+ r-2 < (h+1)\left(H+\log_2\frac{r}{3\delta}\right).
+\tag{2}
+$
+To see this, the mechanical word has at most $\ell+1$ cyclic factors of length $\ell$: as the initial intercept ranges modulo one, the $\ell+1$ cumulative floor functions at indices $0,\ldots,\ell$ have at most $\ell+1$ distinct boundary points. Each edit can affect at most $\ell$ starting positions, so the actual word has at most $\ell+1+h\ell$ factors. At $\ell=\lfloor(r-2)/(h+1)\rfloor$, some factor repeats. Since every valuation is at least one, (1) gives $2^{\ell+1}\le W$ when $b=1$.
+
+For every rotation, each term in $N_i/(3^{r-1})$ equals $2^{K_t}/3^t$ where $K_t$ is that rotation’s prefix total. It is at most $2^H (2^s/3^r)^{t/r}<2^H(2^s/3^r)$. Thus $W<\max_i x_i<r2^H/(3\delta)$. Taking logarithms and using $\ell+1>(r-2)/(h+1)$ proves (2).
+
+If edited valuations change by at most a fixed $B>0$, the cumulative edit sum has span at most $Bh/2$, because edits sum to zero and the sum of their positive parts is at most $Bh/2$. Since the mechanical span is less than one, $H<1+Bh/2$. In a nontrivial positive integer cycle all odd states are greater than one. Multiplying the ratios around the cycle gives $2^s/3^r=\prod_i(1+1/(3x_i))<(4/3)^r$, hence $s<2r$. Lagarias’s Lemma 2.2(1), citing Rhin through Simons and de Weger, gives $v=s\log_3 2-r\ge (1200s^{13.3})^{-1}$. Applying $1-3^{-v}\ge(2/3)\min(v,1)$ yields $\delta\ge(1800s^{13.3})^{-1}$. Therefore for arbitrarily large $r$ the bound (2) requires $h=\Omega(\sqrt r)$ for each fixed $B$; if $H$ is bounded independently of $r$, it requires $h=\Omega(r/\log r)$ without a per-edit amplitude bound. Neither conclusion restricts arbitrary words to these neighborhoods. [Lagarias, equation (2.4)](https://arxiv.org/pdf/math/0512006v4#page=10) · [Prior art and clocks](../docs/prior-art/blocks-and-cycles.md#factor-complexity-and-integer-spacing)
+
+### A limit of the spacing condition
+
+A specific primitive 306-letter word in the companion replay ($s=485$) gives a positive rational cycle whose diameter is strictly between 139,575,332 and 139,575,333. The largest right side of (1), over all factors of lengths zero through 305, is 50,331,648. No longer factor repeats by primitivity. Thus every repeated-factor diameter inequality by itself accepts even the hypothetical input $b=1$ for this word, although its exact reduced denominator is $D>1$. This is a limitation of the diameter relaxation, not an integer cycle or a counterexample to Collatz.
+
+The fixed word is in [the replay](../scripts/cycle_factor_spacing.py). It enumerates all 306 rotations for the exact cycle formula, then every cyclic factor up to length 305. It stops after this finite list and does not sample integer orbits. From the repository root, reproduce the [output](../results/cycle-factor-spacing.txt) with:
+
+    python3 scripts/cycle_factor_spacing.py | cmp - results/cycle-factor-spacing.txt
+
+**Next implication.** For all primitive positive return words other than the word $(2)$, show $D\nmid N_0$ even when (1) passes with $b=1$. A specific next question is whether imposing the exact residues from distinct factor classes simultaneously rules out words like the control, rather than assigning each class its own independent lattice spacing. Cycle exclusion would still leave unbounded nonperiodic positive integer orbits.

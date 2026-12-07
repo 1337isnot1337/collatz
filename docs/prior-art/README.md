@@ -45,6 +45,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Formal and advertised proof claims](proof-claims.md): what formal Collatz claims establish, a counterexample to a proposed uniform certificate, Janik’s reduction, repeated expanding words and other advertised proofs.
 - [Written proofs for individual board hypotheses](../../research/left-to-solve-hypotheses.md) identifies a published odd-shell theorem, proves an explicit bound for each shell, and shows which remaining harmonic or cycle hypotheses recover a full open problem. All 166 snapshot-open hypotheses now have a mathematical assessment in the inventory, including 24 with complete coverage from prior results or exact arithmetic.
 - [All 242 Left to Solve target pages](left-to-solve.tsv) records the two roots, each child’s displayed status, its parent reduction PR and a proof PR when the board supplies one. [307 Research Station catalog entries](research-station.tsv) records the catalog through paper 307 (December 7, 02:07 UTC). These are discovery indexes. The topic files identify the papers examined in detail. The two roots on Left to Solve represent the same conjecture.
+- [Integer spacing and factor complexity in cycles](blocks-and-cycles.md#factor-complexity-and-integer-spacing): forward-window precedents, two-sided spacing, and the scope of the sparse-edit comparison.
 
 ## Search scope and replays
 
