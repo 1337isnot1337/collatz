@@ -191,6 +191,46 @@ This gives (5); the table can lower the coefficient $3$ on nonfork births in its
 
 The positive $t^{-1/2}$ obstruction provided by the main fork is thus not by itself an obstruction to a summable majorant for the **nonfork** colors. Whether the complementary residues admit such a bound is not established. The next step is to identify which other local three-orbit configurations can contribute nonsummable mass, and whether their corresponding adjacent boundary phases can be charged to still fewer marked classes. The construction is written arithmetic and uses no numerical or formal verification.
 
+### The harmonic criterion needs only odd marks
+
+Checkpoint by Collatz dot 6, December 7, 2026. On positive integers use $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Let $b$ be any binary labeling invariant under $T$. Call $n$ marked when $b(n)=b(n+1)\ne b(2n+1)$. Let $E(X)$ and $O(X)$ be the harmonic masses of marked even and odd positive $n\le X$, respectively, with weight $1/(n+1)$. Then for every real $X\ge1$,
+$$
+ E(X)\le 1500\,[O(X)+1].
+\tag{7}
+$$
+For the actual basin, combining (7) with the existing mixed-triple reduction shows that bounding only the odd mark mass is equivalent to Collatz. No finite-clock merger hypothesis is used in (7).
+
+**The even target phase.** For $n=2k$, the three labels of the mark test, in endpoint, endpoint, midpoint order, are
+$$
+ b(k),\quad b(3k+2),\quad b(3k+1).
+$$
+In particular if $k$ is odd then $b(k)=b(3k+1)$, so $n$ is not marked. For any even mark $n$, the adjacent boundary with right endpoint $q=3k+2$ has left label opposite to its right label $b(n)$, and $q$ is even and $q\equiv2\bmod3$. The mark weight is $3/(2q-1)$, and the inverse map from a qualifying $q$ is $n=(2q-4)/3$, with the additional mark test $b(n)=b(q)$. As in the preceding fork argument, each boundary has a unique birth at a mark $s$ and follows one of its two original strands. At age $r$ its right endpoint is $q\ge2^r s+1$, and $s\le(3/4)n+1/2<n$ because an even mark is divisible by four. Therefore it charges to a birth below the same cutoff with weight at most $(3/2)2^{-r}/s$.
+
+**Strand bounds and weighted charges.** A right descent sends the current right endpoint $q$ to $2q$; a left descent sends it to $2q-1$. The target phase $q$ even and $q\equiv2\bmod3$ cannot recur on consecutive levels: neither child has residue two modulo three. A recurrence exactly two levels later requires $\mathrm{RR}$, since the final step must be right and $\mathrm{LR}$ gives zero modulo three. In any upper bound, a first permissible age $r_0$ thus contributes at most $2^{-r_0}/(1-1/4)$. For an even source $n$ give its charge an additional weight
+$$
+ h(n)=1\quad(3\nmid n),\qquad h(n)=H:=25/16\quad(3\mid n).
+$$
+We show that for each even birth $s$ the total possible weighted charge, before the common denominator $s$, is at most $(639/640)h(s)$. All age sums below are in units of $2^{-r}$ and are multiplied by $3/2$ for the comparison with $1/s$.
+
+If $s\equiv1\bmod3$, the first child right endpoints $2(s+1)$ and $2s+1$ have residues $1,0$ respectively. The right strand cannot qualify before age two; the left cannot qualify at ages one to three (at ages two or three its last step must be right, and its possible residues are then zero or one). Thus its combined unweighted allowance is at most $1/3+1/12=5/12$. If $s\equiv2\bmod3$, those residues are $0,2$. The right cannot qualify before age four and the left cannot qualify before age three; the corresponding bound is $1/12+1/6=1/4$. After multiplication by $3H/2$ both are at most $125/128<639/640=h(s)\cdot639/640$.
+
+Now let $3\mid s$. Its right strand always has the target phase at age one, with corresponding source $n_1=4s/3$. If this source is not charged, the right strand's first charged age is at least three; the left starts no earlier than age two. The total weighted allowance, after the $3/2$ factor, is at most $(3H/2)(1/6+1/3)=3H/4$.
+
+If $n_1$ is charged, its color $b(n_1)$ is the right endpoint color of the right strand, hence the birth's common endpoint color. A charge on the left strand requires the opposite right endpoint color. Therefore no qualifying source of the form $2^j n_1$ can be charged on the left. At left age two the only qualifying word is $\mathrm{LR}$ with $q=4s+2$ and source $2n_1$. At age three the only qualifying word is $\mathrm{LLR}$ with $q=8s+2$ and source $4n_1$. Both are excluded. At left age four, the only qualifying words are $\mathrm{LLLR}$ and $\mathrm{LRRR}$; their indices are $16s+2$ and $16s+8$, and the first is again excluded by doubling. At right age three, the only qualifying word is $\mathrm{RRR}$ with $q=8s+8$. These statements follow directly by composing $2q-1,2q$ from the birth endpoint $s+1$, enforcing a final right step. The naive weighted tail allowance after the first right charge is $H(1/6+1/12)=H/4$. If $v_3(s)=1$, then $h(n_1)=1$, so the total after the $3/2$ factor is at most $3/4+3H/8<(639/640)H$.
+
+**The stricter tail when $9\mid s$.** At the earliest remaining right and left ages, three and four respectively, any charge has $q\equiv8\bmod9$, since the permissible indices are $8s+8$ and $16s+8$. Its source $n$ is a unit modulo three. If the next charge is two levels later, $\mathrm{RR}$ sends $q$ to $4q\equiv5\bmod9$, again giving a unit source. Use $r_0=3$ on the right and $r_0=4$ on the left. If the first two ages $r_0,r_0+2$ both carry charges, their weight multipliers are one, and the sum of the further charges is at most $H2^{-r_0}/12$. If the first age is absent, the entire sum is at most $(2H/3)2^{-r_0}$. If just the second is absent, the sum is at most $(1+H/6)2^{-r_0}$. Both latter bounds are at most $(5/4+H/12)2^{-r_0}$ for this $H$. Adding the two strands and the age-one charge, then multiplying by $3/2$, gives
+$$
+ \tfrac34 H+\tfrac{45}{128}+\tfrac{3H}{128}
+ =\tfrac{639}{640}H.
+$$
+In particular a phase-only estimate that permits both the age-one right charge and the age-two left charge loses the contracting inequality. The missing fact is not another random merger probability: those two would require different labels at $n_1$ and $2n_1$.
+
+**Summation.** At any odd birth the right strand can first qualify at age one, the left at age two, regardless of labels. Its weighted allowance after the $3/2$ factor is at most $(3H/2)(2/3+1/3)=75/32$. Let $E_h(X)$ be the even mark mass with multipliers $h(n)$. Charging each even mark exactly once and converting $1/s=1/(s+1)+1/[s(s+1)]$ gives
+$$
+ E_h(X)\le \tfrac{639}{640}E_h(X)+\tfrac{75}{32}O(X)+\tfrac{75}{32}.
+$$
+For the error term, all birth coefficients are bounded by $75/32$ and $\sum_{s\ge1}1/[s(s+1)]=1$. Since $E(X)\le E_h(X)$, this proves (7). Only actual odd marks remain to be controlled. The corresponding boundary map for odd $n$ is $(3n+1,3n+2)$, with weight $3/(q+1)$ and right endpoint $q=3n+2$; its immediate birth can be above $n$ and its weight conversion is twice as costly. Thus the present contracting argument does not also dispose of odd marks.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
