@@ -80,3 +80,32 @@ $$
 Thus evens after exhaustion of the already available digits also cost extra odd time. A separate quick obstruction applies to any word with the same $A$-odd prefix when $U_*\equiv1\bmod3$: the physical shifted value has the same residue because $P\ge1$, so the physical unshifted state is divisible by three, and every inverse continuation is a doubling. For example, with $h=1,q=2$ and the cycle prefix $EEE(OEO)^{A/2}$ for even $A$, its reflected magnitude is six and $U_*=2^{A/2-g}(2^g-1)-6$. If $g$ is odd and $A\equiv2\bmod4$, this is $1\bmod3$. The prefix is therefore unusable for carry-back, although other prefixes have not been excluded at all clocks.
 
 This proof uses the ternary digits of one genuine earlier packet, not a distribution hypothesis and not the clock gaps of (97). Beyond the $P$th extra odd step the transported shadow need no longer follow the physical word. The open step is to bound the new digits or find a different source; neither every carry-back nor a single escaping orbit is excluded.
+
+## Any short continuation requires a small seed with a large excursion
+
+Use the positive shortcut map and the consecutive packets of [the preceding-packet obstruction](#the-actual-previous-packet-blocks-spending-only-its-digits). Thus $w_-$ takes $P$ odds and $g$ halvings to $w$; $w$ takes $A$ odds and $h$ halvings to $v$; and the positive companion is $y=(v+1)/2^q-1$. Keep $H=h+q$, $c_g=1-2^{-g}$ and $B_*$ from that argument. Let
+$$
+ Q=P+v_3(t_-),\qquad w_-+1=2^P t_- .
+$$
+The same proof of (99) applies with $P$ replaced by $Q$ in that bound: the actual difference from the positive integer shadow at the $A$-odd cut is $2^{M_A-H-g}3^P t_-$, of ternary valuation exactly $Q$. This is a replacement of the digit budget only; it does not change the number $P$ of actual odd steps in the earlier packet.
+
+Assume $A\ge12(H+g+1)$ and suppose a legal inverse path from $y$ to an integer at most $w$ uses $r\le A+B_*$ odds. By the bound just stated, $r=A+Q+L$ for some integer $L\ge1$. Let $e_*$ count the even inverses after the $(A+Q)$th odd inverse. Then there exists an ordinary positive integer $z$ satisfying
+$$
+ z+1<\frac43\,c_g\,2^{-e_*}(3/2)^L,\qquad
+ \max_{j\ge0}T^j(z)\ \ge\ 2^{A/2-3H/2-4}-1. \tag{100}
+$$
+For an orbit with no maximum, interpret the second relation as the existence of a finite iterate at least the displayed height.
+
+**Derivation.** At the $A$-odd cut the positive shifted shadow is $U_* =2^{M_A-H}c_g-d_A$. In the range of terminal clocks under consideration the previous proof gives $d_A<2^{M_A-H}c_g/2$, so
+$$
+ U_*>\tfrac12\,2^{M_A-H}c_g\ge 2^{A/2-3H/2-4}
+$$
+by $c_g\ge1/2$ and $M_A\ge(A-H)/2-2$. The next $Q$ inverse odds of the physical word copy to this shadow as ordinary positive integer inverses. Take $z$ to be its unshifted endpoint at the $Q$-odd cut; its actual forward orbit follows that copied word in reverse order and hits $U_*-1$. If $K_Q$ is the physical difference multiplier at this cut, then $z+1=u_{\rm ref,Q}+K_Q c_g<K_Qc_g$ since the negative reference stays negative. The remaining word has multiplier $2^{e_*}(2/3)^L$ and the final multiplier satisfies $K\le4/3$. Thus $K_Q=K\,2^{-e_*}(3/2)^L$ gives the first inequality in (100). Nothing assumes the shadow and physical word stay coupled after the $Q$-odd cut.
+
+**Verified seeds and a least counterexample.** For each integer $Z\ge1$ whose starts all converge to 1, let $F(Z)=\max_{1\le z\le Z,\,j\ge0}T^j(z)$. It is finite: each of finitely many starts eventually enters the $1,2$ shortcut cycle. If the larger shadow height in (100) exceeds $F(Z)$, then the transported seed satisfies $z>Z$. Consequently
+$$
+ L\log(3/2)>e_*\log2+\log\!\left(\frac{3(Z+2)}{4c_g}\right).
+$$
+One can apply this either to a verified range or, conditionally, with $Z=N-1$ if $N$ is a least positive counterexample. For example, [Barina's published verification](https://doi.org/10.1007/s11227-025-07337-0) allows $Z=2^{71}-1$. If $A-3H\to\infty$, then for all sufficiently large $A$ the high shadow exceeds $F(Z)$, ruling out $L\le120$, since $(4/3)(3/2)^{120}<2^{71}$ (equivalently $3^{119}<2^{189}$, from $3^{17}<2^{27}$). No numerical upper bound for $F(Z)$ was needed or computed here. If $L$ grows, (100) instead demands an excursion of size $\exp(\Omega(A))$ from a seed of size $\exp(O(L))$ when $H=o(A)$. It does not rule out that excursion for seeds outside a range with controlled maxima.
+
+This turns the new post-packet digits into a concrete different condition, rather than treating them as random. It is a barrier for paths through $y$, not for all smaller-start witnesses, and it does not produce a proof of convergence of any unverified seed.
