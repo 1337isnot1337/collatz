@@ -172,3 +172,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Effective single-run threshold](github-repositories.md#effective-size-threshold-for-a-single-visitor-run) records the fixed-root two-logarithm comparison.
 
 [Replaying native orbit windows](github-repositories.md#replaying-windows-from-the-same-actual-orbit) separates copied words from independent inverse-word selectors.
+
+[External word banks](github-repositories.md#external-word-banks-and-finite-state-visitor-languages) distinguishes finite visitor languages from finite descriptions of the map.

@@ -952,3 +952,33 @@ python3 scripts/merger_927_native_window_bank.py 4 --opposite | cmp - results/me
 ```
 
 The next pointwise question is how to choose **enough** actual windows on a prescribed residual orbit without assuming that its ternary suffix can be retuned. A fixed dictionary concatenation count is now ruled out even for explicit families that do have a genuine smaller visitor.
+
+### Finite external orbit banks also have a growing cost
+
+Let $T(x)=x/2$ for positive even $x$, and $(3x+1)/2$ for positive odd $x$. A smaller-start merger into an actual site of $N$ transfers convergence by induction. Replacing the orbit's own words by words from other verified orbits helps on some individual starts, but does not yield a uniform finite concatenation budget.
+
+**An effective product bound.** Take any nonempty collection of positive library starts that have reached 1 within $M$ shortcut steps. A bank word is any contiguous window from any of those orbits, even extending arbitrarily far into the $1,2$ cycle. On the 27 lifts $N=27+2^{59}3^B u$ with integer $B\ge1$ and $u\ge1$, if a smaller pre-descent visitor follows a concatenation of at most $R\ge1$ bank words, then
+$$
+ R(M+1)>B\log_2(4/3)-1.
+$$
+The number of library starts and their heights do not occur in the inequality. The library can even vary with $N$ if $M$ is kept in the bound.
+
+Set $A=(3/2)^{M+1}$. In each bank word separate the transient prefix (length at most $M$), the full pairs of cycle departures, and at most one leftover cycle step. The full pairs `OE` and `EO` both have slope $3/4$ and affine intercept at most $1/2$; any number of them has intercept at most 2. The transient prefix's intercept is at most $(3/2)^M-1$, by maximizing each letter with the odd branch on the nonnegative line. Including a possible leftover step thus bounds a bank word with $\ell$ full cycle pairs by slope $A(3/4)^\ell$ and intercept $4A$. If $r\le R$ words are composed and $\ell$ now counts all their cycle pairs, the positive endpoint from $m<N$ is at most
+$$
+ A^R(3/4)^\ell m+4A\sum_{j=0}^{R-1}A^j
+ \le A^R(3/4)^\ell m+12A^R .
+$$
+The odd count $q$ of the concatenation is at most $R(M+1)+\ell$, because each full pair has one odd departure.
+
+If $12A^R\ge N/2$, then $R(M+1)\ge\log_{3/2}(N/24)>B\log_2(4/3)-1$ using $N\ge2^{59}3^B$. Otherwise an endpoint at least $N$ forces $A^R(3/4)^\ell>1/2$. Thus
+$$
+ q<R(M+1)+\frac{R(M+1)\log(3/2)+\log 2}{\log(4/3)}
+   =\big(R(M+1)+1\big)\log_{4/3}2.
+$$
+The 27 reference calculation excludes every smaller visitor through clock 58 with $q\le B$, simply by transferring those inverse decisions and the noncontracting relative slope to the reference. Therefore $q>B$ and the displayed product bound follows. This argument does not presuppose a limit on the length of a single borrowed window.
+
+On the explicit clock-one visitor representatives from the [27 construction](#unbounded-even-cost-before-a-fixed-first-descent), any nonempty fixed library contains both single-letter words in its $1,2$ cycle. Consequently it can express the known visitor in at most $10(B+1)$ words. For every such fixed library its minimum required number of words is $\Theta(\log N)$ on these representatives. Enlarging the library can improve particular cases, but to beat this lower bound uniformly its maximum transient must grow as well or one must stop using a fixed concatenation budget.
+
+**A finite-state diagnostic.** The same obstruction applies to any fixed finite labeled graph whose accepted paths spell permitted visitor words, if every nonempty cycle on an accepted path has slope below one. This condition only concerns vertices and edges lying on a path from an initial to an accepting vertex. With $d$ trimmed vertices, remove simple cycles from any such path until at most $d-1$ edges remain. Take $\rho<1$ greater than or equal to the maximum geometric mean of the simple-cycle slopes (any $\rho\in(0,1)$ suffices if there are no cycles). Since the slope multiplies independently of the order of the letters, every length-$b$ path and every suffix of such a path has slope at most $K\rho^b$, with $K=(3/(2\rho))^{d-1}$. The intercept is a sum of suffix slopes times the per-letter constant, hence at most $K/(2(1-\rho))$. For all sufficiently large $N$, a smaller source reaching $y\ge N$ requires slope greater than $1/2$, and therefore forces a **bounded** path length $b$ independent of $N$. That contradicts the growing required odd count on the protected 27 lifts.
+
+Thus a fixed automaton accepting enough visitor words for all these lifts needs an expanding cycle on an accepted path: a nonempty parity cycle cannot have exact unit slope by unique factorization. This is not a theorem about automata encoding the map itself, nor is an expanding cycle sufficient to recognize witnesses at prescribed sites. It is a necessary design condition for this particular pre-descent search. The known constructed visitors do use growth-capable patterns; no proof here supplies them for untuned starts.

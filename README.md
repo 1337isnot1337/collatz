@@ -46,6 +46,8 @@ The [three-path remainder](research/bounded-merger-obstruction.md#actual-digits-
 
 An [own-orbit word test](research/bounded-merger-obstruction.md#reusing-a-single-actual-orbit-window) recovers a smaller source on one lift and completely fails on another with a proved visitor. [Concatenating native windows](research/bounded-merger-obstruction.md#concatenating-native-windows-has-exact-cost-four-or-five) gives a sharp five-window witness using only words seen before descent. The minimum number of copied windows is unbounded on a separate explicit family.
 
+An [external-bank bound](research/bounded-merger-obstruction.md#finite-external-orbit-banks-also-have-a-growing-cost) shows that borrowing words from other verified orbits still requires growing total word-bank complexity.
+
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 
 On the same family, exact formulas give a later descent or a one-step smaller visitor on 27 of 32 exponent residues. [Canonical 27 lifts](research/descent-or-merger.md#a-sharp-short-witness-window-on-the-canonical-27-lifts)
