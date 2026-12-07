@@ -78,6 +78,8 @@ Three explicit fall-length classes give small-budget mergers at near-return land
 
 A third incoming even step adds exactly two landing classes among the odd lengths missed at budget two: 225 and 417 modulo 486. The stated remaining classes still have no smaller visitor at this budget. [Exact classification](research/descent-or-merger.md#exactly-what-a-third-incoming-even-step-unlocks)
 
+For fall lengths equal to 5 modulo 6, a fourth even step opens one class modulo 1458, and a fifth opens five additional classes modulo 13122. [Proof, exact census and scope](research/descent-or-merger.md#the-5-mod-6-branch-at-four-and-five-incoming-evens)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
