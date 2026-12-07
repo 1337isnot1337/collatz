@@ -100,6 +100,8 @@ A one-halving 927 lift that defeats the short balanced ladder has a fresh odd pr
 
 In contrast, a second one-halving cylinder has an exact minimum of ten incoming evens for a smaller visitor anywhere before its first descent at clock 111. [Odd-only obstruction](../research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent)
 
+In the 27 binary cylinder the minimum incoming even count for any pre-descent visitor is unbounded, even on explicit progressions with first meeting at clock one and first descent at clock 59. On the constructed representatives that minimum grows logarithmically with the start. [Unbounded cost construction](../research/bounded-merger-obstruction.md#unbounded-even-cost-before-a-fixed-first-descent)
+
 ## Binary weight of a least counterexample
 
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)

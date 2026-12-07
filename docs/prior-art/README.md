@@ -143,3 +143,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Later fixed-site comparison](github-repositories.md#earlier-meeting-clocks-and-forced-backtracking): fixed-word cells, adjacent survivors, and inverse cost use different scopes from the 927 detour.
 
 [First-departure comparison](github-repositories.md#first-departures-versus-all-arrival-searches): exact even-budget exclusion versus arrival and peak statistics.
+
+[Unbounded even cost](github-repositories.md#unbounded-even-cost-with-a-finite-first-meeting) compares the 27 construction with first-meeting and inverse-slope results.

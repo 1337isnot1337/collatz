@@ -593,3 +593,41 @@ python3 scripts/merger_927_no_odd_only.py | cmp - results/merger-927-no-odd-only
 ```
 
 The check uses that one reference and stops at its exact first descent. For the odd-only question each inverse chain stops at the first nondivisible numerator; in the nine-even tree we also stop sterile multiple-of-three branches and forbid further doublings once the cap is used. This resolves the odd-only implication negatively, not the original conjecture. Mixed paths cannot be discarded even when retrospectively one knows that an original orbit descends.
+
+### Unbounded even cost before a fixed first descent
+
+**Claim.** For every integer $E\ge0$ there is an explicit infinite progression of positive odd starts $N$ whose first descent is at shortcut clock 59, whose first complete block falls for exactly one step after its initial rise, and which have a strictly smaller positive visitor already at original clock one. Nevertheless **no** smaller visitor to **any** original site at clocks $0\le a<59$ can use at most $E$ incoming even departures. The incoming time is unrestricted. In particular the minimum cost, even conditional on existence of a pre-descent visitor, is unbounded. On the constructed least representatives the cost is of order $\log N$.
+
+Write $T(x)=x/2$ on positive even inputs and $(3x+1)/2$ on positive odd inputs. At original clock $a$, a witness $T^a(N)=T^b(m)$, $0<m<N$, permits a strong-induction transfer of convergence. This result excludes using a uniformly bounded number of even departures to find such a witness *before descent*. It does not obstruct the known descent at clock 59 on these starts or resolve the pointwise induction for other starts.
+
+**A finite reference without any favorable slopes.** Fix $r=27$ and put $y_a=T^a(r)$, $p_a=$ the number of original odd departures by clock $a$, and $\alpha_a=3^{p_a}/2^a$. The 59 pre-descent sites are distinct, and $\alpha_a\ge1$ for every $0\le a<59$. The representative descends to 23 at clock 59 and has $\alpha_{59}=3^{37}/2^{59}<1$. All these comparisons use exact integers. Any inverse word from $y_a$ with slope $\lambda$ has nonpositive unshifted intercept. If $\lambda\alpha_a<1$, its positive source is strictly below $y_a/\alpha_a$. The maximum of $\lfloor y_a/\alpha_a\rfloor$ over the 59 sites is 29. Thus both potential smaller sources and potential contracting words can be ruled out by following sources $1,\ldots,29$ until repetition. The exact replay visits 331 states, stopping each loop at a repeated value and rejecting an unclosed orbit at 200 steps. For every visit to a pre-descent site it checks that the source is at least 27 and $\lambda\alpha_a\ge1$. No unproved assertion about other orbits is used. The clock-one target is 41 and the clock-two and clock-three values are 62 and 31, so this is a one-halving first block.
+
+**Transport the entire pre-descent window.** For $B=2E+7$ consider $N=27+2^{59}3^B u$, $u\ge0$. All 59 original parity decisions are fixed and the height comparisons transfer by the computed slopes: there is no descent before 59, and descent at 59. A convenient uniform shifted bound is
+$$
+(2/3)^{p_a}(y_a+1)\le 28.
+$$
+An original odd step leaves this normalized height unchanged. An even step sends it to the average of itself and $(2/3)^{p_a}$, so it does not increase. In shifted inverse coordinates odd multiplies by $2/3$, while even sends $X$ to $2X-1$. A positive reference path through its $(p_a+B)$th odd inverse with $e\le E$ even inverses would therefore have shifted height at most
+$$
+28\cdot2^E(2/3)^B=28(8/9)^E(2/3)^7<2,
+$$
+which is impossible. The lifted site's difference from the reference is divisible by $3^{p_a+B}$, because $T^a(N)-y_a=2^{59-a}3^{p_a+B}u$. Up to and including the $(p_a+B)$th odd inverse every legal word transfers in both directions: before each odd test the discrepancy still has at least one factor of three. Hence all positive paths at even cap $E$ lift from the reference. Relative slopes are at least one, and the reference sources are at least 27; none can become smaller on lifting. This handles all 59 sites with a single precision, not just the first shortcut.
+
+**Force a genuine visitor without losing the exclusions.** Refine the progression at clock one. From reference target 41 construct a reverse word $W$ with $q=B+1$ odd inverses, keeping its endpoint a unit modulo three after each odd inverse. From any unit $z$ choose the least $0\le d\le3$ for which $2^d z\equiv2$ or $8\pmod9$. The six unit residues modulo nine verify that this choice always exists. Take $d$ doublings and then the odd inverse; the result is a unit again because the two allowed residues lead to $1$ or $2\pmod3$. The path uses at most $3q$ doublings. It is legal on every original lift because clock one has ternary stride divisible by $3^{B+1}$. After applying $W$ the resulting node has the form $x+D u$, where $3\nmid D$ since $q=B+1$ has consumed the entire ternary stride. Choose $L=6q$ and take the least $u_0\in[0,3^L)$ satisfying
+$$x+Du_0+1\equiv0\pmod{3^L}.$$
+For every $u=u_0+3^L t$, $t\ge0$, append $L$ consecutive odd inverses at that node. They are integral and positive, since their shifted endpoint is at least $2^L$. The total relative slope from $N$ to the source is at most
+$$
+\frac32\,2^{3q}(2/3)^{7q}=\frac32(1024/2187)^q<\frac34.
+$$
+Because $T(N)=(3N+1)/2$ and the unshifted inverse intercept is nonpositive, the constructed source is at most $(3/4)(N+1/3)<N$. This is a real smaller visitor at clock one, and clock zero has no smaller visitor since $3\mid N$ and its inverse tree has only doublings. The even cost of this word lies strictly above $E$ by the reference obstruction and is at most $3q=6E+24$.
+
+The least representative has $u_0>0$ (otherwise the constructed witness would contradict the reference census), and
+$$
+27+2^{59}3^{2E+7}\le N<27+2^{59}3^{14E+55}.
+$$
+Thus the minimum pre-descent even cost on these representatives is $\Theta(\log N)$ as $E$ grows, even though the earliest meeting clock is always one and the descent clock always 59. Unlike a single pile of initial doublings followed by a long odd inverse run, the unit-preserving word uses at most three doublings **per ternary digit consumed**, hence a linear-cost lift. The two-part construction still selects special arithmetic refinements and gives no way to find a visitor for each prescribed $N$.
+
+```sh
+python3 scripts/collatz_27_unbounded_even_budget.py | cmp - results/collatz-27-unbounded-even-budget.json
+```
+
+The replay enumerates just the 27 reference prefix and the 29 finite source orbits to repetition. It also constructs and replays the full two words for budgets 0, 1, 9 and 20 on the least positive representatives. The proof above, not the four examples, supplies arbitrary $E$.
