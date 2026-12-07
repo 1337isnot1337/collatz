@@ -408,3 +408,5 @@ The [long-clock height comparison](exceptional-paths.md#finite-height-above-the-
 The [rotation-factor comparison](exceptional-paths.md#the-finite-drawup-rotation-factor-and-near-bernoulli-symbolic-models) separates exact spectral restrictions from approximate finite statistics and mechanical parity realization.
 
 The [sharp band-entropy comparison](exceptional-paths.md#sharp-symbolic-entropy-in-a-bounded-drawup-band) credits diffusion small deviations and the Doob construction while separating symbolic entropy optimization from integer realization.
+
+The [single-wall entropy comparison](exceptional-paths.md#entropy-cost-of-occupation-against-a-single-wall) distinguishes a linear stationary occupation penalty from finite conditioned and cyclic-bridge occupation estimates.

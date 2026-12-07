@@ -1718,3 +1718,34 @@ $$
 Here the two $\log f$ terms cancel by stationarity. Conditional on the initial height and earlier bits, the current height is determined, so the chain rule makes this the per-symbol conditional entropy of the generated word; the unconditional entropy rate is at least as large. To obtain an ergodic lift, decompose the stationary joint height-and-word process. The entropy rate of its binary marginal is affine under the projected ergodic decomposition, so at least one component attains this lower bound (or components approximate it arbitrarily well, which suffices for the supremum). The lift and interval constraints persist on the components. This gives the lower half of (52) with the same leading coefficient. The proof balances the two sine bounds without presuming the increments lie on a fixed spatial lattice.
 
 This quantifies the previous near-Bernoulli obstruction: for a uniform finite band the optimal deficit is of order $B^{-2}$, not bounded away from zero independently of $B$. It remains open whether a single escaping positive integer ever has a limiting component with such a stationary bounded lift, or must have some definite upper bound on its drawups.
+
+### Low-height occupation costs entropy even without an upper band
+
+**Proved (Collatz dot 5).** Use centered odds-discrepancy units, so $\theta=\log_3 2$, $h=H_2(\theta)$, and each step is $U=w-\theta$. For any stationary finite nonnegative lift $H_{t+1}=H_t+w_t-\theta$, $H_t\ge0$, with parity marginal $\mu$, and any real $B\ge1$, one has
+$$
+ h-\mathsf h(\mu)\ \ge\ \frac{c}{B^2}\,\mathbb E e^{-H_0/B}, \tag{53}
+$$
+with absolute $c>0$ and binary entropy rate $\mathsf h$. Heights may be unbounded above and need not be integrable. In particular a lift that spends a fraction $\rho$ of its time at heights at most $B$ loses at least $c'\rho/B^2$ of entropy. Unlike the earlier unrestricted strip occupation bound, the loss is linear in the occupied fraction because the path is constrained to stay nonnegative continuously.
+
+Here is the key estimate under the independent critical bit law $\mathbb P_\theta$. For $x\ge-1$, set $f_B(x)=1-\frac12 e^{-(x+1)/B}$, which lies between $1/2$ and 1. For the critical mean-zero step $U$ with variance $\theta(1-\theta)>0$, Taylor's inequality $e^z\ge1+z+c_0 z^2$ for $|z|\le1$ gives $\mathbb E e^{-U/B}-1\ge c_1/B^2$. Let $P_{\mathrm{kill}}$ be expectation for the walk killed when leaving the nonnegative half-line. Since the unrestricted one-step overshoot remains above $-1$ and $f_B$ is positive there,
+$$
+ P_{\mathrm{kill}}f_B(x)\le f_B(x)-c_2 B^{-2}e^{-x/B}
+        \le f_B(x)(1-c_2 B^{-2}e^{-x/B})\qquad(x\ge0).
+$$
+The elementary inequality $(1-z)e^z\le1$ then gives, by iteration from any initial nonnegative height $x$,
+$$
+ \mathbb E_\theta\!\left[
+ 1_{\{\min_{0\le t\le n}X_t\ge0\}}
+ \exp\!\left(\frac{c_2}{B^2}\sum_{t<n}e^{-X_t/B}\right)
+ f_B(X_n)\right]\le f_B(x). \tag{54}
+$$
+In particular the survival probability with total weighted occupation at least $s$ is at most $2e^{-c_2 s/B^2}$, uniformly in the initial height. The proof makes no estimate on the maximum height.
+
+First let the joint lift be ergodic, and put $\rho=\mathbb E e^{-H_0/B}>0$. By stationarity and finiteness, $H_n/n\to0$ in probability. The ergodic theorem applied to its bounded increments therefore gives the exact odd frequency $\theta$. Along a typical sample, weighted occupation is at least $\rho n/2$ for the first $n$ times when $n$ is sufficiently large. A finite word witnessing this occupation from some real initial height can also do so from an integer height after rounding upward, at a cost of at most $e^{-1}$ in the weight since $B\ge1$; the floor constraint is preserved. At least one of its heights is at most $B\log(2/\rho)$, so an admissible integer initial height lies between 0 and $n+B\log(2/\rho)+1$, using the unit bound on increments. Thus the union over candidate integer heights has only a linear factor in $n$. By (54), the probability of these words under $\mathbb P_\theta$ is at most $C(B,\rho)(n+1)e^{-c_3\rho n/B^2}$, while their probability under $\mu$ tends to one. For length $n$, the divergence of $\mu$'s word law from the independent law equals $n h\log2$ minus its word entropy in nats because the one-bit marginal is exactly $\theta$. The binary data-processing inequality for this event bounds the divergence below by its $\mu$-probability times the negative log of its independent probability, minus $\log 2$. Divide by $n$ to obtain (53). For a general stationary lift, decompose the joint process into ergodic components and use affinity of parity entropy rate under the projected decomposition; the right side is linear in the law and (53) follows.
+
+**Application to a hypothetical integer orbit.** For the positive shortcut map, put $D_t=(\log x_t-\inf_{j\ge t}\log x_j)/\log3$. If the orbit is escaping and its limiting empirical parity law $\mu$ has zero drift in almost every component, then for every $B\ge1$
+$$
+ \limsup_{N\to\infty}\frac1N\#\{t<N:D_t\le B\}
+       \le C B^2\big(h-\mathsf h(\mu)\big). \tag{55}
+$$
+In fact the same bound holds for the upper Cesàro mean of $e^{-D_t/B}$ with a possibly different constant. To see this, take a subsequence approaching its upper limit and pass to the compactified long-interval lift from the preceding argument, in discrepancy units. Since all drifts are zero, the time mass covered by bounded clocks vanishes in the double limit, so the compactified lift has full parity marginal $\mu$. Its finite part is invariant. Normalizing that part if nonzero, apply (53), and multiply by its mass. The infinite-height part has weight zero in the exponential observable; its parity entropy is at most $h$ since its invariant marginal still has only zero-drift components and thus odd marginal $\theta$. Affinity of entropy gives the claimed upper bound for the finite contribution. On the event $D_t\le B$ the exponential observable is at least $e^{-1}$, proving (55). This yields a quantitative extension of the critical Bernoulli conclusion, but it is still compatible with arbitrarily sparse near-minimum times or with a parity law of lower entropy. No lower bound for occupation on one escaping integer is obtained here.
