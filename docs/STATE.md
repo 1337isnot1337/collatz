@@ -186,6 +186,8 @@ The [two-phase construction](../research/descent-or-merger.md#phase-locking-dela
 
 The [negative-five exit census](../research/descent-or-merger.md#the-five-cycle-exit-has-exact-counted-coverage-but-no-uniform-deadline) counts exact synchronized witnesses on each exit phase; a repeated signed carry leaves positive lifts unresolved at every fixed synchronized deadline.
 
+On phase 1, a [physical inverse bound](../research/descent-or-merger.md#the-phase-1-second-exit-forces-more-than-n1-evens) rules out every smaller visitor to the second exit halving with at most $N+1$ incoming evens, even at unequal clocks.
+
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 The [negative-five trit cost](../research/descent-or-merger.md#the-negative-five-deficit-has-an-optimal-trit-clearing-cost) is exactly one doubling per two odd inverses; in the odd case the smaller source can occur before the matching trits are exhausted.

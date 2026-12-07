@@ -1188,6 +1188,27 @@ Allow a single incoming step (E or O) before the negative-five lock, with the sm
 
 In phase 1 at $w=-1$, the corresponding visitor values are respectively $-7,-9,-12,-13,-16$, against original $-28$. The first and fourth visit the negative-five cycle out of synchronous phase; the third and fifth enter the negative-one fixed point. The second follows $-9,-13,-19,-28,-14,-7$, agreeing with the original signed state at clock 5 but with remaining counted gap 1 (two original odds versus three incoming odds after initial gap 2). The gap stays 1 thereafter. Thus none of these five counted states absorbs on the signed shadow. For any fixed finite deadline choose actual positive cofactor lifts with these digits; after excluding the finitely many possible isolated intersections of unequal affine slopes, none of the five synchronizes by that deadline. This is an obstruction to a particular finite palette, not to other incoming prefixes, variable source ratios, or physical meetings with unequal clocks.
 
+### The phase-1 second exit forces more than $N+1$ evens
+
+**Proved (Collatz dot 2).** In the exact phase-1 exit shell above, let $N\ge9$, $w=9^N z$ with $z$ positive odd, so $n+1=8^{N+1}z-4$. The original exit is $18w-10$ and its next two departures are even. No positive $m<n$ reaches the second exit site $(9w-5)/2$ with at most $N+1$ incoming even departures. This is a physical reverse-path exclusion, with no restriction on the visitor's clock, and is not confined to the synchronized palette.
+
+In shifted coordinates the target is $(9w-3)/2$. Its negative dyadic shadow has reflected label $D=3/2$, and the difference $9w/2$ supplies at least $2N+2$ matching ternary digits. Use F and G on the physical path and the reflected rules $D\mapsto2D+1$ and $D\mapsto D/A$ on the shadow. Legal paths couple through the first $2N+2$ G's. The two possible first steps have distinct behavior.
+
+- **F first.** The physical label is $9w-4$ and the reflected label is 4. All its reflected ancestors have $D\ge4$; the smaller negative magnitudes belong to the negative-one component. Hence F increases $D$ by at most $A^2=9/4$, while G divides it by $A$. If the remaining counts are $f,q$, then $q\le2f\le2N$. In particular a first prefix with $2N+1$ G's is impossible, so the whole word couples. The physical endpoint is bounded below by
+\[
+ A^{2f-q}\big((8/9)^f9w-4\big)\ \ge\ 9\cdot8^N z-4\ >n+1 .
+\]
+
+- **G first.** The physical label is $3w-1$, reflected label 1. One F gives shadow 3. If a G follows, it goes to 2, then an F gives 5, and every further inverse is F because 5 is $2\bmod3$ and this residue is preserved by the reflected F. Including words that stop in these initial states, all such endpoints are at least $3w-1\ge n+1$ for $N\ge9$. The zero-length physical word also exceeds this lower bound. Otherwise the path starts GFF, giving physical $12w-7$, shadow 7. All subsequent reflected labels are at least 5: 1,2,3 cannot reach 7 in the forward reflected map (they lead directly to 0 via the negative-one fixed point), and 4 is on the different negative-five cycle. On this branch F grows the shadow by at most $11/5<A^2$. For the remaining counts $f,q$, including any candidate stopping at the trit limit, this gives $5\le7(11/5)^f A^{-q}$. With $f\le N-1$ it prohibits reaching the trit limit, so the whole path again couples. Its physical endpoint is at least
+\[
+ A^{-q}\big(12\,2^fw-7(11/5)^f\big)
+ \ \ge\ \frac{60}{7}(10/11)^fw-5
+ \ \ge\ \frac{33}{28}(45/44)^N8^{N+1}z-5
+ \ > n+1 .
+\]
+
+The bound $N+1$ does not exclude visitors at larger even cost or at later original phases. The first two actual exit halvings alone therefore do not repair the unresolved synchronized cylinder by a low-even mixed entrance; the next gap is a later fall/rebound site or a larger budget not covered by these two shadows.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
