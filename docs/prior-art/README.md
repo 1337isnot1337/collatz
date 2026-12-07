@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [unlifted visitor comparison](exceptional-paths.md#off-orbit-visitors-at-unlifted-endpoints) distinguishes moving-target-height counts from canonical-lift counts below a source.
+
 The [zero-hit clock extension](../../research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) separates first-hit time transport from positive-path stopping-time and fixed-history results.
 
 The [multi-reference extension](../../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) includes a finite-component bound for deep lifts with bounded-clock bridges.
