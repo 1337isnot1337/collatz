@@ -300,3 +300,5 @@ The [bounded-memory edit comparison](exceptional-paths.md#bounded-memory-edits-o
 The [free block edit comparison](exceptional-paths.md#free-block-edits-at-logarithmic-critical-growth) distinguishes the logarithmic curved reference and arbitrary block permutations from exact mechanical words, finite substitutions, and adjacent-survivor counts.
 
 The [height confinement comparison](exceptional-paths.md#consecutive-height-confinement-versus-interval-compression) separates arbitrary-source interval compression from the extra entropy cost of consecutive narrow-height confinement on one orbit.
+
+The [joint-statistics comparison](exceptional-paths.md#joint-mantissa-and-congruence-statistics-of-one-orbit) distinguishes most-start mantissa theorems and genuinely random affine walks from the fixed-window Cesàro transfer for a single conditional escape.
