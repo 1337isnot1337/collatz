@@ -190,6 +190,8 @@ Across all clocks the paired inverse return operator contracts ternary Haar mean
 
 For a Haar-binary affine pair $(x,9x-1)$, the count-gap-two merger has a square-root clock tail. Long first-return branches therefore have ternary mean weight $O(t^{-1/2})$, not a fixed-seed tail bound. [Clock proof and scope](research/left-to-solve-hypotheses.md#square-root-clock-tail-for-the-affine-pair)
 
+The full paired inverse mass over all generations has ternary fractional moments of every order below $6/5$, with a decaying long-clock tail in those norms. The improved residue-average estimate still does not control a fixed integer. [Moment proof and gap](research/left-to-solve-hypotheses.md#fractional-moments-of-the-full-paired-return-mass)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)

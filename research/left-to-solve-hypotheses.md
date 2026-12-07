@@ -380,6 +380,29 @@ Conditional on each binary cylinder at $\tau$, the slopes are equal and the left
 In the first-return tree each branch of clock $h$ contributes $2^{-h}$ to the ternary mean. Any first-return cylinder with $h>t$ is disjoint from the event $\sigma\le t$, since the odd-count difference stays two forever after this merger. Their total ternary mean is therefore at most $\mathbb P(\sigma>t)$. The same estimate bounds the density of misses at the full binary clock in complete binary blocks of positive inputs; it is still not summable over dyadic shell clocks and does not exclude actual disagreements. Conditioning the ternary estimate on one residue class mod $3^m$ can cost a factor $3^m$, so it does not give a vanishing tail at a specified integer seed. No computation or formal build was used.
 
 
+
+### Fractional moments of the full paired return mass
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the shortcut map $T$ on positive integers (and on $\mathbb Z_2$ by the same parity rule) and the affine pair $(x,9x-1)$. Let $\mathcal L$ be the weighted inverse operator on $\mathbb Z_3$ defined above, with Haar measure $\mu$. The total mass $W=\sum_{n\ge1}\mathcal L^n1$ belongs to $L^s(\mu)$ for every $1\le s<6/5$. More precisely, for $W_{\ge H}$ counting paths of **total** shortcut clock at least $H$, every such $s$ admits $\eta_s>0$ with
+$$
+\|W_{\ge H}\|_s=O_s(H^{-\eta_s})\qquad(H\ge2).
+$$
+The proof keeps all first returns, including the expanding ones. It improves control of ternary concentration in mean but does not give a bound at a specified integer seed.
+
+**Binary renewal and the summed clock tail.** A forward concatenation of first returns is encoded by its binary source cylinder: the cut points are unique because each return is first after the preceding one. If the total odd count is $p$ and total clock is $h$, its weight in the inverse operator is $3^p2^{-h}$ times its output congruence indicator mod $3^p$. This is exactly the density obtained by spreading its binary probability $2^{-h}$ uniformly on that ternary class. After each return the left output is Haar-uniform on $\mathbb Z_2$ conditional on the branch (an odd slope in the remaining bits), and the right output is its exact affine partner. Thus successive branch clocks have the same defective law $\nu$ until the first nonreturn, with total mass $\kappa\le63/64$. The preceding square-root estimate gives $\nu([t,\infty))\ll t^{-1/2}$ for $t\ge1$. If a path of $n$ completed returns has total clock at least $H$, one branch has clock at least $H/n$. The union bound in the $n$-fold product of the defective law yields a total binary probability $O(n^{3/2}\kappa^{n-1}H^{-1/2})$. Summing the geometric factor over $n$ gives $\|W_{\ge H}\|_1=O(H^{-1/2})$.
+
+**A uniform bound at each odd count.** Fix a positive odd count $p$, and consider the contribution from all generations at that count, with any clock restriction. For each input $x$, at most one completed return can occur at total odd count $p$, because each return contains at least one odd departure on each arm. Let $J_p$ be the time immediately after the $p$-th left odd departure. Write $R_p$ for $T^{J_p}(x)\bmod 3^p$, determined by the parity word up to that time. For Haar-binary input the left parity bits are independent fair bits by the parity-word bijection. The affine formula gives
+$$
+R_p\overset{\rm law}=\frac{1+3Z_{p-1}}2\bmod 3^p,\qquad
+Z_j=\sum_{i=1}^j 3^{i-1}2^{-(G_1+\cdots+G_i)},\quad \Pr(G_i=g)=2^{-g}\ (g\ge1),
+$$
+where the $G_i$ are independent. Indeed, read the $p-1$ gaps between successive odd departures backwards from the last one. The last odd term has denominator 2; the denominators of the earlier terms gain those geometric gaps in succession. The even steps before the first odd do not enter the offsets. If a return at this grade occurs later at $J_p+e$, the next $e$ left parities must be even. This has conditional probability $2^{-e}$ given the word at $J_p$, and the output residue is $2^{-e}R_p$. The positive return submeasure at grade $p$ is therefore dominated by the sum over $e\ge0$ of $2^{-e}$ times these rotated laws.
+
+The stationary ternary Syracuse density $\rho$ for $Z_\infty$ belongs to $L^r(\mu)$ for $1\le r<2$ (El Jaouhari and the related sources below), and the smoothed depth-$j$ law of $Z_j$ is its conditional expectation on residues. The law of $(1+3Z_{p-1})/2$ spreads on a coset of measure $1/3$, with $L^r$ norm bounded by $3^{1-1/r}\|\rho\|_r$. Rotation by $2^{-e}$ preserves Haar; Minkowski and $\sum_e2^{-e}=2$ show that the entire grade-$p$ contribution has $L^r$ norm bounded solely in terms of $r$, uniformly over $p$ and any clock restriction.
+
+In the clock block $K\le h<2K$ there are at most $2K$ grades. Its $L^r$ norm is $O_r(K)$ and its $L^1$ norm is $O(K^{-1/2})$. Interpolate with $\vartheta=(1-1/s)/(1-1/r)$ to bound its $L^s$ norm by $O_r(K^{-1/2+3\vartheta/2})$. For $s<6/5$, choose $r<2$ so that $\vartheta<1/3$ (for $s=1$ use the existing tail). Summing dyadic clock blocks proves the claimed norm with $\eta_s=1/2-3\vartheta/2$. On a coset mod $3^m$, the conditional mean of this tail is now $O_s(3^{m/s}H^{-\eta_s})$ by Hölder, rather than a full $3^m$ amplification. Letting $m\to\infty$ at a fixed seed is still unsupported. In particular the required fixed-seed tail or a pointwise arithmetic trace for the stopped return law does not follow from Syracuse regularity of a single unrestricted arm.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
