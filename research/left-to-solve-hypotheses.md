@@ -531,6 +531,30 @@ $$
 $$
 In particular $H=5$ already gives a strict contraction at every fixed $K$: $d_5<0.453$, and the coefficient at $K=2$ is below $0.936$. For $H=6$, $K=2$ it is below $0.848$. The constant after interpolation is absolute. The new budget does not settle the short suffixes with $i<k+5$, omitted exact-age-two lengths, or marks outside these families. Its margin still tends to zero if the fixed cap $K$ is allowed to grow.
 
+### Full boundary age replaces right-suffix depth in the harmonic charge
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T(n)=n/2$ for even positive integers and $T(n)=(3n+1)/2$ for odd positive integers, with an arbitrary binary $T$-invariant labeling. Keep the same fast-chain marks, source weight $1/(N+1)$, and total mark weight $M(X)$. For each of the following five types, choose the indicated actual boundary right endpoint $q$, as proved in the preceding sections. Here $a=9^k y$, with $y$ odd positive and $k\ge0$ the in-class fast chain length. The boundary's full birth age $d$ counts both left and right steps, from its birth to $q$.
+
+| Source type | Right endpoint $q$ | $q\bmod9$ | Upper factor for $q/(N+3)$ after removing $(9/8)^k$ |
+| --- | ---: | ---: | ---: |
+| Odd terminal, small transfer | $9a-1$ | 8 | $9/8$ |
+| Valuation-one terminal | $36a-4$ | 5 | $9/4$ |
+| Odd terminal, large transfer older than one | $(9a-1)/2$ | 4 | $9/16$ |
+| Odd terminal, large transfer of age one | $(27a-5)/2$ | 2 | $27/16$ |
+| Valuation-two terminal, exact age two | $27a-1$ | 8 | $27/32$ |
+
+The ratios follow from the source formula $N+3=8\cdot2^\ell(8/9)^k a$, where $\ell=0,1,2$ is the terminal valuation. All listed boundary endpoints are actual; in the last row take the outgoing boundary of the even birth $18a-2$. For any $H\ge2$, the combined weight of any selection of these sources satisfying $d\ge k+H$ is at most
+$$
+ \frac{96}{7}2^{-H}M(X)+O(1)
+$$
+at every common cutoff $N\le X$, with absolute error. In particular the bound is $3M(X)/7+O(1)$ at $H=5$.
+
+**Strand proof.** Charge each retained source to the birth mark $m$ of the indicated boundary. At age $d$ its right endpoint obeys $q\ge2^d m+1$, by induction since the two child endpoints of any boundary at $q_0$ are $2q_0-1,2q_0$, and the same lower bound starts at the two children of the mark. For each family, fixed $q,k$ determine at most one source. Using shifted weight $1/(N+3)$ with a bounded global error, a source-to-birth ratio against $1/m$ is at most the indicated factor times $(9/8)^k2^{-d}$. This is at most $9/16$ since $d\ge k+H$ and $H\ge2$, so $m<N$ for the actual sources (all $N\ge5$).
+
+For a fixed $k$, define $w(r)$ at residue $r\bmod9$ as the sum of the possible factors in the last column: $w(2)=27/16$, $w(4)=9/16$, $w(5)=9/4$, $w(8)=63/32$, and zero elsewhere. Consecutive right endpoints on a continuing strand have residues $(r,r')$ with $r'=2r$ or $2r-1\bmod9$. Every such pair obeys $w(r)+w(r')/2\le9/4$. In detail, residues 5 and 8 have zero-weight children; residue 2 has children 3 and 4, giving at most $63/32$; residue 4 has children 7 and 8, giving at most $99/64$; all other starting weights are zero with next weight at most $9/4$. Pair consecutive depths from $k+H$ onward and sum the two-depth geometric series: each strand costs at most $3\cdot2^{-(k+H)}$ before the factor $(9/8)^k$. Each birth has only two continuing strands. Sum over $k$ using $\sum_{k\ge0}(9/16)^k=16/7$ and over births using $\sum_m(1/m-1/(m+1))<\infty$. This proves the bound.
+
+**Residual at bounded full age.** At $H=5$ let $P$ count the full-age family just bounded, excluding the exact-age-two types with $k\le K$ already counted in $S_K$. Then $R,S_K,P$ are disjoint odd marks and obey both the odd-mass bound and the preceding interpolation with $d_H$ replaced by $3/7$. At $K=2$ the coefficient is $1-4112/55349<0.926$. This covers all five long-full-age types, even those whose boundary paths have many left steps; right-suffix length is no longer required. The complement still includes genuine short-full-age sources $d<k+5$, exact-age-two sources with $k>K$ and short outgoing age, and marks outside the original fast-chain family. The charge does not give summability for those sources.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
