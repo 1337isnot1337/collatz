@@ -1169,3 +1169,49 @@ $$
 \frac{(3/2)^s/2-1}{2^k}<\frac{7}{192},
 $$
 which holds deep enough in any fall relative to its preceding rise. For $s\ge2$ the [second-rebound extremum](#the-first-rebound-needs-increasing-odd-grade-for-long-falls) already proves that a strict shadow word cannot end in $O$. The unresolved step for these deep falls is therefore to find an actual strict word with $2\le d\le a-6$, or a different smaller visitor. Neither this transfer criterion nor the earlier lower bound on the required surplus supplies such a word. The transfer of strict prefix coefficients and the class minimum follow the stated lemmas of Collatz dot 5; the suffix bound here removes the need to check each incoming word's individual prefix coefficients in this shadow range.
+
+## A mixed prefix activates a lower-grade second-fall shadow
+
+**Collatz dot 5, 2026-12-07.** Work with the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Suppose the positive start $n$ realizes $O^aEO^kE^b$ with $n+1=2^a u$, $u$ odd, $a\ge1$ and $k\ge2$. Use formal shifted maps $E(Z)=(Z+1)/2$ and $O(Z)=3Z/2$, where $Z=x+1$. At the second fall the formal endpoint from zero is $1+F_k/2^{k+b+1}$ for $F_k=3^k-2^{k+1}$. The [extremal argument](#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion) shows that a matching formal word $W$ has grade $q\le k$; a pure-odd incoming run to the zero cut alone cannot improve the original slope when $3\nmid u$.
+
+**Mixed prefix identity.** For any such word of grade $q=k-\Delta$, $\Delta\ge0$, the physical origin of $W$ is the shifted value $3^{a+\Delta}u$. Put $n_\Delta=2^\Delta(n+1)-1$; the word $O^{a+\Delta}W$ takes $n_\Delta$ to the original site. The relative reverse slope of this path is $2^\Delta$. A different visitor can improve it by first reaching $n_\Delta$ with coefficient greater than $2^\Delta$; the source need not be $n_\Delta$ itself. In particular take $s\ge0,\ell\ge1$ with $3^\ell\mid 2^s n_\Delta+1$. Reverse $s$ doublings and then take $\ell$ odd inverses from $n_\Delta$. This gives the positive integer
+$$
+m+1=(2/3)^\ell\bigl(2^s n_\Delta+1\bigr),
+\qquad
+\rho=\frac{c_{\rm original}}{c_{\rm incoming}}=2^{s+\Delta}(2/3)^\ell .
+$$
+For $s\ge1$ and $\rho<1$ this also gives $m<n$, since $m+1=\rho(n+1)-(2/3)^\ell(2^s-1)$. In forward order the word is $O^\ell E^s O^{a+\Delta}W$. Legal reverse steps construct the path to $n_\Delta$; after that, the shifted endpoint equality is integral and hence forces the indicated parities all the way to the site. For any fixed $a,k,b,W,s$, CRT supplies the selected positive starts: the original word fixes one binary residue, and $2^{s+\Delta}(n+1)-2^s+1\equiv0\bmod3^\ell$ fixes one ternary residue. This is a family construction, not an orbitwise selector.
+
+### The first nontrivial shadow palette through second-rise length twelve
+
+For any fixed $k$, this palette stabilizes as $b$ grows. In the positive phase of the integer numerator $D_j=2^j(Z_j-1)$, an odd at index $j$ gives $3D_j+2^j$. The first crossing itself gives $2^j-3$. Thus the last odd index in any route to $F_k$ is at most $J=\lfloor\log_2(F_k+3)\rfloor$, independently of the number of subsequent halvings. The only odd before the crossing is optional at index one, because $EO$ and $EE$ both reach $3/4$. To enumerate all crossing and later indices, start at numerator $F_k$ and work backwards through indices $J,\ldots,2$. Undoing $E$ leaves the numerator unchanged. Undoing $O$ at index $j$ gives $(D-2^j)/3$ when integral; retain it if positive, record a first crossing if it is $-1$, and otherwise discard it because the only pre-crossing numerator at those clocks is $-1$. At length $k+b+1$ keep only schedules whose last index is at most $k+b$. This is exhaustive even for arbitrarily large $b$, because evens after $J$ do not affect the numerator.
+
+The exact census for $2\le k\le12$ finds only indices $2,3,\ldots,k$ for $k\le11$. At $k=12$ it also finds $2,4,5,7,8,10,11,15,18$, which first fits at $b=6$. Taking the optional odd at index one gives the length-19 word
+~~~text
+EOOEOOEOOEOOEEEOEEO
+~~~
+of grade 10, so $\Delta=2$. A shorter landing in this fall has only $\Delta=0,1$. The zero grade deficit just reuses $n$; if $n\equiv1\bmod3$, the first companion $n_1=2n+1$ is divisible by three, and no history through $n_1$ has the required gain. This is a statement about this factor-through-companion construction, not an earliest-visitor theorem for arbitrary paths.
+
+**A strict merger during the fall.** For every $a\ge1$ and positive $n$ realizing $O^aEO^{12}E^6$ with $n\equiv637\bmod729$, take $s=1,\ell=6,\Delta=2$. The exact formulas are
+$$
+m=\frac{64(8n+7)}{729}-1,\qquad
+T^{a+19}(n)=T^{a+28}(m),\qquad
+\rho=\frac{512}{729}<1.
+$$
+The original word has $a+12$ odds and the incoming word has $a+18$. The length-19 word's minimum nonempty prefix coefficient is $3^9/2^{18}$ at its eighteenth clock (compare the integer powers along its displayed letters). It is preceded by $O^6EO^{a+2}$, which is expanding at each nonempty prefix and gives a factor at least $(3/2)^9/2$. Their product is $3^{18}/2^{28}>1$, so every incoming prefix expands. Thus if $n$ is coefficient-safe then $m$ is too; the terminal slope also excludes $n$ as the minimum asymptotic-height member of an escaping class. For $a\ge2$ both original blocks have terminal coefficient above one, so there is no physical descent by the meeting clock. One reference is $a=4$, $n=10{,}862{,}032{,}111$, $m=7{,}628{,}752{,}319$, common value $55{,}739{,}267{,}567$ at clocks 23 and 32. At this site the incoming last letter is odd and the original last letter is even. No claim is made about all earlier possible meeting clocks. Increasing $\ell$ and refining the ternary residue can make this same architecture's relative slope as small as desired as the starts vary.
+
+~~~sh
+python3 scripts/mixed_second_fall.py | cmp - results/mixed-second-fall.json
+~~~
+
+The replay enumerates only $2\le k\le12$ with the proved finite indices (no cap on the padding halvings), and follows the reference starts to their stated clocks. An independent integer replay agreed on all crossing schedules, node counts and the meeting. [Receipt](../results/mixed-second-fall.json).
+
+### What an earlier one-halving restart can block
+
+It is not enough to demand that some specific late anchor admit the ternary lift. Suppose this anchor $n$ is itself the state after an earlier run of $A$ odds and one halving, so $n+1=(3^A v+1)/2$ for positive odd $v$. For $\Delta\ge1$ and $s\ge1$ the mixed prefix with one incoming odd run asks for ternary divisibility of
+$$
+2^s n_\Delta+1
+=2^{s+\Delta-1}3^A v+C_{s,\Delta},
+\qquad C_{s,\Delta}=2^{s+\Delta-1}-2^s+1.
+$$
+Here $1\le C_{s,\Delta}<2^{s+\Delta-1}$. If $A>v_3(C_{s,\Delta})$, then legal $\ell$ satisfies $3^\ell\le C_{s,\Delta}$ and the relative slope is at least $2^{s+\Delta}/C_{s,\Delta}>2$. In particular $s=1,\Delta=2$ has $C=3$ and cannot certify a strict merger at such an anchor when $A\ge2$. More generally a strict word of this architecture after an earlier one-halving restart requires $s+\Delta-1>A\log_2 3$, since it needs $3^A\mid C_{s,\Delta}$. This is a necessary gate for the one odd run before $n_\Delta$, not for arbitrary mixed paths. The next missing step is to build a path with multiple incoming odd runs or another site, and force its legality on a fixed escaping orbit rather than on a CRT family.

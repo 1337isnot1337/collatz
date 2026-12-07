@@ -232,4 +232,6 @@ Small rebound shadows make the incoming itinerary coefficient-safe whenever the 
 
 For any two-rise prefix separated by one halving, the zero-shadow construction with a pure-odd incoming run cannot improve the slope anywhere on the second fall. At the first rebound, an improving word of odd grade $q$ forces the falling length to be $O(q^2)$ and must arrive by at least two final even steps. Other incoming architectures remain open. [Extremal numerator and gap bound](../research/descent-or-merger.md#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion)
 
+A mixed incoming prefix makes a lower-grade shadow strictly improve the slope at the sixth halving of a twelve-odd second rise, on $n\equiv637\bmod729$. The earlier one-halving restart imposes a growing doubling cost on this architecture, so the progression is not an orbitwise selector. [Construction, finite palette, and gate](../research/descent-or-merger.md#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow)
+
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)

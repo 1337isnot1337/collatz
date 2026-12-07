@@ -30,6 +30,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Two-rise rebound surplus](mergers-and-sieves.md#a-two-rise-rebound-and-its-necessary-shadow-surplus) distinguishes the growing surplus of one shadow construction from the fixed-even exclusion for actual visitors.
 
+[Mixed prefixes to a lower-grade zero cut](mergers-and-sieves.md#mixed-prefixes-to-a-lower-grade-zero-cut) compares the second-fall witness with first-site bypaths and the first-rebound certificates.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.

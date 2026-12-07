@@ -30,6 +30,8 @@ The local half-start merger after a rise and two halvings does not automatically
 
 The pure-odd, zero-shadow construction cannot improve the slope during a second fall after a one-halving restart. At its first rebound, a fixed odd surplus cannot cover arbitrarily long falls. [Obstruction and open case](research/descent-or-merger.md#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion)
 
+A mixed incoming prefix does give a strict witness during the second fall on one exact ternary progression. A prior one-halving restart can still block that prefix. [Mixed witness and gate](research/descent-or-merger.md#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow)
+
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.
