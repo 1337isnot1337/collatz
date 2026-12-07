@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [conditioned minima comparison](exceptional-paths.md#conditioned-local-minima-and-the-true-floor) separates independent-walk survival constants from rare-date transfer on an integer orbit.
+
 The [isolated-halving arrival comparison](mergers-and-sieves.md#the-five-even-opening-after-one-halving) distinguishes unrestricted incoming paths at a fixed even budget from same-length offset matching.
 
 The [growing-clock descent comparison](exceptional-paths.md#from-growing-parity-windows-to-relative-descent) separates a conditional path law on actual dates from a symbolic model of escape.

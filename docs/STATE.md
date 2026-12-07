@@ -28,6 +28,8 @@ If the low-height dates of a prefix are sparse enough even after thickening by a
 
 At the entropy height scale a growing parity window on one escaping orbit has an explicit total-variation comparison with critical independent bits. This gives a Brownian law for relative drops and almost-every-date drops by diverging factors on the allowed clock. A block construction has the same local law and polynomial real escape but excludes every positive integer parity realizer. [Growing-clock descent law](../research/first-descent.md#a-growing-clock-descent-law-at-entropy-saturation)
 
+Rare local minima on a height-constrained escaping orbit have one-sided or two-sided Brownian meander laws at growing clocks. Even conditioned on those rare dates the true future floor is typically much farther below than the diffusive scale. [Rare local minima and the true floor](../research/first-descent.md#local-minima-have-meander-laws-but-lie-above-the-true-future-floor)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
