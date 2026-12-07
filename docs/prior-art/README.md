@@ -4,6 +4,8 @@ The scan closed on December 6, 2026, US Central time (December 7 UTC). It found 
 
 The GitHub repository audit covers all 305 results on the pinned main branch of Santiago Armstrong’s notebook and 83 additional result IDs in unmerged work. It gives independent arithmetic replays, the open steps in the finite-current and adjacent-merger arguments, and five other repositories found by searching for specific claims. [Audit and search queries](github-repositories.md) · [Result-by-result ledger](stgoa-results.tsv)
 
+The [rational record-limit comparison](exceptional-paths.md#rational-record-limits-versus-prescribed-rational-cycles) separates rational cycles with prescribed parity from ternary limits of a single integer orbit, where a formal edge can introduce a power-of-two denominator.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.
