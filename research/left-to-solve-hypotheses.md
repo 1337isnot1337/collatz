@@ -555,6 +555,29 @@ For a fixed $k$, define $w(r)$ at residue $r\bmod9$ as the sum of the possible f
 
 **Residual at bounded full age.** At $H=5$ let $P$ count the full-age family just bounded, excluding the exact-age-two types with $k\le K$ already counted in $S_K$. Then $R,S_K,P$ are disjoint odd marks and obey both the odd-mass bound and the preceding interpolation with $d_H$ replaced by $3/7$. At $K=2$ the coefficient is $1-4112/55349<0.926$. This covers all five long-full-age types, even those whose boundary paths have many left steps; right-suffix length is no longer required. The complement still includes genuine short-full-age sources $d<k+5$, exact-age-two sources with $k>K$ and short outgoing age, and marks outside the original fast-chain family. The charge does not give summability for those sources.
 
+### The full-age cutoff can follow the inverse growth rate
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$, and an arbitrary binary $T$-invariant labeling. Keep the same five actual boundaries from the full-age estimate, with $d\ge1$ their birth age and $k\ge0$ the fast-chain length of their source mark. Write $\lambda=9/8$ and $\beta=\log_2\lambda$. For any integer function $F(k)\ge2$ with $\lambda^k2^{-F(k)}\le1/4$ for every $k$, the weight of the five classes restricted to $d\ge F(k)$ is bounded at every cutoff by
+$$
+ 6M(X)\sum_{k\ge0}\lambda^k2^{-F(k)}+O(1)
+$$
+when the series is finite. Here and below the weight of an index $n$ is $1/(n+1)$.
+
+Indeed at a birth $m$ each of its two strands contributes, for fixed $k$, at most $3\cdot2^{-F(k)}$ in the two-step residue estimate, before the common factor $\lambda^k$ and the recipient weight $1/m$. That estimate uses consecutive residues $r,2r$ or $r,2r-1\bmod9$ with discounted weight at most $9/4$. The new cutoff preserves $m<N$, since $m/(N+3)\le(9/4)\lambda^k2^{-F(k)}\le9/16$. Summing both strands and using the same bounded weight replacements proves the claim. Thus $\beta k+(1+\epsilon)\log_2(k+1)+C$ rounded upward is an admissible age scale with summable costs for each fixed $\epsilon>0$ and all sufficiently large $C$. The linear slope $1$ in $k+5$ is not needed.
+
+**An explicit common budget.** For $0\le k<8$ let $F(k)=k+5$, and for $k\ge8$ put
+$$
+ F(k)=\min\!\left(k+5,\ 3+\left\lceil\beta k+2\log_2(k+1)\right\rceil\right).
+$$
+This keeps every source from the old $k+5$ cutoff, and for large $k$ also takes ages near $\beta k+2\log_2(k+1)$. The ratio condition holds on either part of the minimum. The previous cost $3/7$ increases by at most
+$$
+ 6\cdot 2^{-3}\sum_{k\ge8}(k+1)^{-2}
+ \ \le\ 6\cdot 2^{-3}\int_8^\infty u^{-2}\,du=3/32 .
+$$
+For the explicit policy the cost is therefore at most $117/224$ of total mark mass up to a constant. Exclude the exact-age-two sources already counted in $S_K$ for any fixed depth cap $K$. The internal and older valuation-two classes $R$, the capped $S_K$, and this retained family are disjoint and all odd. Combining their charges with the total odd-mass bound as before still gives a strict contraction because $119/192-117/224=131/1344>0$. At $K=2$ the coefficient is $1-2096/55349<0.963$.
+
+**Obstruction below the inverse-growth slope.** If $\beta k-F(k)$ tends to infinity along a sequence, the arithmetic per-source ratio can be unbounded even for the small-transfer endpoint alone. For each such $k$ let $d=F(k)$, choose positive odd $y$ as large as desired with $9^{k+1}y-2\equiv4\cdot2^d+1\pmod{2^{d+3}}$, and set $q=9^{k+1}y-1$, $m=\lfloor(q-1)/2^d\rfloor$. The odd coefficient gives the indicated odd residue class for $y$. The endpoint $q$ is an arithmetic depth-$d$ descendant of $m\equiv4\pmod8$, so even the recipient's elementary mark parity does not rule the example out. Taking $y$ sufficiently large gives $m/(N+3)\gg\lambda^k2^{-F(k)}$ for $N+3=8^{k+1}y$, unbounded along the sequence. These are arithmetic candidates only. No such marks or boundary strands are asserted to occur for actual basin labels. Controlling the residual below the growth-rate cutoff requires information about genuine births; simply lowering the age slope in the ratio estimate is not enough.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
