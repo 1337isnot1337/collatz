@@ -463,3 +463,38 @@ $$
 (1+J-a)^{8/9}\ll (3/2)^a.
 $$
 If $a<J/2$ this forces $a\ge (8/9)\log_{3/2}J-O(1)$, and if $a\ge J/2$ or there is no deviation the same lower bound holds for large $J$. Consequently records converging to $-1$ ternarily must have terminal odd runs that grow, with this logarithmic bound whenever $J$ is limited by their available contracting inverse window. Shadow repetition is a restriction on those actual records; it does not contradict positive integer realization of arbitrarily long finite odd runs.
+
+### Odd-clock windows and realization of the allowed record limits
+
+The height-record argument is stronger when the window is counted in **odd departures**, not all shortcuts. A suffix ending at a record $y$ and containing $q$ odd departures has logarithmic correction at most
+$$
+\frac{2}{3(y+1)}\sum_{i=1}^q (3/2)^i\ll \frac{(3/2)^q}{y+1},
+$$
+provided $(y+1)(2/3)^q\ge4$. Indeed, counting from the end, the $i$-th odd input has shifted height at least $(y+1)(2/3)^i$; intervening evens decrease the shifted height in forward order and cannot weaken this lower bound. If such a suffix had negative log coefficient, then the correction needed just to reach a height record would force $h\log2\le q\log3+O((3/2)^q/(y+1))$, where $h$ is its shortcut length. Thus even with no supplied clock cap, $h=O(q+1)$ in the only case that needs exclusion. Rhin's lower bound then contradicts the small correction for all suffixes of at most
+$$
+m=\left\lfloor\frac{\log(y+1)-16\log\log(y+1)}{\log(3/2)}\right\rfloor
+$$
+odd departures at sufficiently high $y$. In particular every available inverse prefix through the first $m$ odds is contracting; no “typical” count of intervening even steps was used.
+
+This improves the shell bound. Put $\alpha=\log_3 2$. Uniformly over **all starts $n\le Y^\alpha/2$**, a record $y\in[Y,2Y]$ has at least $m_0=\lfloor\log_3 Y\rfloor$ odd departures before it, since $y+1\le(3/2)^{q_{\rm total}}(n+1)$ and $(3/2)^{m_0}\le Y^{1-\alpha}$. These $m_0$ inverses are within the contracting window just proved. Counting their ternary cylinders as above gives the same $O(Y^{d_*}/\sqrt{\log Y})$ bound, now for this larger range of starts. More generally, for a fixed $0\le\sigma<1$ the uniform shell bound for starts $n\le Y^\sigma$ is
+$$
+O_\sigma\!\left(\frac{Y^{\,1-(1-d_*)\min\{1,(1-\sigma)\log3/\log(3/2)\}}}
+{\sqrt{\log Y}}\right).
+$$
+Use the minimum of $\lfloor\log_3 Y\rfloor$ and $\lfloor\log_{3/2}((Y+1)/(Y^\sigma+1))\rfloor$ odd steps. A cylinder modulo $3^m$ contributes at most $1+Y/3^m$ integers, and the preceding correction bound is uniform up to this $m$.
+
+**The compact constraint is exactly realizable if the start is allowed to vary.** For every $p\in K$ and every $0<\epsilon<1-\alpha$, there are positive finite trajectories with record endpoints $y\to p$ in $\mathbb Z_3$, $y\to\infty$ as real integers, and starts $n\le y^{\alpha+\epsilon}$. Take an increasing finite prefix of a contracting inverse word at $p$, of length $h$ with $q$ odds. Its legality fixes one residue of $y\bmod3^q$. On that residue its endpoint increases by $2^h$ when $y$ increases by $3^q$. Since $2^h$ is a ternary unit, refine the residue modulo $3^{q+d}$ to make the endpoint congruent to $-1\bmod3^d$. Append $d$ odd inverses, and choose the representative $3^{q+d}\le y<2\cdot3^{q+d}$. The full path is legal and positive. Every inverse prefix has slope below one, and its shifted endpoint is at most its slope times $y+1$. Thus the forward path from its source $n$ makes a genuine strict record at $y$. Also
+$$
+n+1\le 3\cdot 2^{h+d},
+$$
+so taking $d$ sufficiently large relative to $h-q$ gives $n\le y^{\alpha+\epsilon}$. The original $q$ ternary digits of $p$ are preserved as the prefixes grow. Conversely, any ternary limit of such records is in $K$: with a sublinear start bound, every fixed trailing clock window is available at high $y$, and its coefficients are strictly expanding by the original record lemma.
+
+Hence $K$ is the exact limit set for this family of **varying-start** records, not merely an enclosing null set. The unresolved implication cannot be supplied by the closed record-residue condition alone; it would need the coherence of the successive records reached by **one fixed positive start**.
+
+**The ternary past and any logarithmic binary future can be prescribed together.** In the realization above, also fix a binary residue for the record modulo $2^L$, equivalently any desired $L$ future shortcut parities by Terras's correspondence. The residue modulo $3^{q+d}$ and this binary condition are independent by CRT. Choose the representative now in $[3^{q+d}2^L,2\cdot3^{q+d}2^L)$; the inverse source satisfies $n+1\le3\cdot2^{h+d+L}$. Put $\theta=\alpha+\epsilon<1$ and $L=\lfloor\epsilon d/(4\alpha)\rfloor$. By taking $d$ large relative to $h$ and $q$, one has
+$$
+\log3+(h-q)\log2+(1-\theta)L\log2<\epsilon(q+d)\log3,
+$$
+hence still $n<y^\theta$. Taking $d\ge h$ also ensures $L$ is bounded below by a positive constant times $\log y$ for large $y$. The prescribed future can therefore be an arbitrary word of logarithmically growing length, not merely a fixed preview.
+
+In particular the joint limit set of the residue pairs $(y\bmod3^\infty,y\bmod2^\infty)$ for these varying-start records is exactly $K\times\mathbb Z_2$. Inclusion in the first factor follows from the record estimate, and the construction gives every pair. This rules out a contradiction based solely on the compact ternary record condition plus any desired finite binary future, without using the global dependence between records of a fixed start.

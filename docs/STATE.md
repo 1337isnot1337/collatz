@@ -32,6 +32,8 @@ On a hypothetical nonperiodic positive orbit, the logarithmic height differs fro
 
 Every sufficiently high forward height record on an individual unbounded orbit has an expanding coefficient on every suffix in a logarithmic window. Its ternary record limits lie in a compact Haar-null set of dimension at most $0.949956$; any integer limit must be a suitable negative cycle phase. This does not exclude a sequence of positive records approaching that set. [Record windows and integer boundaries](../research/first-descent.md#forward-height-records-have-long-contracting-inverse-prefixes)
 
+Counting the record window in odd steps extends the shell bound to starts up to $Y^{\log_3 2}/2$. Every point of the compact set is realized as a ternary limit of varying-start positive records, even with arbitrary logarithmically many future parities prescribed. A fixed-start argument needs more than these local data. [Odd windows and joint realization](../research/first-descent.md#odd-clock-windows-and-realization-of-the-allowed-record-limits)
+
 For genuine successive tail minima of an escaping orbit, a two-log bound and disjoint block budgets give a power saving in the count of excursions confined below a fixed multiple of their starting height. Mismatch bands pay a stronger cost from the correction alone. Close endpoints do not imply such confinement for a finite segment, even with a logarithmically long rising continuation after the return. [Clock bounds and excursion control](../research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 ## A smaller-start merger as an induction witness

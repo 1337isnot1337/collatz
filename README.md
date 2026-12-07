@@ -18,6 +18,8 @@ For a hypothetical nonperiodic orbit, the suffix minima of the coefficient are a
 
 Actual forward height records satisfy a different pointwise restriction: long contracting inverse prefixes force their ternary accumulation into a compact Haar-null set. The restriction is not a contradiction to escape. [Record heights](research/first-descent.md#forward-height-records-have-long-contracting-inverse-prefixes)
 
+Every allowed ternary limit occurs for varying-start records, even with independently prescribed binary future parities. The missing ingredient is consistency along one fixed start. [Realization and boundary](research/first-descent.md#odd-clock-windows-and-realization-of-the-allowed-record-limits)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)
