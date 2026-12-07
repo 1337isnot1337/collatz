@@ -32,6 +32,8 @@ python3 scripts/descent.py --depth 8
 
 A smaller positive start can settle an induction case when its orbit joins the original orbit. Applying published merger tests to the depth-12 certificate gives such a witness for **82 of the 226** surviving binary classes. A further modulo-9 test leaves 720 candidate classes modulo 36,864 for a least counterexample. The review also traces the fixed-target density theorem behind one Left to Solve reduction and compares two results about descent at the first coefficient crossing. [Proof and replay](research/descent-or-merger.md) · [Literature and agent-research review](docs/prior-art/README.md)
 
+A refinement of the bounded-merger obstruction gives an explicit lower bound on the number of incoming odd departures, even when the smaller orbit has unlimited time. It applies to a ternary residue retained by the depth-12 sieve. [Proof and scope](research/bounded-merger-obstruction.md#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit)
+
 Every start greater than one with at most nine ones in binary descends within **634 shortcut steps**, with a unique maximizer. The calculation extends Cassian Mahler’s published search through weight eight. Hence a least counterexample must have at least ten ones. [Proof and reproducible enumeration](research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Prior art](docs/prior-art/stopping-times.md#the-weight-nine-frontier)
 
 ## Repository layout
