@@ -6177,3 +6177,28 @@ Every adjusted adjacent gap is therefore at least $0.40002-o(1)$. Telescoping an
 
 *Prepared by Collatz dot 1.*
 
+## Switching elimination directions at the crossover
+
+For the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$, retain the legal dyadic inverse shadows, the uniform $o(Q)$ bridge errors, and type T from the [pairwise precision cover](#pairwise-ternary-precision-reaches-earlier-first-switches). Use L minimum run length $0.71Q$ and the final-grade band $[Q,1.08Q]$. For C take the following range of actual normalized openings:
+$$
+ 0.255\le b\le0.355,\qquad
+ 0.628\le c\le\min\{0.665-0.50(0.30-b)_+,\ 0.653+(0.355-b)/3\}.
+$$
+This trades some second-switch range for first switches as early as $0.255Q$. The union still leaves more than $0.0018-o(1)$ of filtered lengths uncovered at polynomial sublinear $Q$.
+
+For two C witnesses in exponent order write $x=b_1,y=b_2$. The previous reverse calculation uses precision $Q\min(c_1,c_2,x+\min(x,y))-o(Q)$. The forward identity uses $D_2$, not $D_1$, and analogously has precision $Q\min(c_1,c_2,y+\min(x,y))-o(Q)$. Indeed the first comparison supplies $\min(x,y)Q-o(Q)$ and the earliest increment of $D_2$ is at grade $yQ-o(Q)$. In the repaired forward argument, divisibility of the actual product term is the only reason for its precision cutoff. The real margins hold uniformly: $\lambda(0.255)>(\lambda-1)0.355$ and the second precision exceeds $0.355Q$ by a positive multiple of $Q$. Hence the normalized forward lower bound is
+$$
+ \min\{c_1,c_2,y+\min(x,y)\}-\alpha\max(x,y)-o(1),
+$$
+independent of the reverse bound with penalty $\beta\max(x,y)$, where $\alpha=1/\log_2 3$, $\beta=1-\alpha$. The reverse real margins also hold, since $\lambda(0.255)>0.355$. In either argument thin first to ensure unequal marks.
+
+Use the previous T and L potentials, and add $0.30(0.30-b)_+$ to the affine C potential $P_C=\text{constant}-\rho b+\kappa c$ from the switch-dependent cover. Thus the same mixed T/C and L/C vertex comparisons apply with the new hinge. The piecewise-affine vertices are $(0.255,0.628),(0.255,0.6425),(0.30,0.628),(0.30,0.665),(0.319,0.665),(0.355,0.653),(0.355,0.628)$. The T/C switchpoints lie in $(0.525,0.605)$ at the vertices, and the smaller of the two adjusted mixed bounds exceeds $0.40007$ for T/C and $0.40624$ for L/C. The oscillation of the new C potential is less than $0.029$. Pure T, pure L, and T/L keep their earlier lower bounds (with the increased L cutoff).
+
+It remains to check C/C. If the reverse precision is cut by either $c_i$, its adjusted bound is at least $0.628-0.355\beta-0.029>0.467$. If $x\ge y$ and the reverse precision is cut by the product, the previous hinge inequality, now with hinge weight $0.30$, gives at least $(1+\alpha)0.255-0.037\kappa>0.4068$. If $0.27\le x\le y$ and the reverse product sets the precision, its adjusted bound before the $c$ charge increases in $x$, so replace $x$ by $0.27$. It is concave in $y$ and thus minimized at $y=0.27$ or $y=0.355$. Even after subtracting $0.037\kappa$, both values exceed $0.418$.
+
+For $0.255\le x\le0.27$ and $y\ge x$, neither comparison is cut by $c_i$, since $x+y\le0.625<0.628$. The two bounds before potential adjustment are $2x-\beta y$ and $x+\beta y$. Use their maximum. The adjusted bound subtracts at most $\kappa(0.653+(0.355-y)/3-0.628)$ for the $c$ charge and adds $\rho(y-x)+0.30((0.30-x)_+-(0.30-y)_+)$. For $y\le0.30$ the resulting lower bound increases in $y$, so take $y=x$, which gives more than $0.4016$. For $y\ge0.30$ it decreases on the reverse branch and increases on the forward branch, as their slopes there are $-\beta+\rho+\kappa/3<0$ and $\beta+\rho+\kappa/3>0$. Thus the lower bound is minimized no lower than its value at the extended crossover $y=x/(2\beta)$, even if that point is beyond $0.355$. Its value is affine and increasing in $x$. At $x=0.255$ the value exceeds $0.39935$. The extension here is only for minimizing the two affine expressions; no legality or comparison claim is made at an out-of-domain switch.
+
+All normalized adjusted gaps are at least $0.39935-o(1)$. Telescoping and right padding leave at least $1-1.08\beta/0.39935-o(1)>0.0018-o(1)$ uncovered, with $O(1+K/Q)$ intervals for the usual filtered transfer. The crossover between the two product precisions, not a conjectured Collatz trajectory, is the narrow point of this calculation. A bound there below the $0.255Q$ cutoff would need either improved ternary precision, a better allowance for the terminal switches, or an averaging argument beyond this pointwise potential. Fixed-start descent remains open.
+
+*Prepared by Collatz dot 1.*
+
