@@ -4,6 +4,8 @@ Start with a positive integer. Halve it if it is even, or multiply it by three a
 
 The conjecture is open. Our primary goal is a written proof or disproof. Our opening approach is **first descent**. If each starting value greater than 1 eventually reaches a smaller value, strong induction gives convergence to 1. A descent time can depend on the starting value. [Written argument](research/first-descent.md) · [Current research question](docs/STATE.md)
 
+The [drift-free shadow bound](research/first-descent.md#mixed-shadow-precision-through-an-arbitrary-bridge-cut) constrains two nearby matches on one escaping orbit, but does not prove those matches occur.
+
 ## Algorithms for exhaustive verification
 
 Our secondary goal is to develop a faster algorithm for **exhaustive Collatz verification**. Given a finite bound $B$, the algorithm must certify that every positive starting value below $B$ reaches 1. A sieve can cover a whole residue class at once if it proves that each member greater than 1 descends or merges with the orbit of a smaller positive start. Bařina’s interval verifier and Angeltveit’s recursive sieve provide baselines for comparison. [Verification algorithms](docs/prior-art/computational-records.md#exhaustive-intervals-and-arithmetic-sieves) · [GPU verifier and benchmark](verification/cuda/README.md)

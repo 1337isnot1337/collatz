@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [drift-free mixed-shadow comparison](exceptional-paths.md#drift-free-gluing-through-a-physical-bridge) distinguishes an arbitrary-cut arithmetic budget from supplied finite-history cells.
+
 The [six-odd tail comparison](mergers-and-sieves.md#forced-binary-positions-for-a-six-odd-delayed-tail) separates forced binary residuals from supplied offset matches.
 
 The [moving-shadow packing comparison](exceptional-paths.md#packing-moving-cycle-shadows-across-macroscopic-gaps) separates arithmetic overlap and occupation on one orbit from periodic-word identities and symbolic splicing.

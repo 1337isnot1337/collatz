@@ -16,6 +16,8 @@ Moving negative rational cycles of arbitrarily slowly growing height can match p
 
 On one supercritical orbit, forward transport cancels the apparent extra denominator cost even across a macroscopic gap. This yields a strict upper density for long moving negative-cycle matches and forces proportional gaps for the longest ones. No lower density to contradict it is known. [Moving-shadow packing bound](../research/first-descent.md#a-density-ceiling-for-long-moving-rational-shadows-on-one-orbit)
 
+Without a drift assumption, transporting the incoming ternary match forward and the outgoing binary match backward to any common bridge cut bounds their total precision by its height and two normalized additive offsets. For logarithmic-clock bridges that stay high, the same height budget applies even at critical drift. A trigger for two sufficiently deep matches on one orbit is still open. [Arbitrary-cut shadow budget](../research/first-descent.md#mixed-shadow-precision-through-an-arbitrary-bridge-cut)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
