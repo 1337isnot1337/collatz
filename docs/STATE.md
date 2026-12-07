@@ -220,6 +220,8 @@ An inverse logarithmic rotation places a predecessor of any unit target up to $\
 
 For an exact opposite-label pair $(x,9x-1)$, two polynomially smaller odd cores require a logarithmic budget in the larger clock and the odd-count gap. Independent short-window rounding cannot produce that pair. [Determinant bound and scope](../research/left-to-solve-hypotheses.md#an-odd-rank-budget-for-exact-alignment-of-two-short-window-constructions)
 
+Across all clocks the paired inverse return operator contracts ternary Haar mean by at least $1/64$ per generation. Finite odd budgets transfer to ordinary seed counts; a bound at every fixed integer seed is still open. [Full return operator and scope](../research/left-to-solve-hypotheses.md#the-full-return-operator-contracts-in-ternary-mean)
+
 Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all first-balanced-return branches through shortcut clock nine generate reciprocal mass less than $6/a$ from a fixed seed $a$, even though one generation can expand. Longer branches and the unrestricted disagreement sum remain open. [Lift theorem and exact replay](../research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has shortcut clock at most $4p(p+1)$. The full all-clock palette with $p\le2$ is uniformly contracting. The pointwise reciprocal contribution from higher odd budgets remains open. [Gap bound and classification](../research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)

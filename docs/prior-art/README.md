@@ -98,6 +98,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Simultaneous small odd cores](inverse-orbits-and-sufficient-sets.md#clock-cost-of-simultaneous-small-odd-cores) compare affine word cells, pure tripling replacement, and common-clock ancestor counts.
 
+[Full paired return mean](inverse-orbits-and-sufficient-sets.md#ternary-mean-of-the-full-paired-return-operator) compares one-arm inverse laws, cylinder histories, and fixed-shift synchronization.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

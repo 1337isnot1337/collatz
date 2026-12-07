@@ -180,6 +180,8 @@ An inverse logarithmic rotation places a predecessor of any unit target up to $\
 
 For an exact opposite-label pair $(x,9x-1)$, two polynomially smaller odd cores require a logarithmic budget in the larger clock and the odd-count gap. Independent short-window rounding cannot produce that pair. [Determinant bound and scope](research/left-to-solve-hypotheses.md#an-odd-rank-budget-for-exact-alignment-of-two-short-window-constructions)
 
+Across all clocks the paired inverse return operator contracts ternary Haar mean by at least $1/64$ per generation. Finite odd budgets transfer to ordinary seed counts; a bound at every fixed integer seed is still open. [Full return operator and scope](research/left-to-solve-hypotheses.md#the-full-return-operator-contracts-in-ternary-mean)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)

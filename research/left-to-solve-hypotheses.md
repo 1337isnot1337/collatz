@@ -331,6 +331,31 @@ Running the recurrence for budgets $1,\ldots,6$, ending each cylinder at its fir
 python3 scripts/paired_odd_budget.py | cmp - results/paired-odd-budget.json
 ```
 
+
+### The full return operator contracts in ternary mean
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T$ and $F(x)=9x-1$. A first balanced return has the same odd count $p$ on the two arms, and returns to an exact pair $(a,F(a))$ at a common clock $h$. Include **all** finite first-return branches, not a finite odd budget. Their weighted inverse operator has strict mean contraction on $\mathbb Z_3$. In particular its total coefficient mass over all generations is finite for Haar-almost every ternary seed. This is not a pointwise bound on any specified positive integer.
+
+For a first-return binary cylinder $\mathcal B=r+2^h\mathbb Z_2$ with representative $1\le r\le2^h$, put $s=T^h(r)$. Its left output on positive inputs is $s+3^p j$ at $x=r+2^h j$, $j\ge0$. On the enlarged ternary domain the child map
+$$
+\phi_{\mathcal B}(a)=r+2^h(a-s)/3^p
+$$
+is defined on $s+3^p\mathbb Z_3$ (no archimedean sign test). If $\mu$ is normalized ternary Haar measure, $\phi_{\mathcal B}$ sends Haar conditioned on that coset to $\mu$, since $2^h$ is a unit. With $w_{\mathcal B}=3^p2^{-h}$ define
+$$
+(\mathcal L f)(a)=\sum_{\mathcal B}w_{\mathcal B}\,\mathbf1_{s+3^p\mathbb Z_3}(a) f(\phi_{\mathcal B}(a))
+$$
+for nonnegative measurable $f$. One change of variables on each class and Tonelli give
+$$
+\int\mathcal L f\,d\mu=\kappa\int f\,d\mu,\qquad
+\kappa=\sum_{\mathcal B}2^{-h}.
+$$
+The source cylinders are disjoint by first-return minimality. Also $\kappa\le63/64$: on $x=25+64j$ the representative paths are $(25,38,19,29,44,22,11)$ and $(224,112,56,28,14,7,11)$. The left odd count exceeds the right at every clock from one to six, with difference two at the merger. The same parity words hold throughout the cylinder, and the two clock-six endpoint slopes in $j$ are identical ($3^3=9\cdot3$), so the equality persists. After merger the count difference never changes; no member of this cylinder has a balanced return. The paths listed here are just the exact arithmetic witness for this one cylinder.
+
+By induction $\int\mathcal L^n1\,d\mu=\kappa^n$, hence $\int\sum_{n\ge0}\mathcal L^n1\,d\mu=(1-\kappa)^{-1}\le64$. For a positive integer root, restrict to positive inverse paths with total odd count at most a fixed $B$. For each path of $n$ branches its ternary legality condition in the enlarged domain is one coset mod $3^P$, $P$ the total odd count: composition of the inverse affine maps gives one numerator congruence with a unit coefficient on the seed, and satisfies all earlier cosets once it yields an integral ternary child at the final stage. There are finitely many such paths by the common-even-gap bound. Thus the coefficient mass of this truncated enlarged operator is nonnegative and periodic mod $3^B$, and its mean is at most $\kappa^n$. In any interval of $X$ consecutive positive integers, at most $(X+3^B)\kappa^n/u$ seeds have this truncated mass at least $u>0$, by covering the interval with complete periods and bounding the partial period by a full one. The same bound holds for the actual coefficient mass. For opposite-label integer seeds, the previous uniform distortion bound also converts this into a bound on actual normalized reciprocal mass, with the constant $(9/8)e^U$ multiplying the counting bound. The missing implication is uniform control of the tail as $B$ grows beyond $\log_3 X$, or local control at each fixed seed. Almost-everywhere Haar convergence does not imply it: for any $\epsilon>0$, the union of ternary cylinders $a+3^{k_a}\mathbb Z_3$ over positive integers $a$ can have Haar measure at most $\epsilon$ (choose $\sum_a3^{-k_a}\le\epsilon$) while containing every positive integer.
+
+**Binary interpretation.** In fact the two arms merge with odd-count difference two for Haar-almost every binary $x$, without any clock bound. At clock $j$ the two parity words are fixed by $x\bmod2^j$. As the next binary bit varies, both endpoint parities flip, so whether they differ is already known before that bit, and at a differing step either sign of the increment of the left-minus-right odd count is equally likely. Until the count difference first reaches two, there are almost surely infinitely many differing steps on any path that never reaches two. Otherwise the two parity tails would eventually agree, so their states would agree in $\mathbb Z_2$ by parity-word uniqueness at every length. At each fixed clock and cylinder an equality of states with count difference other than two has at most one solution, since the affine endpoint slopes differ. These exceptional singletons over all clocks and cylinders form a null set. The fair signs at the differing steps thus give a simple symmetric walk until reaching two, and its recurrence gives this first visit almost surely. At that stopping clock on each binary cylinder the paired affine slopes agree in the free bits, and the left endpoint is Haar-uniform with the right endpoint differing by a fixed integer. If the offset is nonzero, Leen's fixed-shift balanced merger estimate applies; if it is zero, the arms already agree. After the resulting merger there can be no more balanced returns. This describes the binary average underlying the contraction, not a statement about any prescribed integer orbit.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.
