@@ -231,6 +231,34 @@ $$
 $$
 For the error term, all birth coefficients are bounded by $75/32$ and $\sum_{s\ge1}1/[s(s+1)]=1$. Since $E(X)\le E_h(X)$, this proves (7). Only actual odd marks remain to be controlled. The corresponding boundary map for odd $n$ is $(3n+1,3n+2)$, with weight $3/(q+1)$ and right endpoint $q=3n+2$; its immediate birth can be above $n$ and its weight conversion is twice as costly. Thus the present contracting argument does not also dispose of odd marks.
 
+### Odd marks compress to one valuation per odd core
+
+Checkpoint by Collatz dot 6, December 7, 2026. On positive integers let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, and let $b$ be any binary labeling with $b(T(n))=b(n)$. An odd mark is a positive odd integer $n$ with $b(n)=b(n+1)\ne b(2n+1)$; its weight is $1/(n+1)$. Write $n+1=2^{v+1}y$ with $v\ge0$ and $y$ positive and odd. This parametrization and the parity conclusions below concern actual invariant labels, not a replacement by finite merger failures.
+
+**Exact valuation test.** Put $A=2^v y$. The three labels in the mark test, in endpoint, endpoint, midpoint order, are $b(3A-1),b(A),b(9A-1)$. For the midpoint use $4A-1\mapsto6A-1\mapsto9A-1$. For every positive odd $y$, every $j\ge1$ and every $0\le i\le v$, induction gives $T^i(3^j 2^v y-1)=3^{j+i}2^{v-i}y-1$: when $i<v$ the term is odd, and the odd rule multiplies its value plus one by $3/2$. Thus writing $f_v(y)=b(3^{v+1}y-1)$, the exact criterion is
+$$
+ f_v(y)=b(y)\ne f_{v+1}(y).
+\tag{8}
+$$
+Let $m=(3^{v+1}y-1)/2$. Then $f_v(y)=b(m)$ and $f_{v+1}(y)=b(3m+1)$, by one halving of the respective even labels. If $m$ is odd these agree by shortcut and doubling invariance. Hence a mark requires
+$$
+ y\equiv(-1)^{v+1}\pmod4.
+\tag{9}
+$$
+In particular $n\equiv1\bmod8$ never marks, rather than just being reducible to another residue. There is one class modulo $2^{v+3}$ for each fixed $v$ in (9), and the classes are disjoint. Their union has natural density $\sum_{v\ge0}2^{-v-3}=1/4$: the part with $v\ge L$ is contained in $n\equiv-1\bmod2^{L+1}$, whose upper natural density tends to zero with $L$.
+
+**One first valuation is enough.** For fixed odd $y$, let $v_*=0$ if $y\equiv3\bmod4$ and $v_*=1$ otherwise, and define $u_j=f_{v_*+2j}(y)$ for $j\ge0$. At each disallowed valuation $v_*+2j+1$ the adjacent labels in the $f$ sequence are equal by the preceding argument. Thus (8) is exactly the directed transition $u_j=b(y)\ne u_{j+1}$ at an allowed valuation. Such transitions cannot occur at consecutive $j$, so consecutive marked valuations of one core differ by at least four. If a core has any mark, let $V(y)$ be its first marked valuation. The sum of weights at that core is between its first weight $2^{-V(y)-1}/y$ and $16/15$ times that weight, by the geometric series with ratio $1/16$. The comparison also holds for each truncated cutoff $n\le X$, omitting cores whose first mark is beyond the cutoff. The factor $16/15$ is sharp for the compressed two-symbol transition rule, by an abstract alternating $u_j$, not a claim about an actual orbit. Consequently the odd-only harmonic criterion is equivalent to summability of the first-mark weights over odd cores.
+
+**A convergent high-valuation tail and its arithmetic limit.** For any nonnegative threshold $L(y)$ the total weight of actual marks with $v\ge L(y)$ is at most $(8/15)\sum_{y\ {\rm odd}} 2^{-L(y)}/y$, since the first qualifying valuation for each odd core is at least $L(y)$ and the next is at least four later. In particular the tail can be omitted entirely if, for all sufficiently large $y$, one takes
+$$
+ L(y)=\left\lceil \log_2\log y+(1+\epsilon)\log_2\log\log y\right\rceil,\qquad\epsilon>0,
+$$
+where interior logarithms are natural. The comparison series is bounded by the convergent series with terms $1/[y\log y(\log\log y)^{1+\epsilon}]$. With coefficient $1$ instead of $1+\epsilon$, the congruence and spacing conditions alone do not bound the tail: pick for every sufficiently large odd $y$ the first $v\ge L(y)$ of the admissible parity. Then $v<L(y)+2$, and these arithmetic candidate indices already have divergent weight by the integral test on odd $y$. Using just one candidate per core respects the four-step spacing. This identifies a limitation of the arithmetic cutoff, not a family of real disagreements.
+
+**An exact side transfer for the first allowed class.** The campaign's background review suggested the following transfer. For $n=8u+5$, put $t=3u+2$. Here $y=4u+3$ and $m=2t$ in the first calculation. A mark yields $b(t)=b(3t+2)=c$ and $b(6t+1)=1-c$: indeed $T(y)=2t+1$, whose next shortcut value is $3t+2$. If $b(3t+1)=1-c$, then $2t$ is a same-orientation even mark, by its three labels $b(t),b(3t+2),b(3t+1)$. If $b(3t+1)=c$, then $4t$ is a same-orientation even mark, by its three labels $b(t),b(6t+2)=b(3t+1),b(6t+1)$. Exactly one of these two even marks occurs. When $n\equiv13\bmod16$, $t$ is odd, so the $2t$ option is impossible by the even-phase exclusion, leaving only $4t$. This exact local transfer alone cannot absorb the odd class into the preceding even bound, because that bound also charges even marks back to odd births.
+
+The remaining task is to bound the first-mark weight below the displayed valuation cutoff. For the $8u+5$ class the concrete next gap is to control returns through the two even representatives without charging the same odd birth back to itself with total weight at least one. Neither a fixed cap on valuation nor the existence of a directed transition on a specified core is asserted. No computation or formal build was used.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

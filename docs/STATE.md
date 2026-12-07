@@ -410,6 +410,8 @@ The main fork cannot carry the mixed-triple harmonic mass by itself. Each fork m
 
 The mixed-triple harmonic criterion now needs only odd indices. The even mark mass satisfies $E(X)\le1500[O(X)+1]$: a charge to the right boundary strand can forbid the first charges on the left by doubling invariance, and a ternary weight gives strict contraction. [Parity reduction](../research/left-to-solve-hypotheses.md#the-harmonic-criterion-needs-only-odd-marks).
 
+Odd marks require $n+1=2^{v+1}y$ with odd $y\equiv(-1)^{v+1}\bmod4$, so their candidate indices have density $1/4$. Each core's first marked valuation carries at least $15/16$ of its odd mark mass; the explicitly summable high-valuation tail can be discarded. [Valuation compression and exact side transfer](../research/left-to-solve-hypotheses.md#odd-marks-compress-to-one-valuation-per-odd-core).
+
 The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)

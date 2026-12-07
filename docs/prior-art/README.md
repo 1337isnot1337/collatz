@@ -348,6 +348,8 @@ The [main-fork boundary charge](inverse-orbits-and-sufficient-sets.md#charging-t
 
 The [odd-only harmonic reduction](inverse-orbits-and-sufficient-sets.md#the-odd-only-harmonic-reduction) uses actual invariant labels rather than a short-clock survival majorant.
 
+The [odd-core valuation compression](inverse-orbits-and-sufficient-sets.md#odd-core-valuation-compression) distinguishes the classical rising-block identity from the first-mark harmonic bound and its unresolved pointwise input.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
