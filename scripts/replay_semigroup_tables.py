@@ -1,4 +1,4 @@
-"""Replay the modified paths and multiplier certificates in Tables 1–3."""
+"""Replay Applegate–Lagarias Tables 1–3 and Caraiani's 5x+1 comparison."""
 
 import json
 from fractions import Fraction
@@ -93,6 +93,30 @@ def smooth_base_cases():
             "longest_shortcut_time_to_1": longest_orbit}
 
 
+def five_x_plus_one_example():
+    # Expand the 1/13 identity in Caraiani's Table 1 by substituting the
+    # preceding identities for 1/3, 1/7, and 1/11. Each quotient is T(x)/x.
+    value = Fraction(1, 2**12)
+    indices = [1, 1, 1, 3, 5, 6]
+    for i in indices:
+        value *= Fraction(5*i + 3, 2*i + 1)
+    orbit = [13]
+    for _ in range(7):
+        x = orbit[-1]
+        orbit.append((5*x + 1) // 2 if x % 2 else x // 2)
+    if value != Fraction(1, 13) or orbit[-1] != 13 or 1 in orbit:
+        raise ValueError("The certificate or the seven-step 5x+1 orbit disagrees")
+    return {
+        "source": "https://www.ma.imperial.ac.uk/~acaraian/papers/semigroups.pdf#page=7",
+        "theorem": "Theorem 3.1 gives membership of 1/n for every positive n.",
+        "generator": "g(i) = (5i+3)/(2i+1)",
+        "halvings": 12,
+        "generator_indices": indices,
+        "product": str(value),
+        "actual_shortcut_orbit": orbit,
+    }
+
+
 def replay():
     covered = set()
     without_multipliers = set()
@@ -151,6 +175,7 @@ def replay():
         "verified_multipliers_after_correcting_the_row_for_13": sorted(MEMBERSHIP),
         "table_3_expanded_product_as_printed_for_43": str(43 * Fraction(83, 87)**2),
         "section_4_smooth_base_cases": smooth_base_cases(),
+        "caraiani_5x_plus_1_table_1": five_x_plus_one_example(),
     }
 
 

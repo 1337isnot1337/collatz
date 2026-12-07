@@ -106,5 +106,30 @@
     },
     "largest_n": 152,
     "longest_shortcut_time_to_1": 70
+  },
+  "caraiani_5x_plus_1_table_1": {
+    "source": "https://www.ma.imperial.ac.uk/~acaraian/papers/semigroups.pdf#page=7",
+    "theorem": "Theorem 3.1 gives membership of 1/n for every positive n.",
+    "generator": "g(i) = (5i+3)/(2i+1)",
+    "halvings": 12,
+    "generator_indices": [
+      1,
+      1,
+      1,
+      3,
+      5,
+      6
+    ],
+    "product": "1/13",
+    "actual_shortcut_orbit": [
+      13,
+      33,
+      83,
+      208,
+      104,
+      52,
+      26,
+      13
+    ]
   }
 }
