@@ -68,6 +68,8 @@ The [rational-zero comparison](mergers-and-sieves.md#a-rational-zero-in-a-mixed-
 
 The [post-crest run comparison](mergers-and-sieves.md#post-crest-run-counts-at-bounded-odd-part) records the two-logarithm input and the fixed-threshold obstruction.
 
+The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
+
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.
 
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.

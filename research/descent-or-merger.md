@@ -1065,6 +1065,48 @@ if $R$ runs have been met. This proves the claim. In particular the first fixed 
 
 On a nonperiodic positive orbit the values tend to infinity. For successful comparisons to a fixed $n_0$, $u$ is bounded, so their local $K$ then tend to infinity. This rules out repeated late use of a bounded-run stencil such as the [pure fall/rebound trichotomy](#mixed-pure-falls-and-rebounds-have-a-rational-entry-trichotomy), even though it yields strong exact visitors in finite cylinders. The remaining constructive inequality is to produce a mixed companion whose suffix spans the growing number of actual runs, or to leave this phase template. No conclusion about periodic candidates or global convergence follows.
 
+## Positive mixed deficits first open after five evens on an isolated restart
+
+**Proved (Collatz dot 2).** Use the shortcut map, shifted word numerator $B$, and put $t=2/3$. Suppose an actual word $v$ from a crest starts E, has $a$ odds and $e$ evens, and a same-length alternate has $a+k$ odds with $k>0$. We impose only the integer cut condition
+\[
+ \Delta=\frac{B(W)-B(v)}{3^{a+k}}\in\mathbb Z.
+\]
+This is necessary for an integer alternative cut at $C/3^k-\Delta$ when the crest is $C=3^K u$ with $k\le K$. The alternate is allowed to start O. There is **no positive deficit** $\Delta$ for $e\le3$. There is also none for $e=4$ when the first original E is isolated (the word starts EO). Both thresholds are sharp for integer offsets; sharpness does not mean the alternate cut already gives a smaller positive start.
+
+**Normalize by preceding O counts.** For a word with $f$ E's, write their preceding odd counts as $i_0,\ldots,i_{f-1}$, nondecreasing. Its normalized numerator divided by the full odd power of 3 is $\sum_{j=0}^{f-1}2^jt^{i_j}$. In particular it is at most $2^f-1$. Denote the original and alternate normalized sums by $S,S'$. Then $\Delta=S'-S/3^k$. If $e-k\le1$, $S'\le1$ while $S>0$, so no positive integer deficit. This settles $e\le2$ and all but $k=1$ at $e=3$.
+
+**Three original evens.** Write $S=1+2t^i+4t^j$ with $0\le i\le j$. The positive denominator exponent $d=-v_3(S/3)$ is $j+1$ when $j>i$, $i$ when $j=i>0$, and 1 when $j=i=0$ (for $i=j=1$ the numerator after scaling is 5). The alternate has two E's. A separated last E must have odd count $d$, while a consecutive pair must have odd count $d+1$. This follows by matching the negative valuations, and the corresponding last term or whole pair is $2t^d$ in both cases. Subtract it from the original normalized sum: the residual is
+\[
+ R=S/3-2t^d=
+ \begin{cases}
+ (1+2t^i)/3,&j>i,\\
+ 1/3,&j=i>0,\\
+ 1,&j=i=0 .
+ \end{cases}
+\]
+A consecutive alternate leaves deficit $-R$. A separated alternate leaves deficit $t^I-R$ for some $I\ge0$, so no positive integer is possible. Moreover if $i\ge1$, no integer deficit at all occurs: $0<R<1$, hence one needs $t^I=R\ge1/3$. Only $I=0,1,2$ could work. For $R=(1+2t^i)/3$ these require $t^i=1,1/2,1/6$, none for $i\ge1$; $R=1/3$ is not a power of $t$. We use this stronger isolated case below.
+
+**Four original evens after an isolated first halving.** Now $S=1+2t^i+4t^j+8t^\ell$ with $1\le i\le j\le\ell$. In each case write $S/3=4t^d+R$ with $d=-v_3(S/3)$:
+\[
+\begin{array}{c|c|c}
+\ell>j & d=\ell+1 & R=(1+2t^i+4t^j)/3\\
+\ell=j>i & d=\ell & R=(1+2t^i)/3\\
+\ell=j=i & d=\ell+1 & R=1/3+2t^i .
+\end{array}
+\]
+These valuations follow from the last group of E's; in the middle row $i=\ell-1$ would combine the two deepest terms to $5t^\ell$, so it causes no further cancellation. If $k=2$, the alternate has two E's. Matching denominator exponent $d+1$ forces its last term or consecutive pair to equal $2t^{d+1}$. The original normalized value is $2t^{d+1}+R/3$. At most one alternate term remains, of size at most 1, so $\Delta<1$. The case $k=3$ was covered by the one-even bound.
+
+For $k=1$, the alternate has three E's. If its last E is alone at its odd depth it must be at $d$ and contributes $4t^d$; if its last two share a depth they must be at $d+1$ and contribute $6t^{d+1}=4t^d$. If all three share a depth it is $d$ and contributes $7t^d$. The valuation check for the pair includes the possible collision with the preceding single term: at depth $d$ their merged coefficient would be 5, not a multiple of 3. In the last-pair case the remaining single contribution is at most 1, and $R>0$. In the whole-triple case the difference is $2t^{d-1}-R$, less than 1 in the first row (where $d\ge3$) and in the middle row ($d\ge2$, $R>1/3$); in the last row it equals $-1/3$.
+
+It remains to consider the lone last E and two earlier alternate evens. In the first and last rows $R$ is exactly the three-even normalized value with an isolated first halving, so the preceding stronger three-even result applies. In the middle row $R=1/3+t^{i+1}$. Matching its denominator for the remaining two alternate evens forces their last term or consecutive pair to equal $2t^{i+1}$. The consecutive case gives $\Delta=t^{i+1}-1/3<1$. The separated case gives $\Delta=t^I+t^{i+1}-1/3$. This is below 1 except possibly $I=0,i=1$, which gives $10/9$ and is not integral. This excludes every positive integer deficit at $e=4$ with initial EO.
+
+**Sharp examples and scope.** $EEEE$ versus $EEEO$ has numerators 15 and 21 and deficit 2 at $k=1$. With the initial halving isolated, $EOEEEE$ versus $EEOEEO$ has numerators 63 and 99 and deficit 4 at $k=1$. Positive integer cut sites for either example can be realized by a sufficiently large compatible binary crest cylinder; smaller-source ancestry must be checked separately. One useful consequence for the [phase template](#late-fixed-threshold-phase-mergers-need-many-alternating-runs) is that it cannot begin repairing an isolated first halving with a positive deficit before at least four further actual even steps have been observed. This is an obstruction on equal-length suffixes with positive odd surplus, not on arbitrary incoming clocks.
+
+~~~sh
+python3 scripts/merger_small_even_deficits.py | cmp - results/merger-small-even-deficits.json
+~~~
+The independent finite check enumerates preceding-odd positions for up to 14 original odds and one to five original evens, without bounding the number of positions in the proof. For each alternate odd count it keeps the greatest numerator in each residue class; this detects whether any alternate gives a positive integer deficit. The case analysis, not the finite window, proves the bounds.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
