@@ -503,3 +503,20 @@ python3 scripts/merger_927_clock10_selectors.py | cmp - results/merger-927-clock
 ```
 
 This completes one bounded-cost selector, not the full induction step. The actual unresolved case here is how to obtain a later smaller-source witness or strict descent for **every** remaining start, without a fixed incoming-even budget. Increasing this one site's budget need not be the best way to cover the remainder.
+
+### Every fixed even budget misses some of that same parent
+
+There is an obstruction for arbitrarily large budgets, not just the ten-even screen. For every integer $E\ge0$, no member of
+$$
+ N=927+1024\cdot3^{2E+11}i,\qquad i\ge0,
+$$
+has a smaller visitor at clock ten with at most $E$ incoming evens. This is a subprogression of the same $198\bmod729$ class. The base member 927 has no smaller visitor at that particular site at **any** incoming clock or budget, so universal coverage at clock ten would be false.
+
+For the proof, the small-source census used in the dyadic-shadow argument excludes every positive source below 927 from the site $T^{10}(927)=1982$. For its forward slope $\alpha=3^7/1024$ we have $1982/\alpha<929$. If an inverse word from 1982 with slope $\lambda$ satisfied $\lambda\alpha<1$, its positive source would be below 929 (the inverse additive term is nonpositive). The census excludes every such source except 927 itself, which visits 1982 exactly once and gives the true reverse word of combined slope one. Thus **all** legal incoming words at this site have combined slope at least one.
+
+At shifted site $1983$, an inverse word with at most $E$ evens and $2E+18$ odds would end at shifted height at most
+$$
+ 1983\cdot2^E(2/3)^{2E+18}
+ =1983(2/3)^{18}(8/9)^E<2.
+$$
+This is impossible for a positive inverse source. At the lifted target the difference from the reference is divisible by $3^{2E+18}$ (the seven forward odd branches supply the seven additional powers). The same legal inverse words with at most $E$ evens therefore occur at both targets by the ternary-precision argument. Their combined slopes are at least one, so absence of a smaller visitor transfers to all the lifts. This family rules out a single incoming-even cap as a universal clock-ten strategy in the 927 parent, but says nothing about later sites for its members.
