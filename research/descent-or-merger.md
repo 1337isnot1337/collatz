@@ -3777,6 +3777,33 @@ q/\ell\le \frac{2-\lambda}{\lambda+1}+o(1)=0.160558\ldots+o(1).
 $$
 Indeed $a+b\le\ell$ and the left side is at least $\gamma\ell+(\lambda+1)q$. For a larger suffix in the same deficit-excluded regime, no maximizing departure can have such a structured continuation. This is a conditional obstruction on the shape of the shadow, not a bound on how frequently an arbitrary orbit supplies these packets.
 
+
+## Unused legal odd inverses also count at separated cuts
+
+**Collatz dot 2, 2026-12-07.** Let the positive shortcut halve evens and send odds to $(3n+1)/2$. Use the shifted inverse branches $F(Z)=2Z-1$ and $G(Z)=2Z/3$. Consider a legal reverse word at $P\ge2$, with $\ell\to\infty$ odd inverses, $d\ge1$ even inverses, and total length $E=\ell+d=O(\ell)$. Group its $F$ departures into a bounded number of nonempty consecutive groups. Suppose the last departure of the first group is at least $\delta\ell$ letters from the start, and the last departures of successive groups are separated by at least $\delta\ell$ letters for a fixed $\delta>0$. There is no restriction on the number of switches within a group.
+
+Let $R$ be the sum of the $3$-adic orders of the actual shifted labels **before the first $F$ in each group**, plus the $3$-adic order of the terminal label. A reserve $v_3(Z)$ at a departure is the exact number of consecutive legal $G$'s one could take instead of the chosen $F$. Let $Q$ count the odd inverses before the first $F$, between the last $F$ of one group and the first $F$ of the next, and after the last $F$ overall. If $P+D=2^A$ with positive $D$ and $A=O(\ell)$, then
+$$
+\log_2 D+d\ge(\log_2 3)(Q+R)-o(\ell).
+$$
+The same bound holds with $P$ in place of $D$. Thus in a fresh restart with split even count $a$ and restart depth $r$,
+$$
+(\log_2 3)(Q+R)+\log_2(3/2)r\le a+d+o(\ell)
+$$
+for a linear total even budget. Unlike the earlier [separated-run bound](#separated-large-odd-runs-contribute-to-the-signed-split-bound), this can have nontrivial content even if every actual odd run is sublinear.
+
+**Keep the actual ternary precision.** For an $F$ departure $i$, write $s_i$ for the number of odd inverses before it and $t_i$ for the number of letters after it. Its subtractive term in the full numerator is $B_i=3^{s_i}2^{t_i}$, since $F$ subtracts one and the rest multiplies its contribution by the remaining slope. A group from departure $l_j$ to $b_j$ contributes $C_j=2^{t_{b_j}}3^{s_{l_j}}J_j$, where $J_j$ is a positive odd integer. Since
+$$
+\frac{B_i}{B_{b_j}}=2^{b_j-i}(2/3)^{s_{b_j}-s_i}
+$$
+with indices here counting $F$ departures, one has $J_j\le 2^{b_j-l_j+1}3^{s_{b_j}-s_{l_j}}$ and hence $\prod J_j\le2^d3^{\ell-Q}$. The full numerator identity is $2^E P-\sum_j C_j=3^\ell Z_{\rm end}$. Just before subtracting group $j$, the partial remainder is $3^{s_{l_j}}2^{t_{l_j}+1}Z_{l_j}$, with $Z_{l_j}$ the actual label before that first $F$. Its order at $3$ is therefore $s_{l_j}+v_3(Z_{l_j})$, not merely $s_{l_j}$.
+
+For the positive bound use the vector $(2^E P,C_1,\ldots,C_g)$. Choose coordinates at $\infty,2$ and successive remainders starting with $2^EP$ at $3$. The forms are independent by taking differences. The real and $2$-adic factors are at most $P\prod_j 3^{s_{l_j}}J_j$. The $3$-adic factors cancel these prefix powers and give an additional $3^{-(\ell+R)}$. For the signed bound use $(X,Z,C_1,\ldots,C_g)$ with $X=2^{E+A}$, $Z=2^E D$; at $3$ take $X$, $X-Z$, and $X-Z-\sum_{h\le j}C_h$. The same cancellation applies, now with $D$ instead of $P$. In either case a linear violation of the exact bound with $\sum\log_2 J_j$ in place of its upper bound yields an exponentially small place product. Heights have log size $O(\ell)$, and making the vector primitive does not increase the product. Apply [Schlickewei's theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) along a subsequence with fixed group count.
+
+In any fixed rational relation supplied by that theorem, the last nonzero group term has uniquely lowest $2$-adic order by a linear gap: $v_2(C_j)=t_{b_j}$, and the stated spacing separates these orders from each other and from both initial coordinates. Remove all group coefficients this way. In the positive case no relation survives. In the signed case the exact positive bound for the same grouping already gives $\log_2 P+\sum\log_2 J_j\ge(\log_2 3)(\ell+R)-o(\ell)$. A contrary signed bound therefore makes $D/P$ exponentially small, so no fixed relation between $X$ and $Z$ survives. Finally $A=a-1$ and the first-hit estimate for $D$ give the budget claim.
+
+**A restriction on renewing reserves.** If a shifted label has order at least $h\ge1$ at $3$, and a pure run $F^b$ with $b\ge1$ takes it to another label of order at least $h$, then $2^b\equiv1\pmod{3^h}$ by $F^b(Z)=1+2^b(Z-1)$. Consequently $2\cdot3^{h-1}\mid b$: mod $3$ the exponent must be even, and for $b=2j$ one has $v_3(4^j-1)=1+v_3(j)$ by binomial lifting. Thus a linear-length pure even bridge cannot renew a linear reserve. The remaining problem is whether a mixed stretch can maintain substantial reserves at useful cuts, or avoid them all while supporting a low-budget fresh arrival. This statement does not force the required precision on any fixed positive orbit.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

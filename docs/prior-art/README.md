@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [reserve comparison](mergers-and-sieves.md#unused-odd-inverses-and-actual-remainder-precision) separates actual remainder order from local backward valuation laws and inverse tree density.
+
 The [forward duration comparison](exceptional-paths.md#duration-bounds-for-forward-parity-runs) distinguishes open-path height bounds from cycles, first coefficient crossings, and inverse endpoint bounds.
 
 The [expanding motif comparison](mergers-and-sieves.md#expanding-motifs-and-shifted-fixed-points) distinguishes a finite-switch signed estimate from local door composition and exact repetition.
