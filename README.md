@@ -152,6 +152,8 @@ For a prescribed packet between two reflected odd runs, a long continuation forc
 
 Among packets with bounded internal odd and even counts, all sufficiently long reflected continuations from a common normalized state share one rational center and one normalized endpoint. [Center separation and quotient](research/descent-or-merger.md#long-continuations-share-one-rational-center-and-one-normalized-endpoint)
 
+Every positive gain on the projected odd clock is a rational-center cancellation, but a packet with only two reflected even letters can have arbitrarily large internal odd count and effective denominator exponent. [Exact gain and obstruction](research/descent-or-merger.md#positive-odd-clock-gains-and-an-obstruction-to-charging-packets-to-evens)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
