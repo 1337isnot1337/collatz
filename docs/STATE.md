@@ -202,7 +202,9 @@ At the forced negative-five break, the [first switched-step classification](../r
 
 A [third departure](../research/descent-or-merger.md#the-third-departure-gives-sharp-mergers-at-clocks-six-and-sixteen) does give smaller starts on two new suffixes: clock 6 with EEO needs exactly 7 incoming evens, and clock 16 with OEE needs exactly 12. Removing eleven-step signed loops reduces the alternate-tag classification to a finite search. Other physical terminal roots remain to be checked.
 
-For residual nonzero cycle tags with exponents 3–8, the [post-agreement cut predicate](../research/descent-or-merger.md#a-finite-cut-predicate-after-the-signed-cycle-loses-agreement) reduces the full remaining inverse cap to a finite normalized residue problem, uniformly in large (N). Removing repeatable signed loops bounds the entrance description; at most 80 odd inverses after the cut suffice. The predicate has not yet been evaluated.
+For residual nonzero cycle tags with exponents 3–8, the [post-agreement cut predicate](../research/descent-or-merger.md#a-finite-cut-predicate-after-the-signed-cycle-loses-agreement) reduces the full remaining inverse cap to a finite normalized residue problem, uniformly in large (N). Removing repeatable signed loops bounds the entrance description; at most 80 odd inverses after the cut suffice. The full predicate has not yet been evaluated.
+
+One [physical cut continuation at clock 3](../research/descent-or-merger.md#a-physical-continuation-pays-at-clock-three-on-a-finer-cofactor-class) pays for the EEO suffix on a finer cofactor residue with $N+20$ incoming evens, one below its cap.
 
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 

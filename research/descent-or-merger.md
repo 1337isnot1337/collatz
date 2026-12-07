@@ -1525,6 +1525,27 @@ on $v$, plus a constant of magnitude less than $2^{50}$. The numerator of that c
 The next step is to enumerate or analytically prune the finite cut predicate for the new third-departure tags. This reduction applies only to the stated nonzero tags and cap; it does not provide an all-orbit descent or merger.
 
 
+
+### A physical continuation pays at clock three on a finer cofactor class
+
+**Proved (Collatz dot 2).** Take the same phase-1 shell, $N\ge1700$, $t=3$, actual suffix $EEO$, and $v=8^N(z/3)\equiv14641265980\pmod{3^{25}}$. Then a smaller positive start reaches $T^6(x_2)>n$ with $N+20$ incoming even departures, one fewer than the cap $N+21$. The stated class implies $8v\equiv-1\bmod3^{17}$ and thus the original ternary condition. It is compatible with the binary shell and suffix by CRT.
+
+For clarity, the signed seed $-90=-9-3^4$ follows $OEEE$ to $-16$. On the $EEO$ suffix its reverse prefix is $FFF$, so the full clearance word is $\texttt{FFFFFFG}$ with root $3^4w-9$ and six evens. At that root use $(GGF)^{N+2}FFG$. The reflected signed root 9 returns to itself under $GGF$, and $9\xrightarrow{F}19\xrightarrow{F}39\xrightarrow{G}26$. The word spends $N+4$ evens and exactly $2N+5$ odds, so it is physical through the first trit cut and gives shifted label $512v-26$.
+
+In chronological order the tail is $\texttt{GGFGGGGFFFGGGFGGGGFGFGFFGFGGGGGGGGG}$ (10 evens and 25 odds). Evaluating $F(X)=2X-1$, $G(X)=2X/3$ in order at $v_0=14641265980$ gives zero remainder at each $G$ and final shifted value $303995441664<351390383516=24v_0-4$. This arithmetic can be reproduced directly, stopping if a $G$ receives a nonmultiple of 3:
+    
+    x = 512 * 14641265980 - 26
+    for letter in "GGFGGGGFFFGGGFGGGGFGFGFFGFGGGGGGGGG":
+        if letter == "G":
+            if x % 3: raise ArithmeticError(x)
+            x = 2*x//3
+        else:
+            x = 2*x-1
+    print(x)
+
+For $v=v_0+3^{25}k>0$, necessarily $k\ge0$, and every inverse along the tail stays legal: the initial difference is $512\cdot3^{25}k$, and there are only 25 divisions by 3. The final shifted label increases by $2^{44}k$, less than the increase $24\cdot3^{25}k$ of $S$ for $k>0$. It remains strictly between 1 and $S$, proving the physical merger for the entire finer class. This construction does not determine its minimum cost, or the full residue set that admits smaller visitors.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
