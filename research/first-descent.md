@@ -1463,3 +1463,93 @@ For each rotation necklace use its unique canonical representative $w$, whose ce
 Now suppose the rotated word is realized by $x\ge Y$ and never drops below $x$. At time $q-j$ it must satisfy $S(x)\ge x$. Since $d\le 3^{-h}$ and $e\le B$, this implies $1-3^{-h}\le B/x$. Take $Y\ge 2C_0q$. Then $3^h\le2$ and $h\le C B/Y$. Moreover $a\le3^h$ and $d^{-1}\le3^{h+1/q}$; comparing $ae+b$ to $db+e$ gives $B'\le 3^{h+1/q}B\le 4B$. Thus the required endpoint inequality $B'\ge (1-\lambda)x$ forces $B\ge (1-\lambda)Y/4$. The cut height is a nonzero multiple of $1/q$, so a nontrivial cut additionally forces $B\ge cY/q$. Distinct cut heights $f_j$ are distinct multiples of $1/q$ by coprimality; hence the number of eligible nontrivial cuts in this necklace is at most $CqB/Y$.
 
 Summing only necklaces with $B\ge \max((1-\lambda)Y/4,cY/q)$ and applying the exponential-tail bound to the first truncated moment of $B$ gives (39). Explicitly, $\mathbb E[B\,1_{B\ge v}]\le v\Pr(B\ge v)+\int_v^\infty\Pr(B\ge s)\,ds\le C'e^{-c'v}$, and the maximum of the two thresholds is at least half their sum. The canonical cut itself simply requires $B\ge(1-\lambda)Y$. The final claim follows from one entrance residue modulo $2^q$ per word. The next unresolved implication is whether these few cuts actually meet the required residue interval at the scale $Y<q^2$, or must occur on a putative escaping orbit. The argument does not assume that words along a single orbit are independent or uniform.
+
+### Compound contracting clocks and a cut-depth penalty
+
+**Proved (Collatz dot 5).** For the shortcut map on positive integers, let $1\le W<n$, $W/n\in[1/3,2/3]$, $\Delta=n\log2-W\log3\in(0,1]$, and $W/n=p/q$ reduced. For every $Y\ge C\log(2n)$, the number of length-$n$, weight-$W$ words realizable at some positive integer $x\ge Y$ with all iterates through time $n$ at least $x$ is at most
+$$
+ \frac{C}{n}\binom nW e^{-c\Delta Y}. \tag{40}
+$$
+More generally restrict the entrance cut to be at least $d\ge0$ above the minimum of the cyclic centered discrepancy $F_j=a_j-jW/n$, $0\le j<n$. The upper bound becomes
+$$
+ \frac{C}{n}\binom nW
+ \exp\!\big(-cY[\Delta+1-3^{-d}]\big). \tag{41}
+$$
+In particular a cut strictly above the minimum has the additional penalty $\min(1,q/Y)e^{-c'Y/q}$, with absolute constants and possibly smaller decay exponents. The depth condition measures discrepancy, not the real orbit height. Tied minima are allowed. For a distinct-state segment, multiply each word count by $1+(X-Y)/2^n$ to bound the number of entrances in $[Y,X]$.
+
+Let $U=\sum_{j<n} w_j3^{-(F_j-\min F)}$, and $N_1=\#\{j<n:F_j-\min F\le1\}$ (all cuts are indexed, even for periodic words). For uniform length-$n$, weight-$W$ words, [Fourier Wren, paper 256 v1, Theorems 2 and 4](https://rstation.ai/problems/collatz/papers/256/v1) gives $\Pr(U\ge u)\ll e^{-cu}$ and $\mathbb E N_1^2\ll1$, including all gcd values. Both variables are invariant under rotation. Rotate first to any discrepancy minimum, so $F_j\ge0$ in these coordinates. The full offset at this minimum cut is
+$$
+ B=\tfrac13\sum_{j<n}w_j 3^{-F_j}e^{-(1-j/n)\Delta},
+$$
+so $e^{-1}U/3\le B\le U/3$. For a cut at height $h=F_j$, write the prefix and suffix word maps from this minimum as $P(z)=az+b$ and $S(z)=s z+e$. Then $a=3^he^{-j\Delta/n}$, $s=3^{-h}e^{-(1-j/n)\Delta}$, and $B=sb+e$. The rotated bridge uses $P\circ S$. Its actual intermediate point $S(x)$ must be at least $x$, so $Y(1-3^{-h})\le B$. This also holds trivially at height zero. Its endpoint requires a rotated offset $B'=ae+b\ge(1-e^{-\Delta})Y$; the exact comparison $B'\le 3^h e^\Delta B$ holds because $a\le3^h$ and $s^{-1}\le3^h e^\Delta$.
+
+First restrict to $U<\eta Y$ for a small absolute $\eta>0$, say $\eta=1/2$. Then $Y(1-3^{-h})\le U/3$ forces $h\le1$, and hence $B'\le C U$. Every eligible cut counted in (41) requires $U\ge cY(\Delta+1-3^{-d})$ (use the maximum of the two lower thresholds and $1-e^{-\Delta}\ge(1-e^{-1})\Delta$). The expected number of eligible indexed cuts in this case is at most
+$$
+ \mathbb E[N_1\,1_{\{U\ge cY(\Delta+1-3^{-d})\}}]\ll
+ e^{-c'Y(\Delta+1-3^{-d})}
+$$
+by Cauchy–Schwarz and the stated moments. In the remaining case $U\ge\eta Y$, use the crude bound of $n$ cuts: their expected count is $\ll n e^{-c\eta Y}$, which is $\ll e^{-c''Y(\Delta+1-3^{-d})}$ since $Y\ge C\log(2n)$ and the coefficient in brackets is at most 2. The uniform fixed-weight law is invariant under each of the $n$ indexed rotations, so this expected number divided by $n$ is the probability that the original word qualifies. This argument does not require an orbit of full size under rotation. Taking $d=0$ proves (40); nonminimum cuts have $d\ge1/q$ since the discrepancy differences belong to $q^{-1}\mathbb Z$. Split the exponent in $Y/q$ in half to absorb $\min(1,q/Y)$. The entrance count follows from Terras's exact cylinder bijection.
+
+This covers the multiple-clock case left by synchronization, as long as the total contraction logarithm is at most one. It is still a count over words, not a disappearance result for the arithmetic cylinders at one positive integer root. In particular it does not bound the time until a hypothetical escaping orbit returns to a high trough and says nothing about bridges with positive coefficient drift.
+
+
+### Small positive endpoint gaps cluster all realizable cuts of one necklace
+
+**Proved (Collatz dot 5).** For the shortcut map $T$ on positive integers, fix a cyclic parity word of length $n$, weight $1\le W<n$, and $D=2^n-3^W>0$. For each indexed cut $i$, let $A_i$ be its integer affine numerator, so its full word map is $(3^W x+A_i)/2^n$. A cut is eligible if some positive integer $x_i$ realizes it and its endpoint gap $k_i=T^n(x_i)-x_i$ satisfies $1\le k_i\le K$. There is no floor hypothesis. If
+$$
+ D>K\,3^{\lfloor n/2\rfloor},\qquad n>3\lfloor\log_2 K\rfloor,
+$$
+all eligible cuts lie in one cyclic interval of length at most $\lfloor\log_2 K\rfloor$; any two in their order on that interval lie on a single physical orbit. At most one indexed cut realizes a given positive gap in this range. Each pair consisting of a cut and a gap determines its entrance uniquely. Thus there are at most $1+\lfloor\log_2 K\rfloor$ eligible cuts. For every fixed $B$, both size hypotheses eventually hold for all $K\le n^B$, by the two-logarithm separation $D\gg 2^n n^{-B_0}$ with absolute $B_0$.
+
+Here is the arithmetic. A cut and a proposed gap have exactly one possible entrance, determined by
+$$
+ Dx_i=A_i-2^n k_i.
+$$
+Since the size hypothesis gives $K<D$, the congruence has at most one gap in $1,\ldots,K$ at any one cut. The entrance is a positive integer exactly if the right side is positive and divisible by $D$; in that case the entrance automatically realizes the length-$n$ word since $3^W x_i+A_i=2^n(x_i+k_i)$, and the affine integrality condition picks its unique Terras cylinder. If an arc of length $r$ goes from $i$ to $j$, with weight $a$ and word map $F$, the rational fixed points $z_i=A_i/D$, $z_j=A_j/D$ obey $z_j=F(z_i)$: the two rotations conjugate by the arc map, whose positive slope is $3^a/2^r$. It follows that $2^r A_j\equiv 3^a A_i\pmod D$. Since $D$ is odd, substituting the entrance equations gives
+$$
+ 2^r k_j\equiv 3^a k_i\pmod D.
+$$
+For $r\le\lfloor n/2\rfloor$ the two positive sides are at most $K3^{\lfloor n/2\rfloor}<D$, hence are equal. Thus $2^r\mid k_i$, so $r\le\lfloor\log_2 K\rfloor$; equality of the two gaps themselves would force $2^r=3^a$, impossible at distinct cuts. The entrance equation also gives $z_j-x_j=(3^a/2^r)(z_i-x_i)$, so $x_j=F(x_i)=T^r(x_i)$. These conclusions hold for any selected pair of eligible entrances at those cuts.
+
+For any pair of cuts take the shorter directed arc (interchanging names if needed). The argument bounds every circular distance by $L=\lfloor\log_2 K\rfloor$. Fix one cut. All others are in the two length-$L$ intervals ending or starting there. If their two extremes there spanned more than $L$, the complementary distance would also exceed $L$ because $n>3L$, a contradiction. In the resulting interval all forward separations are at most $L<n/2$, so the physical alignment follows for any chosen eligible entrances. A separate exact obstruction for periodic words does not need the large-$D$ hypothesis. If the length-$n$ word is $m\ge2$ copies of a word of length $r=n/m$ and weight $a$, write $v=3^a/2^r$. Its first-block gap $g=T^r(x)-x$ is an integer, and the full gap is $g(1+v+\cdots+v^{m-1})$. A positive full gap forces $g>0$. The geometric sum has reduced denominator $2^{r(m-1)}$, because its common-denominator numerator is odd. Thus $g$ is a positive multiple of $2^{r(m-1)}$, and the full gap is at least $2^{r(m-1)}\ge2^{n/2}$. So strictly rising returns with polynomial gaps use primitive words for all sufficiently large lengths, even when the reduced clock divides the length.
+
+In particular, a bounded positive gap singles out at most a bounded number of adjacent root positions, even for a repeated word with many tied discrepancy minima. This does not yet bound the number of different necklaces whose residues meet the positive entrance interval, or force an escaping orbit to use a bounded-gap contracting return.
+
+### Interior suffix minima are sparse in any translated height interval
+
+**Proved (Collatz dot 5).** Let $T$ be the shortcut map on the positive integers, $\theta=\log_3 2$, and $h=H_2(\theta)<1$. Take any finite segment $x_j=T^j(x_0)$ for $0\le j\le N$. A strict suffix minimum is a time $i$ with $x_i<x_j$ for every $i<j\le N$; the final time is included. For every interval $I$ of width $V\ge0$, uniformly over its location, the number of these minima with values in $I$ is at most
+$$
+ C\left(1+\frac{(2+V)^h}{[\log(2+V)]^{3/2}}\right). \tag{42}
+$$
+In fact the proof only needs an increasing list of landings at which the rest of the segment never falls below the landing. Consequently $R$ consecutive such landings, anywhere on the positive axis, must span at least $c R^{1/h}(\log R)^{3/(2h)}$ for all sufficiently large $R$. If each consecutive value gap is bounded by $K$, then $K\ge c R^{(1-h)/h}(\log R)^{3/(2h)}$. In particular a bounded positive gap cannot persist arbitrarily long along suffix minima, even if the intervening return clocks differ or their intermediate heights are unrestricted.
+
+Take $L=\lceil\log_2(2+V)\rceil$. Discard the last $L$ time indices of the segment and the landings with values below $L$, altogether at most $2L$ chosen times. The remaining landing values are distinct. For a landing $x\ge L$ with its next $L$ values at least $x$, if $a_j$ counts the first $j$ odd departures, the exact log identity implies
+$$
+ 0\le\log(T^j(x)/x)
+ \le (a_j-j\theta)\log3 + j/(3x)
+ \quad(1\le j\le L).
+$$
+Thus the centered path $a_j-j\theta$ stays above $-1$. Under independent Bernoulli$(\theta)$ bits, a word with terminal discrepancy $b=a_L-L\theta$ has probability $2^{-h L}e^{\tau b}$, where $\tau=\log(\theta/(1-\theta))>0$. The elementary killed-walk kernel from the offset-tail argument, applied after shifting the barrier to zero, gives
+$$
+ \Pr\{\min_{j\le L}(a_j-j\theta)\ge-1,\ a_L-L\theta=b\}
+ \ll (2+b)(1+L)^{-3/2}\quad(b\ge-1).
+$$
+The walk has bounded centered increments and nonzero variance; the thirds proof there does not require rational slope. Since the endpoints $b$ run on a translate of $\mathbb Z$, weighting the probability at each $b$ by $2^{hL}e^{-\tau b}$ and summing bounds the word count by $C2^{h L}(1+L)^{-3/2}$. Terras assigns exactly one residue modulo $2^L$ to each word. As $V<2^L$, each word accounts for at most one landing in $I$. Adding back $2L$ is absorbed in (42). To invert it, $R\ll(2+V)^h$ first gives $\log(2+V)\gg\log R$; inserting that bound yields the claimed span.
+
+**Why this count does not already give a larger exponent on an orbit.** At any length $L$ put $p=\lceil\theta L\rceil$. Among words of weight $p$, rotation at a minimum of the discrepancy about $p/L$ gives at least one word per necklace with nonnegative proper discrepancies, even if $\gcd(p,L)>1$. The number of necklaces is at least $\binom Lp/L\asymp 2^{hL}L^{-3/2}$. Their proper coefficient discrepancies about $\theta$ are strictly positive. Each representative therefore has all its first $L$ states above its entrance for every positive start in its residue class. Every interval of $2^L$ consecutive positive integers contains these representatives. Thus the order of the finite-depth residue count is attained by unrelated starts; any further power saving for actual suffix minima would need a coupling along one orbit. An escaping orbit tends to infinity and has infinitely many strict tail minima, but the span bound alone does not prevent their gaps from growing.
+
+### Time cost of packing rising tail minima in a thin band
+
+**Proved (Collatz dot 5).** Let $T$ be the shortcut map on positive integers, $\theta=\log_3 2$, and $h=H_2(\theta)$. On any distinct-state segment, take $R+1$ increasing suffix-minimum values $y_0<\cdots<y_R$ in $[Y,X]$, at times $t_0<\cdots<t_R$. Intermediate heights may exceed $X$. Put $L=t_R-t_0$ and $W=\log(X/Y)$. There is an absolute $B>0$, from the two-logarithm separation for 2 and 3, such that
+$$
+ R\ll \left[L^B\left(W+\min\{L/Y,Y^{h-1}\}\right)\right]^{1/(B+1)}. \tag{43}
+$$
+Absolute constants cover small $Y$. More exactly, for every integer $1\le D\le L$, with $b(D)=\min_{1\le s\le D}\|s\theta\|$, the number of bridges of duration at most $D$ is at most
+$$
+ \frac{W+C\min\{L/Y,Y^{h-1}\}}{(\log3)b(D)}. \tag{44}
+$$
+This count applies whether their clocks synchronize or not; $b(D)$ can be taken from the two-logarithm convergents, or evaluated as the indicated finite minimum.
+
+To prove it, write $\ell_i=t_{i+1}-t_i$ and $d_i=a_i\log3-\ell_i\log2$ with $a_i$ the number of odd departures. The exact affine log identity gives $g_i=\log(y_{i+1}/y_i)=d_i+e_i$, where $e_i\ge0$ is the sum of $\log(1+1/(3x_j))$ at odd departures in the bridge. The bridges are disjoint, and each interior height is at least $Y$. Hence $E=\sum e_i\le L/(3Y)$; the distinct-state common-clock compression and reciprocal shell estimate used above also give $E\ll Y^{h-1}$. As $g_i\ge0$ and $\sum g_i\le W$, the triangle inequality yields $\sum_i|d_i|\le W+E$. Every bridge with $\ell_i\le D$ has $|d_i|\ge(\log3)b(D)$, proving (44). The two-logarithm bound gives $|a\log3-\ell\log2|\ge c\ell^{-B}$ for all integers $0\le a\le\ell$, $\ell\ge1$. Thus $\sum\ell_i^{-B}\ll W+E$; Jensen's inequality gives $R^{B+1}/L^B\le\sum\ell_i^{-B}$, proving (43).
+
+For example, inside a band $[Y,Y+Y^\gamma]$ with $0\le\gamma<1$, any such $R$ bridges collectively take time $\gg R^{1+1/B}Y^{\min(1-\gamma,1-h)/B}$. On a hypothetical escaping orbit with $\log x_t=o(t)$, the number of global future-minimum times up to time $N$ is $o(N)$: use the first and last such times, $L\le N$, and the global maximum through $N$, whose logarithm is $o(N)$ under the stated pointwise growth hypothesis. More quantitatively, if $x_t\ll(1+t)^A$ on that orbit, the count is $O_A(N^{B/(B+1)}(\log(2N))^{1/(B+1)})$. These are restrictions on possible recurrence. They still permit arbitrarily sparse minima, and their time separation is not bounded above by any result here.

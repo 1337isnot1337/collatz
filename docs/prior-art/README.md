@@ -362,3 +362,9 @@ The [short fourth-departure census comparison](mergers-and-sieves.md#comparing-e
 The [fifth-even last-step comparison](mergers-and-sieves.md#last-step-transport-of-the-fourth-departure-classification) separates ordinary shortcut predecessor transport from fixed-arrival counts and forced-map frontiers.
 
 The [fifth-departure signed-target comparison](mergers-and-sieves.md#nonzero-signed-first-hits-versus-absorption-at-the-fifth-departure) separates a bounded nonzero-target census from the absorbing zero case and prescribed negative-cycle mergers.
+
+The [compound-clock and positive-gap comparison](exceptional-paths.md#compound-rotations-and-small-positive-gaps) separates cyclic occupation estimates and cycle divisibility constraints from physical cut eligibility and clustering.
+
+The [translated minima comparison](exceptional-paths.md#translated-count-of-actual-suffix-minima) credits the existing floor-survival word count and isolates the new width-based conclusion for one segment.
+
+The [temporal separation comparison](exceptional-paths.md#the-time-cost-of-rising-minima-in-a-narrow-band) distinguishes cycle logarithmic-form bounds from a clock budget across actual returns.
