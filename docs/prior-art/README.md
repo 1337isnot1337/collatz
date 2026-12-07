@@ -252,6 +252,8 @@ The [endpoint covariance comparison](inverse-orbits-and-sufficient-sets.md#endpo
 
 The [three-level rotation support comparison](inverse-orbits-and-sufficient-sets.md#three-level-rotation-support-and-calendar-time-examples) separates an exact odd-step constraint from conditions that permit the slow synthetic opportunity clock.
 
+The [sampled jump-cycle comparison](inverse-orbits-and-sufficient-sets.md#two-level-sampled-equalities-and-rounded-jump-cycles) separates a finite rounded-rotation graph from Collatz cycles and orbit mergers.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
