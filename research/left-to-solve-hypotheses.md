@@ -745,6 +745,45 @@ V_n\ge\left(\frac{(\rho-1)n}{30\rho}\right)^{1/\delta}.
 $$
 The exponent is about $1.80$ in the full sector (the stronger two-block exponent applies only to its narrower alphabet). This is a pointwise condition on record heights but is compatible with the known exponential upper bound. To get an exclusion one needs to control which of the overlapping return choices can recur at the same integer, or provide a sharper upper bound on that integer path; sparsity alone does not settle the conjecture. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#odd-budget-cuts-with-unbounded-return-lengths)
 
+### Binary past cuts and record growth in the gap-seven sector
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut $T(n)=n/2$ on evens and $T(n)=(3n+1)/2$ on odds. As in the previous section, in the gap-seven sector with $|r|\le1$ the recurrent section $D=(1,4)$ has nodes $(3v-4,v)$ with $v$ a positive unit. A **past** of a right section node means preceding catalogue returns, read from their final node toward their source, with clock equal to the sum of their shortcut lengths. The first open implication is still whether an opposite-color fixed integer root can have an infinite succession of returns. The new bound concerns the long pasts that every late node of such a path would have.
+
+**Exact incoming binary conditions.** Each incoming letter is characterized on a positive unit endpoint $w$ by one binary class. For the short letter, $w\equiv2\bmod4$ and $v=(3w+2)/4$. This gives a positive unit; integrality of $w=(4v-2)/3$ gives $v\equiv2\bmod3$, and the unit condition on $w$ excludes $v\equiv5\bmod9$, leaving exactly the two allowed source residues.
+
+For a long letter of parameter $k$ and exit constant $c=131$ or $135$, the exact condition is
+$$
+27w+c\equiv2^{4+3k}\pmod{2^{5+3k}}.
+$$
+Necessity is the incoming valuation law. Conversely that condition makes $x_k=(27w+c)/16-10$ integral; it also makes $(8/9)^{-k}(x_k+10)$ an odd positive integer, since the numerator before division by $8^k$ has exact valuation $3k$. Thus $v=((9/8)^k(x_k+10)-7)/2$ is integral. From $16x_k+(160-c)=27w$ and $3\nmid w$, $x_k$ is in the corresponding exact exit residues modulo 81. It is positive (an odd admissible endpoint has $w\ge5$); using the residues, the preceding loops and source are positive and legal by the catalogue proof. These give the required return. In particular, for each complete prescribed incoming word of total clock $h$, the endpoint class is one residue modulo $2^h$: the map to its source is affine with coefficient $3^q/2^h$, so lifting the endpoint by $2^h$ changes the source by an odd number and pulls back the next binary condition uniquely. On positive unit endpoints these conditions suffice successively.
+
+**A finite binary cut.** Let $P_j$ count prescribed complete return words of clock $j$, and put $P_0=1$, $P_j=0$ for negative $j$. The short length is two and there are two long letters at lengths $5+3k$. Let $\sigma>1$ solve
+$$
+\sigma^{-2}+\frac{2\sigma^{-5}}{1-\sigma^{-3}}=1,
+\quad\text{or equivalently}\quad
+\sigma^{-2}+\sigma^{-3}+\sigma^{-5}=1.
+$$
+Splitting off a letter and applying this equation in the induction gives $P_j\le\sigma^j$.
+
+Fix $X\ge2$ and a clock threshold $B=\lceil\log_2 X\rceil$. For a past reaching clock $B$ at a complete return, stop just before its first overshoot. The prefix has clock $j<B$ and current node $W=(3^Qw+A)/2^j$ for an integer $A$. If its crossing letter is short, its complete prefix determines one class modulo $2^{j+2}\ge2^B$. If long, it has parameter at least $k_0=\max(0,\lceil(B-j-5)/3\rceil)$. For either exit constant just impose $27W+c\equiv0\bmod2^{4+3k_0}$. In terms of the original endpoint,
+$$
+27\cdot3^Q w+27A+c\,2^j\equiv0\pmod{2^{j+4+3k_0}}.
+$$
+This is one class per exit, of modulus at least $2^{B-1}$, independently of the overshoot. Each such class contains at most three positive integers up to $X$; the short class contains at most one. Summing over prefixes gives the upper bound
+$$
+7\sum_{j<B}P_j\ \le\ \frac{7\sigma}{\sigma-1}X^{\delta_2},
+\qquad \delta_2=\log_2\sigma,
+$$
+for the number of right nodes up to $X$ with a past of at least $B$ shortcut steps. This concerns only the past, not future survival.
+
+**This exponent reflects genuine finite pasts.** The exact generating function is
+$$
+\sum_{j\ge0}P_j z^j=\frac{1-z^3}{1-z^2-z^3-z^5}.
+$$
+Thus $P_j=P_{j-2}+P_{j-3}+P_{j-5}$ for $j\ge4$; the values at $4,\ldots,8$ are $1,2,1,4,3$. Since $\sigma^{-2}+\sigma^{-3}+\sigma^{-5}=1$, induction from these positive values also gives $P_j\ge c_0\sigma^j$ for a constant $c_0>0$ and all $j\ge4$. Different words of clock exactly $j$ give disjoint endpoint classes modulo $2^j$: a common class would contain a positive unit endpoint realizing two different pasts, contrary to incoming uniqueness and the common total clock. Each class has exactly two unit representatives in $[1,3\cdot2^j]$ and both realize that finite past. Thus a bound with a smaller power of $X$ cannot uniformly count finite pasts at clock $\log_2 X+O(1)$. To improve using this direction, one needs future conditions as well.
+
+**Consequence for actual opposite-color paths.** Suppose there is an infinite such path starting at $v_0$ and let $V_n=\max_{0\le i<n}v_i$. All $v_i$ are distinct by the preceding section. Each return advances at least two clock steps and sends $v$ to at most $(4/3)v$. For sufficiently large $n$, $\lceil\log_2 V_n\rceil\le n$, since $V_n\le v_0(4/3)^n$. At least $\lfloor n/2\rfloor$ of the first $n$ nodes have past clock at least $n$. Applying the binary cut to those nodes forces $V_n=\Omega(n^{1/\delta_2})$, with exponent about $1.94$, stronger than the previous $1.80$ from future odd-budget counting. This is a lower bound on record height, not an exclusion. In particular a sparse set of finite pasts may still meet the sparse set of infinite futures at an actual positive integer. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#binary-past-cuts-and-ternary-futures)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

@@ -210,6 +210,8 @@ In the full sector with relative rank at most one in absolute value and positive
 
 A finite cut in total odd budget bounds candidate roots in the full gap-seven sector by $O(X^{\log_3\rho})$ for $\rho^3=\rho^2+\rho+1$. Every terminal section node has at most one incoming return, even where a source has several outgoing returns. [Cut and incoming uniqueness](../research/left-to-solve-hypotheses.md#a-finite-odd-budget-cut-for-the-full-gap-seven-return-catalogue)
 
+The unique incoming section past has an exact binary clock cut. Its finite-past exponent is sharp at logarithmic clock, and yields record growth of order at least $n^{1.94}$ on hypothetical infinite opposite-color paths. Matching that past with an infinite future remains open. [Binary clock cut and record bound](../research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

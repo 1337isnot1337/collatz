@@ -228,6 +228,8 @@ All returns in the full gap-seven sector now have an exact catalogue. They inclu
 
 The full return graph has unique incoming edges and a finite power bound on roots surviving to the odd-budget cutoff. This does not exclude a fixed infinite path. [Odd-budget cut](research/left-to-solve-hypotheses.md#a-finite-odd-budget-cut-for-the-full-gap-seven-return-catalogue)
 
+Counting long binary pasts strengthens the full sector's record-height lower bound. The finite-past count itself has a matching lower bound, so a further gain needs future information. [Binary past cut](research/left-to-solve-hypotheses.md#binary-past-cuts-and-record-growth-in-the-gap-seven-sector)
+
 A mixed smaller source reaches the 927 restart on lifts missed by the balanced ladder. A separate twenty-even obstruction persists up to first descent on another progression. [Exact certificates](research/bounded-merger-obstruction.md#a-mixed-visitor-at-the-restart-and-a-twenty-doubling-obstruction-on-a-different-lift)
 
 An exact clock-ten selector covers eight ternary refinements in three retained binary parents, and excludes the other refinements at the stated ten-even budget. [Proof and replay](research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)

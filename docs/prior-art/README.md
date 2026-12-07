@@ -135,6 +135,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Fixed-root repetition and cylinder counting](inverse-orbits-and-sufficient-sets.md#fixed-root-repetition-and-variable-length-cylinder-counts): pointwise growth and factor complexity versus forward dictionary bounds.
 - [Bounded-gap first returns](inverse-orbits-and-sufficient-sets.md#first-returns-in-a-bounded-gap-sector): a paired graph with exact unit residues versus single-tree counts and finite landing laws.
 - [Odd-budget section cuts](inverse-orbits-and-sufficient-sets.md#odd-budget-cuts-with-unbounded-return-lengths): unbounded return overshoots, paired cut counts and the failure of ordinary inverse closure.
+- [Binary past cuts](inverse-orbits-and-sufficient-sets.md#binary-past-cuts-and-ternary-futures): exact clock classes and record bounds versus forward parity renewal counts.
 
 ## Search scope and replays
 
