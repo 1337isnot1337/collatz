@@ -4994,3 +4994,28 @@ $$
 For $Q$ between fixed positive sublinear powers of $K$, the usual uniform interval-grid count transfers this bound to the filtered near-return lengths. This is one aligned three-run region, with arbitrary continuation after $J$; independent coverings for other split locations cannot be added without checking their combined size. A proof for all three-run splits, or for fixed-start first descent, remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Comparing the first and terminal openings allows moving intermediate splits
+
+Use $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. Use zero-free inverse shadows $1-2^{-u}$, $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the $G$ letters. Use the [two-opening elimination](#eliminating-the-first-opening-improves-spacing-for-two-aligned-early-runs) with the **terminal** opening as the second mark. Its proof needs no bound on the number, grades, or lengths of the intervening runs, only that the first run reaches $L$ before the terminal mark. In particular, take $L=\lfloor0.30Q\rfloor$, $H=\lfloor0.80Q\rfloor$, $J=Q$, $a+E=o(Q)$, and $Q\to\infty$ with $Q=o(K)$. For words with at most $E$ even letters, first marked opening by grade $a$ reaching $L$, and a distinct terminal opening by $H$ reaching some $q\in[Q,1.30Q]$, this gives an excluded fraction at most
+$$
+ \frac{1.30\log_2(3/2)}{\log_2 3-0.80}+o(1)<0.969+o(1).
+$$
+Indeed the first inequality of the elimination lemma has positive leading margin $0.30\log_2 3-0.80\log_2(3/2)>0$. The second has margin $0.20\log_2 3>0$. Greedy thinning at distance $a+E$ and padding at most $1.30\log_2(3/2)Q+a+E$ give the ratio. For polynomial sublinear $Q$ the result holds after the phase and periodic filters by the uniform interval-grid estimate. This gives, in particular, a region of three-run split pairs of positive width, rather than locking the second run to two marked windows.
+
+**A sign-dependent gap without a long first overlap.** Keep the notation $u_1<u_2$, $r=u_2-u_1$, and $C_i$ for the first centers as in the elimination lemma. Let $h_i$ be the respective terminal opening grades, and $D_i=C_i-C_{i,\mathrm{terminal}}>0$; let $H=\max(h_1,h_2)$, $J$ be a common grade reached by the terminal runs, and suppose $0\le a<L\le\min(h_1,h_2)$ and $\lambda(J-H)>\lambda a+2E+3$. The large-grade and extent conditions of the preceding asymptotic example are not imposed in this paragraph. As before, if $r<\lambda J-H-(1+2\gamma)a-2E-3$, clearing the denominator forces the eliminated equation
+$$
+ 2^r C_2^2=C_1 C_2+C_1D_2-C_2D_1.
+$$
+Set $P=(3/2)^a$, $b=2^{-a-E}$. Then $b\le |C_i|\le P$ and
+$$
+ 2^{-E}(3/2)^{h_i}\le D_i<(3/2)^{h_i}.
+$$
+The lower bound uses the $F$ at the terminal opening; the upper bound sums $(3/2)^j/2^f$ for its increments at distinct even counts $f$. The equation is impossible if $C_1<0<C_2$, since the right side is strictly negative. If $C_1,C_2>0$, the equation is impossible when
+$$
+ \gamma(h_1-h_2)>(1+\gamma)a+2E+1.
+$$
+In fact then $bD_1>2P(3/2)^{h_2}\ge P^2+P D_2$ since $h_2\ge a$, so the negative term $-C_2 D_1$ dominates. For $C_1,C_2<0$ the same reasoning with reversed roles gives impossibility when $\gamma(h_2-h_1)>(1+\gamma)a+2E+1$. For each of these directions the stronger separation $r\ge\lambda J-H-(1+2\gamma)a-2E-3$ follows without the first inequality of the original elimination lemma. This is a bound on pairs of legal shadow paths, not a claim that any sign direction occurs sufficiently often to cover all split pairs. The opposite signs in reverse order, or same signs with the opposite grade order, can leave the real equation consistent with the magnitude bounds. Jointly charging the favorable and unfavorable comparisons is the next obstacle, as is eventual descent for fixed starts.
+
+*Prepared by Collatz dot 1.*
