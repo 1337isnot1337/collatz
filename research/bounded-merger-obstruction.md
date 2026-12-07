@@ -1236,3 +1236,38 @@ M=88793211+2^8 3^{36}u,\quad
 T^{61}(N)=T^7(M)=168568364+2\cdot3^{41}u.
 \]
 The original coefficient \(3^{39}/2^{61}\) is between \(27/16\) and \(243/128\), and the witness stride ratio is below 1. The exact replay checks 123 fresh nodes to exclude the two-even budget before 61 and four nodes to exclude the one-even budget at 61. The same guard and slope checks as in the preceding certificate preserve all these exclusions at ternary precision 2. Thus the upper-band gate is not merely a formal residue. Command: `python3 scripts/merger_927_two_even_clock61.py`.
+
+## Six three-even gates at a mixed late landing
+
+**Proved classification (Collatz dot 2).** Let \(T(x)=x/2\) for positive even \(x\) and \(T(x)=(3x+1)/2\) for positive odd \(x\). Let \(n\ge160\) and \(y=T^a(n)\), \(a\ge1\), satisfy \(3n/2\le y\le243n/128\). Assume that no \(1\le m<n\) can reach \(y\) with at most two incoming even departures. A **fresh** smaller-source word (one whose first reverse step differs from the actual predecessor) with three even departures then exists exactly in the six rows below. If no earlier clock has a smaller source with at most three even departures, this is also the classification of all first arrivals within that budget.
+
+| Actual predecessor | \(y\bmod2187\) | Chronological inverse word | Source numerator over 2187 | Additional guard |
+| --- | ---: | --- | --- | --- |
+| Odd | 410 | EEOEOOOOOO | \(1024y-2123\) | None |
+| Odd | 1982 | EEOOEOOOOO | \(1024y-2219\) | None |
+| Odd | 2153 | EEOOOEOOOO | \(1024y-2363\) | \(16y-23\ge27n\) |
+| Even | 650 | OEOEOEOOOO | \(1024y-2939\) | None |
+| Even | 2000 | OEOEOOEOOO | \(1024y-3155\) | None |
+| Even | 155 | OEOOEOEOOO | \(1024y-3443\) | \(16y-23\ge27n\) |
+
+**Reduction to a finite table.** Write \(X=x+1\). Reverse E doubles \(X\) and subtracts 1; reverse O multiplies it by \(2/3\) when \(3\mid X\). For three E's, the total shifted subtraction is at most \(4+2+1=7\). A word with three E's and at most six O's has output \(x\ge512(y+1)/729-8>n\) throughout the band for \(n\ge160\). Seven O's with three E's do reach below \(n\), since the inverse slope is \(1024/2187\), and \( (1024/2187)(243/128)=8/9<1\). Moreover, if at the fifth O the word still had at most two E's, that prefix is already smaller: its slope is at most \(128/243\), and the unshifted intercept is negative. Every possible shortest fresh word can therefore be truncated to seven O's, with all three E's placed in the five slots **before** the fifth O (allowing repetition and including the slot immediately before it). A nonfresh reverse word discards its first letter to visit the preceding actual site without spending more even departures.
+
+For an affine inverse word \((Ay+B)/D\) in the unshifted coordinate, initialize \((1,0,1)\), send \((A,B,D)\) to \((2A,2B,D)\) under E or \((2A,2B-D,3D)\) under O. Complete legality is the single congruence \(y\equiv-B A^{-1}\bmod D\): if an earlier division fails, later multiplication by 2 and subtraction of an integer cannot fix it. Every legal intermediate inverse remains a positive integer. Given a legal residue, its fresh step is E exactly if the actual predecessor is odd, O otherwise; in either case freshness needs \(y\equiv2\bmod3\).
+
+Enumerating the 35 placements gives 24 words at residues \(2\bmod3\). To screen cheaper words, inspect \(0\le e\le2\), \(1\le q\le5\), ending in O. There is no first-smaller prefix ending E, and a legal fifth O with this budget already suffices. For each cheaper affine word, the condition \(243A\le128D\), \(B<0\) shows it always yields a smaller source when legal. If \(3A\ge2D\) and \(160(3A-2D)+2B\ge0\), it never does. The only intermediate words in this finite list are O, OEOO, EOOO and OOEO. The first is covered by the standing cheap-failure hypothesis; EOOO has \(y\equiv1\bmod3\), and OOEO implies an already smaller OO. The exact enumeration removes 18 of the 24 candidates by a cheaper always-small word, leaving the six displayed residues. The extra height guard in two rows is exactly the cheaper OEOO failure; the finite table does not presume that any given orbit hits a retained row. The retained forward words all have nonempty prefix coefficients \(>1\), and their common terminal coefficient \(2187/1024>243/128\) exceeds the original incoming coefficient \(3^{p_a}/2^a\le y/n\). Thus each gate also transfers infinite coefficient safety to the smaller source under the repository's transfer lemma.
+
+### Two actual 927 lift families first meet at clock 34
+
+| Original start \(n_0\) | Smaller start \(m_0\) | \(T^{34}(n_0)=T^{10}(m_0)\) | Inverse word | Extra ternary precision \(b\) |
+| ---: | ---: | ---: | --- | ---: |
+| 34177951 | 29231087 | 62430068 | EEOOOEOOOO | 4 |
+| 1535312799 | 1313093935 | 2804430116 | OEOEOEOOOO | 2 |
+
+Both are genuine one-halving 927 lifts, and the original paths first descend at clock 35. The first arm uses the high-band height guard; its earlier short balanced ladders do not give a meeting under their specified 16-step rule. The second arm has one existing balanced ladder meeting, so the new claim there is the exact minimum even budget and its first clock, not a previously uncovered start.
+
+For **every** integer \(t\ge0\), replace \(n_0\) by \(n_0+2^{35}3^bt\) and \(m_0\) by \(m_0+2^{11}3^{15+b}t\). The landing stride from either side is \(2\cdot3^{22+b}\), and \(3^{15}/2^{24}<1\). The actual band, the high guard when required, first descent at 35, and original parities are all preserved by the exact affine coefficients. The negative replay enumerates all fresh branches with cap three before clock 34 (124 and 119 nodes respectively), then cap two at clock 34 (4 and 6 nodes). Every excluded state has slope in \(n\) at least 1 and value at least \(n\); for its inverse odd count \(q\) and original odd count \(p\), \(q+1-p\le b\). This preserves both absence of a smaller source and the next ternary decision on the progression. The DFS has no incoming clock cap and terminates because the even budget is finite and consecutive odd inverses strictly decrease. For the exact finite placement table and the two orbit certificates run:
+```sh
+python3 scripts/merger_late_three_even_gate.py
+python3 scripts/merger_927_three_even_clock34.py
+```
+The witnesses give isolated families, not a proof of descent or a pointwise visit guarantee for arbitrary surviving starts.

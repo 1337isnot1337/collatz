@@ -255,3 +255,5 @@ A [two-sided bridge search](research/bounded-merger-obstruction.md#a-two-sided-s
 The [one-even landing gate](research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing) gives a new exact source at clock 31 on a protected 927 family. A [two-string bridge](research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary) gives an exact witness in a case the full one-string language misses.
 
 A [two-even landing gate](research/bounded-merger-obstruction.md#a-sharp-two-even-gate-at-a-mixed-late-landing) characterizes the first shallow visitor in a mixed late height band. On a full 927 lift, 44 of 81 ternary classes first meet with that budget at clock 50; none of those admits one even before descent.
+
+The [three-even landing classification](research/bounded-merger-obstruction.md#six-three-even-gates-at-a-mixed-late-landing) leaves six exact residue gates after cheaper visitors are excluded. Two 927 lift families first meet within that budget at clock 34.

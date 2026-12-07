@@ -8,6 +8,8 @@ The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.
 
+The [three-even landing comparison](mergers-and-sieves.md#three-even-mixed-late-landing-classification) distinguishes an actual-height gate from a pure-rise fall-length result.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.
