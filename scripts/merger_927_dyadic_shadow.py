@@ -43,7 +43,11 @@ def main():
                       "bridges_reached_by_any_source_at_most_928":
                           [x for x in bridge_candidates
                            if x in others or x in reference],
-                      "least_three_even_bridge": 3**3*7533-(2**3-1)-1}, indent=2))
+                      "least_three_even_bridge": 3**3*7533-(2**3-1)-1,
+                      "one_halving_restart_bridges": [22598, 67795],
+                      "restart_bridges_reached_by_any_source_at_most_928":
+                          [x for x in (22598, 67795) if x in others or x in reference],
+                      "least_two_even_restart_bridge": 3**3*7533-(2**2-1)-1}, indent=2))
 
 
 if __name__ == "__main__":

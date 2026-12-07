@@ -86,6 +86,8 @@ On two deeper shrinking-run lifts, the first smaller merger with the stated odd-
 
 On two neighboring lifts a one-step odd predecessor arrives before descent, including an odd target six steps before descent. [Neighboring exits](research/bounded-merger-obstruction.md#neighboring-lifts-acquire-a-visitor-before-strict-descent)
 
+On the long-tail 927 family, two or more halvings always give a smaller-start merger; the one-halving case has a separate exact obstruction and later witnesses on some lifts. [Proof and scope](research/bounded-merger-obstruction.md#smaller-sources-after-the-first-falling-run-of-the-927-corridor)
+
 ## Repository layout
 
 | Path | Contents |

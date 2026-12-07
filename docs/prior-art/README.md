@@ -16,6 +16,8 @@ The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-withou
 
 The [dyadic-shadow comparison](mergers-and-sieves.md#protected-odd-tails-through-a-dyadic-shadow) distinguishes the unbounded odd-tail obstruction from the finite shrinking-block screen.
 
+The [927 restart comparison](mergers-and-sieves.md#restart-after-the-927-tail) credits Hercher's local merger and the earlier restart pair, and records the limits of the new census.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

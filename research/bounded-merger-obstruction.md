@@ -301,3 +301,51 @@ python3 scripts/shrinking_sibling_exit.py | cmp - results/shrinking-sibling-exit
 ~~~
 
 [Generator](../scripts/shrinking_sibling_exit.py) · [Exact output](../results/shrinking-sibling-exit.json). These lifts resolve by descent and therefore are not counterexamples. The next question is whether an odd target in the visitor interval $[n,3n/2)$ can be forced on a larger collection of residual lifts, rather than exhibited in one already descending class.
+
+## Smaller sources after the first falling run of the 927 corridor
+
+**Collatz dot 2, 2026-12-07.** Use the same positive shortcut map. Let $n=927+4096t$, $t\ge0$, let $x_0=T^{12}(n)$, and take the exact odd-tail length $H=v_2(x_0+1)\ge6$. Write $c=T^{12+H}(n)$ and $b=v_2(c)$. Then
+$$
+ c+1=(3/2)^H(x_0+1),\qquad
+ x_0+1=(6561n+12801)/4096<2n .
+$$
+The half-start $m=(x_0-1)/2$ is positive and smaller than the **original** $n$, not only smaller than the local start $x_0$. After $H-1$ odd departures from $m$ the state is $(c-2)/3$, which is even.
+
+**Two halvings always give a merger.** If $b\ge2$, the next halving from $(c-2)/3$ gives the odd value $(c-2)/6$, whose odd shortcut goes to $c/4$. Thus
+$$
+ T^{H+1}(m)=c/4=T^{12+H+2}(n).
+$$
+There is no ternary-budget restriction in this positive statement. The original path has not yet descended: its last value here is $c/4>n$ for $H\ge6$. This is [Hercher's Lemma 9](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.pdf#page=5) applied to the later block; the ratio $x_0+1<2n$ transports it back to the original threshold. It explains the earlier clock-18 witness from 743 to 1883 on representative 927 (whose exact tail has length four). It covers **every** branch with two or more halvings, including branches with too few halvings for direct descent. At fixed exact $H$ and ternary precision $K$, this is half the lifts: among odd $(x_0+1)/2^H$ exactly one of its two residues modulo four makes $c\equiv0\pmod4$.
+
+### Exactly one halving: obstruction through the next odd step
+
+Assume now $b=1$ and add the earlier congruence $n\equiv927\pmod{3^K}$, $K\ge6$. At the site $c/2$, no smaller visitor with at most $K$ extra odd departures can appear. That site stays above $n$ and is $1\bmod3$, so any nonempty incoming path must end with the halving from $c$. The resulting shorter incoming path to the crest has the same odd budget and is excluded by the [dyadic-shadow theorem](#a-dyadic-shadow-protects-this-corridor-at-every-prescribed-surplus).
+
+The same restriction holds at the **next** site $y=(3c+2)/4$, at original clock $12+H+2$. Here $s=H+9$. Both $c/2$ and $y$ are above $n$, and $y\equiv2\pmod3$. An inverse word starting odd recovers $c/2\equiv1\pmod3$ and must then take an even inverse if it continues. This returns to the crest, reducing both odd counts by one, so this alternative is excluded. An inverse word starting even must also take an even inverse if it continues, because $2y\equiv1\pmod3$; stopping after the first inverse cannot be smaller. The first two even inverses therefore put this branch at **shifted** state $4y+1=3(c+1)$.
+
+To exclude the latter branch, let $r=927$ and use the same dyadic shadow as before, now with the extended original prefix. If the incoming word has $q\le s+K$ odds, every odd reverse division is legal on the shadow in $\mathbb Z[1/2]$ by the same difference formula $2^{j-a}3^{s-q_j}(n-r)$. Also $q>H$: in shifted coordinates $y+1=(3/4)(c+2)>(3/4)(3/2)^H(x_0+1)$, and $(3/4)(x_0+1)>n+1$. Odd inverses multiply by $2/3$ and even inverses increase shifted values above one, so at most $H$ odds could not reach below $n$.
+
+Immediately after the first two even inverses the shifted shadow equals $3\cdot93\cdot3^H/2^{H-4}$. The next $H-4$ reversed steps make it a positive integer, by the denominator argument already used for the crest. There are enough steps because $q>H$ and the first two inverses were even. If those $H-4$ steps use $f$ evens, their integer bridge, in unshifted coordinates, is
+$$
+ 3^{f+1}7533-z-1,\qquad 0\le z\le 2^f-1.
+$$
+The homogeneous part during this segment is divisible by $3^5$ in $\mathbb Z[1/2]$, so the signed offset follows the same integral rules. For $f=0,1$ the only bridges are $22598,67795$; for $f\ge2$ they are at least $203387$. The [extended small-source census](../results/merger-927-dyadic-shadow.json) shows neither of the two small bridges is visited from any positive start at most 928, and all such orbits stay below $203387$.
+
+Write $F$ for the full forward-formula-then-reverse affine map, so $F(n)=m'$ for the putative smaller visitor, and let $A$ be its slope. We have shown that $F(r)$ is a positive integer whose orbit must visit the bridge. If $A\le1$, then $F(r)<929$ as in the crest proof: the unshifted ratio for the new formal target is $(C(r)+2/3)/\alpha_C$, where $C$ and $\alpha_C$ are the crest formula and its slope, so it is less than $(C(r)+1)/\alpha_C<929$. This contradicts the bridge census. If $A>1$, then $q-s\ge-8$ by $q>H$. Its distance from one is at least $1/\max(3^K,4096)$, since $3^8<2^{13}$ bounds any denominator arising from too few incoming clock steps. The tail condition implies $16\mid t$; together with $3^K\mid t$ and $t>0$ this gives $n-r\ge16\cdot4096\cdot3^K$. Therefore $F(r)+A(n-r)>n$, another contradiction. This extends the obstruction by two original clocks only on the one-halving branch. It does not rule out mergers with more than $K$ extra odds, or visits to later sites.
+
+### Later balanced mergers on part of the one-halving branch
+
+On the same one-halving branch let $v=(c-2)/12$, a positive integer. From $m=(x_0-1)/2<n$, the even state $(c-2)/3$ now halves twice, so $T^{H+1}(m)=v$. The original orbit instead has $c/2=6v+1$ and then $y=9v+2$. Thus one way to settle the branch is to make $v$ and $9v+2$ meet later. [Paper 204, section 5](https://rstation.ai/problems/collatz/papers/204/v1) uses this same pair as a restart in a different construction. The unproved implication here is that **every** $v$ produced by the protected one-halving lifts has a common future with $9v+2$, or that the original $n$ has some other strict descent or smaller visitor.
+
+For instance, for $v=46+64u$ the six-clock words `EOOOEE` from $v$ and `EEEEEO` from $9v+2$ both reach $20+27u$. In general, at shared clock $d$ require both a common endpoint and two more odd departures on the $v$ side. A lift by $2^d$ preserves both input words; equality of the slopes then makes the identity hold for the entire binary class. The [exact census](../scripts/merger_927_restart_pairs.py) checks these simultaneous balanced identities for every residue of $v$ modulo $2^{16}$, stopping at the first such clock or at 16. It certifies **6,882 of 65,536** classes. It does not classify unequal-clock or unbalanced visits of individual starts.
+
+For fixed $K,H$ with exactly one halving, $v\bmod2^{16}$ is uniform across the lifts: the binary condition fixes $t\bmod2^{H+2}$, and the ternary condition gives it stride $2^{H+2}3^K$. Consequently $v$ has the odd stride $3^{H+K+7}$. On every certified subclass the incoming source is $m<n$, the merger occurs at original clock $12+H+2+d$, and the incoming odd count is **eight fewer** than the original count. For $H\ge28$ these mergers occur before descent, since $y/n>3^{H+9}/2^{H+14}>2^{16}$ and each shortcut reduces a value by at most a factor two. Combining this finite screen with the two-halving identity gives verified smaller-start witnesses on a relative proportion
+$$
+ \frac12+\frac12\,\frac{6882}{65536}>0.5525
+$$
+of the protected exact-$H$ lifts, uniformly for fixed $K\ge6$ and $H\ge28$. This is a proportion of those progressions only. The other one-halving lifts remain open to this method.
+
+```sh
+python3 scripts/merger_927_dyadic_shadow.py | cmp - results/merger-927-dyadic-shadow.json
+python3 scripts/merger_927_restart_pairs.py --depth 16 | cmp - results/merger-927-restart-pairs.json
+```
