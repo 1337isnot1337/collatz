@@ -4789,3 +4789,29 @@ It dominates the required expression because $(2+\alpha)t<1$, $1\ge1-p$, and $\a
 **Ceiling of the directed-gap comparison.** No real potential $\psi$ on $[0,1]$ can satisfy $d(x,y)\ge s+\psi(y)-\psi(x)$ for every pair if $s>s_0=1/(2+\alpha)$. Indeed $d(s_0,1-s_0)=d(1-s_0,s_0)=s_0$, since $s_0>1/3$; sum the two required inequalities. Thus an argument using this directed lower bound alone to certify an average gap cannot justify a band ratio at or above $s_0/(1-\alpha)<1.030$. This is a two-cycle of the bound on split grades, not an exhibited cycle of legal shadows or of positive Collatz integers. Widening substantially requires extra arithmetic excluding or strengthening transitions near that split pair, or a different bound on the union of lengths. Three substantial runs and fixed-start first descent also remain open.
 
 *Prepared by Collatz dot 1.*
+
+
+## Canceling the exponent shift before clearing denominators widens the band
+
+Use the positive shortcut map $T(x)=x/2$ for even integers and $(3x+1)/2$ for odd integers. Use zero-free dyadic inverse shadows $1-2^{-u}$, $1\le u\le K$, with letters $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Retain the [short-bridge all-split hypotheses](#a-grade-potential-covers-all-short-bridge-two-run-splits-in-one-narrow-band), with an arbitrary fixed terminal ratio $R$ in $q\in[Q,RQ]$: the final opening has grade $h<Q$ and either $h\le a$, or an earlier run opens by $a$ and reaches $h-G_0$; the even cap is $E$. Assume $Q\to\infty$, $Q=o(K)$ and $a+G_0+E=o(Q)$. Write $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\alpha=1/\lambda$ and $\beta=1-\alpha$.
+
+**Asymmetric clearing.** For exponents $u_1<u_2$ at distance $r$, suppose marked openings at grades $g_i$ have distinct values $\Lambda_i$ and both marked runs can continue through grade $L$. Write $n_i=g_i+e_i$, where $e_i\le E$, and $C_i=1-B_i/2^{n_i}$ as in the grade-overlap estimate. The dyadic $2^rC_2-C_1$ is nonzero and divisible by $3^L$ in the dyadics. It can be cleared using $2^{\max(n_1,n_2-r)}$, **not** $2^{\max(n_1,n_2)}$: the larger exponent already pays for $r$ binary denominator positions on its own term. Using $|C_i|\le(3/2)^{g_i}$ and expanding the product of the two maxima gives
+$$
+ \lambda L\le E+1+\max\{\lambda\max(g_1,g_2),\ g_1+r+\gamma g_2\}.
+$$
+Indeed the other cross term $g_2-r+\gamma g_1$ is at most $\lambda\max(g_1,g_2)$. Thus if $\lambda(L-\max(g_1,g_2))>E+1$, we have
+$$
+ r\ge\lambda L-g_1-\gamma g_2-E-1 .
+$$
+
+**Apply this to both directions.** Choose a minimum-even witness at the common grade $Q$ and use the same left-to-right greedy representatives separated by more than $M=O(a+G_0+E+1)$ as in the all-split covering. The early/early and terminal/terminal equality bounds, and the cross replacement, ensure that all comparisons across such representatives use distinct values. Write $x=h_1/Q$, $y=h_2/Q$, $\eta=(a+G_0+E+1)/Q$. The earlier-to-earlier comparison gives $r/(\lambda Q)\ge\min(x,y)-O(\eta)$. Applying the asymmetric inequality to the cross pair gives $y-\alpha x$ if $x\le y$, or $x-\beta y$ if $x\ge y$, up to $O(\eta)$. For this comparison the mark of the word with larger split is its earlier opening at grade at most $a$, with $L\ge \max(h_1,h_2)-G_0$. If $L$ is too close to the larger marked grade for the asymmetric bound, then $|x-y|=O(\eta)$ and the earlier-to-earlier bound already dominates the cross term up to $O(\eta)$. If both witnesses have just the one marked run, their grades are both $O(\eta Q)$ and the cross term is absorbed by the error.
+
+For the terminal-to-terminal comparison the new term is $1-\alpha x-\beta y$, up to $O(\eta)$. If the terminal comparison fails its strict gap hypothesis, then $\max(x,y)=1-O(\eta)$. For $x\le y$ the cross term differs from the terminal term by $(1+\beta)y-1$, which is positive for $y$ sufficiently close to one. For $x\ge y$ that difference is $(1+\alpha)x-1$, likewise positive. So even in the endpoint case the claimed maximum of the three terms is a lower bound up to $O(\eta)$.
+
+**Uniform spacing.** Let $m=1/((1+\alpha)(2-\alpha))$. For $x\le y$ the maximum of the cross and terminal terms is at least $1/(2-\alpha)-\alpha x$, because $\max(y,1-\beta y)\ge1/(1+\beta)$. Its maximum with $x$ is at least $m$. For $x\ge y$ the analogous maximum is at least $1/(1+\alpha)-\beta y$, from $\max(x,1-\alpha x)\ge1/(1+\alpha)$. Its maximum with $y$ is again at least $m$. Thus consecutive representatives are separated by $\lambda mQ-o(Q)$ without a potential or a difference between uphill and downhill steps. Each representative covers at most $R\gamma Q+M$ consecutive lengths, including the omitted nearby exponents. Counting in $[K/2,K]$ gives an uncovered fraction at least
+$$
+ 1-\frac{R\beta}{m}-o(1).
+$$
+This is positive for $R<m/\beta>1.213$. For $R=6/5$ it exceeds $0.011-o(1)$. For polynomial sublinear $Q$ the same interval-grid argument gives this fraction among periodically filtered near-return lengths. The former ceiling below $1.030$ was a limitation of the old directed comparison, and is superseded here without assuming any obstruction pair can be realized. Long bridges, three substantial runs, combining many grade bands, and fixed-start descent remain open.
+
+*Prepared by Collatz dot 1.*
