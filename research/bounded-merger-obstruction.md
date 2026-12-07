@@ -1068,3 +1068,39 @@ python3 scripts/merger_927_contracting_bridge.py | cmp - results/merger-927-cont
 ```
 
 The replay uses exactly the reference above, its known first-descent window, and the integer height cap, not a finite bound on any word-length parameter.
+
+### A two-sided search for actual bridge visitors
+
+Keep the positive shortcut map $T(x)=x/2$ on even values and $(3x+1)/2$ on odd ones. Let $y\ge n>2$ be a target on the actual original orbit, before it drops below $n$. We seek $m<n$ with an inverse word from $y$ in $O^*(E^+O)^*O^*$, where $E$ doubles and $O$ is the legal odd inverse. A positive answer supplies a smaller-start merger for strong induction. This checkpoint accelerates the complete bridge search and also shows that the language **fails on an actual reference which has a genuine smaller visitor**.
+
+**Unit-pruned bridge weights.** An interior bridge block $E^eO$ sends $x$ to $(2^{e+1}x-1)/3$, so $x'-1\ge(2^{e+1}/3)(x-1)$ for $e\ge1$. For a unit $x\bmod3$, legality permits one parity of $e$; among every three consecutive such choices exactly one gives a child divisible by 3. This follows from the cycle of $2^e x\bmod9$ through 2, 5, 8, where 5 gives the sterile child. That child cannot shrink by a terminal odd inverse and cannot admit another bridge. Because every bridge starts above the source threshold and increases, dropping it loses no witness. At $\sigma=19/20$, use a child weight factor $(3/2^{e+1})^\sigma$ in the variable $x-1$. The worst available parity begins at $e=1$, and the largest surviving mass omits every third choice starting with $e=5$. Hence the total factor at every node is bounded by
+$$
+\frac{(3/4)^\sigma+(3/16)^\sigma}{1-4^{-3\sigma}}<\frac{195}{196}.
+$$
+For example the three estimates $(3/4)^\sigma<77/100$, $(3/16)^\sigma<41/200$, $4^{-3\sigma}<1/50$ follow by raising to the twentieth power and comparing integers. For a bridge rooted at $z$ with upper height $H$, summing over all levels bounds its surviving node count by $196((H-2)/(z-1))^\sigma$. This improves on summing the unpruned mass separately at each depth and works without any limit on the number of possible doubling counts.
+
+**Split at the terminal odd count.** Pick an integer $Q\ge1$. Enumerate all initial odd inverses from the actual target, stopping either at a smaller source or at the first nondivisible numerator. Their remaining positive values at least $n$ give the permitted bridge roots. If the final odd string has length $q<Q$, its starting shifted height is at most $\lfloor n(3/2)^{Q-1}\rfloor$. Use the inverse bridge search with precisely this reduced height cap. The admissible initial roots are in a shifted geometric progression, so their summed weight bound is $O((3/2)^{\sigma Q})$ per original target.
+
+If $q\ge Q$, run the terminal string in the other direction. All possible sources and their bridge entry points are exactly
+$$
+ m=2^q u-1<n,\qquad z=3^q u-1,\qquad
+ Q\le q\le\lfloor\log_2n\rfloor,\quad 1\le u\le\lfloor n/2^q\rfloor,
+$$
+omitting $m=0$. These are the exact first $q$ odd shortcut steps of $m$; no assumption about a later parity is necessary. From $z$, a nonempty forward bridge starts odd and can only follow actual Syracuse returns whose valuation is at least two. Follow the unique actual trajectory and halt at the first valuation-one return or below $n$. In the last block, allow a hit after any positive number of its halvings, not just at the next odd return. This checks exactly the forward reversals of the $E^+O$ blocks. At a completed return the shifted height $x-1$ contracts by at least a factor $3/4$, so each candidate uses $O(\log n)$ odd returns (and at most a further logarithmic overhead for halving visits). There are at most $2n/2^Q$ pairs $(q,u)$. The forward part can be shared across every target on a known pre-descent prefix by labeling the union of permitted bridge roots.
+
+Balancing the two terms at $Q=\lceil\log n/(\log2+\sigma\log(3/2))\rceil$ gives a state-count exponent
+$$
+ \frac{\sigma\log(3/2)}{\log2+\sigma\log(3/2)}<0.358
+$$
+in $n$, up to polylogarithmic work and the initial word trace (plus a factor for the number of original targets in the short part). The replay takes the simpler exact integer cut $Q=\lceil\log_3 n\rceil$, which still gives exponent $1-\log_3 2<0.370$ up to those factors. This is a complete two-sided finite search, not an extra cap on incoming step counts: the short and long cases partition all words in the language.
+
+**Actual outcomes.** On $1289946015$ the first pre-descent bridge visitor remains the clock-48 one-even source. On the harder references $180500631575004063$ and $10573308525478815$ the bridge language gives **no** smaller visitor to any site before first descent (at clocks 111 and 165, respectively). In particular the first of these is a counterexample to completeness of the language: the [clock-ten mixed source](#pulling-the-mixed-word-back-along-a-shared-suffix) really exists, so permitting arbitrary bridge length and every doubling count is not enough when only one final odd string is allowed. These exclusions are about the actual two starts, not automatically their lifts. The direct unit-pruned inverse replay independently agrees with the split search.
+
+```sh
+for i in 0 1 2; do
+  python3 scripts/merger_927_bridge_split.py "$i" | cmp - "results/merger-927-bridge-split-$i.json" || exit 1
+  python3 scripts/merger_927_bridge_reference.py "$i" | cmp - "results/merger-927-bridge-reference-$i.json" || exit 1
+done
+```
+
+The inputs are these three specified references and their exact first-descent windows. Neither method uses an arrival-clock cutoff or selects additional ternary digits. The next constructive extension is to permit a second separated shrinking odd string after the bridge, or to identify a genuinely different inverse path on the actual later sites.

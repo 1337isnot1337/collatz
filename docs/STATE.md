@@ -94,6 +94,8 @@ Removing any set of disjoint contractive parity blocks still leaves a growing re
 
 An unbounded bridge language admits a finite pointwise search under a fixed source threshold. It reconstructs the clock-48 visitor without supplied step or run caps. [Bridge algorithm and its scope](../research/bounded-merger-obstruction.md#a-complete-search-for-an-unbounded-bridge-language)
 
+A two-sided search for the unbounded bridge language splits by final odd-run length and shares forward candidates across actual sites. The mixed 927 reference has a true visitor but no bridge-language visitor before descent. [Exact split and counterexample](../research/bounded-merger-obstruction.md#a-two-sided-search-for-actual-bridge-visitors)
+
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
 
 On the explicit 27 lifts with a real visitor at clock one and first descent at 59, the minimum number of incoming odd runs before descent tends to infinity. A fixed-root $S$-unit argument gives this for each fixed cap, with ineffective onset. The same phenomenon holds on a second explicit family with first descent at the optimal odd-start clock two. On that last family the least start admitting one run is doubly exponential in the protected ternary depth. The concrete 927 mixed witness requires exactly seven odd runs. [Full-window run obstruction](../research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor)
