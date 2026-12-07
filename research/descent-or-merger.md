@@ -5575,3 +5575,27 @@ $$
 For $c=0.55$ and $R=1.10$ this leaves more than $0.097-o(1)$ uncovered, with no earlier-run or early-mark assumption. The uniform rotation-grid count transfers the same fraction when $Q$ is between fixed positive sublinear powers of $K$. It improves the previous arbitrary-history bound at this cutoff by removing the group-span cost. It does not restore the withdrawn covers for later openings: for $\lambda(1-c)\le\gamma R$, the spacing of **distinct** marks, rather than the diameter of a common mark, is the obstruction. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## A long odd run can move anywhere before the target
+
+Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. For integer exponents $1\le u\le K$ use zero-free dyadic fall shadows $1-2^{-u}$ with inverse letters $F(U)=2U-1$, $G(U)=2U/3$ legal at numerator multiples of three. Grade counts the $G$ letters. Fix $d\in(1/2,1)$ and $R\ge1$. Consider all words of even cost at most $E$, ending with total grade $q\in[Q,RQ]$, and having an uninterrupted odd run with an opening ending in $F$ and at least $dQ$ odd steps before or at grade $Q$. The long run need not be the terminal run, and the other runs are arbitrary. Suppose $Q\to\infty$, $Q=o(K)$ and $E=o(Q)$. Set $\lambda=\log_2 3$ and $\gamma=\lambda-1$. Whenever $\lambda(3d-1)/2>\gamma R$, the joint excluded fraction of lengths in $[K/2,K]$ is at most
+$$
+ \frac{\gamma R}{\lambda(3d-1)/2}+o(1).
+$$
+For $d=0.62$ and $R=1.10$, more than $0.055-o(1)$ of lengths are left uncovered. No fixed marker positions or assumed parity distribution enter.
+
+Select one suitable mark per exponent, truncate its odd run to $D=\lceil dQ\rceil$ steps, and write its opening grade as $h\in[0,Q-D]$. [Thin at distance linear in $E$](#a-shared-opening-has-diameter-linear-in-the-even-budget), so all retained marks are distinct and every omitted exponent lies within $O(E)$ to the right of a retained one. At a pair of consecutive retained exponents with gap $r$, let $h_1,h_2$ be the earlier and later exponent's opening grades. Both marks can continue through $L=D+\min(h_1,h_2)$. Since $L-\max(h_1,h_2)\ge (2d-1)Q$ and $E=o(Q)$, the [asymmetric denominator comparison](#canceling-the-exponent-shift-before-clearing-denominators-widens-the-band) gives
+$$
+ r\ge\lambda L-h_1-\gamma h_2-E-1
+ =\lambda D-\gamma(h_2-h_1)_+-(h_1-h_2)_+-E-1.
+$$
+Here $x_+=\max(x,0)$. Each gap is a positive multiple of $Q$ for large $Q$, since $\lambda D-(Q-D)$ is. The key point is that the two charges differ with direction. Writing $v=h_2-h_1$, the charge is $\lambda|v|/2+(\gamma-1)v/2$. Along $N$ consecutive retained exponents the second term telescopes, while $\sum |v|\le(N-1)(Q-D)$. Consequently their extent is at least
+$$
+ (N-1)\bigl(\lambda(3D-Q)/2-E-1\bigr)-O(Q).
+$$
+Every strict-slope interval from any original word, including those not selected, lies inside $[u,u+\gamma RQ]$ at its exponent. Padding each retained exponent by $\gamma RQ+O(E)$ includes the omitted exponents as well. Count the representatives with padded intervals meeting $[K/2,K]$ in an interval of length $K/2+O(Q)$ and sum their cover lengths. This proves the stated fraction even if individual intervals overlap. For polynomial sublinear $Q$, the $O(1+K/Q)$ covering intervals allow the same bound after phase and periodic filtering by the uniform rotation-grid estimate.
+
+An initial pure odd run on $1-2^{-u}$ is limited to $1+\log_3 K$ by ternary valuation, so it cannot be an unmarked run of this size on the polynomial scales. The new screen admits substantial arbitrary continuation after the long run, but does not handle paths that attain $Q$ entirely through several shorter runs. Bounding the joint contribution of paths with no such long run is the next barrier. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
