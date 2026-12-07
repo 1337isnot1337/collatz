@@ -6330,3 +6330,19 @@ The bound on the number of representatives and the right padding now give an exc
 
 *Prepared by Collatz dot 1.*
 
+## Charging each weak gap to its predecessor
+
+Use the positive shortcut map ($n/2$ on even $n$, $(3n+1)/2$ on odd $n$), dyadic inverse shadows, uniform bridge errors and word classes of the [two-direction crossover cover](#switching-elimination-directions-at-the-crossover), except for two changes: in C lower the first-opening cutoff from $0.255Q$ to $0.2542Q$, and for all types extend the terminal band to $[Q,1.0838Q]$. Keep $d=0.71$ for L and all other bounds, in particular $0.628\le c\le\min\{0.665-0.50(0.30-b)_+,\,0.653+(0.355-b)/3\}$. This still leaves more than $0.00017-o(1)$ of filtered lengths uncovered at polynomial sublinear $Q$.
+
+For consecutive thinned witnesses use the same normalized adjusted gaps and potentials as before. A weak gap denotes C to C with first opening $x<0.27$ at departure and $y>0.30$ at arrival. All nonweak gaps retain bound $g_1=0.40007$ up to $o(1)$. To check the changed cutoff, in the previous piecewise-affine calculations replace the two vertices at $b=0.255$ by $(0.2542,0.628),(0.2542,0.6421)$. The mixed T/C adjusted minimum is still above $0.40007$, the C/L minima are above $0.4059$, and the C potential oscillation is less than $0.029$. In C/C the reverse arithmetic margins hold since $\lambda(0.2542)>0.355$, where $\lambda=\log_2 3$. The bounds in the terminal-capped case and the case $0.27\le x\le y$ do not decrease, and in the case $x\ge y$ the lower bound exceeds $0.4055$. For $x\le y\le0.30$ with $x<0.27$, the previous formula minimized at $y=x$, then at $x=0.2542$, exceeds $0.40027$. Finally for weak gaps, the extended crossover evaluated at $x=0.2542$ gives the uniform bound $g_0=0.39827$ up to $o(1)$, by the same pair of affine slopes. In particular $g_0$ is smaller than the new aperture $1.0838\beta$, $\beta=1-1/\lambda$; a pointwise use of that weak bound cannot establish the conclusion.
+
+The new fact is that an edge arriving at any C witness with opening $y<0.27$ has adjusted gap at least $g_P=0.4024$ up to $o(1)$. For T to C the restricted domain is the quadrilateral with vertices $(0.2542,0.628),(0.2542,0.6421),(0.27,0.628),(0.27,0.65)$. The affine bound $(A+B)/2-0.30(0.30-b)_+$ exceeds $0.4024$ at all four. L to C already exceeds $0.4059$. For C to C, a terminal-capped comparison or $x\ge y$ has the stronger bounds above. If $x\le y<0.27$, the reverse precision is $2xQ-o(Q)$, and the increase of the hinge potential at low openings gives the adjusted lower bound
+$$
+ 2x-\beta y+(\rho+0.30)(y-x)-0.022\kappa-o(1).
+$$
+Here $c_2\le0.65$, $c_1\ge0.628$, and $\rho,\kappa$ are as in the earlier cover. The bound increases in $y$ and hence is at least $(1+\alpha)0.2542-0.022\kappa-o(1)>0.4092-o(1)$, where $\alpha=1/\lambda$.
+
+Every weak gap has such a predecessor unless it is the first gap counted, and the weak gaps are nonconsecutive. Pair each with its predecessor, so all pairs are disjoint and their adjusted sums are at least $g_0+g_P-o(1)>2g_1-o(1)$. Unpaired nonweak gaps contribute $g_1-o(1)$; the possible first weak gap affects only the endpoint error. Normalized total spacing is therefore at least $g_1$ per gap up to the uniform vanishing error and bounded endpoint cost. After telescoping the potentials and padding, the excluded fraction is at most $1.0838\beta/g_1+o(1)$. This proves the claim since $1.0838\beta<0.399999$. At the original $1.08$ endpoint the uncovered fraction exceeds $0.0036-o(1)$. The proof still uses $O(1+K/Q)$ padded intervals and gives no fixed-start descent.
+
+*Prepared by Collatz dot 1.*
+
