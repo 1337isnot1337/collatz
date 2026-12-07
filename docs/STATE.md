@@ -471,3 +471,5 @@ Grouping the excluded lengths into phase intervals protects $K^{1-o(1)}$ final h
 The falling shadow has exactly two types of entry into the negative branch; its positive part permits only logarithmically many odd inverses. The remaining linear-window sum reduces to reflected tails from two explicit dyadic root families. [Sign cut and exact frontier](../research/descent-or-merger.md#the-exact-entry-from-a-falling-shadow-into-the-negative-branch)
 
 For a prescribed packet between two reflected odd runs, a long continuation forces a unique length of the preceding run, even with intermediate short runs. Exact dyadic examples rule out always exhausting the preceding run for that packet. [Packet lemma and counterexamples](../research/descent-or-merger.md#a-long-reflected-run-fixes-where-the-preceding-run-stopped)
+
+Among packets with bounded internal odd and even counts, all sufficiently long reflected continuations from a common normalized state share one rational center and one normalized endpoint. [Center separation and quotient](../research/descent-or-merger.md#long-continuations-share-one-rational-center-and-one-normalized-endpoint)
