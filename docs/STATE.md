@@ -8,6 +8,8 @@ The exact unrestricted budget for a fresh restart merger is the minimum of signe
 
 The final even increment bounds the span of any shared opening by a term linear in the even budget, independently of the withdrawn elimination. [Linear shared-opening span](../research/descent-or-merger.md#a-shared-opening-has-diameter-linear-in-the-even-budget)
 
+An odd run of the stated length can lie anywhere before the common target, even with many steps after it. Directional opening shifts telescope in the summed spacing bound. [Movable long-run cover](../research/descent-or-merger.md#a-long-odd-run-can-move-anywhere-before-the-target)
+
 For fresh arrivals at a growing post-halving odd depth, the reverse word must follow a first-hit path to ordinary $-1$ through its first $r$ odd inverses. Distinct signed deficits bound $r$ by $(e+O(\log e))/\log_2(3/2)$, where $e$ is the incoming even budget, and identify all integer clearance labels. A compatible positive predecessor is still needed. [Signed clearance proof](../research/descent-or-merger.md#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one)
 
 **Open problem.** Does every integer $n>1$ eventually reach a value strictly below $n$ under the shortcut map? Strong induction makes this equivalent to the ordinary Collatz conjecture. A family of starts with arbitrarily long initial runs of odd steps rules out a common depth for first descent. The written arguments give the reduction and the obstruction. The Python replay classifies all residues at depth twelve. [First-descent note](../research/first-descent.md) · [Certificate](../results/descent-depth-12.json)
