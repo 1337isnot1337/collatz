@@ -577,3 +577,5 @@ In the two-odd reflected entrance, the split gives an explicit exponential savin
 On actual short intervals of fall exponents, large terminal jumps from a common cut window split into small groups spaced proportionally to the jump size. The estimate does not yet sum over varying cuts. [Short-interval gap proof](../research/descent-or-merger.md#large-terminal-jumps-at-a-common-cut-are-spaced-in-short-intervals)
 
 If two terminal centers give equality and their decoded prefixes leave small enough remainders at a common ternary scale, the equality transports to an earlier opening. Their fall exponents are then within $E-1$, with $E$ the reflected even budget. [Prefix transport](../research/descent-or-merger.md#a-decoded-prefix-splits-terminal-equality-groups)
+
+Within a terminal equality group, well-separated fall exponents must occupy disjoint digit windows. A tuned split bounds the group population by exponential in the even budget across a linear band of preceding grades, without bounding the width of individual obstructions. [Digit-window packing](../research/descent-or-merger.md#long-prefix-gaps-pack-disjoint-digit-windows-within-a-terminal-equality-group)
