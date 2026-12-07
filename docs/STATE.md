@@ -56,6 +56,8 @@ Using Lau’s fixed-target bound, every residue modulo $2^k$ contains at least $
 
 Even allowing both forward shortcut prefixes to have any lengths bounded by a common $H$, the two arms $x$ and $9x-1$ can land on fixed opposite-color dyadic rays for only finitely many $x$. A comparison proof using inverse transport therefore needs genuinely new odd branches or orbit-dependent clocks. [Bounded-prefix obstruction](../research/left-to-solve-hypotheses.md#bounded-shortcut-prefixes-do-not-repair-the-two-ray-transport)
 
+Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all first-balanced-return branches through shortcut clock nine generate reciprocal mass less than $6/a$ from a fixed seed $a$, even though one generation can expand. Longer branches and the unrestricted disagreement sum remain open. [Lift theorem and exact replay](../research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

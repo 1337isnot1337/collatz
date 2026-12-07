@@ -50,6 +50,8 @@ Repeated odd-return valuation factors constrain how closely the states of an int
 
 A smaller-start merger with a sufficiently large incoming coefficient transfers the stronger all-prefix condition. The two certified progressions do not cover every candidate. [Written transfer lemma](research/descent-or-merger.md#a-merger-that-transfers-a-positive-prefix-coefficient)
 
+Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
+
 ## Repository layout
 
 | Path | Contents |
