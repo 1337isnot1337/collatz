@@ -82,6 +82,8 @@ A non-ladder source on a different protected 927 lift has sharp one-even cost, f
 
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
 
+On the explicit 27 lifts with a real visitor at clock one and first descent at 59, the minimum number of incoming odd runs before descent tends to infinity. A fixed-root $S$-unit argument gives this for each fixed cap, with ineffective onset. [Full-window run obstruction](../research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor)
+
 Changing only the odd cofactor of a ladder seed cannot repair the balanced restart within the uniform before-descent window: every nonzero shift exceeds the largest possible parity-offset correction. [Exact obstruction](../research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
 
 The low-valuation detour bound strengthens to **nine** inverse doublings on the protected ternary class. The exact affine closure includes paths that reach the original-start boundary; a positive parity cylinder realizes nine doublings, and its forced-halving target realizes ten. No incoming clock cap is needed for the lower bound. [Proof, exact replay, and sharp family](../research/descent-or-merger.md#nine-inverse-doublings-are-necessary-and-sharp-on-protected-low-valuation-paths)

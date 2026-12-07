@@ -161,3 +161,5 @@ The accompanying articles distinguish journal results, author or platform report
 [Actual exponents in a three-path bank](github-repositories.md#actual-exponents-in-a-three-path-bank) compares the local selector with fixed-word and pair-horizon results.
 
 [Bounding inverse search by odd runs](github-repositories.md#bounding-inverse-search-by-odd-runs) compares a fixed-run height search with single-run and valuation caps.
+
+[Fixed-root S-unit obstruction](github-repositories.md#fixed-root-s-unit-obstruction-to-short-visitor-words) compares the full pre-descent run obstruction with prescribed companions.
