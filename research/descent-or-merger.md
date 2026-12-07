@@ -5767,3 +5767,30 @@ This is a restriction on bounded-even-cost merger paths for varying starts. It n
 
 *Prepared by Collatz dot 1.*
 
+## Balanced thirds with a shorter movable run
+
+For the positive shortcut map $T(n)=n/2$ on even $n$ and $(3n+1)/2$ on odd $n$, keep the dyadic shadows, inverse letters, even cap, and scale assumptions of the [balanced-thirds joint cover](#a-joint-cover-including-balanced-thirds). In particular $1\le u\le K$, $Q\to\infty$, $Q=o(K)$, and the first and second C switches are in the two $\epsilon Q$ windows, $\epsilon=0.001$. Keep $q\in[Q,1.05Q]$ and types T and C unchanged. Type L can now be any word with a marked odd run of length at least $dQ$ in the first $Q$ grades, with $d=0.615$ instead of $0.80$. The fraction left uncovered by the whole union still exceeds $0.002-o(1)$.
+
+Normalize as before and select one witness per exponent, thinning at the shared-mark diameter to ensure unequal marks across all retained exponents. Write $z\in[0,1-d]$ for the selected L opening grade. For a mixed C/L pair let $p$ be the weight of the C opening: $p=\alpha$ in C to L order and $p=\beta$ in L to C order. Set $k=(\alpha-\beta)/2$, and let $\sigma=1$ in C to L order and $-1$ in L to C order, so $1-p+\sigma k=1/2$. Comparing the middle C mark with L gives the normalized gap lower bound
+$$
+ M_p(z)=\min(2/3,z+d)-p/3-(1-p)z
+$$
+with loss at most $2\epsilon+o(1)$. This overlap stays uniformly positive: the openings are within $\epsilon$ of $1/3$ and at $z\le 1-d$, while the earlier end is at least $\min(2/3-\epsilon,d)$. The final C mark compared with L also gives
+$$
+ N_p(z)=z+d-2p/3-(1-p)z
+$$
+with loss at most $2\epsilon+o(1)$ if $z+d\ge2/3+2\epsilon$. For $2/3\le z+d<2/3+2\epsilon$, deleting this comparison is harmless because $M_p(z)-N_p(z)=2/3+p/3-z-d>0$ for both $p$. Endpoints rounded to integer grades change all bounds by $o(1)$.
+
+After subtracting $\sigma k z$, the middle comparison for $z+d\le2/3$ is $d-p/3+z/2$. For $z+d\ge2/3$ the two applicable lines after subtraction are $(2-p)/3-z/2$ and $d-2p/3+z/2$ (the latter can be deleted in the harmless strip). Their maximum is at least the intersection value $B_p=d/2+(2-3p)/6$, also a lower bound for the early comparison since $d\ge(2-p)/3$ for both weights. Therefore the normalized mixed gap is at least $B_p+\sigma k z-2\epsilon-o(1)$.
+
+Use the same $g=(m(\alpha)+m(\beta))/2-2\epsilon$ and C potential $c=(m(\alpha)-m(\beta))/2$ as before. Keep T potential zero but set L potential to $\ell+kz$, with $\ell=c-(\alpha-\beta)/4$. Then the adjusted gap (the gap minus the change in potential) for either C/L direction is at least
+$$
+ \frac{B_\alpha+B_\beta}{2}-2\epsilon-o(1)
+ =d/2+1/12-2\epsilon-o(1)>g-o(1).
+$$
+For T/L, use the two-run mixed calculation. After subtracting $kz$ for T to L and adding it for L to T, the coefficients in the split-overlap regime are $1/(1+\alpha)-1/2$ and $1/(1+\beta)-1/2$, both positive. Thus after the full change in potential the bounds there are at least $d/(1+\alpha)-\ell$ and $d/(1+\beta)+\ell$, respectively, both above $0.40$. If the split lies outside L, the single spanning comparison gives at least $d-o(1)$ before adjustment, still more than $g$ after adjustment. L/L has adjusted gap at least $(3d-1)/2-o(1)>g-o(1)$; all T/C comparisons and their pure cases are unchanged.
+
+The same telescoping and right-padding argument now bounds the excluded fraction by $1.05\beta/g+o(1)$ for the larger union, including after the usual phase filtering at polynomial sublinear scales. The middle and terminal marks work together; using just the terminal mark would not justify this shorter cutoff. This does not extend the same $0.615Q$ cutoff to the wider $[Q,1.10Q]$ band or control arbitrary switch positions. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
+
