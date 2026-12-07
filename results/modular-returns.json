@@ -84,6 +84,50 @@
     "110": 59,
     "111": 63
   },
+  "starts_for_word_100_by_displacement_0_to_7": [
+    13,
+    37,
+    61,
+    21,
+    45,
+    5,
+    29,
+    53
+  ],
+  "simultaneous_returns_at_times_1_and_2_by_precision": {
+    "1": [
+      0,
+      7
+    ],
+    "2": [
+      0,
+      15
+    ],
+    "3": [
+      0,
+      31
+    ],
+    "4": [
+      0,
+      63
+    ],
+    "5": [
+      0,
+      127
+    ],
+    "6": [
+      0,
+      255
+    ],
+    "7": [
+      0,
+      511
+    ],
+    "8": [
+      0,
+      1023
+    ]
+  },
   "finite_laps_of_the_rational_period_3_orbit": [
     {
       "laps": 1,
