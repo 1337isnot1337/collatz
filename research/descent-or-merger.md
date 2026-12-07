@@ -4419,3 +4419,40 @@ $$
 Indeed after dividing by $2^{u_1}$ the difference of the marks is $2^r C_2-C_1$, with $C_i=1-B_i/2^{n_i}$ of magnitude at most $(3/2)^{h_i}$. Clearing denominators by $2^{\max(n_1,n_2)}$ bounds its nonzero integer numerator by the displayed power of two, strictly because the marks end with $F$. That numerator is divisible by $3^J$. This costs less than the symmetric overlap estimate when the larger exponent has the smaller opening grade. It is directional: the gain does not automatically hold for the reversed mixed pair. Opening grades in the middle not covered by the two classes, late words without the long earlier run, and the joint accounting of both mixed orientations remain open. No fixed-start first descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## Opposite mixed-opening gaps can be charged in pairs
+
+Use $T(x)=x/2$ for positive even integers and $(3x+1)/2$ for positive odd integers. Use the zero-free inverse fall shadows $1-2^{-u}$, $1\le u\le K$, with $F(U)=2U-1$ and $G(U)=2U/3$ legal at numerator multiples of three. Let the grade be the number of $G$ letters. Use the [early and late classes and common-target selection](#a-late-terminal-run-can-be-replaced-when-its-earlier-opening-synchronizes): even budget $E\ge1$, final grade in $[Q,RQ]$, an early terminal opening at grade at most $H$, or a late terminal opening strictly between $J$ and $Q$ with an earlier run opened by $a$ that reaches $J$. Here $0\le a\le H<J<Q$ are integers. Put $\lambda=\log_2 3$, $\gamma=\lambda-1$, $w=\gamma RQ$, $S=H+E-1$, and
+$$
+\begin{split}
+ d_{\rm EE}&=\lambda(Q-H)-E-1,\\
+ d_{\rm LL}&=\lambda(J-a)-E-1,\\
+ d_{\rm LE}&=\lambda(J-H)-E-1,\\
+ d_{\rm EL}&=\lambda J-H-\gamma a-E-1,\\
+ g&=\min\left(d_{\rm EE},d_{\rm LL},\frac{d_{\rm LE}+d_{\rm EL}}2\right).
+\end{split}
+$$
+Assume $d_{\rm LE}>0$ and $g>w$. The joint excluded fraction in the real window $[K/2,K]$ is at most
+$$
+ \frac{S+w}{S+g}+O\!\left(\frac{Q+E+w}{K}\right).
+$$
+In particular $d_{\rm LE}$ itself may be smaller than $w$.
+
+For every eligible exponent select a minimum-even witness truncated at $Q$. Mark the terminal opening of an early witness or the earlier opening through $J$ of a late witness. Adjacent exponents with equal marked values $\Lambda$ form a group; equality propagates inside a group. The common-target replacement proof rules out equality between opposite types. The valuation $v_2(\Lambda)=u-h-f$, where $h,f$ are the odd and even counts at the marked opening, bounds each group span by $S$. If $a_i,b_i$ are its first and last exponents and $s_i=b_i-a_i$, then its contributions lie inside $[a_i,b_i+w]$.
+
+For two successive groups compare the marks at $b_i$ and $a_{i+1}$. They are different. The ordinary grade-overlap estimate gives the three indicated bounds $d_{\rm EE}$, $d_{\rm LL}$, $d_{\rm LE}$ for the corresponding types, because their common tested grade is respectively $Q$, $J$, $J$. For an early-to-late boundary, set $r=a_{i+1}-b_i$ and let $h_1\le H$ and $h_2\le a$ be the two opening grades. The directional estimate requires
+$$
+ \lambda J< H+E+1+\max(\gamma H,r+\gamma a).
+$$
+The first term in the maximum cannot give this inequality because $d_{\rm LE}>0$. Hence $r>d_{\rm EL}$. This uses the order of the exponents, not just the two types.
+
+In any consecutive list of $N$ groups the counts of early-to-late and late-to-early boundaries differ by at most one: each switch reverses the current type. Thus the sum of the $N-1$ real intergroup gaps is at least $(N-1)g-|d_{\rm EL}-d_{\rm LE}|/2$. Include all groups whose first exponent lies in $[K/2-S-w,K]$, which is a consecutive list and includes every contribution meeting the desired window. If the list is nonempty, its spans plus its gaps sum to its extent, at most $K/2+2S+w$. Therefore $\sum_i (s_i+g)\le K/2+O(Q+E+w)$. Since $(s+w)/(s+g)$ increases with $s$ for $g>w$, the union length is at most
+$$
+ \sum_i(s_i+w)\le\frac{S+w}{S+g}\sum_i(s_i+g).
+$$
+This remains valid even when an individual short gap causes two exclusion intervals to overlap. The empty list gives the claim directly.
+
+For instance take $a=o(Q)$, $H=\lfloor0.23Q\rfloor$, $J=\lfloor0.62Q\rfloor$, $E=o(Q)$, and $R=11/10$. Then $g/Q\to(1.01\lambda-0.23)/2>0.685$, whereas $w/Q=1.1\gamma<0.644$ and $d_{\rm LE}/Q\to0.39\lambda<0.619$. The lower bound on the uncovered fraction exceeds $0.045-o(1)$ when $Q=o(K)$. For polynomial sublinear $Q$ the uniform rotation-grid comparison transfers this fraction: individual gaps are bounded below by a positive multiple of $Q$, so there are $O(1+K/Q)$ covering intervals. This expands the earlier early-opening range in a joint cover of the stated early and late classes. It does not cover all middle splits or late paths with no earlier run reaching $J$, and cannot sum an arbitrary number of bands. Fixed-start first descent remains open.
+
+*Prepared by Collatz dot 1.*
