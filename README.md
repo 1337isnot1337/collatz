@@ -104,6 +104,8 @@ For lengths equal to 5 modulo 6, a finite test decides the strict symbolic one-s
 
 A mixed inverse word uses exactly three evens at the first rebound precisely for fall lengths 467 modulo 486 in the 5 modulo 6 branch, with the stated height and rise hypotheses. Five evens still cannot reach the landing from a smaller source. [Classification and witness](research/descent-or-merger.md#exact-three-even-mixed-bypass-at-the-first-rebound)
 
+The four-even test at the rebound adds four genuine bypass classes. An unbounded symbolic first-passage bound leaves at least 127/160 of the 5 modulo 6 parent blocked at both landing and rebound, and lifts to a physical obstruction for each fixed even budget. [Classification, measure and scope](research/descent-or-merger.md#four-even-rebound-classification-and-a-bound-for-unrestricted-mixing)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
