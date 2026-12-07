@@ -517,3 +517,41 @@ PY
 ~~~
 
 The five groups have sizes $16,8,2,1,5$, respectively. There is no claim of exact earliest merger with arbitrary incoming cost on the odd exponent classes after clock 13. The next concrete gap in this family is to cover the last five exponent residues by later certificates or a criterion that follows their actual blocks. Even full coverage of this single family would leave other binary and ternary starts open.
+
+### Exponent density and a sharp obstruction to extending the short search
+
+Collatz dot 1. For $n_B=27+4096\cdot3^B$ with $B\ge2$, use $T(x)=x/2$ for even positive $x$ and $T(x)=(3x+1)/2$ for odd positive $x$. Write $\sigma(n)=\min\{j\ge1:T^j(n)<n\}$, with value $+\infty$ if the set is empty. Set $\alpha=\log_3 2$ and $\rho=-\alpha\log_2\alpha-(1-\alpha)\log_2(1-\alpha)=0.9499555\ldots$. For every integer $k\ge5$ set $J=k+14$. There are
+$$
+O\!\left(2^{\rho k}/\sqrt{k}\right)
+$$
+exponents in $[2^k,2^{k+1})$ with $\sigma(n_B)>J$. In each of the five residual exponent classes $b\in\{5,9,17,21,25\}\bmod32$, there are also $\gg 2^{\rho k}/k^{3/2}$ such exponents for all sufficiently large $k$. Constants in the lower bound may depend on the fixed class. Thus the entropy exponent is sharp separately in each of the five classes. In particular, outside a set of exponents of natural density zero, descent occurs by $\lfloor\log_2 B\rfloor+14=O(\log\log n_B)$; this is not a density statement about all positive starting integers.
+
+**Arithmetic transport and upper bound.** For $u\ge1$, $v_2(3^{2^u}-1)=u+2$: the base is $3^2-1=8$, and squaring adds precisely one factor of two because each $3^{2^u}$ is $1\bmod8$. Therefore the order of $3\bmod 2^{k+2}$ is $2^k$. In each complete interval of $2^k$ consecutive exponents, the residues $n_B\bmod2^{k+14}$ are distinct, and their length-$J$ shortcut parity words are distinct by [Terras's parity-cylinder bijection](../docs/SOURCES.md#first-descent-and-parity-classes). In particular, once $B\bmod32$ is fixed, there are $2^{k-5}$ exponents in the dyadic interval. They have the same length-19 prefix and consequently realize every possible length-$k-5$ parity suffix exactly once.
+
+For any length-$J$ word with $q$ odd departures, the exact affine slope is $3^q/2^J$ and the unscaled affine offset (after division by $2^J$) is at most $(3/2)^J-1$. The latter follows by starting the affine formulas at zero: each odd formula takes $z+1$ to $(3/2)(z+1)$ and each even formula reduces $z+1$ on $z\ge0$. If $3^q<2^J$, the slope is below one by at least $2^{-J}$, and $n_B>3^J$ for $k\ge5$. Thus $T^J(n_B)<n_B$. Only words with $q\ge\lceil\alpha J\rceil$ can remain. The binomial tail $\sum_{q\ge\lceil\alpha J\rceil}\binom Jq$ is at most a constant times its first term, since consecutive term ratios are bounded above by $(1-\alpha)/\alpha<1$. Stirling's formula bounds that term by $O(2^{\rho J}/\sqrt{J})$. Injectivity proves the result, also on restriction to any of the five classes.
+
+**Lower bound for strict descent.** Fix one of those classes. It has no strict descent through its fixed length-19 word by the preceding exact classification. As each of its affine formulas for these clocks holds along an unbounded sequence, none has slope below one. Let $L=k-5\ge1$. Consider length-$L$ words with exactly $\lceil\alpha L\rceil$ odd departures. There are $\binom{L}{\lceil\alpha L\rceil}$ of them. At least one cyclic rotation of each has every prefix with at least $\alpha$ times its length in odd departures: take the rotation after the minimum partial sum when an odd letter adds $1-\alpha$ and an even letter adds $-\alpha$. The total is nonnegative, so wrapped prefixes are also nonnegative. Each resulting good word is a rotation of at most $L$ words. Appending any good word to the class's prefix keeps all slopes at least one through clock $J$, which implies no strict physical descent because all affine offsets are nonnegative. The arithmetic transport realizes these words in the specified exponent interval. Stirling's lower bound gives the claimed count. This lower bound does not forbid smaller-start mergers.
+
+**Why no fixed clock can finish the two simple tests.** Fix one residual $b$ and any integer $H\ge1$. There is exactly one lift of $b\bmod32$ to an exponent class modulo $2^{5+H}$ in which $T^{19}(n_B)\equiv-1\bmod2^H$. To see this, a full lifted exponent period realizes every length-$H$ suffix after the fixed 19-letter prefix by the same order calculation and parity bijection. The all-odd suffix is equivalent to the displayed congruence by the exact identity $T(x)+1=3(x+1)/2$ on odd inputs. In this exponent class the next $H$ shortcuts strictly increase the value, already at least $n_B$. At each new site its only odd shortcut predecessor is the preceding orbit value, also at least $n_B$. Hence neither strict descent nor a one-step odd merger from a smaller start is possible through clock $19+H$. This is an exact relative fraction $2^{-H}$ in each fixed residual exponent class, not a heuristic estimate. The least representative $B_H<2^{5+H}$ works, and these representatives are unbounded: any fixed positive site has finite $v_2(T^{19}(n_B)+1)$. Thus the delay on this restricted witness rule can reach at least $\log_2 B_H+14$ along unbounded exponents. The fixed-clock obstruction is compatible with density one for the logarithmic clock.
+
+For $H=20$, the five least representatives in the listed order are $13273925,13846377,17718321,2491829,19877785$. The following replay lifts one bit at a time and only computes residues; it verifies the initial part of these specific orbits, not eventual behavior.
+~~~sh
+python3 - <<'PY'
+def site(B, h):
+    m = 2**(19+h)
+    x = (27+4096*pow(3,B,m)) % m
+    for _ in range(19):
+        x = (3*x+1)//2 if x&1 else x//2
+    return x % 2**h
+
+for b in (5,9,17,21,25):
+    B = b
+    for h in range(1,21):
+        if site(B,h) != 2**h-1:
+            B += 2**(4+h)
+        assert site(B,h) == 2**h-1
+    print(b,B)
+PY
+~~~
+
+The remaining implication is pointwise: for every exponent in the exceptional classes and outside the proved clock bound, supply a later strict descent or a positive smaller visitor with an unrestricted incoming path. The dense success set does not rule out a sparse exceptional orbit. Even a pointwise theorem for this family alone would not settle other starts.
