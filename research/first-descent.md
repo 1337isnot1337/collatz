@@ -1997,3 +1997,43 @@ $$
 The last logarithm is absorbed using $\log(1+v)\le \epsilon v+C_\epsilon$ with $\epsilon=d/(2C)$. This gives $n\le C_p({\cal D}_t+q+\log M)$. Every odd departure after the transient lies in an exact terminal cycle match, so at most $B_t$ of the $K$ odds remain after that transient. This completes (66).
 
 **What can still have linear precision.** A positive $S_q$-cycle cannot supply a proportional matching suffix even for moving shadows with $\log M=o(t)$: the corresponding log coefficient is at most $\log M$ by the positive sign of its real corrections, whereas the reference coefficient is at least $dm-(\log3){\cal D}_t$ for suffix length $m$. For a fixed negative cycle the only remaining way to get linear ternary precision is to match that cycle's terminal parity word for a proportional length. If all reference finite-word frequencies converge and the resulting law is different from the cycle's uniform phase law, choose a word with different frequencies. On every proportional suffix the reference frequency converges to the overall frequency, by subtracting two prefix counts; on a long terminal match it instead tends to the cycle frequency, because the end and phase error is bounded in terms of the fixed period and word length. Hence $B_t=o(t)$ in this case as well. In particular Bernoulli empirical parity with $\theta<p<1$ gives sublinear ternary precision at every fixed rational shadow: it gives positive weight to every finite word, whereas at most one word per phase appears at any length on a given finite cycle. This uses neither a classification of signed cycles nor algebraicity of the positive orbit's real normalization. It does not exclude moving shadows with large denominator, a growing cycle period, or the escaping positive orbit itself.
+
+### The biased ternary law detects negative rational cycles
+
+Fix $1/2\le p<1$, write $b=1-p$, $\alpha=\log_2(3/2)$, and $\rho=p b^\alpha$. Let $\nu_p$ be the law of the ternary affine residue from an independent Bernoulli-$p$ shortcut past, as defined above. At $p=1/2$ this is the original Syracuse law (group the steps backwards between odds). For a nonzero reduced rational $z=a/q$ with $q>0$ coprime to six, put $P_K(z)=\nu_p(z+3^K\mathbb Z_3)$. Let the signed shortcut numerator map be $S_q(u)=u/2$ for even $u\in\mathbb Z$ and $(3u+q)/2$ for odd $u\in\mathbb Z$.
+
+If $a$ is on a negative $S_q$-cycle of shortcut period $L$ with $A\ge1$ odd departures, put $\gamma=p b^{(L-A)/A}$. Then $\gamma>\rho$. There are positive constants $c_0,\ldots,c_{A-1}$ and $C\ge1$, depending on $p,z$, such that
+$$
+ P_K(z)=\gamma^K
+ \left[c_{K\bmod A}+O_{p,z}\!\left((K+1)^C(\rho/\gamma)^K\right)\right].
+ \tag{67}
+$$
+If $a$ is not on a negative cycle, $P_K(z)\ll_{p,z}(K+1)^C\rho^K$ instead. In particular, among these rational shadows, having $\limsup_{K\to\infty} P_K(z)^{1/K}>\rho$ is equivalent to lying on a negative rational cycle. The local dimension at a negative cycle phase, in base three, is $-\log\gamma/\log3$.
+
+**Count transient words.** As in the preceding transport arguments, cut the past at the $K$-th most recent odd. Matching $z\bmod3^K$ is equivalent to the word of this cut being realized by a signed integer $S_q$-path ending at $a$: transport the positive numerator realization $qT^i(x)$ by an initial shift divisible by $2^\ell$, where $\ell$ is the word length. Conversely a signed realization has the same affine residue. The cut words are disjoint events of probability $p^K b^{\ell-K}$.
+
+Let $H_k(y)$ be the weight of words starting with an odd departure, having exactly $k\ge1$ odds, and ending at $y$, with the path distinct up to and including its endpoint. If $y$ is on a cycle, restrict further to paths entering the cycle there for the first time. For nonperiodic $y$ no extra restriction is needed. Fix $M\ge|y|\ge1$. A path with $k$ odds, $e$ evens and initial numerator $u\ne0$ has forward coefficient $2^{\alpha k-e}$. The distinct-path real loss bound from (66), before absorption, gives
+$$
+ |u|\,2^{\alpha k-e}\le M\exp\{Cq[1+\log(1+(k+e)/q)]\}.
+$$
+For given $k,e,y$, the word is determined by $u$ and length $k+e$, so the number of words is at most twice the right-hand numerator bound on $|u|$; also $|u|\ge1$ imposes a lower bound on $e$.
+
+Choose a constant $J=J(p)>0$ so the sum of weights with $e>Jk$ is $O_p(\rho^k)$: for unrestricted cut words, the number of evens before the $k$-th backwards odd is a sum of $k$ independent geometric counts, with exponential moment $(p/(1-be^\eta))^k$ for $0<\eta<-\log b$. Markov's inequality with $J$ sufficiently large proves the bound (and includes the endpoint $p=1/2$). For $e\le Jk$, put $D=C_p[\log M+q(1+\log(1+k/q))]$. The source count is at most $2e^D2^{e-\alpha k}$, and a nonempty count requires $e\ge\alpha k-D/\log2$. Since $2b\le1$, multiplying by $p^k b^e$ and summing the $O_p(k+1)$ possible values of $e$ gives
+$$
+ H_k(y)\ll_p (k+1)\exp\{C_p[\log M+q(1+\log(1+k/q))]\}\rho^k .
+ \tag{68}
+$$
+For fixed $q,M$ the prefactor is polynomial in $k+1$.
+
+**Separate the terminal cycle.** If $a$ is nonperiodic, the entire history is a transient and (68) applies. For a periodic endpoint, take the unique cycle suffix of length $j\ge0$ ending at $a$, with $r_j$ odd departures, cycle-entry numerator $y_j$, and weight $w_j=p^{r_j}b^{j-r_j}$. Allow $j=0$, $r_0=0$, $w_0=1$, $y_0=a$. Each cut word is either all cycle, with the unique cycle length $\ell_K$ going back to the $K$-th odd, or it has a first cycle entry with a nonempty transient. Thus
+$$
+ P_K(z)=w_{\ell_K}+\sum_{j\ge0:\ r_j<K} w_j H_{K-r_j}(y_j).
+ \tag{69}
+$$
+The transient starts odd because the cut starts odd. Conversely each listed transient followed by its prescribed suffix is such a cut and the first-entry split is unique.
+
+A positive cycle has $3^A/2^L<1$ by its positive log corrections, hence its factor $p b^{(L-A)/A}<\rho$. Its contribution together with (68) is at most a polynomial times $\rho^K$, by summing a geometric series after grouping the cycle lengths modulo $L$. In fact a uniform version for moving nonperiodic or positive-periodic roots follows from (68). On any positive cycle suffix with $r$ odds, $\log(3^r/2^j)\le\log M$, so its weight is $\le \exp(C_p\log M)\rho^r$. At most $O(1+\log M)$ suffix lengths have the same $r$, because a string of even halvings stays between 1 and $M$. Thus (68) and (69) give $P_K(z)\le\rho^{K}\exp(o(K))$ whenever $q=o(K)$, $\log M=o(K)$ for those moving roots. Indeed $q\log(1+K/q)=o(K)$.
+
+On a negative cycle the real log corrections are strictly negative at the odd steps and none of the steps crosses zero; hence $3^A/2^L>1$, giving $\gamma>\rho$. For $0\le j<L$ and $h\ge0$, one has $r_{j+hL}=r_j+hA$, $y_{j+hL}=y_j$, and $w_{j+hL}=w_j\gamma^{hA}$. Also $\ell_{K+A}=\ell_K+L$, so $\gamma^{-K}w_{\ell_K}$ is a positive periodic sequence of period $A$. Divide (69) by $\gamma^K$ and group $j$ modulo $L$: for each $0\le j<L$, the corresponding term is $w_j\gamma^{-r_j}$ times the sum of $H_k(y_j)\gamma^{-k}$ over $1\le k\le K-r_j$ with $k\equiv K-r_j\bmod A$. Extend each to infinity. By (68), the discarded tails are $O_{p,z}((K+1)^C(\rho/\gamma)^K)$. This proves (67) with $c_i$ given by these convergent sums plus the pure-cycle term. The same sum shows that, conditional on a depth-$K$ hit at the cycle, the probability of at least $h\ge1$ transient odds is $O_{p,z}((h+1)^C(\rho/\gamma)^h)$, uniformly in $K$.
+
+For example the one-state cycle at $-1$ has $A=L=1$ and $P_K(-1)\sim c(p)p^K$. Weaver already identifies the exponential rate at $-1$ for $p=1/2$ using his maximum-density bound and the all-odd lower bound; (67) adds the prefactor limit there and gives the rate and phase dependence at every fixed negative rational cycle, without a cycle census. The result is about a random past, or fixed-$K$ limiting frequencies if a single hypothetical supercritical orbit has Bernoulli empirical parity. It is not a growing-$K$ control of that orbit. The first missing implication for that route is an estimate of the discrepancy between its observed counts and these masses at depths increasing with the time horizon, rather than taking the time limit first for every fixed $K$. Neither this law nor (66) supplies a smaller visitor.

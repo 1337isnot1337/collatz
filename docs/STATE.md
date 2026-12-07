@@ -10,6 +10,8 @@ A positive ternary shadow forces an exact incoming-clock cost for bounded-height
 
 For a supercritical orbit, any proportional ternary match to a fixed signed rational must come from the literal suffix of a negative cycle's parity word. The transient costs only the one-sided odd discrepancy plus a denominator term. A Bernoulli empirical parity law excludes the remaining fixed-cycle matches, but does not control moving large denominators. [Signed rational classification](../research/first-descent.md#proportional-signed-rational-shadows-require-a-cycle-suffix)
 
+For the biased ternary law, any fixed negative rational cycle gives an exact cylinder-mass exponent and a periodic leading constant. All other fixed rational centers have exponential rate at most the transient bound. This is a fixed-depth limiting law, not a growing-depth statistic of one orbit. [Cycle trace and prefactor](../research/first-descent.md#the-biased-ternary-law-detects-negative-rational-cycles)
+
 ## Exhaustive finite verification
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)

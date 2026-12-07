@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [negative-cycle mass comparison](exceptional-paths.md#local-ternary-mass-at-negative-rational-cycles) distinguishes the phase-specific asymptotic from a global maximum-density rate and from inverse-minimal cylinders.
+
 The [signed rational shadow comparison](exceptional-paths.md#signed-rational-shadows-and-the-transient-before-a-cycle) separates finite cycle identities from the transient cost in a congruently transported suffix.
 
 The [direct power-landing comparison](mergers-and-sieves.md#the-two-logarithm-bound-for-direct-power-landings) applies the published logarithmic measure to a bound on the orbit's earlier minimum.
