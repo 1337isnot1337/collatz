@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [backward floor-bias comparison](exceptional-paths.md#reverse-words-conditioned-on-the-future-floor) separates a deterministic floor-change budget from independent queue or walk models.
+
 The [conditioned minima comparison](exceptional-paths.md#conditioned-local-minima-and-the-true-floor) separates independent-walk survival constants from rare-date transfer on an integer orbit.
 
 The [isolated-halving arrival comparison](mergers-and-sieves.md#the-five-even-opening-after-one-halving) distinguishes unrestricted incoming paths at a fixed even budget from same-length offset matching.

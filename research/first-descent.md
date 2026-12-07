@@ -2354,3 +2354,39 @@ $$
 For two-sided local minima replace $\sqrt\ell$ by $\ell$. In particular on the respective stronger scales $\ell^{3/2}G=o(L)$ or $\ell^2G=o(L)$, the conditional drawup divided by $\sqrt\ell$ tends to infinity in probability. More generally the conditional probability tends to zero for every $1\le B=o(\sqrt{L/(G\sqrt\ell)})$ on one side, or $1\le B=o(\sqrt{L/(G\ell)})$ on two. Coupled with the continued meander on any fixed multiple of the clock, this puts the true floor below the entire observed local trajectory by a diverging factor on the diffusive log scale. It does not quantify the time needed to approach that floor or get below any fixed absolute height.
 
 The rare-conditioning lead and use of the existing moving-floor estimate suggested this comparison. The conditioned continuation, two-scale first-descent ratio, and explicit separating heights make the scope of the local law precise.
+
+### Conditioning near the true floor biases the backward word
+
+Let $T(n)=n/2$ on even positive integers and $T(n)=(3n+1)/2$ on odd positive integers. Fix any unbounded positive integer orbit $x_t=T^t(x_0)$. Write $z_t=\log x_t,\ m_t=\inf_{j\ge t}z_j,\ D_t=z_t-m_t$. Fix $N$ with $X=\max_{t<N}x_t$, integers $1\le\ell<N$, and $B\ge0,a>0$. Use the dates $\ell\le t<N$ with $D_t\le B$; let their count be $K>0$, and let $Q$ be the empirical law of their preceding $\ell$ parity bits read backward. Let $P_\ell$ be the independent Bernoulli$(\theta)$ word law, $\theta=\log_3 2$. There are absolute constants $C$ such that
+$$
+ \begin{split}
+ \|Q-P_\ell\|_{\rm TV}
+ &\ge 1-\frac{\ell\log X}{aK}
+        -\frac{C(1+B+a)}{\sqrt\ell},\\
+ D(Q\Vert P_\ell)
+ &\ge \left(1-\frac{\ell\log X}{aK}\right)_+
+        \left(\log\frac{\sqrt\ell}{C(1+B+a)}\right)_+-\log2 .
+ \end{split} \tag{85}
+$$
+In particular, if $\ell\to\infty$, $B=o(\sqrt\ell)$, and $K/(\sqrt\ell\log X)\to\infty$, the total variation tends to one. Choose $a=o(\sqrt\ell)$ sufficiently large that $\ell\log X/(aK)\to0$. This statement concerns the backward word at the true floor, not the conditional Brownian meander at a finite-window minimum.
+
+**A deterministic budget for crossings.** If $b_j$ is the odd indicator at date $j$, the symbolic backward log-coefficient path is $V_t(k)=-(\log3)\sum_{j=t-k}^{t-1}(b_j-\theta)$ for $0\le k\le\ell$. The physical difference $z_{t-k}-z_t$ is at most $V_t(k)$, because the forward additive log correction is nonnegative. If $\min_{k\le\ell}V_t(k)<-B-a$ at a selected date, an earlier state lies below $m_t-a$; hence $m_t-m_{t-\ell}\ge a$. The nondecreasing floor satisfies
+$$
+ \sum_{\ell\le t<N}(m_t-m_{t-\ell})\le\ell\log X
+$$
+by telescoping the boundary sums and using $0\le m_t\le z_t\le\log X$ for $t<N$. Thus under $Q$ the no-crossing event has mass at least $1-\ell\log X/(aK)$. Under $P_\ell$ its probability is at most $C(1+B+a)/\sqrt\ell$, by the [bounded-increment one-wall survival bound](#large-additive-offsets-are-rare-at-a-synchronized-clock) for centered independent reversed increments. Testing this event gives the first inequality. Binary relative entropy is at least $q\log(1/p)-\log2$ for event probabilities $q,p$, which gives the second. There is no small-log-height assumption in (85).
+
+**What the finite-clock entropy can pay for.** Suppose also that these prefixes have $\log X=O(\log N)$. Let $L=\lceil\log_2(X+1)\rceil$, $h=H_2(\theta)$, and $G=1+(h\log X-\log N)_++\log(2+L)$. For $1\le\ell\le L/2$, sample a full terminal length-$L$ word ending uniformly at $L\le u<N$, and record $\lfloor D_u\rfloor$ as side information. The distinct-word calculation (82) and the chain rule give total entropy cost $O(G)$ over the $L$ bits relative to independent critical bits and the original side-information law; the integer side label costs at most $\log(2+\log X)$. Read backward and partition into complete disjoint $\ell$-blocks for each starting offset modulo $\ell$. Averaging over the offsets gives, as in (82), mean conditional divergence $O(\ell G/L)$ over a uniform sliding block, given its position, the side label, and all already read bits. All later bits are included as conditioning variables by putting the unused suffix first in the reverse entropy chain rule.
+
+The entrance drawup at the right end of the selected short block is recoverable to an absolute additive error $C_0$ from just these conditioning variables. In fact, for $v_k=z_{u-k}-z_u$,
+$$
+ D_{u-k}=D_u+v_k-\min\{0,D_u+\min_{0\le j\le k}v_j\}.
+$$
+Round $D_u$ and replace $v_k$ by the coefficient version; every error in the log path is bounded by the orbit's total additive log correction, uniformly by reciprocal summability. The displayed formula is Lipschitz in those uniform errors, so the recovery error does not grow with the length of the read suffix.
+
+Select recovered entrances at most $B+C_0$, with probability $r$ in the averaged sample. This covers the actual $D_t\le B$ dates up to an $O(L/N)$ sampling discrepancy, and every selected entrance has $D_t\le B+2C_0$. Every date in the averaged sample has probability at most $1/(N-L)$. Therefore the conditional backward no-crossing event at level $B+2C_0+a$ has mass at least $1-C\ell\log X/(aNr)$ on selected entrances, by the same floor budget. Under fresh independent bits its probability is at most $p=\min(1,C(1+B+a)/\sqrt\ell)$. Convexity and the chain-rule estimate force
+$$
+ \left(r-\frac{C\ell\log X}{aN}\right)_+\log(1/p)-r\log2
+   \ \le\ C\ell G/L . \tag{86}
+$$
+For example take $a=1$ and $\ell$ a sufficiently large constant multiple of $(1+B)^2$ when this fits below $L/2$, so $\log(1/p)>2\log2$. This recovers $O((1+B)^2G/L+L^2/N)$ as an upper bound on the near-floor date proportion, comparable to (56), but identifies a specific event which makes the conditional law fail. A near-floor set can be rare on precisely the scale of the entropy budget while having backward words far from independent. This does not produce either a lower count of such dates or a descent below a fixed height.
