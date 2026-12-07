@@ -43,6 +43,8 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Odd runs, blocks and cycles](blocks-and-cycles.md): the block map in earlier work, circuits, run-length distributions, cycle exclusion and its versions, signed and rational cycles, and Efremov’s equal-weight blocks.
 
   - [Overlap rounding and fixed-modulus numerator counts](blocks-and-cycles.md#rounding-overlaps-of-finite-valuation-windows)
+
+  - [High rational controls for fixed raw divisibility screens](blocks-and-cycles.md#fixed-raw-moduli-and-high-rational-controls)
 - [Mergers with smaller starts and merger sieves](mergers-and-sieves.md): Hercher’s merger, October smaller-start certificates, the obstruction to [fixed merger horizons](../../research/bounded-merger-obstruction.md), a byte-for-byte replay of Bařina’s depth-16 sieve, Andaloro’s boundary error and balanced mergers of neighboring starts. The [time-three merger from a distant smaller start](../../research/descent-or-merger.md#a-three-step-merger-with-a-long-path-from-the-smaller-start) is in the research notes.
 - [How far a typical starting value descends](forward-density.md): natural- and logarithmic-density theorems, their clocks and populations, interval and shell results, and 2026 manuscripts.
 - [Inverse orbits and sufficient sets](inverse-orbits-and-sufficient-sets.md): fixed-target predecessor counts, exact inverse depth, Applegate–Lagarias errata replays, sufficient progressions, residue visits and sparse tripling implications.

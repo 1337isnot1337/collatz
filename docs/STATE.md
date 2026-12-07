@@ -94,6 +94,8 @@ In an odd-return cycle, repeated valuation factors give a necessary lattice-spac
 
 Absolute past and future residues exclude the 306-letter rational control in a fourteen-return window. For infinitely many other rational cycles, every window up to a length logarithmic in the period can be matched independently by a positive integer segment with vanishing relative error. The missing step is compatibility across windows. [Two-sided residues and window limit](../research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
 
+For any fixed modulus coprime to six, primitive rational cycles can pass raw numerator and denominator congruences at every rotation, have arbitrarily large minima, and pass all fixed independent residue windows. Word-dependent divisibility remains necessary. [Construction and exact replay](../research/rational-cycle-minimum.md#arbitrary-fixed-raw-divisibility-screens-have-high-rational-controls)
+
 Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
 
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
