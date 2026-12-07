@@ -72,9 +72,9 @@ def tail_classes(shift, d, f_cap, good, prefixes):
             classes.append([f, q, 0, 1, prefix])
     return sorted(classes)
 
-def main():
+def census(inputs):
     cases = []
-    for ell, h in ((3, 1), (4, 2)):
+    for ell, h in inputs:
         rows = []
         classes = []
         for j in range((ell+2-h)//2, 20-ell):
@@ -107,7 +107,10 @@ def main():
                       "tail_selectors": sorted(classes), "common_k_mod": max_k_mod,
                       "min_remaining_even_offset_counts": histogram,
                       "uncovered_count": max_k_mod-len(costs)})
-    print(json.dumps({"v_base": V0, "first_modulus": M, "cases": cases}, indent=2))
+    return {"v_base": V0, "first_modulus": M, "cases": cases}
+
+def main():
+    print(json.dumps(census(((3, 1), (4, 2))), indent=2))
 
 if __name__ == "__main__":
     main()

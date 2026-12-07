@@ -1562,6 +1562,30 @@ At a frontier, the actual label can now be written $a k+b$ with integer $a,b$ an
 `python3 scripts/phase1_clock03_cut_census.py | cmp - results/phase1-clock03-cut-census.json` reproduces the candidate bounds, frontier words, forward reachability decisions, paying selectors and counts. The computation uses only integer arithmetic and the stated stopping rules; it does not extrapolate trajectories from a sample of positive starts. The other third-departure nonzero tags and all later residual clocks are outside this classification.
 
 
+
+### Complete capped classification at the third residual departure
+
+**Proved (Collatz dot 2, with exact finite censuses).** In the same phase-1 shell for the positive shortcut map, take $N\ge\max(1700,100(t+14))$, $S\equiv-7\bmod3^{18}$, and $t=v_2(w+1)-1\notin\{2,17\}$. Let $e$ be the number of original even departures from $x_2$ through the three letters after the locked word, and consider all positive $m<n$ reaching $T^{t+3}(x_2)>n$ within $N+18+e$ incoming evens. There is no incoming odd-clock cap. The following table is exhaustive. “All” means all compatible cofactors for that binary suffix. The conditional lines count lifts of $v=8^N(z/3)\equiv48427561\bmod3^{17}$ modulo $3^{27}$, separately for each binary suffix.
+
+| $t$ | Suffix | Eligible cofactor lifts | Exact minima on eligible lifts |
+| ---: | :--- | ---: | :--- |
+| 1 | $OEE$ | all | $N+1$ |
+| 3 | $EEO$ | 187 of 59,049 | $N+19$ (81), $N+20$ (63), $N+21$ (43) |
+| 5 | $EEO$ | 925 of 59,049 | $N+19$ (243), $N+20$ (405), $N+21$ (180), $N+22$ (97) |
+| 6 | $EEO$ | all | 7 |
+| 6 | $EOO$ | 925 of 59,049 | $N+18$ (243), $N+19$ (405), $N+20$ (180), $N+21$ (97) |
+| 13 | $OEE$ | the same 925 lifts as $t=6,EOO$ | the corresponding costs at $6,EOO$ plus 3 |
+| 16 | $OEE$ | all | 12 |
+
+**The remaining low tag.** At $t=1,OEE$ the only alternate signed tag is $(-6,2)$. Here $e=2$, so its physical shifted root is $9w-6$ after three incoming evens. Its smallest further cost is $N-2$: this is exactly the root and clearance cost at the first switched departure for $t=2$. More explicitly, $G(FGG)^{N-2}$ gives shifted source $486\cdot8^{N-2}z-4<S$. With at most $N-3$ further evens the same shadow estimate as at that earlier site confines $q\le2f+1$, before the trits exhaust, and gives shifted endpoint at least $6(9/8)^3\,8^N z-4>S$. Other terminal roots are excluded by the inherited-cycle bounds and the general nonzero-shadow estimates with $D=t+4$. This proves $N+1$ as a minimum.
+
+**The three additional nonzero-root censuses.** For $t=5,EEO$ the alternate tags are $(-4,4)$ and $(-6,4)$, so the cut inputs are $(\ell,h)=(4,0),(4,1)$. Their only reachable pairs $(j,D)$ that can pass the initial 17-trit screen are $(9,286)$ and $(3,8)$, with one and six frontier words respectively. They give one and 173 paying words; take the union of cofactor classes and the minimum cost over both routes. The clearance is seven evens, so the total is $N+7+j+f_{\rm tail}$. For both $t=6,EOO$ and $t=13,OEE$ the only alternate tag is $(-9,5)$, with $(\ell,h)=(5,2)$. Its only surviving cut pair is $(2,4)$, with six frontier and 173 paying words. Both labels are the same $243w-9$ before the cut, and both have the same remaining budget $N+14$, so their cofactor sets agree exactly, not just in size. Their clearance costs are seven and ten evens, explaining the three-even shift. The census uses the exact entrance first-hit and symbolic tail algorithms proved above. Each admitted ternary lift is compatible with its specified binary suffix by CRT.
+
+For completeness, the third-departure signed table has no unaccounted tags: at clock 0 the additional $(-6,3)$ was excluded by the clock-0/3 census, and the other appearances of $(-6,5)$ outside the covered rows (clocks 5, 8, 9 and 10) are the already protected root $243w-6$ with $N+14$ remaining evens. All other cells have only inherited tags, unless their minimum already follows from a row above. Noncycle terminals and paths stopping before denominator clearance are excluded by the earlier transfer with $D=t+4$. This establishes both the table and its complement.
+
+`python3 scripts/phase1_extra_cut_census.py | cmp - results/phase1-extra-cut-census.json` reproduces the cut superset, stopping rules, rejected cut entrants, and full congruence selectors and histograms. The common code also reproduces the clock-0/3 census unchanged. This classification ends at one fixed depth after the first parity flip; it does not show that every positive orbit eventually meets a smaller start.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
