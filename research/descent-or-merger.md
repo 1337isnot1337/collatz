@@ -1738,3 +1738,34 @@ python3 scripts/deep_rebound.py | cmp - results/deep-rebound.json
 ~~~
 
 The replay studies only these two residue classes and the two earlier sites; the later-site exclusion for seven evens is the direct argument above. Arbitrarily long near-returns on either class can be built with the previous parity-cylinder construction, now also prescribing at least $r$ odd departures after the landing. There is still no argument forcing a particular orbit into either class. The next stage is to decide whether admitting all later sites greatly increases symbolic coverage, or whether the growing-budget obstruction persists across an entire rise.
+
+### A positive-measure obstruction across the entire rebound rise
+
+Use the positive shortcut map $T(x)=(3x+1)/2$ for odd $x$ and $T(x)=x/2$ for even $x$. After an $s$-odd rise and $k$ halvings to an odd landing $x$, put $X=x+1$, $Z=1-2^{-k}$ and $A=3/2$. Thus $X\equiv Z\bmod3^s$. All inverse words below are in shifted coordinates, with $F(U)=2U-1$ and $G(U)=2U/3$ at multiples of 3; read the words left to right.
+
+**Symbolic statement.** Conditional on $k\equiv5\bmod6$, at least $97/160$ of the ternary length space has no strict inverse slope relative to $Z$ from any site $A^r Z$ with $r\ge0$. This includes all later sites of the following odd rise and permits arbitrary incoming even and odd budgets. The word legality meant here is ternary integrality, not positivity of the symbolic labels.
+
+It suffices to consider all words at $r=0$ and words starting with $F$ at $r\ge1$: leading $G$'s just undo original odd departures, until the landing if necessary. The [previous bound](#four-even-rebound-classification-and-a-bound-for-unrestricted-mixing) covers $r=0,1$ with total adverse measure at most $33/160$. For $r\ge2$, an $F$-starting strict word has more than $r$ odd inverses, since its slope relative to $Z$ is $2^e A^{r-q}$ with $e$ even and $q$ odd inverse letters counted separately. Cut it immediately after its $r$th $G$ and let $f$ be the number of $F$'s used at that cut. The cut prefix is legal on the shadow starting at zero: at its $j$th odd inverse the physical and zero-shadow labels still differ just before division by a multiple of $3^{r-j+1}$. The same statement applies to $A^r Z$ in place of the physical label. Thus the cut from $A^r Z$ has the form
+$$
+ 2^f Z-B,
+$$
+where $B$ is the positive integer reached by the reflected zero-shadow word, which uses $B\mapsto2B+1$ and $B\mapsto2B/3$. In this reflected path the first branch is a doubling, so $B$ remains positive thereafter.
+
+The prefix can be encoded by $B$ alone, simultaneously for **all** $r$. The reflected doubling gives an odd output and division gives an even output; hence one can decode the predecessor at each label uniquely and stop on reaching zero. A word with initial $F$ cannot have another zero later. After $f$ doublings the intercept is at most $2^f-1$ before the final division, which leaves $B$ even and at most $2(2^f-1)/3$. Thus for fixed $f$ there are at most $\lfloor(2^f-1)/3\rfloor$ eligible cut prefixes. Also $f\ge5$: the first $G$ must follow an even number of $F$'s, and two initial $F$'s followed by $G$ send the reflected zero shadow to $2\bmod3$, trapped there by every subsequent $F$. Four initial $F$'s leave no second $G$ without spending at least one more $F$.
+
+For any fixed cut, a tail with $i$ doublings and $h$ odd inverses has slope $\lambda=2^{f+i}(2/3)^h$ relative to $Z$. To be legal it prescribes at most one residue of $Z$ modulo $3^h$, since the dependence on $Z$ after clearing denominators has unit coefficient. Conditional on the parent, $Z$ is uniform on $8\bmod9$, giving probability at most $9\cdot3^{-h}$. Stop the tail at its first strict crossing $\lambda<1$. The tails are prefix-free, and with the [Wren weighting used above](#most-of-the-5-mod-6-branch-is-blocked-at-every-fixed-even-budget),
+$$
+3^{-h}=\lambda^2\,4^{-f}(1/4)^i(3/4)^h.
+$$
+Their total probability for this cut is at most $9\cdot4^{-f}$. Hence the adverse measure from **all** $r\ge2$ is at most
+$$
+9\sum_{f\ge5}4^{-f}\left\lfloor\frac{2^f-1}{3}\right\rfloor
+\le 3\sum_{f\ge5}2^{-f}=\frac3{16}.
+$$
+Together with the two-site bound this gives $33/160+3/16=63/160$. Counting signed cut prefixes instead of summing a separate measure bound over infinitely many sites is essential to this estimate.
+
+**Physical statement with any common finite budget.** Fix $E\ge1$; let $H$ be least with $A^H>2^E$. For each candidate site $r$, a first strict crossing relative to $X$ uses at most $r+H$ odd inverses, so $s\ge H$ makes that test agree with the symbolic one (the error at the site is divisible by $3^{s+r}$). Its legality depends on the length only modulo $2\cdot3^{\max(2,H)-1}$. There are finitely many relevant first deviations: a deviating path that is strict must reach a reflected cut with $r$ odd inverses, and a positive reflected label grows at most threefold per $F$ after the first one and shrinks by $2/3$ per $G$. Hence $1\le 3^{E-1}(2/3)^r$ is necessary for such a cut. Consequently the finite residue test inherits the stated Haar bound. If $X\ge2^E3^H$, a noncontracting word with a doubling has either $q\le r$ and slope at least 2, or $q>r$ with $q-r\le H$ and excess slope at least $3^{-H}$. Its intercept is at least $-(2^E-1)$. Pure-odd inverses that go past the landing are impossible since $X\equiv8\bmod9$; all other pure-odd inverses end at or above $X$. It follows that at least $97/160$ of the finite length classes exclude every positive $m<x$ meeting any site from the landing through the end of the next odd rise, within budget $E$.
+
+If that rise is complete, the first half of its crest also has no new inverse entrance: its shifted label is $(A^rX+1)/2\equiv2\bmod3$ for $r\ge1$, so every incoming path to that half either starts there or must undo the halving. For $r\ge2$ the half is itself still above $x$. The same smaller-source exclusion thus extends one more site whenever this first half is at least $x$.
+
+The varying-start near-return construction realizes the blocked classes at arbitrary height and with arbitrarily long actual following rises, by prescribing an additional all-odd parity prefix after the landing. The statement does not exclude a larger-budget path at a physical site, or force any recurrent pattern on a single orbit. The next unexamined step for this obstruction is the **second halving** of the rebound crest, where a new odd inverse can enter without following the crest.
