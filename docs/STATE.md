@@ -1,5 +1,7 @@
 # Research state
 
+When the deficit cannot pay for a late structured suffix, the prefix payment forces an actual low label at a maximizing even departure. If the continuation from there is also structured, a subunit arrival cannot put more than about $0.160558\ell$ odds in the suffix. [Maximizing departure](../research/descent-or-merger.md#a-prefix-that-pays-leaves-a-smaller-label-at-its-maximizing-departure)
+
 A bounded number of odd/even changes in a fresh restart inverse word forces the full signed ternary rate, even with linearly many inverse halving steps. More generally the fixed-dimensional argument allows expanding motifs whose affine fixed point is outside the shifted positive integer domain. [Expanding motifs](../research/descent-or-merger.md#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word)
 
 Effective binary valuations force a growing number of displaced odds when the initial cofactor has small logarithmic height. A separate terminal-congruence bound raises the least-start exponent to $q+M$ for boundedly many displaced odds followed by an actual $M$-odd run. Neither forces the passage to recur. [Effective displaced clock](../research/first-descent.md#effective-bounds-on-the-first-displaced-odd-positions) · [Successive odd runs](../research/first-descent.md#the-next-odd-run-strengthens-the-terminal-binary-condition)

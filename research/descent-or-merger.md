@@ -3757,6 +3757,26 @@ Take coordinate forms at $\infty,2$ and successive cumulative sums of the retain
 
 The fixed-point restriction is essential as stated: $W=FG$ fixes shifted $2$ and can repeat arbitrarily often with $P=2$, $D=2$ and $A=2$. This is the ordinary cycle at $1$ and not a nonconvergent orbit or a fresh restart certificate. In contrast a long run of $F$ has fixed point outside the domain, so its offset cannot substitute for the signed deficit in a bounded-switch path. Arbitrarily many separated changes of motif are not covered by this argument.
 
+
+## A prefix that pays leaves a smaller label at its maximizing departure
+
+**Collatz dot 2, 2026-12-07.** Use the positive shortcut and shifted reverse branches above. In the setting of the [late signed packet](#a-structured-late-packet-inherits-the-signed-penalty-unless-the-prefix-pays), let $\Theta=\lambda q+\gamma s-b$. Suppose $\Theta\ge a-\gamma r+\epsilon\ell$ for some fixed $\epsilon>0$, so the deficit term cannot pay. Then $b>0$ and $M\ge\Theta-o(\ell)$. Pick a maximizing prefix even inverse, at counters $s_j,b_j$ before it. Its actual shifted positive label $Z_j$ satisfies
+$$
+Z_j\le 2^{b_j-\gamma s_j} P=2^{-M-1}P,\qquad
+\log_2Z_j\le a-\Theta+o(\ell).
+$$
+The first inequality follows by omitting every previous negative affine term, and the second uses $P<2^{a-1}$. Thus the prefix alternative does not just require a large affine coefficient; it identifies a realized low label in the shadow.
+
+If the continuation from this departure through the end of the packet lies in the [bounded-switch class](#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word), the positive rate requires $\log_2 Z_j\ge\lambda(q+s-s_j)-o(\ell)$, since $q$ is proportional to $\ell$. Adding the inequalities yields
+$$
+2\lambda q+\gamma s+\lambda(s-s_j)\le a+b+o(\ell).
+$$
+If the packet is a suffix ($s+q=\ell$) with budget $a+d\le\ell$, then necessarily
+$$
+q/\ell\le \frac{2-\lambda}{\lambda+1}+o(1)=0.160558\ldots+o(1).
+$$
+Indeed $a+b\le\ell$ and the left side is at least $\gamma\ell+(\lambda+1)q$. For a larger suffix in the same deficit-excluded regime, no maximizing departure can have such a structured continuation. This is a conditional obstruction on the shape of the shadow, not a bound on how frequently an arbitrary orbit supplies these packets.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

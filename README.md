@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Maximizing departure](research/descent-or-merger.md#a-prefix-that-pays-leaves-a-smaller-label-at-its-maximizing-departure): in the deficit-excluded regime, prefix payment forces a low realized shadow label.
+
 [Expanding motifs](research/descent-or-merger.md#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word): long pure-even runs do not evade the signed bound when the number of runs is bounded.
 
 [Effective displaced clocks](research/first-descent.md#effective-bounds-on-the-first-displaced-odd-positions) constrain dispersed suffixes with small cofactors; [successive odd runs](research/first-descent.md#the-next-odd-run-strengthens-the-terminal-binary-condition) give a stronger height floor for a sparse bridge followed by a long odd run.
