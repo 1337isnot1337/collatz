@@ -426,3 +426,5 @@ The [single-wall entropy comparison](exceptional-paths.md#entropy-cost-of-occupa
 The [moving-floor comparison](exceptional-paths.md#finite-window-entropy-above-a-moving-future-minimum) separates finite-word minimum corrections from the temporal estimate at growing relative height on one orbit.
 
 The [unrestricted-excursion drawup comparison](exceptional-paths.md#drawup-at-a-low-height-cutoff-with-unrestricted-excursions) isolates the joint recurrence problem from source compression and finite-word minima.
+
+The [two-sided trough comparison](exceptional-paths.md#two-sided-trough-cylinders-and-the-second-ballot-factor) credits the separate word tools and records sharpness for unrelated starts, not for one orbit.
