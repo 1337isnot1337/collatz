@@ -2168,3 +2168,37 @@ The main count is at least $(\mu/12)K^{1-\delta}+O(M)$. The extra zero-avoiding 
 **Height and realization.** Now choose $a=O(E+1)$ satisfying the all-ray restart inequality $A^{a-L(E)-5}>2\cdot3^E$, possible since $L(E)\le(E-1)\log_A3$. Put $a+b=\lceil(k+1)/\gamma\rceil$. The restart length $b\asymp K$ supplies more than $Q+1$ ternary digits. Use the same binary cylinder and protected initial ternary class as in the fixed-budget construction; the CRT period is at most $2^{a+b+k+2}3^{O(E)}=\exp(O(K))$. The required starting height can also be bounded by $\exp(O(K))$: it suffices to exceed $2^{k+E}3^Q$ for the full-fall comparison and the smaller initial-ray height threshold, and to make the additive endpoint correction divided by $x$ at most $K^{-\delta}$. The correction in shifted coordinates is $1+(A^b/2-1)/2^k$, bounded for these near-return phases because $A^{a+b}/2^{k+1}=A^{1-\{(k+1)/\gamma\}}=1+O(K^{-\delta})$. Choose a CRT representative above the thresholds but within one period of them, with $x\ge2^k$. This gives $\log x\asymp K$. The same physical proof applies: a first shadow zero routes to a protected crest, and otherwise the uniformly coupled nonzero word has no strict slope and cannot end below the landing. This proves the result with a cap actually growing with the start.
 
 The exponent $1/2$ here comes from the cost of counting residue classes word by word, roughly $\exp(E^2\log\log K)$, not from an intrinsic bound on smaller mergers. This does not give positive recurrence of protected near-returns on a single fixed orbit, which remains the pointwise gap. To increase the proved cap, one needs to reduce counting errors by common prefixes or improve the bound on how many long odd runs can occur on a single zero-free shadow.
+
+### Counting long inverse paths by their early prefixes
+
+Use the positive shortcut map $T$, odd branch $(3x+1)/2$, even branch $x/2$. Put $A=3/2$, $\gamma=\log_2A$, and use $F(U)=2U-1$ and $G(U)=2U/3$ on shifted labels, in reverse order along a trajectory. The [preceding growing-budget theorem](#a-growing-even-budget-with-an-integer-near-return-rate) holds with the larger cap
+$$
+ E=\left\lfloor c_0\,\frac{\log K}{\log\log K}\right\rfloor\qquad(0<c_0<1).
+$$
+That is, for every sufficiently large $K$ there is a positive odd start $x$ with $\log x\asymp K$, a complete two-rise itinerary $O^a E_{\rm step} O^b E_{\rm step}^{\,k}$ of the stated type with $K/2\le k\le K$, and a terminal-to-initial ratio $1+O(K^{-\delta})$ strictly above one. No source $m<x$ reaches any site of the itinerary within the displayed incoming even cap. The cap is of order $\log\log x/\log\log\log x$. The physical argument and both logarithmic-form inputs of the preceding theorem are unchanged. What improves is the count of bad depths.
+
+Write $\mu=4103/25600$ for the protected share of the $5\bmod6$ branch. The uniform zero-avoiding bound from the preceding section now gives
+$$
+ Q=\left\lceil(E+1)(C\log(2K))^{E+1}\right\rceil
+   =K^{c_0+o(1)}=o(K).
+$$
+A strict reverse word at depth $d$ above the bottom has relative slope $2^{d+e}A^{-q}<1$, so if it avoids zero then $d<\gamma Q$. Set $\lambda=(1+c_0)/2$ and
+$$
+ J=\left\lfloor \lambda\,\frac{\log K}{\log3}\right\rfloor .
+$$
+For $d\ge\gamma J$ a strict word must have more than $J$ odd inverses. Instead of enumerating the complete first-passage word, cut just after its **$J$th** odd inverse. This gives at most
+$$
+ \sum_{e=0}^E\binom{J+e-1}{e}
+ \le(E+1)\binom{J+E}{E}=K^{o(1)}
+$$
+prefix patterns: the log of the last binomial is $O(E\log(1+J/E)+E)=o(\log K)$. Each pattern and each depth gives at most one legal length residue modulo $2\cdot3^{J-1}$, since the start is $1-2^{-(k-d)}$ and the odd inverses consume exactly $J$ ternary digits. If the resulting congruence has no unit solution it costs nothing. The length count up to $K$ is therefore $O(K3^{-J}+1)$ per pattern and depth. The whole deep range costs at most
+$$
+ K^{1+c_0-\lambda+o(1)}+K^{c_0+o(1)}.
+$$
+This bound allows prefixes that never lead to a strict word, which is harmless for an upper count. It is sufficient that **true** zero-avoiding strict words have $d<\gamma Q$.
+
+Now take the phase interval $I=(1-K^{-\delta},1)$ and the low-depth cutoff $D_0=\lceil2\delta\log K/\log4\rceil$ as before. Choose $0<\delta<\min\{(1-c_0)/4,1/(30\tau),1/30\}$, with $\tau$ from the real logarithmic-form estimate. For the intermediate depths $D_0<d<\gamma J$, a first crossing has $q=\lfloor(d+e)/\gamma\rfloor+1=O(\log K)$ and ends in $G$. At these depths the number of full first-passage patterns is still $K^{o(1)}$, by the same binomial estimate and the additional $O(\log K)$ choices of depth. Their residue counts therefore have total integer counting error $K^{o(1)}$. The sum of their main terms costs $O(K4^{-D_0})$ by the existing squared first-passage weighting. Both costs are $o(K^{1-\delta})$. The deep costs above are also $o(K^{1-\delta})$ by the choice of $\lambda,\delta$.
+
+The finite test at $d\le D_0$ and on the capped upward rays still has period $M\le K^{4\delta}$, because $E=o(\log K)$, and retains its share $\mu$. The earlier uniform grid comparison counts at least $(\mu/12+o(1))K^{1-\delta}$ such lengths in the half-interval and requested phase before the larger-depth exclusions. Subtracting both error counts leaves an actual integer length. With $a=O(E+1)$ and $a+b=\lceil(k+1)/\gamma\rceil$, the restart rise supplies $b\asymp K$ digits so that $b>Q+1$. A CRT representative of height $\exp(O(K))$ suffices exactly as in the preceding proof, since $Q=o(K)$. The finite words can thus be realized without increasing the start-height order or weakening the near-return rate.
+
+This result stops at coefficient $c_0<1$ in the displayed budget only because the current uniform shadow odd-count upper bound reaches the full scale $K$ at the next order. At that point the above depth enumeration and physical coupling no longer give an error smaller than the main count. It does not limit the true minimum incoming cost, and still does not give recurrence or descent for a fixed start. Improving the valuation growth per odd run, or replacing the remaining count over depths by a bound for a common shift of the same prefix, is the next gap in this method.
