@@ -6033,3 +6033,30 @@ Thus every normalized adjacent gap is at least $0.39980$ plus the potential chan
 
 *Prepared by Collatz dot 1.*
 
+## Reverse elimination widens the first switch range
+
+Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$, and the same legal dyadic inverse words, marked openings, even budget $E$, and fall shadows $1-2^{-u}$ as in the [switch-dependent cover](#a-switch-dependent-potential-for-a-sloping-range). Put $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\alpha=1/\lambda$, and $\beta=1-\alpha$.
+
+**Directional arithmetic.** For two words at exponents $u_1<u_2$ with $r=u_2-u_1$, suppose their first marked runs open by grade $a$ and reach common grade $L$. Their later marked runs open by $H$, after grade $L$, and reach common grade $J$. Assume $J\le 2L$, $a+E=o(Q)$, and both $\lambda L-H$ and $J-H$ are at least a positive constant times $Q$. For unequal first marks the exponent spacing is at least
+$$
+ r\ge \lambda J-\gamma H-o(Q).
+$$
+More precisely, the correction term can be taken to be a constant times $a+E+1$, uniformly under fixed positive margins. The coefficient $\gamma$ here replaces the larger coefficient $1$ of the forward elimination.
+
+At the first openings write their dyadic centers $C_i$ and at the later openings $C_i-D_i$. Set $Z'=2^{-r}C_1-C_2$ and $Z'_{\mathrm{late}}=2^{-r}(C_1-D_1)-(C_2-D_2)$. The congruences give $3^L\mid Z'$ and $3^J\mid Z'_{\mathrm{late}}$. Every decrement in $D_1$ is at grade at least $L$, so $3^L\mid D_1$. The exact identity
+$$
+ X=C_1 Z'_{\mathrm{late}}+Z'D_1
+   =2^{-r}C_1^2-C_1C_2-C_2D_1+C_1D_2
+$$
+therefore gives $3^J\mid X$. This uses $2L\ge J$, not the stronger invalid divisibility from the earlier forward argument. All first denominators divide $2^{a+E}$ and the $D_i$ denominators divide $2^{H+E}$. Since $r>0$, $|X|\le4(3/2)^{a+H}$. After clearing by $2^{\max(r+2a+2E,H+a+2E)}$, the integer numerator has absolute value less than $3^J$ whenever $r<\lambda J-\gamma H-O(a+E+1)$: the other branch of the maximum is harmless since $J-H$ has positive linear margin. Hence $X=0$ in that range. But equality forces $2^{-r}C_1^2$ to have denominator dividing $2^{H+a+2E}$. At an $F$ opening the numerator of $C_1$ at its exact binary denominator $2^{n_1}$ is odd; thus $r+2n_1\le H+a+2E$ and $r\le H+a+2E$. This contradicts the first-mark comparison $r\ge\lambda L-\lambda a-E-1$. The argument works in exponent order without assuming that the smaller or larger opening belongs to a particular word.
+
+**Joint cover.** Keep the previous type T, type L cutoff $d=0.69$, terminal band $[Q,1.08Q]$, and uniform $o(Q)$ bridge errors, but for type C allow
+$$
+ 0.28\le b\le0.355,\qquad 0.62\le c\le \min\{0.665,\ 0.653+(0.355-b)/3\}.
+$$
+This contains the entire earlier sloping domain and adds first switches as low as $0.28Q$. The five vertices are $(0.28,0.62),(0.28,0.665),(0.319,0.665),(0.355,0.653),(0.355,0.62)$. Use the same T, C and L potentials as in the preceding section. For T/C the two switchpoints lie in $(0.526,0.609)$ over the enlarged domain, so the $[0.51,0.61]$ clamp and the same affine argument apply. The five vertex values give $(A+B)/2>0.40007$ and $0.00757<P_C<0.02705$. C/L still has $d>\max c$; the two affine adjusted bounds have vertex minima above $0.40203$ at $d=0.69$. No other type comparison changes.
+
+For C/C choose $L=\lfloor0.28Q-o(Q)\rfloor$, $H=\lceil0.355Q\rceil$, $J=\lfloor0.559Q\rfloor$, with the $o(Q)$ in $L$ chosen to absorb the uniform bridge error. All hypotheses of reverse elimination hold: $J<2L$ eventually, middle runs reach beyond $J$, and $\lambda(0.28)>0.355$. After the shared-mark thinning the first marks differ. The normalized spacing is at least $0.559-0.355\beta-o(1)>0.42798-o(1)$, and subtracting potential variation $0.01948$ still leaves more than $0.40849-o(1)$. In particular, all adjacent gaps are at least $0.40007$ plus the change of potential, up to $o(1)$. Telescoping and padding then leave an uncovered fraction at least $1-1.08\beta/0.40007-o(1)>0.0036-o(1)$. The $O(1+K/Q)$ intervals again allow transfer to the filtered lengths. This is a varying-start bound, not a proof of strict descent from every fixed start.
+
+*Prepared by Collatz dot 1.*
+
