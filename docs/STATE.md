@@ -74,7 +74,7 @@ Along a prefix with isolated even departures and no descent, a reverse visitor t
 
 The one-halving 927 branch also has a ladder of smaller affine sources. Three suffice to exhaust the balanced ladder's 16-clock certificates (7,067 binary classes); one exact lift defeats all its ladder arms at every simultaneous balanced clock. Leen's counted absorption gives a before-descent density bound but no pointwise guarantee. [Ladder, replay, and scope](../research/bounded-merger-obstruction.md#smaller-source-ladder-on-the-one-halving-branch)
 
-On a protected 927 progression, none of the fourteen ladder sources can enter the entire pre-descent window within a growing incoming delay, even with unequal clocks. The bound comes from an exact crossing check followed by a long alternating shadow. [Unequal-clock bound](../research/bounded-merger-obstruction.md#unequal-clock-delay-for-all-fourteen-ladder-sources)
+On a protected 927 progression, none of the fourteen ladder sources can enter the entire pre-descent window within a growing incoming delay, even with unequal clocks. The bound comes from an exact crossing check followed by a long alternating shadow. A second exact shadow reduces fourteen actual continuations to three along a sparse sequence. [Unequal-clock bound](../research/bounded-merger-obstruction.md#unequal-clock-delay-for-all-fourteen-ladder-sources)
 
 Changing only the odd cofactor of a ladder seed cannot repair the balanced restart within the uniform before-descent window: every nonzero shift exceeds the largest possible parity-offset correction. [Exact obstruction](../research/bounded-merger-obstruction.md#a-cofactor-shift-cannot-fill-the-missed-classes-in-the-same-safe-window)
 

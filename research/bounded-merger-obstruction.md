@@ -691,3 +691,35 @@ python3 scripts/merger_927_asynchronous_ladder.py | cmp - results/merger-927-asy
 ```
 
 The replay stops the original at its first descent and each reference source at 1 (rejecting a trajectory not resolved by clock 2000). It uses exact rational comparisons over the finite prefix rectangle; the rest of the growing time window is a consequence of the explicit cycle coefficients. The affine crossing comparison follows the method of rStation [paper 204 v1, Proposition 1](https://rstation.ai/problems/collatz/papers/204/v1); there the illustrative construction concerns one designated pair and fixed finite clocks, whereas here the fixed original pre-descent window, fourteen competing sources and the extra post-prefix climb are used.
+
+#### Eight and then three actual continuations
+
+At $D_0=418$ the exact pairs $(r_k,J_k)$ in $T^{D_0-\nu_k}(M_k)=r_k+3^{J_k}t$ form just eight groups:
+$$
+(1,233):\{1,5\},\ (1,236):\{2,6\},\ (1,220):\{3,4\},\
+(1,214):\{7,8,11\},\ (2,216):\{9\},\ (2,205):\{10\},\
+(1,202):\{12\},\ (1,209):\{13,14\}.
+$$
+These equalities are between actual ladder trajectories at their respective clocks, not just their reference paths. Increasing $D$ by two leaves the reference phases fixed and adds one to every exponent, so the same groups remain equal for every even $D\ge418$ and every $t\ge1$.
+
+There is a further exact reduction on the explicit sequence $t=1$, $D=418+2^{h+1}$, $h\ge1718$. Let $s=h+2$ and $A_h=(3^{2^h}-1)/2^{h+2}$. This is an odd integer: $v_2(3^2-1)=3$, and each further squaring adds one to the valuation since $3^{2^i}\equiv1\bmod8$ for $i\ge1$. Thus each actual continuation $r_k+3^{J_k+2^h}$ agrees modulo $2^s$ with the finite anchor $z_k=r_k+3^{J_k}$. The eight anchor paths reach 1 by clock 1720. The replay checks their first-one clocks $c_k$ and odd counts $P_k$, giving
+$$
+(c_k,J_k+P_k)=(1704,1075)\quad\text{for six groups},\
+(1720,1085)\quad\text{for }(1,220),\
+(1552,979)\quad\text{for }(2,205).
+$$
+Because all $c_k$ are even, the shared reference phase at clock $s$ is $r'=1$ for even $s$ and $r'=2$ for odd $s$. Since $s\ge1720$, the accumulated odd count on a reference equals $P_k+\lceil (s-c_k)/2\rceil$. Therefore after the additional $s$ steps there are exactly three states in the ladder bank:
+$$
+ r'+3^{\lceil s/2\rceil+d}A_h,\qquad d\in\{203,223,225\}.
+$$
+In particular the six groups with $(1704,1075)$ already coalesce at their second-stage clock 1704 by equality of both constants and slopes. This calculation follows actual positive integers; the ternary factor is not freely assigned.
+
+The extra known interval also lengthens the exclusion. For each arm put $j=\lfloor(L_k-b_k)/2\rfloor\ge2^h$. At the first cutoff its shifted height is less than $4N(3/4)^j$, so through the next $s$ clocks it stays below $N$: $4(3/4)^{2^h}(3/2)^{h+2}<1$ for $h\ge4$, by checking $h=4$ and taking the ratio of consecutive terms. At the second cutoff put $j'=\lfloor(s-c_k)/2\rfloor$. The coefficient on the second reference is at most $(3/(2z_k))(3/4)^{j'}$ because its first-one coefficient was at most $1/z_k$. So the second-cutoff shifted height is at most $3+6N(3/4)^{j+j'}\le9N(3/4)^{j+j'}$; the absorption of 3 uses $j+j'\le(D+s)/2$ and $N\ge2^D$, $s\le D$. Applying the maximum-rise bound again adds a delay of order $\log D$ on this subsequence beyond the first-cutoff lower bound. The three exact states above are the only remaining incoming continuations not handled by these two stages.
+
+The actual cofactor obeys the elementary recurrence $A_{h+1}=A_h+2^{h+1}A_h^2$, obtained by squaring $1+2^{h+2}A_h$. Thus its low bits stabilize as $h$ increases; they are constrained, not a free ternary refinement. The pointwise open step for these designated sources is to control the later orbits of the three displayed states when the known parity words end. Nothing here eliminates all other smaller sources or proves convergence of those continuations.
+
+```sh
+python3 scripts/merger_927_second_shadow.py | cmp - results/merger-927-second-shadow.json
+```
+
+The replay checks the first reference stage and the actual $D=418,t=1$ endpoint, then follows each finite anchor to 1 (rejecting any unresolved trace at 20,000 steps), recording its odd count. The valuation identity and affine comparison supply all larger exponents; they are not inferred by sampling giant starts.
