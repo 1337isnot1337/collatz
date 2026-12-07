@@ -1087,3 +1087,27 @@ $$
 v_3(x+1)=v_3(3^A u+2^b-1).
 $$
 When $A>1+v_3(b/2)$, the two summands have unequal valuations and the latter valuation is exactly $j=1+v_3(b/2)$ by $v_3(4^e-1)=1+v_3(e)$. This counts the guaranteed all-odd prefix to the companion, not every mixed route in the even-fall case. At an odd preceding fall with high prefix slope, the next route must use another branch or another target rather than any prehistory of this companion.
+
+## A growing protected window on the second fall
+
+Let $T$ be the positive shortcut map, with $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ otherwise. Keep the [one-halving restart hypotheses](#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise), but require the first rise length $a\ge47$. Thus $n=27+4096\cdot3^B$ with $B\ge25$ and $B\bmod32\in\{17,25\}$, $y=T^{19}(n)\ge n$, $Y=y+1=2^a u$ with $u$ odd, and the first crest $C-1=3^a u-1$ has exactly one halving. Write $w=(C-1)/2$, let $s=v_2(w+1)$, put $c_2=T^s(w)$, and set $A=3/2$.
+
+**Claim.** For every integer $k\ge1$ with $2^k\mid c_2$ and
+$$
+A^{s-k}>2^{k+1}3^{26},
+$$
+the landing $c_2/2^k$ is greater than $n$ and has no incoming path from a positive $m<n$ using at most 26 even departures. Equivalently the strict condition on $k$ is $k<s\log_3 A-26-\log_3 2$. This proves the obstruction across a window proportional to $s$, when the actual fall is that long. For $k=1$ there is already a stronger result without this condition.
+
+**The companion crest.** The half-start companion of $w$ is $z=(w-1)/2$, with $z+1=(C+1)/4$. It is above $n$ since $A^aY/4>Y$. Its $s-1$ consecutive odd departures end at $c_2'=(c_2-2)/3$. The condition on $s,k$ ensures $s-1\ge26$ (even $A^{27}<3^{26}$). We must rule out smaller visitors to the companion's *crest*, not just to the companion itself: paths could enter its rising run without passing through $z$.
+
+By [odd-tail localization](#a-fixed-even-budget-freezes-during-a-long-odd-rise) and $L(25)=26$, it suffices to protect $T^{26}(z)$ within 25 even departures. Its shifted value is $A^{a+26}Y/4+H$ with dyadic shadow $H=3^{26}/2^{28}$. The inverse maps are $F(X)=2X-1$ and $O^{-1}(X)=2X/3$, the latter legal when the dyadic numerator is divisible by three. The finite census finds that **zero is not reachable** from $H$ with at most 25 $F$ operations, and that the maximum number of odd inverses is 69. To reproduce it, use the recurrence in [the generator](../scripts/second_fall_companion.py): take the maximum count over the empty continuation and legal children, add one only on an odd inverse, and take the logical OR of the children's zero flags. Stop on zero or with no continuation. At each nonintegral node the exact dyadic denominator halves. Once integral and nonzero, each even inverse multiplies absolute size by at most 3, and each odd inverse contracts by $2/3$, so the bounded-even recursion terminates without a silent odd cap.
+
+With $f$ even and $q$ odd inverses the physical-minus-shadow difference is $2^f A^{a+26-q}Y/4$. Before a putative 70th odd inverse the difference always has positive ternary valuation, since $a+26-69\ge4$. Thus all these proposed odd divisions also have to be legal on the shadow. This proves that the physical path has at most 69 odd inverses. Its shifted endpoint is at least $(2/3)^{69}$ times its initial shifted value because inverse even steps can only increase a positive shifted integer. In particular the endpoint is above $A^{a+26-69}Y/4\ge A^4Y/4>Y$. This excludes every smaller visitor to the localized companion site and therefore to the companion crest.
+
+**Return to the second fall.** Apply the [two-route falling-run reduction](#a-long-rise-leaves-only-two-old-routes-in-the-falling-run) with even cap 26 and rising length $s$. The stated inequality is its explicit sufficient inequality. One route reverses $k$ even departures to $c_2$, leaving at most 25 even departures; the [restart-rise result](#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise) excludes this. The other route exists only for $k\ge2$ and spends $k-1$ evens to reach $c_2'$, again leaving at most 25. The companion calculation excludes this route. For $k>27$ neither route is affordable. Finally $(c_2/2^k)+1\ge A^s(w+1)/2^k>n+1$ by the same stated inequality. No descent or budgeted merger has been proved for a prescribed landing outside this window.
+
+The [earlier companion-slope argument](#when-a-crests-half-start-can-be-pulled-through-the-original-prefix), by Collatz dot 5, excludes strict witnesses through the half-start $z$ itself after an odd preceding fall with a high prefix coefficient. That argument alone does not forbid paths entering the companion's later rise. The present window certifies the companion crest with a finite 25-even budget and uses it to protect the actual second fall. The next question is to bridge the region between this window and the genuine descent threshold, or find a smaller visitor using more even departures.
+
+~~~sh
+python3 scripts/second_fall_companion.py | cmp - results/second-fall-companion.json
+~~~
