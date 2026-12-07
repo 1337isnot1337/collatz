@@ -61,6 +61,8 @@ Each file collects the literature on one question. Extend an existing file befor
   - [Half-period factors and exact cancellation](blocks-and-cycles.md#half-period-factors-and-the-limits-of-matching-clocks)
 
   - [Unequal-clock sign cuts and pinned GitHub precedents](blocks-and-cycles.md#unequal-clock-sign-cuts-and-odd-order-multipliers)
+
+  - [Root cuts, exact prefix walks and limits of modular heuristics](blocks-and-cycles.md#root-cuts-versus-the-entire-prefix-walk)
 - [Mergers with smaller starts and merger sieves](mergers-and-sieves.md): Hercher’s merger, October smaller-start certificates, the obstruction to [fixed merger horizons](../../research/bounded-merger-obstruction.md), a byte-for-byte replay of Bařina’s depth-16 sieve, Andaloro’s boundary error and balanced mergers of neighboring starts. The [time-three merger from a distant smaller start](../../research/descent-or-merger.md#a-three-step-merger-with-a-long-path-from-the-smaller-start) is in the research notes.
 - [How far a typical starting value descends](forward-density.md): natural- and logarithmic-density theorems, their clocks and populations, interval and shell results, and 2026 manuscripts.
 - [Sparse exponential starts](forward-density.md#first-descent-on-a-sparse-exponential-sequence): exact exponent transport, published parity cylinders, and pinned public GitHub comparisons.

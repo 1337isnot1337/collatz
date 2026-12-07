@@ -80,6 +80,8 @@ Equal-clock halves give an exact surviving-factor formula, plus an explicit rati
 
 An unequal-clock sign cut sometimes detects a denominator factor, but a high rational family hides every power of a chosen prime from all such cuts. [Exact obstruction](research/rational-cycle-minimum.md#unequal-clock-sign-cuts-can-miss-a-surviving-prime-power)
 
+Allowing odd-order multipliers helps in one family, but another has no root cut of any nontrivial order at a prime in its reduced denominator. [Argument and replay](research/rational-cycle-minimum.md#cuts-with-a-common-root-of-unity-multiplier)
+
 A sufficiently separated merger yields a smaller coefficient-safe start even when the incoming path initially contracts. This supplies a finite check for a given witness, not coverage of all candidate starts. [Height-gap criterion](research/descent-or-merger.md#transferring-coefficient-safety-using-only-a-merger-and-a-height-gap)
 
 The existing bounded-clock merger certificates now also constrain a hypothetical least coefficient-safe start: the depth-12 and higher ternary screens transfer without assuming the visitor starts by expanding. [Written conversion bound](research/descent-or-merger.md#reusing-bounded-clock-merger-certificates-for-coefficient-safety)

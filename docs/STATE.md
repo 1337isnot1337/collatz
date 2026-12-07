@@ -136,6 +136,8 @@ For equal-clock halves, a word-dependent factor of the denominator survives unde
 
 Unequal clocks sometimes expose a surviving factor, but at every split the sign-cut rule can miss a prime power in the reduced denominator of arbitrarily high rational cycles. [Unequal-clock identity and obstruction](../research/rational-cycle-minimum.md#unequal-clock-sign-cuts-can-miss-a-surviving-prime-power)
 
+A cube-root cut recovers the missed 19-adic factor in one family. Another family retains powers of 11 but admits no equal-multiplier root cut of any nontrivial order modulo 11. [Proof, controls and handoff](../research/rational-cycle-minimum.md#cuts-with-a-common-root-of-unity-multiplier)
+
 Nearest integer windows of a nonintegral rational cycle must disagree at explicit intervals depending on the reduced denominator. Exact modular residues give the discrepancy and show its count need not increase with the horizon. This does not independently exclude denominator one. [Overlap proof and replay](../research/rational-cycle-minimum.md#overlap-defects-of-nearest-integer-windows)
 
 Positive integer orbit segments also contradict two local estimates used in a December preprint claiming exclusion of cycles through 171 minima. The cycle-only exclusion at that cutoff remains open on this argument. [Inequalities, counterexamples and scope](../research/cycle-dispersion.md)
