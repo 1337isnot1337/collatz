@@ -130,6 +130,8 @@ The [physical-tail comparison and small-height closure](../research/bounded-merg
 
 The [twelve-even first-divergence counterexample](../research/bounded-merger-obstruction.md#the-twelve-even-boundary-is-sharp-on-an-actual-clock-four-landing) is sharp: two fresh minimum-budget words first merge at clock four on one actual progression. The larger lower-tier source alone extends on one ternary class.
 
+A [linear residue-width bound](../research/bounded-merger-obstruction.md#a-linear-bound-on-the-width-of-a-retained-residue-class) controls equal-cost candidates without treating the distinct future ternary guards as interchangeable.
+
 Two distinct 927 continuations have an [identical shallow ternary profile](../research/bounded-merger-obstruction.md#full-ternary-profile-of-the-two-clock-34-families): the first budget-three arrival occurs at clock 34 on 383 of 729 classes, with different inverse words.
 
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
