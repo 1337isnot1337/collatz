@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Fixed-count Subspace Theorem bound](research/descent-or-merger.md#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count): the asymptotic incoming even budget is at least $(\log_2 3-o(1))\ell$ when the post-split even count is bounded.
+
 [Four-block shape bound](research/descent-or-merger.md#every-block-must-be-long-in-a-low-gain-four-block-arrival): every run must have positive proportional length unless an explicit radical gain occurs.
 
 [Finite four-block screen](research/descent-or-merger.md#exact-four-block-residue-screen-through-128-preceding-odds): three even inverses after the signed split require at least $\ell+3$ total through preceding rise length 128.

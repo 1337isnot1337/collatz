@@ -1,5 +1,7 @@
 # Research state
 
+For every fixed number of post-split even inverses, the positive split label has sharp exponential lower rate $3^{(1-o(1))\ell}$; hence the incoming even budget has asymptotic lower ratio $\log_2 3$ to the preceding rise length, uniformly in restart depth. The $p$-adic Subspace Theorem handles all simultaneous remainders without $abc$. A numerical cutoff and a bound for a growing number of even inverses remain open. [Fixed-count Subspace Theorem bound](../research/descent-or-merger.md#the-subspace-theorem-gives-the-sharp-exponential-rate-for-a-fixed-even-count)
+
 A subunit four-block arrival with even one odd run shorter than $(0.124993300\ldots-\epsilon)\ell$ forces a linear radical gain for large $\ell$. The bound increases with restart depth; near the previous depth threshold, the last two runs and the sum of the first two have forced proportions. [Four-block shape bound](../research/descent-or-merger.md#every-block-must-be-long-in-a-low-gain-four-block-arrival)
 
 A potential using the actual three-run switch pair admits a sloping region with second switch beyond $0.664Q$ at the early edge. With short-bridge two-run paths and movable runs of length at least $0.69Q$, more than $0.003-o(1)$ of filtered lengths remain uncovered in $[Q,1.08Q]$. [Switch-dependent potential](../research/descent-or-merger.md#a-switch-dependent-potential-for-a-sloping-range)

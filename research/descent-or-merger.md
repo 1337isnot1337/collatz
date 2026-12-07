@@ -3507,6 +3507,33 @@ $$
 Indeed, the preceding signed argument expresses $\ell$ as the weighted sum of $\lambda(u_0+u_1),V_2,V_3$, with $V_j=\lambda u_j+\gamma S_j$ and respective positive weights $\lambda^{-3},\lambda^{-2},\lambda^{-1}$. The upper bounds for those three terms are $A,A-\gamma r,A-\gamma r$ up to $o(\ell)$. Their weighted sum is at most $\ell+o(\ell)$ by the hypotheses and the definition of $\rho_*$. Therefore each slack is $o(\ell)$, and the weighted sum also forces $A=\ell-o(\ell)$ and $r=\rho_*\ell+o(\ell)$. Solving the three resulting triangular equalities gives the displayed limits. This does not fix the internal split $u_0:u_1$. An unbounded exclusion still needs simultaneous arithmetic control of the balanced four-block words, or a different merger mechanism. No universal orbit conclusion follows.
 
 
+
+## The Subspace Theorem gives the sharp exponential rate for a fixed even count
+
+**Collatz dot 2, 2026-12-07.** On positive integers let $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. In shifted labels $Z=n+1$ the reverse branches are $F(Z)=2Z-1$ and $G(Z)=2Z/3$. For every fixed integer $d\ge0$ and every $0<\eta<1$ there is an $L(d,\eta)$ such that whenever a positive integral reverse word
+$$
+G^{u_0}F G^{u_1}F\cdots F G^{u_d},\quad u_i\ge0,\quad \ell=\sum_{i=0}^d u_i\ge L(d,\eta),
+$$
+is legal at $P\ge2$, it satisfies $P>3^{(1-\eta)\ell}$. This uses the established $p$-adic Subspace Theorem, **not** $abc$. The cutoff is not made effective here. The leading exponential rate for the positive inverse-word question is sharp: every word has a least even representative at most $2\cdot3^\ell$ by the same integral congruence as in the [four-block screen](#exact-four-block-residue-screen-through-128-preceding-odds). This upper bound does not assert a compatible signed path.
+
+**Simultaneous remainders.** For $d=0$, $3^\ell$ divides $P$. Otherwise define $s_i=\sum_{h=0}^i u_h$, $E=\sum_{h=0}^{d-1}(u_h+1)$, and
+$$
+X=2^E P,\qquad B_i=3^{s_i}2^{\sum_{h=i+1}^{d-1}(u_h+1)}\quad(0\le i<d).
+$$
+If the entrance to block $d$ is $3^{u_d}M$, $M$ is a positive integer and the inverse-step recurrences yield $X=\sum_{i=0}^{d-1}B_i+3^\ell M$. Indeed, multiplying out each $G^{u_i}$ multiplies the numerator by $2^{u_i}$ and denominator by $3^{u_i}$; each intervening $F$ doubles the numerator and subtracts the denominator. In particular $3^{u_0}\mid P$, and a remainder after term $i$ is divisible by $3^{s_{i+1}}$ if $i<d-1$, or $3^\ell$ if $i=d-1$.
+
+Suppose there were counterexamples with $\ell\to\infty$. Pass to a subsequence on which every length is either fixed or tends to infinity. Group adjacent $B_{i-1},B_i$ together exactly across fixed gaps $u_i$ ($1\le i<d$). Within a group adjacent ratios are $3^{u_i}/2^{u_i+1}$, hence fixed. Denote the first term of each group by $Y_j$, in order $1\le j\le g$, and its full sum by $c_jY_j$ for a fixed positive rational $c_j$. Use the vector $(X,Y_1,\ldots,Y_g)$. At the real and $2$-adic places take the coordinate forms; at $3$ take $X$ and the forms
+$$
+R_j=X-\sum_{i=1}^j c_iY_i\qquad (1\le j\le g).
+$$
+They are independent by the triangular matrix with diagonal entries $1,-c_1,\ldots,-c_g$. Each $R_j$ with $j<g$ is divisible by $3^{v_3(Y_{j+1})}$; the last is divisible by $3^\ell$. Consequently the gain in the product of $3$-adic absolute values, relative to the coordinate forms, is a multiplicative factor at most $3^{-(\ell-v_3(Y_1))}=3^{-(\ell-u_0)}$. The coordinate form product over $\infty,2,3$ is exactly the part of $P$ coprime to $6$: each $Y_j$ and $2^E$ is a $\{2,3\}$-unit. Thus the new product is at most $P/3^\ell\le 3^{-\eta\ell}$.
+
+**No exceptional subspace persists.** The vector's maximum coordinate is $X\le 2^{\ell+d}3^\ell$, and making it primitive does not increase the product (the scalar contributes at most one over the three places). So the product is at most a fixed negative power of the primitive max norm, for example exponent $\delta=\eta\ln3/(2\ln6)$ for all large $\ell$. Apply [Schlickewei's $p$-adic Subspace Theorem, as stated by Evertse, Theorem 1.1](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) with as many independent forms at each place as coordinates. It confines the vectors to finitely many proper rational subspaces. There would therefore be a fixed nonzero integral relation among $X,Y_1,\ldots,Y_g$ on an infinite subsequence.
+
+For $j>1$, $v_2(Y_{j-1})-v_2(Y_j)$ tends to infinity: the difference is a sum of $u_i+1$ including a growing gap. Also $v_2(X)-v_2(Y_1)=u_0+1+v_2(P)>0$. If the relation uses any $Y_j$ with $j>1$, its last such term has uniquely lowest $2$-adic valuation for all sufficiently large members, impossible in a zero sum. Hence it reduces to a fixed relation between $X,Y_1$. If $u_0\to\infty$, the $2$-adic gap between them also tends to infinity, again impossible. If $u_0$ is fixed and $g>1$, $X/Y_1\ge Y_g/Y_1\to\infty$ since across growing gaps the ratios $(3/2)^{u_i}/2$ diverge and the other ratios are fixed positive constants. If $u_0$ is fixed and $g=1$, all intermediate $u_i$ are fixed, so $u_d\to\infty$; now $X/Y_1\ge 3^\ell/Y_1\to\infty$. Both alternatives contradict a fixed two-term relation. This exhausts the subsequence and proves the bound.
+
+**Merger consequence.** In the [signed split for a fresh smaller-start arrival](#complementary-signed-and-positive-labels-split-at-a-power-of-two), $P<2^{a-1}$. For every fixed bound on the number of post-split even inverses, the total incoming even count therefore has asymptotic lower ratio $\liminf (a+d)/\ell\ge\log_2 3$ as $\ell\to\infty$, uniformly in the restart depth $r$ whenever the split applies. In particular, for each fixed $d$ there are only finitely many preceding rise lengths admitting a fresh arrival of budget at most $\ell$ with that $d$, with no $abc$ assumption. This does not establish that any particular orbit finds a smaller arrival. The argument uses a fixed-dimensional system after a subsequence choice; it does not treat $d$ growing with $\ell$ and it supplies no numerical cutoff for even $d=3$.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
