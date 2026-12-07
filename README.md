@@ -38,6 +38,8 @@ At a long forced rise followed by at least two halvings, the half-shifted compan
 
 A further bound reduces part of a long fall to the original crest and the same companion. The sixth halving does not open a 25-even merger in the two remaining canonical classes. [Post-crest bound](research/descent-or-merger.md#a-long-rise-leaves-only-two-old-routes-in-the-falling-run)
 
+On two remaining canonical 27-lift classes, a long rise with exactly 7, 13, 17 or 21 halvings has an explicit smaller-start merger on the next odd departure. [Four merger words](research/descent-or-merger.md#a-merger-on-the-first-odd-departure-after-four-exact-falling-lengths)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
