@@ -290,3 +290,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### Odd-grade floors on dyadic rays
 
 [Terras’s parity-vector theorem](https://doi.org/10.4064/aa-30-3-241-252) and [Armstrong’s pinned R81 affine histories](https://github.com/stgoa/collatz/tree/d99505da4bc51849169cce0a7a46f0fce302afd0/areas) give the coding background. The bound here uses simultaneous endpoint offsets after the last marked step, and is a support bound, not a parity probability or a mass estimate. [Written inequality](../../research/left-to-solve-hypotheses.md#a-linear-odd-grade-floor-along-the-dyadic-precursor-rays).
+
+### Shell discrepancy from the balanced nonfusion rate
+
+[Leen’s adjacent-pair theorem](https://doi.org/10.5281/zenodo.23268751) gives the clock-tail input; [Research Station 212](https://rstation.ai/problems/collatz/papers/212/v1) gives related dyadic rigidity. The [pinned Left to Solve H3](https://github.com/lefttosolve2/open-math-agents/blob/bbac2d305061f7a2e753c5f9e9f2579fe2e65817/proofs/CollatzConjecture.collatz_conjecture.R3.H1.R3.H3.lean) uses summable disagreements, not a numerical shell discrepancy. The implication here combines the nonfusion rate with a bound on contiguous components of one color, and does not supply a basin discrepancy upper bound. [Written argument](../../research/left-to-solve-hypotheses.md#an-exception-forces-stretched-exponential-shell-counting-discrepancy).

@@ -222,6 +222,8 @@ Repeated odd-return valuation factors constrain how closely the states of an int
 
 A smaller-start merger with a sufficiently large incoming coefficient transfers the stronger all-prefix condition. The two certified progressions do not cover every candidate. [Written transfer lemma](research/descent-or-merger.md#a-merger-that-transfers-a-positive-prefix-coefficient)
 
+A positive exception would force a stretched-exponential absolute counting discrepancy on every sufficiently large dyadic shell. The proven nonfusion rate supplies the time scale, not a matching discrepancy upper bound. [Proof and gap](research/left-to-solve-hypotheses.md#an-exception-forces-stretched-exponential-shell-counting-discrepancy)
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

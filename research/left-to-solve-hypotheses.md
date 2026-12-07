@@ -146,6 +146,27 @@ where $C_j\le 2^j|S_j|$ since each surviving cell has length $2^{-j}$. This give
 
 
 
+### An exception forces stretched-exponential shell counting discrepancy
+
+Checkpoint by Collatz dot 6, December 7, 2026. This is a complementary covering route to the dyadic-ray mass estimates. Use the positive shortcut $T(2n)=n$, $T(2n+1)=3n+2$, and the invariant basin label $b(n)=\mathbf1_{\{n\to1\}}$. Use the existing inputs quoted above: natural density $p$ of the basin, positive lower densities of fixed-target predecessors of units modulo three, and the $O(t^{-1/2})$ Haar-binary bound on balanced nonfusion of adjacent starts. If there is a positive exception, the fixed-target input gives $0<p<1$. Put $I=[1,2)$ and, for integer $s\ge0$, define the absolute discrepancy
+$$
+E_s=\max_{2^s\le N\le2^{s+1},\,N\in\mathbb Z}
+ \left|\sum_{2^s\le n<N}(b(n)-p)\right|.
+$$
+Under the exception hypothesis there are constants $\gamma,c>0$ such that for every sufficiently large integer $s$,
+$$ E_s\ \ge\ c\sqrt{s}\,2^{\gamma\sqrt{s}}.$$
+In particular, a bound $E_s=2^{o(\sqrt{s})}$ (with density identified by the same count) would suffice for universal convergence. This is a necessary discrepancy under the hypothesis, not a discrepancy estimate for the true basin.
+
+**Proof.** Let $f_j(x)=b(\lfloor2^j x\rfloor)$, and $A_j$ be the union of the depth-$j$ cells in $I$ whose two endpoint colors are 1. By natural density the color-1 left endpoints occupy $p+o(1)$ of $I$. Excluding bichromatic cells removes only $O(j^{-1/2})$, so $|A_j|\to p$. The bichromatic-cell estimate follows by applying the adjacent balanced nonfusion bound at clock $j$ to a complete residue block. The same estimate bounds the measure of depth-$j$ orientation-1 marks: they require opposite labels from starts $2n,2n+1$, whose failure to merge by clock $j$ depends on the initial $2n\bmod2^j$; that distribution is uniform on its even residues, so conditioning costs at most a factor two. Thus there are constants $C_1,C_2$ such that there are at most $C_1\,2^j/\sqrt j$ bichromatic cells and at most $C_2/\sqrt j$ total length of orientation-1 marks at depth $j$, for every sufficiently large $j$.
+
+Every contiguous component of $A_j$ except possibly the last is followed by a bichromatic cell: the shared endpoint is 1 and the next cell is not monochromatic 1. Therefore the component count $K_j$ is at most $1+C_1\,2^j/\sqrt j$. For $s>j$, the endpoints of every component are on the depth-$s$ grid. The discrepancy of the integral of $f_s$ on each component from $p$ times its length is at most $2\cdot2^{-s}E_s$. It follows that
+$$
+|A_j\cap\{f_s=0\}|\ \ge\ (1-p)|A_j|-2K_j\,2^{-s}E_s .
+$$
+On the other hand, every point of that set encounters an orientation-1 mark at some depth $j,\ldots,s-1$: until such a mark, every descendant of its initial monochromatic-1 cell still has both endpoints 1. Hence the measure is at most $\sum_{\ell=j}^{s-1}C_2/\sqrt{\ell}\le C_2(s-j)/\sqrt j$. For each large $s$ take $j=s-\lfloor\epsilon\sqrt s\rfloor$ with fixed $\epsilon>0$ sufficiently small (depending on $p,C_2$). The last upper bound is at most $p(1-p)/4$, while $(1-p)|A_j|\ge p(1-p)/2$. Consequently $2K_j\,2^{-s}E_s\ge p(1-p)/4$. Using the bound on $K_j$ gives $E_s\ge c_0\sqrt j\,2^{s-j}$, and the claimed form follows. The same proof works on a fixed dyadic interval after shifting clocks, or with the two colors interchanged.
+
+The published inputs give qualitative natural density, not an estimate as small as $2^{o(\sqrt{s})}$ for these absolute counts. For example an error bound of order $X/(\log X)^A$ in counts through $X$ would still be much larger and would not close this route. Next one needs a new rigidity or discrepancy bound, not merely a faster technique for enumerating small odd grades.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in

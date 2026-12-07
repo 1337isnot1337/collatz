@@ -314,6 +314,8 @@ Using Lau’s fixed-target bound, every residue modulo $2^k$ contains at least $
 
 Even allowing both forward shortcut prefixes to have any lengths bounded by a common $H$, the two arms $x$ and $9x-1$ can land on fixed opposite-color dyadic rays for only finitely many $x$. A comparison proof using inverse transport therefore needs genuinely new odd branches or orbit-dependent clocks. [Bounded-prefix obstruction](../research/left-to-solve-hypotheses.md#bounded-shortcut-prefixes-do-not-repair-the-two-ray-transport)
 
+A positive exception would force a stretched-exponential absolute counting discrepancy on every sufficiently large dyadic shell. The proven nonfusion rate supplies the time scale, not a matching discrepancy upper bound. [Proof and gap](../research/left-to-solve-hypotheses.md#an-exception-forces-stretched-exponential-shell-counting-discrepancy)
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

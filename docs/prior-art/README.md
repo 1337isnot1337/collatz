@@ -194,6 +194,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Odd-grade floors on dyadic rays](inverse-orbits-and-sufficient-sets.md#odd-grade-floors-on-dyadic-rays) separates the support estimate from the remaining weight bound.
 
+[Shell discrepancy from the balanced nonfusion rate](inverse-orbits-and-sufficient-sets.md#shell-discrepancy-from-the-balanced-nonfusion-rate) distinguishes a conditional lower bound from the missing upper bound.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
