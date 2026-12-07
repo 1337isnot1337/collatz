@@ -80,6 +80,8 @@ Each file collects the literature on one question. Extend an existing file befor
 
 - [Simple-segment corrections and fixed-seed matching](inverse-orbits-and-sufficient-sets.md#simple-segment-corrections-and-fixed-seed-matching): Weaver’s packing bound, fixed-anchor collision counts, and pinned public-repository limits.
 
+- [Normalized inverse limits and paired compactness](inverse-orbits-and-sufficient-sets.md#normalized-inverse-limits-and-the-paired-compactness-gap): single-anchor correction laws, pinned landing-code scope, and the missing two-anchor separation.
+
 ## Search scope and replays
 
 The source search followed the classical bibliographies and the references in recent manuscripts, then searched by theorem terminology, author, and alternative names. Terms included *Syracuse*, *open nodes*, *coefficient stopping time*, *circuits*, *paradoxical sequences*, *smaller preimages*, *predecessor density*, *first passage*, *wave-minima*, *unit equations*, and *mixed-base termination*. The exceptional-trajectory section records a case where searching the original conjecture’s title alone missed an earlier argument. The search covers work located by this date. No exhaustive priority determination is implied. [Lagarias’s bibliography through 1999](https://arxiv.org/abs/math/0309224) · [Bibliography for 2000–2009](https://arxiv.org/abs/math/0608208)

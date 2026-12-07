@@ -126,6 +126,8 @@ The sharp nine-even detour can produce arbitrarily small visitors on refinements
 
 The repeatable calibration has a finite height range on any escaping orbit; its all-odd transport forces the signed-cycle word OEO. [Height barrier](research/descent-or-merger.md#the-repeatable-rule-has-a-finite-height-range-on-an-escaping-orbit)
 
+An infinite fixed disagreement cone forces matching real inverse limits on two unit histories. Compact separation would give a finite rational-interval certificate, once the latest-hit bounds are certified. [Proof and gap](research/left-to-solve-hypotheses.md#compact-inverse-limits-for-an-infinite-disagreement-cone)
+
 ## Repository layout
 
 | Path | Contents |

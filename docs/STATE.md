@@ -114,6 +114,8 @@ Weaver’s simple-segment occupation bound removes the odd-budget tilt entirely 
 
 A fixed disagreement cone meets each doubling ray only finitely often. A strict finite-entry gap at one cutoff would therefore give finite support, not only finite reciprocal mass. [Ray bound](../research/left-to-solve-hypotheses.md#uniform-distortion-and-a-finite-first-entry-gap)
 
+Any infinite paired disagreement cone forces an intersection of two compact real inverse-limit sets, with at least one matching unit history using infinitely many odd predecessors. Fixed affine-doubling rays cannot supply infinitely many paired hits. [Compact separation criterion](../research/left-to-solve-hypotheses.md#compact-inverse-limits-for-an-infinite-disagreement-cone)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
