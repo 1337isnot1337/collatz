@@ -1185,6 +1185,20 @@ A fresh word requires \(y\equiv2\pmod3\), since otherwise the only available inv
 
 Final divisibility requires each intermediate division: if a numerator does not clear its current power of 3, future doubling is a unit modulo 3 and subtracting an integer cannot cancel that failure. Conversely all legal inverses of positive integers are positive (the least legal odd-inverse target is 2). In the surviving row the forward word is \(\mathtt{OOOEOEO}\); all of its nonempty prefix coefficients exceed 1, with final coefficient \(243/128>27/16\). Since \(y\ge (3^{p_a}/2^a)n\), the prior coefficient transfer lemma applies: if \(n\) is coefficient-safe all the way forward, this gives a coefficient-safe start strictly below \(n\). No claim is made that every actual orbit visits this gate.
 
+### The next height band and two additional gates
+
+The same argument works up to \(y\le243n/128\), with an exact change at the height \(16y-23=27n\). Keep \(n\ge32\), \(3n/2\le y\), and the same local failure of all at-most-one-even witnesses. For a first two-even clock (or just a fresh word), the complete list in this wider band is:
+
+| Actual predecessor | \(y\bmod243\) | Additional height guard | Fresh reverse word |
+| --- | ---: | --- | --- |
+| Odd | 182 | \(16y-23\ge27n\) | EEOOOOO |
+| Even | 137 | None | OEOEOOO |
+| Even | 236 | \(16y-23\ge27n\) | OEOOEOO |
+
+Indeed the \(q\le4\) bound is unchanged, and at \(q=5\) the two-even slope \(128/243\) and the negative intercept give a source strictly below \(n\) even at the new upper edge. With fewer E's, a fifth O would likewise already yield a smaller witness. An initial OO is still forbidden: its slope \(4/9\) gives \((4y-5)/9<n\). Following the initial OE, three consecutive O's are forbidden because OEOOO has slope \(32/81\) and negative intercept. Two consecutive O's are now possible precisely when their legal prefix OEOO does not land below \(n\). This adds just OEOOEOO to the earlier three candidates. It has shifted expression \((128X-204)/243\), with residue 236. Both 236 and 182 are 20 modulo 27 and so the OEOO prefix test applies (for 182 this is a separate candidate, not a prefix of EEOOOOO). The OEEOOOO row remains excluded by its legal OO shortcut. This proves necessity and sufficiency under the stated cheaper-witness hypothesis. The new forward words OOOOOEE and OOEOOEO also have all prefix coefficients \(>1\); their terminal coefficient is the same \(243/128\), so the coefficient-safe transfer works throughout the enlarged band.
+
+No ratio constraint below \(3n/2\) needs a separate two-even gate for this strategy: any fresh word requires \(y\equiv2\bmod3\); at \(y<(3n+1)/2\) this already gives the cheaper source \((2y-1)/3<n\). The pointwise unresolved implication is that an arbitrary surviving orbit either descends or hits some qualifying landing; these local gates do not ensure it.
+
 ### An actual 927 lift and its full ternary refinement
 
 Let \(n_0=227591071=927+4096\cdot55564\) and \(N=n_0+2^{51}t\) for every integer \(t\ge0\). The actual prefix through first descent has 32 odds, first descends at 51, and has a two-odd crest after clock 12 with exactly one halving. At clock 50 the even predecessor is twice the landing, and
