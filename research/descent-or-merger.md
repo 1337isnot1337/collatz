@@ -3070,3 +3070,136 @@ Taking logarithms gives the result uniformly in $u$. A path with too few total r
 For example, for a fixed exponent, the interior of a dominant run beyond the right-end trimming above cannot be crossed by another center with overlapping grade interval. The open aggregate problem is now to count exponents with many successive dominant openings whose grade intervals need not occur at the same scales. Both lemmas permit widely separated bands on different exponents. They do not show that the translated width union misses a length on the linear scale, and do not prove fixed-start descent.
 
 *Prepared by Collatz dot 1.*
+
+## Nearby high-capacity shadows must spend more between shared openings
+
+Use shortcut Collatz on positive integers, $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. This concerns zero-free legal inverse words on $1-2^{-u}$ in shifted coordinates, with $F(U)=2U-1$ and $G(U)=2U/3$ when the numerator is divisible by three. After $q$ letters $G$ and $e$ letters $F$, let $n=q+e$ and use the [grade-interval value](#separation-at-any-odd-grade-and-the-cost-of-gradual-growth) $\Lambda=2^u(1-B/2^n)$, where the affine action so far is $(2^nU-B)/3^q$. A $G$ preserves $\Lambda$; an $F$ at new letter position $n'$ and unchanged odd count $q$ reduces it by exactly $3^q2^{u-n'}$. In particular the values at the successive odd-run openings on one path are distinct.
+
+**Two shared values impose a cost.** Let paths at exponents $u_1,u_2$ share two distinct values $\Lambda_{\rm old}>\Lambda_{\rm new}$, with each of these values attained at a prefix ending in $F$. Assume at most $E$ total even letters on each path. If $|u_2-u_1|>E+1$, at least one path uses **three or more** $F$'s between the two values. To show this, the second shared value fixes the same $u_i-n_i'$ at both final prefixes: their odd numerators $2^{n_i'}-B_i'$ give $v_2(\Lambda_{\rm new})=u_i-n_i'$. Divide the positive, common decrement by $2^{u_i-n_i'}$. For one $F$, the quotient is $3^{q_i'}$, where $q_i'$ is the odd count at the second prefix. For two $F$'s, let $m_i$ be the odd count at the first one and $g_i=q_i'-m_i$. The quotient is
+$$
+ 3^{m_i}(2^{g_i+1}+3^{g_i}).
+$$
+If $g_i=0$ this is $3^{q_i'+1}$. If $g_i\ge1$ it has valuation exactly $m_i$ and unit factor $2^{g_i+1}+3^{g_i}>1$, strictly increasing with $g_i$. Thus equal quotients either both belong to the nontrivial-unit case and force equal final odd counts, or both are pure powers of three and force final odd counts differing by at most one. Equality of $u_i-n_i'$ and the bound on final even counts would then imply $|u_2-u_1|\le E+1$. This proves the cost claim, including the cases of adjacent even letters and mixed one- versus two-letter segments.
+
+A segment with three $F
+
+**Many common values at close exponents.** Fix $0<\beta<\theta<1$. Let $K\to\infty$, $1\le E=E(K)=o(\log K)$, and suppose both $u_i\in[1,K]$ admit zero-free words reaching $\lfloor K^\theta\rfloor$ odd letters at even cost at most $E$, with $|u_2-u_1|\le K^\beta$. The two paths through that odd grade share at least
+$$
+ (\theta-\beta-o(1))\frac{\log K}{\log\log K}
+$$
+distinct values at odd-run openings. Indeed, truncate both words exactly at that grade. Their used odd runs partition the continuous odd clock, apart from endpoints; a used run starting at $q$ may end earlier than the available maximal odd grade, which only makes the following argument stronger. Remove the last $(E+K^\beta+1)\log_3 2+1$ grades of each used run (drop the whole run if shorter). On
+$$
+ [K^\beta(\log K)^3,\;\lfloor K^\theta\rfloor]
+$$
+the removed measure, in the coordinate $\log(E+x+1)$, is $o(1)$ for each path, because at most $E+1$ strips of size $O(E+K^\beta)$ were removed and the denominator there is at least $K^\beta(\log K)^3$. Any initial $G$-only run from the shadow has length at most $1+\log_3 K$ by the elementary valuation of $2^u-1$ and lies below the displayed range. All other surviving grades belong to intervals with prefix ending in $F$. On the grades surviving both trimmings, the preceding grade-overlap bound forces the two $\Lambda$ values to be identical. Their total common logarithmic measure is $(\theta-\beta-o(1))\log K$. By the uniform [next-run bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), any single run occupies at most $\log(1+C\log(2K))$ in that logarithmic coordinate. Each value occurs at most once per path, so division gives the stated count.
+
+If also $|u_2-u_1|>E+1$, order the shared values in their common decreasing order. Each consecutive pair spends at least five $F These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (\tfrac52(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<\tfrac52(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with total even cost five or six, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
+s cannot share its quotient with a segment using just one. Write its odd gaps between successive $F
+
+**Many common values at close exponents.** Fix $0<\beta<\theta<1$. Let $K\to\infty$, $1\le E=E(K)=o(\log K)$, and suppose both $u_i\in[1,K]$ admit zero-free words reaching $\lfloor K^\theta\rfloor$ odd letters at even cost at most $E$, with $|u_2-u_1|\le K^\beta$. The two paths through that odd grade share at least
+$$
+ (\theta-\beta-o(1))\frac{\log K}{\log\log K}
+$$
+distinct values at odd-run openings. Indeed, truncate both words exactly at that grade. Their used odd runs partition the continuous odd clock, apart from endpoints; a used run starting at $q$ may end earlier than the available maximal odd grade, which only makes the following argument stronger. Remove the last $(E+K^\beta+1)\log_3 2+1$ grades of each used run (drop the whole run if shorter). On
+$$
+ [K^\beta(\log K)^3,\;\lfloor K^\theta\rfloor]
+$$
+the removed measure, in the coordinate $\log(E+x+1)$, is $o(1)$ for each path, because at most $E+1$ strips of size $O(E+K^\beta)$ were removed and the denominator there is at least $K^\beta(\log K)^3$. Any initial $G$-only run from the shadow has length at most $1+\log_3 K$ by the elementary valuation of $2^u-1$ and lies below the displayed range. All other surviving grades belong to intervals with prefix ending in $F$. On the grades surviving both trimmings, the preceding grade-overlap bound forces the two $\Lambda$ values to be identical. Their total common logarithmic measure is $(\theta-\beta-o(1))\log K$. By the uniform [next-run bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), any single run occupies at most $\log(1+C\log(2K))$ in that logarithmic coordinate. Each value occurs at most once per path, so division gives the stated count.
+
+If also $|u_2-u_1|>E+1$, order the shared values in their common decreasing order. Each consecutive pair spends at least four $F$'s across the two paths, since at least one path uses three and the other uses at least one. These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (2(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<2(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with three and four even letters, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
+s as $g,h\ge0$ and factor out the power $3^m$ from the first even letter. Its remaining factor is
+$
+ 2^{g+h+2}+3^g2^{h+1}+3^{g+h}.
+$
+If $g\ge1$ this is a unit at three greater than one. If $g=h=0$ it is seven. For $g=0,h\ge1$ it is $3(2^{h+1}+3^{h-1})$, with unit factor greater than one (for $h=1$ the factor is five). None is a pure power of three. Hence, at the stated separation, each interval between shared values costs at least five even letters across the two paths: totals at most four would be covered by the one/two-letter cases or by the impossible three-versus-one case.
+
+**Many common values at close exponents.** Fix $0<\beta<\theta<1$. Let $K\to\infty$, $1\le E=E(K)=o(\log K)$, and suppose both $u_i\in[1,K]$ admit zero-free words reaching $\lfloor K^\theta\rfloor$ odd letters at even cost at most $E$, with $|u_2-u_1|\le K^\beta$. The two paths through that odd grade share at least
+$$
+ (\theta-\beta-o(1))\frac{\log K}{\log\log K}
+$$
+distinct values at odd-run openings. Indeed, truncate both words exactly at that grade. Their used odd runs partition the continuous odd clock, apart from endpoints; a used run starting at $q$ may end earlier than the available maximal odd grade, which only makes the following argument stronger. Remove the last $(E+K^\beta+1)\log_3 2+1$ grades of each used run (drop the whole run if shorter). On
+$$
+ [K^\beta(\log K)^3,\;\lfloor K^\theta\rfloor]
+$$
+the removed measure, in the coordinate $\log(E+x+1)$, is $o(1)$ for each path, because at most $E+1$ strips of size $O(E+K^\beta)$ were removed and the denominator there is at least $K^\beta(\log K)^3$. Any initial $G$-only run from the shadow has length at most $1+\log_3 K$ by the elementary valuation of $2^u-1$ and lies below the displayed range. All other surviving grades belong to intervals with prefix ending in $F$. On the grades surviving both trimmings, the preceding grade-overlap bound forces the two $\Lambda$ values to be identical. Their total common logarithmic measure is $(\theta-\beta-o(1))\log K$. By the uniform [next-run bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), any single run occupies at most $\log(1+C\log(2K))$ in that logarithmic coordinate. Each value occurs at most once per path, so division gives the stated count.
+
+If also $|u_2-u_1|>E+1$, order the shared values in their common decreasing order. Each consecutive pair spends at least four $F$'s across the two paths, since at least one path uses three and the other uses at least one. These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (2(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<2(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with three and four even letters, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
+s across the two paths by the decrement analysis. These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (2(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<2(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with three and four even letters, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
+s cannot share its quotient with a segment using just one. Write its odd gaps between successive $F
+
+**Many common values at close exponents.** Fix $0<\beta<\theta<1$. Let $K\to\infty$, $1\le E=E(K)=o(\log K)$, and suppose both $u_i\in[1,K]$ admit zero-free words reaching $\lfloor K^\theta\rfloor$ odd letters at even cost at most $E$, with $|u_2-u_1|\le K^\beta$. The two paths through that odd grade share at least
+$$
+ (\theta-\beta-o(1))\frac{\log K}{\log\log K}
+$$
+distinct values at odd-run openings. Indeed, truncate both words exactly at that grade. Their used odd runs partition the continuous odd clock, apart from endpoints; a used run starting at $q$ may end earlier than the available maximal odd grade, which only makes the following argument stronger. Remove the last $(E+K^\beta+1)\log_3 2+1$ grades of each used run (drop the whole run if shorter). On
+$$
+ [K^\beta(\log K)^3,\;\lfloor K^\theta\rfloor]
+$$
+the removed measure, in the coordinate $\log(E+x+1)$, is $o(1)$ for each path, because at most $E+1$ strips of size $O(E+K^\beta)$ were removed and the denominator there is at least $K^\beta(\log K)^3$. Any initial $G$-only run from the shadow has length at most $1+\log_3 K$ by the elementary valuation of $2^u-1$ and lies below the displayed range. All other surviving grades belong to intervals with prefix ending in $F$. On the grades surviving both trimmings, the preceding grade-overlap bound forces the two $\Lambda$ values to be identical. Their total common logarithmic measure is $(\theta-\beta-o(1))\log K$. By the uniform [next-run bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), any single run occupies at most $\log(1+C\log(2K))$ in that logarithmic coordinate. Each value occurs at most once per path, so division gives the stated count.
+
+If also $|u_2-u_1|>E+1$, order the shared values in their common decreasing order. Each consecutive pair spends at least four $F$'s across the two paths, since at least one path uses three and the other uses at least one. These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (2(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<2(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with three and four even letters, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
+s as $g,h\ge0$ and factor out the power $3^m$ from the first even letter. Its remaining factor is
+$
+ 2^{g+h+2}+3^g2^{h+1}+3^{g+h}.
+$
+If $g\ge1$ this is a unit at three greater than one. If $g=h=0$ it is seven. For $g=0,h\ge1$ it is $3(2^{h+1}+3^{h-1})$, with unit factor greater than one (for $h=1$ the factor is five). None is a pure power of three. Hence, at the stated separation, each interval between shared values costs at least five even letters across the two paths: totals at most four would be covered by the one/two-letter cases or by the impossible three-versus-one case.
+
+**Many common values at close exponents.** Fix $0<\beta<\theta<1$. Let $K\to\infty$, $1\le E=E(K)=o(\log K)$, and suppose both $u_i\in[1,K]$ admit zero-free words reaching $\lfloor K^\theta\rfloor$ odd letters at even cost at most $E$, with $|u_2-u_1|\le K^\beta$. The two paths through that odd grade share at least
+$$
+ (\theta-\beta-o(1))\frac{\log K}{\log\log K}
+$$
+distinct values at odd-run openings. Indeed, truncate both words exactly at that grade. Their used odd runs partition the continuous odd clock, apart from endpoints; a used run starting at $q$ may end earlier than the available maximal odd grade, which only makes the following argument stronger. Remove the last $(E+K^\beta+1)\log_3 2+1$ grades of each used run (drop the whole run if shorter). On
+$$
+ [K^\beta(\log K)^3,\;\lfloor K^\theta\rfloor]
+$$
+the removed measure, in the coordinate $\log(E+x+1)$, is $o(1)$ for each path, because at most $E+1$ strips of size $O(E+K^\beta)$ were removed and the denominator there is at least $K^\beta(\log K)^3$. Any initial $G$-only run from the shadow has length at most $1+\log_3 K$ by the elementary valuation of $2^u-1$ and lies below the displayed range. All other surviving grades belong to intervals with prefix ending in $F$. On the grades surviving both trimmings, the preceding grade-overlap bound forces the two $\Lambda$ values to be identical. Their total common logarithmic measure is $(\theta-\beta-o(1))\log K$. By the uniform [next-run bound](#a-fixed-budget-obstruction-across-the-whole-near-return-fall), any single run occupies at most $\log(1+C\log(2K))$ in that logarithmic coordinate. Each value occurs at most once per path, so division gives the stated count.
+
+If also $|u_2-u_1|>E+1$, order the shared values in their common decreasing order. Each consecutive pair spends at least four $F$'s across the two paths, since at least one path uses three and the other uses at least one. These charges use disjoint segments. Hence
+$$
+ E\ \ge\ (2(\theta-\beta)-o(1))\,\frac{\log K}{\log\log K}.
+$$
+In particular, for any $c<2(\theta-\beta)$, under the cap $E\le c\log K/\log\log K$ and for all sufficiently large $K$, two distinct exponents both supporting the stated large odd clock are either at most $E+1$ apart or more than $K^\beta$ apart. This is a local spacing restriction, not an improvement of the existing global cardinality bound at the early prefix cutoff.
+
+The exact pairwise obstruction leaves open the size of one exceptional exponent's width, and does not constrain widely separated groups. The next step is to classify equality of the shared decrement with three and four even letters, or to bound the width inside one isolated group by a separate argument. Pointwise first descent is not proved.
+
+*Prepared by Collatz dot 1.*
