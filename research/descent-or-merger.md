@@ -4545,3 +4545,42 @@ This remains valid even when an individual short gap causes two exclusion interv
 For instance take $a=o(Q)$, $H=\lfloor0.23Q\rfloor$, $J=\lfloor0.62Q\rfloor$, $E=o(Q)$, and $R=11/10$. Then $g/Q\to(1.01\lambda-0.23)/2>0.685$, whereas $w/Q=1.1\gamma<0.644$ and $d_{\rm LE}/Q\to0.39\lambda<0.619$. The lower bound on the uncovered fraction exceeds $0.045-o(1)$ when $Q=o(K)$. For polynomial sublinear $Q$ the uniform rotation-grid comparison transfers this fraction: individual gaps are bounded below by a positive multiple of $Q$, so there are $O(1+K/Q)$ covering intervals. This expands the earlier early-opening range in a joint cover of the stated early and late classes. It does not cover all middle splits or late paths with no earlier run reaching $J$, and cannot sum an arbitrary number of bands. Fixed-start first descent remains open.
 
 *Prepared by Collatz dot 1.*
+
+
+## A grade potential covers all short-bridge two-run splits in one narrow band
+
+Use the positive shortcut Collatz map, $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. For integers $1\le u\le K$ use the zero-free shifted shadows $1-2^{-u}$ with inverse letters $F(U)=2U-1$ and $G(U)=2U/3$, legal at numerator multiples of three. Grade counts the $G$ letters. A run opens at a prefix ending with $F$. Put $\lambda=\log_2 3$, $\gamma=\lambda-1$, $\alpha=1/\lambda$. Fix positive target grades $Q\to\infty$ with $Q=o(K)$ and integer bounds $a,G_0,E$ with $a+G_0+E=o(Q)$, $E\ge1$. Consider all words of even cost at most $E$ ending in an odd run from grade $h<Q$ through some grade $q\in[Q,1.005Q]$. Require either $h\le a$, or a distinct earlier run opening by grade $a$ and reaching grade at least $h-G_0$. The bridge and the earlier prefix may contain other runs subject to these budgets. Then a positive fraction of fall lengths in $[K/2,K]$ avoid the strict-slope intervals of this entire class, with no excluded range of split grades $h$. The lower fraction is
+$$
+ 1-\frac{1.005\gamma}{0.372\lambda}-o(1)>0.002-o(1).
+$$
+
+**Comparing split grades.** At each eligible exponent select a minimum-even witness stopped at $Q$. This preserves the hypotheses, and surrounds every original strict-slope interval by $[u,u+1.005\gamma Q]$. Mark the terminal opening and the earlier opening in the two-run case. In the $h\le a$ case let both marks be that terminal opening. Equal earlier marks imply exponent distance at most $a+E$ by the exact valuation at 2. Equal terminal marks imply distance $O(a+G_0+E+1)$ by the [moving-split bound](#a-moving-split-cannot-widen-a-shared-terminal-opening) (use $H=Q-1$ for its diameter assertion). Equal cross marks with a distinct earlier run are impossible: since the terminal mark reaches $Q$, continuing instead from the earlier mark of the other word reaches $Q$ with fewer evens and opens by $a$. Equal cross marks in the one-run case reduce to one of the two equalities already bounded.
+
+Select a left-to-right greedy subsequence of eligible exponents separated by more than a fixed $M=O(a+G_0+E+1)=o(Q)$ larger than the two equality bounds. Each omitted exponent is within $M$ to the right of a selected exponent. For consecutive selected exponents let $r$ be their distance and $x,y$ their respective $h/Q$. Then
+$$
+ \frac r{\lambda Q}\ \ge\ d(x,y)-O((a+G_0+E+1)/Q),\qquad
+ d(x,y)=
+ \begin{cases}
+ \max(x,1-y,y-\alpha x), & x\le y,\\
+ \max(y,1-x,x-y), & x\ge y .
+ \end{cases}
+$$
+The smaller of $x,y$ comes from comparing earlier marks through grade $\min(h_1,h_2)-G_0$ (if this grade is at most $a$, the term is absorbed by the error). The term $1-\max(x,y)$ comes from comparing terminal marks through $Q$. For the cross term compare the earlier mark of the word with the larger split grade, through that grade minus $G_0$, with the terminal mark of the word with the smaller split. When $x\ge y$, ordinary overlap gives $x-y$ up to the error. When $x\le y$, the larger exponent has the earlier opening, at grade at most $a$. The directional numerator bound from the [common-target replacement](#a-late-terminal-run-can-be-replaced-when-its-earlier-opening-synchronizes) gives
+$$
+ \lambda (h_2-G_0)
+ < \max(h_1,a)+E+1+\max(\gamma h_1,r+\gamma a).
+$$
+If the first term of the inner maximum suffices, then $h_2-h_1=O(a+G_0+E+1)$ and the cross term $y-\alpha x$ is at most $x$ plus the error. Otherwise the term $r+\gamma a$ gives the claimed directional bound. When the larger split belongs to the one-run case both grades are at most $a$ and the terminal comparison suffices. This reasoning uses distinct marks after the greedy thinning; it does not assume any independence of successive exponents.
+
+**A potential for every split transition.** Set $t=0.372$, $c=3t-1=0.116$, and
+$$
+ \phi(z)= -0.4\min(c,(t-z)_+)+0.6\min(c,(z-(1-t))_+).
+$$
+For all $x,y\in[0,1]$, $d(x,y)\ge t+\phi(y)-\phi(x)$. Here are the cases.
+- For $x\ge y$, $\phi$ is nondecreasing, so only $d<t$ needs attention. It forces $x>1-t$, $y<t$, $x-y<t$, hence $x<2t$ and $y>1-2t$. The potential drop is $0.6(x-(1-t))+0.4(t-y)$, at least the smaller of those two deficits without the weights. The latter bounds $t-d$ because $d\ge1-x,y$.
+- For $x\le y$, split $[0,1]$ into low $[0,t]$, middle $[t,1-t]$, and high $[1-t,1]$. Both in the low or high region gives $d\ge1-t$ and a potential increase at most $0.6c$; both in the middle gives $d\ge t$ with no increase.
+- For low to middle, $\max(1-y,y-\alpha x)\ge(1-\alpha x)/2$. This exceeds $t+0.4\min(c,t-x)$: check the affine endpoints $x=0,1-2t,t$, using $0.630<\alpha<0.632$. For middle to high, $\max(x,y-\alpha x)\ge y/(1+\alpha)$, which exceeds $t+0.6\min(c,y-(1-t))$ by the affine endpoints $y=1-t,2t,1$. For low to high, write $p=t-x\ge0$, $s=y-(1-t)\ge0$. Then $y-\alpha x=1-(1+\alpha)t+s+\alpha p$, which exceeds $t+0.6\min(c,s)+0.4\min(c,p)$ since $1>(2+\alpha)t$ and $\alpha>0.4$.
+
+Summing the inequalities over consecutive selected exponents telescopes the $\phi$ terms. For $N$ representatives meeting the length window after padding, their extent is at most $K/2+O(Q)$ and at least $(N-1)(\lambda t Q-O(a+G_0+E+1))-O(Q)$. The exclusion intervals per representative have length at most $1.005\gamma Q+M$, giving the stated fraction. If $Q$ is between fixed positive sublinear powers of $K$, the same estimate applies after the near-return phase and periodic filters by the [uniform rotation-grid count](#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters): the cover has $O(1+K/Q)$ component intervals. The small positive margin is for one narrow band only. Many medium runs or bridges of length comparable with $Q$ are not handled, and no fixed-start first descent follows.
+
+*Prepared by Collatz dot 1.*
