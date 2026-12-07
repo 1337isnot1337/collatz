@@ -923,6 +923,47 @@ On a hypothetical positive nonperiodic orbit, all inputs are distinct. [Garc√≠a‚
 
 **Exact boundary for mixed offsets.** Suppose instead an alternate word of the same length has $k$ extra odds and shifted numerator $B'$, while the original has numerator $B$ and $a_v$ odds. If both start E and it meets the same endpoint from an integer shifted cut $Z$, set $\Delta=C/3^k-Z$. For $k\le a$ this is an even integer: $3^{a_v+k}\Delta=B'-B$ is an even difference of odd numerators. Write $S=B/3^{a_v}$. Its first E gives $\Delta\ge1-S/3^k$. If $C/3^k$ stays bounded and the entire actual future is sufficiently high that $(C/3^k)\,S/C<1$, any such alternate must have $\Delta\ge2$. Thus changing the offset, not merely extending the identical-offset lookahead, is a concrete avenue left by the obstruction. This inequality neither constructs a mixed visitor on every orbit nor says all incoming words have this matching form.
 
+## Mixed deficits 2 and 4 produce new smaller visitors
+
+**Proved (Collatz dot 2).** Use positive shortcut clocks, and in shifted coordinates write $E(X)=(X+1)/2$, $O(X)=3X/2$. For a word $v$ of length $L$ and odd count $a$, let its offset numerator $B(v)$ satisfy $v(X)=(3^aX+B(v))/2^L$. The original start is $n=2^K u-1$, $u$ positive and odd. After $O^K$ its shifted crest is $C=3^K u$. For an actual suffix $v$ beginning E, and an alternate word $W$ of the same length beginning E with $a+k$ odds, consider
+\[
+ B(W)=B(v)+\Delta\,3^{a+k},\qquad k>0,\quad K\ge k.
+\]
+Then $W(C/3^k-\Delta)=v(C)$. The binary cylinder for the original word is the unique class
+\[
+ 3^{K+a}u+B(v)\equiv0\bmod 2^L .
+\]
+An integer endpoint of a formal word at an integer start forces every step to be physical: a first wrong parity would produce an odd numerator over 2, and every subsequent step strictly increases such a binary denominator. Thus the whole identity is physical whenever the proposed cut is a positive shifted state at least 2. The positive deficits in this template are even since both numerators are odd.
+
+**The least positive deficit.** With $\Delta=2$, the cut itself supplies the visitor $m=3^{K-k}u-3$, smaller than $n$ whenever $m>0$ and $3^{K-k}\le2^K$. If $K>k$, the cut has unshifted value divisible by 3. Its only positive ancestors are its own dyadic multiples, since an odd departure cannot produce a multiple of 3 and halving preserves divisibility by 3 in both directions. This explains exactly why a fixed surplus and deficit 2 cannot rescue arbitrarily long initial rises by a mixed pullback: for $u\ge3$, if $3^{K-k}>2^K$ no visitor through this cut is smaller than $n$.
+
+For example with $K=8,k=3$, the following two pairs have $a=4$, incoming clock 11 and original clock 19. The original homogeneous prefix coefficients are all at least one, so every original member is certified **before descent**. The full periods in $n$ are $2^{19}$. Neither original suffix has an equal-numerator positive odd surplus at any of its prefixes.
+
+| Actual suffix $v$ | Alternate $W$ | $B(v)$ | Base $(n,m,\text{meeting})$ |
+| --- | --- | ---: | --- |
+| EOEOEOEEOEE | EOOEOOOEOEO | 2445 | $(303871,288438,308018)$ |
+| EOEEEEOOOEE | EOOOEEOOOEO | 3237 | $(2815,2670,2855)$ |
+
+**Deficit 4 and a genuine mixed pullback.** On shifted labels $F(X)=2X-1$ and $G(X)=2X/3$. The inverse block $FGG$ (applied in that order) gives
+\[
+ 3^b v_0-4\ \longmapsto\ 8\cdot3^{b-2}v_0-4\qquad(b\ge2).
+\]
+Both divisions are legal because the constant of the first doubling is $-9$. This is the shifted negative-five cycle: the deficit 4 returns unchanged. If $K=3k$, repeat it $k$ times from $3^{2k}u-4=C/3^k-4$ to reach $n+1-4$. Hence an offset pair with deficit 4 gives an equal-clock merger with $n-4$: the incoming word is $(OOE)^kW$, the original is $O^{3k}v$, and the complete odd counts are also equal. In these pairs the direct cut $3^{2k}u-5$ is **larger** than $n$; it is the mixed pullback that creates the smaller source.
+
+| $K,k$ | Actual suffix $v$ | Alternate $W$ | $B(v),B(W)$ | Base $(n,n-4,\text{meeting})$ |
+| --- | --- | --- | ---: | --- |
+| $9,3$ | EOEEEEOOEE | EEOOEOOOEO | $1335,4251$ | $(45567,45563,46190)$ |
+| $12,4$ | EOEEEOEEEE | EOOEOEEOOO | $1053,3969$ | $(3387391,3387387,3862808)$ |
+
+These have full periods $2^{19},2^{22}$ respectively. Every original prefix coefficient is at least one, and the replay finds no positive equal-offset surplus at any prefix of either original suffix. These classes also cannot contain a **least coefficient-safe** start. Indeed the complete original and incoming coefficient is the same $c$, but the minimum incoming prefix coefficient is below $1/2$ (respectively $729/2048$ and $177147/524288$). The meeting value $Y$ satisfies $0<Y/c-n<2$, by the exact offset formula. If $n$ were coefficient-safe, the incoming vertex at that minimum has size at most $Y D_{\min}/c<(n+2)/2<n$, and all its later coefficients up to the meeting expand by the strict minimum property. Its coefficient to the meeting exceeds $c$, so chaining the common tail makes it coefficient-safe as well.
+
+**Finite scope of the census.** The script exhausts this specific deficit-2 template through original clock 20, with $v$ beginning EO, coefficient-safe finite original prefixes and no positive equal-offset surplus at any prefix of $v$. It requires $3^{K-k}\le2^K$, and counts only binary classes inside the 144 old binary parents of the depth-12 merger sieve. The 16 eligible word/length records yield 16 distinct binary lifts modulo $2^{20}$ across seven parents, hence cover 80 of the old lifted binary-by-mod-9 classes. Adding the two explicit deficit-4 families gives 73 distinct binary lifts at width 22, or 365 classes modulo $9\cdot2^{22}$ relative to the old 720-class sieve. This count is not an assertion of disjointness from every other later sieve, or of earliest arrivals by unrestricted paths. The uniform census uses starts at least $2^{20}$ to make positivity immediate; the displayed reference identities also hold at their smaller positive bases.
+
+~~~sh
+python3 scripts/merger_deficit_two_sieve.py | cmp - results/merger-deficit-two-and-four.json
+~~~
+The replay fixes the original-clock bound before enumerating words, reconstructs each binary residue, and checks actual parities and equal endpoints to the displayed clocks. The next pointwise question is whether a fixed unresolved orbit must realize any mixed offset with a usable pullback; the positive cylinders above do not establish that.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
