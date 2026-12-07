@@ -1845,3 +1845,29 @@ where $\widetilde w_k$ is the bit at backward distance $k+1$ and $a_k$ counts it
 For these fixed-$a$ incoming words the integers $A=2^L\beta_L$ are all distinct: if two forward lists of odd positions first differ, the lowest power of 2 at that first unmatched position survives in their numerator difference, with odd coefficient. Also $A=O(2^L)$, while $3^a\asymp2^L$. Thus each class of $A$ modulo $3^a$ has only bounded multiplicity, leaving $\gg\binom La/L$ distinct incoming center residues. For sufficiently high centers in such a residue the computed predecessor $ (2^Lx-A)/3^a$ is a positive integer realizing the specified incoming word by the exact word cylinder. Every incoming-outgoing pair gives one residue modulo $V_L$. Multiplying the two lower counts and using Stirling proves the stated order.
 
 Dropping the incoming upper bound cannot give the same gain by a two-window cylinder argument alone: any center $x$ can be furnished with an all-even incoming word by starting at $2^Lx$, which meets the lower floor but imposes no ternary constraint on $x$. One-sided finite-horizon survivor centers already have the larger order in (42). The open step is a recurrence condition for true minima on one orbit, including the possibilities of a short incoming clock or an incoming window starting arbitrarily high above the next trough.
+
+### Under supercritical Bernoulli statistics, trough bridges form a renewal law
+
+**Proved conditional restriction (Collatz dot 5).** Let $T$ be the shortcut map on positive integers. Assume an escaping positive orbit has limiting empirical parity law Bernoulli$(p)$ with $\theta=\log_3 2<p<1$, in the sense of convergence of frequencies of every fixed finite word. Put $F_j=a_j-j\theta$ in discrepancy units and $A=\{F_j>0\text{ for all }j\ge1\}$ in the symbolic law. A finite word $v$ of length $\ell$ is admissible here if
+$$
+ 0<F_\ell(v)<F_j(v)\qquad(1\le j<\ell),
+ \quad\text{and }F_\ell(v)>0\text{ also when }\ell=1.
+$$
+Then along the actual trough index (not ordinary time), any fixed list of consecutive bridge words has the product frequency of the laws
+$$
+ \mathsf P_{\mathrm{bridge}}(v)
+ =1_{\{v\text{ admissible}\}}\,p^{|v|_1}(1-p)^{\ell-|v|_1}.
+ \tag{59}
+$$
+In particular these weights sum to one. No finite parity law of an escaping integer is established by this statement.
+
+Under the stationary symbolic Bernoulli law, the event that a trough at time zero has its next bridge words equal to a specified list is exactly the event of the concatenated admissible words followed at their final endpoint by $A$. Indeed each bridge's interior lies strictly above its next landing and its next landing strictly exceeds its entrance; concatenating these inequalities proves both directions. Independence of future bits after the fixed total length gives $\mu_p(A)$ times the product in (59). The positive-drift density transfer proved above applies simultaneously to fixed parity windows and the finitely many future-minimum indicators that identify each such list. Thus the same time frequencies hold on the actual orbit. Dividing by its positive trough density $\mu_p(A)$ proves the claim. In the symbolic law on $A$, the next trough occurs at finite time because sums tend to infinity, so the individual probabilities exhaust all mass.
+
+**Clock tail with sharp exponential rate.** Let $I_p=\theta\log(\theta/p)+(1-\theta)\log((1-\theta)/(1-p))>0$. Under (59),
+$$
+ \mathsf P_{\mathrm{bridge}}(\ell)\ \ll_p\
+     (1+\ell)^{-3/2} e^{-I_p\ell}. \tag{60}
+$$
+The endpoint is the minimum of the positive future sums and so is at most the first-step discrepancy $1-\theta$. For each $\ell$ there are only a bounded number of terminal odd counts in $0<F_\ell\le1-\theta$. The killed centered-walk kernel gives probability $O((1+\ell)^{-3/2})$ at all these endpoints under Bernoulli$(\theta)$, keeping the path above zero. Changing the parameter to $p$ multiplies each word probability by $\exp(-I_p\ell+O_p(1))$, since $F_\ell$ is bounded. This proves (60). Along the denominators $q$ of upper continued-fraction convergents to $\theta$, the earlier unique-rotation count gives exactly $\binom q{a}/q$ admissible words with $a=\lceil q\theta\rceil$, for all sufficiently large such $q$. Stirling and the same likelihood change show that (60) also has a matching lower bound on this subsequence. In particular long incoming clocks are exponentially rare in this conditional regime; their density per trough equals that of long outgoing clocks by shifting the trough index by one.
+
+**The far-incoming case really is present in this symbolic regime.** For each fixed integer $L\ge1$, the actual time frequency of troughs preceded by $L$ even departures would be exactly $\mu_p(A)(1-p)^L$, by the same finite-word and future-minimum transfer (sample the indicator at offset $L$). At every such trough $x_t$, the preceding height $x_{t-L}=2^Lx_t$ is far above it, and none of the last $L$ dates can be a true trough since its future contains $x_t$. Thus the preceding trough clock exceeds $L$, apart from the initial boundary. A universal comparable incoming endpoint cannot be deduced from these parity statistics, even though the exceptional frequency decays. The remaining arithmetic question is whether a single positive integer can realize this renewal law at its troughs or whether moduli and bridge displacements obstruct it.
