@@ -1769,3 +1769,33 @@ Together with the two-site bound this gives $33/160+3/16=63/160$. Counting signe
 If that rise is complete, the first half of its crest also has no new inverse entrance: its shifted label is $(A^rX+1)/2\equiv2\bmod3$ for $r\ge1$, so every incoming path to that half either starts there or must undo the halving. For $r\ge2$ the half is itself still above $x$. The same smaller-source exclusion thus extends one more site whenever this first half is at least $x$.
 
 The varying-start near-return construction realizes the blocked classes at arbitrary height and with arbitrarily long actual following rises, by prescribing an additional all-odd parity prefix after the landing. The statement does not exclude a larger-budget path at a physical site, or force any recurrent pattern on a single orbit. The next unexamined step for this obstruction is the **second halving** of the rebound crest, where a new odd inverse can enter without following the crest.
+
+### Two protected rays control a complete one-halving restart
+
+Take the positive shortcut map $T$, odd branch $(3x+1)/2$, even branch $x/2$. Use shifted coordinates, $A=3/2$, and the left-to-right inverse letters $F(U)=2U-1$, $G(U)=2U/3$ when $3\mid U$. At an odd landing $x$ after a preceding $s$-odd rise and exact $k$-halving fall, put $X=x+1$ and $Z=1-2^{-k}$ as before. Work on $k\equiv5\bmod6$. The [second-halving result](#the-second-halving-is-a-sharp-boundary-for-the-actual-rise) already explains how Hercher's half-start witness opens an entrance after a sufficiently high rise and two actual halvings. Here the fall is instead **exactly one halving**.
+
+First enlarge the symbolic test from the ray $A^j Z$ to include the doubled ray $2A^j Z$, $j\ge0$, both relative to the same reference $Z$. At least $611/1280$ of the parent blocks every strict symbolic entrance on either ray, with no budget cap. For the doubled ray at $j=0$, $2Z\equiv1\bmod3$, and only $F$ is legal, preserving that residue. At $j\ge1$, remove initial $G$'s along the ray until the first deviation or the anchor. For an $F$-starting deviation at depth $j$ there must be more than $j$ odd inverses for strict slope. At the cut after the $j$th odd inverse the earlier [signed cut encoding](#a-positive-measure-obstruction-across-the-entire-rebound-rise) gives $2^{f+1}Z-B$, with at most $\lfloor(2^f-1)/3\rfloor$ distinct even reflected labels for $f$ doublings. A fixed cut now costs at most $9\cdot4^{-(f+1)}$ in conditional measure by the same first-passage weighting.
+
+The first $G$ requires an even number of $F$'s. For $f=2$ the only cut is $FFG$, with $B=2$; no cut with $f=3$ exists, since the reflected label after $FFG$ is $2\bmod3$ and all further doublings preserve that residue. On the doubled ray the $FFG$ cut has label $8Z-2\equiv2\bmod3$. Its tail must start with $F$ to have any odd inverses, so one can multiply its cost by $1/4$. The full adverse measure on the doubled ray is therefore at most
+$$
+\frac9{256}+\frac94\sum_{f\ge4}4^{-f}\left\lfloor\frac{2^f-1}{3}\right\rfloor
+\le\frac9{256}+\frac3{32}=\frac{33}{256}.
+$$
+Subtracting this from the $97/160$ protected share on the original ray proves the joint bound. These are measures on ternary length residues, not on the clock of an orbit.
+
+For physical paths fix an even cap $E\ge1$ and choose $H$ least with $A^H>2^{E+1}$. At a site $A^jX$ or $2A^jX$ a first crossing relative to $X$ needs at most $j+H$ odd inverses, so $s\ge H$ couples it with the symbolic test. Beyond the anchor, an $F$-starting strict word must reach a signed cut, which bounds the depth of any first deviation by the argument in the preceding section. The bounded test is therefore finite, periodic in the length, and retains the same protected-share lower bound. At $X\ge2^E3^H$ an expanding word with even inverses has excess slope at least $3^{-H}$ and intercept at least $-(2^E-1)$. Pure odd inverses stop at or above the anchors (there is no odd inverse on either anchor). Thus these length classes exclude every $m<x$ within budget $E$ throughout both physical odd rays, the one from $x$ and the one from $2X-1$.
+
+**Restart after exactly one halving.** Suppose the complete rise from $x$ has $a$ odd steps, the crest admits exactly one halving, and
+$$
+ A^{a-L(E)-2}>2\cdot3^E ,
+$$
+where $L(E)$ is the [finite signed odd-count bound](#a-fixed-even-budget-freezes-during-a-long-odd-rise). Write $w=(A^aX-1)/2$ for the new odd start. At every site from $w$ through the end of the odd rise starting there, there is still no smaller source $m<x$ within budget $E$. To prove it, note $w>x$ and localize by the existing odd-tail lemma to depths $j\le L(E)$ from $w$. At such a site the shifted label is $(A^{a+j}X+A^j)/2$, with dyadic shadow $A^j/2$. An incoming path from $m<x$ needs at least $q_0=a+j-1$ odd inverses, since the inverse even branches increase positive shifted labels and $A^2>2$. Its prefix through $q_0$ odds is coupled to the shadow, the original difference having ternary valuation at least $a+j$.
+
+If the shadow has not yet hit zero, it is a nonzero integer after $j+1$ inverse letters. Before denominator clearance, absolute value plus one grows by at most two per $F$. Afterward absolute value grows by at most three per $F$ and shrinks by $1/A$ per $G$. At most $j+1$ of the $q_0$ odds could precede clearance. Since $A^j/2+1\le2A^j$, its nonzero magnitude at the cut is at most
+$$
+2\cdot3^E A^j A^{-(q_0-j-1)}
+=2\cdot3^E A^{j-a+2}<1,
+$$
+a contradiction. As in the [previous one-halving identity](#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise), a first zero at depth $j+1$ can only reverse $EO^j$ or, when $j\ge1$, $EEO^{j-1}$, in forward order from zero. In the physical path these cuts are exactly the two shifted crests $A^aX$ and $3A^aX$, the latter reached after $a+1$ odd steps from shifted anchor $2X$. Both were excluded within budget $E$ by the joint ray test. This proves the restart obstruction. The first halving after the restart rise, if it occurs, still cannot add a smaller source: it is above $x$ under the same height condition and its only incoming last step is even.
+
+Thus a positive share of varying-start near-returns can remain protected through a sufficiently long one-halving rise and the entire next rise. The parity-cylinder construction can prescribe the long first rise, exactly one halving and the following run; this does not show a fixed start taking that pattern infinitely often. Beyond the restart the next issue is whether an additional halving opens a descendant of a **downward** companion that is still too high to be useful, rather than the immediate smaller half-start used at the preceding landing.
