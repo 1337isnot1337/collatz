@@ -182,6 +182,8 @@ Within a terminal equality group, well-separated fall exponents must occupy disj
 
 For a narrow band of terminal grades reached by one dominant final jump on the two-odd entrance, the translated strict-slope intervals leave over 55% of lengths in long windows unobstructed by that class. Different terminal bands and other paths are not covered. [Fall-length covering bound](research/descent-or-merger.md#dominant-terminal-jumps-leave-gaps-in-translated-fall-lengths)
 
+The length gaps for two bands of dominant final jumps survive the shrinking near-return phase and the existing periodic filter. A positive fraction remains, but other bands and inverse paths are still uncontrolled. [Joint phase count](research/descent-or-merger.md#fall-length-gaps-survive-the-near-return-phase-and-periodic-filters)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
