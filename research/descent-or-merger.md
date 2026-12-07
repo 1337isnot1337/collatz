@@ -389,3 +389,24 @@ So $Q_e(c_r+1)\le a+B-1$. The two shifted crests differ by $(3/2)^a(n-r)$, an in
 In particular take $r=27$ with crest $62$, using the forward-invariant set $\{1,\ldots,26\}\cup\{29,32,35,38,40,44,53,80\}$ in the [certified shadow sites](bounded-merger-obstruction.md#certified-shadow-sites-and-scope). It contains every smaller positive start and omits $62$. For every integer $B\ge2$, put $n_B=27+4096\cdot3^B$. It remains in the certificate's binary survivor class 27 and ternary survivor class 0 modulo 9. Its first block has $(a,b)=(2,1)$: its endpoint $(9n_B+5)/8$ is odd and strictly above $n_B$, and every earlier step in that block also stays above $n_B$. This endpoint is $1\bmod3$, so any nonempty path to it must end in the even shortcut from $c_{n_B}$. Hence **every** merger during this first complete block with a smaller positive start needs at least $\lceil B\log_2(3/2)\rceil$ incoming even departures (one more at the endpoint itself). The required bound along the displayed family is $\log_3(3/2)\log_2 n_B-O(1)$. This is a lower bound on one route, not an assertion that a first-block smaller visitor exists or that later blocks fail to descend.
 
 The next step is to track which protected lifts lose their obstruction at a later crest, using the original start as threshold. Pointwise existence of a later strict descent or smaller-start merger is still open.
+
+### The same lifts protect the second crest
+
+For $n=n_B=27+4096\cdot3^B$, the second crest is $T^8(n)=242+g(n-27)$ with $g=2187/256$: the shortcut word from $27$ is `OOEOOOOO` and is fixed on this binary class. Both complete blocks rise on the whole family. Their odd endpoints at clocks 3 and 9 have slopes $9/8$ and $2187/512$, and base values $31$ and $121$ respectively. Each block ascends to its crest before halving to that endpoint.
+
+All positive ancestors of $242$ are at least $27$, by the same finite invariant set. A second fact about the shadow suffices where the origin comparison from the first crest no longer works: **every** legal inverse word from $242$ has total slope at least one when composed with the forward prefix from $27$. Indeed, in unshifted coordinates an inverse word is $J(y)=\lambda y-\beta$, $\lambda>0$, $\beta\ge0$, by induction from the two inverse formulas. If $g\lambda<1$, then $27\le J(242)\le242\lambda<242/g<29$, so the word starts from $27$ or $28$ in forward time. The orbit of $28$ reaches $1$ without visiting $242$. The orbit of $27$ visits $242$ exactly once, at clock 8, and then reaches $1$ (the cycle $\{1,2\}$ excludes $242$). The only remaining word is the actual reverse prefix and has slope exactly one after composition. The two finite facts can be replayed with:
+~~~sh
+python3 - <<'PY'
+for n in (27, 28):
+    x, k, hits = n, 0, []
+    while x != 1 and k < 70:
+        if x == 242:
+            hits.append(k)
+        x = (3*x+1)//2 if x%2 else x//2
+        k += 1
+    print(n, x, k, hits)
+PY
+~~~
+The lines are `27 1 70 [8]` and `28 1 13 []`. This is a check of two entire forward orbits, since the stopping value is $1$ in both lines.
+
+If $2^{e+B}\cdot127<126\cdot3^B$, then $2^e(2/3)^{B+7}\cdot243<28$. At the base second crest, no inverse path within $e$ even inverses can reach $B+7$ odd inverses, since its endpoint would have shifted size below $28$. Meanwhile the crest shift $g(n_B-27)=16\cdot3^{B+7}$ consumes at least that many ternary digits. The sharp precision result therefore transports every legal word within this even budget, and the combined slope just proved implies that none gives a smaller start for $n_B$. Any incoming path to an earlier site through clock 8 can be extended to the crest using at most one extra even departure, while at clock 9 every nontrivial incoming path ends by halving the second crest, since the endpoint is odd and $1\bmod 3$. In particular with $e\ge1$ satisfying the strict inequality, the entire first two blocks admit no smaller-start merger with at most $e-1$ incoming even departures. The logarithmic obstruction therefore survives an intervening halving and a new odd rise. A general proof still needs a later site or larger budget that actually produces a witness.
