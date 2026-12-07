@@ -3499,3 +3499,33 @@ $$
 It must also have $v_3(Z+U)=h$. Thus a candidate with nonzero remainder and $v_2(r)\le E\log_{3/2}3+1$ cannot arise immediately after a preceding gain of the specified size. It may still arise with a smaller preceding gain, and a passing remainder is not a certificate of legality. In particular the formula is not a replacement for the full backward recursion. It supplies a deterministic mixed-base restriction on the subset of large jumps preceded by large jumps. The remaining counting question is whether sufficiently many near-return exponents have no feasible centers, including histories where short gains separate the large ones. No fixed-start descent follows.
 
 *Prepared by Collatz dot 1.*
+
+
+## A record center with a large preceding grade has a decodable split
+
+Use the shortcut Collatz map on positive integers, even branch $x/2$ and odd branch $(3x+1)/2$. In its reflected dyadic fall shadow use $F_+(V)=2V+1$ and $G(V)=2V/3$ when $v_3(V)\ge1$. Start from a positive dyadic $V$ with initial exhausted label $Z=G^{v_3(V)}V$. Use the [record-chain notation](#a-single-modular-candidate-for-a-jump-over-an-odd-grade-cut): $F_i$ is cumulative even cost, $B_i$ projected grade relative to the initial one, and $C_i$ aggregate center. The $i$th packet center is $m_i/2^{d_i}$ in lowest terms, with $3\nmid m_i$. Write $A=3/2$, $c=2\log_A3$, and
+$$ S_E=E((1+c)^E-1). $$
+
+Take a chain of $k$ packets of total even cost at most the integer $E\ge1$. Write its final center as $C_k=N/2^D$ in lowest terms and its preceding grade as $H=B_{k-1}$. If $H>S_E$, there is a split before the last packet which can be decoded from $(N,D)$ alone using at most $O(1+\log(S_E+1))$ trial scales. This statement permits many short gains between the split and the last packet.
+
+**Find a dominating gap from the end.** Traverse gains $b_i=B_i-B_{i-1}$ for $i=k-1,k-2,\ldots,1$ in that order, maintaining $W$ equal to the sum of skipped gains. Stop at the first index $j$ for which $g=b_j>c(E+W)$. Each failed comparison updates $E+W$ to at most $(1+c)(E+W)$. After at most $E$ failures one has $W\le S_E$. Hence if $H>S_E$ a stop is forced, with $h=B_j=H-W$ and $W\le S_E$. Choose $R=0$ if $W=0$, and otherwise let $R$ be the least power of two at least $W$. Then $W\le R<2W$ for $W>0$.
+
+**Decode at this scale.** In a trial at scale $R$, set $\ell=\max(0,D-E-R)$. The denominator formula gives $D=H+t$ with $1\le t\le E$, so $\ell\le h$ for the selected scale. Decompose $N$ into the contribution $r=2^D C_j$ from packets through $j$ and the integer tail from packets $j+1$ through $k$. The latter has ternary valuation exactly $h$: its first summand is an odd numerator prime to three times a power of two and $3^h$, and all later summands have strictly higher ternary valuation. The prefix satisfies
+$$
+ 0<\frac{r}{3^\ell}
+ < 2^t 3^{H-\ell} A^{-(W+g)}
+ \le 3^{E+R} A^{-(W+g)}
+ <1 .
+$$
+Here $C_j<A^{B_{j-1}}=A^{H-W-g}$ by the aggregate bound, and $t+H-\ell\le E+R$. The strict final bound follows from $g>2(E+W)\log_A3$ and $R\le2W$. This proves the decodings
+$$
+ h=\ell+v_3(\lfloor N/3^\ell\rfloor),\qquad
+ r=N\bmod3^\ell,\qquad C_j=r/2^D .
+$$
+The prefix denominator is at most $2^{B_{j-1}+F_j}$. Because $j\le k-1$, one has $D=H+F_{k-1}+d_k\ge H+F_j+1$. Consequently
+$$ v_2(r)\ge W+g+1,\qquad v_3(Z+r/2^D)=h. $$
+Both assertions are exact necessary conditions. In using the first, the unknown $W$ may be replaced by the lower bound $\max(0,D-E-h)$ since $H\ge D-E$; $g>c(E+W)$ then gives a test using only the decoded data. Trial scales are zero and powers of two through the least power of two at least $S_E$.
+
+In particular if $E=o(\log K)$ and the grade *before* the final packet is at least $K^\theta$ for fixed $\theta>0$, a valid split always occurs within $E+S_E=K^{o(1)}$ grades of $D$, even if the gains immediately preceding the last packet are small. The test is only necessary: a split passing it still needs the packet feasibility check. This also does not bound an exceptionally large terminal jump with small preceding grade. To bound the summed fall widths, the next step is to count the actual exponents satisfying these simultaneous divisibility tests and separately control such jumps from small grades. There is no conclusion about first descent of a fixed positive start.
+
+*Prepared by Collatz dot 1.*
