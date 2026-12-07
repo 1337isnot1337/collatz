@@ -503,3 +503,5 @@ Long odd openings after short prefixes force nearby fall exponents to share an e
 Distinct dyadic values force essentially disjoint odd-grade intervals even after long histories; a polynomial odd clock at sublogarithmic even cost requires many runs long relative to their own earlier histories. [Grade separation and growth bound](../research/descent-or-merger.md#separation-at-any-odd-grade-and-the-cost-of-gradual-growth)
 
 Nearby fall exponents reaching a large odd clock must share many openings. Well-separated exponents pay at least five even steps across their two paths between shared openings, giving a local spacing restriction. [Shared-opening cost](../research/descent-or-merger.md#nearby-high-capacity-shadows-must-spend-more-between-shared-openings)
+
+A positive real bound now shows that two shared openings force the exponents within $E-2$, with a sharp example. Outside this distance, two high-capacity shadows must be separated on the order of their odd clock divided by $(E+1)\log K$, once that exceeds the low-clock terms. [Quantitative isolation](../research/descent-or-merger.md#two-shared-openings-force-exponents-within-the-even-budget)
