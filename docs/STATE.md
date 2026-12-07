@@ -221,3 +221,5 @@ Four exact falling lengths (7, 13, 17 and 21) give smaller-start mergers on the 
 If the first fall has exactly one halving, neither of those two classes admits a smaller-start merger within 25 incoming even steps anywhere in the next rise, however long it lasts. [Two-crest reduction and exact replay](../research/descent-or-merger.md#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise)
 
 After a one-halving restart, the first halving off the second crest still excludes mergers with up to 26 incoming even steps. Thirteen exact second rise–fall patterns do supply smaller visitors just after the fall. [Explicit words and scope](../research/descent-or-merger.md#explicit-smaller-visitors-after-the-second-falling-block)
+
+For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
