@@ -254,6 +254,8 @@ A mixed incoming prefix makes a lower-grade shadow strictly improve the slope at
 
 A first-crossing bound leaves at least $9/25$ of odd fall residues blocked for all scaled companions at any fixed incoming odd cap. A quantitative rotation count realizes close positive-integer returns while that cap grows logarithmically with the fall length. This does not exclude larger budgets or paths bypassing the companions. [Measure, growing cutoff, and pointwise limit](../research/descent-or-merger.md#a-first-crossing-measure-bound-for-companion-routes-at-a-long-return)
 
+A direct even entry into a sufficiently deep odd rise requires growing even cost and nearly twice the depth in odd departures. After a one-halving restart its second positive shadow forces at least $j+A+4$ odd departures, with a stronger uniform bound from verified small seeds. On selected cofactors, an explicit two-cut path bypasses the earlier sites after any preceding fall length. [Bounds and construction](../research/descent-or-merger.md#signed-and-positive-cuts-for-direct-entries-into-an-odd-rise)
+
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
 
 Three explicit fall-length classes give small-budget mergers at near-return landings, including odd lengths congruent to 3 modulo 54. An exact two-even obstruction covers the other stated odd length classes. [Arithmetic criteria and scope](../research/descent-or-merger.md#exact-shallow-inverse-paths-at-a-near-return-landing)

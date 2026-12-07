@@ -34,6 +34,8 @@ A mixed incoming prefix does give a strict witness during the second fall on one
 
 A complementary bound shows that many close odd-fall returns block the full scaled-companion method even as its odd-step budget grows. Other incoming paths remain open. [First-crossing bound](research/descent-or-merger.md#a-first-crossing-measure-bound-for-companion-routes-at-a-long-return)
 
+A different mixed path can enter the second rise directly after any preceding fall length on selected binary and ternary classes. The two cuts explain its growing cost and why this is not an orbitwise selector. [Direct-entry construction](research/descent-or-merger.md#signed-and-positive-cuts-for-direct-entries-into-an-odd-rise)
+
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.

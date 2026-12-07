@@ -34,6 +34,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Fall-parameter first passage](mergers-and-sieves.md#first-passage-weights-for-fall-parameter-companions) compares the scaled-companion measure with inverse entropy bounds and actual shallow near-return witnesses.
 
+[Direct rise entries](mergers-and-sieves.md#direct-entries-into-a-rise-and-two-successive-shadows) credits the prior signed shadow and distinguishes the positive second cut and constructive bypass.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.
