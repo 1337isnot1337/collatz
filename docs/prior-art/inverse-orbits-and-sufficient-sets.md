@@ -302,3 +302,7 @@ The published affine coalescence framework [Petojević–Tamura, arXiv:2611.3942
 ### Quantitative logarithmic rotation on shells
 
 [Lagarias–Soundararajan, equation (5.11)](https://arxiv.org/pdf/math/0509175) quote Rhin’s linear-form bound, used here only to control gaps between convergent denominators. Their Benford theorem concerns typical finite orbits, not the basin-label shell discrepancy. [Leen’s adjacent balanced merger estimate](https://doi.org/10.5281/zenodo.23268751) supplies the other quantitative input; the shell deduction and stripe countermodel do not use repository parity counts. [Proof](../../research/left-to-solve-hypotheses.md#the-odd-rule-yields-quantitative-logarithmic-rotation-not-short-scale-mixing).
+
+### A compatible artificial labeling with small odd defects
+
+[Leen’s adjacent-pair theorem](https://doi.org/10.5281/zenodo.23268751) concerns real shortcut orbit mergers. [Lagarias–Soundararajan, equation (5.11)](https://arxiv.org/pdf/math/0509175) supplies the Diophantine bound used to keep the synthetic stripe frequencies polynomial. The construction preserves even inheritance exactly and has quantitative rotation and odd defects; it is not invariant under the true odd shortcut and says nothing about the existence of a Collatz exception. [Construction and scope](../../research/left-to-solve-hypotheses.md#a-cross-shell-countermodel-with-nearly-summable-odd-rule-errors).

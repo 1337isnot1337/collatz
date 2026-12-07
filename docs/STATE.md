@@ -326,6 +326,8 @@ Local means of the basin label on windows with $\log_2 R_s=o(\sqrt{s})$ stay nea
 
 The odd rule gives approximate logarithmic rotation and a quantitative in-shell discrepancy bound, but a stripe countermodel meets the one-shell estimates with much larger discrepancy than the covering criterion allows. [Proof and obstruction](../research/left-to-solve-hypotheses.md#the-odd-rule-yields-quantitative-logarithmic-rotation-not-short-scale-mixing)
 
+Exact doubling plus nearly summable rates of odd-rule violations still permit large shell discrepancies in an artificial labeling. The obstruction does not satisfy the exact odd rule. [Compatible countermodel](../research/left-to-solve-hypotheses.md#a-cross-shell-countermodel-with-nearly-summable-odd-rule-errors)
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)
