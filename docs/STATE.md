@@ -44,6 +44,8 @@ Leen’s odd-shell hitting-time law already implies the open dyadic-shell hypoth
 
 Using Lau’s fixed-target bound, every residue modulo $2^k$ contains at least $X^{3/4}$ starts below or equal to $X$ reaching any fixed target prime to three, for sufficiently large $X$ and uniformly when $3^k\le(\log_2 X)/4$. If an exceptional orbit exists, this gives both basin colors in each such class. It does not control the paired comparison at $x$ and $9x-1$ on the shared parameter of the mixed-triple test. [Transport proof and remaining step](../research/left-to-solve-hypotheses.md#fixed-target-predecessors-in-every-short-parity-cylinder)
 
+Even allowing both forward shortcut prefixes to have any lengths bounded by a common $H$, the two arms $x$ and $9x-1$ can land on fixed opposite-color dyadic rays for only finitely many $x$. A comparison proof using inverse transport therefore needs genuinely new odd branches or orbit-dependent clocks. [Bounded-prefix obstruction](../research/left-to-solve-hypotheses.md#bounded-shortcut-prefixes-do-not-repair-the-two-ray-transport)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
