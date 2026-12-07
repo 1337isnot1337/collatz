@@ -260,6 +260,8 @@ The [three-level rotation support comparison](inverse-orbits-and-sufficient-sets
 
 The [sampled jump-cycle comparison](inverse-orbits-and-sufficient-sets.md#two-level-sampled-equalities-and-rounded-jump-cycles) separates a finite rounded-rotation graph from Collatz cycles and orbit mergers.
 
+The [rounded jump survivor sieve](inverse-orbits-and-sufficient-sets.md#a-short-survivor-sieve-for-rounded-jump-transport) distinguishes a near-rotation denominator word from a supplied Collatz parity word.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

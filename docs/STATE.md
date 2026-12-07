@@ -366,6 +366,8 @@ For every shortcut-invariant binary label, the exact odd step detects each coars
 
 Only two coarse residue classes can require the third level in the rotation comparison. With the first two levels mark-free, the finite sampled equality graph is connected exactly when a partial rounded rotation has at most one directed cycle. No all-depth assertion about those cycles is made. [Residue calculation and finite equivalence](../research/left-to-solve-hypotheses.md#two-level-rotation-defects-and-a-finite-jump-cycle-criterion).
 
+The partial rounded rotation is injective. A short integrality sieve bounds cyclic shell boundaries by the marks at the first two refinements plus a sublinear survivor term. That survivor bound is still too large to exclude two jump cycles. [Transport and exact remaining gap](../research/left-to-solve-hypotheses.md#rounded-jump-transport-bounds-short-surviving-boundaries).
+
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](../research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
 Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](../research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)

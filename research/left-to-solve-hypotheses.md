@@ -402,6 +402,34 @@ Conversely take any two distinct $F_s$ cycles. On their union $P$, shift the def
 
 The exact remaining finite question is whether any $F_s$, $s\ge1$, has two disjoint directed cycles. An upper bound of one at every depth would remove the third level for the global mark-free criterion. It would still not bound the sum of disagreement probabilities inside a fixed dyadic cylinder, since connectivity alone gives no quantitative estimate for a coloring with some failed edges.
 
+
+### Rounded jump transport bounds short-surviving boundaries
+
+Checkpoint by Collatz dot 6, December 7, 2026. Fix $s\ge1$, $M=2^s$, and a binary labeling invariant on positive integers under the shortcut $T(2n)=n$, $T(2n+1)=3n+2$. Keep $F_s$, the partial rounded jump map in the preceding section. Let $J_s$ count cyclic changes between neighboring coarse labels on $[M,2M)$ and $B_s$ count coarse cells containing a mark at refinement depth $s$ or $s+1$. Thus $B_s\le M(m_s+2m_{s+1})$ in the previous notation. There is an absolute constant $C$ such that
+$$
+J_s\le C\left(s B_s+M^{\log_3 2}(1+s)^{1-\log_3 2}\right).
+$$
+
+**Exact injection.** Put $\epsilon(n)=n\bmod2$. Each defined step is $y=(3n+\epsilon(n))/d$, where $d=2$ if $3n+\epsilon(n)<4M$ and $d=4$ otherwise. In the lower-branch rollover from $\lceil3n/2\rceil=2M$ to $M$ this formula uses $d=4$. From the image $y$ one recovers $d$: it is $4$ below $3M/2$ and $2$ at or above $3M/2$, since $M$ is even and $n\in[M,2M)$. The residue of $dy$ modulo 3 determines the only possible $\epsilon\in\{0,1\}$, hence $n$ is unique if it exists. Thus $F_s$ is injective wherever defined.
+
+**Forward survivor count.** Let $L_k$ count the starts where $k$ consecutive $F_s$ steps exist. Write $w_i=\log_2(n_i/M)$ and $\alpha=\log_2(3/2)$. The update on the circle is addition of $\alpha+\eta_i$, where $\eta_i=\log_2(1+\epsilon(n_i)/(3n_i))\in[0,C_0/M]$. For $1\le i\le k$, discard starts whose initial $w_0$ lies within $C_0 k/M$ of an integer minus $i\alpha$ on the circle. These exclusions contain $O(k^2+k)$ integer starts: each interval of that log length has $O(k+1)$ grid points because $n=M2^w$ has derivative at most $2M\log 2$ there. Off these intervals, the accumulated wrap count through time $i$ agrees with $\lfloor w_0+i\alpha\rfloor$, as the cumulative rounding perturbation is at most $C_0 k/M$. Thus on each of the at most $2k+1$ remaining intervals the entire denominator word $d_0,\ldots,d_{k-1}$ of any surviving start is fixed. In particular $D=\prod_i d_i=2^{k+\lfloor w_0+k\alpha\rfloor}\asymp3^k$ there.
+
+For any fixed word of the $k$ values $\epsilon(n_i)$ the $k$-step formula is $(3^k n+A)/D$ with $A$ an integer depending only on the two words. This follows by induction, multiplying the old numerator by 3 and adding $\epsilon(n_i)$ times the old denominator at step $i$. Integrality restricts $n$ to one residue class modulo $D$ since $3$ is odd. Summing the interval count over at most $2^k$ words, and over all the surviving intervals, gives
+$$
+L_k\ll M(2/3)^k+(k+1)2^k+(k+1)^2.
+$$
+Taking $k=\max(1,\lfloor\log_3(M/(1+\log M))\rfloor)$ gives $L_k\ll M^{\log_3 2}(1+\log M)^{1-\log_3 2}$. This sieve uses only a necessary terminal integrality condition; it is not a count of realizable words or a convergence bound.
+
+**Localizing the boundary loss.** For each cyclic coarse boundary $n$, use the neighborhood $W_n=(n-1/12,n+1/3+1/12)$ in circle coordinates. Call the site obstructed if a coarse cell meeting $W_n$ or $R_M(W_n)$ is counted in $B_s$. Each counted cell obstructs $O(1)$ sites: the source window has fixed length, and the circular inverse image of a target cell under $R_M$ is an arc of length at most $4/3$ (the inverse slope is at most $4/3$ on each branch). For an unobstructed site, every sampled atom meeting $W_n$ has the matched coarse colors by the two identities in the preceding section. The only possible missed atom in this window is the deficient left third beginning at $n$; on it the rotated label is the same as immediately to the left of $n$ because both sides share the target cell. It follows that any actual jump at an unobstructed site maps to a same-sign jump at $F_s(n)$: it stays at $n$ before rotation except for the possible $1/3$ shift in that left third. If the unshifted location would map to a noninteger target, it cannot be a jump of the rotated coarse labeling. These arguments also apply at the circular seam, where the residue comparison has no missed third at $n=M$.
+
+Start from any coarse jump. Either it continues as a jump for $k$ applications of $F_s$, or some earlier jump visits an obstructed site. The first set has at most $L_k$ elements. By injectivity, at each time $i<k$ at most one initial site can lead to any given obstructed site, so the second set has $O(k B_s)$ elements. Combining the two bounds proves the claim.
+
+**Limit.** Even with $B_s=0$, the survivor floor still exceeds the published Diophantine lower bound on any cycle period. Indeed a $q$-cycle has
+$$
+0< H-q\log_2 3=\sum_{i<q}\eta_i\ll q/M,\qquad H=\sum_{i<q}\log_2 d_i.
+$$
+Positivity follows since equality would give $2^H=3^q$ for $q>0$. The published exponent $\rho=4.116201$ then gives $q\gg M^{1/(1+\rho)}$. This is smaller in exponent than $M^{\log_3 2}$. Thus forward pruning does not rule out one cycle, much less two. To settle the finite question by this approach, a sharper survivor estimate below the period floor, or an independent obstruction exploiting pairs of interlaced cycles, is still needed. Nor does this argument bound the full harmonic disagreement mass.
+
 ### Constructive short-window predecessors in every fixed binary class
 
 Checkpoint by Collatz dot 6, December 7, 2026. Write $T(n)=n/2$ for even positive $n$ and $(3n+1)/2$ for odd positive $n$. Fix $d\ge0$ and a binary residue $r\bmod 2^d$. There are constants $C_{d,r},X_{d,r}$ such that for every real $X\ge X_{d,r}$ and **every** integer $1\le a\le\sqrt X$ with $3\nmid a$, some $n\equiv r\bmod 2^d$ in
