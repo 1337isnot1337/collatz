@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [four-block shape comparison](mergers-and-sieves.md#short-block-obstruction-for-four-block-visitors) distinguishes simultaneous window inequalities from signed segment residues and supplied-word transport.
+
 The [four-block finite comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes least inverse-residue representatives and a signed cycle from supplied-tail certificates.
 
 The [signed endpoint comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) distinguishes primitive mixed-window triples from ternary peak-coupling bounds.

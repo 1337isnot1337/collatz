@@ -3479,6 +3479,34 @@ The [generator](../scripts/restart_four_block_screen.py) uses integer arithmetic
 For future larger screens, there is a further reduction for growing $r$: once $r\ln(3/2)>\ln 2+H_{a-1}/2$, the [signed product estimate](#a-growing-restart-depth-reads-a-first-hit-path-to-minus-one) gives $D<2^{a-2}$, so $2^{a-2}<P<2^{a-1}$. Each admissible $P$ then determines $a=\lfloor\log_2 P\rfloor+2$ uniquely; $D=2^{a-1}-P$ determines its own signed first-hit clock if that hit occurs. The first-hit check can be capped without assuming termination: a successful path with $a$ reverse $F$'s has $r<3(a-1)$, since after the first $F$ each further $F$ multiplies a positive deficit by at most 3 and each $G$ multiplies it by $2/3$. Thus stop when either prescribed upper parity count is exceeded. The missing unbounded inference is to control these least even representatives, or their forced signed clocks, beyond the finite range. This census does not prove a merger exists on any unresolved orbit.
 
 
+
+## Every block must be long in a low-gain four-block arrival
+
+**Collatz dot 2, 2026-12-07.** Take the shortcut on positive integers, halving even inputs and sending odd inputs to $(3n+1)/2$. Consider any fresh arrival from a smaller positive start at the last site of an actual $O^\ell E O^r$ window from $x\ge n>1$, with $\ell\ge1$, $r\ge2$, and exactly three even inverses between the signed split and full cutoff. Here $O,E$ are respectively the odd and even shortcut branches. Write $a$ for the number of even inverses up to the split, $P=2^{a-1}-D>0$ for its positive shifted label, and $u_0,u_1,u_2,u_3$ for the lengths of the odd blocks after it, totaling $\ell$. Let $A=a-1$, $m=\min_i u_i$, $\lambda=\log_2 3$, $\gamma=\lambda-1$, $k=\lambda^{-1}+\lambda^{-2}$ and $\kappa=\lambda(\lambda+1)/(\lambda+2)$. Let $\Delta$ be the maximum of zero and the base-two log radical gains of the six positive window triples and four signed endpoint triples defined in the preceding two arguments. The following bounds are unconditional:
+$$
+m\ \ge\ \max\left(\ell-\frac{A}{\kappa},\ \ell-kA+\frac{\gamma}{\lambda}r\right)
+     -O(\Delta+\log(2+a)).
+$$
+The implied constant is absolute. For total even budget $a+3\le\ell$, this says that a subunit sequence with $\ell\to\infty$ and $\Delta=o(\ell)$ needs **all four** runs to have lengths at least
+$$
+\max\left(0.124993300\ldots,\ 1-k+\frac{\gamma}{\lambda}\frac r\ell\right)\ell-o(\ell).
+$$
+
+**Proof.** Put $S_i=\sum_{h<i}u_h$. The [positive window inequalities](#all-overlapping-radical-equations-and-the-four-block-obstruction) give $\gamma S_i+\lambda(u_i+u_j)\le A+\Delta+C$ for $i<j$ and an absolute $C$, since $\log_2P<A$ and there are only three even inverses. Delete any one block and write the remaining three lengths as $x,y,z$ in order, with $q=x+y+z$. Pairs from the first of those three give the lower bound $\lambda(x+\max(y,z))\ge\lambda(q+x)/2$ on the maximum of the pair expressions. The pair of the last two gives $\gamma x+\lambda(y+z)=\lambda q-x$ as a lower bound on that same maximum; all skipped prefixes have nonnegative length. The two lines cross at $x=\lambda q/(\lambda+2)$. Since one increases and one decreases, their maximum is at least $\kappa q$. Thus $q\le (A+\Delta+C)/\kappa$ no matter which block was deleted.
+
+For the second bound, the pair of the first two gives $x+y\le(A+\Delta+C)/\lambda$. The [signed endpoint inequality](#the-signed-endpoint-forces-a-radical-gain-at-deep-three-even-restarts) at the last retained block gives $\lambda z+\gamma(x+y)\le A-\gamma r+O(\Delta+\log(2+a))$. Adding $x+y$ gives $\lambda q$, proving $q\le kA-(\gamma/\lambda)r+O(\Delta+\log(2+a))$. Delete the shortest block so that $q=\ell-m$.
+
+In particular, for every fixed $\epsilon>0$, a subunit sequence with unbounded $\ell$ and even one block shorter than $(1-1/\kappa-\epsilon)\ell$ gives infinitely many distinct primitive triples of quality exceeding one by a fixed positive margin: the inequality gives $\Delta\gg_\epsilon\ell$, and their log heights are $O(\ell)$ when $a+3\le\ell$. Finiteness under standard $abc$ would exclude that sequence, not all four-block arrivals.
+
+**Shape at the previous depth threshold.** Suppose $\Delta=o(\ell)$, $a+3\le\ell$, and $r\ge(\rho_*-o(1))\ell$, where $\rho_*=(k+\lambda^{-3}-1)/(\gamma k)$. Then $a/\ell\to1$, $r/\ell\to\rho_*$, and
+$$
+\frac{(u_0+u_1,u_2,u_3)}{\ell}
+\ \longrightarrow\
+\left(\frac1\lambda,\frac{\gamma}{\lambda+1},\frac{\gamma}{\lambda(\lambda+1)}\right).
+$$
+Indeed, the preceding signed argument expresses $\ell$ as the weighted sum of $\lambda(u_0+u_1),V_2,V_3$, with $V_j=\lambda u_j+\gamma S_j$ and respective positive weights $\lambda^{-3},\lambda^{-2},\lambda^{-1}$. The upper bounds for those three terms are $A,A-\gamma r,A-\gamma r$ up to $o(\ell)$. Their weighted sum is at most $\ell+o(\ell)$ by the hypotheses and the definition of $\rho_*$. Therefore each slack is $o(\ell)$, and the weighted sum also forces $A=\ell-o(\ell)$ and $r=\rho_*\ell+o(\ell)$. Solving the three resulting triangular equalities gives the displayed limits. This does not fix the internal split $u_0:u_1$. An unbounded exclusion still needs simultaneous arithmetic control of the balanced four-block words, or a different merger mechanism. No universal orbit conclusion follows.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
