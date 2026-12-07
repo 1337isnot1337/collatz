@@ -200,6 +200,8 @@ The [all-length terminal classification](../research/descent-or-merger.md#the-tw
 
 At the forced negative-five break, the [first switched-step classification](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks) gives two exceptional clocks, 2 and 17. For the other clocks, [one more departure](../research/descent-or-merger.md#one-more-departure-preserves-the-residual-exit-obstruction) stays above the start and introduces no smaller visitor at the budget enlarged by the actual added even count. The new inverse words at clocks 8 and 9 reach an already protected root. Higher budgets and later departures remain open.
 
+A [third departure](../research/descent-or-merger.md#the-third-departure-gives-sharp-mergers-at-clocks-six-and-sixteen) does give smaller starts on two new suffixes: clock 6 with EEO needs exactly 7 incoming evens, and clock 16 with OEE needs exactly 12. Removing eleven-step signed loops reduces the alternate-tag classification to a finite search. Other physical terminal roots remain to be checked.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
