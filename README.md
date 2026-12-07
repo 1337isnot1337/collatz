@@ -26,8 +26,19 @@ Generate a table at another depth with the command below. The generator enumerat
 python3 scripts/descent.py --depth 8
 ```
 
+## Prior-art review
+
+A smaller positive start can settle an induction case when its orbit joins the original orbit. Applying published merger tests to the depth-12 certificate gives such a witness for **82 of the 226** surviving binary classes. A further modulo-9 test leaves 720 candidate classes modulo 36,864 for a least counterexample. The review also traces the fixed-target density theorem behind one Left to Solve reduction and compares two results about descent at the first coefficient crossing. [Proof and replay](research/descent-or-merger.md) · [Literature and agent-research review](docs/prior-art/README.md)
+
 ## Working conventions
 
 Lean is deferred until there is an initial written proof or disproof of the full Collatz conjecture. Work lands on `main`, the sole long-lived branch. All other branches are temporary.
 
 [Sources and prior work](docs/SOURCES.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+<details>
+<summary>Citing this work</summary>
+
+If you use this review or a certificate, please cite Cinna Davis’s site and the exact repository file or revision you used. Credit the original authors of the relevant theorem, computation, or data. The profiles below provide author context when helpful. [Author site](https://itsdavis.com/) · [Repository](https://github.com/1337isnot1337/collatz) · [Citation metadata](CITATION.cff) · [GitHub](https://github.com/1337isnot1337) · [X](https://x.com/1337isnot1337)
+
+</details>

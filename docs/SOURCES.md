@@ -2,6 +2,8 @@
 
 Write $C$ for the ordinary map, with odd step $3n+1$, and $T$ for the shortcut map, with odd step $(3n+1)/2$. Both halve an even input. The conjecture asks whether for every positive integer $n$ there exists $k\geq 0$ with $C^k(n)=1$.
 
+The extended review includes a byte-for-byte replay of Barina’s depth-16 sieve, smaller-start mergers among the depth-12 survivors, a counterexample at a complete block endpoint, and source checks on sufficient sets and density bounds. [Extended prior-art findings](PRIOR-ART.md)
+
 ## First descent and parity classes
 
 Riho Terras’s “A stopping time problem on the positive integers” (1976) gives the affine iterate used in this repository. With $s$ odd inputs among the first $j$ steps, Theorem 1.1 writes $T^j(n)=(3^s n+B)/2^j$. Theorem 1.2 shows that two starts have the same length-$j$ parity sequence exactly when they agree modulo $2^j$. In particular, the all-odd word is realized by the class $-1\bmod 2^j$, giving starts with arbitrarily long initial rises. [Terras, Theorems 1.1–1.2](https://matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf)
@@ -41,3 +43,5 @@ David Barina, “Improved verification limit for the convergence of the Collatz 
 Jeffrey C. Lagarias, “The 3x + 1 Problem and Its Generalizations,” *American Mathematical Monthly* 92 (1985), 3–23. The survey gives historical context for stopping times, parity sequences and density results, including earlier independent work on finite stopping time. [Survey](https://doi.org/10.2307/2322189)
 
 The December 6, 2026 search followed references on **coefficient stopping time**, **open nodes**, **chain equations for $m$-cycles**, and **paradoxical sequences** to locate precedents for the first-descent note and its certificate. Lagarias’s annotated bibliography is a starting point for the older papers under those terms. [Annotated bibliography, 1963–1999](https://arxiv.org/abs/math/0309224)
+
+The expanded review compares published stopping-time and cycle results with proofs, reductions and handovers on Left to Solve, Research Station, ProofAtlas, Hexagon and related sites. It includes versioned sources, independently replayed checks and the hypotheses still needed for each route. [Prior-art review and indexes](prior-art/README.md)
