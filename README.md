@@ -154,6 +154,8 @@ A smaller-start merger with a sufficiently large incoming coefficient transfers 
 
 If a positive orbit avoids 1, almost every ray in every dyadic interval meets infinitely many mixed cells, but at zero frequency. The first mixed descendants must have total relative length one. Showing a strict deficit in even one interval suffices for Collatz. [Proof and remaining step](research/left-to-solve-hypotheses.md#a-first-mixed-covering-criterion-on-any-dyadic-interval)
 
+Direct short merger certificates leave infinitely many unresolved cells on almost every dyadic ray, even with independent clocks of order $(j\log j)^{2/3}$ at depth $j$. Their two outer orbits already meet. The result concerns finite certificates, not basin labels. [Proof and remaining gap](research/left-to-solve-hypotheses.md#sublinear-merger-clocks-leave-almost-every-ray-with-unresolved-cells)
+
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
 Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)

@@ -68,6 +68,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [First-mixed coverings](inverse-orbits-and-sufficient-sets.md#first-mixed-coverings-and-natural-density) distinguish the natural-density input, the dyadic summability argument, and the unmerged adjacent-clock comparison.
 
+[Repeated dyadic-ray nonmeeting](inverse-orbits-and-sufficient-sets.md#repeated-nonmeeting-on-dyadic-rays) separates the fork residue, the first common state 8, and the independent-clock bound.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
