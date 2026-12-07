@@ -1042,3 +1042,29 @@ python3 scripts/merger_927_unmatched_odds.py | cmp - results/merger-927-unmatche
 ```
 
 The computation uses only the two specified references, their actual first descent windows, the derived exact clock-component limits, and the finite larger-source pools. The quantitative lower bound is not a sufficient condition: a word with enough unpaired odds may still be illegal on the actual ternary digits or miss the smaller height threshold. Those are the pointwise gaps.
+
+### A complete search for an unbounded bridge language
+
+The contractive-block bound suggests keeping a final genuine expansion in the incoming forward word rather than trying to pay for the whole path with contracting pieces. In reverse order, consider the language
+$$
+ O^*\,(E^+O)^*\,O^* .
+$$
+Here $E$ doubles a positive integer, and $O$ is the legal odd inverse $(2x-1)/3$. The initial and terminal odd strings, the number of interior blocks, and every doubling count inside them may all vary. For a given target $y\ge n>2$ there is nevertheless an exact finite test for a smaller source in this language. No time, even count, odd count, or interior block count is imposed in advance.
+
+Let $H=F(n)=\lfloor n\,3^{\lfloor\log_2n\rfloor}/2^{\lfloor\log_2n\rfloor}\rfloor$ as in the [odd-run height cap](#a-finite-search-with-a-fixed-number-of-odd-runs). The beginning of a final odd string that reaches below $n$ has shifted height at most $H$. Every legal interior block $E^eO$, $e\ge1$, sends $x$ to $x'=(2^{e+1}x-1)/3$ and satisfies
+$$
+ x'-1\ge\lambda_e(x-1),\qquad \lambda_e=2^{e+1}/3\ge4/3 .
+$$
+Thus once an interior state exceeds $H-1$, no later bridge can recover. Enumerate the legal initial odd chain from $y$; if it doesn't already succeed, its values in $[n,H-1]$ are the possible bridge starts. From each start follow all legal interior blocks staying below the cap, checking the full terminal odd chain at every reached node. For a given state, only doubling counts of one parity can admit the next odd inverse (or none if divisible by three), and the height inequality bounds all such counts exactly. The bridge growth controls its depth. This proves completeness even for arbitrarily long proposed words in the language.
+
+There is also a useful count on the number of candidate bridge states. Assign to a descendant $x$ of a bridge root $z$ the weight $(z-1)/(x-1)$. At most the odd positive doubling counts are available in the larger case, so the sum of weight ratios to all continuations is at most
+$$ \sum_{e=1,3,5,\ldots}3/2^{e+1}=1. $$
+Therefore each bridge depth starting at $z$ has total weight at most one, while a surviving node's weight is at least $(z-1)/(H-2)$. The maximum depth is $O(\log n)$ since $z\ge n$ and $H\le n^{\log_2 3}$. Summing over the initial roots does not multiply the count by a full extra logarithm: their shifted heights form a geometric progression with ratio $2/3$, so $\sum_z 1/(z-1)=O(1/n)$. Altogether the number of bridge nodes is $O(n^{\log_2 3-1}\log n)$, in addition to tracing the initial odd chain. This is a state count, not a bound on the bit work for all the terminal-chain checks. It gives a concrete unbounded search architecture, unlike a bank limited to a fixed number of contracting templates.
+
+At $n=1289946015$, the complete first-descent search for this language finds the first such visitor at clock 48, from $994038207$ with reverse word `OEOOOOOO`. The replay checks 44,928 bridge nodes. The clock-48 source has interpretation: one initial odd inverse, one bridge $EO$, then a final odd string. This is the same known source by a smaller, decidable architecture; it is not a new unrestricted first-meeting result. The unit-bridge construction can also be made to use this language on deliberately tuned ternary lifts by taking at least one doubling before each bridge odd step. What remains is a reason that an actual residual orbit provides a target at which the final odd string is both legal and long enough, without choosing the cofactor to make it so.
+
+```sh
+python3 scripts/merger_927_contracting_bridge.py | cmp - results/merger-927-contracting-bridge.json
+```
+
+The replay uses exactly the reference above, its known first-descent window, and the integer height cap, not a finite bound on any word-length parameter.
