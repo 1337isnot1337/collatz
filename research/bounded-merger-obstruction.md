@@ -1711,3 +1711,58 @@ using \(B\ge c/3\) and \(sB>1/3\). (For \(e=0\), \(L=0\), and this is already im
 Here \(H\le a+3e+1\) and \(\log(sc)\le sc-1\). Rhin's bound implies \(n=O(e H^{13.3})\), whereas the assumptions give \(e H^{13.3}=O((\log n)n^{13.3\theta})=o(n)\). This contradiction forces \(sc\le1\), so the exact coefficient transfer supplies a smaller coefficient-safe start. Cases \(H<2\) are immediate from the finite nonunit ratios, since \(e=O(\log n)\).
 
 This is a reduction of the witness-supply problem, not a proof that such a witness exists. A sufficiently large **least** coefficient-safe start would have to evade every smaller merger with these simultaneous clock and budget bounds; the height of the meeting no longer matters. Nor does this prove that every positive orbit is coefficient-safe or enters that class. See [source scope](../docs/prior-art/mergers-and-sieves.md#logarithmic-forms-for-merger-clock-mismatch).
+
+## The protected 927 path excludes forty-six incoming evens
+
+**Exact pointwise obstruction (Collatz dot 2).** Retain the positive shortcut map \(T(x)=x/2\) at even \(x\), \(T(x)=(3x+1)/2\) at odd \(x\). The opposite-phase one-halving reference
+\[
+                   n_*=10573308525478815
+\]
+has **no** \(1\le m<n_*\) reaching any \(T^a(n_*)\), \(0\le a<165\), with at most 46 incoming even departures. There is no cap on the incoming clock or number of odd departures. Its first strict descent is still \(T^{165}(n_*)=9437829151263479\). This extends the earlier exact 24-even obstruction on the same reference. A method that replaces first descent entirely by a uniformly cheap *earlier* merger already fails on this path at those budgets; a method allowing descent has no difficulty with this input.
+
+### Fresh reverse enumeration with deterministic pairs
+
+Keep the shifted state \(X=x+1\) with reverse letters \(F(X)=2X-1\) and \(O(X)=2X/3\) if \(3\mid X\). At original clock zero search all inverse branches. At a later clock the first hit in the entire original prefix must use a different predecessor from the one just traversed: if a smaller visitor shared that predecessor, stripping its final forward edge would give an earlier hit without increasing its even cost. A fresh branch requires \(X\equiv0\bmod3\); then use O if the true predecessor was even, or \(F^2\) if it was odd (at the intermediate value \(F(X)\equiv2\bmod3\), there is no O and the value has increased, so stopping there does not help).
+
+In the interior, form the maximal pure odd inverse run. If its final shifted value is at most \(n_*\), there is a smaller visitor. Otherwise use Collatz dot 1's [signed odd-count pruning lemma](descent-or-merger.md#pruning-premature-inverse-branches-by-signed-odd-count): with \(e\) E's remaining, only values on the pure O string with at most \(L(e)\) O's still available can need an early E. Each such proper-prefix state \(W\) has residue zero and must take \(F^2(W)=4W-3\) before another odd inverse can be legal. At the terminal state of residue 2, a single F is available. At residue 1 every F stays in residue 1 and increases the value, so this branch cannot help. These paired and dead-branch rules are exact, and the signed budget is computed with its own exact integer recursion. The saved output at cap 46 contains 6,839,539,310 recursive entrances, with no smaller source. All states fit in unsigned 128 bits: before enumeration the code checks that the maximum original shifted target times \(2^{46}\) lies below the range reserved for exact doubling. The signed side grows no faster than \(2^e-1\) and fits in 64 bits.
+
+The replay is a finite exact search, with input \(n_*\), cap 46, and all original clocks until the first strict descent. It terminates because each recurrence uses a remaining E or a finite decreasing odd-run calculation. The reference at cap 42 also returned no hits with uncompressed single-E transitions. Width-24,000 beam exploration through cap 100 did not find a witness, but that discovery scan omitted branches and is **not** a higher-budget obstruction.
+
+```sh
+g++ -std=c++17 -O3 scripts/merger_927_fresh_exact.cpp -o /tmp/merger_927_fresh_exact
+/tmp/merger_927_fresh_exact 40 46 | cmp - results/merger-927-fresh-budget-40-46.jsonl
+python3 scripts/merger_927_fresh_budget_lift.py 46
+```
+
+### Transport needs only the trits through a first possible hit
+
+The new obstruction transports to every integer \(N=n_*+2^{165}3^{79}t\), \(t\ge0\). This uses fewer trits than the earlier absolute-positivity bound. More generally, let \(n\) be a reference with no smaller visitor through a specified actual prefix at even cap \(E\). Put
+\[
+ B=\min\bigl\{q\ge0:2^E(2/3)^q(n+1)\le n\bigr\}.
+\]
+At each site \(y_a=T^a(n)\), with \(p_a\) original odd departures, the shifted size is at most \((3/2)^{p_a}(n+1)\), since an original even step is nonincreasing in the shifted coordinate. A legal reverse prefix spending \(B+p_a\) O's and at most \(E\) F's would already have shifted output at most \(n\), because F's shifted subtraction is nonnegative. No such prefix can exist at the reference. Thus it is enough to preserve the first **\(B+p_a\) odd decisions**, not all the way to the point where positivity becomes impossible. Any longer legal word on a lift would already transfer its forbidden first \(B+p_a\) O's back to the reference. All shorter words have their legality preserved as well. The dyadic prefix lift with the additional \(3^B\) factor gives exactly the needed ternary precision at every \(y_a\).
+
+For size comparison on a lift, write the unshifted original site as \(c_a n+d_a\), \(\Theta=\max_{a<165}d_a/c_a\). A reverse word there has relative slope \(r=2^{e-(a-p_a)}(2/3)^{q-p_a}\) in the original start and output at most \(r(n+\Theta)\) at the reference. Over \(0\le e\le46\) and all integer odd differences, the largest \(r<1\) is exactly \(19342813113834066795298816/19383245667680019896796723\). The rational replay checks \(r(n_*+\Theta)<n_*\) at that maximum; a contraction would already have given a smaller visitor at the reference. All legal tested words therefore have slope at least one and do not introduce a smaller source on the lift. For cap 46 the necessary ternary exponent in this proof is 79 rather than 168 from the absolute-positivity cutoff; for the earlier cap 24 the same argument reduces 131 to 42. The exact original coefficients preserve the first descent at 165. These are absolute caps on explicit progressions, not an asymptotic fractional-budget bound on their arbitrarily large members.
+
+The unresolved implication remains pointwise: prove the existence of a suitable smaller-source meeting (or an actual descent) on a putatively surviving positive orbit. The finite search does not prove whether this reference can have any pre-descent merger above the certified budget.
+
+
+### A general logarithmic correction to the signed odd-count budget
+
+The signed pruning parameter \(L(e)\) also has a closed uniform bound independent of a recursive search. Consider a legal signed inverse path from \(z=0\) with at most \(e\ge1\) E's, with maps \(z\mapsto2z+1\) and \(z\mapsto2z/3\) when divisible by 3. Count O only from positive \(z\). Its first E reaches \(z=1\); every later state is positive. No positive state can repeat: in the original integer variable \(x=-z-1\), the reversed path is a legal forward shortcut path to \(-1\). A repeated positive \(z\) would put \(x\ne-1\) on the cycle of the fixed point \(-1\), which is impossible by determinism. In particular the positive inputs to subsequent E's are distinct.
+
+If these inputs are \(z_j\), the exact product formula, including the first E separately, gives
+\[
+ 1\le z_{\rm end}
+ =2^{e'-1}(2/3)^q\prod_{j=1}^{e'-1}(1+1/(2z_j))
+ \le 2^{e-1}(2/3)^q\prod_{j=1}^{e-1}(1+1/(2j)),
+\]
+where \(e'\le e\) is the actual even count and \(q\) the signed odd count. Ordering the distinct positive inputs gives the last inequality, and the resulting product has the exact value
+\[
+ \prod_{j=1}^{e-1}(1+1/(2j))
+ =\frac{(2e-1)!}{2^{2e-2}((e-1)!)^2}.
+\]
+Thus \(L(e)\le ((e-1)\log2+\tfrac12H_{e-1})/\log(3/2)\), with \(H_0=0\). The sharper product bound can also be checked using integer powers only. This theoretical bound never replaces the sharper exact signed cap in the numerical certificate. It bounds the size of the signed prefix budget, not the relative size of every physical root or the clock on a surviving original orbit.
+
+
+The paired-E compression also improves the worst case bound on the number of recursive **entrances**, independent of the root and threshold. At budget \(e\), after forming the maximal pure-odd string there is at most one surviving single-E transition (the endpoint of residue 2 in shifted coordinates). There are at most \(L(e)\) proper-prefix transitions, each of which must use two E's. Thus with \(F(0)=1,\ F(1)\le2\), the worst entrance count satisfies \(F(e)\le1+F(e-1)+L(e)F(e-2)\). The elementary bound \(L(e)\le3e\) follows already from each signed E after the first growing its positive input by at most 3 and each O shrinking by \(2/3\). Induction then gives \(F(e)\le4^e\sqrt{e!}\): divide the recurrence by this claimed bound and use \(1/(4\sqrt e)+3\sqrt{e/(e-1)}/16+1/(4^e\sqrt{e!})<1\) for \(e\ge2\). This counts recursive entrances, not bit operations inside an odd run. It makes the parameter dependence explicit without asserting that a sufficient budget is bounded by any fixed function smaller than what an actual orbit needs.
