@@ -164,6 +164,8 @@ At an aligned inverse prefix, exclusive odd events under a rank-one ceiling cann
 
 The signed integer gap cannot reverse inside the rank-one band, even with simultaneous odds. The smallest-rank crossings outside that band give concrete affine or adjacent pairs; one residue class of the right-only template already merges. [Sign barrier and crossing templates](../research/left-to-solve-hypotheses.md#integer-gap-sign-barriers-and-the-first-rank-two-crossings)
 
+A reduced integer gap at most three cannot persist in the rank-one band. Two legal return words keep it at most seven for arbitrarily long finite paths and give a two-branch partial integer map for mixing the words indefinitely. [Gap caps and fixed-root problem](../research/left-to-solve-hypotheses.md#small-integer-gaps-and-a-two-block-return-system)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

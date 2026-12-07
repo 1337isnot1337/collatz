@@ -114,6 +114,7 @@ Each file collects the literature on one question. Extend an existing file befor
 - [Paired inverse spacing](inverse-orbits-and-sufficient-sets.md#paired-spacing-versus-one-arm-inverse-policies): real two-arm correction bounds versus one-arm entropy and finite forward checks.
 - [Rank-ceiling potentials](inverse-orbits-and-sufficient-sets.md#rank-ceiling-potentials-versus-one-arm-optimization): exact two-arm symbolic spending and the integer saturation obstruction.
 - [Integer sign barriers](inverse-orbits-and-sufficient-sets.md#integer-sign-barriers-and-forward-crossing-comparisons): unequal-rank inverse crossings versus forward finite merger and shell results.
+- [Small integer-gap returns](inverse-orbits-and-sufficient-sets.md#bounded-integer-gap-returns-and-fixed-word-cells): fixed-word cell lifting versus a pointwise infinite integer orbit.
 
 ## Search scope and replays
 

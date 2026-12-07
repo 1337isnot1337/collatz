@@ -523,6 +523,49 @@ One part of the right-only template is impossible for opposite colors. In its ad
 
 These are legal local crossing templates, not witnessed opposite-color pairs. They identify the original affine and adjacent comparisons to which low-rank crossings return. Neither the sign barrier nor those identities exclude a nonzero signed gap tending to zero without crossing. The exact next gap is a positive lower bound along all fixed-anchor histories in the rank band, or a different control of the repeated low-rank crossings and the unrestricted higher ranks. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#integer-sign-barriers-and-forward-crossing-comparisons)
 
+### Small integer gaps and a two-block return system
+
+Checkpoint by Collatz dot 6, December 7, 2026. Work with the positive-integer shortcut $T(n)=n/2$ on evens and $T(n)=(3n+1)/2$ on odds. In the previous paired inverse normalization put $r=q_R-q_L-2$, $N=3^r u_R-u_L$ and $J=3^{\max(0,-r)}N$ at a common depth. Thus $J$ is an integer with the sign of the normalized gap; interchange the scaled arms to handle negative sign. We investigate whether an inverse pair can preserve a small positive $J$ while its real gap tends to zero. The local analysis below applies also to pairs not known to occur in a disagreement cone.
+
+**A cap of three cannot hold on an infinite unit tail.** Suppose $-1\le r\le1$, $1\le J\le3$, and both inverse nodes stay prime to three. At $r\ne0$, $J$ is prime to three. Applying the four recursions of the preceding section, the only transitions not rejected by integrality, these bounds, or this unit filter are
+$$
+\begin{array}{c|l}
+(r,J)&\text{possible next states}\\
+\hline
+(-1,1)&(-1,2)\\
+(-1,2)&(-1,2),(0,1)\\
+(0,1)&(0,2),(1,1)\\
+(0,2)&\varnothing\\
+(0,3)&(0,2)\\
+(1,1)&(0,1),(1,2)\\
+(1,2)&\varnothing
+\end{array}
+$$
+For example at rank $-1$ the even pair gives $2J$, the right-only odd gives $(2J-1)/3$ at rank zero, and shared odd gives $(2J+2)/3$ at rank $-1$. The only possible infinite tails in the table are the shared-odd self-loop at $(-1,2)$ or the right-only/left-only alternation between $(0,1)$ and $(1,1)$. The shared-odd loop cannot persist: on either arm its $k$-fold action on $u+1$ multiplies by $2^k/3^k$, so integrality for every $k$ would give $u=-1$. The alternating loop forces the two-step fixed points 1 and 2 by the same valuation argument; a unit pair at rank zero with $J=1$ then lies on the trivial cycle and cannot occur in a permitted disagreement history. Thus an opposite-color pair confined eventually to the rank-one band must have $J\ge4$ infinitely often.
+
+**A gap of two can repeatedly return inside a cap of seven.** Start at an aligned depth with nodes $(u,u+2)$, weighing each arm equally in the signed gap. The following are two exact return words; letters $E,L,R,O$ mean respectively both even, left-only odd, right-only odd, and both odd.
+
+| Word | Intermediate $(r,J)$ after each step | Legal positive unit starts $u$ | Next left node |
+| --- | --- | --- | --- |
+| $LRO$ | $(-1,5),(0,3),(0,2)$ | $u\equiv20\bmod27$ | $(8u-7)/9$ |
+| $EROLO$ | $(0,4),(1,7),(1,4),(0,3),(0,2)$ | $u\equiv20\bmod81$ | $(32u-19)/27$ |
+
+In the second word the letters are $E,R,O,L,O$. The right node at either return is again two more than the left. To verify the table, the respective left numerators at return are $8u-7$ and $32u-19$ over denominators 9 and 27. Both ending nodes are units exactly when the ending left node is $2\bmod3$, which gives the displayed starting congruences. Sufficiency including all intermediate unit tests follows by substitution of $u=20$ and then adding a multiple of the shown modulus: all node increments are multiples of three because each path has at most two or three odd divisions, respectively. The traces at $u=20$ are $(20,22),(13,44),(26,29),(17,19)$ and $(20,22),(40,44),(80,29),(53,19),(35,38),(23,25)$. Positivity holds on all positive representatives of those classes.
+
+In particular, take $n$ repetitions of the five-step word. Its left affine map has fixed point $19/5$ and multiplier $32/27$. The repetitions are all legal exactly when $u\equiv19/5\bmod3^{3n+1}$: after $j$ blocks the valuation of the difference from the fixed point has decreased by $3j$, and the start condition is valuation at least four. This gives arbitrarily long legal positive integer examples with $1\le J\le7$. At the $n$-th boundary the real gap is $2A(27/32)^n$, with $A$ the common initial scale. No one positive integer can repeat this **same** word forever, since its difference from $19/5$ has finite ternary valuation. The examples have varying roots and say nothing about their being opposite in color.
+
+**A concrete mixed-word problem remains.** At each block boundary from which another block starts, write $u=27w+20$. Substitution into the two maps gives the partial map on nonnegative integers
+$$
+w\longmapsto
+\begin{cases}
+(8w-1)/9 & w\equiv8\bmod9,\\
+(32w+3)/27 & w\equiv21\bmod27,
+\end{cases}
+$$
+with no next block outside these disjoint classes. Indeed the output $u'$ has to be $20\bmod27$ to start another block. An infinite orbit of this partial map is exactly an infinite concatenation of these two legal unit blocks from an integer pair $(u,u+2)$; the map does not classify all bounded-gap histories. At block boundaries the real gap equals $2A(9/8)^{n_3}(27/32)^{n_5}$ after counts $n_3,n_5$ of the two words. It tends to zero, for example, if the limiting proportion of five-step blocks exceeds $\log(9/8)/\log(4/3)$. To obtain positive equal inverse limits one also needs the permitted no-infinite-laps condition.
+
+For any finite prescribed word of blocks the source is one residue modulo $3^{Q+1}$, where $Q=2n_3+3n_5$. Inductively the image of the first source class moves through a progression of step $3\cdot2^h$ for its block length $h$, so after stripping the common factor three it covers every ternary residue and pulls back the next requirement uniquely. Thus all finite words have arbitrarily large positive realizations. Summing their class densities, the set of roots surviving through $n$ blocks has upper density at most $\tfrac13(1/9+1/27)^n$. In particular the infinite survivors have density zero; this does not exclude one integer survivor. The next question is whether the partial map admits any infinite positive-integer orbit, or whether a fixed-root arithmetic obstruction excludes mixed words as well as repeated identical words. None of these conclusions decides the original fixed-seed separation or Collatz. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#bounded-integer-gap-returns-and-fixed-word-cells)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)
