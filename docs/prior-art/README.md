@@ -164,6 +164,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [First count catch-up barrier](inverse-orbits-and-sufficient-sets.md#an-exact-signed-barrier-at-the-first-count-catch-up) uses a deterministic signed coordinate rather than a coalescence probability.
 
+[Expanding recovery with unique fixed-root branches](inverse-orbits-and-sufficient-sets.md#unbounded-holding-time-at-a-balanced-but-displaced-state) uses ternary legality to separate expansion from branching.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
