@@ -590,6 +590,25 @@ For every $t\ge0$ one can realize $001$: choose the class of $m$ modulo $2^{t+3}
 **Reduction for other entrances.** Independently of the displayed prefix, a state with equal counts and $E=0$ that recovers without losing equality must use the same two kinds of tail. For a fixed positive $a$, put $B=v_3(8a-1)$. Each possible pair $(t,s)$ has $s\in\{1,2\}$ and $0\le t\le B-s$, and the required entrance has left state $2^t(8a-1)/3^{t+s}-1$ and right state $9L+8$. Thus all such tails at that root reduce to a finite list of exact displaced entrance targets; the number and weight of prefixes reaching those targets are not controlled by this reduction.
 
 
+### Exact three-step transfer for displaced entrance weights
+
+Checkpoint by Collatz dot 6, December 7, 2026. Let $T$ halve even positive integers and take $(3n+1)/2$ on odd ones. For fixed $b>0$, let $D(b)$ sum $3^p/2^h$ over words from $(x,9x-1)$ to $(b,9b+8)$ at a common clock $h$ with $p$ odd departures on each arm. Count by words, not by unmarked sources. Let $W^{(s)}(a)$ be the subweight of paired words ending at $(a,9a-1)$ with the identical last-three-bit word $001$ on both arms for $s=1$, and $011$ for $s=2$. These are subweights of the all-clock paired weight $W(a)$, since any word landing at the section decomposes by its earlier balanced return times.
+
+**Fixed-integer identity.** For a given $a>0$ put $b_s=(8a-1)/3^s-1$. The common suffix is legal exactly on the displaced pair $(b_s,9b_s+8)$ if $b_s$ is a positive integer: if $s=1$ then $b_s\equiv4\bmod8$; if $s=2$ then $b_s\equiv6\bmod8$. In the corresponding binary class the common word maps its left input $b$ to $A_s(b)=(3^s(b+1)+1)/8$. On the right the same word maps $9b+8$ to $9A_s(b)-1$, by the affine formula. Conversely the odd-input count is $s$ and the same affine word is injective on each arm, so inverting the two prescribed suffix words at the paired endpoint necessarily gives this displaced pair. Removing or appending the suffix proves
+$$W^{(s)}(a)=\frac{3^s}{8}\,D(b_s),$$
+with the right side interpreted as zero if $b_s$ is not a positive integer. This counts all equal-count recoveries that pass $E=9(L+1)-(R+1)=0$ then stay balanced until the section, because every such recovery has one of these terminal suffixes. It also counts other words with those suffixes. In particular the previously listed displaced targets along each odd plateau need not be counted independently: all prefixes with a fixed $s$ are transported to the same cut three steps before landing.
+
+If $3\mid b$, $D(b)=0$: after an odd step the state is prime to three and successive halvings preserve that until any next odd step. Thus ending at such a $b$ forces zero odd steps. With only even steps, the required $x=2^hb$ and $9x-1=2^h(9b+8)$ are incompatible. It follows that in the $001$ mode the only possible root classes are $2\bmod9$ or $8\bmod9$. In the $011$ mode they are $17$ and $26\bmod27$. For example $a\equiv5\bmod9$ rejects both modes, even though $8a-1$ is divisible by three. These classes are necessary for nonzero weight, not a claim that the weight is positive on them.
+
+**Ternary transfer without a binary conditioning assumption.** Extend $D$ to ternary seeds by summing displaced binary cylinders: a cylinder of length $h$ with left output $b_0+3^p m$ contributes $3^p/2^h$ on $b_0+3^p\mathbb Z_3$. Inside that cylinder there is exactly one $m$ class modulo eight giving $b\equiv4$ (or $6$) modulo eight, because $3^p$ is odd. Restrict to that class and append the corresponding suffix. The new word has weight ratio $3^s/8$ and ternary endpoint ball precisely $A_s(b_0+3^p\mathbb Z_3)$, since the restriction is by the ternary unit eight. Removing the last three parity bits gives the inverse correspondence. Thus for all $b\in\mathbb Z_3$, $D(b)=(8/3^s)W^{(s)}(A_s(b))$ in the ternary-cylinder model, and analogously for clock cutoffs after adding three to the clock. Here $W^{(s)}$ denotes the same suffix restriction on binary paired cylinders; no positive-integrality assumption is made on ternary inputs. The map $A_s$ sends ternary Haar measure to normalized Haar on a ball of measure $3^{-s}$. The earlier all-clock norm bound therefore yields, for $1\le r<6/5$,
+$$
+\|D_{\ge H}\|_{L^r(\mathbb Z_3)}
+\le 8\cdot3^{s/r-s}\|W_{\ge H+3}\|_{L^r(\mathbb Z_3)}
+=O_r(H^{-\eta_r}).
+$$
+This controls the displaced entrance tails in mean, without redoing the coalescence argument. It does not imply summability of entrance prefixes at a specified positive seed $b_s$. That is now the exact fixed-root obligation for this flat recovery contribution. No experiment or formal verification was used.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

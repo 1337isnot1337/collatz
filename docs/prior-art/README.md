@@ -166,6 +166,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Expanding recovery with unique fixed-root branches](inverse-orbits-and-sufficient-sets.md#unbounded-holding-time-at-a-balanced-but-displaced-state) uses ternary legality to separate expansion from branching.
 
+[Exact displaced-entrance transfer](inverse-orbits-and-sufficient-sets.md#transfer-of-an-equal-parity-three-step-suffix) identifies two cut targets and imports the ternary clock-tail bound without an integer pointwise claim.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |

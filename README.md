@@ -214,6 +214,8 @@ The full paired inverse mass over all generations has ternary fractional moments
 
 The canonical integer trace now gives a uniform per-grade bound at each fixed paired seed. Three first-return branches on one infinite progression show why neither one-arm projection is prefix-free; summing over all grades requires an inverse occupation bound. [Trace proof and explicit overlaps](research/left-to-solve-hypotheses.md#the-single-arm-integer-trace-and-the-projection-obstruction)
 
+All recoveries that stay balanced after the displaced entrance reduce to at most two fixed cut targets, three steps before landing. Their clock tails decay in ternary mean, but summability at either fixed integer cut target remains open. [Exact suffix transfer](research/left-to-solve-hypotheses.md#exact-three-step-transfer-for-displaced-entrance-weights)
+
 One even-gate recovery dictionary has unbounded individual coefficients across roots but at most one branch at every fixed root. Its iterates therefore remain summable on one right inverse ray. [Expanding recovery family](research/left-to-solve-hypotheses.md#an-expanding-even-gate-recovery-family-with-one-branch-per-root)
 
 Beyond the even adjacency gate, the first equal-count state always has $R\ge9L+2$, so it cannot be a paired return. An exact three-step approach realizes recovery one step later, leaving later return weights open. [First catch-up barrier](research/left-to-solve-hypotheses.md#a-first-balance-barrier-beyond-the-even-adjacency-gate)
