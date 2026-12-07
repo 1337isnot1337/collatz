@@ -86,6 +86,8 @@ For a coefficient-safe start $n$, a merger with any incoming vertex $r<n$ transf
 
 A second transfer bound charges less than one unit per incoming odd run, regardless of its length. The run cost must fit the height gap; supplying the incoming path on a fixed orbit remains open. [Run bound and sharpness](../research/descent-or-merger.md#long-odd-runs-spend-less-than-one-unit-of-the-height-gap)
 
+Every hypothetical escaping coalescence class has a minimum of its asymptotic normalized height. At such a start, every visitor has terminal coefficient at most the original prefix coefficient, even if the visitor is physically larger. Eliminating these minima by strict slope witnesses would exclude unbounded orbits. Counted ties with both branches expanding first occur at clock 34, so finite prefix expansion does not imply uniqueness. [Reduction, obstruction and replay](../research/descent-or-merger.md#a-minimum-asymptotic-height-in-an-escaping-coalescence-class)
+
 Pulling the mixed visitor back through its common suffix gives a clock-ten identity on three retained binary parents. For the shared 198-mod-729 class, an exact selector decides the ten-even incoming budget on all ternary lifts: eight of 729 refinements have a witness and 721 do not. [Complete bounded-cost selector](../research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)
 
 Every fixed incoming-even budget also misses an explicit deeper ternary progression in the same 927 parent, at clock ten. The base start 927 has no smaller visitor at that site under any budget, so a universal proof has to move the site. [All-budget obstruction](../research/bounded-merger-obstruction.md#every-fixed-even-budget-misses-some-of-that-same-parent)

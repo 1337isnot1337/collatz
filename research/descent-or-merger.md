@@ -816,3 +816,57 @@ python3 scripts/postcrest_shadow_budget.py --short-rises | cmp - results/merger-
 ~~~
 
 [Generator](../scripts/postcrest_shadow_budget.py) · [Nonzero shadow counts](../results/postcrest-shadow-budget.json) · [Finite length receipt](../results/merger-27-sixth-halving.json). Thus the sixth halving fails to supply a smaller visitor in the current budget for either class, even though its first odd inverse no longer dies immediately. The next unresolved step is to handle the later falling window where the shadow bound loses control, or the new odd start when the falling run ends. The proof does not exclude visitors with a larger even budget.
+
+## A minimum asymptotic height in an escaping coalescence class
+
+**Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
+$$
+K(x)=\lim_{j\to\infty} \frac{T^j(x)}{c_j(x)}.
+$$
+The [single-orbit reciprocal bound](first-descent.md#a-logarithmic-height-bound-for-mismatched-tail-minima), from García and Tal, proves that the limit is finite: the quotient is $x$ times the product of $1+1/(3T^k(x))$ over the odd departures before $j$. In particular $K(x)\ge x$. If $y=T^a(n)=T^b(m)$, the chain rule $c_{a+h}(n)=c_a(n)c_h(y)$ and its analogue at $m$ give
+$$
+K(y)=c_a(n)K(n)=c_b(m)K(m), \qquad
+\frac{K(m)}{K(n)}=\frac{c_a(n)}{c_b(m)}.
+$$
+The quotient on the right is an exact rational number from one finite meeting. It is the slope of the original forward word followed by the visitor's inverse word, independently of the affine offset.
+
+The function $K$ attains a global minimum **over the class**, not just along the reference orbit. Indeed for any reference $z$ in the class, every $m$ with $K(m)\le K(z)$ lies among the finitely many positive integers $m\le K(z)$, and at least $z$ is included. Choose the least integer $n$ attaining that minimum. For every $a,b\ge0$ and every positive $m$ meeting $n$ at those clocks, one has
+$$
+c_b(m)\le c_a(n), \qquad
+c_b(m)=c_a(n)\ \Longrightarrow\ m\ge n.
+$$
+Thus a strict reverse-composed slope below one would eliminate this candidate **even if the incoming integer is larger than $n$**, and no individual prefix check of the incoming word is required. This is a different choice of candidate from the least coefficient-safe integer. Taking $a=j$, $m=T^j(n)$ and $b=0$ yields $c_j(n)\ge1$. It is strict for $j\ge1$ by unique factorization, so every $K$-minimizer is coefficient-safe.
+
+**How far above the original start can a new witness lie?** For any coefficient-safe $n$ in an escaping class, all subsequent heights are at least $n$. The same reciprocal estimate gives $K(n)/n=1+O(n^{-\eta}\log(2n))$. Thus if a strict slope witness to that $n$ uses $m\ge n$, its ratio $\rho=c_a(n)/c_b(m)$ satisfies
+$
+\frac{n}{K(n)}\le \frac{m}{K(n)}\le \rho<1,\qquad
+0\le m-n<K(n)-n=O(n^{1-\eta}\log(2n)).
+$
+The extension beyond physically smaller visitors is confined to a near-unit slope interval. This is a conditional restriction, not an example of a larger witness on an escaping orbit.
+
+In the other direction, any eventually periodic start has a strict slope witness with $m=n$. If it first reaches a cycle at time $b$ and the cycle has period $L$, take $a=b+L$. One lap has at least one odd input, since a nonempty all-even word decreases. The affine identity at the recurring positive value has a positive offset, so the lap coefficient is strictly below one. In particular the following is equivalent to absence of unbounded positive orbits: **for every positive integer $n$, there exist $a,b\ge0$ and a positive $m$ with $T^a(n)=T^b(m)$ and $c_b(m)>c_a(n)$.** This does not exclude a nontrivial positive cycle. The class normalization used to prove the equivalence is only needed for the escaping case.
+
+For a fixed-time version the [existing all-odd ternary-shadow obstruction](bounded-merger-obstruction.md#a-lower-bound-on-incoming-odd-departures-with-no-incoming-clock-limit) already blocks the slope test itself. Its argument yields affine slope at least one throughout $0\le a\le A$ when $n\equiv-1\bmod2^A$, $n\equiv1\bmod3^B$, and incoming odd count is at most $a+B$, even without any comparison of $m$ and $n$. Both congruences may be satisfied for arbitrarily large $A,B$. Thus allowing larger physical visitors does not supply a uniform finite horizon. The missing step is to produce a strict slope witness at an orbit-dependent site on a hypothetical minimizing start, or to find a contradiction in its failure at all sites.
+
+### The first counted merger with two expanding prefixes
+
+If two distinct $K$-minimizers meet with clocks $a,b$, the rational identity forces $a=b$ and equal odd counts by unique factorization. Moreover **both** branches must have coefficient greater than one at every nonempty prefix. The same finite question makes sense without assuming escape: for which clocks $h$ can two distinct positive starts have both prefix properties and merge at the same time with the same odd count $q$?
+
+For a word of length $h$ with $q$ odds at positions $0\le t_0<\cdots<t_{q-1}<h$, the offset divided by the slope is
+$$
+D=\frac{\sum_{i=0}^{q-1}3^{q-1-i}2^{t_i}}{3^q}.
+$$
+An expanding word has $t_0=0$, $3^q>2^h$, and for $i\ge1$ its prefix at clock $t_i$ gives $2^{t_i}<3^i$. Consequently $i\le t_i\le \min(h-q+i,\lfloor\log_2(3^i-1)\rfloor)$ for $i\ge1$. These coordinate bounds are attained simultaneously: the lower choice is all odds first; the upper choice is strictly increasing and satisfies the prefix inequalities just before each odd departure and at clock $h$, which cover all other prefixes as well (between odd departures, the coefficient only decreases). The two resulting offset bounds are therefore exact. A counted merger of two such words requires that their starting separation equal the difference of their normalized offsets. If $h\ge2$, both words start with two odds, since the alternatives $E$ and $OE$ fail the prefix inequalities. The two positive starts are then both $3\bmod4$, so their separation is a positive multiple of four. The case $h=1$ cannot merge two distinct expanding starts, as the odd branch is injective.
+
+The exact replay first computes these offset ranges and keeps only eligible $(h,q,\delta)$ through its input cap, clock 36. For a fixed eligible separation $\delta$ it grows a binary residue $k$ from low to high, carrying the two exact formal iterates on $k,k+\delta$ and their odd counts $a,b$. Switching on bit $j$ adds $3^a,3^b$ to those two clock-$j$ values because the preceding parity words are fixed modulo $2^j$. It then applies the next shortcut, pruning if either coefficient fails, or if neither count can extend to an eligible common grade with the remaining steps. This covers the positive pairs across every dyadic lift, including when $k+\delta$ is above the representative interval: on replacing $k$ by $k+2^j t$, equal-grade endpoints gain the same amount. The formal use of $k=0$ to begin a binary cylinder is not a zero start in the claimed domain.
+
+~~~sh
+python3 scripts/two_climbing_mergers.py | cmp - results/two-climbing-mergers.json
+~~~
+
+The [receipt](../results/two-climbing-mergers.json) excludes ties before **clock 34**. Through the configured cap 36 only separation four needs enumeration, and no grade is eligible below clock 32. The first tie found has starts $15{,}231{,}450{,}875$ and $15{,}231{,}450{,}879$, each with 22 odd departures to the common clock-34 value $27{,}822{,}043{,}514$. Their time-ordered parity words, with $1$ odd, are
+~~~text
+1101101110011011010110110110110101
+1111111101111011101101011000100100
+~~~
+Independent direct forward iteration and integer coefficient comparisons rechecked both paths: their least nonempty prefix coefficients are $3^{12}/2^{19}$ at clock 19 and $3/2$ at clock one, respectively. Adding the same $2^{34}k$ to both starts for any integer $k\ge0$ preserves the words and increments the meeting value by $3^{22}k$. This disproves a general uniqueness claim based only on equal-grade merger and strict expansion on both incoming paths. It does not exhibit a tie of global minima on an escaping class. A proof of uniqueness there would need genuinely global information, not just the two finite words.

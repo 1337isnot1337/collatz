@@ -18,6 +18,8 @@ For a hypothetical nonperiodic orbit, the suffix minima of the coefficient are a
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)
 
+Minimizing normalized height over a hypothetical escaping coalescence class gives an exact slope-only exclusion test; showing that every start has a witness is open. [Class minimum and clock-34 tie](research/descent-or-merger.md#a-minimum-asymptotic-height-in-an-escaping-coalescence-class)
+
 A separate [crest-merger checkpoint](research/descent-or-merger.md#a-cut-bound-for-smaller-visitors-to-an-initial-crest) classifies early bypasses with a bounded number of even departures. It does not bound the arrival time of an unrestricted smaller visitor.
 
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.

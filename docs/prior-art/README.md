@@ -20,6 +20,8 @@ The [merger-source comparison](mergers-and-sieves.md#incoming-odd-count-without-
 
 [Additive odd-budget transfer](mergers-and-sieves.md#additive-odd-budgets-on-unequal-clock-mergers) compares a normalized affine ceiling, fixed-word cells, and the unequal-clock mixed witness.
 
+[Class-wide asymptotic height and counted ties](mergers-and-sieves.md#class-wide-asymptotic-height-and-two-climbing-branches) compares the pointwise correction bound, fixed-word history cells, and the one-branch versus two-branch climbing questions.
+
 [Protected-shadow lifts](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) compare the fixed-valuation obstruction after a halving with the earlier ternary-anchor argument.
 
 The [927-lift source comparison](mergers-and-sieves.md#incoming-odd-count-without-a-clock-cap) distinguishes the known partner formula from the different shortcut cylinder where it is verified.
