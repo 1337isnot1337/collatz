@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Bounded-run duration](research/first-descent.md#a-bounded-number-of-odd-runs-has-a-sharp-logarithmic-duration): finitely many odd runs force the full logarithmic height rate, and [macroscopic runs](research/first-descent.md#macroscopic-pure-runs-still-cost-duration-when-other-runs-are-numerous) can constrain segments with many switches.
+
 [Maximizing departure](research/descent-or-merger.md#a-prefix-that-pays-leaves-a-smaller-label-at-its-maximizing-departure): in the deficit-excluded regime, prefix payment forces a low realized shadow label.
 
 [Expanding motifs](research/descent-or-merger.md#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word): long pure-even runs do not evade the signed bound when the number of runs is bounded.

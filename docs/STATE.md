@@ -1,5 +1,7 @@
 # Research state
 
+Any positive $N$-step segment with boundedly many odd runs has $\log_2(x+1)\ge N-o(N)$, even without a no-descent hypothesis. For high distinct-state segments with many runs, the grouped binary product still charges selected macroscopic pure runs, minus the intervening prefix draw-ups. [Bounded-run duration](../research/first-descent.md#a-bounded-number-of-odd-runs-has-a-sharp-logarithmic-duration) · [Macroscopic pure runs](../research/first-descent.md#macroscopic-pure-runs-still-cost-duration-when-other-runs-are-numerous)
+
 A mixed two-opening elimination rules out the tight alternating two-run/three-run spacing model near the current comparison minimum. Integrating the gain over the full union remains open. [Mixed elimination](../research/descent-or-merger.md#mixed-elimination-rules-out-the-tight-alternating-comparison)
 
 When the deficit cannot pay for a late structured suffix, the prefix payment forces an actual low label at a maximizing even departure. If the continuation from there is also structured, a subunit arrival cannot put more than about $0.160558\ell$ odds in the suffix. [Maximizing departure](../research/descent-or-merger.md#a-prefix-that-pays-leaves-a-smaller-label-at-its-maximizing-departure)
