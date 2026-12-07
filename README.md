@@ -154,6 +154,8 @@ Among packets with bounded internal odd and even counts, all sufficiently long r
 
 Every positive gain on the projected odd clock is a rational-center cancellation, but a packet with only two reflected even letters can have arbitrarily large internal odd count and effective denominator exponent. [Exact gain and obstruction](research/descent-or-merger.md#positive-odd-clock-gains-and-an-obstruction-to-charging-packets-to-evens)
 
+Long odd openings after short prefixes force nearby fall exponents to share an exact dyadic value and exhausted odd clock, even with different prefixes. This bounds the union of their translated intervals at one scale. [Local synchronization](research/descent-or-merger.md#a-long-opening-synchronizes-nearby-fall-exponents)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
