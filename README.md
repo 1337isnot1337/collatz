@@ -586,3 +586,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Tuned first falls](research/descent-or-merger.md#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) block an arbitrary prescribed incoming-even budget for any odd second-fall length, by controlling the earlier fall.
 
 [Five-even short-restart opening](research/descent-or-merger.md#five-incoming-halvings-open-the-first-odd-step-of-a-short-restart) constructs a smaller visitor immediately after an isolated halving and exhausts the relevant ternary phases under the stated budget.
+
+[Seven-even opening](research/descent-or-merger.md#seven-incoming-halvings-open-the-missing-odd-fall-phase) supplies a smaller visitor in the remaining odd-length phase of the short restart.

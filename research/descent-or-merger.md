@@ -2924,6 +2924,30 @@ Every intermediate inverse is integral and positive. In particular if $t\ge8$, a
 **Realize the useful phases on the canonical family.** For each fixed $s\ge2$ and odd $b\equiv1$ or $3\bmod6$, choose one of the three deeper phases $16X\equiv5\bmod3^8$ modulo $3^9$. Its ordinary representative $r$ satisfies $r\equiv1\bmod9$, so $(2^{b+1}r-1)/3$ is a ternary unit. The [preceding tuning construction](#tuning-the-first-fall-protects-every-prescribed-odd-second-fall) realizes it by a progression of earlier fall lengths $k$ of period $2\cdot3^7$. Along that progression choose arbitrarily large $k$ with $5/4<h_b<3/2$, and impose the binary refinement $x\equiv11\bmod16$. Then all sufficiently large compatible $B$ give a five-even smaller visitor at precisely the first post-halving odd step among the five displayed sites, and none with fewer evens there. In contrast, for fixed odd $b\equiv5\bmod6$ the nine phases are unavailable: $16X\equiv5\bmod3^7$ requires $x\equiv1\bmod9$, whereas the first-rebound numerator implies $2^{b+1}x-1$ has ternary valuation exactly one for large $a$, inconsistent with $x\equiv1\bmod9$ in that $b$ phase. This excludes this particular opening there, not other sites or paths with more evens. The next question is what higher incoming-even budget first opens the missing phase after one halving.
 
 
+
+## Seven incoming halvings open the missing odd-fall phase
+
+In the same positive shortcut $OOEO$ pattern, now fix a prescribed second fall $b\equiv5\bmod6$. For large initial rise the possible ordinary bottom phases are $x\equiv4$ or $7\bmod9$: indeed $2^{b+1}x-1$ has ternary valuation one, because it agrees modulo 9 with $3F_s2^{-H}$ and $F_s$ is a ternary unit. Conversely any such ordinary phase modulo a fixed $3^L$ is attainable by the earlier-fall tuning congruence, since $(2^{b+1}x-1)/3$ is a unit.
+
+**Exact opening threshold for the previously unpaid phases.** Use the relative slope and stopping rule in the preceding section, with incoming-even cap $e=6$ and extra odd cutoff $L=11$, or $e=7$ and $L=12$. In each case $2^e A^{-L}<1$, so for a site with $p$ original odds stop at the first $\mu<1$ or at $p+L$ odd inverses. In the two allowed ordinary phases, the numbers of representatives first opening at sites $0,1,2,3,4$, or nowhere, are:
+$$
+\begin{array}{c|r|r|r|r|r|r}
+e & 0&1&2&3&4&\text{none}\\ \hline
+6&19834&754&0&0&0&18778\\
+7&59632&2558&0&0&3&55905
+\end{array}
+$$
+The three new phases with seven evens are $1570795,4405147,7239499$ when represented by $x\equiv11\bmod16$ in $[0,16\cdot3^{12})$. All are $7\bmod9$ and satisfy $128X\equiv43\bmod3^{11}$. The unique first-passage word at site 4 is $FFG^2F^4G^2FG^{10}$. To replay exactly via python3 on stdin, use the preceding code with the following substitutions: give $\mathrm{prefixes}$ the extra arguments $e_{\max},L$, replace its bounds $p+9,5$ by $p+L,e_{\max}$, and run the outer loop separately for $(e_{\max},L)=(6,11),(7,12)$, taking $\mathrm{range}(11,16\cdot3^L,16)$ and retaining $x\bmod9$ in $\{4,7\}$. Print the counts, fresh representatives, and distinct words, omitting the preceding specialized final Boolean. The calculation uses only integer operations and the finite stop; it does not enumerate conjectural orbits.
+
+**Physical visitor.** The initial $FFG^2$ at site 4 yields $3X$. The following $F^4G^2F$ gives $(128X-43)/3$, so if $t=v_3(128X-43)-1$, the shifted smaller seed candidate is
+$$
+m+1=(2/3)^t(128X-43)/3.
+$$
+All reverse letters are legal and positive. The coefficient against $X$ is $2^{t+7}/3^{t+1}$; at $t=10$ this is $2^{17}/3^{11}$, and at $t=11$ it is below $2/3$. In the middle displayed phase $t\ge11$, so the first eleven available odd inverses at the end give a genuine smaller visitor at the tuned height $1<h_b<3/2$ for large compatible canonical exponents. This physical class exists for every fixed $s\ge2$ and $b\equiv5\bmod6$: tune the earlier fall to its phase modulo $3^{12}$ and choose arbitrarily large $k$ in the resulting progression with $5/4<h_b<3/2$. Prescribe $x\equiv11\bmod16$ by binary refinement. For sufficiently large such $k$ and compatible $B$, the first four sites are above $n$ and admit no smaller arrival with seven evens by the affine-loss bound. Site 4 has none with six, because its same class modulo $3^{11}$ has no accepting prefix there or earlier within six. It is above $n$ and does admit the displayed seven-even arrival.
+
+This fills the missing congruence of the *chosen* second-fall lengths with a different arrival, not all ternary phases or all values of the earlier fall. The pointwise question still asks for an actual smaller visitor (or direct descent) on an arbitrary fixed unresolved orbit. One possible next step is to track the exact branching of the inverse words when the short restart instead has three or more odd departures before its single halving.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
