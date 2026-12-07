@@ -1563,3 +1563,16 @@ Fix \(b\), and let \(q_b\) be the largest \(j\ge0\) such that \(2^b(2/3)^j>1\). 
 
 
 The unit-slope version of the replay, `python3 scripts/merger_first_split_screened_carry.py 10 11 1 1`, finds no allowed exponent scheme in either necessary terminal length (one or two) at \(b=10,11\). Thus the ten- and eleven-even physical collision cases are also eliminated once \(n\) reaches the stated size bound: at \(b=10\) it is \(264479053824\), and at \(b=11\) it is \(1586874322944\). In the late band, the remaining open cases at these two budgets are below those thresholds, for any admissible full count; for unbounded \(b\) there is still no general exclusion.
+
+### Small-height closure for ten and eleven remaining evens
+
+The large-start hypothesis is not needed for \(b=10,11\) in the late two-tier band. Here is an exact closure of the finite size complement, without enumerating forward orbits. For a suffix with \(j\) E's let \(q_j\) be the largest \(q\) with \(2^j\rho^q>1\), and set \(\eta_b=\min_{1\le j\le b}(2^j\rho^{q_j}-1)\). Any slope \(>1\) is at least \(1+\eta_b\). The preceding physical-expansion proof therefore works already for \(n\ge B_b=\lceil2(2^b-1)/\eta_b\rceil\). Exact fractions give \(\eta_{10}=\eta_{11}=5077565/129140163\), \(B_{10}=52037\), and \(B_{11}=104125\).
+
+It remains to check \(n<B_b\). As in the two-tier theorem, \(n\ge(27/5)2^e\) for full even budget \(e\), so \(e\le13\) for \(b=10\) and \(e\le14\) for \(b=11\). The shared inverse prefix has at most \(e-b\le3\) E's and each O is decreasing on positive values. Thus the first split has physical value \(x\le8\lfloor(243/128)(B_b-1)\rfloor\), at most 790296 and 1581376 respectively. The full word's odd count is at most \(Q_{e_{\max}}\), respectively 24 and 26. Expand each residual exponent scheme for every positive star distance within that odd-count bound (using the full bound also for the residual arm, which only enlarges the candidate set). The smallest positive legal split for the E-first arm is its exact affine residue modulo \(3^q\). The results are:
+
+| Remaining E's | Exact placements in the residual schemes | Minimum legal split | Maximum possible physical split |
+| ---: | ---: | ---: | ---: |
+| 10 | 26 | 171090002 | 790296 |
+| 11 | 357 | 10840337 | 1581376 |
+
+Neither residual case can occur below its size bound. Combined with the unit-slope proof above, this eliminates all screened physical collisions with up to **eleven** E's after their first split in the stated band. Replay: `python3 scripts/merger_first_split_small_height.py`. This does not treat twelve remaining E's or assert a pointwise merger for every orbit.

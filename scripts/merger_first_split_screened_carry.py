@@ -19,7 +19,7 @@ def expands(w,margin):
     return A>D and (A-D)*z+B>=margin*D
 
 
-def screen(cap,ell,P=3,Q=2):
+def screen(cap,ell,P=3,Q=2,sample=4):
     # P/Q bounds U times the full inverse slope.
     minima=[0]
     for j in range(1,cap+1):
@@ -70,7 +70,7 @@ def screen(cap,ell,P=3,Q=2):
                 left=[s for s in shapes
                       if not any(expands(w,0) for w in tail_candidates(s,ell,"O" if g>0 else "E"))
                       and not any(expands(w,delta) for w in tail_candidates(s,ell,"E" if g>0 else "O"))]
-                gaps.append([g,len(shapes),len(left),left[:4]])
+                gaps.append([g,len(shapes),len(left),left[:sample]])
     return dict(cap=cap,ell=ell,edge=[P,Q],states=go.cache_info().currsize,gaps=gaps)
 
 
