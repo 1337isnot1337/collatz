@@ -640,6 +640,8 @@ At a shared target grade, a synchronized earlier run can replace a late terminal
 
 Mixed opening types switch in opposite directions equally often up to one boundary. Charging the two directional gaps together extends the joint cover past the one-gap cutoff. [Paired mixed gaps](../research/descent-or-merger.md#opposite-mixed-opening-gaps-can-be-charged-in-pairs)
 
+A grade potential telescopes the directional gaps and covers every short-bridge two-run split in one narrow terminal band. It still leaves long bridges and many medium runs open. [All-split potential](../research/descent-or-merger.md#a-grade-potential-covers-all-short-bridge-two-run-splits-in-one-narrow-band)
+
 For every clock $H\ge41$, explicit exponent classes give reflected seeds $3^k$ and $3^{k+4}$ whose first simultaneous meeting is at $H$, with no earlier unequal-clock meeting in the same window. The examples use two zero-hitting reference paths but do not certify a zero hit for the power seeds; their edges remain disjoint pairs. [Growing-clock merger](../research/descent-or-merger.md#two-signed-power-seeds-can-first-merge-at-arbitrarily-late-clocks)
 
 Six and eight consecutive signed power seeds can first share a common endpoint at every clock from 59 and 86 respectively. Deep lifts from a finite reference catalog have finite components even with added bounded-clock bridges, at sufficient precision. The common tails remain uncertified. [Constructions and bridge bound](../research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks)
