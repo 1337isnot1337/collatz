@@ -199,6 +199,33 @@ Delete the row at $r=13$ whose clock is not the first. The remaining six inverse
 
 **Remaining implication.** These bounds replace the unbounded clock by an unbounded odd budget. They do not control the sum of reciprocal weights of the legal branches with $p\ge3$ at a fixed positive integer seed. A pointwise bound on that tail, or an iterated bound accounting for which children can themselves lift, is still needed; neither finiteness at each fixed $p$ nor the ternary average proves it. Even a fixed-seed upper bound would address transport from those seeds only, not all actual mixed triples.
 
+### Exact finite-state count by odd budget
+
+Checkpoint by Collatz dot 6, December 7, 2026. The gap bound gives a finite clock cutoff for budget $p$, but enumerating all binary classes up to that cutoff is expensive. There is an exact recurrence for the number of first-return cylinders at any fixed budget and any fixed output congruence, using neither endpoint trajectory beyond the clock cutoff.
+
+At clock $j$, take the representative $r\in[1,2^j]$ of a binary cylinder and let $s=T^j(r)$. Let $\alpha,\beta$ be the accumulated odd counts on the two arms, and let
+$
+D=9\cdot3^{p-\alpha}T^j(r)-3^{p-\beta}T^j(9r-1).
+$
+This is independent of the representative, because on increasing $r$ by $2^j$ the two endpoint increments are $3^\alpha$ and $9\cdot3^\beta$. The initial state $(D,\alpha,\beta,s)$ is $(3^p,0,0,1)$. On splitting a cylinder, either left parity $e\in\{0,1\}$ is possible, and the right parity is $f\equiv e+D\bmod2$ in $\{0,1\}$, since the coefficients in $D$ are odd. The new representative is $r+\ell 2^j$, with $\ell\in\{0,1\}$ satisfying $\ell\equiv e-s\bmod2$. For $\alpha'=\alpha+e\le p$, $\beta'=\beta+f\le p$, the next state is given by
+$
+D'=\frac{D+9e\,3^{p-\alpha'}-f\,3^{p-\beta'}}2,\qquad
+s'=\frac{3^e(s+\ell3^\alpha)+e}2.
+$
+Both formulas are integer identities. All cylinders with the same state have the same next states, so their counts can be added. Whenever $\alpha'=\beta'$ and $D'=3^{p-\alpha'}$, stop at the first balanced return, retaining the cylinder only if $\alpha'=p$. The case $D'=0$ cannot reach a later return by the common-even-gap proof. Once both odd counts reach $p$, a negative $D'$ can only be halved on any admissible continuation and can never become one.
+
+Write $N_{h,p,s}$ for the number of retained cylinders with the indicated clock, budget and representative endpoint. The exact total **asymptotic** reciprocal weight of budget-$p$ branches legal at an integer seed $a$ is
+$
+\sum_{\substack{h,s:\ s\le a\\s\equiv a\bmod3^p}}N_{h,p,s}\,3^p2^{-h}.
+$
+For each residue modulo $3^p$, the maximum over seeds is attained for sufficiently large $a$ in that residue, when all inequalities $s\le a$ are automatic. For example $s<2\cdot3^p$: the affine offset divided by $2^h$ is bounded by placing the $p$ odd indices as late as possible, giving at most $(3/2)^p-1$, and the representative's main term is at most $3^p$. This recurrence does not compute the larger exact reciprocal ratio $a/\operatorname{child}(a)$, which depends on the branch intercept.
+
+Running the recurrence for budgets $1,\ldots,6$, ending each cylinder at its first return and stopping the clock no later than $4p(p+1)$, gives $1,5,7,27,82,369$ first-return cylinders. The first two counts agree with the all-clock classification above. The largest budget-six asymptotic one-step weight over the seed classes is $41553/65536$ on $467\bmod729$. This is a finite computation in the odd budget, not a uniform bound as $p$ grows and not an estimate on all disagreements. The next target is a summable majorant for the budget tail on fixed seed classes, and a separate bound for the affine intercept distortion. [Generator](../scripts/paired_odd_budget.py) · [Exact counts and maxima](../results/paired-odd-budget.json)
+
+```sh
+python3 scripts/paired_odd_budget.py | cmp - results/paired-odd-budget.json
+```
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)

@@ -66,6 +66,8 @@ Paired odd inverse steps do preserve the comparison at $x$ and $9x-1$, but all f
 
 Every balanced return of $x$ and $9x-1$ with $p$ odd departures on each arm has shortcut clock at most $4p(p+1)$. The full all-clock palette with $p\le2$ is uniformly contracting. The pointwise reciprocal contribution from higher odd budgets remains open. [Gap bound and classification](../research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)
 
+An exact recurrence counts the paired-return branches by clock, odd budget, and representative endpoint. The replay covers all clocks for budgets one through six. There is no bound on the fixed-seed tail as the budget grows. [Counting recurrence](../research/left-to-solve-hypotheses.md#exact-finite-state-count-by-odd-budget)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

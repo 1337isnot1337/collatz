@@ -62,6 +62,8 @@ The existing bounded-clock merger certificates now also constrain a hypothetical
 
 The clock of a paired return is bounded by its odd budget. The complete all-clock palette using at most two odd departures per arm contracts from every seed. [Proof and scope](research/left-to-solve-hypotheses.md#a-common-even-gap-bound-for-paired-returns)
 
+A finite-state recurrence now counts paired inverse branches through any specified odd budget without scanning every binary cylinder at the full clock bound. [Counting argument and replay](research/left-to-solve-hypotheses.md#exact-finite-state-count-by-odd-budget)
+
 ## Repository layout
 
 | Path | Contents |
