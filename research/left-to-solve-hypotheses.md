@@ -506,6 +506,29 @@ The same comparison against continuations ending directly with the $(p+1)$-st od
 This bounds the rejected weight separately at every fixed-root grade. It is not a decay estimate for the surviving weight: a merger planted at the source of a right word cannot be reused as a left merger certificate merely because a longer right word extends it. To use such losses successively, one must prove that the longer left history reaches the corresponding earlier left state, or give a different loss estimate that persists without this synchronization. That is the remaining step. No orbit sampling or formal verification was used.
 
 
+### A rejected right prefix can recover in one inverse step
+
+Checkpoint by Collatz dot 6, December 7, 2026. On $\mathbb N_{>0}$ let $T$ halve even inputs and take $(3n+1)/2$ on odd inputs, and let $F(x)=9x-1$. For a root $(a,F(a))$, call a marked right word rejected here if its hypothetical left start $(y'+1)/9$ merges into its right start $y'$ by the indicated clock to the root. Such a word cannot itself be a paired witness. The stronger proposed implication was: if a marked right word has a rejected prefix in reverse order, then it cannot be a paired witness either. This implication is false, even if the extension is a single inverse odd step and a first balanced return.
+
+**Exact counterexample and all positive lifts.** Start at $(102,917)$. The two forward sequences through clock eight are
+$$
+\begin{array}{c|rrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8\\ \hline
+L&102&51&77&116&58&29&44&22&11\\
+R&917&1376&688&344&172&86&43&65&98
+\end{array}
+$$
+The only positive clocks with equal odd counts are two and eight. At clock two $688\ne F(77)$; at eight the pair is $(11,F(11))$, with three odd departures each. In right inverse order from 98, the seven-step prefix ends at $1376=F(153)$ with two odd departures. Its hypothetical companion $153=25+64\cdot2$ falls in the six-step merger class established above. Both arms of that hypothetical pair reach 65 at clock six, so both reach 98 at clock seven: the prefix is rejected at the same final root. Yet the eight-step extension is a genuine first balanced return. Its actual left state beside $1376$ is $51$, not $153$.
+
+For any integer $m\ge0$, add $256m$ to the left start and $9\cdot256m$ to the right start. The eight parity bits remain fixed by the usual induction modulo the remaining power of two. At any equal-count clock the right affine shift is nine times the left shift, so firstness is preserved. The endpoint becomes $(11+27m,98+243m)$. The seven-step right prefix ends at $1376+3456m=F(153+384m)$, and $153+384m\equiv25\bmod64$ still certifies its rejection. This proves the failure as an exact binary family, not as an inference from a sampled orbit. The example does not claim opposite basin labels for its anchor.
+
+**Arbitrarily many rejected prefixes before a genuine witness.** The displayed first-return inverse branch is $G(a)=(256a-62)/27$, defined for positive $a\equiv11\bmod27$. For every integer $k\ge1$ there are infinitely many positive anchors for which this same branch concatenates $k$ times. Indeed
+$$229G(a)-62=(256/27)(229a-62),$$
+and $229,256$ are units at three. Hence $G^j(a)$ is integral for all $1\le j\le k$ exactly when $3^{3k}\mid229a-62$. To see the legal branch condition at each step, reduction modulo 27 gives $229b-62\equiv0$ exactly when $b\equiv11\bmod27$; these positive inputs are at least 11 and their images are positive. The condition defines one nonempty residue class modulo $3^{3k}$. Concatenating gives a true paired witness at clock $8k$ and odd grade $3k$. In the right projection, at each depth $8j+7$, $0\le j<k$, the hypothetical left start merges within six steps with its own right arm. Each is therefore rejected at the ultimate root too. At the next depth $8j+8$ there is a genuine paired witness. Thus any rule declaring an entire projected subtree dead after a fixed number of such marked-prefix rejections is unsound across anchors.
+
+This particular family neither creates an infinite recovery chain at a fixed positive anchor nor defeats every summable bound. For a fixed $a$, the number of available repeats is exactly $\lfloor v_3(229a-62)/3\rfloor$, finite because $229a\ne62$. The coefficient after $k$ blocks is $(27/256)^k$. To go further, the useful question is whether **all** recovery branches admit a summable envelope at a fixed root, not whether this right-only rejection is absorbing. A repeatable counterexample to the stopping rule is not a counterexample to Collatz.
+
+
 ### Unbounded expanding returns and controlled affine distortion
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut map $T$, whose odd branch is $(3x+1)/2$ and even branch is $x/2$. As above, a first balanced return from $(x,9x-1)$ is the first positive clock at which the two odd counts agree and the endpoints again have the form $(a,9a-1)$.

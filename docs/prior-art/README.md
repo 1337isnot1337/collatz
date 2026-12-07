@@ -150,6 +150,8 @@ The [mixed-word source check](github-repositories.md#source-check-for-mixed-927-
 
 [Fixed-root rejection at each grade](inverse-orbits-and-sufficient-sets.md#grafting-an-explicit-right-grade-rejection) routes to an exact six-step merger and distinguishes a fixed fractional loss from a summable survivor bound.
 
+[Recovery after rejection](inverse-orbits-and-sufficient-sets.md#recovery-after-a-rejected-projected-prefix) gives a uniform family in which the right-only rejection rule fails under extension.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
