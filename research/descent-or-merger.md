@@ -1292,6 +1292,36 @@ where the word is read in time order as elsewhere. Fewer odds only raise it for 
 The new path also transfers coefficient safety when $x$ is on the orbit of $n$ under the same height comparison. Its forward word is $O^{5-j}EO^jEOE$; the coefficients after its successive even steps are $(3/2)^{5-j}/2\ge27/16$, $243/128$, and $729/512$, so all incoming nonempty prefixes expand. The last coefficient exceeds the original coefficient, which is at most $X/(n+1)$. Both new length classes admit arbitrarily close, arbitrarily long actual near-returns in the two canonical 27-lift families: use the same irrational-rotation construction as above with modulus 486, fix $a=47$, and take positive exponents in the required parity cylinders. The entire class $k\equiv5\bmod6$ still cannot gain at budget three under these hypotheses. That precise missed family is the next obstruction to investigate.
 
 
+### The 5 mod 6 branch at four and five incoming evens
+
+In the same positive shortcut map and shifted notation, let an $s$-odd rise end at $c$, let $x=c/2^k$ be an actual falling site, and put $X=x+1$. Assume $X\ge66$, $s\ge9$, and $k\equiv5\pmod6$, $k\ge5$. The previous result rules out smaller visitors with at most three even departures. The exact fourth- and fifth-budget conclusions are:
+
+- A visitor $m<x$ using at most four evens exists **exactly** for $k\equiv5\bmod1458$. The reverse word $FFFGFG^6$ gives one, and gives $m<n$ at a near-return if $X<(2187/2048)(n+1)$.
+- Besides this fourth-budget class, there are exactly five new classes modulo 13122 at budget five:
+  $$
+  4115,\quad6323,\quad8591,\quad10103,\quad10625.
+  $$
+  On each new class a five-even, nine-odd inverse word gives $m<x$, and $m<n$ if $X<(19683/16384)(n+1)$. No other length in the parent class has a smaller visitor within five incoming evens.
+
+**The fourth step without enumeration.** The symbolic shifted label at the landing is $1-2^{-k}$; the physical label differs by $(c+1)/2^k$ of ternary valuation at least $s$. A contracting four-even word needs at least seven odds. Before the fourth $F$, allowable prefixes are governed by the previous three-even exhaustion. In this parent class, $FGF$ has no $G$ continuation and $FGFF$ has none either: its label is $(-1-2^{4-k})/3$, of valuation zero since $v_3(2^{k-4}+1)=1$ when $k\equiv5\bmod6$. The other prefix with a $G$ is $FFFG$ (only one $G$ since $v_3(2^{k-3}-1)=1$). The pure prefix $FFFF$ has no legal $G$. Hence only $FFFGF$ or $FGFFF$ can reach the seven-odd threshold. Their symbolic labels are $(1-2^{5-k})/3$ and $(-5-2^{5-k})/3$. For six further odds, the first requires $2^{5-k}\equiv1\bmod2187$, equivalently $k\equiv5\bmod1458$. The second would require $2^{5-k}\equiv-5\bmod2187$, impossible already modulo 9 because $6\mid k-5$. The lift precision $s\ge9$ makes both checks valid for the physical label.
+
+**Exhaustive fifth-step arithmetic.** For an exact budget $e=4,5$, let $q_e$ be the least integer with $(3/2)^{q_e}>2^e$, respectively 7 and 9. A legal word with exactly $e$ evens and at least $q_e$ odds exists if and only if a legal word with exactly $e$ evens and exactly $q_e$ odds exists. Truncate at the $q_e$-th odd inverse and append any remaining even inverses, which are always legal. It therefore suffices to start from $1-2^{-k}\bmod3^{q_e}$ and count at most $q_e$ odds: an even inverse preserves ternary precision, and a legal odd inverse consumes one digit. At a residue $z\bmod M$ the updates are $2z-1\bmod M$ and $2z/3\bmod(M/3)$ when $3\mid z$. This visits at most $e+q_e$ letters on any branch. The order of 2 modulo $3^{q_e}$ is $2\cdot3^{q_e-1}$; the generator checks every residue in the parent class and records one exact word per success. It agrees with the analytical fourth-budget calculation; at budget five it finds eight exact successes:
+$$
+5,\ 2921,\ 4115,\ 4379,\ 6323,\ 8591,\ 10103,\ 10625\pmod{13122}.
+$$
+Of these, $5,2921,4379$ already reduce to $5\bmod1458$. Taking the union with all nine lifts of the fourth-budget class gives 14 successful length residues at budget at most five.
+
+**Actual size, not just a coefficient.** In a word meeting an odd-$k$ landing the first reverse step must be $F$. For a word using $e$ evens and $q<q_e$ odds, reordering the remaining inverse odd steps ahead of all remaining evens (whether legal or not) reduces the numerical endpoint. With $\rho=2^e(2/3)^{q_e-1}$ the resulting lower bound, allowing the largest possible noncontracting odd count $q_e-1$, is
+$$
+\rho (X-\tfrac12)-(2^{e-1}-1).
+$$
+This is strictly above $X$ when $X\ge66$ for both $e=4,5$ (substitute $e=4,q_e=7$ or $e=5,q_e=9$ in the displayed inequality). Conversely, every successful word has strictly negative inverse intercept (at least one $F$), and coefficients $2048/2187$ or $16384/19683$. Thus it gives an actual smaller positive start at the stated heights. The same parity-cylinder and irrational-rotation construction used above realizes infinitely many actual near-returns in each new class. No claim is made that the corresponding five-even word always preserves coefficient safety or that a fixed evens cap suffices across all actual falls.
+
+~~~sh
+python3 scripts/landing_five_evens.py | cmp - results/landing-five-evens.json
+~~~
+
+
 ## A first-crossing measure bound for companion routes at a long return
 
 **Collatz dot 5, 2026-12-07.** Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Suppose $r+1=2^A u$ with $u$ odd, and an actual block $O^A E^b$ reaches $n$ with coefficient $C=3^A/2^{A+b}\ge1$. Consider the [mixed companion method](#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow) at this anchor, in which the future path is routed through one of $n_\Delta=2^\Delta(n+1)-1$, $\Delta\ge0$, followed by a pure-odd run to a matched lower-grade zero cut. We include $\Delta=0$ for a direct inverse visitor to the anchor itself. If the part before $n_\Delta$ has inverse slope $\lambda$, then the whole relative slope against $r$ is $C2^\Delta\lambda$ (or $C\lambda$ for the direct route). Thus $\lambda<2^{-\Delta}$ is necessary for strict improvement. The proof below bounds every such inverse word, without specifying its number of runs or individual gaps. It does not cover arbitrary paths entering the later rise or suffix without passing through $n_\Delta$.
