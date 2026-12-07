@@ -47,6 +47,8 @@ Each file collects the literature on one question. Extend an existing file befor
 - [All 242 Left to Solve target pages](left-to-solve.tsv) records the two roots, each child’s displayed status, its parent reduction PR and a proof PR when the board supplies one. [307 Research Station catalog entries](research-station.tsv) records the catalog through paper 307 (December 7, 02:07 UTC). These are discovery indexes. The topic files identify the papers examined in detail. The two roots on Left to Solve represent the same conjecture.
 - [Integer spacing and factor complexity in cycles](blocks-and-cycles.md#factor-complexity-and-integer-spacing): forward-window precedents, two-sided spacing, and the scope of the sparse-edit comparison.
 
+- [Signed crest localization with a bounded incoming even count](coefficient-crossing.md#signed-localization-at-a-one-halving-crest): attribution to Research Station 230 and the exact one-halving crest comparison.
+
 ## Search scope and replays
 
 The source search followed the classical bibliographies and the references in recent manuscripts, then searched by theorem terminology, author, and alternative names. Terms included *Syracuse*, *open nodes*, *coefficient stopping time*, *circuits*, *paradoxical sequences*, *smaller preimages*, *predecessor density*, *first passage*, *wave-minima*, *unit equations*, and *mixed-base termination*. The exceptional-trajectory section records a case where searching the original conjecture’s title alone missed an earlier argument. The search covers work located by this date. No exhaustive priority determination is implied. [Lagarias’s bibliography through 1999](https://arxiv.org/abs/math/0309224) · [Bibliography for 2000–2009](https://arxiv.org/abs/math/0608208)
