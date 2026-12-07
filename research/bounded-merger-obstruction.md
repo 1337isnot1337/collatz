@@ -873,3 +873,33 @@ by comparing $2^e Y+1$ to $14\cdot2^e+1$ at the available precision. Apply [Chim
 For the upper bound choose $0\le e<2\cdot3^B$ with $14\cdot2^e\equiv-1\bmod3^{B+1}$, using the generator 2. Set $L=\max(B+1,4(e+1))$. The congruence
 $$ 2^e(14+2\cdot3^{B+1}u)+1\equiv0\pmod{3^L} $$
 is soluble for $u$ modulo $3^{L-B-1}$: after dividing by $3^{B+1}$ the variable coefficient is $2^{e+1}$. The resulting $E^eO^L$ is legal and positive. It has relative coefficient $(3/2)2^e(2/3)^L<3/4$, so its source is below $N$. The least indicated $u$ gives $N<9+4\cdot3^{L-1}$ and $L=O(3^B)$, proving $\log\log N\le B\log3+O(1)$. Thus one run is possible on much larger deliberate refinements, while every representative in the previous logarithmically sized construction eventually requires multiple runs. The estimate says nothing quantitative about the onset for arbitrary fixed run counts or about a given untuned cofactor.
+
+### Reusing a single actual orbit window
+
+Let $T$ be the shortcut map on positive integers: $T(x)=x/2$ for even $x$, and $T(x)=(3x+1)/2$ for odd $x$. A merger between $N$ and $0<m<N$ is an induction witness because their futures agree. Rather than guess the visitor's word, use a contiguous word that has actually occurred on the orbit of $N$. This can supply a real witness, but a single such window is not sufficient in general, even in the protected 927 family where a smaller visitor is known to exist.
+
+Write $x_a=T^a(N)$, and take an actual window from $x_j$ to $x_k$, $b=k-j>0$, with $q$ odd departures. Applying this window as an inverse word from site $x_a$ is legal exactly when $3^q\mid x_a-x_k$. At each reverse odd decision one of the available powers of three is consumed, and a doubling costs no precision. Its source is then automatically positive, and is exactly
+$$
+ m=x_j+2^b\frac{x_a-x_k}{3^q}.
+$$
+This is an explicit test using the three actual heights and the two word counts. The relative slope from the original start to this visitor is $2^{b-a}3^{p_a-q}$, where $p_a$ counts the original odds before $a$. If $0<m<N$, the construction gives the desired smaller-source merger.
+
+**Positive native window.** For the one-even reference $N=1289946015$ the window from clock 15 to clock 23 has word `OOOOOOEO` and $(b,q)=(8,7)$. Here $(x_{15},x_{23},x_{48})=(6973573823,59575023254,8492037347)$. The formula at clock 48 gives $m=994038207$, exactly the non-ladder witness. This interpretation persists on its binary class $N=1289946015+2^{54}t$: the orbit pieces keep their words, the difference of the two relevant endpoint slopes is divisible by $3^7$ in the lift parameter, and the computed source is smaller throughout. Thus the construction can discover a smaller source by using one segment of the original path instead of independently proposing its parity word.
+
+**A complete negative reference.** For the different mixed reference $n_1=180500631575004063$, first descent is at clock 111 and first visit to 1 is at $I=430$. A seven-run visitor is already known at original clock ten, but **no single word occurring anywhere on the original orbit** gives a smaller visitor into any of its 111 pre-descent sites. The replay also finds no *strictly contracting relative slope* among such words.
+
+The search covers the whole itinerary, not just an initial segment. For a word ending at a reference cycle phase $r=1$ or 2, its odd count is at most $Q=\max_{0\le a<111,\,r\in\{1,2\}}v_3(x_a-r)$, since its endpoint comparison requires $3^q\mid x_a-r$. The exact value is $Q=4$. If a segment begins before reaching the cycle, at most $2Q+1$ steps in the cycle can belong to it. If it starts within the cycle, move its start back to the first occurrence of the same phase; at most $2Q+1$ steps remain even from there. Thus clocks through $I+2Q+2$ cover all distinct words that could qualify. The replay inspects 97,020 nonempty segments within that bound and 151,078 legal comparisons; no source falls below the start and no composed slope falls below one.
+
+**Transfer to growing actual prefixes with fixed ternary precision.** For any integer $L\ge111$ take $N=n_1+2^L3^{12}t$ with $t\ge0$. All observed windows ending by $L$ share their parity words with the reference through their endpoints. For each comparison of an original site $a<111$ to a reference window endpoint $k$, the lift changes $x_a-x_k$ by a multiple of $3^{12+\min(p_a,p_k)}$. At every unequal reference pair the replay checks the stronger bound
+$$
+v_3(x_a-x_k)+1\le 6+\min(p_a,p_k).
+$$
+It checks $k$ only through $I+1$ because afterward the reference phase repeats while $p_k$ only increases. An equal comparison before descent can only have $a=k$ since the positive reference has distinct states before reaching 1. Thus every comparison keeps its original valuation or remains identically zero, and every candidate word stays legal exactly when it was legal at the reference. Its relative slope is unchanged and is at least one by the complete reference catalogue. Therefore it cannot produce a smaller source on the lift.
+
+Nevertheless the [clock-ten mixed witness](#pulling-the-mixed-word-back-along-a-shared-suffix) gives a smaller visitor to every such $N$, with source $178071159596635807+2^{L+19}t$. In particular no single word from the first $L$ actual departures can find a witness even though one exists. Along $t=1$, this supplies a protected own-word horizon of $\log_2N-O(1)$, without placing an independent limit on the length or odd-run count of a copied word within that prefix. We do not exclude words seen later on the lift, or words assembled from multiple separate windows.
+
+```sh
+python3 scripts/merger_927_own_orbit_words.py | cmp - results/merger-927-own-orbit-words.json
+```
+
+The two reference orbits are run to 1 with an explicit safety cap of 2,000. The cycle precision calculation gives the complete window bounds. Every reported positive hit is directly replayed, and the no-hit table separately records whether an admissible relative slope was below one.

@@ -42,6 +42,8 @@ An [unequal-clock obstruction](research/bounded-merger-obstruction.md#unequal-cl
 
 The [three-path remainder](research/bounded-merger-obstruction.md#actual-digits-of-the-three-continuations) has exact early merger classes but does not coalesce within any uniform deadline along the entire sequence. A [separate non-ladder source](research/bounded-merger-obstruction.md#another-one-halving-family-has-sharp-one-even-cost) gives a sharp one-even witness at clock 48 on different lifts.
 
+An [own-orbit word test](research/bounded-merger-obstruction.md#reusing-a-single-actual-orbit-window) recovers a smaller source on one lift and completely fails on another with a proved visitor.
+
 On an explicit family of starts, any smaller-start merger through the first two rising blocks requires a search budget that grows logarithmically with the start. [Proof and budget scope](research/descent-or-merger.md#the-same-lifts-protect-the-second-crest)
 
 On the same family, exact formulas give a later descent or a one-step smaller visitor on 27 of 32 exponent residues. [Canonical 27 lifts](research/descent-or-merger.md#a-sharp-short-witness-window-on-the-canonical-27-lifts)
