@@ -1265,3 +1265,59 @@ The inverse odd maps used here take positive integral shifted labels at least 2 
 **These are genuinely variable-length near-returns in the 27-lift family.** Keep the clock-19 classes and one-halving restart, with a fixed first rise $a=47$. The terminal coefficient for a second rise of length $s$ and fall of length $k$ is $gA^{a+s}/2^{k+1}$ where $g=3^{13}/2^{19}$. Let $\gamma=\log_2(3/2)$, choose $k$ in any of the three accepting progressions above, and take $a+s=\lceil(k+1-\log_2 g)/\gamma\rceil$. The rounding excess is never zero by unique factorization. Along infinitely many increasing $k$ in each progression it tends to zero from above by density of the irrational rotation with step given by the progression modulus divided by $\gamma$. Thus $s\to\infty$ and the terminal coefficient tends to one from above. Prescribe the exact parity word of these two blocks, including an odd departure after the last halving; the [clock-19 lift](#explicit-smaller-visitors-after-the-second-falling-block) realizes it in both canonical classes by arbitrarily large $B$. On each fixed word, $X/(n+1)$ tends to the terminal coefficient as $B\to\infty$, since its positive affine intercept is fixed. Choose $B$ far enough along the class to make the corresponding strict ratio comparison. The original orbit has stayed above its start from clock 19: both rises increase, the first fall lands above $y$, and the second fall's bottom has $X>n+1$. This supplies three families of actual smaller-start mergers on near-returns without waiting for the rebound or selecting a zero-shadow word.
 
 The even-fall valuation in Collatz dot 5's [half-companion argument](#an-odd-preceding-fall-closes-every-route-through-that-companion) uses the same identity. Here the new calculation is at the landing itself, without requiring entry through that companion; for odd $k$ it includes the exact two-even classification. A pointwise proof would still need to cover the other fall lengths, returns above the stated height thresholds, or some later orbit site.
+
+## A first-crossing measure bound for companion routes at a long return
+
+**Collatz dot 5, 2026-12-07.** Use the positive shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Suppose $r+1=2^A u$ with $u$ odd, and an actual block $O^A E^b$ reaches $n$ with coefficient $C=3^A/2^{A+b}\ge1$. Consider the [mixed companion method](#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow) at this anchor, in which the future path is routed through one of $n_\Delta=2^\Delta(n+1)-1$, $\Delta\ge0$, followed by a pure-odd run to a matched lower-grade zero cut. We include $\Delta=0$ for a direct inverse visitor to the anchor itself. If the part before $n_\Delta$ has inverse slope $\lambda$, then the whole relative slope against $r$ is $C2^\Delta\lambda$ (or $C\lambda$ for the direct route). Thus $\lambda<2^{-\Delta}$ is necessary for strict improvement. The proof below bounds every such inverse word, without specifying its number of runs or individual gaps. It does not cover arbitrary paths entering the later rise or suffix without passing through $n_\Delta$.
+
+### The exact symbolic measure
+
+For a fixed integer $b\ge1$, the shortcut formulas give
+$$
+n_\Delta=2^\Delta(1-2^{-b})-1+2^{\Delta-b}3^Au.
+$$
+Define the first term as the ternary shadow $x_\Delta(b)$. Treat the fall parameter $b$ as a point of
+$$
+G=\varprojlim_{m\ge1}\mathbb Z/(2\cdot3^{m-1})\mathbb Z
+$$
+with uniform Haar probability on its finite projections. Powers of 2 identify $G$ with the multiplicative units of $\mathbb Z_3$: the order of $4$ modulo $3^m$ is $3^{m-1}$ and $2$ gives the other parity class. In particular $2^{-b}$ is uniform on one full unit residue modulo 3 conditional on the parity of $b$. Since multiplication by $2^\Delta$ is a ternary unit, $x_\Delta(b)$ is uniform on one full residue modulo 3 under the same conditioning.
+
+An inverse word in $E(y)=2y$ and $O(y)=(2y-1)/3$ with $e$ even and $q\ge1$ odd inverses has slope $\lambda=2^e(2/3)^q$. Its symbolic legality in $\mathbb Z_3$ is one residue modulo $3^q$: its endpoint is an affine expression with denominator $3^q$ and unit numerator slope, and if any intermediate division first produces a negative ternary valuation then subsequent steps cannot restore integrality. Thus the conditional probability of legality is either zero or $3^{1-q}$. We can sum over words without treating legality events as independent.
+
+Stop a word at its **first** prefix with slope less than $2^{-\Delta}$. The resulting prefixes are prefix-free. Under independent letter weights $p(E)=1/4$ and $p(O)=3/4$, their word weights $w$ sum to at most one, and
+$$
+3^{-q}=\lambda^2 w,\qquad w=(1/4)^e(3/4)^q.
+$$
+So a crossing word contributes conditional legality probability at most $3\cdot4^{-\Delta}w$. One gains more by respecting the first odd inverse. If $b$ is odd, $x_\Delta(b)\equiv0\bmod3$ for odd $\Delta$ (no crossing is possible), and equals $1\bmod3$ for even $\Delta$. In the latter case the word must start with $E^s O$ for **odd** $s\ge1$. These initial cylinders have total weight
+$$
+\sum_{s\ {\rm odd}\ge1}(1/4)^s(3/4)=1/5.
+$$
+If $b$ is even, $x_\Delta(b)\equiv2\bmod3$ for every $\Delta$, and the initial $s$ must be even. The corresponding sum is $4/5$.
+
+Therefore, conditional on odd $b$, the probability of **any** strict symbolic visitor through any $\Delta\ge0$ is at most
+$$
+\sum_{\Delta\ge0,\ \Delta\ {\rm even}}\frac35\,4^{-\Delta}=\frac{16}{25}.
+$$
+In particular at least **$9/25$ of odd fall parameters** block the whole family, including the direct inverse at the anchor. Excluding $\Delta=0$, the conditional upper bounds for a new companion are $1/25$ on odd falls and $4/5$ on even falls, hence at most $21/50$ unconditionally. These are Haar bounds on the indicated symbolic inverse test. They are not frequency claims about orbits.
+
+There is also a uniform tail bound for the symbolic test. For total inverse length $h$ and threshold $2^{-\Delta}$, sum the bound $3^{-q}\le2^{-3\Delta/2}\,3^{-q}\lambda^{-3/2}$ over strict words. The sum of the tilted weights at length $h$ is $R^h$, where $R=2^{-3/2}+(3/2)^{3/2}/3=(1+\sqrt3)/2^{3/2}<1$. The unconditional shadow density relative to all of $\mathbb Z_3$ is bounded by $3/2$. Hence the probability of any strict word of length at least $J$ for any $\Delta\ge0$ is at most
+$$
+\frac{3R^J}{2(1-2^{-3/2})(1-R)}.
+$$
+No computation or hypothesis about a typical trajectory enters these bounds.
+
+### What transfers to integer near-returns
+
+Fix an odd-inverse cap $H\ge1$. Only finitely many words and deficits can be strict: $e+\Delta<q\log_2(3/2)\le H\log_2(3/2)$. For $A\ge H$ every actual inverse word up to $H$ odds is coupled to the corresponding shadow, because the difference initially has ternary valuation at least $A$ and each odd inverse consumes one digit. Thus the bounded test is periodic in the **integer** $b$ modulo $2\cdot3^{H-1}$ and has exactly its finite Haar probabilities as natural densities. At least $9/25$ of the odd residues rule out all these bounded strict companion routes, with no imposed bound on the number of evens. As a small exact comparison, for $H=2$ and odd $b$ the only possible strict word is the direct anchor's $EOO$ in inverse order, legal precisely when $b\equiv1\bmod6$. In contrast every even fall has a direct odd predecessor at the anchor; if $1\le C<3/2$ this is already a strict slope witness from $r$.
+
+The capped obstruction also persists after requiring a close return. For $0<\epsilon<1/2$ put $\gamma=\log_2(3/2)$ and choose $A(b)=\lceil b/\gamma\rceil$. The condition $1<C<1+\epsilon$ is a fixed phase interval for $\{b/\gamma\}$. In each residue modulo $2\cdot3^{H-1}$ the phase is equidistributed by irrational rotation, so imposing this interval does not change the relative frequencies of those residues. There are therefore arbitrarily long odd falls with arbitrarily close expanding returns and **no** strict companion visitor with at most $H$ incoming odds before the companion, for every fixed $H$. The parity-cylinder theorem realizes $O^{A(b)}E^b$ and any prescribed finite continuation on positive integers; taking large representatives makes $n/r$ as close to $C$ as desired. These are positive finite patterns, not hypothetical examples of infinite escape.
+
+**A growing cap on actual close returns.** The same argument works quantitatively while the cap grows logarithmically. For large integers $B$ put $H=\lfloor(\log_3 B)/32\rfloor$, $P=2\cdot3^{H-1}\le B^{1/32}$, and let $b$ run in $[B,2B)$. There are $\gg B^{63/64}$ odd values of $b$ with all the above capped routes blocked and with $0<C-1=O(B^{-1/64})$ for $A(b)=\lceil b/\gamma\rceil$.
+
+For this, use [Rhin's two-log lower bound](https://math.deweger.net/papers/%5B35a%5DSidW-3n%2B1-v1.44%5B2010%5D.pdf), with the effective exponent weakened from $13.3$ to $14$. It gives $\|N/\gamma\|\gg N^{-14}$ for positive integers $N$: if $j$ is the nearest integer to $N/\gamma$, then $\log(3/2)$ times the distance is $|(N+j)\log2-j\log3|$ and $j=O(N)$. In each residue class modulo $P$ there are $B/P+O(1)$ consecutive indices of the progression, so its normalized $h$-th phase sum is $O((hP)^{14}P/B)$ by the geometric-sum bound. The [Erdős–Turán discrepancy inequality](https://users.renyi.hu/~p_erdos/1948-02.pdf) with cutoff $M=\lfloor B^{1/32}\rfloor$ now gives discrepancy
+$
+O\!\left(M^{-1}+\frac{P^{15}M^{14}}{B}\right)=O(B^{-1/32})
+$
+uniformly over the residue classes. Count phases $\{b/\gamma\}$ in the interval $(1-B^{-1/64},1)$, which is wider than the discrepancy. Every residue has a fraction $B^{-1/64}+O(B^{-1/32})$ in that interval. At least $(9/50)P$ residues are odd and blocked at cap $H$, proving the count. The phase condition gives the claimed $C$ bound, and $A(b)\ge H$ for all large $B$. Thus actual finite trajectories realize increasingly well protected near-returns, not just the same examples at a fixed cap.
+
+One cannot remove the cap by equating unrestricted Haar and natural densities. For instance at $\Delta=2$ the symbolic target is a unit for both fall parities, and activation is open and dense: in any ternary cylinder first choose $s$ with $2^s x_2(b)\equiv-1$ to the prescribed precision, then refine that cylinder so $2^s x_2(b)+1$ is divisible by an arbitrarily high power of 3. The word consisting of $s$ doublings and then sufficiently many odd inverses gives strict contraction. Yet its full companion activation probability is at most $3/32$ by the squared-weight bound. The finitely many bounded tests do not supply legality for an actual orbit with unbounded odd depth, nor do they exclude a bypass of all companions. **The next gap** is to produce such a bypass, or force a useful odd-fall occurrence on the fixed orbit together with the incoming word, not just in a typical or selected fall residue.

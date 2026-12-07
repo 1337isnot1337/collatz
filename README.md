@@ -32,6 +32,8 @@ The pure-odd, zero-shadow construction cannot improve the slope during a second 
 
 A mixed incoming prefix does give a strict witness during the second fall on one exact ternary progression. A prior one-halving restart forces increasing odd surplus, but prescribed longer falls can force the selector at arbitrarily high near-returns. [Mixed witness and gate](research/descent-or-merger.md#a-mixed-prefix-activates-a-lower-grade-second-fall-shadow)
 
+A complementary bound shows that many close odd-fall returns block the full scaled-companion method even as its odd-step budget grows. Other incoming paths remain open. [First-crossing bound](research/descent-or-merger.md#a-first-crossing-measure-bound-for-companion-routes-at-a-long-return)
+
 A [927-parent checkpoint](research/bounded-merger-obstruction.md#later-sites-with-small-even-budgets) excludes several early smaller-start detours within exact incoming-even budgets. It does not rule out later witnesses.
 
 A [clock-38 witness](research/bounded-merger-obstruction.md#a-fresh-zero-even-merger-at-clock-38) gives a smaller start for a one-halving family missed by the short ladder. A narrower progression rules out all earlier arrivals with up to twenty incoming even steps. A [different mixed-visitor cylinder](research/bounded-merger-obstruction.md#an-entire-mixed-visitor-cylinder-has-no-odd-only-visitor-before-descent) needs at least ten incoming even departures for any smaller visitor before descent.
