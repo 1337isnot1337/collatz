@@ -356,3 +356,5 @@ The [two-clock physical-root comparison](mergers-and-sieves.md#matching-physical
 The [physical rotation comparison](exceptional-paths.md#rotating-a-contracting-word-at-a-small-discrepancy-height) credits the existing affine-offset tail and mechanical cycle-gap results, and separates the high-entrance penalty for noncanonical cuts.
 
 The [long-lock fourth-departure comparison](mergers-and-sieves.md#persistent-tags-at-changed-phases-of-the-negative-five-cycle) separates inherited signed phases and finite exceptions from earlier prescribed histories and matched-depth inverse minima.
+
+The [short fourth-departure census comparison](mergers-and-sieves.md#comparing-every-terminal-on-short-fourth-departure-cylinders) distinguishes an exhaustive all-tag residue minimum from constructive residue families and matched-depth minima.

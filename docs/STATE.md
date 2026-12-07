@@ -214,6 +214,8 @@ At every phase-zero parity break with suffix EEE, [both fourth letters admit a s
 
 The [fourth-departure classification after long locks](../research/descent-or-merger.md#exact-fourth-departure-minima-after-long-locks) handles every suffix for $t\ge37$ at the stated cap. Exactly EEEE and EEEO in phase zero and EOEE in phase two pay, with sharp costs. The signed census isolates 139 nonpersistent hits at $t\le36$; the physical proof also closes two of those short-clock cells.
 
+The [complete short-clock fourth-departure census](../research/descent-or-merger.md#complete-fourth-departure-census-at-short-clocks) adds all 296 cells through clock 36 under the stated cap: 61 pay on every compatible cofactor, 13 on a strict subset, and 222 do not pay. One conditional cell has exactly one paying lift modulo $3^{27}$. The long and short classifications together cover the four-departure horizon, not later original sites.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
