@@ -174,6 +174,8 @@ The signed integer gap cannot reverse inside the rank-one band, even with simult
 
 A reduced integer gap at most three cannot persist in the rank-one band. Two legal return words keep it at most seven for arbitrarily long finite paths and give a two-branch partial integer map for mixing the words indefinitely. [Gap caps and fixed-root problem](../research/left-to-solve-hypotheses.md#small-integer-gaps-and-a-two-block-return-system)
 
+An infinite orbit of the two-block partial map needs summable reciprocal prefix multipliers, ruling out balanced critical-frequency words. A periodic orbit in that model would need at least 29,906,536,378 blocks using Bařina's published verified range. [Survival condition and exact Farey certificate](../research/left-to-solve-hypotheses.md#a-summable-survival-condition-and-a-cycle-cutoff-for-the-two-block-system)
+
 ## Finite returns and rational cycles
 
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)

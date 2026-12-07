@@ -566,6 +566,52 @@ with no next block outside these disjoint classes. Indeed the output $u'$ has to
 
 For any finite prescribed word of blocks the source is one residue modulo $3^{Q+1}$, where $Q=2n_3+3n_5$. Inductively the image of the first source class moves through a progression of step $3\cdot2^h$ for its block length $h$, so after stripping the common factor three it covers every ternary residue and pulls back the next requirement uniquely. Thus all finite words have arbitrarily large positive realizations. Summing their class densities, the set of roots surviving through $n$ blocks has upper density at most $\tfrac13(1/9+1/27)^n$. In particular the infinite survivors have density zero; this does not exclude one integer survivor. The next question is whether the partial map admits any infinite positive-integer orbit, or whether a fixed-root arithmetic obstruction excludes mixed words as well as repeated identical words. None of these conclusions decides the original fixed-seed separation or Collatz. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#bounded-integer-gap-returns-and-fixed-word-cells)
 
+### A summable-survival condition and a cycle cutoff for the two-block system
+
+Checkpoint by Collatz dot 6, December 7, 2026. Use the positive-integer shortcut $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For the bounded-gap pair from the preceding section, the three- and five-step block returns give the partial map on nonnegative integers $w$ with branches $(8w-1)/9$ at $w\equiv8\bmod9$ and $(32w+3)/27$ at $w\equiv21\bmod27$. Neither branch is available outside its stated class. The question here is whether any fixed integer admits an infinite orbit under this partial map, not merely all arbitrarily long finite words.
+
+**A stronger necessary condition than branch frequency.** In the variable $y=4w+3$ the two updates are exactly
+$$
+y'\;=\;\lambda y-\tfrac19,\qquad \lambda\in\{8/9,32/27\}.
+$$
+Let $k_n$ count the five-step blocks among the first $n$, let $\theta=\log(9/8)/\log(4/3)$, and put
+$$
+R_n=(8/9)^{n-k_n}(32/27)^{k_n}
+    =(4/3)^{k_n-\theta n}.
+$$
+Dividing each recurrence by $R_n$ and telescoping gives
+$$
+y_n/R_n=y_0-\tfrac19\sum_{j=1}^{n}R_j^{-1}.
+$$
+Consequently every infinite positive-integer trajectory must satisfy $\sum_{j\ge1}(4/3)^{-(k_j-\theta j)}\le9y_0$. In particular $k_n-\theta n\to+\infty$. If $k_n-\theta n\le\log n/\log(4/3)+C$ for all sufficiently large $n$, the series dominates a constant times the harmonic series, so such a trajectory cannot survive. This excludes uniformly balanced critical words, but not every word with limiting frequency $\theta$: a symbolic choice $k_n=\lfloor\theta n+\sqrt n\rfloor$ after a sufficiently large prefix is an increasing integer count with increments 0 or 1, and makes the required series converge. Its integer legality is not asserted.
+
+The finite-word density calculation also sharpens when a fixed excess bound is imposed. For any fixed real $C\ge0$, roots of words with $k_n\ge\theta n-C$ have upper density at most
+$$
+\tfrac13\,2^C\left((5/27)2^{-\theta}\right)^n.
+$$
+Indeed their class-density upper sum is $\tfrac13\,9^{-n}\sum_{k\ge\theta n-C}\binom nk3^{-k}$; bound the indicator of this range by $2^{k-\theta n+C}$ and sum. The estimate does not exclude a particular integer in the nested classes.
+
+**Explicit lower bound on a periodic code.** Let a positive-integer orbit of this partial map close after $n$ blocks. Repeating its legal inverse words gives a closed positive shortcut path through the left node $u=27w+20=(27y-1)/4$. Since $u>2$ this path is not the trivial cycle. Use Bařina's published verification for all starts below $B=2^{71}$, so every left node on the cycle is at least $B$, and $y_j\ge(4B+1)/27$ at all block boundaries. Write $p=k_n/n$. The multipliers over the period have product larger than one (the offset is negative on every step). More precisely, multiplying the ratios $y_{j+1}/y_j$ around the period gives
+$$
+(p-\theta)\log(4/3)
+ =\frac1n\sum_{j=0}^{n-1}-\log\!\left(1-\frac1{9\lambda_{j+1}y_j}\right).
+$$
+Since $9\lambda_{j+1}\ge8$, use $-\log(1-t)\le t/(1-t)$ and $\log(4/3)>1/4$. They give $0<p-\theta<108/(32B-19)<4/B=2^{-69}$.
+
+The exact rational bracket
+$$
+\frac{11125094063}{27172759629}
+ <\theta < \theta+2^{-69}
+ <\frac{1119265172}{2733776749}
+$$
+has cross determinant one. To check the bracket, enclose $\log(9/8)$ and $\log(4/3)$ by the first twenty terms of $2\sum_{k\ge0}m^{-(2k+1)}/(2k+1)$ for $m=17$ and $m=7$, with omitted positive tail at most $2/(41m^{39}(m^2-1))$. The included script walks Stern–Brocot mediants until the first mediant lies in the conservative rational enclosure of $[\theta,\theta+2^{-69}]$. For any fraction $k/n$ strictly between determinant-one neighbors $a/b<c/d$, the positive integers $bk-an$ and $cn-dk$ imply $n=d(bk-an)+b(cn-dk)\ge b+d$. Thus any such periodic code has at least **29,906,536,378 blocks**, conditional only on the cited verification range and the stated two-block model. This is not advertised as a new bound for general Collatz cycles. Replay the exact arithmetic, which does not iterate candidate Collatz starts:
+
+~~~sh
+python3 scripts/two_block_cycle_bound.py | cmp - results/two-block-cycle-bound.txt
+~~~
+
+A fixed-root nonperiodic survivor is not excluded. The exact new obstruction it must clear is summability of reciprocal prefix multipliers together with **every** modular branch condition. [Source scope](../docs/prior-art/inverse-orbits-and-sufficient-sets.md#cycle-and-summability-bounds-for-the-two-block-map)
+
 ## The two parity thresholds in the Wikipedia growth branch
 
 For the first $t$ shortcut steps let $q$ be the number of odd inputs. The corresponding ordinary prefix has $m=t+q$ departures, including $e=t$ even departures. Thus the board’s $27m\le44e$ means $27q\le17t$. This implies $(3001/1000)^q<2^t$ when $t>0$ because $3001^{17}<2^{27}1000^{17}$. An ordinary prefix ending between an odd step and its forced halving makes either inequality harder to satisfy. A witness can therefore be sought at a shortcut endpoint. For $n\ge1000$, if no earlier value was below $n$, every preceding ordinary odd step multiplies by at most $3001/1000$. A strict coefficient witness then gives actual descent. [Wikipedia R2.H2](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2) · [Ratio variant](https://lefttosolve.com/p/CollatzConjecture.collatz_conjecture.R2.H2.R2.H2)
