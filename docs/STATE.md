@@ -84,6 +84,8 @@ A mixed incoming word gives a clock-42 smaller visitor on 927 lifts missed by ev
 
 For a coefficient-safe start $n$, a merger with any incoming vertex $r<n$ transfers safety below $n$ if its remaining odd count $q$ satisfies $6q+1<21(n-r)$ (also if $q=0$). Both clocks and the meeting height may be arbitrary. The clock-42/61 mixed progression transfers in full; finding a qualifying merger on each actual orbit remains open. [Additive bound and mixed witness](../research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)
 
+A second transfer bound charges less than one unit per incoming odd run, regardless of its length. The run cost must fit the height gap; supplying the incoming path on a fixed orbit remains open. [Run bound and sharpness](../research/descent-or-merger.md#long-odd-runs-spend-less-than-one-unit-of-the-height-gap)
+
 Pulling the mixed visitor back through its common suffix gives a clock-ten identity on three retained binary parents. For the shared 198-mod-729 class, an exact selector decides the ten-even incoming budget on all ternary lifts: eight of 729 refinements have a witness and 721 do not. [Complete bounded-cost selector](../research/bounded-merger-obstruction.md#the-exact-clock-ten-selector-at-ten-incoming-evens)
 
 Every fixed incoming-even budget also misses an explicit deeper ternary progression in the same 927 parent, at clock ten. The base start 927 has no smaller visitor at that site under any budget, so a universal proof has to move the site. [All-budget obstruction](../research/bounded-merger-obstruction.md#every-fixed-even-budget-misses-some-of-that-same-parent)
