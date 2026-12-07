@@ -1526,3 +1526,50 @@ The same half-step does **not** create a new route on the protected upward compa
 At the fourth halving the only alternative to matching the last even is the odd predecessor $(c-8)/24$. It is a multiple of three because $c=3^k u-1\equiv-1\bmod9$, and is at least $r$ since $c>32r$. All of its predecessors are even doublings and cannot be smaller. The fifth halving is again forced even backwards. Any inverse word stopping at an intermediate vertex in these cases ends at height at least $r$, and therefore is not a smaller visitor. This proves the claimed extension without a separate even-count bound.
 
 Thus the real return ($\Delta=0$) first opens the untested **downward** companion $n_{-1}$ at two halvings, while that same branch on an upward companion only leads to a root already in the protected family. The pointwise case not handled by this sharpness argument is a subsequent actual block with exactly one halving, or a visit and witness outside the whole selected window.
+
+### A one-halving restart and its downward cuts can stay protected
+
+Keep the protected return as above, and let the odd run after it have length $k$ with $n+1=2^k u$. For an integer $t\ge1$ consider the positive odd root $z_t=(3^ku+1)/2^t-1$ whenever that is a positive odd integer. Put $D_t=\lfloor t\log_{3/2}2\rfloor$. If
+$$
+k\ge5(H+D_t)+D_t+t+2,
+$$
+then **no site on the entire odd run from $z_t$** has a positive smaller visitor $m<r$ with $q-(k+s)\le H$, where $s$ is the number of odds since $z_t$. The case $t=1$ is the actual restart after exactly one halving off the crest from $n$; the hypothesis becomes $k\ge5(H+1)+4$. The case $t=2$ protects its half-start if that is odd.
+
+At depth $s$ from $z_t$, the shifted height is at least $(3/2)^{k+s}(r+1)/2^t$. Every positive inverse even step multiplies shifted height by at least $3/2$, while a positive inverse odd step multiplies by $2/3$. A smaller visitor with $q$ odds and $e$ evens therefore needs $(3/2)^{e-q+k+s}<2^t$, so $q\ge k+s+e-D_t$ and $e\le H+D_t$. Strip any matching terminal odd steps. A word that ends on the common part is not smaller, since $z_t>r$ under the stated size condition. Otherwise either it reaches $z_t$ or it first deviates at depth $s'\ge1$ with an even inverse. In the latter case the remaining word has at least $s'$ odd inverses by the same size comparison. The [signed first-cut even-count bound](#signed-and-positive-cuts-for-direct-entries-into-an-odd-rise) needs only the existence of those first $s'$ odds after an initial doubling, not a strict slope assumption. Since $\log_2(3/2)>5/9$, $\log_2 s'\le s'$ and $\log_2(2e^{-17/72})>0$, it gives $e>4s'/9$. Consequently it suffices to consider $s=0$ and $s<(9/4)(H+D_t)$, with the same surplus and even bounds.
+
+At such a depth the shifted site and its dyadic shadow are
+$$
+T^s(z_t)+1=\frac{3^{k+s}u}{2^{s+t}}+Z_s,\qquad Z_s=\frac{3^s}{2^{s+t}}.
+$$
+Couple through the first $q_0=k+s-D_t$ odd inverses (which a smaller visitor must use), since the initial difference has ternary valuation at least $k+s$. In the shadow, each inverse halves the exact denominator until it becomes integral after $L=s+t$ steps. If zero has not been touched, the shifted absolute value plus one grew by at most a factor two per even inverse before this cut. Afterward each even inverse multiplies the nonzero integral absolute value by at most three, and each odd inverse shrinks it by $2/3$. At the cut after $q_0$ odds, using $q_0\ge L$, a nonzero shadow would thus have magnitude at most
+$$
+3^{H+D_t}(Z_s+1)(2/3)^{q_0-L}
+\le 2\cdot3^{H+D_t}(2/3)^{k-s-D_t-t}<1.
+$$
+The last inequality follows from the stated bound on $k$, $(3/2)^{11/4}>3$ and $(3/2)^2>2$. This is impossible for a nonzero integer. The denominator-clearance mechanism was used in the [earlier canonical one-halving calculation](#a-single-halving-can-preserve-the-obstruction-through-the-entire-next-rise); here the size-implied even cap and the protected whole-rise roots replace the earlier finite even-budget receipts.
+
+The first zero occurs exactly after $s+t$ inverse letters, since no nonzero integral shifted state can reach zero. Read that part forward as a word from zero to $3^s/2^{s+t}$. It starts with $E$, and if it has $p$ odd departures, its scaled numerator is at least $3^p$ from that first $E$ alone. Thus $p\le s$; if $t\ge2$ the equality case would have another $E$ adding a positive term and is impossible. The physical zero cut is the crest of $n_\Delta=2^\Delta(n+1)-1$ with $\Delta=s-p\ge0$: its shifted state is $3^{k+s-p}u$, reached by $k+\Delta$ odds. Removing $p$ incoming odds and reducing the compared depth from $k+s$ to $k+s-p$ preserves the capped surplus. This contradicts the protection of that entire companion rise. No enumeration of zero words is necessary.
+
+The first halving after the actual restart rise is forced even backwards and still above $r$, since $z_1/2>r$. If the actual restart has at least two odds, $z_2$ is its odd half-start. When $k\ge5(H+3)+7$, the $t=2$ result protects its crest as well. Thus the actual restart fall is protected through its first five halvings whenever they occur: the first, third and fifth are forced evens; the second reverses either to the restart crest or to the $z_2$ crest by one odd and one forced even; and the fourth's alternative predecessor is a multiple of three above $r$, as in the preceding five-halving calculation. All intermediate heights in these reverse cuts are above $r$, since the restart crest is already above $32r$. The following argument extends this fixed five-site window. The binary cylinders from the quantitative return count can prescribe these long rises and the one-halving restart. They are finite paths, not nonconvergence examples.
+
+### A window into the restart fall that grows with the earlier rise
+
+Let the restart $w=z_1$ have $s\ge1$ odd departures and crest $c$. For any actual halving depth $h\ge1$, there is no smaller visitor with $q-(k+s)\le H$ to $c/2^h$ if
+$$
+k\ge18h+6H+15.
+$$
+Thus the depth protected in the restart **fall** can also grow; it is not just the five explicit shallow steps.
+
+To prove it put $D=\lfloor(h+1)\log_{3/2}2\rfloor$, $E=H+D$, and $M=h+D+3E+3$. The shifted target is at least $(3/2)^{k+s}(r+1)/2^{h+1}$. The same positive inverse comparison gives $q\ge k+s+e-D$ and $e\le E$ for any smaller visitor. It suffices to prove the bound for $k\ge2M+1$, since $D\le2h+1$ implies $2M+1\le18h+6H+15$. Also $2M+1\ge5(H+3)+7$, so both the restart and its odd half-start have protected rises.
+
+If $s>M$, then $(3/2)^{s-h}>2^{h+1}3^E$ (use $\log_{3/2}3<3$). The [two-route theorem for a long falling run](#a-long-rise-leaves-only-two-old-routes-in-the-falling-run) with even budget $E$ reduces any smaller visitor to the crest of $w$ or that of its half-start $z_2$. The alternate suffix consumes one odd, decreasing the comparison depth by one, so both routes keep the capped surplus and are prohibited.
+
+If $s\le M$, use the second-fall shifted shadow
+$$
+Z=1+\frac{3^s-2^{s+1}}{2^{s+h+1}} .
+$$
+The physical-minus-shadow difference is $3^{k+s}u/2^{s+h+1}$, so the first $q_0=k+s-D$ odds couple legally. The exact denominator clears after $L=s+h+1$ inverse letters. The earlier nonzero bound and $Z+1\le3(3/2)^s$ would give
+$$
+|Z_{\rm end}|\le 3^{E+1}(2/3)^{k-D-h-1-s}<1
+$$
+at $q_0$ if zero were avoided, since $k\ge2M+1$. Thus the path crosses zero at length $L$. The [second-fall extremal numerator](#a-growing-odd-surplus-at-the-rebound-of-a-two-rise-excursion) gives at most $s$ odds on any such word from zero when $s\ge2$. If $s=1$ the target is below 1, so after clock two every formal letter must be even, giving the same bound. A zero word with $p\le s$ odds exposes the physical crest of $n_{s-p}$ at depth $k+s-p$, with surplus unchanged after stripping those $p$ odds. That crest is protected. This handles both cases. The next gap is protection near the bottom when the restart fall is *longer than this window*, or the first odd departure into yet another rise.

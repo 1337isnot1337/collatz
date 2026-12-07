@@ -274,6 +274,8 @@ Conversely, at least $7/50$ of odd fall residues block the capped strict-slope t
 
 On these protected near-returns, two actual halvings off the next crest give the first capped smaller merger in the post-return window, with zero surplus. For the upward companions, the same branch leads back to another protected rise and permits protection through five halvings. [Sharp boundary and cases](../research/descent-or-merger.md#the-second-halving-is-a-sharp-boundary-for-the-actual-rise)
 
+If that block has exactly one halving instead and its rise is long compared with the surplus cap, protection continues through the entire restart rise. It reaches halving depth $h$ of the restart fall whenever $k\ge18h+6H+15$, with no restart-length cap. [Restart rises and falls](../research/descent-or-merger.md#a-one-halving-restart-and-its-downward-cuts-can-stay-protected)
+
 For first rises of at least 47 odds, the second fall stays above the start and excludes 26-even arrivals at every actual landing in a window growing linearly with the second rise. [Bound and companion certificate](../research/descent-or-merger.md#a-growing-protected-window-on-the-second-fall)
 
 Three explicit fall-length classes give small-budget mergers at near-return landings, including odd lengths congruent to 3 modulo 54. An exact two-even obstruction covers the other stated odd length classes. [Arithmetic criteria and scope](../research/descent-or-merger.md#exact-shallow-inverse-paths-at-a-near-return-landing)
