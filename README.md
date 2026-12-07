@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Limits of all-window elimination](research/descent-or-merger.md#all-overlapping-radical-equations-and-the-four-block-obstruction): every span gives a radical inequality, but the full real relaxation still permits subunit costs with three remaining even steps.
+
 [Two-even elimination](research/descent-or-merger.md#two-remaining-even-inverses-force-a-radical-gain-after-elimination): three coupled primitive triples constrain the subunit restart budget.
 
 [Radical obstruction for one remaining even step](research/descent-or-merger.md#a-subunit-one-even-merger-would-give-a-high-quality-abc-triple): a subunit fresh merger would require a consecutive triple of unusually high $abc$ quality.

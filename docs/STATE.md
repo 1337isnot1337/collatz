@@ -1,5 +1,7 @@
 # Research state
 
+Every finite interval of post-split odd blocks gives a primitive radical constraint with quadratic error in the intervening even count. With three remaining even inverses, an exact real model satisfies all these inequalities while retaining a subunit range. The missing implication must couple the equations or use the signed endpoint. [All-window elimination](../research/descent-or-merger.md#all-overlapping-radical-equations-and-the-four-block-obstruction)
+
 The balanced-thirds joint cover still leaves more than $0.002-o(1)$ of filtered lengths uncovered when the movable-run cutoff is lowered from $0.80Q$ to $0.615Q$. [Shorter movable run](../research/descent-or-merger.md#balanced-thirds-with-a-shorter-movable-run)
 
 With two even inverses remaining after the restart split, eliminating the middle cofactor forces a linear radical gain in one of three explicit primitive triples whenever the total even budget is at most the previous rise length. The implication is unconditional; standard $abc$ would force a leading pre-split budget at least $1.142848\ell$. [Overlapping radical constraints](../research/descent-or-merger.md#two-remaining-even-inverses-force-a-radical-gain-after-elimination)

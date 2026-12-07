@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [all-window comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) separates primitive gcd control on a variable positive block span from fixed rational-tail cancellation bounds.
+
 The [overlapping radical comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) credits Rozier's one-even precedent and distinguishes open-word elimination from cycle bounds.
 
 The [consecutive triple comparison](mergers-and-sieves.md#signed-first-hit-paths-at-a-growing-restart-depth) separates the proved quality implication for a restricted merger from the conditional asymptotic exclusion.

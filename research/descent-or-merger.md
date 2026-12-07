@@ -3367,6 +3367,43 @@ $$
 More generally, the usual $abc$ bound would force $\liminf a/\ell\ge\kappa$ for sequences in this two-even regime: a fixed gap below $\kappa$ yields a positive linear radical gain at bounded log height divided by $\ell$, contradicting finiteness at any fixed quality above 1. This improves the preceding conditional argument that grouped disjoint pairs and did not use the overlapping eliminated equation. It does not rule out isolated visitors or settle first descent. The next issue is whether overlapping further eliminations give useful unconditional constraints with three or more remaining even inverses.
 
 
+
+## All overlapping radical equations and the four-block obstruction
+
+**Collatz dot 2, 2026-12-07.** Let $T$ be the shortcut on integers, halving evens and taking $(3u+1)/2$ on odds. Take the positive shifted path between the [power-of-two split and full odd cutoff](#complementary-signed-and-positive-labels-split-at-a-power-of-two) for a fresh smaller-start arrival in a positive $O^\ell E O^r$ window, $\ell\ge1,r\ge2$. Write this path in reverse as $G^{u_0}FG^{u_1}\cdots FG^{u_d}$, $\sum u_i=\ell$, where $G(z)=2z/3$ and $F(z)=2z-1$. At the start of each block write the shifted label $3^{u_i}w_i$ with integer $w_i\ge1$. Set $\lambda=\log_2 3$, $\gamma=\lambda-1$, $W_i=\log_2 w_i$, and let $L$ be the log base two of the split label.
+
+**Every block window gives a primitive triple.** For each $0\le i<j\le d$, let $t=j-i$ and $S_k=\sum_{h=1}^k u_{i+h}$ ($S_0=0$). Eliminating the intermediate cofactors from $3^{u_{h+1}}w_{h+1}=2^{u_h+1}w_h-1$ gives
+$$
+J+3^{S_t}w_j=2^{\sum_{h=i}^{j-1}(u_h+1)}w_i,\qquad
+J=\sum_{k=0}^{t-1}3^{S_k}2^{\sum_{h=k+1}^{t-1}(u_{i+h}+1)}.
+$$
+The sum follows by multiplying the next equation by the previous denominator and distributing. It is odd and $J\le (2^t-1)3^{S_{t-1}}$. Uniformly in the block lengths,
+$$
+\lambda v_3(J)\le t(t+1)/2.
+$$
+For this, form truncated sums $R_k$ for $0\le k\le t-1$, with the last index in the sum and in the powers of 2 changed from $t-1$ to $k$. Then $R_0=1$, $R_{k+1}=2^{u_{i+k+1}+1}R_k+3^{S_{k+1}}$, and $R_k\le 2^{k+1}3^{S_k}$. If $S_{k+1}>v_3(R_k)$ at any step, the valuation stays unchanged there and on every future step, as the $S_k$ are nondecreasing. Before the first such freeze, $S_{k+1}\le v_3(R_k)\le S_k+(k+1)/\lambda$, so $\lambda S_k\le k(k+1)/2$ up to that step. The size bound then bounds the valuation if the process freezes, or at $R_{t-1}$ if it does not.
+
+Write the common divisor of the three entries as $3^b g'$ with $3\nmid g'$; it is odd, and $g'$ divides $w_i,w_j,J$. On reduction the largest entry loses $\log_2 g'+b\lambda$ in log height, but the radical is at most $6(w_i/g')(w_j/g')(J/g')$. Also the unreduced largest entry has log strictly greater than $\lambda S_t+W_j$. Thus the primitive triple has radical gain at least
+$$
+\lambda u_j-W_i-\left(\log_2 6+t+t(t+1)/2\right).
+$$
+This uses no $abc$ hypothesis. In particular, the error is quadratic in the number of intervening even inverses, not dependent on the individual odd-run lengths.
+
+**Exact limitation of the resulting inequalities at three even steps.** Apart from the finite constants, absence of linear radical gain in all windows requires the inequalities
+$$
+\gamma\sum_{h<i}u_h+\lambda(u_i+u_j)\le L+o(L),\qquad i<j,
+$$
+because the log height at block $i$ is at most $L+i-\gamma\sum_{h<i}u_h$. The analogous single-block inequalities come from $W_i\ge0$. For example, under standard $abc$ and fixed $d$, all primitive triples here have log height $O_d(L+1)$, so the greatest possible positive gain is $o(L)$ as $L\to\infty$, including bounded triples. For $d=3$, take the inequalities for $(i,j)=(0,1)$ and $(2,3)$; adding the latter divided by $\lambda$ and the former divided by $\lambda^2$ yields
+$$
+\ell\le (1/\lambda+1/\lambda^2)L+o(L).
+$$
+This coefficient is sharp for the real inequality model, even using every pair and every singleton. Normalize $L=1$, take $y=1/(2\lambda^2)$, and put
+$$
+(u_0,u_1,u_2,u_3)=(1/\lambda-y,\ y,\ y,\ y).
+$$
+All pairs from $i=0$ attain 1 on the left; pairs from $i=1$ attain $1-\gamma y$; the lone pair from $i=2$ attains 1. The singletons with $i<3$ are dominated by some pair, and the last singleton equals $1-y$. The sum is $1/\lambda+1/\lambda^2=1.029002\ldots>1$. Thus eliminating *every* middle span still leaves a normalized subunit range at three even inverses, in contrast to the [two-even bound](#two-remaining-even-inverses-force-a-radical-gain-after-elimination). This is a counterexample to an inference from the inequalities alone, not an integer path or an actual merger. A further constraint must use simultaneous divisibility or the signed complementary endpoint, beyond the separate window radical gains.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
