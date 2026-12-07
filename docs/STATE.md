@@ -238,6 +238,9 @@ The [short sixth-odd classification](../research/descent-or-merger.md#exact-shor
 
 The [long sixth-odd classification](../research/descent-or-merger.md#long-sixth-odd-minima-reduce-to-a-single-signed-seed-statistic) adds two unconditional whole-class mergers and reduces the absorbing alternatives to translated clocks from one signed first-zero statistic. The finite scan finds 16 absorbing clocks on each listed suffix through 1200; infinitude is open.
 
+The [signed denominator-clearance bound](../research/descent-or-merger.md#unbounded-run-complexity-before-signed-denominator-clearance) makes the negative-exponent seeds integral at their prescribed odd count and proves that the number of runs before that cut grows at least on the order of log exponent divided by log log exponent. It leaves open entry of infinitely many integer landings into the zero basin.
+
+
 
 
 

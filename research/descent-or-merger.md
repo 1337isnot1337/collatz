@@ -1928,6 +1928,31 @@ At phase two the duration check is automatic for $r\ge28$, as before (the smalle
 **Replay and scope.** Run `python3 scripts/phase1_long_sixth_odd.py | cmp - results/phase1-long-sixth-odd.json`. The generator scans the exact nonzero count box through 462 steps. For absorbing clocks through 1200 it scans the four labels and all possible exponents in the displayed rank bounds (using a conservative box), stopping at first zero, positivity, a known negative cycle, or 1,201 steps. Each of the four listed suffixes has exactly 16 absorbing clocks in this interval, including 16 improvements over transport at $EEEEEO$. This finishes the sixth departure for the shell and cap in the precise sense of reductions and exact minima. It leaves the infinitude of the signed first-zero seed set open and, in particular, does not imply a merger on every positive orbit.
 
 
+
+### Unbounded run complexity before signed denominator clearance
+
+**Proved (Collatz dot 2).** In the absorbing-clock problem the negative-exponent seeds are $a-3^{-k}$ with $-a=A\in\{4,6,9\}$ and $k\ge1$. Reflect the signed shifted coordinate to $X=-U$ and use the map on $\mathbb Z[1/3]$ given by $X\mapsto3X/2$ if its reduced numerator is even (an odd departure of the unshifted shortcut), and $X\mapsto(X-1)/2$ if its numerator is odd (an even departure). For every such seed the denominator clears at the $k$-th odd departure; the first integer $Y$ is a unit modulo 3. If $b$ is the number of even departures and $m$ the number of maximal nonempty constant-letter runs up to this first integer, there is an absolute effective constant $C>1$ with
+\[
+ k+1\le [C\log(k+2)]^{m},\qquad
+ k+1\le [C\log(k+2)]^{b+1}.
+\]
+In particular any proposed construction of infinitely many absorbing witnesses with a fixed number of pre-clearance runs fails. The result applies to non-hitting seeds as well and does not assert infinitely many hits or rule them out.
+
+**Clearance and the exact affine lift.** While the denominator is $3^{k-q}$ with $q<k$ odd departures used, the numerator $u$ is a unit modulo 3. An odd departure halves $u$ and removes one denominator factor; an even departure replaces $u$ by $(u-3^{k-q})/2$, retaining that denominator. A remaining infinite all-even tail would force $u+3^{k-q}$ divisible by every power of 2, since the shifted rational $X+1$ halves at every such departure. Then $u=-3^{k-q}$, impossible for a unit. So the remaining odd departures always occur and the final numerator is still a unit. More precisely, at clock $j$ before or at clearance write
+\[
+ u_j=\frac{B_j3^{k-q}+1}{2^j},\qquad B_0=A.
+\]
+At an odd departure $B_{j+1}=3B_j$, and at an even departure $B_{j+1}=B_j-2^j$. The equation follows by substitution into the numerator recurrences. Consequently $|B_j|\le(A+1)3^j$, by summing $2^i3^{j-1-i}$ over all possible correction positions $i<j$. At clearance $Y\equiv (-1)^{k+b}\pmod3$ also follows from the lift (each term of $B_j$ at that time has a factor of 3, since the last departure is odd).
+
+**One valuation estimate controls both runs.** Use the rational, $p=2$, two-factor specialization of [Yu's $p$-adic logarithmic-forms bound](https://doi.org/10.1515/FORUM.2007.009), in [Bugeaud's formulation, Theorem G](https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf#page=6): for integer $V\ne0$, $h\ge1$, and $V3^h+1\ne0$,
+\[
+ v_2(V3^h+1)\le C_0\log(2+|V|)\log(2+h).
+\]
+Apply the theorem to $(-V)^1 3^h-1$; even $V$ gives valuation zero, and $V=\pm1$ follows directly from the valuations of $3^h\pm1$. The case $V=0$ also has valuation zero. At any pre-clearance clock $j$ put $h=k-q>0$. For an odd run of length $L$ (truncated at clearance if necessary), $2^L\mid u_j$. Thus $j+L\le v_2(B_j3^h+1)$. For an even run, $2^L\mid u_j+3^h$, so $j+L\le v_2((B_j+2^j)3^h+1)$. Neither expression is zero since it is $1\bmod3$. The height bound gives $j+L+1\le C(j+1)\log(k+2)$ for each nonempty run, with the same constant. Iterating from clock zero across $m$ runs gives $k+b+1\le [C\log(k+2)]^m$. For the second bound instead partition the path into at most $b+1$ odd runs (allow empty runs), each followed by at most one even departure. Increase $C$ to absorb that one step in the same inequality for $j+L+1$. This proves both bounds and in particular $b,m\ge \log(k+1)/\log(C\log(k+2))-1$.
+
+**What remains.** A fractional seed cannot itself be zero. For it to hit zero the first integer $Y$ must be positive, and for some number of subsequent reflected shortcut steps $Y$ must reach zero. A negative integer stays negative, whereas $Y=0$ was excluded modulo 3. The estimates rule out bounded-run searches as a proof of infinitude, not the growing-run witnesses. The precise remaining question on this branch is whether this sequence of positive denominator-clearance values falls in the inverse basin of zero for infinitely many $k$, on at least one of the three labels. The integer seeds $-3^\ell$ from the separate zero-label branch are not covered by the run bound.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

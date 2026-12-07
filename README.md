@@ -478,3 +478,5 @@ The [long sixth-even table](research/descent-or-merger.md#five-new-long-clock-si
 The [short sixth-odd table](research/descent-or-merger.md#exact-short-sixth-odd-costs-from-the-doubling-ray-alternatives) includes all alternate inverse routes under the cap, with no bound on odd departures.
 
 The [long sixth-odd table](research/descent-or-merger.md#long-sixth-odd-minima-reduce-to-a-single-signed-seed-statistic) compares transported and alternate witnesses, reducing the remaining absorbing-clock criterion to a signed first-hit statistic.
+
+The [signed denominator-clearance lemma](research/descent-or-merger.md#unbounded-run-complexity-before-signed-denominator-clearance) rules out a uniformly bounded run count for negative-exponent absorbing witnesses.
