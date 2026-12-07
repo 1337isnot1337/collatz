@@ -1209,6 +1209,17 @@ In shifted coordinates the target is $(9w-3)/2$. Its negative dyadic shadow has 
 
 The bound $N+1$ does not exclude visitors at larger even cost or at later original phases. The first two actual exit halvings alone therefore do not repair the unresolved synchronized cylinder by a low-even mixed entrance; the next gap is a later fall/rebound site or a larger budget not covered by these two shadows.
 
+The same exclusion extends **one odd rebound** on the unresolved class $w\equiv-1\bmod4$. The second exit value is then odd, and the next shifted target is $(27w-9)/4$. Its reflected shadow is $9/4$, with at least $2N+3$ matching trits. A first G retraces the protected second exit. If the visitor starts F, its reflected label becomes $11/2$, where G is illegal. A path that continues must therefore take a second F, at which point its physical label is $27w-12$ and its reflected label is 12. The paths stopping before the second F stay above $n$ by their displayed sizes.
+
+The negative integer corresponding to reflected 12 is $-13$, which reaches $-7$ along $-13,-19,-28,-14,-7$. Thus its reflected ancestors satisfy $D\ge4$ as in the negative-five branch. At remaining counts $f,q$, $4\le D\le12A^{2f-q}$. With $f\le N-1$ this makes $q\le2N$ (since $A^3>3$), ruling out a first prefix beyond the matching trits. The physical endpoint is at least
+\[
+ A^{2f-q}\big(27(8/9)^f w-12\big)
+ \ \ge\ 9(8/9)^f w-4
+ \ \ge\ 81\cdot8^{N-1}z-4
+ \ > n+1 .
+\]
+This covers both inverse entrances at the first rebound under the same $N+1$ cap. It does not assert protection through a longer odd run.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
