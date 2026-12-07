@@ -166,6 +166,8 @@ In the reflected falling shadow, every new record in the odd count comes from a 
 
 For a first jump past an odd-grade cut, one modular residue determines the only possible aggregate center of a large crossing. Iterating the bound gives an upper estimate without enumerating histories, but the selected center need not be feasible. [Modular ceiling and counterexample](research/descent-or-merger.md#a-single-modular-candidate-for-a-jump-over-an-odd-grade-cut)
 
+The reduced dyadic denominator of the candidate center confines the last cut to at most the even budget's worth of consecutive odd grades. Peeling packets backward then decides whether the modular candidate is legal without guessing odd lengths. [Cut recovery and feasibility](research/descent-or-merger.md#the-reduced-denominator-recovers-the-last-record-cut)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
