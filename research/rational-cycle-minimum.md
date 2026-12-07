@@ -87,3 +87,34 @@ The fixed word is in [the replay](../scripts/cycle_factor_spacing.py). It enumer
     python3 scripts/cycle_factor_spacing.py | cmp - results/cycle-factor-spacing.txt
 
 **Next implication.** For all primitive positive return words other than the word $(2)$, show $D\nmid N_0$ even when (1) passes with $b=1$. A specific next question is whether imposing the exact residues from distinct factor classes simultaneously rules out words like the control, rather than assigning each class its own independent lattice spacing. Cycle exclusion would still leave unbounded nonperiodic positive integer orbits.
+
+
+## Absolute two-sided residue windows
+
+Keep the odd-return map $S$ above. Consider a proposed odd integer state $x$, after a prescribed block of $p$ valuations with total $u$ and affine map $(3^p y+A)/2^u$, and before a prescribed block of $f$ valuations with total $v$ and affine map $(3^f x+B)/2^v$. Then a positive integer segment exists with this center and exactly these valuations if and only if
+$$
+  x\equiv 2^{-u}A\pmod{3^p},\qquad
+  x\equiv 3^{-f}(2^v-B)\pmod{2^{v+1}},
+  \qquad x>A/2^u .
+$$
+For an empty past use $u=A=0$ and modulus one; for an empty future use $v=B=0$ and the odd class modulo two.
+
+For the past, the first congruence is necessary by multiplying the affine formula by $2^u$. It is sufficient: if the last past valuation is $d$, then $u=u'+d$ and $A=3A'+2^{u'}$. Reducing modulo three ensures $(2^d x-1)/3$ is an integer, and substitution into the full congruence gives precisely the shorter past congruence for that predecessor. The predecessor is odd because $2^d x-1$ is odd. Induction reconstructs the segment and the condition on $x$ makes its left endpoint positive. Each division has the prescribed exact valuation since its reconstructed quotient is odd. For the future, the inverse branch $y\mapsto(2^d y-1)/3$ is defined over the 2-adic integers. Compose the prescribed inverse branches on the odd class at the final cut. The image is precisely the second congruence class; at each interior cut the inverse branch produces an odd value and hence enforces the exact valuation. Starting at a positive integer, each corresponding forward division is then an actual positive integer step. The Chinese remainder theorem gives one absolute center class modulo $3^p2^{v+1}$, subject to the real positivity inequality.
+
+On the 306-letter control above, the global real range contains the integers in $[12691,139588023]$. At phase 67 (counting from zero), the window with one past and thirteen future odd returns gives center $149130809\bmod201326592$, missing the whole interval. The first future-only exclusion also takes fourteen returns, and the first past-only exclusion takes seventeen. Thus absolute residues do rule out this particular control without going around the whole cycle. The [generator](../scripts/cycle_window_congruences.py) enumerates consecutive window lengths through 40, all 306 phases, and all positive past/future splits for the two-sided case, stopping each mode at its first exclusion. It uses the *exact* global real range of this one rational word and does not claim that range can be obtained cheaply for every word. [Output](../results/cycle-window-congruences.txt)
+
+    python3 scripts/cycle_window_congruences.py | cmp - results/cycle-window-congruences.txt
+
+### Why independent short windows still do not force a cycle
+
+Let $s/r$ range through upper continued-fraction convergents to $\log_2 3$ with $r\to\infty$. They have coprime $r,s$ and $0<\Lambda=s\log 2-r\log 3<\log 2/r$. For sufficiently large $r$, their mechanical words have valuations in $\{1,2\}$ and least period $r$. Every rotated prefix of length $j$ has halving total $K_j$ with $|K_j-js/r|<1$. In the affine formula for each rotated fixed point, $2^{K_j}/3^j>\tfrac12$ for $j<r$. Thus its minimum $M$ satisfies
+$$
+ M>\frac{r}{6(e^\Lambda-1)}>\frac{r^2}{12\log 2}.
+$$
+The last inequality uses $e^\Lambda-1<2\Lambda$ for $0<\Lambda\le\log 2$. These cycles are nonintegral at large $r$: apply (2) with no edits and span less than one, and the power separation bound quoted there, or use Knight's independent balanced-cycle exclusion. A valuation-one step occurs since $s<2r$; its increase is greater than $M/2$, so the real diameter is greater than $M/2$.
+
+Consequently, for each fixed window length bound $H$, all sufficiently large members of this family pass the independent center-class test in their exact global interval, at **every** phase and for **every** split $p+f\le H$. Indeed each modulus is at most $2\cdot4^H$; the diameter eventually exceeds this number. For a nonempty past, $A/2^u\le \sum_{j=0}^{p-1}3^{p-1-j}<3^H$ by the affine formula, and the minimum eventually exceeds this too. Thus every center class has an integer representative in the interval with a positive left endpoint.
+
+Even allowing a coherent positive integer segment with phase-specific *relative* accuracy on each window does not suffice at short horizons. Fix $0<\eta<2$ and take $H_r=\lfloor(2-\eta)\log_3 r\rfloor$. For every cyclic window of $L\le H_r$ odd returns, choose the closest integer in the prescribed future class to its rational initial value. The initial absolute error is at most $2^{K_L}$, half the class modulus. Along the word the error at cut $j$ is that error times $3^j/2^{K_j}<2$, by the rotated prefix estimate. Since $2^{K_L}<2\cdot 3^L e^{L\Lambda/r}\le4\cdot3^L$ once $H_r\le r$, every absolute error is less than $8\cdot3^L$. Relative to each rational state this is at most $96(\log2)r^{-\eta}$. All integer states are positive for sufficiently large $r$ and form an actual segment with the exact window valuations. The positive segment may differ for each window. There is no single cyclic choice of these integers: a shared choice with all the prescribed transitions would be the unique rational orbit fixed by that same word.
+
+The remaining gap is an integer-specific compatibility condition *across* windows, or an exclusion valid with a horizon that grows sufficiently fast with the period. Independent short-window realizability, even on scales logarithmic in the period with vanishing relative error, does not supply either. This argument does not address escaping integer orbits.

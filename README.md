@@ -52,6 +52,8 @@ A smaller-start merger with a sufficiently large incoming coefficient transfers 
 
 Paired odd inverse branches do exist, but the complete clock-nine palette has finite reciprocal mass from each seed. Its one-generation expansion does not persist to the second generation. [Proof and exact replay](research/left-to-solve-hypotheses.md#paired-odd-inverse-lifts-have-finite-harmonic-mass-through-clock-nine)
 
+Two-sided congruences can exclude a rational cycle pattern in a short window, but other rational cycles admit close positive integer approximations on every short window independently. [Exact criterion and limit](research/rational-cycle-minimum.md#absolute-two-sided-residue-windows)
+
 ## Repository layout
 
 | Path | Contents |
