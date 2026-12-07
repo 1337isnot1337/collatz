@@ -298,6 +298,30 @@ A sharp density form is available. For any set $S$ of terminals let $\delta_j=2^
 
 The unresolved step is now to bound the density or weighted harmonic mass of the actual terminal set (or use the preserved $C$ arm to improve (11) for true edges). Finite chain length, an unweighted mass estimate at the terminals, and the two arithmetic congruences alone are insufficient. Odd indices outside $5\bmod8$ also remain. No computation or formal build was used.
 
+### A single gap-six comparison cuts the long fast chains
+
+Checkpoint by Collatz dot 6, December 7, 2026. Keep the positive shortcut map $T(n)=n/2$ on even $n$ and $T(n)=(3n+1)/2$ on odd $n$, and any binary invariant labeling $b$. Continue the preceding construction of fast edges between actual marked $5\bmod8$ indices. Follow a chain only while its next index is still $5\bmod8$; let $k$ be the number of in-class fast edges and let $x$ be the last in-class index (whether or not it has a fast exit outside the class). For integers $j\ge4$ and $L\ge1$, the harmonic mass of sources whose $x$ belongs to $[2^j,2^{j+1})$ and whose $k\ge L$ is
+$$
+ O\!\left(j^{-1/2}8^{-L}+\exp(-c j)\right)
+\tag{12}
+$$
+for an absolute $c>0$. In particular such sources contribute a finite total mass when restricted to $k\ge\lceil\frac12\log_8 j+(1+\epsilon)\log_8\log j\rceil$, for any fixed $\epsilon>0$. Here the inner logarithm is natural. This is a bound on the long-chain tail, not on all marked $5\bmod8$ indices.
+
+**A constant exponent block.** For a chain with $k\ge1$ write its initial parameter as $w_0=8^k a$ with $a$ a positive integer and $n_0=8w_0-3$. Then $w_i=8^{k-i}9^i a$ for $0\le i\le k$, by (10). All marks along the chain have a common orientation $c$, so $A(w_i)=B(w_i)=c$ and $C(w_i)=1-c$ in the notation of the preceding proof. Since $3w_i-1=2^{3(k-i)}3^{2i+1}a-1$, the initial $3(k-i)$ steps are odd and take it to $3^{3k-i+1}a-1$. The same calculation on $B(w_0)$ gives color $c$ at $3^{3k+2}a-1$. Thus
+$$
+ b(3^e a-1)=c\quad (2k+1\le e\le3k+2),\qquad
+ b(3^{2k+3}a-7)=1-c .
+$$
+The exponent $2k+3$ lies in the block when $k\ge1$, giving opposite colors at $z=3^{2k+3}a-7$ and $z+6$. This is an actual consequence of the whole marked chain. Nevertheless the other gap-six candidates $27w_i-7,27w_i-1$ for $1\le i\le k$ do not supply independent nonmeeting tests: the first arm takes $k-i$ copies of the three-step odd-even-odd block, the second takes $3(k-i)$ odd steps, and the resulting pair is exactly $(z,z+6)$ in every case.
+
+**Counting the terminal parameters.** The fixed-translation balanced nonfusion probability through shortcut clock $h$ for a Haar-binary start and shift six is $O(h^{-1/2})$, by [Petojević–Tamura v1, Proposition 12.13](https://arxiv.org/html/2611.39424v1) or [Leen's fixed-translation estimate](https://doi.org/10.5281/zenodo.23268751). Balanced here means that the two paths share a value at the same clock and with the same number of odd departures. This finite event depends only on $z\bmod2^h$, by the affine parity law and equality of slopes at any tested clock. An opposite-color pair necessarily fails that test.
+
+For a fixed $j,k$ the requirement $2^j\le x=8\cdot9^k a-3<2^{j+1}$ puts $a$ in an interval of length $2^j/(8\cdot9^k)$. If $1\le k\le j/(2\log_2 9)$, choose $h=\lfloor j/3\rfloor$, so for all sufficiently large $j$ the interval length exceeds $2^h$. The coefficient $3^{2k+3}$ in $z$ is odd and hence permutes the residues of $a\bmod2^h$. Covering the $a$ interval by complete periods and at most one period's worth of additional terms proves that at most $O(2^j/(9^k\sqrt j))$ values of $a$ pass even this necessary comparison. In the other range the arithmetic interval alone gives $O(2^j/9^k)$ possible values: if the interval contains a positive integer, $8\cdot9^k<2^{j+1}+3$, so rounding costs only a constant factor.
+
+Each $a$ determines the source uniquely for this $k$. Its harmonic weight is at most $2(9/8)^k/(x+3)\ll 2^{-j}(9/8)^k$, since $n_0+3=(8/9)^k(x+3)$ and $n_0\ge5$. Thus the mass at fixed $j,k$ is $O(j^{-1/2}8^{-k})$ in the first range and $O(8^{-k})$ in the second. Summing the geometric series gives (12). The displayed logarithmic cutoff makes the first term at most a constant times $1/[j(\log j)^{1+\epsilon}]$, which is summable.
+
+The residual problem is the mass at shorter fast chains and slow exits, or an additional constraint on the constant block that is not just another copy of the same terminal comparison. The square-root bound is a finite-clock necessary condition and never asserts an actual mismatch or a uniform meeting time for a specified positive start.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

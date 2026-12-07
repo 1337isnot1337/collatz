@@ -416,6 +416,8 @@ Odd marks require $n+1=2^{v+1}y$ with odd $y\equiv(-1)^{v+1}\bmod4$, so their ca
 
 The increasing $5\bmod8$ mark transfer has finite fast chains, but endpoints can amplify the harmonic weight by $(9/8)^{\lfloor v_3(s+3)/2\rfloor}$. Shell densities $\delta_j$ of terminals suffice with $\sum_j\delta_j^{\log_9 8}<\infty$; a disjoint arithmetic family rules out merely unweighted summability as a generic argument. [Fast-chain proof and obstruction](../research/left-to-solve-hypotheses.md#fast-odd-mark-chains-have-a-sharp-terminal-weight-loss).
 
+Long in-class fast chains force a constant block of ternary exponents with one opposite gap-six comparison. This gives summable mass once chain depth exceeds roughly half a base-eight logarithm of the terminal shell index, with a log-log margin. All earlier gap-six tests share the same terminal pair. [Long-chain cut](../research/left-to-solve-hypotheses.md#a-single-gap-six-comparison-cuts-the-long-fast-chains).
+
 The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)

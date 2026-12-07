@@ -354,6 +354,8 @@ The [odd-core valuation compression](inverse-orbits-and-sufficient-sets.md#odd-c
 
 The [fast mark-chain terminal estimate](inverse-orbits-and-sufficient-sets.md#fast-mark-chain-terminal-weights) distinguishes actual color transport from the arithmetic obstruction to using an unweighted endpoint sum.
 
+The [long-chain gap-six cut](inverse-orbits-and-sufficient-sets.md#gap-six-comparison-on-long-fast-chains) applies the fixed-translation estimate once, after proving that the apparent multiple tests share a terminal pair.
+
 ## Results to use first
 
 | Where it applies | What the source supplies | What remains to prove |
