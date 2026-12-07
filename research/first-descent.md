@@ -1241,3 +1241,43 @@ $$
 As $\log(L+1)=o(L^{1/3})$ and $L\asymp\log N$, (20) follows.
 
 In particular a hypothetical unbounded orbit cannot have $M_N\le C N^{1/h}(\log(2N))^A$ on any infinite sequence, for any fixed $C,A$. This supersedes the polylogarithmic examples of the earlier confinement result and requires a wider height hypothesis in the growing-modulus statement. The factor $\exp(c(\log N)^{1/3})$ still permits $M_N=N^{1/h+o(1)}$ and does not exclude escape. The next open step is to obtain a stronger restriction on the windows that repeatedly visit the high part of the prefix; the present proof only counts windows by one physical-height strip.
+
+### Low returns have vanishing temporal density near the entropy height
+
+Let $h=H_2(\log_3 2)$, and let $x_0,\ldots,x_{N-1}$ be any consecutive segment of $N$ distinct positive shortcut states. For $X\ge2$, write
+$$
+\delta=\frac{\#\{t<N:x_t\le X\}}{N},\qquad
+\Delta_+=\max\{0,h\log X-\log N\}.
+$$
+There is an absolute constant such that
+$$
+\delta\ \ll\
+\frac{1+\Delta_++\log\log(3X)}{(\log(2X))^{1/3}}.
+\tag{22}
+$$
+The bound allows visits to arbitrarily large heights between the counted returns; it does not assume a bound on the maximum of the segment. In particular, each fixed positive temporal quantile obeys the stretched-exponential lower bound (20), with a constant depending on the quantile.
+
+**Reciprocal budget and low returns.** Use (21) for each height cutoff, including cutoffs larger than the $X$ in the statement (in (21) the logarithmic clock cost can always be taken as $O((1+\log Y)^2)$). Summing over dyadic shells, every such segment has an absolute bound on $\sum_{t<N} 1/x_t$: the contribution of the shell $[2^j,2^{j+1})$ is $O(2^{-(1-h)j}+(j+1)^2 2^{-j})$. Hence the logarithmic correction over any portion of the segment is bounded by an absolute constant.
+
+Set $L=\lceil\log_2(X+1)\rceil$. If $h\log X\le(\log N)/2$, (21) gives $\delta=O(N^{-1/2}+L^2/N)$, already enough; if $h\log X\ge 2\log N$, the right side of (22) is at least a positive constant and the result is immediate. Thus $L\asymp\log N$ and $N$ can be taken large. Also assume $\delta\ge L^{-1/3}$, since otherwise (22) holds. Take
+$$
+B=\frac{\Delta_++3\log(L+1)+C_0}{h},\qquad Y=Xe^{-B}
+$$
+with fixed large $C_0$. If $Y<1$ then $\Delta_+\gg\log X$ and (22) is immediate. Otherwise (21) gives at most $N/(8(L+1)^3)+O(L^2)$ times below $Y$. In particular there are at least $3\delta N/4$ visits to $[Y,X]$ after deleting the final $L$ times and discarding any incomplete length-$L$ block.
+
+Partition the remaining times into consecutive blocks of length $L$. Blocks having fewer than $\delta L/4$ visits to $[Y,X]$ contain at most $\delta N/4$ visits altogether. In each other block the first half of its visit times have at least $\delta L/8$ visits within the next $L$ positions, counting the start, up to harmless rounding. Therefore there are $\gg\delta N$ window starts $t$ at heights in $[Y,X]$ whose next $L$ positions spend at least $\rho L$ times in $[Y,X]$ for $\rho=c_0\delta$ and some absolute $c_0>0$. We can additionally require $x_{t+L}\ge Y$: each of the rare times below $Y$ can be the endpoint of at most one of these length-$L$ windows. All resulting parity words are distinct because their positive start heights are at most $X<2^L$.
+
+**A strip-occupation estimate for the auxiliary walk.** For independent Bernoulli$(\theta)$ bits, let $S_j$ be the centered partial count through time $j$. For every real interval $I$ of length $2H$ and every $0<\rho\le1$, the probability of at least $\rho L$ visits to $I$ at times $0,\ldots,L-1$ is at most
+$$
+\exp\!\left(C_1-c_1\frac{\rho^3 L}{(1+H)^2}\right).
+\tag{23}
+$$
+Indeed the maximal atom of a binomial sum of length $j\ge1$ is $O_\theta(j^{-1/2})$ by Stirling. From any initial walk value, the expected occupation in a $K$-step block is therefore $O_\theta((1+H)\sqrt K)$, including its first position. Take $K=\lceil C_2(1+H)^2/\rho^2\rceil$ with sufficiently large $C_2$. If $U$ is one complete block's occupation divided by $K$, its conditional expectation given all preceding steps is at most $\rho/[2(e-1)]$. Since $0\le U\le1$, convexity gives $\mathbb E(e^U\mid\text{preceding steps})\le1+\rho/2$. The final incomplete block costs at most a factor $e$. Applying Markov's inequality to the exponential of total occupation divided by $K$ gives at most $\exp(1-\rho L/(2K))$, which implies (23).
+
+**Counting the windows.** For each of the selected actual windows, the log height at each visit to $[Y,X]$ differs from the starting log height by at most $B$. The logarithmic identity and the uniform reciprocal budget put its centered count in $[-H,H]$ at each such visit, with $H=O(1+B)$ absolute. Its terminal centered count is at least $-H$ because its terminal height is at least $Y$; an arbitrarily high terminal height is allowed. Under Bernoulli$(\theta)$ with $\theta=\log_3 2>1/2$, a word satisfying that terminal bound has probability at least $\exp(-hL\log 2-\lambda H)$ with $\lambda=\log(\theta/(1-\theta))>0$. Applying (23) to the distinct words gives
+$$
+\log(c_2\delta N)\le hL\log 2+O(1+B)-c_3\frac{\delta^3L}{(1+B)^2}.
+$$
+Since $hL\log 2=h\log X+O(1)$, $\log(1/\delta)=O(\log L)$ in the nontrivial regime, and $B=O(1+\Delta_++\log L)$, rearrangement gives $\delta^3 L\ll (1+\Delta_++\log L)^3$, which is (22).
+
+**Consequence and limitation.** At $X=N^{1/h}(\log(2N))^A$ the low return proportion is $O_A(\log\log N/(\log N)^{1/3})$. More generally for every fixed $0<\alpha<1/3$, along any hypothetical unbounded orbit the times $t$ with $x_t\le (t+1)^{1/h}\exp((\log(t+2))^\alpha)$ have asymptotic density zero: up to $N$ they are included in the low-return set for the same increasing cutoff evaluated at $N$, to which (22) applies. This is a statement about the temporal distribution of an individual orbit, not about the density of starting integers. It bounds the frequency of such returns, but supplies no argument that a hypothetical escape must have more of them than (22) permits.

@@ -318,3 +318,5 @@ The [joint-statistics comparison](exceptional-paths.md#joint-mantissa-and-congru
 The [growing modulus comparison](exceptional-paths.md#growing-modulus-and-a-correlated-starting-residue) distinguishes fixed-weight random-word mixing from the relative-entropy transfer to one deterministic height-constrained orbit.
 
 The [temporal height comparison](exceptional-paths.md#from-uniform-spatial-sparsity-to-a-further-temporal-height-cost) records the compression input and why a further height gain for a chronological segment does not improve the general spatial compression bound.
+
+The [low-return comparison](exceptional-paths.md#chronological-low-returns-through-unrestricted-excursions) distinguishes temporal quantiles, original-height occupation, and spatial compression.
