@@ -146,6 +146,8 @@ The last $\lfloor K^\theta\rfloor$ halvings of suitable near-returns are protect
 
 Grouping the excluded lengths into phase intervals protects $K^{1-o(1)}$ final halvings at any sublogarithmic even budget, with a fixed polynomial near-return rate. A bound on the summed interval widths would extend this counting method to linear windows. [Grouped count and remaining sum](research/descent-or-merger.md#grouping-the-upper-depth-exclusions-into-phase-intervals)
 
+The falling shadow has exactly two types of entry into the negative branch; its positive part permits only logarithmically many odd inverses. The remaining linear-window sum reduces to reflected tails from two explicit dyadic root families. [Sign cut and exact frontier](research/descent-or-merger.md#the-exact-entry-from-a-falling-shadow-into-the-negative-branch)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
