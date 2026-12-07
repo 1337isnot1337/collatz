@@ -1347,6 +1347,39 @@ The same label bound gives $D/g\le4(9/8)^{21}<48$ in both cases. The actual endp
 **Replays.** Run `python3 scripts/phase1_minus7_cut.py | cmp - results/phase1-minus7-cut.json` and `python3 scripts/phase1_signed_exits.py | cmp - results/phase1-signed-exits.json`. The first enumerates only even reflected labels up to the indicated cutoff, with an explicit signed forward count cap, then exhausts their incoming tails at the stated extra even cap (with guard at 28 odds). The second exhausts both off-cycle trees through 32 evens, with no odd-clock truncation; each $G$ reduces the positive reflected label and cannot do so indefinitely at fixed even count. It visits 793,502 and 1,649,576 word nodes, respectively. All comparisons use exact integers. The next unanswered local question is whether the genuine residual class near $-7$ opens at a higher budget or a later site; the class near $-4$ only obstructs a bypass.
 
 
+### Twelve later rebounds preserve the minus-seven exclusion
+
+**Proved (Collatz dot 2, with exact finite replays).** Use the positive shortcut map $T$, even $x\mapsto x/2$ and odd $x\mapsto(3x+1)/2$, and write $S=n+1=8^{N+1}z-4$, $w=9^Nz$ in the phase-1 shell. Assume $N\ge1800$, $z>0$ odd, $S\equiv-7\bmod3^{18}$, and $w\equiv-1\bmod2^{37}$. Let $x_2=(9w-5)/2$ be the second exit halving. For every $0\le t\le36$, no positive $m<n$ reaches $T^t(x_2)$ with at most $N+18+e_t$ even departures, where $e_t=\lfloor(t+1)/3\rfloor$. These sites are all above $n$. At the last site the incoming cap is $N+30$. Both cofactor congruences are compatible by CRT. This says nothing about an arrival above the cap or after these sites.
+
+**Dyadic clearance.** At $w=-1$, the ordinary shifted site $x_2+1$ is $-6$, corresponding to the negative-cycle value $-7$. Its departure pattern is $(OEO)^{12}$. The given binary congruence puts the actual $x_2$ in the same class modulo $2^{36}$, hence the same departure word by the shortcut parity-cylinder bijection. In shifted coordinates write the physical site as
+\[
+ U_t = H_t+\frac{3^{b_t}w}{2^{d_t}},\qquad
+ d_t=t+1,\quad b_t=2+t-e_t,\quad H_0=-3/2.
+\]
+Use $H\mapsto 3H/2$ at $O$ and $H\mapsto (H+1)/2$ at $E$ to compute $H_t$. Its exact denominator is $2^{d_t}$ (the numerators remain odd) and its magnitude is at most 16 through $t=36$, as independently checked by the recurrence. Both inverses $F(H)=2H-1$ and $G(H)=2H/3$, the latter only for numerator divisible by 3, reduce the dyadic denominator by one power of 2 until integral. Physical reverse paths couple to the shadow for all the first $d_t$ inverses since the difference initially has ternary valuation at least $2N+2$ and at most 37 odds are used. During this prefix the physical difference is at least $3^{-37}2^{-37}w$ and the shadow magnitude is below $2^{42}$. The former exceeds $10\cdot8^N z$ when $N\ge1800$, so no path stopping in this prefix is smaller.
+
+At an integral terminal reached by $q_0$ odd inverses, let $H$ be the signed integer and $\ell=b_t-q_0$. The physical label is $H+3^\ell w$. The exact full dyadic tree has no terminal $H=0$. Its only terminals in the reflected negative-five cycle are $(H,\ell)=(-4,2)$, once at every site, and $(-6,5)$, once at each $t\ge12$. These are **all-word** counts, not counts for the smaller-visitor words alone. At $t=36$ there are 100,255 terminal words in the tree.
+
+**All other terminal roots.** For a positive integral shadow, each $F$ grows it by at most 2; for a negative integral one, reflect to $D=-H>0$. Once in an integral branch outside the negative-five cycle the integers $D=4,6,9$ can never be reached in reverse, by uniqueness of their forward images. The remaining low labels $1,2,3,5,7$ all enter 0 along finite forward paths, so each can appear at most once in a reverse word. At other labels $D\ge8$, the $F$ growth factor is at most $\beta=17/8$; at the five low labels it is at most 3. Thus after $f,q$ further inverses the absolute shadow is between 1 and $C\beta^f A^{-q}$, with $A=3/2$, $C=2^{50}$, since $3^5 2^{42}<C$. From any terminal the trit margin is at least $2N-37$ and $f\le N+30$. At a first prefix using $2N-37$ odds, the upper bound would be at most $C\beta^{30} A^{37}(17/18)^N<1$ for $N\ge1800$, a contradiction. Hence all of each physical path couples. Using $A^{-q}\ge 1/(C\beta^f)$ and $\ell\ge-37$, its physical shifted endpoint is at least
+\[
+ \frac{3^{-37}}{C}(16/17)^f w-1
+ \ \ge\ \frac{3^{-37}}{C}(16/17)^{30}(18/17)^N\,8^N z-1
+ \ > S.
+\]
+The last inequality holds already at $N=1800$ and improves with $N$. For the intermediate estimate, the bracket $3^{-37}2^f w-C\beta^f$ is positive by the same bound.
+
+**The two cycle terminals.** At $(-4,2)$ the physical root is $9w-4$, precisely the first-$F$ root of the second-exit argument. Clearance spends $d_t-(b_t-2)=1+e_t$ evens, leaving that argument's budget unchanged. At $(-6,5)$ the root is $243w-6$ and clearance spends $4+e_t$ evens. Thus at most $N+14$ remain. Put $L'=2N+5$ and $j=f-N+2$ at any prefix after this root; $j\le16$. The reflected path can be formally prepended by $FG$ from $D=4$ to $D=6$. Consequently before or at trit exhaustion
+\[
+ 4\le D\le4A^{2j-8+L'-q},\qquad
+ X=2^j A^{L'-q}(S+4)-D.
+\]
+If $q<L'$ and $j\ge0$, substituting the upper bound on $D$ gives $X>S$, because $2^j(S+4)-4A^{2j-8}\ge S$ for $0\le j\le16$ and these $S$. If $j<0$, the lower bound $D\ge4$ forces $L'-q\ge8-2j$, so the normalized multiplier $g=2^j A^{L'-q}$ is above one and $D/g\le4 A^{-8}(9/8)^j<4$. Thus this case too stays above $S$.
+
+At the first $q=L'$ the endpoint label is even, $4\le j\le16$, and the complete reflected route from 4 has defect $2(j-4)$. Therefore $(j-4,D)$ belongs to the earlier complete cut superset (the forward first-hit test may remove whole laps without changing the defect). The new physical root is $2^j(S+4)-D$, with $16-j$ evens left. Its signed shadow at $S=-7$ is $-3\cdot2^j-D$. The exact tail enumeration over these 869 candidates visits 6,948 nodes and has at most 14 odd inverses, all slopes strictly above 1. Thus the physical legality agrees through every allowed inverse by $S\equiv-7\bmod3^{18}$ (a hypothetical next odd inverse would have to be legal on the shadow). The same finite coefficient-gap and additive-offset bounds as in the second-exit argument show that all these endpoints are above $S$. This proves protection at all 37 sites.
+
+**Exact replay.** Run `python3 scripts/phase1_twelve_rebounds.py | cmp - results/phase1-twelve-rebounds.json`. The first search stops every dyadic word at denominator one and records the integer-terminal counts and exceptional tags. The second imports the preceding bounded first-hit census and uses the pairs of defect at most 24; it follows every signed tail under its remaining even cap and detects any slope at or below one or a word reaching the trit guard. The proof does not assume the two-tag list continues: the next local question is whether a new integral cycle or zero tag appears beyond the twelfth rebound, or if the two-tag pattern can be proved for arbitrary finite rebound lengths.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.

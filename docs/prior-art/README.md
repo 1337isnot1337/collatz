@@ -78,6 +78,8 @@ The [fixed-excess phase-1 comparison](mergers-and-sieves.md#fixed-excess-above-t
 
 The [signed-residue comparison](mergers-and-sieves.md#two-signed-residues-and-their-physical-budget-obstructions) distinguishes two exact physical cap exclusions from conditional first-meeting density.
 
+The [rebound-terminal comparison](mergers-and-sieves.md#later-dyadic-clearing-terminals-on-repeated-rebounds) distinguishes exact dyadic clearing from supplied-word transport and first-meeting densities.
+
 The [small-even mixed-offset comparison](mergers-and-sieves.md#the-first-possible-positive-mixed-offset) distinguishes integer-offset arithmetic from a bound on general incoming clocks.
 
 The same comparison records the fixed-gap extension using a phase of a known negative cycle.

@@ -194,6 +194,8 @@ At two extra evens, the [four-site modulo-81 classification](../research/descent
 
 Two [ternary shadow exclusions](../research/descent-or-merger.md#two-distinct-ternary-shadows-block-larger-phase-1-budgets) at the second halving give a whole residual class with no smaller arrival through budget $N+18$, and a different class with no arrival avoiding $n$ through $N+23$.
 
+On the minus-seven residual class, the [twelve-rebound extension](../research/descent-or-merger.md#twelve-later-rebounds-preserve-the-minus-seven-exclusion) protects all 37 consecutive sites starting at the second exit halving, allowing one more incoming even per original rebound period. The dyadic classification introduces exactly one additional cycle terminal.
+
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.
 
 The [negative-five trit cost](../research/descent-or-merger.md#the-negative-five-deficit-has-an-optimal-trit-clearing-cost) is exactly one doubling per two odd inverses; in the odd case the smaller source can occur before the matching trits are exhausted.
