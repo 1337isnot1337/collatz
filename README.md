@@ -144,6 +144,8 @@ At a logarithmic incoming even budget, certain finite near-returns force any sma
 
 The last $\lfloor K^\theta\rfloor$ halvings of suitable near-returns are protected at a logarithmic even budget for each fixed $\theta<1$, without a run cap. Any smaller visitor at that budget has simultaneous lower bounds on its long runs at every length threshold. [Polynomial window and proof](research/descent-or-merger.md#polynomial-bottom-windows-without-an-odd-run-cap)
 
+Grouping the excluded lengths into phase intervals protects $K^{1-o(1)}$ final halvings at any sublogarithmic even budget, with a fixed polynomial near-return rate. A bound on the summed interval widths would extend this counting method to linear windows. [Grouped count and remaining sum](research/descent-or-merger.md#grouping-the-upper-depth-exclusions-into-phase-intervals)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
