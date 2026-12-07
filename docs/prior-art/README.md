@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [two-sided merger-clock comparison](mergers-and-sieves.md#two-sided-s-unit-finiteness-for-merger-clocks) distinguishes a moving-endpoint $S$-unit bound from fixed-root visitor obstructions and prescribed history cells.
+
 The [unlifted visitor comparison](exceptional-paths.md#off-orbit-visitors-at-unlifted-endpoints) distinguishes moving-target-height counts from canonical-lift counts below a source.
 
 The [zero-hit clock extension](../../research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) separates first-hit time transport from positive-path stopping-time and fixed-history results.

@@ -520,3 +520,5 @@ In the signed auxiliary map, an explicit construction produces power seeds that 
 [Six- and eight-seed constructions](research/descent-or-merger.md#six-and-eight-consecutive-signed-power-seeds-can-merge-at-growing-clocks) extend the signed example, but deep lifts and bounded-clock bridges still give only finite components for each finite reference catalog.
 
 [Signed zero-hit clock skew](research/descent-or-merger.md#a-zero-hit-merger-chain-needs-unbounded-clock-skew) explains why simultaneous mergers alone cannot propagate a known zero hit to infinitely many powers.
+
+[S-unit finiteness for merger clocks](research/descent-or-merger.md#a-bounded-number-of-even-runs-cannot-sustain-unequal-clock-bridges) rules out infinite unequal-clock transport with both run counts bounded.
