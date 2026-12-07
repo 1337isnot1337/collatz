@@ -6,6 +6,8 @@ The GitHub repository audit covers all 305 results on the pinned main branch of 
 
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
+The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.
+
 The [circular inverse-cost comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) distinguishes exact finite grades from the asymptotic worst-root inverse-frequency limit.
 
 For one concrete comparison, the [fixed-weight stopping-time note](stopping-times.md#fixed-weight-versus-sampled-high-shells) distinguishes the unbounded-bit certificate from the sampled high-shell calculation in unmerged PR 196.

@@ -1164,3 +1164,52 @@ python3 scripts/merger_927_two_tail_exact.py | cmp - results/merger-927-two-tail
 ```
 
 This demonstrates a strict gain from allowing a second contraction phase. The remaining pointwise implication is to find a finite successful number of phases on every actual residual orbit, or to prove descent wherever this construction fails. The hierarchy itself is not that existence argument.
+
+## A sharp two-even gate at a mixed late landing
+
+**Proved local classification (Collatz dot 2).** On the positive integers let \(T(x)=x/2\) for even \(x\), and \(T(x)=(3x+1)/2\) for odd \(x\). Let \(n\ge32\), and let \(y=T^a(n)\), \(a\ge1\), satisfy \(3n/2\le y<27n/16\). Suppose no \(1\le m<n\) has an incoming shortcut word with at most one even departure to \(y\), and no such \(m\) has a word with at most two even departures to an earlier \(T^j(n)\), \(0\le j<a\). Then a two-even smaller visitor exists at \(y\) **if and only if** \(T^{a-1}(n)\) is even and \(y\equiv137\pmod{243}\). In that case the chronological inverse word is \(\mathtt{OEOEOOO}\) up to its first smaller source, which is
+\[
+m=(128y-283)/243.
+\]
+The same condition classifies *fresh* two-even visitors without the earlier-sites hypothesis, where fresh means that the first inverse branch differs from the original predecessor.
+
+Write \(X=x+1\), so the inverse operations are \(E:X\mapsto2X-1\) and \(O:X\mapsto2X/3\), the latter legal iff \(3\mid X\). A word with exactly two E's and \(q\) O's has slope \(2^{q+2}/3^q\) and subtracts at most 3 in \(X\): the first E's unit subtraction can be multiplied by at most 2 (the later E), and all O's contract. For \(q\le4\) its output \(x\) is at least \(64(y+1)/81-4\), which exceeds \(n\) for \(n\ge32\). For \(q=5\), after both E's, its output is already \(<n\), since its slope is \(128/243\) and \(128(27n/16+1)/243-1<n\). Thus a fresh smaller word must have used both E's before the fifth O: if not, a prefix with \(q=5\) and \(e\le1\) would already be smaller, contradicting the local hypothesis. Truncate at the fifth O. A nonfresh word could be shortened to the earlier original site without increasing its even count, so is irrelevant to the first clock.
+
+A fresh word requires \(y\equiv2\pmod3\), since otherwise the only available inverse is the actual E. If the true predecessor is odd, fresh E goes to residue 1 modulo 3, forcing a second E before any O. If the true predecessor is even, fresh O cannot be followed by O: that would give \((4y-5)/9<n\). It must be followed by E; the following odd run has length at most one, since the legal prefix \(\mathtt{OEOO}\) would give \((16y-23)/27<n\). The exhaustive arithmetic is:
+ 
+| Reverse word | Output in shifted coordinate | Legal \(y\bmod243\) | Outcome |
+| --- | --- | ---: | --- |
+| EEOOOOO | \((128X-96)/243\) | 182 | Already admits OEOO, since \(182\equiv20\bmod27\). |
+| OEEOOOO | \((128X-144)/243\) | 152 | Already admits OO, since \(152\equiv8\bmod9\). |
+| OEOEOOO | \((128X-168)/243\) | 137 | Fresh when the true predecessor is even. |
+
+Final divisibility requires each intermediate division: if a numerator does not clear its current power of 3, future doubling is a unit modulo 3 and subtracting an integer cannot cancel that failure. Conversely all legal inverses of positive integers are positive (the least legal odd-inverse target is 2). In the surviving row the forward word is \(\mathtt{OOOEOEO}\); all of its nonempty prefix coefficients exceed 1, with final coefficient \(243/128>27/16\). Since \(y\ge (3^{p_a}/2^a)n\), the prior coefficient transfer lemma applies: if \(n\) is coefficient-safe all the way forward, this gives a coefficient-safe start strictly below \(n\). No claim is made that every actual orbit visits this gate.
+
+### An actual 927 lift and its full ternary refinement
+
+Let \(n_0=227591071=927+4096\cdot55564\) and \(N=n_0+2^{51}t\) for every integer \(t\ge0\). The actual prefix through first descent has 32 odds, first descends at 51, and has a two-odd crest after clock 12 with exactly one halving. At clock 50 the even predecessor is twice the landing, and
+\[
+Y=374572244+2\cdot3^{32}t,\qquad
+M=197305543+2^8\cdot3^{27}t,\qquad
+T^{50}(N)=T^7(M)=Y.
+\]
+Here \(1\le M<N\) and \(Y\) is in the gate band on every lift, by the base values and stride ratios. This word at 50 exists on every lift, but is not always the first:
+
+| Start residue | First at most one even | First at most two evens |
+| --- | --- | --- |
+| \(N\equiv2\pmod3\) | 0, O | 0, O |
+| \(N\equiv4\pmod9\) | 0, EOO | 0, EOO |
+| \(N\equiv10\pmod{81}\) | none before descent | 0, EOEOOO |
+| Remaining starts | none before descent | 50, OEOEOOO |
+
+For the additional clock-zero row, EOEOOO has shifted expression \((64(N+1)-56)/81\); its exact guard is \(N\equiv10\bmod81\), and its slope is \(64/81<1\). The other 44 of 81 ternary classes require exactly two even departures and first admit that budget at clock 50.
+
+The finite arithmetic certificate checks \(t=0,\ldots,80\) and actual original clocks 0 through 50. At any clock it enumerates fresh inverse paths, stops at a smaller source or exhausts the even budget and legal odd inverses. Search is finite: between the bounded number of E's the positive O values strictly decrease. A value divisible by 3 can only double and never reach a smaller source through that branch. In a negative replay all enumerated sources satisfy \(x\ge N\) and have affine slope in \(N\) at least 1. For each tested node with \(q\) inverse O's and \(p\) original odds, \(q+1-p\le4\) preserves its next modulo-3 decision on incrementing \(t\) by 81. A positive witness has slope \(<1\), and its guard needs only \(q-p\le4\). This proves the census on every nonnegative lift, not an extrapolation from the 81 inputs. For the reference alone the exclusions examine 103 two-even nodes before clock 50 and three one-even nodes at clock 50. The one available short ladder source, 68354417, does not meet under the prior balanced 16-step rule.
+
+Exact arithmetic replays, run from the repository root:
+```sh
+python3 scripts/merger_927_two_even_gate.py 100000
+python3 scripts/merger_927_two_even_clock50.py
+python3 scripts/merger_927_two_even_clock50_lifts.py
+```
+The discovery pass searches indices \(0\le i<100000\) subject to the one-halving and ternary filters; it stops each original orbit at first descent, a cheaper visitor, or clock 300. It is not used to justify the classification or the infinite lift. The exact certificates have no incoming clock cap and are unrelated to a proof of universal descent. See the [prior-art comparison](../docs/prior-art/mergers-and-sieves.md#mixed-late-two-even-landing-gate).

@@ -98,6 +98,8 @@ A two-sided search for the unbounded bridge language splits by final odd-run len
 
 In the band $3n/2\le y<27n/16$ with no earlier odd-only witness, a one-even visitor exists exactly at $y\equiv20\pmod{27}$. A new actual 927 cylinder hits it at clock 31, one step before first descent. [One-even gate](../research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing)
 
+A [two-even landing gate](../research/bounded-merger-obstruction.md#a-sharp-two-even-gate-at-a-mixed-late-landing) characterizes the first shallow visitor in a mixed late height band. On a full 927 lift, 44 of 81 ternary classes first meet with that budget at clock 50; none of those admits one even before descent.
+
 On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
 
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
