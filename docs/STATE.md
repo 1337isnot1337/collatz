@@ -210,6 +210,8 @@ The [exact clock-0/3 cofactor classification](../research/descent-or-merger.md#e
 
 The [complete third-departure classification](../research/descent-or-merger.md#complete-capped-classification-at-the-third-residual-departure) closes all residual suffixes at this depth under the stated cap. Clock 1 has a sharp whole-class merger; clocks 5, 6 (EOO) and 13 each admit 925 of 59,049 allowed cofactor lifts, with exact minima. Clock 6 (EOO) and clock 13 share the same residue set and differ by three even steps.
 
+At every phase-zero parity break with suffix EEE, [both fourth letters admit a smaller visitor](../research/descent-or-merger.md#both-fourth-letters-pay-after-the-phase-zero-eee-exit). This follows from two explicit persistent signed tags; minima and other fourth-letter suffixes remain open.
+
 At the [first unlocked departure](../research/descent-or-merger.md#the-first-parity-break-opens-exactly-two-low-budget-exit-clocks), only clocks 2 and 17 of the locked continuation open smaller arrivals within the indicated growing budget; their exact minimum even counts are $N+1$ and 12.
 
 [Small-even deficit bounds](../research/descent-or-merger.md#positive-mixed-deficits-first-open-after-five-evens-on-an-isolated-restart) show an isolated first halving needs at least five original evens before any positive mixed integer cut in a same-length suffix. Five is attainable arithmetically; the cut's smaller ancestry is separate.

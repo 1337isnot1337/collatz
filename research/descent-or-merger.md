@@ -1586,6 +1586,20 @@ For completeness, the third-departure signed table has no unaccounted tags: at c
 `python3 scripts/phase1_extra_cut_census.py | cmp - results/phase1-extra-cut-census.json` reproduces the cut superset, stopping rules, rejected cut entrants, and full congruence selectors and histograms. The common code also reproduces the clock-0/3 census unchanged. This classification ends at one fixed depth after the first parity flip; it does not show that every positive orbit eventually meets a smaller start.
 
 
+
+### Both fourth letters pay after the phase-zero EEE exit
+
+**Proved (Collatz dot 2).** In the same phase-1 shell, suppose $t=3r$ for any integer $r\ge0$, $N\ge100(t+15)$, and $S\equiv-7\bmod3^{18}$. If the first three letters from the forced parity break are $EEE$, either legal fourth letter gives a smaller positive visitor to $T^{t+4}(x_2)>n$. For $EEEO$ the following witness uses $r+4$ incoming evens; for $EEEE$ it uses $N+r-7$. These are upper bounds, not claims of optimality. Neither binary continuation was eligible at the third-departure site by the preceding classification.
+
+The locked signed evaluation is $C_t=-6$, and both witnesses use the first $3r+1$ steps of the signed orbit of $-9$, namely $E(OOE)^r$, reaching $-4$ with $2r$ odds. When the true suffix is $EEEO$, its signed evaluation at $-6$ is $3/16$, and inverse prefix $FFGF$ takes this to $-4$. Its odd difference exponent is $b_t+1-1-2r=2$, so the initial signed seed is $0-3^2$; the tag is $(0,2)$. For $EEEE$ the signed evaluation is $9/16$, and $GFFF$ again takes this to $-4$. This time the exponent is $b_t-1-2r=1$, so the same seed is $-6-3$ and the tag is $(-6,1)$. Appending the reverse of the signed word gives the complete inverse words $FFGF(FGG)^rF$ and $GFFF(FGG)^rF$, respectively, each with $r+4$ evens. The same full-denominator affine argument proves dyadic legality, and $N$ ensures trit agreement and strict height up to denominator clearance.
+
+In the first case the cleared physical root is $9w$; $2N+2$ consecutive $G$'s then give shifted source $2^{2N+2}z$, strictly between 1 and $S$. In the second the root is $3w-6$. The word $G(FGG)^{N-11}$ takes the signed reflected label 6 to 4, spending $N-11$ evens and $2N-21$ odds, short of the physical difference's $2N+2$ trits. Its physical shifted source is
+\[
+ 2(9/8)^{11}\,8^N z-4<S,\qquad 2\cdot9^{11}<8^{12}.
+\]
+This proves both uniform witnesses without enumerating the other fourth-letter cases. The first open step for this depth is to classify the other suffixes, including changed phases of the signed three-cycle for which qualifying tags can persist at indefinitely many clocks.
+
+
 ## A single halving can preserve the obstruction through the entire next rise
 
 Use the positive shortcut map $T(x)=(3x+1)/2$ at odd $x$ and $T(x)=x/2$ otherwise. Fix $n=n_B=27+4096\cdot3^B$, where $B\ge25$ and $B\bmod32\in\{17,25\}$. Let $y=T^{19}(n)$, write $Y=y+1=2^a u$ with $u$ odd, and suppose $a\ge25$ and the ensuing fall has exactly one halving. Put $C=3^a u$, so the old crest is $C-1$ and the new odd start is $w=(C-1)/2$. If the rise from $w$ has length $s=v_2(w+1)$, then for every $0\le r\le s$ there is no positive $m<n$ and incoming path from $m$ to $T^r(w)$ with at most 25 even departures. Also $T^r(w)>n$: by the clock-19 comparison $y\ge n$, and $w+1\ge(3/2)^aY/2>Y$; the next $s$ odd departures increase.
