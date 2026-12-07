@@ -399,3 +399,5 @@ At least 1787/6400 of the branch blocks strict symbolic entrances on every upwar
 For any fixed incoming even budget, the protected restart-fall window grows linearly in the earlier rise length and places no bound on the restart-rise length. The sixth-halving branch is included under the explicit cutoff. [Proof and cutoff](../research/descent-or-merger.md#a-growing-restart-fall-window-for-a-fixed-even-budget)
 
 A separate lower-fall bound leaves at least 4103/25600 of the 5 modulo 6 branch protected jointly at all symbolic falling sites above the bottom and on the upward rays. Under finite precision it yields a growing physical bottom window. [Proof and scope](../research/descent-or-merger.md#a-uniform-obstruction-at-the-bottom-of-a-long-fall)
+
+A 3-adic logarithmic bound removes the uncovered middle for varying-start near-returns at each fixed even budget. Integer fall lengths with the needed protection occur in every near-return phase interval. [Whole-fall theorem and scope](../research/descent-or-merger.md#a-fixed-budget-obstruction-across-the-whole-near-return-fall)
