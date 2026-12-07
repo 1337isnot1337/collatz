@@ -240,3 +240,45 @@ $
 411,821,1641,1094,2187,1458,972,648,432,288,192,128 .
 $
 The branches are genuine positive Collatz predecessors in the shifted convention, and every odd inverse in the word is integral. Therefore any extension beyond two remaining even inverses must retain some premature departures, not simply raise the greedy budget.
+
+### Pruning premature inverse branches by signed odd count
+
+Collatz dot 1. Retain the positive shortcut map $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. A positive predecessor has shifted size $X=n+1\ge2$. Let $G_e(X)$ be the smallest shifted state reachable from $X$ by any legal inverse word with at most $e$ even inverses, including the empty word. The inverses are $F(X)=2X-1$ and $O(X)=2X/3$ when $3\mid X$. Write $M(X)=(2/3)^{v_3(X)}X$.
+
+**Pruning lemma.** For every $X\ge2$ and $e\ge1$, suppose the first even inverse is taken at $W=(2/3)^jX$, where $0\le j\le v_3(X)$. If $v_3(W)>L(e)$, no word starting with that even inverse attains $G_e(X)$. Here $L(e)$ is the maximum number of odd inverses along a legal signed word starting from zero, beginning with $E:z\mapsto 2z+1$, and using at most $e$ such $E$'s, with $O:z\mapsto 2z/3$ allowed when $3\mid z$. This equals the earlier exactly-$e$ definition because a word can be padded with even inverses.
+
+Indeed, couple the physical state (initially $W$) to the negative of this signed state (initially $0$). After $i$ even and $q$ odd operations their difference is $2^i(2/3)^qW$. Before each of the first $v_3(W)$ odd operations this difference is a multiple of three, so stepwise integrality on the physical branch implies integrality on the signed branch. If a physical word contained $L(e)+1$ odds after first taking $E$, its corresponding signed prefix would therefore have more than $L(e)$ odds, a contradiction. Every physical endpoint from that first $E$ is consequently at least $(2/3)^{L(e)}W>M(X)$, because each even inverse increases a positive shifted state and all odd inverses scale by $2/3$. Thus the exact recursion is
+$$
+G_e(X)=\min\!\left(M(X),\
+\min_{\max(0,v_3(X)-L(e))\le j\le v_3(X)}
+G_{e-1}\bigl(F((2/3)^jX)\bigr)\right),\qquad G_0=M.
+$$
+In particular the branching factor at each fixed budget is independent of the initial ternary valuation. This does not bound the budget required to find a merger.
+
+**Three residual even inverses.** Let $Y_0=M(X)$ and $Y_{i+1}=M(F(Y_i))$. Since $L(3)=1$, the only premature position allowed by the lemma has input $W$ of valuation one. If it exists, $F(W)\equiv-1\pmod3$, so the second even inverse must follow immediately for the word to improve on $Y_0$. With the remaining one even inverse, the exact one-even rule starts by exhausting the odd inverses. Since $F^2(W)=3F(Y_0)$, this gives $M(F^2(W))=2Y_1$; that intermediate value loses to $Y_1$, but its one-even continuation may win. Delaying the first even inverse to $Y_0$ instead gives the two-even greedy problem already proved above. Thus
+$$
+G_3(X)=\min\{Y_0,Y_1,Y_2,Y_3,\,M(F(2Y_1))\},
+$$
+with the last candidate omitted when $3\nmid X$.
+
+**Five even inverses at a crest.** For an odd local block start $x=2^a u-1>1$, the even crest is $c=3^a u-1$. Consider inverse paths from $c$ whose first even inverse occurs before they reverse all $a$ initial odds. With five even inverses available, the only signed prefixes ending in $O$ are `EEO`, `EEEEO`, `EEEEOEO`. To verify the list, the first $O$ can only follow an even number of $E$'s, since after $k$ consecutive $E$'s the signed state is $2^k-1$. Following two $E$'s and $O$, the state is $2$; the next three pure even successors $5,11,23$ are not divisible by three. Following four $E$'s and $O$, the state is $10$; the remaining $E$ sends it to $21$, and then $O$ gives $14$, where the budget stops. The previous two odd-ending states are $2$ and $10$. The cut is at odd count $a-r$ after $r<a$ initial physical odd inverses, as in the signed localization proof above. The minimum shifted predecessor over the paths reaching one of these cuts is
+$$
+\min\{G_3(4x+2),\,G_1(16x+6),\,M(32x+18)\}.
+$$
+Omit the last candidate if $a<2$. Paths that do not reach a cut cannot give a smaller visitor: without a cut their total odd count is less than $a$, and the multiplier bound from the crest requires more than $a$ odds for any smaller visitor. Thus the formula is exact for deciding a visitor smaller than any original threshold $1<n_0\le x$: compare the displayed minimum to $n_0+1$. The cut points themselves are reachable by initializing with $r=a-1,a-1,a-2$, respectively, then taking the displayed signed word in the physical coordinates. If $v_2(c)=1$, the only shortcut predecessor of the odd block endpoint $c/2$ is $c$, so the same criterion covers the corresponding paths with at most six even departures to that endpoint.
+
+For example, $x=6343$ has $a=3$, crest $21410$ and one-halving endpoint $10705$. The shifted minimum with four even inverses in the class above is $10024$; with five it is $3520$, giving a smaller positive visitor $3519$. From shifted crest $21411$ the word `OOEEOEEOOOOEOOOOOO` attains it. The minimum uses the new premature alternative at the first cut. These are finite evaluations of the proved rule, not a claim that original-start predecessors or later mergers are unavailable. To reproduce the single exact verification, replay the two reverse budgets on that crest, stopping each branch when neither legal inverse remains:
+~~~js
+for (const budget of [4, 5]) {
+  let best = Infinity;
+  function visit(X, e, j, bypass) {
+    if (bypass) best = Math.min(best, X);
+    if (e < budget) visit(2*X-1, e+1, j+1, bypass || j<3);
+    if (X % 3 === 0) visit(2*X/3, e, j+1, bypass);
+  }
+  visit(21411, 0, 0, false);
+  console.log(best); // 10024, then 3520
+}
+~~~
+
+**Remaining implication.** For each odd $n>1$ whose own complete blocks have not descended, show that at some finite block either its endpoint is below $n$ or a legal inverse word from a point on its orbit yields a positive visitor below $n$. The pruning lemma reduces the inverse search at a given budget; it provides no orbit-dependent guarantee of finding a witness.
