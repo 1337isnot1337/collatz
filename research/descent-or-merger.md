@@ -882,6 +882,18 @@ python3 scripts/merger_first_rebound_decoder.py | cmp - results/merger-first-reb
 ~~~
 The replay follows the rational starts for $2\le k\le128$ until their denominator clears, then applies the power-of-two criterion. Independently it decodes the finite offsets at every $1\le h\le100$ for all possible surpluses ($3^k\le2^h-1$, from the first alternative E's contribution). The two methods agree on the whole stated window. The argument, not this receipt, proves the equivalence for every $h,k$.
 
+### The terminal decoder for a longer odd rebound
+
+**Proved (Collatz dot 2).** For the equal-offset alternatives to $E^h O^r$, fix $h\ge1$, surplus $k\ge2$, and let $x_h,p_h$ be the state and odd count at clock $h$ of the same rational orbit from $3^{-k}-1$. Put $s=p_h-k$. An alternative can exist only if $1\le s\le r$. In that case set
+\[
+ z=3^s-1-x_h.
+\]
+Read this integer with the same terminal decoder. There is an alternative if and only if the decoder first reaches zero after at most $r$ steps using exactly $s$ E's. In particular, for fixed $h,k$ one can decide whether **any** odd rebound length works: stop when the residual first hits zero or exceeds the $s$-even budget. A negative residual cannot return to zero; at a nonzero even residual the decoder can only take finitely many consecutive O's because each removes one binary factor. If the decoded zero qualifies, its clock is the minimal rebound length (and any further O's can be appended).
+
+Indeed, the offset of $E^h O^r$ is $3^r(2^h-1)$, and an alternative with $r+k$ odds has the same starting normalized offset $(2^h-1)/3^k$ as for $r=1$. The first $h$ decoder steps are therefore unchanged, leaving exactly the displayed residual. With $s<0$ or $s>r$ the total odd count is impossible, and $s=0$ leaves $-x_h<0$. With $1\le s\le r$, the remaining $r$ letters must contain $r-s$ O's and hence $s$ E's; zero can only be padded by O's. This proves the criterion.
+
+For $r=2$ the old $s=1$ route still requires $x_h=1$. The only genuinely new route is $s=2,x_h=5$: the terminal residual must be 3 so that two E's reach zero. Thus a new two-odd exit requires the integer entry $N_k$ to reach 5 after exactly two more odd departures. For instance, an entry with odd part 17 would suffice, by $17\to26\to13\to20\to10\to5$; no assertion is made that an entry $N_k$ with that odd part exists. The unresolved arithmetic is which of these compatible states are actually reached from the rational seeds, and the separate global problem is which exact falls and rebounds occur on a fixed residual positive orbit.
+
 
 ## A single halving can preserve the obstruction through the entire next rise
 
