@@ -26,6 +26,8 @@ More precisely, bounded record gaps on an escaping orbit require either a ternar
 
 On an unbounded orbit, the number of even shortcut steps grows faster than $\log t$. The argument does not give a positive density of even steps. [Necessary run bound](research/first-descent.md#arbitrary-fixed-run-windows-force-superlogarithmically-many-even-steps)
 
+Growing windows can be handled when they repeat a bounded-length template; arbitrary growing windows remain uncontrolled. [Repeated-window bound](research/first-descent.md#growing-windows-with-a-repeated-run-template)
+
 A separate clock budget improves the count of confined excursions between tail minima. Finite parity cylinders show why close endpoints and a logarithmic continuation check cannot control the largest excursion. [Clock budget and its limit](research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 A smaller orbit can transfer coefficient safety even when its initial prefixes contract. An exact bound compares its remaining odd count or number of odd runs with its height gap; an explicit mixed progression passes the bound, but a pointwise selector remains open. [Transfer criterion](research/descent-or-merger.md#an-additive-odd-budget-bound-for-transferring-coefficient-safety)

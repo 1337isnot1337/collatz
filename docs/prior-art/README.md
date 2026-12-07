@@ -8,6 +8,8 @@ The [rational record-limit comparison](exceptional-paths.md#rational-record-limi
 
 The [two-run S-part comparison](exceptional-paths.md#two-adjacent-odd-runs-and-s-parts) uses a published squarefree-polynomial bound; it is distinct from the wave-pair prime-discovery result. The [multi-run refinement](exceptional-paths.md#fixed-multi-run-windows-and-the-subspace-theorem) uses the rational form of the Subspace Theorem, not repeated-word rank.
 
+The [repeated-window comparison](exceptional-paths.md#repeated-windows-and-mixed-congruences) distinguishes the input congruence for fixed-word repetitions from a simultaneous bound involving the next run.
+
 The [shortest-visitor comparison](mergers-and-sieves.md#shortest-representatives-for-existence-of-a-slope-safe-merger) separates the existence cache from sources that count all smaller visitors.
 
 The [two-even landing comparison](mergers-and-sieves.md#mixed-late-two-even-landing-gate) distinguishes a mixed-height first-visitor gate from residue-20 ancestor selection.

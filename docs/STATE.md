@@ -40,6 +40,8 @@ The same argument now excludes all-rational ternary limit sets with a bounded po
 
 Every unbounded positive shortcut orbit must have $E(t)/\log t\to\infty$, where $E(t)$ counts even departures. A fixed window of any number of preceding odd runs gives a two-prime bound via the $p$-adic Subspace Theorem; the window length is fixed before the orbit-time limit. Exact finite histories meet the exponent-one scale for every fixed window, so no uniform growing-window estimate or positive density of even departures has been proved. [Window proof and limit](../research/first-descent.md#arbitrary-fixed-run-windows-force-superlogarithmically-many-even-steps)
 
+A growing window composed of repeated copies of a bounded-length run template admits a uniform two-variable bound. Such a long train can cover at most $(\log_2 3-1)/\log_2 3$ of the preceding odd departures in the limit. Arbitrary windows need not repeat. A double-exponential bound in the length on the constants of the general window estimate would imply $E(t)\gg(\log t)^2$; that estimate is open. [Repeated windows and quantitative target](../research/first-descent.md#growing-windows-with-a-repeated-run-template)
+
 For genuine successive tail minima of an escaping orbit, a two-log bound and disjoint block budgets give a power saving in the count of excursions confined below a fixed multiple of their starting height. Mismatch bands pay a stronger cost from the correction alone. Close endpoints do not imply such confinement for a finite segment, even with a logarithmically long rising continuation after the return. [Clock bounds and excursion control](../research/first-descent.md#a-clock-cost-for-confined-excursions-between-tail-minima)
 
 ## A smaller-start merger as an induction witness

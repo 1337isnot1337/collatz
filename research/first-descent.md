@@ -624,3 +624,39 @@ $$
 Use $L+1$ initial terms and induct with a trial upper bound $C r^i$, where $r>1$ solves $r^{L+1}=\lambda+\eta(\lambda-1)r^L$. Letting $\eta\downarrow0$ shows $\limsup_{i\to\infty}(i+S_i)^{1/i}\le\lambda^{1/(L+1)}$. Now take $L\to\infty$, after taking the limit in $i$ for each fixed $L$. It follows that $\log(i+S_i)=o(i)$. The shortcut time of the $i$-th even departure is $i+S_i$ up to a fixed initial segment, and arbitrary times are sandwiched between two adjacent such times. This proves the asserted limit. No growing-window estimate has been assumed.
 
 **Sharpness for fixed-length local histories.** Even with $L$ fixed and arbitrarily large, the exponent one in (2) cannot be reduced uniformly over finite positive orbit segments. Prescribe preceding lengths $b_1,\ldots,b_L\ge2$ in reverse order and a following length $a\ge2$. Inverting the consecutive even-departure map at the last value $X$ gives $Y=2^{b_1+1}(X-1)/3^{b_1}$; integrality is one residue modulo $3^{b_1}$. Allowing $X$ to vary by $3^{b_1}$ moves $Y$ by $2^{b_1+1}$, a ternary unit. Repeating, each successive inversion uniquely refines the residue modulo the next factor $3^{b_j}$. Independently prescribe $X\equiv2^{a+1}\pmod{2^{a+2}}$, and take a CRT representative in $[M,2M)$ for $M=2^{a+2}3^{b_1+\cdots+b_L}$. Every backward step produces a positive even value with exact two-adic valuation $b_j+1$, since the later value is even and its shifted difference $X-1$ is odd; each new value is at least $2^{b_j+1}$. The runs are all genuine and the left side in (2) is $M/2$. Thus a next improvement in time needs either estimates uniform when the history length grows with the height, or a separate restriction using how the histories overlap along one fixed start. This bound alone still allows, for example, linearly increasing odd-run lengths.
+
+### Growing windows with a repeated run template
+
+For the shortcut map $T(n)=n/2$ at positive even $n$ and $T(n)=(3n+1)/2$ at positive odd $n$, retain the shifted even-departure values $X_i=n_i+2$ and run length $a_i=v_2(X_i)-1$. Fix a maximum template length $L$ **in even departures**, not in individual shortcuts. Suppose the last $r\ge1$ copies of a template with $\ell\le L$ runs are identical, the entire repeated segment has no repeated state, and the template has $B$ odd departures. Let its affine map on the shifted even-departure value be
+$$
+F(X)=A X+b,\qquad A=\frac{3^B}{2^{B+\ell}},\quad
+b=\frac{D}{2^{B+\ell}},\quad d=3^B-2^{B+\ell}.
+$$
+Here $D$ is a positive integer and $d$ is odd and nonzero. For every $\eta>0$, uniformly over the template, the copy number $r$, and every such positive segment ending at $X_i$,
+$$
+2^{a_i+1}3^{rB}
+\le C(L,\eta)\,|d|\,[D]_{\{2,3\}^{c}}\,X_i^{1+\eta}.
+\tag{3}
+$$
+The notation $[D]_{\{2,3\}^{c}}=D\,|D|_2|D|_3$ means the part of $D$ with factors 2 and 3 removed. In particular the factor $|d|[D]_{\{2,3\}^{c}}$ is $O_L(3^{2B})$. For a one-run template of odd length $B$, $D=2^{B+1}$, so the loss is at most $2\cdot 3^B$; only one copy is lost in this case. The window may grow through the number of copies, even though its template length remains bounded.
+
+Indeed $dF(X)+D=A(dX+D)$, so $dX_i+D=A^r(dX_{i-r\ell}+D)$. This is nonzero: vanishing would make the first and last shifted values equal. Since $dX_{i-r\ell}+D$ is an integer, $|dX_i+D|_3\le3^{-rB}$. Apply the rational $p$-adic Subspace Theorem to $(dX_i,D)$, with coordinate forms at $\infty,2$, and the sum and second coordinate at 3. The product of the form values is bounded above by
+$$
+|d|\,[D]_{\{2,3\}^{c}}\, X_i\,2^{-(a_i+1)}3^{-rB},
+$$
+because $d$ is odd. Dividing by the positive gcd to obtain a primitive vector cannot increase the product: the scaling factor is $g^{-2}|g|_2^{-2}|g|_3^{-2}\le1$. Its real norm is polynomially bounded in $X_i$, uniformly for fixed $L$. In the last copy of the template, each earlier shifted value is at most $2^L X_i$, so $B\le L(\log_2 X_i+L)$. Each affine suffix coefficient is at most $2^\ell A$, because the complementary prefix has slope at least $2^{-\ell}$; hence $b\le \ell 2^\ell A$ and $D\le \ell 2^\ell 3^B$. Also $|d|\le2^\ell 3^B$. For fixed $L$, the nonzero values of $|A-1|/A$ have a positive uniform lower bound: for each $\ell\le L$ the possible $A$'s lie on the discrete geometric sequence $2^{-\ell}(3/2)^B$, never equal to one. Therefore $|dX_i/D|=X_i|A-1|/b\gg_L X_i$.
+
+If (3) failed for any uniform constant, an offending sequence would have $X_i\to\infty$: bounded $X_i$ bounds $B,d,D$, and the nonzero integer $dX_i+D$ then bounds $3^{rB}$ by the divisibility above. In this sequence the form product would be smaller than $X_i^{-\eta}$, hence smaller than the primitive norm to some fixed negative power. The theorem puts all sufficiently large offending vectors into finitely many proper lines. Their coordinate ratios cannot all go to infinity on a fixed line, and the second coordinate never vanishes. This contradiction proves (3); it uses dimension two regardless of the number of copies, but gives no effective constant.
+
+**Pointwise application.** On any unbounded positive orbit, put $S_i=\sum_{j<i}a_j$ and $\lambda=\log_2 3$. Along any subsequence of endpoints with bounded template length and $r\to\infty$, (3) and $\log_2 X_i=(\lambda-1)S_i-i+O_{n_0}(\log(i+1))$ give
+$$
+\limsup\frac{rB}{S_i}\le\frac{\lambda-1}{\lambda}.
+$$
+In fact $(a_i+1)+(r-2)B\lambda\le(1+\eta)\log_2 X_i+O_{L,\eta}(1)$; divide by $S_i$, drop the nonpositive $-i$ term, and let $\eta\downarrow0$. Here $S_i\to\infty$ on every unbounded orbit, since a tail consisting entirely of even inputs cannot exist. Thus a long train of a bounded-complexity template cannot by itself account for more than about $36.9\%$ of the entire preceding odd clock. This does not force long histories to contain such trains. In particular the three-clock model allows nonrepeating schedules of diverging lengths.
+
+**Quantitative target for arbitrary growing windows.** Write $C(L,\eta)$ instead for the constants in the general fixed-window estimate (2). If, for one fixed sufficiently small $\eta>0$, one could prove $\log_2 C(L,\eta)\le K e^{cL}$ for all $L$ and fixed $K,c>0$, then every unbounded positive orbit would satisfy $E(t)\gg_{n_0}(\log t)^2$. This is conditional, not a consequence of the qualitative Subspace Theorem. To see the transfer, put $z_i=\log S_i$ once $S_i\ge2$, and choose $L_i=\lfloor z_{i+1}/(2c)\rfloor$ for all sufficiently large $i$; the preceding superlogarithmic result gives $1\le L_i\le i$. The putative constant contributes at most $K\sqrt{S_{i+1}}$ to the logarithmic form of (2). The exact telescoping identity above and the negative linear term in $i$ then give
+$$
+(1-\eta(\lambda-1))S_{i+1}
+\le \lambda S_{i-L_i}+K\sqrt{S_{i+1}}+O_{n_0,\eta}(1).
+$$
+Thus $z_{i+1}-z_{i-L_i}\le C'$ for a fixed $C'$. Since $z_i$ is nondecreasing, $z_{i+1}^2-z_{i-L_i}^2\le 2C'z_{i+1}\le K'(L_i+1)$. Induction from finitely many initial terms gives $z_i^2=O_{n_0}(i)$. The shortcut time $i+S_i$ and the sandwich between two adjacent even departures then give the claimed conditional bound. No estimate on the growth of the constants in (2), or coverage by repeated templates, has been proved here.
