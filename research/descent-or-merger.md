@@ -3603,6 +3603,21 @@ For the signed bound, the positive bound already proved implies $D/P\to0$ expone
 
 At a fresh restart split $A=a-1$ and the signed first-hit estimate is $\log_2D\le a-1-\log_2(3/2)r+O(\log(2+a))$. Substituting proves the merger condition above. To see the exact limit of bounded grouping, take the symbolic compositions $d=m-1$, $u_i=m$ for each of the $m$ runs, so $\ell=m^2$. For every fixed $K$, $Q\le(K+2)m=o(\ell)$ while $\prod J_j\ge3^{\ell-Q}$. Thus even the exact group normalization can lose essentially all of the ternary gain, although $d/\ell\to0$. These words do admit legal positive representatives by the ternary congruence, but no small split label or signed arrival is asserted. To treat this pattern one must use arithmetic beyond a bounded choice of cut boundaries, for example the geometric structure of repeated run lengths.
 
+
+## Repeated inverse motifs recover the lost ternary divisibility
+
+**Collatz dot 2, 2026-12-07.** For the positive shortcut map and reverse branches $F,G$ above, let a nonempty reverse motif $W$ have $q\ge1$ odd inverses $G$ and $b\ge0$ even inverses $F$. Write its shifted affine action as $(U P-J)/B$ with $U=2^{q+b}$, $B=3^q$, $0\le J\le b\,2^{q+b}3^q$. The bound follows by tracing each subtraction of one at an $F$ through the rest of the motif, then multiplying by the common denominator $3^q$; each propagated term is at most $2^{q+b}3^q$. Suppose $W$ is contracting ($U<B$), and its $N$ repetitions are legal at $P\ge2$ with final integer $P_N\ge2$. Then
+$$
+ U^N\big((B-U)P+J\big)=B^N\big((B-U)P_N+J\big).
+$$
+Indeed the linear expression $(B-U)Z+J$ is multiplied by $U/B$ at each application. Since $\gcd(U,B)=1$, it follows that $B^N\mid (B-U)P+J$. The latter is positive, so $(B-U)P+J\ge B^N$. In any sequence where $Nq=\ell'\to\infty$ and $q+b=o(\ell')$, the bound on $J$ gives $\log_2(J+1)=o(\ell')$. Consequently $\log_2 P\ge(\log_2 3)\ell'-o(\ell')$, even with unbounded total even count $Nb$. The repeated motif may vary across the sequence. Without contraction the same proof works if $(B-U)P+J\ne0$ by absolute values; exclusion of zero is necessary. For example $W=FG$ fixes $P=2$ (the ordinary $1\to2\to1$ cycle in reverse), with $U=4$, $B=3$, $J=2$, and $(B-U)P+J=0$.
+
+For the [equally dispersed example](#separated-large-odd-runs-contribute-to-the-signed-split-bound), $W=G^m F$, $U=2^{m+1}$, $B=3^m$, $J=B$, $N=m-1$, and there is a final $G^m$. For $m\ge2$, $B>U$ and $B\mid P_N$. The same identity then gives the additional factor $B$:
+$$
+ P\ \ge\ \frac{B^m-B}{B-U}\ >\ B^{m-1}\qquad(m\ge2).
+$$
+For the strict inequality, subtract $(B-U)B^{m-1}$ from $B^m-B$ to get $UB^{m-1}-B>0$. This implies $P>2^{m^2}$ for $m\ge3$, since $3^{m-1}>2^m$ at $m=3$ and the ratio increases with $m$. A subunit fresh arrival at this cut would instead have $P<2^{a-1}\le2^\ell$ with $\ell=m^2$, a contradiction. Thus the algebraic example defeating bounded grouping does not itself yield a small-label visitor. The next dispersed case is to allow a few defects in a repeated inverse motif while retaining a comparable power of three; the repunit identity no longer directly applies once a defect is inserted.
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
