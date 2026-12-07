@@ -172,6 +172,8 @@ A sufficiently long preceding gain makes the last cut and earlier center unique:
 
 Even with intervening short gains, a large preceding grade forces a decodable split at one of logarithmically many trial scales. The split imposes binary divisibility and an exact ternary valuation; candidates passing these conditions must still be counted and checked. [Split and proof](research/descent-or-merger.md#a-record-center-with-a-large-preceding-grade-has-a-decodable-split)
 
+In the two-odd reflected entrance, the split gives an explicit exponential saving over a full ternary period. Its exact ternary valuation is already forced by the terminal congruence; the saving comes from the small, binary-divisible remainder. Finite exponent intervals can be much shorter than the period. [Periodic count and limitation](research/descent-or-merger.md#counting-the-decoded-split-over-a-full-ternary-period)
+
 ## Depth-12 certificate
 
 Among the 4,096 residue classes modulo 4,096, exactly 3,870 consist entirely of starts that descend within twelve shortcut steps, counting only members greater than 1. In the other 226 classes, every such member stays at or above its start throughout the twelve steps. Oliveira e Silva published this count in 1999. Our certificate lists the surviving classes and checks every class using its affine formula. [Published table and comparison](docs/SOURCES.md#the-depth-12-certificate-in-print) · [Derivation](research/first-descent.md) · [Surviving classes](results/descent-depth-12.json)
