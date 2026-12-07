@@ -240,4 +240,4 @@ On explicit [27 lifts](research/bounded-merger-obstruction.md#unbounded-odd-run-
 A [two-sided bridge search](research/bounded-merger-obstruction.md#a-two-sided-search-for-actual-bridge-visitors) treats arbitrary incoming clocks but still misses the known mixed visitor, identifying a restriction on the proposed word shape.
 
 
-The [one-even landing gate](research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing) gives a new exact source at clock 31 on a protected 927 family.
+The [one-even landing gate](research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing) gives a new exact source at clock 31 on a protected 927 family. A [two-string bridge](research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary) gives an exact witness in a case the full one-string language misses.

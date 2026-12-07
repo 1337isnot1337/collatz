@@ -98,6 +98,8 @@ A two-sided search for the unbounded bridge language splits by final odd-run len
 
 In the band $3n/2\le y<27n/16$ with no earlier odd-only witness, a one-even visitor exists exactly at $y\equiv20\pmod{27}$. A new actual 927 cylinder hits it at clock 31, one step before first descent. [One-even gate](../research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing)
 
+On an actual 927 lift, one shrinking string interspersed with an arbitrary bridge cannot give a smaller visitor, but two suffice, first at clock seven. [Exact two-string separation](../research/bounded-merger-obstruction.md#two-separated-shrinking-strings-can-be-necessary)
+
 A fixed number of reverse odd runs admits an exact finite search with unrestricted even and odd counts. The opposite-phase reference has no pre-descent visitor with at most five such runs. [Height caps and exact replay](../research/bounded-merger-obstruction.md#a-finite-search-with-a-fixed-number-of-odd-runs)
 
 On the explicit 27 lifts with a real visitor at clock one and first descent at 59, the minimum number of incoming odd runs before descent tends to infinity. A fixed-root $S$-unit argument gives this for each fixed cap, with ineffective onset. The same phenomenon holds on a second explicit family with first descent at the optimal odd-start clock two. On that last family the least start admitting one run is doubly exponential in the protected ternary depth. The concrete 927 mixed witness requires exactly seven odd runs. [Full-window run obstruction](../research/bounded-merger-obstruction.md#unbounded-odd-run-cost-with-a-genuine-first-step-visitor)

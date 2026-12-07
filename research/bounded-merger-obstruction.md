@@ -1137,3 +1137,30 @@ python3 scripts/merger_927_one_even_clock31.py | cmp - results/merger-927-one-ev
 ```
 
 The affine word itself is not new: the [pinned Sodelin cylinder analysis](https://github.com/Sodelin/Collatz-Conjecture-Work/blob/026aa4ad4be6453a005ab950b160a9f2204c5271/proof-search/lemmas/Complementary_Ancestor_Cylinders.md) gives the forward `OOEO` return $(27m+23)/16$ under its source guards. The new point here is the **exhaustive one-even landing gate** in a specific height band and its exact application to the unresolved 927 corridor. The prior near-return results in this repository concern distinct post-rise fall residues and other height ranges; they do not make this particular gate unavoidable.
+
+### Two separated shrinking strings can be necessary
+
+The one-bridge language can be enlarged without reintroducing an arbitrary incoming clock cap. Write $\mathcal B=E^+O$ in reverse order. Allow an initial odd string, then at most $k$ phases consisting of zero or more bridge blocks $\mathcal B$ and a nonempty odd string. A visitor can always be truncated at its first crossing below the source threshold, so a final bridge after the last shrinking string need not be included. The one-string language is the bridge language already analyzed, and every finite inverse word that reaches below its start threshold belongs to some finite level of this hierarchy after unnecessary trailing steps are removed. In particular a long odd run after an even string can be split into the first odd step of a bridge block and the remaining shrinking string.
+
+For completeness at a fixed target and threshold $n$, set $B_0=n$, $B_{k+1}=F(B_k)$ using the exact positive odd-run height bound. With $k$ remaining shrinking strings, all bridge states must stay at shifted height at most $B_k$: an $E^+O$ block increases height at all values above the threshold, and a shrinking string that leaves shifted height at most $B_{k-1}$ starts at height at most $F(B_{k-1})$. After trying each legal odd string, keep a resulting state for the next phase only when its shifted height is at most $B_{k-1}$. The bridge steps at the same level are strictly increasing and bounded, and an actual phase transition decreases $k$. This gives a finite recursive search with no bound chosen for the number of bridges, the number of doublings in a block, or the incoming clock. The important distinction from a fixed odd-run budget is that arbitrarily many isolated odd inverses can occur inside bridges at any level.
+
+**A small exact separation on actual 927 digits.** Take $n_0=983967=927+4096\cdot240$, with $n_0\equiv6\bmod9$ and depth-18 child 48. Its post-clock-12 odd tail has length six followed by exactly one halving, and the first descent is at clock 31. The complete one-string split search gives **no** smaller pre-descent visitor. The two-string search through original clock seven finds its first hit there, with
+$$T^7(983967)=5604005=T^{16}(691071).$$
+The reverse word is `EEOOOOOEEOOOOOOO`. In the two phases each leading `EEO` is a bridge, then respectively four and six more odd inverses form the shrinking strings. The complete search rules out a two-string visit at all clocks zero through six and examines 32,078 states. Thus the minimum number of separated shrinking strings is **two** on this reference, and seven is the earliest target clock at that budget. There could still be an earlier visitor using a larger number of shrinking strings.
+
+The preliminary discovery found the reverse word `EEOOOOOOEOOOO` from $777455$ to the same site. This word is the already recorded $m=(64n-33)/81$ clock-seven selector, not a new coverage result; the new proof locates exactly where that selector lies in the growing-bridge hierarchy. The alternate source $691071=(512n_0-345)/729$ also witnesses the same target at a longer clock. We are not claiming it is the least source; one can continue certain inverse odd strings to get other values.
+
+For instance the latter witness transports without any timing ambiguity to
+$$
+ N=983967+2^{36}3^6t,\qquad M=691071+2^{45}t,\qquad t\ge0.
+$$
+The original has six odds by clock seven, the visitor twelve by clock 16, so the endpoint strides both equal $2^{29}3^{12}$. The visitor's relative slope is $512/729<1$. All prefixes before original clock 31 expand at the reference, and its coefficient at that clock is $3^{19}/2^{31}<1$, giving the same first descent for the lift. The **absence of a one-string witness** and the sharp earliest-clock comparison here have only been verified on the actual reference and are not asserted for those lifts.
+
+The discovery scan used $n=927+4096t$ with $0\le t<12000$, restricted to retained depth-18 children and the residual modulo-nine classes, and required an odd tail of length at least six with one crest halving. It skipped unresolved descents beyond clock 600, searched for an eight-even witness with at most two long strings, and used the full one-string scan on the positive candidates. That finite exploratory search stops at the first verified separation. The independent two-string replay checks clocks through seven using the integer height bounds $B_1=2181295259$ and $B_2=627398514619377$, without the exploratory even cutoff.
+
+```sh
+python3 scripts/merger_927_two_tail_discovery.py | cmp - results/merger-927-two-tail-discovery.json
+python3 scripts/merger_927_two_tail_exact.py | cmp - results/merger-927-two-tail-exact.json
+```
+
+This demonstrates a strict gain from allowing a second contraction phase. The remaining pointwise implication is to find a finite successful number of phases on every actual residual orbit, or to prove descent wherever this construction fails. The hierarchy itself is not that existence argument.
