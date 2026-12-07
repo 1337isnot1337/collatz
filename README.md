@@ -10,6 +10,10 @@ Our secondary goal is to develop a faster algorithm for **exhaustive Collatz ver
 
 On one GTX 1080 Ti, the CUDA verifier checked every positive start below $2^{50}$ in **39.22 seconds**, compared with 236.44 seconds for Vigleik Angeltveit’s verifier. At $2^{72}$, the experimental build processed 24 residue classes in **7.19 seconds** against 42.80 seconds for eight persistent upstream workers. Those classes contain 1,649,267,441,664 starts. A full-prefix timing at that bound remains open. [Sieve and descent argument](research/exhaustive-verifier.md) · [Current measurements](results/cuda-gtx1080ti-tuned.json) · [Higher-bound cases and controls](verification/cuda/scaling/README.md)
 
+## Giant-start peppering
+
+A seven-hour search followed 8,040 distinct starts to 1. The largest had **2,000,000,001 decimal digits** and took **48,024,773,722 ordinary steps**. An exact merger also certified a contiguous interval of 1,048,576 starts at 4,002,384 digits. The report gives the input recipes, recovery experiment, and replay commands. [Peppering results](research/peppering.md)
+
 ## Where a fixed-depth argument breaks
 
 Count the forced halving after an odd step as part of the same step. For any $k \ge 2$, the start $2^k-1$ takes $k$ consecutive odd steps. Each increases its value, so any proposed common limit on the time to first descent fails on an explicit family. The next question is whether one can control the halvings that follow these rising stretches over a variable number of steps. [Prefix identity and examples](research/first-descent.md)

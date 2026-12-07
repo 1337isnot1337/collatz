@@ -10,6 +10,10 @@ On an escaping orbit with supercritical odd frequency and positive frequency of 
 
 The secondary goal is to reduce the cost of verifying every positive start below a finite bound. The CUDA verifier batches affine residue classes, screens for smaller predecessors, and follows the surviving starts to strict descent. [Correctness argument](../research/exhaustive-verifier.md) · [Implementation and timings](../verification/cuda/README.md) · [Matched residue-class benchmarks at 54, 60 and 72 bits](../verification/cuda/scaling/README.md) The six-step mask checks all binary and ternary residue combinations needed by its new predecessor rule. [Tuned full-prefix and sampled timings](../results/cuda-gtx1080ti-tuned.json)
 
+## Giant-start peppering
+
+A constructed billion-bit start made 5,466 fourfold-drop recoveries during a finite prefix, then fell below its start eight ordinary steps after the prescribed pattern ended. All 8,040 distinct homelab replays reached 1. A separate same-clock merger certified an entire million-start interval. The finite experiments leave open whether any positive orbit can sustain a climbing pattern indefinitely. [Results and replay](../research/peppering.md)
+
 ## What happens after an all-odd prefix?
 
 An odd start has a unique expression $n=2^a u-1$ with $a\ge1$ and $u$ odd. After exactly $a$ odd shortcut steps its value is $3^a u-1$, which is even. Write $b=v_2(3^a u-1)$, the largest exponent of 2 dividing that value. After the next $b$ halvings, the next odd start is
