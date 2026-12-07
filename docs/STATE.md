@@ -42,6 +42,8 @@ Leen’s odd-shell hitting-time law already implies the open dyadic-shell hypoth
 
 ## Finite returns and rational cycles
 
+For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
+
 At each fixed time $p\ge1$, the starts returning to their starting class modulo $2^k$ have natural density $2^{-k}$. Each length-$p$ input-parity word contributes exactly one class modulo $2^{p+k}$. For the cycle through $1/5$, infinitely many positive starts follow any specified number of laps modulo 8, yet no positive integer follows every lap. [Counting proof and finite replay](../research/modular-returns.md)
 
 Polson and Sokolov give a rational cycle with minimum above $2^{71.41}$. Exact rational bounds on two logarithms verify the reported inequality. A cycle-exclusion argument that uses this minimum and the published integer verification range still needs an integer-specific condition. [Checked rational-cycle minimum](../research/rational-cycle-minimum.md)
