@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
-| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $D_{60}<2^{2^{2^{60}}}$, both original clocks and $t^{-25/11}$; exact replay, independent composition audit pending (§19) | Local head comparison below $2^{80}$, B5-R2 bootstrap, and shorter bilinear bridge |
+| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $E\,2^{46+2E}<2^{2^{2^{58}}}$, hybrid $t^2(1+(\log t)/E)$ at both original clocks; exact replay, independent composition audit pending (§21) | Local head comparison below $2^{80}$, B5-R2 bootstrap, and shorter bilinear bridge |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$99.3212$** (`-226.47` bits, audited, §12); **$107.3351$** (§11) | 3-stage triangle exclusion + nested-union packing (§12); $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
@@ -716,3 +716,37 @@ assert 66181*3 > 11
 PY
 ~~~
 The integer checks do not materialize the astronomical seed bound. The next census question is whether an adapted source-weight tail estimate can improve the remaining logarithm without contradicting the pure-census barrier in §6.
+
+## 21. Lower-scale head transfer and the hybrid tower-58 count
+
+**Local estimate.** In the §19 notation let \(n\ge2^{74}\) be an integer, \(M=\lfloor n\log_2 3\rfloor\), \(h=\lceil\sqrt{128n\log n}\rceil\), and \(q=\lceil2048\log n\rceil\). The same §19 proof works at each replayed finite mixing level, not just above \(2^{78}\). In fact \(\log n/n\) decreases here; hence
+\[
+ h/n \le \sqrt{128\cdot74}/2^{37}+2^{-74}<2^{-30},\qquad
+ q/n\le (2048\cdot74+1)/2^{74}<2^{-56}.
+\]
+With \(3n/2-1\le M<8n/5\), these imply \(0<k_-\le k_+<n\), \(M-q\ge2\), and \(100h+51q+251\le M\). The last inequality guarantees Lau's uniform residual-subset square-root moment after exposing any \(q\)-pattern on a retained binomial rank. The two discarded rank tails are still bounded by \(2\exp(-2h^2/M)\le4n^{-16}\). Independently, the replay checks \(\exp[q(q+2h+4)/(M-q)]\le10000/9999\) using outward bounds, \(20000n^{-50.2}<10^{-100}\), positivity of the primitive conductor \(m+2-k_+\), and \(6\le X=n^{.85}\le2n^2\) at every finite level. The comparison of the exposed head and its residual, layer-cake, and the unconditional discard are then exactly §19's, with no larger mixing loss at a fixed local argument. This uses the same exposure and packing argument of [Lau v2, §4](https://hexagonmath.org/pdf/2610.00249v2#page=11), not a new offset or terminal Fourier bound.
+
+**Propagation and seed.** Set \(D_0=15\cdot2^{74}\), \(\delta_{j_0}=2^{74}\), use 200 middle steps at growth \(28/25\), and keep the §19 \(Q_j\), window, degree filters, and B5-R2 Fourier bound. The phase-3 cutoff remains \(\delta_{J_1}\ge2^{105}\); the exact replay gives \(Z_j(s)\ge0.085059\) for all \(j\ge J_c\), terminal loss \(<2^{-29}\), \(B_{J_c}<2^{760}\), and the unchanged §8 clock inequalities. Thus \(Z^{\rm term}_{j,X}(s)-2^{-32}>2^{-4}\). At \(d=k=D_0+\delta_{j_0}=2^{78}\) use \(L=5\cdot2^{54}\). The old check \(C_{\rm cert}>6397/10^7\) fails at this pair, but all four conductor ranges replay with \(C_{\rm cert}>6396/10^7\), and
+\[
+ 6396L^3(k-1)>10^7(d+2)(d+k+1)(d+k+2).
+\]
+Consequently §17's Fourier argument and periodic effective-score selector still supply the nonperiodic odd seed \(s<2^Et\), \(E=66181+(k-1)(2\cdot3^L+2)\), with \(\log(s/t)>(k+66176)\log2\), and both bridge clocks. Those conclusions do not follow merely from reducing the middle-phase period or the length \(L\).
+
+**Same hypotheses, better count.** Let \(C\) halve positive evens and send positive odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every integer \(N,t\ge1\), \(3\nmid t\), count distinct odd \(0<n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) \(C\)-steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) \(S\)-steps, simultaneously. If \(E_{\rm old}\) denotes §20's \(E\), the previous lower bound \(\lfloor N/[2^{46+2E_{\rm old}}t^2(E_{\rm old}+\log t)]\rfloor\) is replaced by
+\[
+ \left\lfloor\frac{N}{2^{46+2E}t^2(E+\log t)}\right\rfloor,\qquad
+ E\,2^{46+2E}<2^{2^{2^{58}}}.
+\]
+To transport the §20 hybrid census, the new replay retains the exact fixed-length rule \(k_j=\delta_j\), source growth \(u\ge4^{\delta_j}\), overshoot cap, terminal masks, and §8 clock constraints. For eligible \(X\) and a selected initial source \(u\), the same terminal line gives \(X>\tfrac14(4/3)^{\delta_j}u\,2^{-r_{\delta_j}}\). Using \(r_{\delta_j}\le3\delta_j/10\) and \(3^{20}<2^{35}\) gives \(3^{k_j}/X<2^{2-\delta_j/2}<2^{-60000}\) at \(\delta_j\ge 2^{105}\). The seed satisfies \(s\ge2^{66176}\), and \(Z^{\rm term}_{j,X}(s)>2^{-4}>29/1000\). This is the §20 boundary and mass check rather than an application of the shorter \(k_j\) regime of Lau. The same quadratic estimate yields \(>2^{-41}X/(s^2\log s)\) sources; its source set is unchanged, so both clocks hold. For \(N\ge E\,2^{46+2E}t\), put \(X=N/32\), reachable since \(5+B_{J_c}+E<46+2E\) by \(E>2^{760}\). Use \(s<2^Et\) and \(\log s<E+\log t\) to obtain the claimed bound with \(n<N\). Below that \(N\) cutoff the quotient is \(<t^{-1}/(1+(\log t)/E)\le1\), including \(N=t=1\).
+
+For an explicit tower comparison put \(H=80+\lceil317L/200\rceil\). Since \(E<3k3^L<2^H\), \(H\le2L+81<E/4\) (use \(E>2^L\) and \(2^L>8L+340\) for integers \(L\ge16\)). Consequently
+\[
+ \log_2(E\,2^{46+2E})<186+\lceil25E/11\rceil<8k3^L<2^{2^{58}},
+\]
+where the last inequality is the replayed \(200\,\mathrm{bitlength}(8k)+317L<200\cdot2^{58}\) and \(3^{200}<2^{317}\). Strict comparison with the exact §20 hybrid factor follows directly from \(E<E_{\rm old}\) (both \(k\) and \(L\) are smaller) and \(\log t\ge0\). No faster-clock claim is changed and the §6 regime is retained separately.
+
+Replay the finite propagation checks, analytic tail-envelope parameters and four conductor ranges from the repository root:
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge58.py | cmp - results/lau-density-bootstrap-bridge58.json
+~~~
+Prepared by Collatz dot 2; credits Kenny Lau, Lech Mazur, and the §6, §10, §12, §13, §17, and §20 contributors. Independent mathematical review of this composition is pending. The next lower-scale question is whether reducing the membership exposure length \(q\) (and reproving its residual-tail bound, rather than reusing \(n^{-51.2}\)) allows a materially lower initial mixing scale.
