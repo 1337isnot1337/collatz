@@ -443,6 +443,26 @@ python3 scripts/weight_eleven_sparse_tail.py --only-high 5 --gmp /tmp/weight-ele
 After using the earlier layers, only the 12 six-high-one and two seven-high-one residue classes remain at weight eleven. A least nonconvergent positive integer cannot descend because every smaller positive integer reaches 1. Closing those 14 classes would restrict a least counterexample to binary weight at least twelve, not settle the required implication for all positive starts.
 
 
+
+## The six-high-one weight-eleven residuals
+
+The preceding proof and exact block replay also cover every $n\ge2^{71}$ of weight eleven in the 12 depth-22 residual classes with five low ones. The sharp bound on this set is 726 shortcut steps. The residue lists, strictly increasing next-bit positions, cap of 2,000, and below-floor convention are unchanged.
+
+| Parent mod 4096 | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Sharp clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 27 | 7 | 2,808,855 | 51,495,320 | 2,850,706 | 726 |
+| 71 | 5 | 1,347,014 | 22,883,991 | 1,626,104 | 655 |
+
+The least maximizing witnesses in the two rows have ones at $0,1,3,4,18,24,106,150,185,276,494$ and $0,1,2,6,20,27,44,85,141,148,162$. Both clocks were checked by literal shortcut iteration. Use the same compiled executable as above and replay:
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-six-high.json
+
+```
+
+Only the two residual classes with exactly four low ones remain at weight eleven, namely $27$ and $71\bmod2^{22}$ with seven high ones.
+
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.
