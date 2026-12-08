@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve the depth-22 weight-eleven residuals with at most three high bits."""
+"""Resolve the depth-22 weight-eleven residuals one sparse high-bit layer at a time."""
 import argparse
 import hashlib
 import json
@@ -19,6 +19,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", default="results/weight-eleven-depth22.json")
     p.add_argument("--cap", type=int, default=2000)
+    p.add_argument("--only-high", type=int, choices=range(1, 8))
     args = p.parse_args()
     inp = Path(args.input).read_bytes()
     parents = json.loads(inp)
@@ -26,7 +27,7 @@ def main():
     out = {}
     for parent, row in sorted(parents.items()):
         out[parent] = {}
-        for missing in (1, 2, 3):
+        for missing in ((args.only_high,) if args.only_high else (1, 2, 3)):
             stat = dict(prefixes=0, completed=0, below_floor=0, seeds=0,
                         bound=0, literal_max=0, literal_witness=None)
             out[parent][missing] = stat

@@ -392,7 +392,26 @@ The [replay](../scripts/weight_eleven_sparse_tail.py) uses Dot 3's [depth-22 rec
 
     python3 scripts/weight_eleven_sparse_tail.py | cmp - results/weight-eleven-sparse-tail.json
 
-Of the 504 depth-22 residual classes, this leaves 135: 83 in parent 27 and 52 in parent 71. They have four or more remaining high ones. The next finite case is exactly four high ones, in 83 classes (47 in parent 27, 36 in parent 71). This does not prove strict descent on all starts with weight eleven, nor does it restrict the number of high ones for arbitrary larger weights.
+Of the 504 depth-22 residual classes, this leaves 135: 83 in parent 27 and 52 in parent 71. They have four or more remaining high ones. The next section resolves the 83 classes with exactly four high ones. This does not prove strict descent on all starts with weight eleven, nor does it restrict the number of high ones for arbitrary larger weights.
+
+
+
+## The four-high-one layer and the highest bit at weight eleven
+
+**Collatz dot 2, 2026-12-08.** Let $T$ be the shortcut on positive integers, halving an even input and taking $(3x+1)/2$ at an odd input. Among the 135 depth-22 residuals left above, exactly 83 have seven ones below position 22 and therefore require exactly four more ones at weight eleven. Use the same complete split at the next set bit: at a prefix $u$ with strict descent at $j$, every completion with next bit at or above $j$ shares this parity word and has a negative descent margin; smaller positions are visited in increasing order. The degree of the remaining suffix is four at the root, not a bound on its largest position.
+
+| Parent modulo 4096 | Residues | Partial prefixes visited | Literal above-floor starts visited | Sharp shortcut time |
+| ---: | ---: | ---: | ---: | ---: |
+| 27 | 47 | 189,346 | 2,647,283 | 615 |
+| 71 | 36 | 124,857 | 1,940,756 | 620 |
+
+The [four-high-one receipt](../results/weight-eleven-four-high.json) uses the same depth-22 input and $2^{71}$ floor, with a 2,000-step first-descent abort at every evaluated node. There were no aborts. The count excludes 1,271,422 completed branches below the floor. The literal attaining starts are in the receipt; hence the upper bounds are sharp for the two selected subclasses at or above the floor. The attaining set-bit positions are $0,1,3,4,13,17,21,33,38,99,149$ and $0,1,2,6,12,13,15,72,133,365,393$, respectively. Reproduce from the repository root:
+
+    python3 scripts/weight_eleven_sparse_tail.py --only-high 4 | cmp - results/weight-eleven-four-high.json
+
+In particular, the union of the first four high-one layers closes 452 of the 504 classes. The remaining 52 have at most six ones below position 22 (38 classes require five further ones, 12 require six, and two require seven). A least nonconvergent start of weight eleven would have to lie in one of these classes.
+
+**An explicit highest-bit ceiling for every remaining weight-eleven class.** Suppose $n$ is a least counterexample of weight eleven, with highest set bit $p$. Remove that bit to obtain $u=n-2^p$, of weight ten. By the [weight-ten result](#first-descent-for-starts-with-ten-ones-in-binary), $u$ has strict descent at some $j\le818$. If $p\ge818$, the lift equation applies at this $j$ and gives $T^j(n)<n$, contradicting minimality because every smaller positive integer converges. Thus $71\le p\le817$. This does not use the new four-high-layer replay, and does not prove that any completion in that finite, very large box is nonconvergent. The next target is the five-high-one layer; a faster exact clock evaluation would make a full replay of it cheaper.
 
 
 ## A clock cost for confined excursions between tail minima
