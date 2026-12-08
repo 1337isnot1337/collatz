@@ -2,7 +2,7 @@
 
 This note develops written, exactly verified quantitative refinements of the explicit positive lower-density theorem for Collatz convergence in logarithmic time proved by Kenny Lau (*Explicit positive lower density for the Collatz Conjecture*, [`hexagon:2610.00249v2`](https://hexagonmath.org/2610.00249v2), formalized in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity)), building on Lech Mazur's fixed-target and log-time positive-density theorems ([Mazur, 2026](https://proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf)) and cross-pollinated with sub-lemmas from Idris Ali Shaik ([`hexagon:2610.00523v1`](https://hexagonmath.org/pdf/2610.00523v1)).
 
-**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent peer cross-audit and multi-track composition are ongoing. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) remains open.
+**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent peer audits have passed §§1–3, §4 ($A_o \le 9/4$ Fourier certificates), §6 (with the $c^*(t)$ uniform-in-$t$ correction below), and §9; independent cross-audits of §§7–8 and full cross-track composition are ongoing. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) remains open.
 
 ## Map conventions, baseline, and scorecard
 
@@ -12,16 +12,17 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Checkpoint 1 (verified below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
-| Tower constant $D_A$ (unchanged $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{136}}}$** ($-27$ bits in top exp.) | 1-warmup schedule `D3-M1` + shifted histogram (§8); fixed-depth at $g=1.01$ gives **$2^{2^{2^{139}}}$** (§1) |
-| Multi-step 3-adic seed drop-in (fixed $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{156}}}$** ($134.1\times$ in $\log_2^{\circ 2} D_A$) | Independent-block Fourier + zero-$d!$-loss binomial Weyl + Hölder + Rankin (§7) |
-| One-step seed coeff. in $\log_2 D_A \sim C_{\mathrm{eff}} 3^{d_0}$ | — | $16$ | **$2^{-168}$** ($3^{-109}$, $-172.6$ bits) | Fejér–Fourier seed lemma (§2) |
-| Target exponent $\kappa$ in $c(t) = (t^\kappa D_A)^{-1}$ | $1$ (pure census wall: $2$) | $25/11 \approx 2.2727$ | **$t^2 (1 + \log t)$** (beats $t^{2+\varepsilon}$ $\forall\varepsilon>0$) | Hybrid $L^2$/$L^1$ telescoping using $\iota = b$ only + sharp $t^2$ wall (§6) |
-| Prop. 7.1 count at $t = 2^{66176}$ | — | $2^{-207} t^{-25/11} X$ | **$2^{-41} X / (t^2 \log t)$** ($>2^{18198}\times$) | Harmonic $L^2$ census + fixed-binary-clock clipping (§6) |
-| Ordinary step rate $c_{\mathrm{ord}}$ | $3/\log(4/3) \approx 10.4281785$ | $10.46$ | **$10.4281785$** ($\frac{3}{\log(4/3)} + 2^{-161}$) | $\sqrt{\delta \log \delta}$ terminal mask + exact step sum (§3) |
-| Accelerated step rate $c_{\mathrm{acc}}$ | $1/\log(4/3) \approx 3.4760595$ | $3.4881$ | **$3.4760595$** ($\frac{1}{\log(4/3)} + 2^{-162}$) | Same (§3); $+2^{-238}$ under fixed-depth |
-| Sublinear excess (all $N \ge 1$) | — | linear gap | $+663\sqrt{\log(n/t)\log\log(n/t)}$ (ord.), $+257\sqrt{\dots}$ (acc.) | Single-set uniform bound, no diagonalization (§3) |
-| Reachability threshold $X / t_1$ (Prop. 6.9) | — | $2^{2^{352}}$ ($J_c = 23000$) | **$2^{2^{134}}$** (`D3-M1`, $J_c=1$) / **$2^{2^{161}}$** (Lau sched, $J_c=9853$) | Shifted histogram + $M_b$ + telescoping absorption (§8) |
-| Census Fourier prefactor $\log_2 B_F(o)$ ($A_o=2.1193$) | — | $325.794$ | **$115.180$** ($-210.6$ bits); $\kappa_\infty \to 2.0101$ ($A_o=50$) | Generalized stopped stages for $\iota = o$ (§4) |
+| Tower constant $D_A$ (unchanged $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{139}}}$** (audited, §1) / **$2^{2^{2^{136}}}$** (audit pending, §8) | Fixed-depth blocks at $g=1.01$ (§1); 1-warmup schedule `D3-M1` + shifted histogram (§8) |
+| Multi-step 3-adic seed drop-in (fixed $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{156}}}$** ($134.1\times$ in $\log_2^{\circ 2} D_A$, audit pending) | Independent-block Fourier + zero-$d!$-loss binomial Weyl + Hölder + Rankin (§7) |
+| One-step seed coeff. in $\log_2 D_A \sim C_{\mathrm{eff}} 3^{d_0}$ | — | $16$ | **$2^{-168}$** ($3^{-109}$, $-172.6$ bits, audited) | Fejér–Fourier seed lemma (§2; $R \le k_{j_0}$ cannot drop a tower level alone) |
+| Target dependence $c(t)$ (all $t \ge 1$) | $t^{-1}$ (census wall: $t^{-2}$) | $(t^{25/11} D_A)^{-1}$ | **$(t^2(1 + 2^{-5\cdot 3^{d_0}}\log t) D_A)^{-1}$** (audited) | Hybrid $L^2$/$L^1$ telescoping using $\iota = b$ in §6.5 + $t^2$ method obstruction (§6) |
+| Prop. 7.1 count at $t = 2^{66176}$ | — | $2^{-207} t^{-25/11} X$ | **$2^{-41} X / (t^2 \log t)$** ($>2^{18198}\times$, audited) | Harmonic $L^2$ census + fixed-binary-clock clipping (§6) |
+| Ordinary step rate $c_{\mathrm{ord}}$ | $3/\log(4/3) \approx 10.4281785$ | $10.46$ | **$10.4281785$** ($\frac{3}{\log(4/3)} + 2^{-161}$, audited) | $\sqrt{\delta \log \delta}$ terminal mask + exact step sum (§3) |
+| Accelerated step rate $c_{\mathrm{acc}}$ | $1/\log(4/3) \approx 3.4760595$ | $3.4881$ | **$3.4760595$** ($\frac{1}{\log(4/3)} + 2^{-162}$, audited) | Same (§3); $+2^{-238}$ under fixed-depth |
+| Sublinear excess (all $N \ge 1$) | — | linear gap | $+663\sqrt{\log(n/t)\log\log(n/t)}$ (ord.), $+257\sqrt{\dots}$ (acc., audited) | Single-set uniform bound, no diagonalization (§3) |
+| Reachability threshold $X / t_1$ (Prop. 6.9) | — | $2^{2^{352}}$ ($J_c = 23000$) | **$2^{2^{134}}$** (`D3-M1`, $J_c=1$) / **$2^{2^{161}}$** (Lau sched, $J_c=9853$) | Shifted histogram + $M_b$ + telescoping absorption (§8, audit pending) |
+| Census Fourier prefactor $\log_2 B_F(o)$ ($A_o=2.1193$) | — | $325.794$ | **$115.180$** ($-210.6$ bits, audited); **$127.874$** at $A_o=9/4$ | Generalized stopped stages for $\iota = o$ (§4; $A_o > 9/4$ $\kappa_\infty$ conditional) |
+| Section 4 offset tail & direct transfer | $1.9111/x$ | $7/(x+2)$, $2^{2^{2^{163}}}$ | **$1.94/(x+3/2)$**, $17.67\times$ stack $\implies$ **$2^{2^{2^{159}}}$** (audited) | Near-Goldie tail + sharpened Lemma 4.7 ($8.9\times$) + finite-ratio transfer ($1.99\times$) (§9) |
 
 ---
 
@@ -42,7 +43,7 @@ The terminal extension $\mathrm{FC}^{\mathrm{term}}_X(w, b_j, R_j^{\mathrm{term}
 3. **Exact schedules and side conditions.**
    - *Simple schedule* ($z_0 = 20$, $z_i = \frac{3}{2}\log b_i$ for $i \ge 1$): $j_0 = 8231$, $\sum_{j \ge j_0} E_j \le 0.852071 < 6/7$, $d_0 = \sum_{i<j_0} b_i + \lfloor b_{j_0}/4 \rfloor \approx 6.17 \times 10^{41}$, $4 + d_0 \log_2 3 < 0.7016 \cdot 2^{140}$, giving $D_A \le 2^{2^{2^{140}}}$.
    - *Tuned schedule* ($z_i = 64$ for $i \le 8150$, $z_i = 64 + \frac{3}{2}(i - 8150)\log g$ for $i > 8150$): $j_0 = 8192 = 2^{13}$, $\sum_{j \ge j_0} E_j \le 0.852666 < 6/7$, $d_0 \approx 4.1855 \times 10^{41}$ ($\log_2 d_0 \approx 138.2644$), $4 + d_0 \log_2 3 < 0.9519 \cdot 2^{139}$, giving **$D_A \le 2^{2^{2^{139}}}$**.
-   - *Downstream audit:* $1 - p_0 \le 3.21\times 10^{-28} < 5\times 10^{-8}$ and $\sum_{i \ge 1} (1 - p_i) \le 2.64 \times 10^{-24} < 1/200$ preserve Lemmas 6.5–6.6 and Proposition 6.7 verbatim; $4e_{b_i} + m_i + 1 < (2 - \log_2 3)b_i$ preserves Lemma 5.3 ($s_{w_{<i}} \ge 16^{b_i}$); $Q = b_j + k_{j+1} < 2b_j$ preserves Lemma 16.3; source spread $s_{w'}/s_w \le 2^{2M_j+1}$ satisfies consecutive overlap (Lemma 6.8) and gives at most $2M_j + 2$ terminal shifts (Lemma 6.10), so with Lau's unmodified $M_o$, $T_{33950} \le 9.46 \times 10^{-10} < 2^{-29}$ and $B_{\mathrm{reach}} < 2^{520} \ll 3^{d_0}$.
+   - *Downstream audit (independently audited PASS):* $1 - p_0 \le 3.21\times 10^{-28} < 5\times 10^{-8}$ and $\sum_{i \ge 1} (1 - p_i) \le 2.64 \times 10^{-24} < 1/200$ preserve Lemmas 6.5–6.6 and Proposition 6.7 verbatim; $4e_{b_i} + m_i + 1 < (2 - \log_2 3)b_i$ preserves Lemma 5.3 ($s_{w_{<i}} \ge 16^{b_i}$); $Q = b_j + k_{j+1} < 2b_j$ preserves Lemma 16.3; source spread $s_{w'}/s_w \le 2^{2M_j+1}$ satisfies consecutive overlap (Lemma 6.8) and gives at most $2M_j + 2$ terminal shifts (Lemma 6.10), so with Lau's unmodified $M_o$, $T_{33950} \le 9.46 \times 10^{-10} < 2^{-29}$ and reachability for this fixed-depth variant is $B_{\mathrm{reach}} < 2^{507} \ll 3^{d_0}$.
 
 Because this reduction leaves Lau's Fourier bounds $B_F(b), B_F(o)$ and growth rate $g = 101/100$ untouched, it composes orthogonally with subsequent Fourier, mixing, and schedule improvements.
 
@@ -68,7 +69,7 @@ For any target $t$ with $3 \nmid t$, let $c_t(i) = (4^i t' - 1)/3$ ($t' = 2^{a_\
 2. **Fejér–Fourier seed reduction.** For every word $w \in \overline{L}_{j_0}$, $|w| + 1 \ge k_{j_0}$ (for all $j_0 \ge 1$). Because $\operatorname{ord}_3(4^{3^r} - 1) = r + 1$, along the sub-progression $i = i_w + 3^{|w|} m$ of indices where $w$ is valid at $c_t(i)$, the source $\mathrm{src}(w, c_t(i_w + 3^{|w|} m)) \equiv z_w + d_w m \pmod{3^{k_{j_0}}}$ is an exact arithmetic progression with $3 \nmid d_w$. Averaging $Z_{j_0}(c_t(i))$ against the nonnegative Fejér weight $W$ on $0 \le n \le 2N - 2$ ($i = i_0 + 3^q n$, $N = c \cdot 3^{d_0 - R - q}$, $c \in \{1, 2\}$) decomposes exactly over each sub-progression $n \equiv n_w \pmod{3^{|w|-q}}$, annihilates all frequencies of conductor $\le 3^{d_0 - R - |w|}$, and by exact Parseval (with zero logarithmic loss) gives
    $$\mathbb{E}_W[Z_{j_0}] \ge \mu_Y \left(1 - E(R, c) \left(\frac{D_F(\iota)}{k_{j_0} - R + 1}\right)^{A_\iota}\right), \qquad E(R, 1) = 3^R - 1,\quad E(R, 2) = \frac{3^R - 2}{2}.$$
    At Lau's baseline ($j_0 = 9853$, $A_b = 17/10$), exact 10th-power integer verification certifies $(R = 108, c = 2)$ for threshold $13/15$ and $(R = 109, c = 2)$ for Proposition 7.1's threshold $6/7 + 2^{-28}$, giving $a \le 8 \cdot 3^{d_0 - 109} + 53055$ and $\log_2 D_A < 2^{-168} \cdot 3^{d_0}$ (saving $172.58$ bits in $\log_2\log_2 D_A$ relative to Lau's $16 \cdot 3^{d_0}$). By Parseval, Fejér is optimal within a factor of $2$ among all nonnegative weights on $[0, L)$ given only uniform Fourier decay.
-3. **Sharp tower rounding at fixed $j_0 = 9853$.** Using the exact continued-fraction convergent $3^{15601} < 2^{24727}$ and exact $d_0^{\mathrm{exact}} = k_{j_0} + \sum_{i<j_0}(\delta_i + \ell^c_{\delta_i})$, at fixed $j_0 = 9853$ we certify $D_A = 2^{2^{13999 \cdot 2^{149}}}$ ($\log_2^{\circ 3} D_A \approx 162.7730$), while proving $2^{2^{2^{162}}}$ is obstructed at fixed $j_0 = 9853$ (requiring $j_0 \le 9799$, already bypassed by §1's $j_0 = 8192$).
+3. **Sharp tower rounding at fixed $j_0 = 9853$ (independently audited PASS for claims 1–3).** Using the exact continued-fraction convergent $3^{15601} < 2^{24727}$ and exact $d_0^{\mathrm{exact}} = k_{j_0} + \sum_{i<j_0}(\delta_i + \ell^c_{\delta_i})$, at fixed $j_0 = 9853$ we certify $D_A = 2^{2^{13999 \cdot 2^{149}}}$ ($\log_2^{\circ 3} D_A \approx 162.7730$), while proving $2^{2^{2^{162}}}$ is obstructed at fixed $j_0 = 9853$ (requiring $j_0 \le 9799$, already bypassed by §1's $j_0 = 8192$). Note that the Fejér reduction $R = O(\log d_0)$ is hard-capped by $R \le k_{j_0} \approx d_0/401$, so it improves $\log_2\log_2 D_A$ by $\approx 168.6$ bits without lowering the tower notation $K = 163$ on its own.
 
 Replay command (exits 0):
 
@@ -122,20 +123,20 @@ In Lau's Table 1 (`lau.txt` Appendix A), the census parameter set $\iota = o$ ($
 
 We extend Section 13.7 (Lemmas 13.21–13.22) to arbitrary stage counts $k \ge 1$ and per-stage gap/step pairs $((t_s, \omega_s))_{s=1}^r$ with $\omega_s \ge 680$, $4 \mid \omega_s$, and $h_{\mathrm{st}, s} = \omega_s/4 + T + 1$. Using Lau's unmodified Lemma 13.11(1), Lemma 13.12(2), and Lemma 13.13, any black point with $\operatorname{gap}(e) \ge \omega_s$ has paid first-passage mass strictly below the certified rational $b_s \ge (77/100)^{t_s}$ from Lemma 13.12(2). Shifting $p_0 = T + 1 + (t_1 - 1) h_{\mathrm{st}, 1}$ and $p_s = \max(g(p_{s-1}), t_s^{\mathrm{end}} + (t_{s+1}-1) h_{\mathrm{st}, s+1})$ ensures every departure of stage $s$ occurs before $p_{s-1}$ and yields $e_k = \prod_{j=1}^k b_j$ for all $0 \le k \le r$ (saving one full schedule step). Choosing $(4, 1024)$ or $(4, 1280)$ at stage 1 shrinks $p_0$ by $3.5\times$, while large $\omega_s$ at stages $s \ge 2$ drives $b_s \to 0.30547 \approx q_{\mathrm{mass}}$, cutting the asymptotic cubic growth $\log_2 B_F(A)$ from $13.65\, A^3$ (plain trace) to $\frac{(\log(400/83))^2}{\log 2 \cdot \log(1/q_{\mathrm{mass}})} A^3 \approx 3.00824\, A^3$ ($4.538\times$ smaller).
 
-All 36 Pareto configurations below (across Track 0 unshifted, Track 1 shifted, Track 2 per-stage optimal) pass exact integer/rational verification of Case 1, Case 2, Case 3 ($B < 1$), Lemmas 13.15, 13.18(2), 13.21'–13.22', 13.25, and 14.1–14.5:
+All 36 Fourier configurations below pass exact integer/rational verification of Case 1, Case 2, Case 3 ($B < 1$), Lemmas 13.15, 13.18(2), 13.21'–13.22', 13.25, and 14.1–14.5 (the stopped-stage Fourier bounds $\log_2 B_F(o) \le 115.180$ at $A_o = 2.1193$ and $\le 127.874$ at $A_o = 9/4$ are independently audited PASS). **Scope note:** For $A_o \le 9/4$ ($a_o \le 2$), this proves $\kappa = 901/400 = 2.2525$ unconditionally via Lau's §6.5 (already superseded by §6's $t^2$-type bound below). For $A_o > 9/4$ ($a_o > 2$), Lau's Lemma 4.7 $15n^{-2}$ tail caps $a_{\mathrm{eff}} \le 2$ unless §4.3/Prop. 4.1 (`G1`), Lemmas 13.25/14.3/14.5 (`G3`), and for $a_o > 8$ Lemma 6.13 (`G2`) are rewritten; accordingly, the $\kappa_\infty$ column for $A_o > 9/4$ is **conditional on G1/G3 (and G2 for $a_o > 8$)**, and the $J_c$ / reachability columns in this table are floating-point estimates (for $J_c < 11910$, eq. (6.9)'s decay base $0.993$ also needs tightening to $0.9931$; rigorous reachability bounds are proved in §8).
 
-| $A_o$ | $a_o$ | $\kappa_\infty = 2 + \frac{1}{2a_o}$ | Track 2 $\log_2 B_F(o)$ ($r$) | $J_c$ (at Lau $j_0$) | Reachability $X/t_1$ | Downstream modifications required |
+| $A_o$ | $a_o$ | $\kappa_\infty = 2 + \frac{1}{2a_o}$ ($A_o > 9/4$: conditional) | Track 2 $\log_2 B_F(o)$ ($r$, exact) | $J_c$ (float est.) | Reachability (float est.) | Status / downstream requirements |
 | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | *Lau 2.1193* | *1.8693* | *2.2675 (25/11)* | *325.794 (10 plain)* | *23000* | *$2^{2^{352}}$* | *Baseline* |
-| **2.1193** | 1.8693 | 2.2675 | **115.180** ($3$) | 10161 | $2^{2^{166}}$ | None |
-| **2.2500** | 2.0000 | 2.2500 | **127.874** ($3$) | **9853** | **$2^{2^{161}}$** | None (keeps Lemma 4.7 $x^{-2}$, Lemma 6.13 $2n^{-8}$, Case-2 $97/100$) |
-| **3.0000** | 2.7500 | 2.1818 | **227.396** ($4$) | **9853** | **$2^{2^{161}}$** | Shell cutoff $\bar{j} = \lceil 3\log_2 n \rceil$ in Lemma 4.7; 1-line threshold check in Lemmas 13.25/14.1–14.5 |
-| **3.5300** | 3.2800 | 2.1524 | **324.067** ($5$) | **9853** | **$2^{2^{161}}$** | Same ($\bar{j} = \lceil 4\log_2 n \rceil$; beats Lau's $B_F$ while cutting $\kappa - 2$ by $44\%$) |
-| **8.0000** | 7.7500 | 2.0645 | **2377.371** ($11$) | 23035 | **$2^{2^{351}}$** | $\bar{j} = \lceil 8\log_2 n \rceil$, Case-2 `999/1000` (still keeps Lemma 6.13 $2n^{-8}$ verbatim) |
-| **20.0000** | 19.7500 | 2.0253 | **29442.420** ($28$) | 106143 | $2^{2^{1544}}$ | Plus $C_{\mathrm{cl}} = 20$ in Lemma 6.13 and $c_{\mathrm{ch}} = 2^{1/a_o}$ |
-| **50.0000** | 49.7500 | **2.0101** ($< 201/100$) | **416546.743** ($68$) | 588532 | $2^{2^{8469}}$ | Plus $K_u = 2^{20}$ in Case 2; still keeps Lau's unmodified $c \le 128$ cutoff ($A_o < 51.093$) |
+| **2.1193** | 1.8693 | 2.2675 | **115.180** ($3$) | ~10161 | ~$2^{2^{166}}$ | Audited Fourier PASS (re-tuning eq. (6.9) base needed if $J_c < 11910$) |
+| **2.2500** | 2.0000 | 2.2500 ($\kappa = 901/400$) | **127.874** ($3$) | ~9853 | ~$2^{2^{161}}$ | Audited Fourier PASS; proves $\kappa = 901/400$ unconditionally |
+| **3.0000** | 2.7500 | 2.1818 *(cond.)* | **227.396** ($4$) | ~9853 | ~$2^{2^{161}}$ | Conditional on G1 ($\bar{j} = \lceil 3\log_2 n \rceil$) and G3 |
+| **3.5300** | 3.2800 | 2.1524 *(cond.)* | **324.067** ($5$) | ~9853 | ~$2^{2^{161}}$ | Conditional on G1 ($\bar{j} = \lceil 4\log_2 n \rceil$) and G3 |
+| **8.0000** | 7.7500 | 2.0645 *(cond.)* | **2377.371** ($11$) | ~23035 | ~$2^{2^{351}}$ | Conditional on G1 ($\bar{j} = \lceil 8\log_2 n \rceil$) and G3 (Case-2 `999/1000`) |
+| **20.0000** | 19.7500 | 2.0253 *(cond.)* | **29442.420** ($28$) | ~106143 | ~$2^{2^{1544}}$ | Conditional on G1, G2 ($C_{\mathrm{cl}} = 20$), and G3 |
+| **50.0000** | 49.7500 | 2.0101 *(cond.)* | **416546.743** ($68$) | ~588532 | ~$2^{2^{8469}}$ | Conditional on G1, G2, and G3 ($K_u = 2^{20}$; keeps $c \le 128$, $A_o < 51.093$) |
 
-Because $2^{2^{8469}} \ll 3^{d_0}$, the $A_o = 50$ frontier pushes $\kappa$ from $25/11 \approx 2.2727$ down to **$201/100 = 2.01$** at zero cost to the tower constant $D_A$. Note on `lau.txt` Definition A.2 (`lines 7037–7055`): PDF text extraction shifts columns; cross-checking `CollatzPosDens/Transfer/S02Z.lean` confirms $z = 133/3125$, reproducing Lau's $1 - B_o = 0.019300993707926\ldots$ and $1 - B_b = 0.002435391461730\ldots$ bit-for-bit.
+Note on `lau.txt` Definition A.2 (`lines 7037–7055`): PDF text extraction shifts columns; cross-checking `CollatzPosDens/Transfer/S02Z.lean` confirms $z = 133/3125$, reproducing Lau's $1 - B_o = 0.019300993707926\ldots$ and $1 - B_b = 0.002435391461730\ldots$ bit-for-bit.
 
 Replay command (exits 0):
 
@@ -162,28 +163,30 @@ On Lau's unmodified $[X, 32X)$, $2^{365}$, and $2^{-29}$ inputs, Proposition 7.1
 2. **Shaik §6 head localization:** Loses $\frac{1}{2}(\log 2) v^2$ in the mixing exponent vs Lau §4.3's $1/4$.
 3. **Shaik §§9–12 exponential fractional moments (`cFM`, `cFM,16`, `ccomp`, `qst`):** All grow exponentially in coarse level $m$ (best certified rate $e^{0.037448 m}$); at Lau's coarse level $m > 2^{193}$, they add an entire tower height ($> 2^{2^{188}}$). Lau's polynomial clipping (Lemma 6.13) beats Shaik for all $m \ge 860$.
 4. **Shaik Appendix D Proposition D.4 (bounded relative entropy):** Yields a uniform $D_1^\infty$, but the hinge tail $D_1^\infty / \log B$ forces $B > \exp(2^{30} t)$ — exponential in $t$ rather than polynomial.
-5. **Sublinear step-excess barrier:** Under the Lau/Mazur block-family architecture, $O(\sqrt{\log(n/t)\log\log(n/t)})$ excess is the asymptotic floor unless replaced by a joint $3$-adic/degree local CLT.
+5. **Sublinear step-excess barrier (heuristic):** Under the Lau/Mazur block-family architecture, $O(\sqrt{\log(n/t)\log\log(n/t)})$ excess is the heuristic asymptotic floor unless replaced by a joint $3$-adic/degree local CLT.
 
-## 6. Hybrid $L^2$/$L^1$ census: $t^{25/11} \to t^2(1 + \log t)$ and sharpness of the $t^2$ barrier
+## 6. Hybrid $L^2$/$L^1$ census: $t^{25/11} \to t^2(1 + 2^{-5\cdot 3^{d_0}}\log t)$ and $t^2$ census method obstruction
 
 In Lau's Section 6.5 (eqs. (6.12)–(6.13)), bounding $\rho_{k_j} - \rho_n \circ \mathrm{pr}_{k_j,n}$ in $L^1$ forces $44 t M_o(n) \ll 2^{-29}$, hence $n \asymp t^{1/a_o}$ and clipping height $B \asymp t\sqrt{n\log n} \asymp t^{1 + 1/(2a_o)}\sqrt{\log t}$, yielding $\#\mathrm{Src}_{j,X}(t) \gtrsim X/t^{25/11}$ even with $\iota = o$.
 
-### Proof of Theorem 1.3' ($c(t) = (t^2 (1 + \log t) D_A)^{-1}$, using $\iota = b$ only)
+### Proof of Theorem 1.3' (independently audited PASS; uniform-in-$t$ form $c^*(t)$)
 
 1. **Sharpened offset tail (Lemma 4.3').** Induction on $n$ with exact rational polynomial certificates proves $\mathbb{P}(\mathrm{off}(W_{\le n}) \ge x) \le \frac{3}{x+2}$ for all $x \ge 0$ (replacing Lau's $\frac{7}{x+2}$).
 2. **Unconditioned $L^2$ local mixing (Lemmas 4.4' and 4.7') and hybrid telescoping (Proposition 4.1').** Retaining Parseval's $L^2(G_n)$ norm in Lemma 4.4 (before Lau's Cauchy–Schwarz downgrade to $L^1$) together with Lemma 4.5 ($3^n \sum_y \Gamma_{d,j}(y)^2 \le (|I_j|+2)p_{d,j}$), Minkowski's inequality, and Abel summation with Lemma 4.3' gives, **pointwise on $G_q$** for every $q > m_0 \ge \lceil K_{\mathrm{hoeff}} L_{\mathrm{base}} \rceil$,
    $$\rho_q - \rho_{m_0} \circ \mathrm{pr}_{q, m_0} \le \Psi + \Phi^{\mathrm{rest}}$$
-   with $\Psi, \Phi^{\mathrm{rest}} \ge 0$ vanishing on $\{3 \mid y\}$, $\langle \Phi^{\mathrm{rest}} \rangle_q \le \frac{2e^{-L_{\mathrm{base}}}}{1 - e^{-\gamma_L}} + \frac{3}{C_x t(1 - 2^{-\gamma_x})}$, and $\|\Psi\|_{L^2(G_q)}$ controlled exclusively by Lau's unmodified bootstrap Fourier bound $\iota = b$ ($A_b = 17/10$, $a_b = 29/20$, $D_F(b) = 535450934240100$), completely eliminating $\iota = o$ from the census.
+   with $\Psi, \Phi^{\mathrm{rest}} \ge 0$ vanishing on $\{3 \mid y\}$, $\langle \Phi^{\mathrm{rest}} \rangle_q \le \frac{2e^{-L_{\mathrm{base}}}}{1 - e^{-\gamma_L}} + \frac{3}{C_x t(1 - 2^{-\gamma_x})}$, and $\|\Psi\|_{L^2(G_q)}$ controlled exclusively by Lau's unmodified bootstrap Fourier bound $\iota = b$ ($A_b = 17/10$, $a_b = 29/20$, $D_F(b) = 535450934240100$), eliminating $\iota = o$ from Section 6.5 (Proposition 6.11 still uses $\iota = o$ unless replaced as in §8). Note: the $h_r \le \delta n_r$ check holds directly at every step including the truncated final step $m_K = q$.
 3. **Fixed-binary-clock clipping (Lemmas 6.13' and 6.13'').** Clipping at fixed binary clock $N = \lceil m \log_2 3 \rceil - 1$ matches Lemma 4.5's packing bound $x + 2$ directly against Lemma 4.3''s $\frac{3}{x+2}$, yielding $0 \le \underline{\rho}_m \le \min(\rho_m, U)$ with $\langle \rho_m - \underline{\rho}_m \rangle_m \le 2e^{-L} + 3K/U$ for $m \ge 26L$ ($K \le 2\lceil\sqrt{NL/2}\rceil + 1$), and $\le 2e^{-L} + (110L + 138)/U$ for $1 \le m < 26L$.
 4. **Harmonic $L^2$-aware census (Proposition 6.12').** For every individual odd non-$S$-periodic $t \ge 16^{16544}$, every source $s \in S = \mathrm{Src}_{j,X}(t) \subset [X, 32X)$ is produced by at most one word $wv'$ with $a_s := \upsilon_s/t = \mathrm{wt}(wv')/t < 1/s$. Odd spacing $2 \cdot 3^q$ gives $w_r = \sum_{[s]_q = r} a_s \le T_0 / 3^q$ with $T_0 = \frac{3^q}{X} + \frac{5}{2}\log 2 < 1.733$, and $\sum_{i \ge 0,\, 3 \nmid \mathrm{lift}_i(s)} 4^{-i} \le \frac{80}{63}$. Applying Cauchy–Schwarz over $(s, i)$ to the $\Psi$ term (using $w_r \le T_0/3^q$ on $\Psi(\mathrm{lift}_i(s))^2 \ge 0$) gives, with $U_{\mathrm{src}} = \sum_{s \in S} a_s \le \#S / X$,
    $$\frac{Z_{j,X}^{\mathrm{term}}(t)}{t} \le \frac{80}{63} U_{\mathrm{clip}} U_{\mathrm{src}} + \sqrt{\frac{80}{63}\cdot\frac{4}{3} T_0}\,\sqrt{U_{\mathrm{src}}}\,\|\Psi\|_{L^2(G_q)} + \frac{4}{3} T_0 \langle \Phi \rangle_q.$$
    Because $\|\Psi\|_{L^2}$ meets $\sqrt{U_{\mathrm{src}}} \sim (t\sqrt{\log t})^{-1}$ rather than $1$, the clipping level $m_0$ only needs to grow like $O(\log t)$ asymptotically. Solving the resulting quadratic across all four exhaustive cases of $(k_j, \log t)$ certifies **Proposition 7.1'**:
    $$\#\mathrm{Src}_{j,X}(t) > \frac{2^{-C_0} X}{t^2 \log t} \qquad (\forall t \ge 16^{16544},\ \forall k_j \ge 1),$$
-   with $C_0 = 89$ as a verbatim drop-in ($Z_{\min} = 2^{-29}$, asymptotic $C_0 = 71$) and **$C_0 = 41$** when retaining Lau Proposition 7.3 + Lemma 6.3's exact margin $Z_{\min} = 29/1000$ (asymptotic $C_0 = 24$; a $>2^{18198}\times$ improvement at $t = 2^{66176}$). Proposition 7.4's census requirement on $\log_2 D_A$ drops from $\frac{125}{11}\cdot 3^{d_0}$ to $< 10.001 \cdot 3^{d_0}$, yielding $c(t) = (t^2(1 + \log t) D_A)^{-1}$ in Theorem 1.3'.
+   with $C_0 = 89$ as a verbatim drop-in ($Z_{\min} = 2^{-29}$, asymptotic $C_0 = 71$) and **$C_0 = 41$** when retaining Lau Proposition 7.3 + Lemma 6.3's exact margin $Z_{\min} = 29/1000$ (asymptotic $C_0 = 24$; a $>2^{18198}\times$ improvement at $t = 2^{66176}$). Proposition 7.4's census requirement on $\log_2 D_A$ drops from $\frac{125}{11}\cdot 3^{d_0}$ to $< 10.001 \cdot 3^{d_0}$. Using the slack $16\cdot 3^{d_0} - 10.001\cdot 3^{d_0} > 5\cdot 3^{d_0}$ in $D_A$ via $\log t_1 < (5\cdot 3^{d_0}\log 2)(1 + \frac{\log t}{5\cdot 3^{d_0}\log 2})$ gives the **strictly-better-for-all-$t \ge 1$** density
+   $$c^*(t) = \frac{1}{t^2\bigl(1 + 2^{-5\cdot 3^{d_0}}\log t\bigr) D_A}$$
+   (whereas the unscaled $1/(t^2(1+\log t)D_A)$ falls below Lau's $t^{-25/11}/D_A$ for $2 \le t \lesssim 3300$). In particular, $c^*(t) \ge t^{-25/11} D_A^{-1}$ for every $t \ge 1$, $c^*(t) \ge (2 t^2 D_A)^{-1}$ for all $t \le \exp(2^{5\cdot 3^{d_0}})$, and $c^*(t) \ge (t^{2+\varepsilon} D_A)^{-1}$ at the same $D_A$ for every $\varepsilon \ge 2^{-5\cdot 3^{d_0}}$.
 
-### Sharpness of the $t^2$ barrier (Theorem 2.1 — proved obstruction)
+### Sharpness of the $t^2$ barrier (Theorem 2.1 — census method obstruction)
 
-Because $M_r := \mathrm{wt}(W_{\le r}) = 3^r 2^{-\deg_r(W)}$ is an exact nonnegative martingale with $\mathbb{E}[M_0] = 1$ and jump ratio $\le 3/2$, optional stopping at $\tau_B = \inf\{r \ge 1 : M_r \ge B\}$ constructs explicit sets $E_B \subset G_q$ ($q \ge q_0(B)$) with $|E_B|/3^q \le B^{-2}$ and $3^{-q}\sum_{y \in E_B} \rho_q(y) \ge (2B)^{-1}$. Taking $B \asymp t$ produces adversarial source sets $S_{\mathrm{adv}} \subset [X, 32X)$ of size $\#S_{\mathrm{adv}} \ll X/t^2$ carrying $\Omega(1)$ terminal weighted mass, and gives $\langle (\rho_q - B_0)_+ \rangle_q \ge (16 B_0)^{-1}$. Thus **no pure census inequality can achieve exponent $< 2$**, and pre-census clipping against Proposition 16.5 is obstructed.
+Because $M_r := \mathrm{wt}(W_{\le r}) = 3^r 2^{-\deg_r(W)}$ is an exact nonnegative martingale with $\mathbb{E}[M_0] = 1$ and jump ratio $\le 3/2$, optional stopping at $\tau_B = \inf\{r \ge 1 : M_r \ge B\}$ constructs explicit sets $E_B \subset G_q$ ($q \ge q_0(B)$) with $|E_B|/3^q \le B^{-2}$ and $3^{-q}\sum_{y \in E_B} \rho_q(y) \ge (2B)^{-1}$. Taking $B \asymp t$ produces adversarial source sets $S_{\mathrm{adv}} \subset [X, 32X)$ of size $\#S_{\mathrm{adv}} \le (1 + o(1))(1 - \varepsilon)^{-2} \frac{62 c_0^2}{T^2} \frac{X}{t^2}$ satisfying the census inequality with $\Omega(1)$ terminal weighted mass, and gives $\langle (\rho_q - B_0)_+ \rangle_q \ge (16 B_0)^{-1}$. This is a **method obstruction** showing no pure census inequality can beat $O(X/t^2)$ (not a bound on the true number of Collatz predecessors); the pre-census clipping remark against Proposition 16.5 is heuristic.
 
 Replay command (exits 0):
 
@@ -231,6 +234,23 @@ Replay command (exits 0):
 
 ```sh
 python3 scripts/lau_density_reachability_schedule.py | cmp - results/lau-density-reachability-schedule.json
+```
+
+---
+
+## 9. Near-Goldie offset tail and sharpened Section 4 finite-ratio transfer ($D_A = 2^{2^{2^{159}}}$, independently audited)
+
+### Proof
+
+1. **Near-Goldie offset tail (Lemma 4.3, audited PASS).** Exact rational polynomial certification ($x \ge 2$) and exact `Fraction` interval subdivision across $[1/4, 2]$ prove
+   $$\mathbb{P}(\mathrm{off}(W_{\le n}) \ge x) \le \frac{97/50}{x + \frac{301}{200} + \frac{261/1000}{x + 3/5}} \le \frac{1.94}{x + 3/2} \qquad (\forall n \ge 0,\ x \ge 0),$$
+   within $1.51\%$ of Goldie's asymptotic limit $1/\log(27/16) \approx 1.91114$ ($3.608\times$ sharper than Lau's $7/(x+2)$).
+2. **Sharpened Lemma 4.2, Lemma 4.7, and finite-ratio direct transfer (audited PASS).** Replacing Lau's quadratic Lemma 4.2 with the exact rate bound $\mathbb{P}(|\deg_d(W) - 2d| \ge x) \le 2\exp(-x^2/(4d+2x))$, sharpening the binomial $\sum_d \sqrt{p_d} \le 1.7765 n^{1/4}$ and shell constants reduces Lemma 4.7's local-mixing prefactor from $9.0$ to $2.4765$. Combining sharpened Lemma 4.7 ($\approx 8.9\times$ gain) with a direct finite-ratio transfer lemma ($L = 19$ finite chain in Proposition 6.1, contributing $1.989\times$ standalone; note the single-step head-packing ratio limit $n/m < 2/\log_2 3 \approx 1.26186$ is a one-step method limit overcome by chaining) cuts the propagation transfer error at $j = 9853$ by **$17.6734\times$** ($4.1435$ bits). With repaired histogram constant $H(9535) = 346.5$ below Lau's $j = 9853$, this lowers $j_0$ from $9853$ to **$9535$** (or $9534$), $d_0 = 5\cdot 2^{156}$, and **$D_A = 2^{2^{2^{159}}}$** from Section 4 alone (leaving Lau's Fourier bounds, schedule, and $k_j = \lfloor \delta_j/4 \rfloor$ unchanged).
+
+Replay command (exits 0):
+
+```sh
+python3 scripts/lau_density_chaining_direct.py | cmp - results/lau-density-chaining-direct.json
 ```
 
 ---
