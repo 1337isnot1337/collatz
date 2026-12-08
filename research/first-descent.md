@@ -903,6 +903,30 @@ In the 493 depth-34 weight-twelve roots with five higher ones, permitting two od
 python3 scripts/sparse_tail_two_odd_cut.py | cmp - results/weight-twelve-depth34-two-odd-tail-cuts.json
 ```
 
+
+## Three-odd smaller visitors add a mixed word
+
+For an incoming shortcut parity word with $r$ odds and $e$ evens, its affine numerator is $3^r m+C$. Writing the odd input positions as $i_j$ for $j=0,\ldots,r-1$, the intercept is
+$
+ C=\sum_{j=0}^{r-1}3^{r-1-j}2^{i_j}\le2^e(3^r-2^r),
+$
+since $i_j\le e+j$. This bound uses the actual word, without assuming all placements of its odd inputs are legal. If $m<n$ and $r=3$ with $b=r+e\ge5$, then
+$
+ T^b(m)\le(27/32)(n-1)+19/8=(27n+49)/32<n
+ \qquad(n\ge10).
+$
+Thus for any target $x\ge n\ge10$, a smaller visitor with exactly three odds uses at most four steps. Strip leading even steps and keep the smaller odd core. Its new words are $111,1110,1101,1011$, with numerator constants $19,19,23,29$ respectively. Word $1011$ would require $x\equiv17\bmod27$ and $16x-29<27n$, so $4x-5<(27n+9)/4\le9n$, and the two-odd word $11$ already supplies a smaller visitor at that target. Word $1110$ has $x\equiv13\bmod27$, hence $x\equiv1\bmod3$. On an actual orbit at positive time the preceding state must be $2x$, so that case gives no new **earliest** meeting, though it is a distinct fixed-target gate. The novel word relative to consecutive-odd inverses is $1101$:
+$
+ x\equiv20\pmod{27},\quad m=(16x-23)/27<n.
+$
+The other new earliest-target possibility is $111$, with $x\equiv26\bmod27$ and $m=(8x-19)/27<n$. Both conditions give a positive odd $m$ and the claimed forward parities. Each surviving word has $C<27$, so the same automatic slope gate holds; if the forward leg has at least three odds, the dyadic lift is integral and strictly smaller across the whole suffix.
+
+On the 493 depth-34 weight-twelve roots this third-odd allowance advances the tail cut on seven roots, saving 32 additional first positions. Five of the roots have no prior one- or two-odd cut before literal descent. All seven gains use $1101$, not $111$. For instance $8589967407$ reaches $13238935103$ at clock 39 (25 odds); the smaller seed $7845294875$ reaches it in four shortcut steps with word $1101$. The earlier cuts stop no sooner than 49, so this saves ten further next positions. Independent literal replays check both legs of each recorded witness. The stopping cap remains 2,000; this computation does not exhaust any new depth-34 root.
+
+```sh
+python3 scripts/sparse_tail_three_odd_cut.py | cmp - results/weight-twelve-depth34-three-odd-tail-cuts.json
+```
+
 ## Exact reuse of the inherited parity prefix
 
 For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives
