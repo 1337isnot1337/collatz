@@ -1290,6 +1290,31 @@ python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input /tmp/depth58-frontier.json --first 58 --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - results/weight-twelve-depth58-five-high-cuts.json
 ~~~
 
+### Thirteen low ones on the short-tail depth-58 classes
+
+Let $T$ be the positive shortcut map, with even step $x/2$ and odd step $(3x+1)/2$. For each of the 2,249 depth-58 residues in the short-tail receipt (two through four further ones at weight twelve), **every** positive start $n$ in that residue with at most twelve ones below bit 845 strictly descends by shortcut clock 845. No restriction is placed on the number or positions of bits at or above 845. Thus if a least positive start not reaching 1 lies in any of these residues, it needs at least thirteen ones below bit 845.
+
+Put $u=n\bmod 2^{845}$. Expose the bits of $u$ at positions at least 58 in increasing order, starting at the known low residue. Each partial node in the short-tail certificate has a literal strict drop at some $j\le845$. If the next bit is at a position $p\ge j$, then every additional bit of $n$ is at or above $j$; if there is no next bit and this is still a partial node, the same conclusion follows because all unexposed bits are at or above 845. In either case write $n=v+2^jt$ for the partial value $v$ and some $t\ge0$. Equal length-$j$ parity words give
+$
+T^j(n)-n=T^j(v)-v+(3^q-2^j)t<0
+$
+because $T^j(v)<v$ and the affine intercept is nonnegative, so $3^q<2^j$. Otherwise visit the checked child at $p<j$, with one fewer bit to place. If the path uses all twelve bits, the completed leaf above the verified floor has an exact drop by 845 in the short-tail receipt, which lifts in the same way. The leaf below the floor needs a separate check: eventual convergence below $2^{71}$ alone does not certify this clock.
+
+For each such residue with $k$ bits left, enumerate the $\binom{13}{k}$ choices in positions 58 through 70 inclusive. Stop each literal orbit at its first drop, and abort if it does not drop by 845. The C++ integer replay and a separate Python literal enumeration agree on counts and maximizing starts. The C++ evaluator also aborts on arithmetic overflow.
+
+| Further bits | Roots | Below-floor completions | Maximum below-floor clock |
+| --- | ---: | ---: | ---: |
+| 2 | 187 | 14,586 | 246 |
+| 3 | 786 | 224,796 | 387 |
+| 4 | 1,276 | 912,340 | 360 |
+
+The 845 bound is attained by the literal witness recorded in the short-tail section above. This is a pointwise low-bit restriction in the indicated residues only. The five-or-more-high classes lie outside this argument.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floor
+python3 scripts/weight_twelve_population50.py --depth58-short --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth58-population.json
+~~~
+
 ### Four additional depth-54 six-high clock layers
 
 Starting from the depth-54 frontier after all previously certified parents and six-high clocks 56, 58 and 59 have been removed, 27 six-high roots have literal first-descent clocks 61, 62, 64 or 65. For every weight-twelve completion, the root clock excludes all first remaining bit positions at or beyond it by the same strict affine descent; an earlier certified merger can also shorten the cutoff. Both exact inner evaluators cover every retained child by the induction on unplaced bits, requiring a literal descent at complete starts above the checked floor and aborting after 2,000 steps without a required witness.
