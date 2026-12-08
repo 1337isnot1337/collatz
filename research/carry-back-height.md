@@ -206,3 +206,47 @@ If $A\ne0$, write $X=\lambda Y+\mu$ for fixed rationals. Then $X+Y-1=(\lambda+1)
 **Sharp family and implication for orbit merger.** For each $b\ge1$ choose the odd $k\in\{1,3,5,7\}$ such that $3^b k\equiv3\pmod8$, and start at $2^b k-1$. This gives $O^b E O$: after the first run the state is $3^b k-1$, divisible by 2 but not 4, and the next state is odd. The shifted terminal is $3(3^b k+1)/4$, of order $(u+1)^\alpha$. For every large ceiling $B$ one can choose $b=\lfloor\log_2((B+1)/7)\rfloor$, giving a start $\le B$ of order $B$ and a terminal of order $B^\alpha$.
 
 Thus a forward iterate $y$ of a proposed least escaping start $B$ with $y+1>(B+1)^{\alpha+\delta}$ cannot certify an orbit merger with a smaller source using an inverse word $O^aE^eO^b$ at that iterate, for any fixed $\delta>0$ and all sufficiently large $B$. Here the reverse operations are understood as inverse branches of the indicated forward types, and a merger means a strictly smaller positive integer with some forward iterate equal to $y$. This says nothing about more mixed words or about actual visits below the height ceiling. The first missing implication is to force an orbit visit in a height/residue region where a legal smaller-source certificate exists, or to build certificates reaching beyond this sparse-word ceiling. The preceding empirical coprime law alone does not force the necessary ternary classes or absolute heights.
+
+## Every fixed number of odd runs has the same merger ceiling
+
+**Collatz dot 5, 2026-12-08. Proved, with ineffective cutoffs.** On the positive integers let $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $\alpha=\log_2 3$. Fix an integer $r\ge1$ *before* taking the large-start limit. For every $\varepsilon>0$, all sufficiently large $B$ have the following property: for every positive $u\le B$ and every finite realized parity word from $u$ containing at most $r$ nonempty odd runs, its total odd count is at most $(1+\varepsilon)\log_2(B+1)$ and its terminal state $y$ satisfies
+\[
+ y+1\le(B+1)^{\alpha+(\alpha-1)\varepsilon}.
+\]
+The exponent $\alpha$ is sharp, already for one run from $u=2^j-1$ ending at $3^j-1$. In particular, at heights above $(B+1)^{\alpha+\delta}$ a smaller-source merger cannot be certified with any preassigned fixed run budget $r$, uniformly for sufficiently large $B$ depending on $r,\delta>0$.
+
+**Two facts for eliminating exceptional subspaces.** Let $S=\{2,3\}$ and call a positive integer with no other prime factors an $S$-unit. Ratios of these integers are rational $S$-units.
+
+1. On any family of positive integer $S$-unit tuples satisfying a fixed nontrivial rational linear relation, there are finitely many subfamilies on each of which some pair of coordinates has a fixed ratio. Indeed, take a minimal nonempty vanishing subsum at a point. It uses at least two indices with nonzero coefficients. Divide by one summand to make a nondegenerate $S$-unit equation with right side $1$. The [Evertse–Schlickewei–Schmidt finite-solution theorem](https://annals.math.princeton.edu/2002/155-3/p04) gives finitely many ratio tuples. There are only finitely many choices of the minimal subsum. A relation supported on one coordinate has no solutions here.
+2. For any fixed rational coefficients $c_1,\ldots,c_m$, any $\eta>0$, and positive integer $S$-units $z_i\le H$ with $M=\sum c_i z_i\ne0$, there is a uniform constant $C$ such that
+\[
+ v_2(M)\le\max_i v_2(z_i)+\eta\log_2 H+C.
+\]
+To prove this by induction on $m$, discard the vacuous all-zero coefficient case and fix one $c_j\ne0$. Normalize the tuple by its common gcd (an $S$-unit), obtaining a primitive integer tuple of norm at most $H$. At infinity and 3 take the coordinate forms; at 2 replace coordinate $j$ by the sum form. The product of all the absolute values is $|M/z_j|_2$, because the coordinate product before replacement is one. On a violation with the additive constant set to zero the product is less than $H^{-\eta}$. In dimension at least two the [primitive-integer Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) confines these violating tuples to finitely many rational proper subspaces. Each yields a fixed relation also on the unnormalized tuple. By fact 1, partition into finitely many fixed-ratio pair cases. Replace the two coordinates by one of the original pair, absorbing their fixed ratio into the coefficients of the sum. The new list still has maximum height and maximum binary valuation no larger than the original list, and the sum is unchanged and nonzero. The inductive bounds on this finite set of reduced lists supply $C$. For $m=1$, the bound follows from $v_2(c_1 z_1)=v_2(c_1)+v_2(z_1)$. Zero coefficients after merging cause no problem.
+
+**The shifted numerator and induction on odd runs.** Strip off leading and trailing even steps for the proof: they decrease the state and add no odd steps. For one run of length $a_1$, $2^{a_1}$ divides the initial shifted state $U=u+1$ because each odd step multiplies the shifted state by $3/2$. For exactly $r\ge2$ runs write the word as $O^{a_1}E^{e_1}\cdots O^{a_{r-1}}E^{e_{r-1}}O^{a_r}$ with all lengths positive. Then $U=2^{a_1}k$ with odd positive $k$, because the first run ends at an even state. Put
+\[
+ s=\sum_{i=2}^{r-1}a_i+\sum_{i=1}^{r-1}e_i,\quad
+ p_i=\sum_{j=2}^{i}a_j+\sum_{j=1}^{i-1}e_j,\quad
+ q_i=\sum_{j=i+1}^{r-1}a_j,\quad
+ X_0=3^{a_1+\cdots+a_{r-1}}k .
+\]
+Empty sums are zero. At the entrance to the final odd run the shifted state is $M/2^s$, where
+\[
+ M=X_0+\sum_{i=1}^{r-1}2^{p_i}3^{q_i}(2^{e_i}-1)>0,\qquad 2^{s+a_r}\mid M.
+\]
+For the identity, apply the shifted even-run map $Z\mapsto(Z+2^e-1)/2^e$ and the odd-run map $Z\mapsto3^aZ/2^a$ in order. The even correction at run $i$ contributes its incoming denominator $2^{p_i}$ and every later odd numerator factor $3^{q_i}$. This also proves the stated divisibility from the $a_r$ legal odd steps.
+
+Expand each correction into two signed positive integer $S$-unit coordinates, denoted collectively by $z_i$; their valuations $v_2(z_i)$ are at most $s$, and the last positive term is exactly $2^s$. Every coordinate and $X_0$ is at most $U^{C_r}$ for some fixed $C_r$: an odd run entering at shifted value $V$ has length at most $\log_2 V$ and exits at shifted value at most $V^\alpha$, while an even run only decreases the shifted value and has length at most the binary logarithm of its entering value. Thus every clock in the formula is $O_r(\log U)$.
+
+Suppose the claimed odd-count bound fails for arbitrarily large $U$ at a fixed $\varepsilon$ and fixed $r$. The inductive bound for the prefix with $r-1$ odd runs, with tolerance $\varepsilon/2$, forces $a_r>(\varepsilon/2)\log_2 U$ at all sufficiently large violations. Also, since $k=U/2^{a_1}$,
+\[
+ k\,|M|_2\le k\,2^{-(s+a_r)}<U^{-\varepsilon}.
+\]
+At infinity and 3 take coordinate forms on $(X_0,z_1,\ldots)$; at 2 replace the first coordinate by the numerator form $M$. The tuple is primitive: $X_0$ is odd and the coordinate list contains a pure power of two. The coordinate product over the three places is $k/3^{v_3(k)}\le k$; at 2 the replacement gains the factor $|M|_2$ since $X_0$ is odd. The product is therefore less than $U^{-\varepsilon}$, hence at most the tuple norm to power $-\varepsilon/C_r$. The Subspace Theorem confines those tuples to finitely many fixed relations.
+
+For any such relation involving $X_0$, eliminate $X_0$. Now $M$ is a nonzero rational linear combination of just the existing $S$-unit coordinates, with fixed coefficients. Fact 2 at $H=U^{C_r}$ and $\eta=\varepsilon/(4C_r)$ gives $v_2(M)\le s+(\varepsilon/4)\log_2 U+O(1)$, contradicting the divisibility and the macroscopic $a_r$. If the relation does not involve $X_0$, fact 1 gives finitely many fixed-ratio pair cases. Collapse each pair as before, keeping a pure power of two if that pair includes the distinguished one. Retain its coordinate even if its resulting coefficient in $M$ is zero. In all cases the reduced tuple is primitive, its numerator still has coefficient $1$ on $X_0$, and the product and norm estimates still hold. Apply the same argument in the smaller dimension. This process terminates because every unresolved relation reduces the number of $S$-unit coordinates by one and a relation on the sole remaining positive coordinate is impossible. All branching is finite, so no family of violations with $U\to\infty$ exists.
+
+Each bounded initial $U$ has a bounded number of steps in a word with at most $r$ odd runs by the same elementary run-by-run bounds (including any leading and trailing even runs). Thus the large-$U$ bound implies the stated uniform large-$B$ bound. The endpoint estimate follows by multiplying the shifted label by at most $3/2$ per odd step and at most $1$ per even step. With a leading even run, restart the odd-count argument at its smaller terminal state, still at most $B$.
+
+**First missing implication.** The proof is nonuniform as $r$ grows: the norm power, dimension, exceptional relations, and all thresholds may grow with $r$. It gives no bound for a family of mixed witnesses with unbounded run count. Nor does it ensure that a single exceptional orbit visits a height and ternary class where some shorter merger exists.
