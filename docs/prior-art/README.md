@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [mixed-repetition comparison](exceptional-paths.md#duration-for-successive-mixed-parity-repetitions) distinguishes a forward duration exponent from inverse closure and effective dictionary counts.
+
 The [reserve comparison](mergers-and-sieves.md#unused-odd-inverses-and-actual-remainder-precision) separates actual remainder order from local backward valuation laws and inverse tree density.
 
 The [forward duration comparison](exceptional-paths.md#duration-bounds-for-forward-parity-runs) distinguishes open-path height bounds from cycles, first coefficient crossings, and inverse endpoint bounds.
