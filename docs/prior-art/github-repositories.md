@@ -164,3 +164,7 @@ The pinned [Macindoe inverse analysis](https://github.com/macindoe/collatz/blob/
 ### The residue-20 landing gate
 
 The [pinned Sodelin complementary cylinder](https://github.com/Sodelin/Collatz-Conjecture-Work/blob/026aa4ad4be6453a005ab950b160a9f2204c5271/proof-search/lemmas/Complementary_Ancestor_Cylinders.md) gives the exact forward OOEO law under its residue-20 first-return hypotheses. The [local landing gate](../../research/bounded-merger-obstruction.md#a-sharp-one-even-gate-at-a-mixed-late-landing) uses that affine word in reverse and proves an exhaustive criterion with an arbitrary number of incoming odds under the one-even budget and a specified height band. It differs from the earlier in-repo near-return lemma, which starts from a specified pure rise and subsequent fall. The local reference certificate and discovery scan were replayed; no claim is made that these words force entry from an arbitrary positive start.
+
+### December 8 PR 200 status update
+
+The original December 6 audit is preserved as a historical snapshot. [PR 200](https://github.com/stgoa/collatz/pull/200) now records a December 7 merge into the adjacent sprint landing branch, and a compare against pinned upstream main `26ecd0106c2cd26394608701b38f37cf4e5e892c` confirms that the audited PR head `a901d1cdf77b52aa64c422ad948764796ca81af4` is an ancestor (zero commits behind that head). Its conditional transfer of a two-low-orbit miss exponent is now merged upstream, not a published convergence theorem; the input exponent is still required.
