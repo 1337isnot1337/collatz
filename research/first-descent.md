@@ -5200,3 +5200,30 @@ for u in range(1,1<<12,2):
 print(sorted(c.items()))  # [(2, 11), (3, 13), (4, 5), (5, 4)]
 PY
 ~~~
+
+## Six excess odds open five new ternary merger phases
+
+Let $T$ act on positive integers by $x/2$ on evens, $(3x+1)/2$ on odds. For every positive odd $n$ in a row of the following table, define $m=(512n-C)/729$. The table gives the minimum positive odd representative $n_0$, its $m_0$, and a legal forward word from $m_0$.
+\[
+\begin{array}{r|r|r|r|l|l}
+ n\bmod729&C&n_0&m_0&\text{word}&\text{target}\\ \hline
+45&441&45&31&OOOOOEOE&2n+1\\
+159&489&159&111&OOOOEOOE&2n+1\\
+330&561&1059&743&OOOEOOOE&2n+1\\
+273&537&273&191&OOOOOOEOEE&T(n)\\
+592&569&1321&927&OOOOOEOOEE&T(n)
+\end{array}
+\]
+At these representatives direct iteration gives 91, 319, 2119, 410 and 1982 respectively. Every other odd $n$ in a row is $n_0+1458s$ with $s\ge0$; then $m=m_0+1024s$, so $0<m<n$. The word length is 8 or 10, and $1024s$ is divisible by $2^8$ and $2^{10}$. Thus the word persists and shifts the target by $3^6\cdot4s=2916s$ on the first three rows, and by $3^7s=2187s$ on the last two, exactly as the displayed targets shift. In the first three rows, if $n$ begins with $\ell$ odd steps followed by even–odd, the preceding $2x+1$ companion comparison merges the two arms by clock $\ell+2$ on the $n$ leg; the incoming clock is $\ell+11$ with $\ell+7$ odd inputs, versus $\ell+1$ on the $n$ leg. In the last two rows the meeting is at clock 1 even without that binary word. All five witnesses have $r-q=6$ and comparison slope $512/729$. Together with the known four-excess gate, they give exactly the 14 positive-clock ternary phases listed in the bounded census below.
+
+**Completeness in this finite clock range.** Take the 33 shallow dyadic roots from the preceding section, floor $F=2^{71}$, and $0\le e\le6$. For each root, split the starts further modulo $3^e$ by classifying all $F+u+c2^{12}$ for $0\le c<3^e$. Through outgoing clocks $0\le a\le12$, classify the first strict drop or merger with $0<m<n$, $r\le q+e$, and comparison slope $\lambda=2^{b-a}3^{q-r}\le1$. The inverse search is exhaustive within these constraints: its only inverse edges are $y\mapsto2y$ and, if $y\equiv2\bmod3$, $y\mapsto(2y-1)/3$. The slope bound gives $b\le a+\lfloor\log_2 3^e\rfloor$. With $k$ remaining possible odd steps, both the best possible coefficient and the shifted magnitude $y+1$ are bounded below by multiplying their current values by $(2/3)^k$; even reverse steps can only increase them. The Python traversal uses these two exact prunes; a direct unpruned BigInt enumeration independently matched the first clocks and ternary phases for $e=4,5,6$.
+
+The classification, including absence, is valid for every $n\ge F$ in each combined residue. For two starts differing by $2^a3^es$, the forward endpoint shifts by $3^{q+e}s$; the incoming seed shifts by $2^b3^{q+e-r}s$, keeping its word even if $s<0$ by using $T$ on signed integers. A legal incoming path to the positive target must start positive because the nonpositive integers are forward invariant. The case $\lambda=1$ preserves $m-n$. For $\lambda<1$, the maximum possible ratio at these finite budgets is $243/256$ (the nonnegative exponent cases have $a-b\le12$, and the negative exponent cases give at most $8/9$). Before a drop, the earlier height argument bounds $m/n$ by $\lambda/(1-12/(3n))<1$ for $n\ge F$. The empty incoming word transfers a strict drop the same way. Induction on the first certificate clock, starting at zero, proves the equivalence in both directions on the combined residue.
+
+At excess at most three, every new certificate is an ancestor of the start itself (clock zero). Excess four supplies the previous $60\bmod81$ positive-clock phase. Excess five supplies no additional class compared with lifting the excess-four result. Excess six supplies seven further cells per dyadic root modulo 729, of which two have clock zero and five have the positive clocks in the table. In total, at that budget each root has 335 clock-zero cells, 14 positive-clock cells, and 380 out of 729 with no certificate through clock 12. No conclusion about later clocks or about larger odd excess follows. To move toward a pointwise proof one needs a witness for each remaining cell, not just more cells of positive density.
+
+~~~sh
+set -o pipefail
+python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 6 \
+  | cmp - results/weight-twelve-shallow-ternary-excess6.json
+~~~

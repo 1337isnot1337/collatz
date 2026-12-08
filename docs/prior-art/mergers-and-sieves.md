@@ -783,6 +783,8 @@ The [paired halving transport](../../research/descent-or-merger.md#a-paired-halv
 
 The [local derivation and replay](../../research/first-descent.md#one-ternary-lift-per-depth-12-root-and-seven-depth-90-tail-exclusions) independently derive the same seed formula and propagate the companion relation through the actual initial shortcut odd run. They verify the ending even–odd pattern on all 33 shallow dyadic roots and yield one exact ternary subprogression each. The original source's supplementary code was not used. This is not yet an exhaustive ternary cover or a universal weight improvement.
 
+The [next capped search](../../research/first-descent.md#six-excess-odds-open-five-new-ternary-merger-phases) keeps the same shortcut-word hypotheses but allows up to six excess incoming odds rather than assuming the four-excess witness is the only one. The retained result adds five affine merger formulas at modulus 729; two meet at the first shortcut and three reuse the $2x+1$ companion. This finite classification does not extend Weaver's minimum-ancestor theorem, and fixed histories such as Armstrong R81 are not assumed to give the covering inverse words. The 80 ternary lifts of the preceding gate were not assumed interchangeable; explicit legal preimages and independent exact replays supply the new comparisons.
+
 
 ## Different coefficients in the second adjacent-index decrease
 
