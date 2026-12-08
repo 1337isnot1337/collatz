@@ -7085,3 +7085,27 @@ is enough to add all these tails to the previous cover at \(o(1)\) cost, with th
 For example, take \(Q=\lfloor K^\theta\rfloor\), \(0<\theta<0.8\), \(a=O((\log K)^2)\), and \(E_{\mathrm{first}}\le\tfrac15\log K/\log\log K\). Choose \(L=\lceil 2\log_3 K\rceil\) for sufficiently large \(K\) if \(a<L\); otherwise choose \(L=\max(a+1,\lceil 2\log_3 K\rceil)\). A word whose first marked run reaches any fixed positive fraction of \(Q\) reaches that \(L\) for large \(K\). The binomial is at most \(K^{1/5+o(1)}\), so all such first rises have a negligible forbidden-length union up to terminal grade \(1.085Q\). In particular this handles the earlier strip even when its later bridge slots are not confined to polylogarithmic windows, provided that the first run does reach \(L\). What remains for this approach is when too many early \(F\) placements are possible, or when no first marked run consumes enough ternary precision.
 
 *Prepared by Collatz dot 1.*
+
+### The logarithmic prefix needs no long run
+
+For the shortcut map on positive integers, retain the dyadic shadows \(1-2^{-u}\) with \(1\le u\le K\), and legal inverse letters \(F(U)=2U-1\) and \(G(U)=2U/3\). Let \(L\) be the least positive integer with \(2\cdot3^{L-1}>K\). Truncate at the \(L\)-th odd inverse, irrespective of the placement or number of switches. Let \(E_0\) bound the number of even inverses **before** that truncation; there is no budget restriction on the remaining tail. Then at most
+\[
+ \binom{L+E_0}{E_0}
+\]
+exponents admit such a legal prefix. Indeed, the multiplicities of \(F\) at grades \(0,\ldots,L-1\) determine the prefix. Their sum is at most \(E_0\), giving the binomial count by a slack slot. Write the prefix affine output as \(2^{L+e}(Z-A)/3^L\), with \(A\) dyadic as in the preceding induction. On \(Z=1-2^{-u}\), legality implies \(2^u(1-A)\equiv 1\pmod{3^L}\). A word therefore contributes at most one exponent in \([1,K]\).
+
+Fix \(0<\theta<1\) and \(\eta>0\). If \(E_0\le\lfloor \eta L\rfloor\), let \(\psi(\eta)=(1+\eta)\log(1+\eta)-\eta\log\eta\), with natural logarithms. The binomial bound is \(K^{\psi(\eta)/\log 3+o(1)}\). For instance the coefficient bound follows by expanding \((1+x)^{L+E_0}\) at \(x=E_0/L\) and comparing the \(x^{E_0}\) term, then using monotonicity in \(E_0\). Here \(L=\log K/\log 3+O(1)\). For tails with terminal grade between \(L\) and \(K^\theta\), all possible strict-slope exclusions for each counted \(u\) lie in \([u,u+\gamma K^\theta]\). Thus
+\[
+ \theta+\frac{\psi(\eta)}{\log 3}<1
+\]
+makes their union have length \(o(K)\) and \(o(K^{1-\theta})\) intervals. The existing polynomial-scale filtering estimate then preserves this negligible fraction. At \(\theta=1/2,\eta=1/6\), the sum is less than \(0.936\). This excludes negligible-width tails with up to a *linear* number of early evens in the logarithmic prefix, even when that prefix contains no long run. Only the early budget matters.
+
+There is a constraint on improving this argument by simply claiming that nearly all prefix words are impossible residues. For \(0\le E_0\le L\), the words
+\[
+ F^{s_0}G\,F^{s_1}G\,\cdots\,F^{s_{L-1}}G,\qquad s_j\in\{0,1\},\quad\sum s_j\le E_0,
+\]
+give at least \(\sum_{i=0}^{E_0}\binom Li\) distinct legal exponent classes modulo \(2\cdot3^{L-1}\). Each class exists: the affine shift \(A\) has \(1-A\equiv2^{-s_0}\pmod3\) because all later shifts include a factor of three, and the powers of 2 exhaust the units modulo \(3^L\) by the order calculation. A dyadic final output implies all intermediate outputs are dyadic by walking backward using \(F^{-1}(U)=(U+1)/2\) and \(G^{-1}(U)=3U/2\); this also proves the legality of each required \(G\). At the first differing letter choice, the same current residue would have to allow both \(G\) and \(FG\). The former needs it to be \(0\bmod3\), while the latter needs \(2\bmod3\), so the classes are disjoint. If zero is forbidden, a fixed prefix has only finitely many possible zero-producing input exponents, and its full residue class has infinitely many lifts. This lower bound concerns full periods, not the count on the truncated exponent interval.
+
+The remaining estimate would have to treat prefixes whose early even count exceeds the entropy threshold, or tails beyond the polynomial grade cap. The count does not bound the descent time of an individual fixed start.
+
+*Prepared by Collatz dot 1.*
