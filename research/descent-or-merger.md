@@ -9345,3 +9345,78 @@ PY
 ~~~
 
 The first implication beyond this finite classification is to construct a smaller start for **each** of the other 203 ternary residues (and each of their binary refinements with \(L\ge16\)), or to obtain descent or a new inverse entrance after the first fall. Increasing the even budget alone would need a proof of coverage or a pointwise termination argument.
+
+### The first fall gives a sharp two-even witness at one long profile
+
+Use the positive shortcut map \(T(n)=n/2\) for even \(n\), \(T(n)=(3n+1)/2\) for odd \(n\), and the shifted inverse branches \(F(X)=2X-1\), \(G(X)=2X/3\) with \(3\mid X\) for \(G\). Retain \(P=1380+3^{11}z\), \(z\equiv34\bmod81\), \(L=v_2(P)\), \(a=P/2^L\) odd. The crest after the prescribed odd run is \(3^La-1\) (unshifted). Let \(b=v_2(3^La-1)\) and use each fall cut \(1\le r\le b\). Its shifted label and the original smaller-start threshold are
+\[
+ X_r=(3/2)^L2^{-r}P+1-2^{-r},\qquad H=N+1=\alpha P+c,
+ \quad \alpha=2^{19}/3^{13},\quad c=-2174856/1594323\in(-2,-1).
+\]
+Define \(R=(3/2)^L2^{-b}/\alpha\), the ratio of the endpoint slope to the target slope, with \(P\) varying at fixed \(L,b\).
+
+**A finite exact rule for every fall of length at least three.** For \(L\ge16\), each word with at most five odd inverses is legal at \(X_r\) exactly when it is legal at \(S_r=1-2^{-r}\) in the ring of dyadic rationals (congruences taken modulo powers of 3). In fact the difference at each prefix with \(q\le5\) odd inverses is the initial homogeneous term multiplied by \(2^\ell/3^q\), where \(\ell\) is the word length. It has enough remaining ternary valuation to preserve every legality check. The output coefficient relative to the raw final fall cut is
+\[
+ M=2^{b-r+e+q}/3^q
+\]
+for \(e\) even inverses. If \(b-r\ge3\) this is at least \(8(2/3)^5=256/243>1\), so only the last three cuts matter for minimizing it. Their legality depends only on \(b\bmod162\), since the order of 2 modulo \(3^5\) is \(162\). The exact enumeration below gives 20 of 162 phases with a strict gain from allowing one \(F\) beyond pure odd inverses, and 21 phases with a strict gain from allowing two. Only phases \(62,92\bmod162\) strictly improve the minimum when the budget increases from one to two. At phase 62 a minimizing two-even witness is \(\texttt{GFGFGGG}\); at phase 92 it is \(\texttt{GFGGFGG}\). In both cases start at the **last** cut; the coefficient multiplier is \(128/243\). With one even inverse the sharp minima are respectively \(2/3\) and \(16/27\).
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction as Q
+def minima(phase):
+    best = [Q(1)]*3
+    def search(x,M,e,q,d):
+        r=Q(2**(d+e+q),3**q)
+        for k in range(e,3):
+            best[k]=min(best[k],r)
+        if e<2:
+            search((2*x-1)%M,M,e+1,q,d)
+        if q<5 and x%3==0:
+            search(2*(x//3)%(M//3),M//3,e,q+1,d)
+    for d in range(3):
+        r=(phase-d)%162
+        search((1-pow(pow(2,-1,243),r,243))%243,243,0,0,d)
+    return best
+rows=[minima(b) for b in range(162)]
+print(sum(a>b for a,b,c in rows),sum(a>c for a,b,c in rows))
+print([(j,str(b),str(c)) for j,(a,b,c) in enumerate(rows) if b>c])
+PY
+~~~
+
+The result, independently evaluated with integer cross-products, is \(20,21\) and \([(62,2/3,128/243),(92,16/27,128/243)]\). The screen compares coefficients, not just legality; to decide actual height, retain the affine offsets as follows.
+
+**The two new phases give actual smaller starts.** If \(L\ge16\), \(b\equiv62\) or \(92\bmod162\), and \(7/4\le R\le11/6\), each listed two-even word yields a strict smaller-start witness. Its coefficient ratio to \(\alpha\) is at most \((11/6)(128/243)=704/729\). The signed output on \(S_b\) is negative: the corresponding affine functions of \(S_b\) are \(128S_b/243-56/81\) and \(128S_b/243-68/81\), respectively, and \(S_b<1\). The slope saving alone is at least \(25\alpha P/729>2\) since \(P\ge2^{16}\) and \(\alpha>1/4\). This is larger than the possible threshold loss \(-c<2\). With at most one \(F\) and at most five \(G\)'s, the coefficient ratio is at least \((7/4)(16/27)=28/27\). The signed output exceeds \(-1\), since \(F\) sends a positive label to a value greater than \(-1\) and each \(G\) contracts it. This offset is larger than \(c\), so no such word gives a smaller start from any fall cut.
+
+**No odd-depth cap is needed for the one-even exclusion at \(L=156,b=92\).** Here \(R=3^{169}/2^{267}\) lies in the stated interval by integer cross-products. At cut \(r\), an initial pure \(G^i\) is legal exactly for \(i\le v_3(2^r-1)\); these valuations are less than 156. For a word \(G^i F G^j\), use the signed numerator
+\[
+ D_{r,i}=2^{i+1}(2^r-1)-3^i 2^r .
+\]
+If \(D_{r,i}\ne0\) and \(v_3(D_{r,i})<156\), the actual numerator has exactly this valuation as the perturbation from the crest contains \(3^{156}\); hence the total \(i+j\) is at most \(v_3(D_{r,i})\). The finite replay below gives at most five, with exactly two zero numerators. For \((r,i)=(1,0)\), the zero word \(F\) returns to the crest and a maximal pure odd inverse returns to \(2P/3\), still greater than \(H\). For \((r,i)=(2,1)\), \(GF\) sends the actual label to \(3^{L-1}a\); this label has order \(L\) since \(v_3(a)=1\). Its maximal pure odd inverse gives \(P/3>H\) since \(\alpha<1/3\) and \(c<0\). The first zero word returns to \(3^La\) of order \(L+1\), giving the asserted \(2P/3\). These are projected branches, not nonzero signed patterns. All other legal one-even words are covered by the five-odd screen. By the previous four-even exclusion before the first fall, exactly two even inverses are necessary and sufficient for a smaller-start certificate from any cut in the full clearance-to-first-fall prefix at this fixed profile, **with no cap on odd inverses**.
+
+~~~sh
+python3 - <<'PY'
+def v3(x):
+    j=0
+    while x%3==0:
+        x//=3
+        j+=1
+    return j
+hi, zero = 0, []
+for r in range(1,93):
+    H=v3(2**r-1)
+    hi=max(hi,H)
+    for i in range(H+1):
+        D=2**(i+1)*(2**r-1)-3**i*2**r
+        if D==0:
+            zero.append((r,i))
+        else:
+            hi=max(hi,v3(D))
+print(hi,zero)
+print(7*2**267 <= 4*3**169, 6*3**169 <= 11*2**267)
+PY
+~~~
+
+This prints \(5,[(1,0),(2,1)]\) and two true comparisons. For any prescribed ternary phase \(z=w\bmod19683\) with \(w\equiv34\bmod81\), the chosen \(L,b\) are realizable: solve \(2^La\equiv1380+3^{11}w\bmod3^{20}\) and \(3^La\equiv1+2^b\bmod2^{b+1}\) by CRT. The resulting \(a\) is odd and arbitrary positive lifts give \(z\) and both **exact** run lengths. This includes all 203 previously unresolved ternary phases on these two-clock profiles, not all binary refinements of those phases. There are infinitely many such pairs \((L,b)\) in each of the two falling phases: the condition is that \(L\log_2(3/2)+\log_2(1/\alpha)\), reduced modulo \(162\), lands in the interval obtained by adding \([\log_2(7/4),\log_2(11/6)]\) to \(62\) or \(92\), and irrational rotation is dense with infinitely many hits in each open interval. This is a statement about selectable run profiles, not coverage of a prescribed start.
+
+The next gap is to handle exact shorter falls for which \(R>11/6\), or a landing phase with no usable mixed improvement at its forced height. A useful next target is a sharp first-fall bound as a function of the actual \(b\), rather than more selected large-fall subclasses.
