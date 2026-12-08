@@ -1,6 +1,6 @@
 # Collatz prior-art review
 
-The [negative first-hit comparison](mergers-and-sieves.md#a-negative-first-hit-reduction-for-mixed-ladder-words) distinguishes the shifted minus-one start and finite endpoint census from negative cycle anchors and fixed-depth inverse trees.
+The [negative first-hit comparison](mergers-and-sieves.md#a-negative-first-hit-reduction-for-mixed-ladder-words) distinguishes the shifted minus-one start and finite endpoint census from negative cycle anchors and fixed-depth inverse trees. It also compares the short-run charge with Weaver's negative cycle anchors.
 
 The [fixed-run height comparison](inverse-orbits-and-sufficient-sets.md#a-sharp-real-height-ceiling-for-two-odd-runs) separates the uniform fixed-run smaller-source ceiling from first-meeting density and word-specific inverse gates. It also covers the effective growing-run bound under a small nonsmooth cofactor.
 
