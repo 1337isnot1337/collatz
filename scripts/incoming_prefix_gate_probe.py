@@ -48,6 +48,9 @@ def main():
     p.add_argument("--input",required=True)
     p.add_argument("--max-odd",type=int,default=16)
     p.add_argument("--reference",required=True)
+    p.add_argument("--first",type=int,default=54)
+    p.add_argument("--exclude-parent")
+    p.add_argument("--parent-depth",type=int,default=54)
     a=p.parse_args()
     R=a.max_odd
     common=max(max(clock_row(r,0)["trimmed_floor"] for r in range(1,R+1)),
@@ -58,7 +61,7 @@ def main():
     if not roots or min(roots)<floor:
         raise ValueError("target below the proven floor")
     gates,e,p=catalog(R,common)
-    rows=[cut(u,54,2000,gates,R) for u in roots]
+    rows=[cut(u,a.first,2000,gates,R) for u in roots]
     reference=Path(a.reference).read_bytes()
     prior=json.loads(reference)
     r0=prior["max_odd"]
@@ -73,8 +76,12 @@ def main():
         reference_sha256=hashlib.sha256(reference).hexdigest())
     if r0<R:
         extra=[]
+        excluded=set()
+        if a.exclude_parent:
+            parents=json.loads(Path(a.exclude_parent).read_text())
+            excluded={row[0] for row in parents["roots"]}
         for u,j,pos,ws in normalized:
-            if pos[-1]<pos[r0]:
+            if pos[-1]<pos[r0] and u%(1<<a.parent_depth) not in excluded:
                 a0,b,r,q,m,x=ws[-1]
                 def leg(n,t):
                     count=0
@@ -83,7 +90,7 @@ def main():
                         count+=odd
                         n=(3*n+1)//2 if odd else n//2
                     return n,count
-                if not (0<m<u and r<=q and pos[-1]==max(54,a0)
+                if not (0<m<u and r<=q and pos[-1]==max(a.first,a0)
                         and 2**b*3**(q-r)<=2**a0
                         and leg(u,a0)==(x,q) and leg(m,b)==(x,r)):
                     raise RuntimeError("invalid additional witness")

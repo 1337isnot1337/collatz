@@ -1319,6 +1319,17 @@ PY
 python3 scripts/weight_twelve_inner_clock_layer.py --mask /tmp/depth54-frontier.json --first-high 54 --high 6 --clock 61 62 64 65 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth54-six-clock61-65.json
 ~~~
 
+### Twelve more first-bit positions close at one depth-58 root
+
+The expanding-prefix catalog through 18 visitor odds was replayed on the 781 five-high roots of the standard filtered mask. It examined 1,655,224 words and pruned 185,468 before extension. The final target floor is 25,598,565. All cutoffs and selected witnesses through cap 16 matched the committed reference. Filter the gains by the 27 additional depth-54 parent exclusions above: only one live improvement survives. The other broad-mask gain (seven positions at $u=20266748078981147$) belongs to an already excluded parent.
+
+At $u=45036013453574215$, the literal first drop is at 78; cap 16 cuts at 77. Literal iteration under the positive shortcut map gives $T^{65}(u)=T^{22}(39043074016878591)=1202113376274291545$, with respectively 44 and 17 odd departures. Thus for every integer $t\ge0$, $u+2^{65}t$ merges with $39043074016878591+2^{22}3^{27}t$, by parity transport on both legs. The visitor is strictly smaller at $t=0$ and stays smaller since $3^{27}<2^{43}$. The additional cut excludes any least nonconvergent completion whose first remaining set bit is in positions 65–76. The remaining positions 58–64 still need descendant certificates if using this cut alone. Cap 18 adds no position on the 688 live roots beyond cap 17, and this comparison does not exclude witnesses of larger odd count. Both legs and the transport inequality were checked separately by literal integer iteration. This is a root pruning result, not a new closed class.
+
+~~~sh
+python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
+python3 scripts/incoming_prefix_gate_probe.py --input /tmp/depth58-frontier.json --first 58 --max-odd 18 --reference results/weight-twelve-depth58-five-high-cuts.json --exclude-parent results/weight-twelve-depth54-six-clock61-65.json | cmp - results/weight-twelve-depth58-prefix18-summary.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
