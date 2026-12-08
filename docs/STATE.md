@@ -1,5 +1,9 @@
 # Research state
 
+## Research checkpoint: mixed-suffix affine threshold
+
+For \(n=2^a u-1\) with odd \(u\), any realized suffix word of length \(t\) after the initial rising odd block has an exact descent numerator \(Pu+Q\), where \(P=2^{a+t}-3^{a+s}\) and \(Q=3^s-B_v-2^t\). Thus \(P>0\) gives descent only above the start-dependent threshold \(u>-Q/P\); coefficient crossing alone is insufficient when \(Q\le-P\). [Detailed criterion](../research/first-descent-universal-block.md#mixed-suffix-affine-criterion-new-exact-reduction) The unresolved step is to control the least legal cofactor in every suffix class or force a pure block meeting the universal threshold.
+
 ## Research checkpoint: parity-class reduction for a coefficient crossing
 
 For the shortcut map (T), fix a length (j\ge1) parity word (w) with (s) odd symbols. Terras's affine iterate gives (2^jT^j(n)=3^s n+B_w). All starts realizing (w) form one residue class (n=r_w+k2^j), where (r_w) is the least positive representative. If (3^s<2^j), then (T^j(n)-n=[B_w-(2^j-3^s)n]/2^j) decreases strictly along this class. Consequently, the entire class descends iff (T^j(r_w)<r_w). This finite-per-length reduction does not give a uniform bound on (j): (T^8(7)=8) although (3^5/2^8=243/256<1). The remaining implication is to control exceptional least representatives or force a descending block. [Detailed argument](../research/first-descent-residue-reduction.md)
