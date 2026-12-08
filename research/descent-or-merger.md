@@ -8669,3 +8669,21 @@ Use the positive shortcut map \(T(x)=x/2\) on even \(x\) and \((3x+1)/2\) on odd
 For a deadline \(n\), the proportion of reduced pairs not known to meet by that deadline can be bounded from below without the absorption theorem. On every current binary cylinder, \(x_n=T^n(v)\) takes the form \(c+3^{q_x}t\) with \(t\) free and its next parity fair. The parity difference of the two current values is fixed on the cylinder, since their coefficients in \(t\) are both odd. Hence \(h\) holds when the parities agree, and otherwise makes a fair \(+1\) or \(-1\) change. This can be sampled by an ordered sequence of independent fair signs used only at change steps, with unused signs continued even if no more changes occur. There are at most \(n\) changes by time \(n\). If a simple walk \(S_j\) starting at zero stays above \(-2\) for its first \(n\) signs, the physical level starting at 2 has not hit zero by time \(n\). Reflection at \(-2\) gives the probability \(\Pr(-1\le S_n\le2)\), of order \(n^{-1/2}\) by the central binomial coefficient. These cylinders cannot carry a whole-class merger, even with different clocks at most \(n\): the two slopes are \(3^u/2^i\) and \(3^{w+2}/2^j\), and equality forces \(i=j\) and \(h_i=0\). For each remaining unequal-slope comparison there is at most one integer coincidence per cylinder. There are finitely many comparisons at fixed \(n\), so removing such singletons does not change natural density. Consequently the relative density of pairs with no actual meeting with both clocks at most \(n\) is at least \(\Pr(-1\le S_n\le2)\) for every fixed \(J\), uniformly in \(J\) in the value of the bound. This also lower-bounds the same absolute deadline failure for the original pairs. The argument specializes the existing relation-chain obstruction to this residual; it does not claim novelty for the square-root exponent.
 
 The remaining implication is for **each** admissible cofactor at **each** \(J\): exhibit a finite meeting, or transport its orbit defect to a strictly lower rank. Density-one absorption and finite word libraries, even ones with arbitrarily large fixed horizons, do not settle this. The explicit \(-1,-7\) shadow gives a structured family on which to investigate what happens after the first new binary digit.
+
+
+### Clearing the signed pair still leaves an extra clock gap
+
+In the opposite cofactor take any \(v=2^D u-1>0\), \(D\ge3\), \(u>0\) odd. Let \(b_j=2\lfloor j/3\rfloor+\mathbf1_{j\bmod3\ne0}\), and let \(s_j\) be \(-7,-10,-5\) at phases \(0,1,2\). Using the same shortcut map, for \(0\le i,j\le D\) the positive values are exactly
+\[
+ X_i=3^i2^{D-i}u-1,\qquad Y_j=3^{2+b_j}2^{D-j}u+s_j.
+\]
+Indeed the differences from the negative fixed point and three-cycle are initially \(2^D u,9\cdot 2^D u\), and multiply by either \(1/2\) or \(3/2\) at each step that copies the signed parity. The counts are \(i\) and \(b_j\).
+
+There is no meeting at any two clocks at most \(D\). For \(i\ge3,j\ge1\), the residues modulo 27 are \(-1\) and \(s_j\), all distinct from \(-1\). For \(i\ge3,j=0\), use modulo 9 instead. For \(i\le2\) we have \(X_i+1\le(9/4)2^D u\), while \(Y_j+1\ge(27/4)2^Du-9\): for \(j=3m+r\), the coefficient of \(2^Du\) on the right is \((9/8)^m\) times \(9,27/2,27/4\), according to \(r=0,1,2\). Since \(D\ge3\), the latter height is strictly greater.
+
+Write \(d=D-2-b_D\). If \(d\ge0\), then for **every** \(D\le i,j\le D+d\),
+\[
+ X_i+1\ge 2^{-d}3^D u,\qquad
+ Y_j+1 < (3/2)^d3^{2+b_D}u=2^{-d}3^D u .
+\]
+For any positive integer \(z\), \((T(z)+1)/(z+1)\) lies in \([1/2,3/2]\); apply this to the two values at \(D\), using \(s_D+1<0\). Thus the first equal-clock merger, if any, occurs strictly after \(D+d\), where \(d=D/3+O(1)\). If \(d\ge2\), the same inequality for the left clock excludes \(D\le i\le D+d,\ j\le D\): in the copied prefix the maximum right multiplier is at most twice its multiplier at \(D\), by the three phase coefficients above, and \(3^d/2^d>2\). The only remaining clock rectangle up to \(D+d\) has the left arm before clearance and the right arm after it. Settling that mixed rectangle would sharpen the asynchronous bound; even excluding it would still leave later clocks and would not prove that a merger exists.
