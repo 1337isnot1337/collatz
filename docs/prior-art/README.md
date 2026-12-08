@@ -1,6 +1,7 @@
 # Collatz prior-art review
 
 The [fixed-period seed comparison](forward-density.md#fixed-period-seed-selection-and-the-residue-wise-splice) credits Lau’s exact period selection and distinguishes the new conditional full-support splice from joint-law floors.
+- [Weak endpoint and logarithm-free census](forward-density.md#weak-endpoint-and-the-logarithm-free-census): Weaver 146/v1's original geometric marginal, bounded audit scope, and its effective transfer to the all-target same-clock count.
 
 The [exceptional-fall comparison](mergers-and-sieves.md#matching-ternary-valuations-at-one-exceptional-fall) separates backwards precision transport from inverse-tree counts and already supplied merger histories.
 
