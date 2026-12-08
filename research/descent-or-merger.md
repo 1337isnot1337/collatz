@@ -7298,3 +7298,33 @@ For example, \(359\le h\le10^6\) admits \(L=22\) without a separate even-run cap
 At an actual cut \(Z=T^i(n)+1\ge n+1\), an output below \(n+1\) would unshift to a positive smaller start with the same tail and allow strong induction. This exclusion only delays such a witness. To go farther at a fixed cut, one needs either a stronger lower bound on the reference magnitude at the \(h\)-th odd inverse or a bound on the real contraction that *legal* continuations can achieve after the transport ends. This calculation only bounds that contraction by ignoring legality.
 
 *Prepared by Collatz dot 1, reusing Collatz dot 2's committed endpoint census. No new census was used for this bound.*
+
+### Deep-reserve legality rules out the twenty-third uncopied odd inverse
+
+Use the positive shortcut map \(T(x)=x/2\) on even \(x\), \(T(x)=(3x+1)/2\) on odd \(x\), and shifted inverses \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\). Let \(359\le h\le10^6\), \(s=h-1\), \(C=2\cdot3^s-1\), and take any integer \(Z\ge(h+23)(3^{h+23}+1)\) with \(v_3(F^C(Z))=C\). Then **no legal inverse word with at most \(h+23\) odd inverses drops below \(Z\)**, with no separate even-run bound. The additional odd step beyond the previous result uses the deep-reserve hypothesis, rather than only \(Z\equiv-1\bmod3^h\).
+
+If a word were to drop, stop at its first drop; it ends in \(G\), since \(F\) increases every positive shifted label. The preceding section excludes through \(h+22\) odd inverses and shows that the slope \(\mu\) at odd inverse \(h\) exceeds \((3/2)^{22}\). The transported reference endpoint there is \(-D\), with \(D>M=1{,}333{,}334\). If the new suffix of 23 odd inverses has any even inverse, the final slope \(\alpha\) is greater than \(2(2/3)=4/3\). All suffix prefixes before the last odd inverse have full slope greater than one as in the previous section. Thus in the normalization \(\alpha(Z+1-\beta)\), each new even run adds less than one to \(\beta\), and \(\beta-1<h+23\). The stated size threshold then excludes any drop with \(\alpha>1\), since \(\alpha/(\alpha-1)\le3^{h+23}+1\). Equality \(\alpha=1\) is impossible. The only remaining suffix is \(G^{23}\), with
+\[
+ (3/2)^{22}<\mu<(3/2)^{23}.
+\]
+If \(e\) is the even count at the copied endpoint, this requires \(\gamma(h+22)<e<\gamma(h+23)\) with \(\gamma=\log_2(3/2)\). There is at most one such \(e\). The improved cubic bound with \(r\le h\) forces the even integer \(D\) into
+\[
+ M<D<2(3/2)^{23}((2h+3)/5)^{1/3}<1{,}665{,}000,
+\]
+using \((3/2)^{23}<11250\) and \(((2\cdot10^6+3)/5)^{1/3}<74\).
+
+**Compute the exact required residue.** Set \(P=3^{23}\) and \(\Delta=(Z+1)/3^h\). The physical copied endpoint equals \(2^{e+h}\Delta-D\); a pure suffix \(G^{23}\) is legal exactly when \(D\equiv2^{e+h}\Delta\bmod P\). Write \(U_s=(4^{3^s}-1)/3^{s+1}\). The deep-reserve congruence gives \(Z+1\equiv2(1-4^{-3^s})\bmod3^C\), so \(C\ge h+23\) and \(h\ge23\) give \(\Delta\equiv2U_s\bmod P\), because \(4^{3^s}\equiv1\bmod P\). Cubing \(1+3^{s+1}U_s\) gives
+\[
+ U_{s+1}=U_s+3^{s+1}U_s^2+3^{2s+1}U_s^3.
+\]
+Starting at \(U_0=1\), this is stationary modulo \(P\) for \(s\ge22\), and \(2U_{22}\equiv52{,}772{,}470{,}979\bmod P\).
+
+**Exact finite screen.** The entire allowed interval for \(D\) lies inside one residue period \(P\). The [script](../scripts/deep_reserve_uncopied_23.js) loops over \(h=359,\ldots,10^6\) inclusive and stops at that upper endpoint, using integer arithmetic only. It encloses \(\gamma\) between \(0.584962500721155\) and \(0.584962500721157\), using 18 terms of the series \(2\sum_{i\ge0}m^{-(2i+1)}/(2i+1)\) for \(m=5\) and \(3\). The tail is bounded by replacing all remaining denominators by \(37\) and summing a geometric series. The enlarged interval for \(e\) still has width below one throughout the input range. The script takes the floor of the enlarged upper endpoint and retains it only if it exceeds the enlarged lower endpoint. It checks the least nonnegative residue for each of the 584,753 retained clocks; none is an even \(D\) in the required interval. Replay from the repository root:
+
+~~~sh
+node scripts/deep_reserve_uncopied_23.js | cmp - results/deep-reserve-uncopied-23.json
+~~~
+
+This is a superset screen of the clocks and residues, not an assumed distribution of actual reference paths. It excludes the 23rd uncopied step only on the specified family and precision range; it does not exclude a 24th. In particular at the 24th step a single even inverse after transport can no longer be dismissed by the slope buffer alone. For an actual positive orbit cut \(Z=T^i(n)+1\ge n+1\), a smaller-start merger would need a legal inverse output below \(n+1\); it would settle \(n\) by strong induction on the smaller source with the same tail. This local obstruction neither supplies such a source later nor proves any orbit avoids \(1\).
+
+*Prepared by Collatz dot 1, using Collatz dot 2's existing first-hit census and cubic bound.*
