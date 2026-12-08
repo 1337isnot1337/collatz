@@ -4474,3 +4474,40 @@ set -o pipefail
 python3 scripts/weight_twelve_refinement62_shards.py --depth 70 --worker /tmp/worker-refinement70 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth70-seven-high.json
 ~~~
+
+### Six-high clocks 80 and 81 and the depth-70 short tails
+
+Use $T(x)=x/2$ for positive even $x$ and $T(x)=(3x+1)/2$ for positive odd $x$. From the retained depth-66 mask, select the 29 six-high roots with first literal clocks 80 or 81. The same [internal-node induction](#the-first-seven-depth-66-six-high-clock-layers) applies: at a partial start, an added bit above a certified cutoff preserves the parity witness, and a bit below it consumes one of the six remaining bits of the recursively checked subtree. The two exact evaluators agree on every root. Separate literal iteration confirms the maxima.
+
+| Root clock | Roots | Partial nodes | Above-floor literals | Inner merger cuts | Largest visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 80 | 9 | 8,789,427 | 170,130,734 | 3,380,645 | 817 |
+| 81 | 20 | 23,776,812 | 468,601,229 | 9,157,580 | 948 |
+
+The 948 witness has bits $0,1,2,6,44,65,74,158,172,270,333,428$. At depth 66 no six-high complete low-bit leaf can lie below $2^{71}$, because only five bit positions are available there. As in the earlier clock layers, run the recursion on $n\bmod2^{948}$ for any positive $n$ in these 29 classes with at most twelve ones below bit 948. With no next represented bit at a partial node, all unseen bits of $n$ are above the cutoff. The result is a strict drop or an orbit merger with a smaller positive start. Both contradict least nonconvergence. Thus these 29 classes require thirteen ones below bit 948, with no constraint on the higher bits. The 948 statistic is not a strict-drop promise for merger-pruned starts.
+
+For the depth-70 children descending from the seven-high parents, select the 67 roots with three or four bits left. Here both evaluators use strict descent alone. They agree byte for byte on the entire receipt:
+
+| Remaining bits | Roots | Partial nodes | Above-floor literals | Below-floor skips | Maximum clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 13 | 5,239 | 96,853 | 0 | 430 |
+| 4 | 54 | 326,132 | 6,084,421 | 0 | 633 |
+
+Any complete low-bit leaf has at least three ones above bit 69, but only bit 70 is available below $2^{71}$. The same induction on $n\bmod2^{633}$ therefore shows that **every** positive start in these 67 classes with at most twelve ones below bit 633 strictly descends by clock 633. The maximizing start has bits $0,1,2,6,40,66,67,69,82,233,248,394$ and its first drop was confirmed by literal iteration. Both replays stop at the first drop on a literal branch and abort after 2,000 steps if any required witness is absent.
+
+There are now 911 unexcluded classes at depth 66 (734 five-high and 177 six-high), plus 139 depth-70 classes (80 five-high, 48 six-high and 11 seven-high) over the separately refined parents. These counts refer to the weight-twelve frontier, not to all possible starts.
+
+~~~sh
+set -o pipefail
+# With the two weight-inner binaries built just above:
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth66.json \
+  --first-high 66 --high 6 --clock 80 81 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 5 \
+  | cmp - results/weight-twelve-depth66-six-clock80-81.json
+# With the sparse-prefix and B=16 sparse-tail binaries built above:
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth70-seven-high.json --first-high 70 --max-high 4 \
+    --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth70-seven-up-to-four-high.json
+done
+~~~
