@@ -8438,3 +8438,37 @@ Here \(\gamma/\log_2 3<1/2\) and \(1/\log_2 3>1/2\). After the second ladder, wi
  <\frac{(10/7)X/Z+1}{X-1}.
 \]
 If \(H<Z\), this gives \(D_2<((10/7)X+Z)/(X-1)<2\), since \(X>2Z\) and \(Z\ge1000\). But the shadow after clearance is a nonzero negative integer and the last letter \(G\) makes that integer even: if its predecessor is an integer, the output is even. Here the predecessor is integral, because \(t_1+t_2>r\) already and there are at least two \(F\)'s. This contradiction rules out both ladders together through \(r+h\) odds, without a cap on either even run. It does not bound the first time a third ladder can renew precision or exclude a two-ladder route past \(r+h\).
+
+### Twelve ladders are sharp on the copied sixth-fall rays
+
+Retain the hypotheses and notation of the sixth-fall selector, in particular \(Z\ge1000\), \(h=v_3(Z+1)\), \(k=2,3\), and site \(U=2^k A^r Z\). A *ladder* is a nonempty block \(F^bG^t\), \(b,t\ge1\). Consider fresh words starting with \(F\) and using at most \(r+h\) letters \(G\) in total. A witness can be trimmed after its first arrival below \(Z\), which must end in \(G\); thus a witness with at most \(\ell\) even runs can be taken as a concatenation of at most \(\ell\) ladders. Initial retracing by \(G\)'s just selects a smaller \(r\).
+
+**Claim.** At every interior site \(r\ge1\), at least 22 ladders are necessary. At the \(8Z\) anchor no such word is possible. At the \(4Z\) anchor, at least twelve ladders are necessary, and independently at least 24 odd inverses are necessary (with no ladder cap for the odd bound). The word \((FG^2)^{12}\) attains both, on every lift with \(h\ge24\). Consequently the entire specified sixth-cut corridor on the deep-reserve family with \(h\ge24\) has a genuine smaller source, not just the selected one-ladder lifts. This concerns one corridor, not all positive starts.
+
+**A product in shifted magnitudes.** Write \(D>0\) for the absolute magnitude on the signed replay from \(-2^k A^r\). Its letters act by \(D\mapsto2D+1\) and \(D\mapsto D/A\). The physical and shadow paths differ by \((Z+1)\) times the homogeneous coefficient \(\sigma\) relative to the initial \(Z\). The initial coefficient is \(D_0=2^k A^r\); the initial difference has order \(r+h\). Each required \(G\) up to the odd cap is thus legal on the replay, since the discrepancy before it is divisible by three. For an \(\ell\)-ladder word with magnitudes \(D_i\) at ladder ends and losses
+\[
+ \Pi=\prod_{i=1}^{\ell}\left(1+\frac{1-2^{-b_i}}{D_{i-1}}\right),
+\]
+the identity \(D_i=2^{b_i} A^{-t_i}(D_{i-1}+1-2^{-b_i})\) telescopes to \(\sigma=D_\ell/\Pi\). The physical endpoint is exactly
+\[
+ H=(Z+1)\sigma-D_\ell=D_\ell\big((Z+1)/\Pi-1\big).
+\]
+A word using at most \(r\) odds cannot lower the physical height below \(Z\), since its starting height is \(2^k A^r Z\), its \(F\)'s increase height, and each \(G\) contracts by \(A\). It suffices to consider a word using more than \(r\) odds.
+
+**Interior sites.** The shadow begins with denominator \(2^r\) in lowest terms. After exactly \(r\) letters it first becomes integral, since each legal step removes exactly one power of two until clearance. If there have been \(B\ge1\) even inverses at clearance, its magnitude is at least \(2^k 3^B\ge12\). Before clearance, at any ladder end after \(\nu\le r\) letters there have already been \(B\ge1\) even inverses and the magnitude is at least \(2^k3^B A^{r-\nu}\ge12\), by dropping the positive \(F\)-offsets. After clearance the magnitude cannot enter \(\{4,6,9\}\): for integral inputs the only previous labels leading into \(4,6,9\) are respectively \(6,9,4\). It remains at least four since \(F\) increases magnitude and the least multiple of three at or above four is six. Hence any subsequent ladder end is even and at least eight. An end at eight cannot precede another ladder: \(D\equiv2\bmod3\) is fixed by \(2D+1\bmod3\) and forbids \(G\). Thus \(D_0\ge6\), every intermediate ladder end is at least ten, and \(D_\ell\ge8\). For \(\ell\le21\),
+\[
+ \Pi\le (7/6)(11/10)^{20} < 8008/1008 \le 8(Z+1)/(Z+8).
+\]
+The strict comparison follows by cross multiplication; the last function increases for \(Z>0\). The endpoint identity gives \(H>Z\), proving the interior bound. The \(8Z\) anchor has physical residue 1 modulo three, locking it as in the selector.
+
+**The \(4Z\) anchor and minimum ladder count.** Here \(D_0=4\). A ladder that stays on \(4\to9\to6\to4\) uses \(FG^2\), or stops one step short at six; its factor in \(\Pi\) is \(9/8\). After the first departure there is no return by the same integer predecessor observation. The departing factor is at most \(5/4\); subsequent factors are at most \(11/10\), since intermediate ladder ends are at least ten. With at most eleven ladders and a departure, \(\Pi\le(5/4)(9/8)^{10}<5\) and \(D_\ell\ge8\), so \(H>Z\). With no departure, even the lower bound \(4[(8/9)^{11}(Z+1)-1]\) exceeds \(Z\) for \(Z\ge1000\).
+
+**The odd count and an actual witness.** At this anchor apply [Weaver's negative-five product](https://rstation.ai/problems/collatz/papers/178/v1), §7, to \(p=D+1\), the ordinary negative-state magnitude. The \(F\) doubles \(p\); a \(G\) ending at \(u\) has actual ratio \((2/3)(1-1/(3u))^{-1}\). The first two factors along the cycle are \(21/20\) and \(15/14\), with product \(9/8\); the first is less than \(\sqrt{9/8}\). After departing, every odd-inverse endpoint is an odd magnitude \(u\ge9\), so its factor is at most \(27/26<\sqrt{9/8}\). Therefore after any \(t\) odds the total factor is at most \((9/8)^{t/2}\), and the homogeneous coefficient from the signed \(4Z\) comparison satisfies \(\sigma\ge (4/5)(D+1)(8/9)^{t/2}\). For \(t\le23\), the endpoint \(H\) is then at least \(4[(8/9)^{23/2}(Z+1)-1]>Z\); use \(D\ge4\) and \(16\cdot 8^{23}\cdot1001^2>9^{23}\cdot1004^2\). For \(h\ge24\), the twelve laps are legal by exact copying and give
+\[
+ H=4(8/9)^{12}(Z+1)-4<Z
+\]
+since \(4\cdot8^{12}<9^{12}\). Every label is a positive physical integer and each lap is an inverse word. Reversing the visitor path to \(4Z\), taking the \(j+2\) actual odds up to \(9P\), and then the forward word from that crest to the sixth cut makes \(H-1\) and \(Z-1\) share a forward state.
+
+For \(h<24\) the copied anchor cannot cross regardless of ladder count. At the interior sites, the exclusion is still bounded by 21 ladders, and no claim covers words that consume fresh ternary digits. The next question is whether a route on those smaller reserves first crosses by a higher-ladder interior path or only after breaking the copied precision.
+
+*Prepared by Collatz dot 1. The classical negative-five cycle and its odd-product comparison are credited to Lagarias and Weaver respectively; the simultaneous exact anchor threshold and interior ladder lower bound concern the two upward rays of this sixth-fall corridor.*
