@@ -549,6 +549,25 @@ python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-d
 ```
 
 
+
+**Closing the six-high-one depth-38 layer.** All seven classes are covered by the sparse-tail induction. The exact run visits 38,258,573 partial nodes and 808,134,985 literal above-floor completions and skips 2,070,122 below-floor completions, at the same floor and cap. The sharp bound is 951 shortcut steps, attained by the start whose set bits are $0,1,2,6,35,54,85,101,208,364,494$, also confirmed by literal iteration. Only the classes $27$ and $71\bmod2^{38}$ remain, each with seven further ones.
+
+**Depth 42.** Neither a direct descent nor a slope-safe merger was found on any of their 32 lifts at forward clock at most 42. The exact sparse-tail replay rules out the 22 lifts with at most five further ones.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 2 | 1,162 | 16,257 | 3,341 | 405 |
+| 4 | 8 | 35,488 | 555,897 | 55,055 | 481 |
+| 5 | 12 | 3,334,265 | 68,016,848 | 506,756 | 812 |
+
+The upper bound 812 is attained by the start with bits $0,1,3,4,38,40,64,139,237,294,402$ set; literal iteration gives the same clock. There are eight six-high-one classes and two seven-high-one classes at this refinement.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth38.json --first-high 38 --only-high 6 --gmp /tmp/weight-sparse-prefix --jobs 6 --split-first | cmp - results/weight-eleven-depth38-six-high.json
+python3 scripts/weight_eleven_refinement.py --weight11-two-depth42 | cmp - results/weight-eleven-two-depth42.json
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth42.json --first-high 42 --max-high 5 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-eleven-depth42-up-to-five-high.json
+```
+
 ## One-odd merger at the first higher bit 56
 
 **Jump over even-only inverse chains.** At a rejected state $(w,b,r)$, taking only even inverses increases both $w$ and $2^b3^{q-r}$, so a successful continuation must have a first odd inverse. If $3\mid w$ there is no legal odd inverse after any even chain. Otherwise the number $e$ of intervening even inverses must make $2^e w\equiv2\bmod3$, so it is even for $w\equiv2\bmod3$ and odd for $w\equiv1\bmod3$. Hence it suffices to enumerate the jumps to $((2^{e+1}w-1)/3,\ b+e+1,\ r+1)$ for the indicated parity and $0\le e<a-b$, provided $r<q$. Every omitted even-only chain is rejected for the same monotone reason. The Boolean witness decision is unchanged; the depth-42 mask matches the separate step-by-step inverse enumerator.
