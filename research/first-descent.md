@@ -4322,3 +4322,40 @@ python3 scripts/weight_twelve_refinement62_shards.py --depth 66 \
   --exclude-parent depth62-six-clock75-78 \
   | cmp - results/weight-twelve-depth66.json
 ~~~
+
+### Depth-66 short tails and their sharp low-bit bound
+
+Use the positive shortcut map $T$, with $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Of the retained depth-66 residues, all 1,749 requiring two, three or four more ones at weight twelve are now covered by a strict descent. More strongly, **for every positive $n$ in any of these residues with at most twelve ones in positions 0 through 996, some $1\le j\le997$ satisfies $T^j(n)<n$**, with arbitrary bits at positions 997 and above.
+
+Put $v=n\bmod2^{997}$. Starting from its low 66 bits, visit the set bits of $v$ in increasing order. At a partial value $u$, the replay supplies a first strict drop $T^j(u)<u$. If the next bit is at position at least $j$, or if no represented bit remains, all omitted bits of $n$ are at positions at least $j$. Then $n=u+2^jt$ for some $t\ge0$, so the shared parity word gives
+$$
+T^j(n)-n=T^j(u)-u+(3^q-2^j)t<0,
+$$
+where $q$ counts odd departures and $3^q<2^j$ follows from the strict drop and the nonnegative affine offset. Otherwise visit the child with that bit, spending one of the remaining bits. This induction terminates in at most four child visits. If it spends the entire weight budget, the completed value $v$ has its own literal drop, either from the above-floor tree or from the separate below-floor census. This is why the upper bits of $n$ need not be sparse. A least nonconvergent start cannot have such a strict drop, since the smaller positive endpoint would reach 1.
+
+The depth-66 mask is the input. Both exact block evaluators agree byte for byte, stopping each literal orbit at first drop and aborting if a required check exceeds 2,000 shortcut steps:
+
+| Further bits | Roots | Partial nodes | Above-floor literals | Below-floor skips | Maximum clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 150 | 3,874 | 79,964 | 1,393 | 452 |
+| 3 | 616 | 351,699 | 7,150,845 | 5,708 | 614 |
+| 4 | 983 | 12,032,147 | 255,443,771 | 4,447 | 997 |
+
+For each complete value below $2^{71}$ with $k$ further bits, independently enumerate all $\binom5k$ placements in positions 66 through 70 and require a literal strict drop by 997. The C++ 128-bit evaluator (which aborts on overflow) and an independent Python big-integer enumeration agree root by root on counts, maxima and least maximizing values. They check 1,500, 6,160 and 4,915 starts, whose maximal clocks are 233, 306 and 276, respectively. Separate literal iteration confirms the above-floor maxima too. In particular, the start with bits $0,1,3,4,46,49,63,65,119,120,316,603$ first drops at clock 997, so the common bound is sharp in the stated population.
+
+Consequently a least counterexample in these classes needs thirteen ones below bit 997. This leaves 986 retained children with five, six or seven further ones (734, 237 and 15) at weight twelve. The separate depth-62 five-high cohort is not included in these counts.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+set -o pipefail
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth66.json --first-high 66 --max-high 4 \
+    --gmp "$worker" --jobs 6 | cmp - results/weight-twelve-depth66-up-to-four-high.json
+done
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floor
+python3 scripts/weight_twelve_population50.py --depth66-short --worker /tmp/weight-below-floor \
+  | cmp - results/weight-twelve-depth66-population.json
+~~~

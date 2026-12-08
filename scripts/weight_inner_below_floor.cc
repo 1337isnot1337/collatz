@@ -16,12 +16,20 @@ int main(int argc,char**argv) {
     if(argc!=3)return 2;
     int first=std::stoi(argv[1]),cap=std::stoi(argv[2]);
     constexpr int floor_bit=71;
-    if(first<1||first>=64||cap<1)return 2;
-    unsigned long long root;
+    if(first<1||first>=floor_bit||cap<1)return 2;
+    std::string token;
     int left;
-    while(std::cin>>root>>left) {
-        if(!(root&1)||root==1||U(root)>=(U(1)<<first)||
-            left<1||left>floor_bit-first||__builtin_popcountll(root)+left!=12)return 2;
+    while(std::cin>>token) {
+        if(!(std::cin>>left))return 2;
+        U root=0;
+        for(char c:token) {
+            if(c<'0'||c>'9')return 2;
+            root=10*root+(c-'0');
+            if(root>=(U(1)<<first))return 2;
+        }
+        int weight=__builtin_popcountll(static_cast<unsigned long long>(root))+
+            __builtin_popcountll(static_cast<unsigned long long>(root>>64));
+        if(!(root&1)||root==1||left<1||left>floor_bit-first||weight+left!=12)return 2;
         unsigned long long count=0;
         int longest=0;
         U witness=0;
@@ -47,7 +55,7 @@ int main(int argc,char**argv) {
             std::exit(3);
         };
         visit(root,first,left);
-        std::cout<<root<<' '<<left<<' '<<count<<' '<<longest<<' '<<dec(witness)<<'\n';
+        std::cout<<dec(root)<<' '<<left<<' '<<count<<' '<<longest<<' '<<dec(witness)<<'\n';
     }
     return std::cin.eof() ? 0 : 2;
 }

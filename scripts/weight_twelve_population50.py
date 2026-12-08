@@ -2,6 +2,7 @@
 """Lift short-tail and hybrid descent receipts to a low-bit population constraint."""
 import argparse
 import json
+from itertools import combinations
 from math import comb
 from pathlib import Path
 from subprocess import check_output
@@ -20,8 +21,11 @@ def main():
     mode.add_argument("--depth62-short",action="store_true")
     mode.add_argument("--depth62-through-six-clocks",action="store_true")
     mode.add_argument("--depth62-through-clock78",action="store_true")
+    mode.add_argument("--depth66-short",action="store_true")
     a=p.parse_args()
     first=62 if (a.depth62_short or a.depth62_through_six_clocks or a.depth62_through_clock78) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
+    if a.depth66_short:
+        first=66
     depth=f"weight-twelve-depth{first}"
     mask=load(depth+".json")
     short=load(depth+"-up-to-four-high.json")
@@ -73,6 +77,21 @@ def main():
     rs=[list(map(int,line.split())) for line in out.splitlines()]
     if [(j[0],j[1]) for j in rs]!=sorted(roots.items()):
         raise ValueError("below-floor receipt/mask mismatch")
+    if a.depth66_short:
+        for u,k,count,best,witness in rs:
+            literal=[]
+            for bits in combinations(range(first,71),k):
+                n=u+sum(1<<b for b in bits)
+                x=n
+                for j in range(1,clock+1):
+                    x=(3*x+1)//2 if x&1 else x//2
+                    if x<n:
+                        literal.append((j,-n))
+                        break
+                else:
+                    raise ValueError(f"missing below-floor drop: {n}")
+            if len(literal)!=count or max(literal)!=(best,-witness):
+                raise ValueError(f"independent below-floor replay differs at {u}")
     rows={}
     for k in sorted(set(roots.values())):
         selected=[r for r in rs if r[1]==k]
