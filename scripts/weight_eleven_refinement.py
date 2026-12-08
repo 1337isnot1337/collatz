@@ -54,6 +54,7 @@ ap=argparse.ArgumentParser(description=__doc__)
 sel=ap.add_mutually_exclusive_group()
 sel.add_argument("--depth22",action="store_true")
 sel.add_argument("--weight12-low",action="store_true")
+sel.add_argument("--weight12-depth22",action="store_true")
 args=ap.parse_args()
 if args.weight12_low:
     rows={str(w): {"none":[r for r in range(1,4096,2)
@@ -62,7 +63,11 @@ if args.weight12_low:
     print(json.dumps(rows,sort_keys=True))
     raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
-if args.depth22:
+if args.weight12_depth22:
+    children={r:[y for lower in d18[r]["none"] if lower.bit_count()<=6
+                 for y in range(lower,1<<22,1<<18)] for r in PARENTS}
+    print(json.dumps(refine(children,22),sort_keys=True))
+elif args.depth22:
     children={r:[y for lower in d18[r]["none"]
                  for y in range(lower,1<<22,1<<18)] for r in (27,71)}
     print(json.dumps(refine(children,22),sort_keys=True))

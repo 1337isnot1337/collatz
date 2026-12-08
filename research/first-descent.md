@@ -535,6 +535,29 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 
 This leaves 63 classes at weight twelve: 47, 14, and 2 requiring six, seven, and eight further ones above bit 17. The 47-class layer is next. The two seven-high-bit classes at weight eleven remain a separate proof obligation.
 
+
+## Refining the weight-twelve remainder at depth 22
+
+The 63 remaining depth-18 residues have at most six low ones. Each gives 16 lifts modulo $2^{22}$. For every lift $y$, run the slope-safe depth screen above at $2^{71}+y$ with forward clock $a\le22$. The proof is unchanged with 22 in place of 12: $a\le22$ gives a seed displacement divisible by $2^b$, and $2^b3^{q-r}\le2^a$ keeps the lifted seed smaller for every nonnegative lift parameter. Among the 1,008 lifts the screen selects 168 descents and 177 mergers (first witness under the existing ordering), retaining 663. Its counts are not a statement about unbounded-clock mergers. The old weight-eleven exclusion field is not used.
+
+Applying exact sparse-tail induction with first possible high bit 22 eliminates another 385 classes. The stop cap is again 2,000 shortcut steps per evaluated start; every omitted branch has a retained prefix whose strict descent lifts to the entire branch. Below-floor skips are allowed only at completed starts.
+
+| Ones at positions 22 and higher | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 32 | 540 | 2,407 | 6,371 | 319 |
+| 3 | 132 | 29,633 | 251,359 | 238,750 | 506 |
+| 4 | 221 | 1,038,818 | 15,786,821 | 3,904,942 | 655 |
+
+The bound 655 in the last row is attained by the start with bits $0,1,2,5,7,14,18,21,75,130,165,212$ set, and its first descent also checks by literal iteration. The gap is now the 278 depth-22 classes with five, six, seven or eight higher ones (182, 78, 16 and 2 classes).
+
+The optional GMP work split distributes first-bit subtrees without changing the proof: at a root with first descent at $j$, count the root once, omit all next bit positions $p\ge j$ by parity lifting, and start a separate subtree for each other allowed $p$ at next position $p+1$. The leaves are disjoint, and any omitted tail inherits the root clock, which remains in the reported maximum. The four-high-bit weight-eleven receipt independently reproduces byte for byte in this mode.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth22 | cmp - results/weight-twelve-depth22.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth22.json --first-high 22 --max-high 4 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth22-up-to-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --only-high 4 --gmp /tmp/weight-eleven-gmp --jobs 5 --split-first | cmp - results/weight-eleven-four-high.json
+```
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.
