@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [joint fixed-target class comparison](inverse-orbits-and-sufficient-sets.md#fixed-target-transport-in-joint-binary-and-ternary-classes) separates the injective residue transport from unpaired predecessor counts and paired disagreement.
+
 The [sharp cycle ceiling comparison](blocks-and-cycles.md#integer-cycle-loss-below-the-sharp-reciprocal-ceiling) records the integer-only deficit-window improvement and the published rational controls.
 
 The [negative first-hit comparison](mergers-and-sieves.md#a-negative-first-hit-reduction-for-mixed-ladder-words) distinguishes the shifted minus-one start and finite endpoint census from negative cycle anchors and fixed-depth inverse trees. It also compares the short-run charge with Weaver's negative cycle anchors.
