@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [shallow-reserve selection comparison](mergers-and-sieves.md#exact-shallow-reserve-cylinder-selection) distinguishes exact bounded-budget coverage from supplied histories and conditional first-meeting bounds.
+
 The [classical-cycle clearance comparison](mergers-and-sieves.md#dyadic-clearance-before-a-classical-negative-cycle) distinguishes known phase lists and extension words from dyadic entrance selection.
 
 The [first-odd direct entrance comparison](mergers-and-sieves.md#a-negative-five-entrance-at-the-original-first-odd-cut) distinguishes a fixed ternary progression from later extension cylinders and conditional cofactor coverage.
