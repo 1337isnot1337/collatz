@@ -5129,3 +5129,30 @@ for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
     --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth90-seven-short-tails.json || exit 1
 done
 ~~~
+
+## All depth-90 five-high classes and six-high clocks 91 through 97
+
+Let $T$ be the shortcut map on positive integers: $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Set $F=2^{71}$. For every $n\ge F$ in any of the 33 depth-90 five-high classes, if $n$ has at most twelve ones below bit 779, a strict drop or a meeting with a smaller positive start occurs by clock 779 on the $n$ leg. The sixteen-odd ballot catalog with cross-odd dominance cuts 33 of 584 root next-bit choices across ten roots. Every root clock is at most 154 (actual merger witness clocks at most 152). The two strict-descendant block widths agree on all 551 remaining first-bit children, totaling 4,024,192 partial nodes and 80,723,969 literal completions. The literal witness at 779, verified by scalar iteration, has bits $0,1,2,6,33,86,88,104,110,169,247,333$.
+
+At depth 90 the six-high clock groups 91, 92, 94, 96 and 97 contain respectively 2, 1, 1, 2 and 3 roots. The two internal-merger block widths agree on 900,438 partial nodes, 15,451,019 literal completions and 343,624 merger cuts. The maximum witness clock is 701, confirmed by scalar first drop on bits $0,1,2,6,33,88,91,118,127,283,357,480$. For every $n\ge F$ in one of these nine classes, at most twelve ones below bit 701 imply the same alternative by clock 701. Neither replay has any complete leaf below $F$, and both abort if a required clock exceeds 2,000.
+
+For each stated bound $H$, trace the checked children on $n\bmod2^H$. At a partial start $u$ whose certificate has clock $a$, either a next one occurs below $a$ and is consumed in a corresponding child, or $n=u+2^as$ with $s\ge0$. The common outgoing word with $q$ odd steps shifts the target by $3^qs$. For a strict drop $3^q<2^a$ since the offset is nonnegative. A witnessed incoming word of length $b$ with $r\le q$ odds shifts its smaller start by $2^b3^{q-r}s\le2^as$, preserving its word and common endpoint. In the five-high replay these merger cuts are at the root only; the six-high replay also uses them in the tree. A complete leaf has a literal strict drop. This proves coverage by induction on the remaining bit budget and does not require any assumption on bits above $H-1$. If $n$ were a least nonconvergent integer, either certificate would contradict minimality. The bounds are not assertions of literal first descent on the pruned branches.
+
+That leaves twelve six-high and five seven-high classes at depth 90. Other depths are unchanged. To refine the seven-high classes further, the preceding general backward bound through 90 has $\rho_{90}=3^{41}/2^{65}$ and sufficient integer floor 2,633 (replace 86 by 90 in the exact power comparison). Thus the depth-94 lift need only check new certificates at clocks 91–94, using the original $F$. The first unproved implication is the existence of a later physical witness on each retained tail; a density bound does not discharge that pointwise condition.
+
+~~~sh
+set -o pipefail
+# Compile the strict-descendant and internal-merger widths as above.
+p=results/weight-twelve-depth90-seven-five-high
+python3 scripts/sparse_tail_bounded_odd_cuts.py \
+  --input results/weight-twelve-depth90-seven-high.json --first 90 --retained-weight 7 \
+  --max-odd 16 --cross-dominant --ballot | cmp - "$p-cuts.json"
+python3 scripts/weight_twelve_hybrid_child_receipts.py \
+  --mask results/weight-twelve-depth90-seven-high.json --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 \
+  --out "$(mktemp -d)" --children "$(mktemp -d)" --jobs 3 --summary | cmp - "$p.json"
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth90-seven-high.json --first-high 90 --high 6 \
+  --clock 91 92 94 96 97 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth90-seven-six-low.json
+~~~
