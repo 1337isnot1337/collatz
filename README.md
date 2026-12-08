@@ -520,6 +520,8 @@ Counting long binary pasts strengthens the full sector's record-height lower bou
 
 The two boundary strands can be counted jointly, admitting younger exits at a lower harmonic cost. [Exact strand charge](research/left-to-solve-hypotheses.md#two-strand-residue-accounting-admits-a-younger-full-age-cutoff)
 
+Transferred primitive groups now have a joint exponent and fast-clock tail estimate. Short transported groups and young births remain open. [Joint primitive tail](research/left-to-solve-hypotheses.md#transported-primitive-groups-have-a-joint-exponent-and-fast-clock-tail)
+
 A first tripled-core color change inside a primitive constant block forces a genuine collateral mark. Late changes are still unresolved. [Collateral mark](research/left-to-solve-hypotheses.md#a-first-tripled-core-color-change-makes-a-collateral-mark)
 
 Odd marks compress to at most two representatives per odd core prime to three. Two group families admit a joint boundary charge; constant initial ternary blocks remain. [Odd-mark compression](research/left-to-solve-hypotheses.md#odd-marks-compress-across-both-powers-of-two-and-powers-of-three)

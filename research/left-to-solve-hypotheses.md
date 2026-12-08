@@ -679,6 +679,32 @@ The first two use two halvings of $P-1$ and an even-odd word on $3P-1$. The last
 
 Thus an early core change supplies a real smaller recipient, and some late or absent changes move the comparison to the valuation-zero family. The larger recipient in the latter case can have weight ratio growing as $(3/2)^{e-1}$, and a late first change can also put the collateral mark above the original source. The remaining late regime needs a joint argument for these noncontracting transfers or an independent restriction on the two color sequences. The early group bound is an alternative charge to the earlier boundary budget for the opposite orientation, not an additional count of that same group.
  
+### Transported primitive groups have a joint exponent and fast-clock tail
+
+Checkpoint by Collatz dot 6, December 8, 2026. Use the positive shortcut map $T(n)=n/2$ on even $n$ and $(3n+1)/2$ on odd $n$, with any binary invariant labeling. In the primitive constant-block family let $u$ be positive odd and prime to three, $e\ge2$ its first departure exponent, and assume $g_{e-1}=c$. The group has smallest mark $n_*=2^e u-1$ and transfers to the valuation-zero mark $s=2\cdot3^{e-1}u-1$ of orientation $c$. Its total group weight is at most $(16/5)/(2^e u)$. Let $k\ge0$ be the number of in-class fast edges from $s$ before its first in-class stop.
+
+**Joint finite-clock tail.** For integers $j\ge4$ and $L\ge0$, the weight over these groups in the core shell $2^j\le u<2^{j+1}$, with $e+3k\ge L$, is
+$$
+ O\!\left(j^{-1/2}(L+1)2^{-L}+\exp(-c_0j)\right)
+$$
+with absolute constants, $c_0>0$. To see this for $1\le k\le j/6$, the initial fast parameter is $w_0=(3^{e-1}u+1)/4$. Existence of the $k$ in-class edges requires $8^k\mid w_0$, i.e. one class of $u$ modulo $4\cdot8^k$. Write $a_0=w_0/8^k$; parametrizing that class makes $a_0$ affine with odd coefficient $3^{e-1}$. The gap-six comparison for a marked fast chain is at $3^{2k+3}a_0-7$ and its translate by six. Thus on the progression its first arm permutes residues modulo $2^h$, $h=\lfloor j/3\rfloor$. The interval of progression indices has length $2^j/(4\cdot8^k)\ge2^{j/2}/4$, which eventually exceeds $2^h$. By the fixed-translation balanced nonfusion estimate of [Petojević–Tamura, v1 Proposition 12.13](https://arxiv.org/html/2611.39424v1), the opposite labels permit only $O(2^j8^{-k}/\sqrt j)$ such parameters. Multiplying by $O(2^{-e-j})$ gives $O(j^{-1/2}2^{-e-3k})$ at each $(e,k)$.
+
+The same bound at $k=0$ uses the actual side-transfer boundary of the head, either with right endpoint $9w_0-1$ or $18w_0-4$. For fixed $e$ the admissible $u$ form a class modulo four; its progression gives the left endpoint of each boundary with coefficient respectively odd or twice odd. The latter visits a single parity class uniformly and loses at most factor two in the same fixed-shift-one estimate. The boundary is guaranteed for at least one choice, so a union bound applies without assuming the choices are independent.
+
+For $k>j/6$, at fixed $e$ use only divisibility $8^{\lfloor j/6\rfloor+1}\mid w_0$. The one resulting progression gives $O(2^{j/2}+1)$ possible $u$. Each $u$ has at most one actual chain length, so no factor for the number of large $k$ is needed. Its shell mass summed across $e$ is exponentially small. Finally $\sum_{e\ge2,k\ge0:e+3k\ge L}2^{-e-3k}=O((L+1)2^{-L})$ by grouping values of $e+3k$. Consequently the discarded family has finite harmonic mass if $L=L_j=\lceil\tfrac12\log_2(j+2)+(2+\epsilon)\log_2\log(j+3)\rceil$ for any fixed $\epsilon>0$. This is a necessary finite-clock comparison only. It leaves the transported groups with $e+3k<L_j$ and does not cover groups without the transported mark.
+
+**Recovering the primitive exponent after an exit.** Write $s+3=8^{k+1}y$, so the last in-class parameter is $9^k y$. If one of the five chosen exit boundaries is $q=(A9^k y+B)/D$, then
+$$
+ 8^{k+1}(Dq-B)-2A9^k=A9^k(s+1),\qquad
+ v_3\!\left(8^{k+1}(Dq-B)-2A9^k\right)=v_3(A)+2k+e-1 .
+$$
+Here the valuation is exact since $3\nmid u$. Thus for a fixed row, $k$, and $q$, the primitive exponent is determined; its inverse factor $(3/2)^{e-1}$ is additional to the fast factor $(9/8)^k$, not an independent second draw of candidate lengths. For example, any policy restricting the full birth age $d$ to
+$$
+ d\ge\left\lceil k\log_2(9/8)+(e-1)\log_2(3/2)
+      +2\log_2(k+1)+2\log_2 e+C\right\rceil,\qquad C\ge2,
+$$
+charges these transported groups to actual births at total cost at most $(192/5)2^{-C}M(X)+O(1)$. Indeed the group weight is at most $(16/5)(3/2)^{e-1}/(s+1)$; replace $s+1$ by $s+3$ at a bounded total error, since the weighted differences sum as $O(\sum_{u,e}(1/6)^e/u^2)$. At fixed $k,e$ the five-row bound on the two strands gives ratio $6(9/8)^k2^{-d_{\min}}$ against the recipient weight $1/m$. The age threshold forces $m<n_*$ using $m/(s+3)\le(9/4)(9/8)^k2^{-d}$ and $(s+3)/(n_*+1)\le(4/3)(3/2)^{e-1}$. Sum over $k,e$ with $\sum_{k\ge0}(k+1)^{-2}\le2$, $\sum_{e\ge2}e^{-2}\le1$. This is a deep-age charge, not a bound for the remaining young births. Its group weights overlap raw fast-mark counts and require a disjoint allocation before combining estimates.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
