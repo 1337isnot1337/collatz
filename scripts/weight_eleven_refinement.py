@@ -63,6 +63,7 @@ sel.add_argument("--weight12-depth22",action="store_true")
 sel.add_argument("--weight12-depth26",action="store_true")
 sel.add_argument("--weight12-depth30",action="store_true")
 sel.add_argument("--weight12-depth34",action="store_true")
+sel.add_argument("--weight12-depth38",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
@@ -98,9 +99,9 @@ if args.weight11_seven_depth26:
     print(json.dumps(refine({r:range(r,1<<26,1<<22) for r in (27,71)},26),sort_keys=True))
     raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
-if args.weight12_depth22 or args.weight12_depth26 or args.weight12_depth30 or args.weight12_depth34:
-    limit=34 if args.weight12_depth34 else (30 if args.weight12_depth30 else
-                                          (26 if args.weight12_depth26 else 22))
+if args.weight12_depth22 or args.weight12_depth26 or args.weight12_depth30 or args.weight12_depth34 or args.weight12_depth38:
+    limit=38 if args.weight12_depth38 else (34 if args.weight12_depth34 else
+          (30 if args.weight12_depth30 else (26 if args.weight12_depth26 else 22)))
     rows=d18
     for depth in range(22,limit+1,4):
         children={r:[y for lower in rows[r]["none"] if lower.bit_count()<=6

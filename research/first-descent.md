@@ -871,6 +871,24 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth34.json --first-high 34 --only-high 5 --gmp /tmp/weight-eleven-b16 --jobs 7 | cmp - results/weight-twelve-depth34-five-high.json
 ```
 
+
+## Depth-38 short tails at weight twelve
+
+The 195 remaining classes at depth 34 produce 3,120 lifts. The same slope-safe screen to depth 38 excludes 582 by direct descent and 411 by a smaller-start merger. In the 2,127 remaining classes, the exact sparse-tail induction from position 38 closes 1,353 with two, three, or four further ones. The inherited-prefix and basic width-16 evaluators give byte-identical receipts with the verified $2^{71}$ floor and the per-start abort cap of 2,000.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 113 | 2,001 | 14,813 | 15,615 | 338 |
+| 3 | 476 | 144,709 | 2,046,759 | 567,921 | 592 |
+| 4 | 764 | 4,271,360 | 76,025,052 | 6,266,371 | 731 |
+
+The bound 731 is attained by the start with bits $0,1,3,4,22,24,35,37,152,229,367,480$ set, also checked by literal iteration. The remaining 774 depth-38 classes have five, six, seven or eight further ones (556, 191, 25 and 2). The change in modulus means these are finer classes, not 774 new depth-34 cases. None of these counts bounds unrestricted binary weight.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth38 | cmp - results/weight-twelve-depth38.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth38.json --first-high 38 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth38-up-to-four-high.json
+```
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
