@@ -2,7 +2,7 @@
 
 This note develops written, exactly verified quantitative refinements of the explicit positive lower-density theorem for Collatz convergence in logarithmic time proved by Kenny Lau (*Explicit positive lower density for the Collatz Conjecture*, [`hexagon:2610.00249v2`](https://hexagonmath.org/2610.00249v2), formalized in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity)), building on Lech Mazur's fixed-target and log-time positive-density theorems ([Mazur, 2026](https://proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf)) and cross-pollinated with sub-lemmas from Idris Ali Shaik ([`hexagon:2610.00523v1`](https://hexagonmath.org/pdf/2610.00523v1)).
 
-**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent peer audits have passed §§1–3, §4 ($A_o \le 9/4$ Fourier certificates), §6 (with the $c^*(t)$ uniform-in-$t$ correction below), and §9; independent cross-audits of §§7–8 and full cross-track composition are ongoing. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) remains open.
+**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent peer audits have passed §§1–3, §4 ($A_o \le 9/4$ Fourier certificates), §6 (with the $c^*(t)$ uniform-in-$t$ correction below), §9, §10 (double-audited bilinear $p$-adic VMVT seed, $D_A = 2^{2^{2^{113}}}$ on unmodified Lau $d_0$), and §11 (double-audited white-survival/stopping-time Fourier bounds, $\log_2 B_F(b) < 69.9423$); independent cross-audits of §§7–8 and full cross-track composition are ongoing. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) remains open.
 
 ## Map conventions, baseline, and scorecard
 
@@ -10,10 +10,12 @@ Write $C(n) = n/2$ for even $n$ and $C(n) = 3n + 1$ for odd $n$ (ordinary Collat
 
 Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}}}$ and $c(t) = t^{-25/11} D_A^{-1}$, for every integer $N \ge 1$ and every positive $t$ with $3 \nmid t$, at least $\lfloor c(t) N \rfloor$ odd integers $n < N$ reach $t$ within $\lfloor 10.46 \log(n/t) \rfloor$ ordinary steps and reach $t_{\mathrm{odd}}$ within $\lfloor 3.4881 \log(n/t) \rfloor$ accelerated steps.
 
-| Quantity | Heuristic limit | Lau (`2610.00249v2`) | Checkpoint 1 (verified below) | Key mechanism |
+| Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
-| Tower constant $D_A$ (unchanged $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{139}}}$** (audited, §1) / **$2^{2^{2^{136}}}$** (audit pending, §8) | Fixed-depth blocks at $g=1.01$ (§1); 1-warmup schedule `D3-M1` + shifted histogram (§8) |
-| Multi-step 3-adic seed drop-in (fixed $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{156}}}$** ($134.1\times$ in $\log_2^{\circ 2} D_A$, audit pending) | Independent-block Fourier + zero-$d!$-loss binomial Weyl + Hölder + Rankin (§7) |
+| **Tower constant $D_A$ (drop-in seed, unmod. $d_0$)** | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
+| Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{139}}}$** (audited, §1) / **$2^{2^{2^{136}}}$** (audit pending, §8) | Fixed-depth blocks at $g=1.01$ (§1); 1-warmup schedule `D3-M1` + shifted histogram (§8) |
+| Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$69.9423$** (`-18.18` bits, $1654\times$ $D_F$, double-audited, §11) | 1-hold white-survival $W^* \le 11/20$ + $\gamma$-monotonicity + stopping-time clearing (§11, §§9–12 unchanged) |
+| Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$107.3351$** (`-218.46` bits, double-audited, §11); **$115.180$** (§4) | Stopped stages + $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
 | One-step seed coeff. in $\log_2 D_A \sim C_{\mathrm{eff}} 3^{d_0}$ | — | $16$ | **$2^{-168}$** ($3^{-109}$, $-172.6$ bits, audited) | Fejér–Fourier seed lemma (§2; $R \le k_{j_0}$ cannot drop a tower level alone) |
 | Target dependence $c(t)$ (all $t \ge 1$) | $t^{-1}$ (census wall: $t^{-2}$) | $(t^{25/11} D_A)^{-1}$ | **$(t^2(1 + 2^{-5\cdot 3^{d_0}}\log t) D_A)^{-1}$** (audited) | Hybrid $L^2$/$L^1$ telescoping using $\iota = b$ in §6.5 + $t^2$ method obstruction (§6) |
 | Prop. 7.1 count at $t = 2^{66176}$ | — | $2^{-207} t^{-25/11} X$ | **$2^{-41} X / (t^2 \log t)$** ($>2^{18198}\times$, audited) | Harmonic $L^2$ census + fixed-binary-clock clipping (§6) |
@@ -21,7 +23,6 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Accelerated step rate $c_{\mathrm{acc}}$ | $1/\log(4/3) \approx 3.4760595$ | $3.4881$ | **$3.4760595$** ($\frac{1}{\log(4/3)} + 2^{-162}$, audited) | Same (§3); $+2^{-238}$ under fixed-depth |
 | Sublinear excess (all $N \ge 1$) | — | linear gap | $+663\sqrt{\log(n/t)\log\log(n/t)}$ (ord.), $+257\sqrt{\dots}$ (acc., audited) | Single-set uniform bound, no diagonalization (§3) |
 | Reachability threshold $X / t_1$ (Prop. 6.9) | — | $2^{2^{352}}$ ($J_c = 23000$) | **$2^{2^{134}}$** (`D3-M1`, $J_c=1$) / **$2^{2^{161}}$** (Lau sched, $J_c=9853$) | Shifted histogram + $M_b$ + telescoping absorption (§8, audit pending) |
-| Census Fourier prefactor $\log_2 B_F(o)$ ($A_o=2.1193$) | — | $325.794$ | **$115.180$** ($-210.6$ bits, audited); **$127.874$** at $A_o=9/4$ | Generalized stopped stages for $\iota = o$ (§4; $A_o > 9/4$ $\kappa_\infty$ conditional) |
 | Section 4 offset tail & direct transfer | $1.9111/x$ | $7/(x+2)$, $2^{2^{2^{163}}}$ | **$1.94/(x+3/2)$**, $17.67\times$ stack $\implies$ **$2^{2^{2^{159}}}$** (audited) | Near-Goldie tail + sharpened Lemma 4.7 ($8.9\times$) + finite-ratio transfer ($1.99\times$) (§9) |
 
 ---
@@ -255,9 +256,48 @@ python3 scripts/lau_density_chaining_direct.py | cmp - results/lau-density-chain
 
 ---
 
+## 10. Self-contained bilinear $p$-adic VMVT seed: $D_A = 2^{2^{2^{113}}}$ on unmodified Lau ($-50$ bits, double-audited)
+
+Section 7's Weyl differencing reaches $\deg(w) \le 3^{(2 d_0/\log_2 d_0)(1+o(1))}$ ($D_A = 2^{2^{2^{156}}}$). Replacing Weyl differencing with a completely self-contained, Bertrand-postulate-only $p$-adic Vinogradov mean value theorem (VMVT) and a double-shift bilinear exponential-sum bound collapses the block exponent from $L = O(d_0 / \log d_0)$ all the way to **$L = O(d_0^{2/3})$** for every target $t \ge 1$ ($3 \nmid t$).
+
+### Proof (self-contained drop-in for Proposition 7.3 + $k$-step Proposition 8.4)
+
+1. **$k$-step backward seed family and Section 8 compatibility.** For $k \ge 1$ and $L \ge 1000$, take $k$-step backward words with strictly increasing cumulative halving blocks $e_i$ chosen uniformly from disjoint intervals of length $2\cdot 3^L$, producing $t_1 = \mathrm{src}(w, t)$ satisfying $t_1 \le 2^{O(k 3^L)} t$ with all intermediate states $> 2^{66176} t$. Base-3 digit-by-digit validity fixes the exact validity fraction $p_{\mathrm{valid}} = 3^{-(k+7)}$ for $L \ll k$, and at most one tuple produces an $S$-periodic seed (deleted directly from the average against Proposition 16.5's sup bound $M_{\max} < 2^{113}$, no 1-step prefix needed). Proposition 8.4's step bounds (`10.46` ordinary, `3.4881` accelerated) are re-proved for the $k$-step chain: every block contributes at least $2$ halvings per step and $\log(t_1/t) \ge (k + 66176)\log 2 > k c_{\mathrm{gain}} + 2068\log 2$, preserving Lau's step bounds verbatim (note: Proposition 8.4's proof is updated for the $k$-step chain; Sections 1–6 and 9–16 are untouched).
+2. **12-phase optimal-$(m, r)$ $p$-adic VMVT (Theorem W1, pure Bertrand's postulate).** Replacing Karatsuba's fixed $m = r = d$ iteration ($c(y) = -\ln(1-y)$) with variable $(m, r)$ adding $m+1$ variables per step ($m < d$), fixing the unique coordinate $\equiv a \pmod p$ (costing $P^{m+2}$ with zero $\Delta$ loss) leaves $m$ pairwise distinct nonzero residues mod $p$ whose $(d-t)\times m$ Hensel Jacobian has exact rank $\min(d-t, m)$ over $\mathbb{F}_p$ and lifting exponent $\frac{q(q+1)}{2}$, $q = \max(0, m+r-d-1)$. Optimizing $m = r = \frac{1+y}{2} d$ solves $\frac{dy}{dc} = \frac{2(1-y)}{1+y} \implies c(y) = -\ln(1-y) - \frac{y}{2}$, saving $0.5 d^2$ variables while maintaining $P_{\min} = 64 d^{16 d}$ and $\log_3 D_T = O(d^3\log d)$. A 12-phase exact rational schedule certifies universally for all $d \ge 10^8$: $y_{\mathrm{end}} \ge 0.921663$, $s_T \le 2.08780 d^2$, $T \le 2.5463 d$.
+3. **Double-shift bilinear exponential-sum bound (Theorem W2).** Applying Cauchy–Schwarz twice (shifting by two independent variables $u, v$) places the exponent $2 s_T^2$ in the denominator, driving the VMVT constant factor $D_T^{1/(2s_T^2)} \to 1$ and yielding a genuine Korobov–Vinogradov saving $B(m) = C_{\mathrm{cert}} L^3 / m^2$ (with an exact closed-form discrete-triangle lower bound for all $d \ge 1$ and a 4-regime exact rational certificate covering every conductor $m \in [L+2, d_0 + k]$). The 12-phase schedule boosts $C_{\mathrm{cert}}$ by $+47.7\%$ (from Karatsuba's $0.0004332$ to **$0.0006397$**), lowering the parametric offset from $+4.903$ to **$+4.7204$**:
+   $$\log_2^{\circ 3} D_A \le \frac{2}{3}\log_2 d_0 + 4.7204 \qquad (\forall d_0 \ge 2^{70},\ M_{\max} \le 2^{113}).$$
+   On **completely unmodified Lau ($d_0 = 5 \cdot 2^{160}$)** with $L = 155 \cdot 2^{105}$ and $k = \lfloor 0.7071 d_0 \rfloor$, exact rational verification certifies $\log_2^{\circ 3} D_A \le 112.94058 < 113$, giving **$D_A = 2^{2^{2^{113}}}$** (**$-50$ full bits** off Lau's $2^{2^{2^{163}}}$). The verifier also certifies 11 additional exact targets down to $d_0 = 2^{50} \to 2^{2^{2^{39}}}$ ($2^{60} \to 2^{2^{2^{45}}}$, $2^{80} \to 2^{2^{2^{59}}}$, $2^{100} \to 2^{2^{2^{72}}}$, $2^{135} \to 2^{2^{2^{95}}}$), and proves that $N \ge 2$ efficient-congruencing (EC/NEC) VMVT methods are **provably obstructed** at pure $L = O(d_0^{2/3})$ because $P_{\min} \ge d^{d^2}$ makes $\log_3 D_s \gtrsim \frac{1}{2} d^4 \log_3 d$ overwhelm the bilinear saving.
+
+Replay command (exits 0):
+
+```sh
+python3 scripts/lau_density_vmvt_seed.py | cmp - results/lau-density-vmvt-seed.json
+```
+
+---
+
+## 11. White-survival operator $W^* \le 11/20$, $\gamma$-monotonicity, and stopping-time clearing ($\log_2 B_F(b) < 69.9423$, double-audited)
+
+In Lau's Section 13 (Appendix A.1–A.2), the Case-3 threshold $D_F(b) \approx 5.35\times 10^{14}$ ($\log_2 B_F(b) < 88.1189$) is dominated by slow white-point decay $e^{-z}$ ($z = 133/3125 = 0.04256$), the worst-case horizon $T_\iota$, and the $P_W / \mathrm{Low}_p$ union bounds.
+
+### Proof (Sections 9–12 completely unchanged; exact integer/rational verification)
+
+1. **Exact 1-hold white-survival operator $W^* \le 11/20$.** Decomposing the single-hold return from any white point $x$ via exact residue transport (Lemma 9.4) and Lemma 11.7(3) over 1,032 exact integer cells ($H_{\max} = 10$; 39 cells at $H_{\max} = 5$ already certify $767/1000$) proves uniform 1-hold white-survival decay **$W^* \le 11/20$** ($14.05\times$ faster per hold than $e^{-z}$).
+2. **$\gamma$-monotonicity and stopping-time clearing.** Using monotonicity in $\gamma = \omega / m$ lowers $D_{\mathrm{sc}}$ from $\Omega / s_\iota$ to $2 + P_\iota + \lceil \Omega / \gamma_{\max} \rceil$ (saving $1.13$ bits on $\iota=b$ and $2.29$ bits on $\iota=o$ with zero parameter changes). Replacing Lau's fixed-time `Low_p` / `T_iota` / `P_W` / union-bound `Clr` accounting by stopping-time waiting and clearing (with the exact Definition 13.23 factor $(1 + r_i)$ applied to the full bracket $4 q_{\mathrm{pack}}(B_i + H_{\mathrm{pk}}) + \Gamma_{\mathrm{pk}}$ and Lemma 13.18(2)'s shifted denominator $(6\omega - 764)^{-1/2}$ verified for $\omega \ge 2^{34}$), together with Case 1 and Case 2 verified down to $m \ge 2^{35}$, certifies:
+   - **Bootstrap $\iota = b$ ($A_b = 17/10$, $R_\Omega = 716{,}200$):** $D_F(b) = 323{,}646{,}479{,}220$ ($1654\times$ smaller than Lau), **$\log_2 B_F(b) < 69.94228136$** (**$-18.18$ bits**, exact budget $B = 0.99998947 < 1$); with the 39-cell 1D bound $W^* \le 767/1000$, $\log_2 B_F(b) < 70.6020$.
+   - **Census $\iota = o$ ($A_o = 2.1193$, $R_\Omega = 19{,}299{,}000$):** $D_F(o) = 234{,}991{,}073{,}073{,}972$, **$\log_2 B_F(o) < 107.33510599$** (**$-218.46$ bits**, exact budget $B = 0.99999112 < 1$); even keeping Lau's non-stopped 10-stage trace structure yields $\log_2 B_F(o) < 307.5778$.
+
+Replay command (exits 0):
+
+```sh
+python3 scripts/lau_density_fourier_b6.py | cmp - results/lau-density-fourier-b6.json
+```
+
+---
+
 ## Open steps
 
-1. **Full cross-track composition:** Combining §8's 1-warmup schedule and Shifted Histogram Lemma with §1's fixed-depth blocks, §7's multi-step 3-adic Weyl seed (which automatically shaves an additional $\sim \log_2\log_2 d_0$ bits off any reduced $d_0$), Section 4 finite-ratio and $L^2$/$L^p$ transfer sharpenings, and bootstrap Fourier retuning ($\iota = b$) into a single unified end-to-end certificate is in progress.
-2. **Breaking the third exponential level:** While §7 reduces $\deg(w)$ from $3^{d_0}$ to $3^{(2 d_0/\log_2 d_0)(1+o(1))}$ unconditionally (and to $3^{O(d_0^{5/6}(\log d_0)^{1/6})}$ conditionally on explicit Vinogradov mean-value constants), proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
+1. **Full cross-track composition:** Combining §10's bilinear VMVT seed ($\frac{2}{3}\log_2 d_0 + 4.7204$) and §11's Fourier bounds ($\log_2 B_F(b) < 69.9423$) with upcoming audited $L^2$ histogram coupling, triangle-exclusion packing, entry-kernel sharpening, and optimal schedules into a single unified end-to-end certificate is in progress.
+2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which remains open.
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
