@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [classical-cycle clearance comparison](mergers-and-sieves.md#dyadic-clearance-before-a-classical-negative-cycle) distinguishes known phase lists and extension words from dyadic entrance selection.
+
 The [first-odd direct entrance comparison](mergers-and-sieves.md#a-negative-five-entrance-at-the-original-first-odd-cut) distinguishes a fixed ternary progression from later extension cylinders and conditional cofactor coverage.
 
 The [exact sixth-fall anchor scan comparison](mergers-and-sieves.md#bounded-even-search-at-the-exact-sixth-fall-anchor) distinguishes a proved stopping rule from accelerated relative-defect audits and conditional first-meeting density.
