@@ -1,5 +1,7 @@
 # Research state
 
+Peeling binary suffixes improves the effective reserve-renewal premium to order $h/(\ln h)^q$ for fixed inverse odd count $q$. Uniform constants retain a power gain up to any fixed fraction below $\ln h/\ln\ln h$ odd inverses. [Binary peeling](../research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform)
+
 For each fixed positive inverse odd count $q$, exact renewal of reserve $h$ costs at least $(\log_2 3)h+\eta_q h^{1/q}/\ln h$ even inverses, with effective constants. The binary tail and successive real leading blocks constrain the same cofactor. [Effective renewal gap](../research/descent-or-merger.md#an-effective-reserve-renewal-gap-with-a-fixed-odd-count)
 
 A large-phase connector can cancel only if it follows its rational center throughout and the following marked stretch is short enough in both total and odd time. The two real cycle arcs bound the overlap by $(\log_3(3/2))p$ for preceding period $p$, without bounding all rational phases in advance. [Real arc cap](../research/first-descent.md#real-return-arcs-limit-cancellation-at-large-rational-phases)

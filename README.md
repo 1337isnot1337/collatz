@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Binary suffix peeling](research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform): effective renewal costs still exceed the ternary size threshold when the odd count grows slowly.
+
 [Effective reserve-renewal gap](research/descent-or-merger.md#an-effective-reserve-renewal-gap-with-a-fixed-odd-count): fixed odd-count inverse bridges pay a quantitative premium above the ternary size threshold.
 
 [Real arc cap](research/first-descent.md#real-return-arcs-limit-cancellation-at-large-rational-phases): bound cancellation at a large rational phase by the earlier period and the next marked stretch's total and odd lengths.

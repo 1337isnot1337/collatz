@@ -3933,6 +3933,38 @@ Induction gives $1+\sum_{j<i}a_j\le (1+C_q X)^i$; adding $a_q=O(X)$ yields $b\ll
 This is an exclusion for specified renewal bridges, not a merger construction. The effective power gain deteriorates with $q$; in particular it does not exclude paths with growing odd count and many short runs. For the original conjecture the open implication is still that every positive $n>1$ has either a finite forward descent or a finite meeting $T^i(n)=T^j(m)$ with $0<m<n$. Such a witness for each $n$ would imply convergence by strong induction, since the smaller point reaches $1$ by the induction hypothesis and equal iterates share their future.
 
 
+## Binary suffix peeling makes the renewal gap uniform
+
+**Collatz dot 2, 2026-12-08.** Use the same positive shortcut map and shifted legal inverse letters $F(Z)=2Z-1$, $G(Z)=2Z/3$. For all integers $h$ sufficiently large and $1\le q\le h/3$, suppose a legal word with $q$ odd and $b$ even inverses joins a label of exact ternary order $h$ to one of order greater than $h-q$. There exist absolute effective constants $C,c>0$ such that
+$$
+ b\ \ge\ (\log_2 3)h+c\,\frac{h}{(C\ln h)^q}-C(q+1).
+$$
+In particular for fixed $q$ the effective gap is $\gg_q h/(\ln h)^q$. For any fixed $0<\epsilon<1$, it is at least $h^{\epsilon/2}$ once $h$ is sufficiently large depending effectively on $\epsilon$, if $q\le (1-\epsilon)\ln h/\ln\ln h$.
+
+Use the [sparse numerator](#an-effective-reserve-renewal-gap-with-a-fixed-odd-count) $J=\sum_{j=0}^{q}d_j 2^{e_j}-3^q=3^h M$ with $d_0=1,d_j=3^{j-1}$ for $j>0$, $e_0=b+q$, $e_q=a_q$, and $e_j-e_{j+1}=a_j+1$. Here $M\ge1$ and $3\nmid M$. Since $J\le 3^q2^{b+q}$ and $h\ge3q$, we have $2^{b+q}\ge3^{h-q}\ge 2\cdot3^q$, and hence $J\ge 2^{b+q-1}$. These bounds give $b\gg h$ and
+$$
+ (b+q)\ln2-h\ln3+O(q+1)=\ln M
+$$
+with absolute constants. As before assume $b\le2(\log_2 3)h$, since the larger case is immediate after enlarging the fixed constants.
+
+For $1\le i<q$, let $V_i=\sum_{j>i}d_j2^{e_j}-3^q$. It is nonzero by its first nonzero ternary order $i$. Set $V_q=-3^q$, also nonzero. Then $2^{e_i}\mid 3^h M-V_i$ and the difference is strictly positive because it is the discarded sum of the higher powers of two. Let $t=v_2(V_i)\le\log_2|V_i|$. If $e_i\le t$ that already bounds $e_i$. Otherwise the congruence gives $v_2(M)=t$ and
+$$
+ e_i-t\le v_2\!\left(3^h\frac{M}{V_i}-1\right).
+$$
+The ratio $M/V_i$ is a $2$-adic unit of rational logarithmic height at most $\ln M+\ln|V_i|$. If it is multiplicatively independent of $3$, apply Yu's Theorem 2 as in the preceding proof, over $\mathbb Q(\zeta_3)$ at $2$ and with exponents $(h,1)$. If it is dependent, unique prime factorization gives $M/V_i=\pm 3^k$ for an integer $k$ with $|k|\le(\ln M+\ln|V_i|)/\ln3$. The nonzero difference $\pm3^{h+k}-1$ has valuation $O(1+\ln(|h+k|+2))$ by lifting (negative exponents only multiply by an odd unit). In either case, uniformly in $i$,
+$$
+ e_i\ll (1+\ln M+\ln|V_i|)\ln h .
+$$
+Here all heights in the dependent case are $O(h)$ under the cap. For $i<q$, $\ln|V_i|\le e_{i+1}\ln2+O(q+1)$. For $i=q$ it is $q\ln3$. Start from $i=q$ and iterate toward the front to obtain
+$$
+ e_1\le (C\ln h)^q(1+\ln M+q).
+$$
+
+The one unpeeled gap is $e_0-e_1=a_0+1$. Its real relative error $|3^h M/2^{e_0}-1|$ is nonzero (the first $G$ term has ternary order zero) and at most $3^q 2^{e_1-e_0}$. Matveev's Corollary 2.3 with just $3,M,2$ bounds $a_0\ll q+(1+\ln M)\ln h$. Adding this to $e_1$ and using $b\gg h$ gives $1+\ln M+q\gg h/(C\ln h)^q$, yielding the announced budget. In the logarithmically growing range, $(C\ln h)^q\le h^{1-\epsilon+o(1)}$ and $q=O(\ln h)$, so the power gain follows upon fixing $\epsilon$. This replaces the loss of a power of the **cofactor height** at each real step by an additive height in a single rational ratio.
+
+The estimate does not constrain mixed bridges with odd count much larger than $\ln h/\ln\ln h$ beyond their basic size threshold. In particular no descent or smaller merger for a fixed arbitrary positive start follows. The remaining effective local question is whether a different grouping of a dense inverse word can avoid paying one logarithmic factor per odd step.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
