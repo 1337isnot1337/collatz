@@ -2829,3 +2829,39 @@ $$
  H_o+H_e\ \le\ \log_2(x_0+1)+\log_2(3/2)(P-H_o)+o(N).
 $$
 These conditions still allow paths with all runs sublinear, and no theorem here forces a hypothetical escaping orbit to have macroscopic pure runs.
+
+### A bounded number of repeated patterns has the full duration cost
+
+Use the shortcut map on positive integers, $T(x)=x/2$ at even $x$ and $(3x+1)/2$ at odd $x$. Let $x_0,\ldots,x_N$ be actual, distinct positive states. Suppose their departure word is a concatenation
+$$
+ V_0 W_1^{r_1} V_1 \cdots W_J^{r_J} V_J
+$$
+with $J$ bounded, each $W_i$ nonempty, and $\sum_i |V_i|+\sum_i |W_i|=o(N)$ as $N\to\infty$. The motifs may change with $N$ and have either expanding or contracting multiplier. Then
+$$
+ \log_2(x_0+1)\ \ge\ N-o(N).
+$$
+Neither a common clock nor a lower bound on the final state is assumed. In contrast with the [pinned inverse motif result](https://github.com/1337isnot1337/collatz/blob/9fe5aab19afb841e9ca276996907437dddc36006/research/descent-or-merger.md#expanding-halving-stretches-cannot-pay-for-a-bounded-switch-word), individual motifs may have positive integer fixed points. Only coincidence of the **actual entrance** with such a point is excluded, by distinctness.
+
+**Reduce to long stretches with high junctions.** In any putative countersequence take limits of the normalized stretch lengths and absorb those with zero limits into the neighboring connectors. Trim the initial and terminal connectors, which are $o(N)$. The first retained start is at most $(3/2)^{o(N)}(x_0+1)$ in shifted height, so the fixed exponential violation survives; reindex the retained segment with length $N'$ and start $x$. The first stretch begins at time zero, the last finishes at time $N'$, and each retained stretch has length at least $cN'$ for a fixed $c>0$. For motif length $\ell_i$ and odd count $d_i$, its affine map is $f_i(y)=(3^{d_i}y+b_i)/2^{\ell_i}$ with fixed point $c_i=b_i/(2^{\ell_i}-3^{d_i})$. Its denominator is odd and both numerator and denominator have size $\exp(O(\ell_i))$. If a repeat stretch has length $L_i=\ell_i r_i$, entrance $u$ and exit $v$, its exact identity is
+$$
+ 2^{L_i}(v-c_i)=3^{r_i d_i}(u-c_i).
+$$
+Clearing the odd denominator $D_i$ of $c_i$ shows $2^{L_i}\mid D_i(u-c_i)$. The latter is nonzero, because otherwise the first copy repeats the entrance. Thus every retained entrance is exponentially large in $N'$ (the fixed-point heights and denominators are $\exp(o(N'))$). Every state in a connector leading to one of these entrances is exponentially large, since a future shifted state grows by at most $(3/2)$ per step. For each nonfinal retained stretch, its first and last states are consequently exponentially large. At copy boundaries the states form a monotone affine progression about $c_i$, and inside a copy of length $o(N')$ a shifted state falls by at most $2^{o(N')}$, so all its states are also exponentially large. No comparable statement about the end of the final stretch is needed.
+
+**Keep the exact binary divisibility across the junctions.** Let $P_u$ count odd departures before $u$, $P=P_{N'}$ and $A_u=2^u3^{P-P_u}$. Between adjacent times the increase of $A_u x_u$ is zero on an even step and $A_u/3$ on an odd step. For a retained stretch $[a_i,b_i]$ the centered value $A_u(x_u-c_i)$ is the same at the two ends. With $D=\prod_i D_i$, the full identity therefore reads
+$$
+ X+\sum_{i=1}^{J-1}G_i =2^{N'}D(x_{N'}-c_J),
+ \quad X=3^P D(x-c_1),
+$$
+where, writing $a=a_{i+1}$ and $b=b_i$,
+$$
+ G_i=Dc_i A_b-Dc_{i+1}A_a
+      +D\sum_{\substack{b\le u<a\\ x_u\ {\rm odd}}}A_u/3 .
+$$
+All coordinates are integers. The right side is divisible by $2^{N'}$ and is nonzero by the final stretch identity and distinctness. Each $G_i$ factors by $2^b3^{P-P_a}$ with an integer remainder of size $\exp(o(N'))$, since the connector has length $o(N')$ and $D,Dc_i$ have that size. Omit zero groups; all remaining groups have binary orders $b_i+o(N')$, separated by a fixed positive multiple of $N'$.
+
+At infinity and 3 use coordinate forms on $(X,G_i)$; at 2 replace the $X$ coordinate by the full sum. The product of norms of each group's factored power cancels across the places. The $X$ factors at infinity and 3 are bounded by $\exp(o(N'))(x+1)$, and the terminal sum contributes $2^{-N'}$ at 2. Thus the full place product is at most $(x+1)2^{-N'+o(N')}$, also after division by the integer gcd. If all groups vanish, the binary divisibility gives the bound directly. Otherwise a fixed exponential violation gives a primitive vector of height $\exp(O(N'))$ and the [rational $p$-adic Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) confines the vectors to finitely many proper rational subspaces.
+
+There is no fixed nonzero relation along a subsequence. Up to every connector the actual odd logarithmic correction is $o(1)$ by the exponential floor just proved. The forward logarithmic update gives $A_u/3^P=(x/x_u)\exp(o(1))$ at all relevant connector times. Thus each $G_i/X$ tends to zero exponentially, using the subexponential sizes of the fixed points. A fixed relation must omit $X$; among the remaining terms their separated binary valuations prevent cancellation. This proves the claimed duration bound.
+
+**Limits.** Without distinctness, the positive cycle $1,2$ realizes $(OE)^r$ for every $r$ and refutes the bound. With distinctness the exponential rate is sharp for prescribed finite words: parity coding gives one residue class modulo $2^N$, and each pair of orbit times forbids at most one start in the class because their two affine multipliers are distinct. Choosing among $O(N^2)$ positive lifts gives a distinct realization with binary height $N+O(\log N)$. This varies the start with the word. The pointwise gap is now to force this bounded-stretch structure, or replace it with a class that allows many substantial phase changes; neither follows from drift alone.

@@ -1,5 +1,7 @@
 # Research state
 
+Distinct positive segments covered by boundedly many repeated patterns, with sublinear total pattern and connector lengths, have $\log_2(x+1)\ge N-o(N)$. Positive fixed points of motifs are allowed, provided the actual segment never repeats a state. Many phase changes remain open. [Repeated-pattern duration](../research/first-descent.md#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost)
+
 The mixed two-opening comparison now treats every limiting two-run/three-run pair. Combined with the predecessor charge, it widens the joint grade band to $[Q,1.0844Q]$ with the same $0.2542Q$ first-switch cutoff. [Full mixed comparison](../research/descent-or-merger.md#applying-mixed-elimination-to-all-limiting-profiles)
 
 A bounded-switch inverse bridge of length linear in $h$ cannot start and end with ternary reserve at least $h$ unless it spends all but $o(h)$ of that reserve in its initial odd run (or has no even inverse). The proof replays a legal negative shadow from shifted zero; without any switch bound the same shadow charges at least $\log_2(3/2)(h-u)-O(\log b)$ even inverses after an initial $u$ odd inverses. [Reserve renewal](../research/descent-or-merger.md#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count)
