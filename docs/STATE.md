@@ -1,5 +1,11 @@
 # Research state
 
+A distinct positive shortcut segment avoiding a floor $B$ cannot spend a fixed fraction of its dates within log distance $o(\sqrt{L/\ln L})$ of $B$ at the near-entropy height scale. The gap is a lower bound on visits near a relevant floor, not random-walk drift. [Near-floor occupation](../research/finite-orbit-statistics.md#staying-above-a-floor-suppresses-occupation-just-above-it)
+
+
+
+For distinct positive shortcut segments, the entropy transfer gives relative frequencies of rare mixed residue/parity events, not just total variation. Complete avoidance of any fixed positive-mass event costs a power of the height ceiling. The joint law also separates the coprime residue from binary future and ternary past data. [Rare events](../research/finite-orbit-statistics.md#relative-frequencies-for-rare-residue-and-parity-events) · [Joint prime powers](../research/finite-orbit-statistics.md#joint-residues-with-a-growing-binary-window-and-ternary-precision)
+
 Charging the first even run in real size saves one factor of $\ln m$ in the effective bridge bound. The precision $m=\min(h,q+H)$ can come from either cut, with no renewal hypothesis; two-even-run cores then pay a premium of order $m/\ln m$ with no cap on their odd count. [Real head and binary tail](../research/descent-or-merger.md#a-real-head-estimate-saves-one-binary-peel)
 
 A switch-dependent potential retains the four-class cover through $1.085Q$ while extending the first three-run switch down to $0.312Q$ with a sloping second-switch condition. [Moving three-run range](../research/descent-or-merger.md#a-moving-three-run-range-inside-the-four-class-cover)

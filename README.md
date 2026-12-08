@@ -1,5 +1,11 @@
 # The Collatz conjecture
 
+[Near-floor occupation](research/finite-orbit-statistics.md#staying-above-a-floor-suppresses-occupation-just-above-it): near-entropy segments cannot both avoid a floor and repeatedly return close to it.
+
+
+
+[Rare residue and parity events](research/finite-orbit-statistics.md#relative-frequencies-for-rare-residue-and-parity-events): a variance-sensitive entropy transfer gives relative visits at the near-minimum height scale.
+
 [Coordinated switch cover](research/descent-or-merger.md#the-four-run-switches-can-move-together): delaying two four-run switches together allows an earlier three-run switch in the same varying-start cover.
 
 [Real head and binary tail](research/descent-or-merger.md#a-real-head-estimate-saves-one-binary-peel): at two even runs, shared ternary precision alone forces an effective premium, with no odd-count cap.

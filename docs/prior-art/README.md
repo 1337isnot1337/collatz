@@ -1,5 +1,15 @@
 # Collatz prior-art review
 
+The [real-height occupation comparison](exceptional-paths.md#real-height-occupation-before-a-specified-floor) distinguishes a bound on one floor-avoiding segment from density over source starts.
+
+
+
+The [moving-modulus comparison](exceptional-paths.md#moving-moduli-in-observed-rather-than-sampled-parity-words) distinguishes auxiliary affine mixing and cutoff from a residue law on one actual positive orbit.
+
+The [joint prime-power comparison](exceptional-paths.md#growing-coprime-binary-and-ternary-residue-precision) distinguishes the shortcut-clock empirical law from the Syracuse odd-return law.
+
+The [rare orbit-event comparison](exceptional-paths.md#rare-events-in-observed-residue-and-parity-windows) separates variance-sensitive affine concentration from deterministic rare-event counts.
+
 The [two-end peeling comparison](mergers-and-sieves.md#two-end-peeling-with-shared-reserve) distinguishes a bridge between two actual cuts from anchored local valuations and supplied-word transport.
 
 The [whole-run comparison](mergers-and-sieves.md#whole-even-runs-and-effective-binary-peeling) distinguishes a variable signed-inverse cofactor from fixed-word or digit-change results.
