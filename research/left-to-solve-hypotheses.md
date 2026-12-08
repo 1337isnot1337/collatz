@@ -602,6 +602,32 @@ Thus, apart from the explicit outside-class exception, a shallow recipient canno
 
 **The reset does not bound outgoing length.** Already on the arithmetic small-transfer family with $d=1$, its potential birth is $m=(9^{k+1}y-3)/2$. Then $v_3(m+3)=1$, yet for every fixed $k\ge0$ and every integer $L\ge3$ one can pick positive odd $y$ with $9^{k+1}y\equiv-3\pmod{2^{L+1}}$. This makes $m\equiv5\pmod8$ and $v_2(m+3)\ge L$. Thus the recipe can place the recipient at the beginning of an arithmetically long forward fast chain even though its incoming ternary depth is zero. These are candidate indices satisfying the transfer and birth geometry; no genuine marks are asserted. An argument iterating through recipients still needs control of the actual outgoing edge or another quantity that decreases across such a reset.
 
+### Two-strand residue accounting admits a younger full-age cutoff
+
+Checkpoint by Collatz dot 6, December 8, 2026. The campaign's background research supplied the two-strand dynamic program and analytic tail. We refine the modulus, keep the age-one large branch's necessary parity, and reproduce the finite bounds independently in Python and JavaScript. Let $T(n)=n/2$ on positive even $n$ and $T(n)=(3n+1)/2$ on positive odd $n$, with a binary invariant labeling. Keep the five actual boundary choices above, chain length $k$, full boundary age $d$, and weight $1/(n+1)$. Exclude the exact-age-two valuation-two sources with $k\le2$ already covered by $S_2$. Put $\lambda=9/8$ and
+$$
+ F(k)=\max\!\left(4,\min\!\left(k+4,3+\left\lceil\log_2(\lambda^k(k+1)^2)\right\rceil\right)\right).
+$$
+Policy A admits every source with $d\ge F(k)$ and costs at most $0.411M(X)+O(1)$. Policy B also admits $k=0,d=3$ for the odd-terminal small transfer and both odd-terminal large transfers (using the indicated boundary for each). Its cost is at most $0.613M(X)+O(1)$. These are alternative policies, not additive. With $R$ and $S_2$, the common-cutoff interpolation gives respective coefficients below $0.919$ and $0.998$ for total mark weight. Neither settles the remaining young births.
+
+**Summing weights before maximizing.** Use the full-age charge to birth $m$ and the shifted ratio $c\lambda^k2^{-d}$ against $1/m$ with $c$ from the five-row table. The cutoff is preserved since $\lambda^k2^{-F(k)}\le1/8$ and the extra ages start at three when $k=0$, so the ratio is at most $9/32$. For each $q,k$ each row gives at most one arithmetic source, and all row weights are added at the residue of $q$. For each residue modulo $13122=2\cdot3^8$, generate the possible right endpoints $q=(A9^k y+B)/D$ by stepping through the odd $y$ progression. In the age-one large row use $y\equiv3\pmod4$, since $a=9^k y$ and this branch is impossible for $a\equiv1\pmod4$. This is only a necessary arithmetic screen.
+
+At depth $d$ let $W_d(r)$ be the sum of the admitted factors $c\lambda^k$ at residue $r$ for $k\le128$. The upper value on one strand is
+$$
+ V_d(r)=W_d(r)+\tfrac12\max\{V_{d+1}(2r),V_{d+1}(2r-1)\},
+ \qquad V_{129}=0
+$$
+with arguments taken modulo $13122$. This discounts by depth relative to the current state. At depth three the two strands from birth $m$ lie in the separate halves of the eight possible right endpoints: $8m+1,\ldots,8m+4$ and $8m+5,\ldots,8m+8$. Take one maximum of $V_3$ per half, sum, divide by eight, and maximize over $m\bmod6561$. Allowing all continuations after each such choice is an upper bound, not a claim that arbitrary strand pairs come from actual Collatz labels.
+
+**Exact finite result and omitted tail.** The [integer recurrence](../scripts/full_age_boundary_charge.py) visits precisely the above residue states, stopping at age and incoming length 128. The [unreduced rational outputs](../results/full-age-boundary-charge.txt) imply finite coefficients less than $0.404357$ and $0.606380$, respectively (compare by integer cross multiplication). Reproduce with `python3 scripts/full_age_boundary_charge.py | cmp - results/full-age-boundary-charge.txt`. No orbit simulation or test suite is used.
+
+The omitted ages $d\ge129$ for $k\le128$ cost at most $(81/2)(9/16)^{128}$ by the two strand count, the per-depth maximum $9/4$ of the row weights before summing in $k$, and $\sum_{k=0}^{128}\lambda^k<9\lambda^{128}$. For omitted $k\ge129$ use the two-step bound $6\lambda^k2^{-F(k)}$, hence a total of at most
+$$
+ \frac38\sum_{k\ge129}(9/16)^k+\frac34\sum_{k\ge129}(k+1)^{-2}
+ \le \frac67(9/16)^{129}+\frac3{516}.
+$$
+Together the remainders are below $0.005815$. This proves the stated coefficients. The default policy keeps the sources of the preceding growth-rate cutoff and buys one generation wherever the old $k+5$ term was binding. The three optional age-three rows leave much less margin. Both analyses leave genuinely young births and the outgoing-depth obstruction unchanged.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
