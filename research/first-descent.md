@@ -1022,6 +1022,22 @@ The exact root replay checked literal prefixes strictly before descent, with per
 python3 scripts/sparse_tail_bounded_odd_cuts.py | cmp - results/weight-twelve-depth38-bounded-odd-cuts.json
 ```
 
+
+## Carrying merger cuts inside the sparse-tail tree
+
+In the 681 depth-42 five-high roots, the bounded-odd word scan saves 894, 100, 57, 165, 74 and 105 further first-bit positions as odds are allowed from one through six. This is 1,395 of the 12,384 positions the literal root clocks would otherwise require, across 275 roots. The receipt is for these root cuts only; it does not by itself close the unscreened descendants.
+
+**An internal-node version.** At a partial odd start $u$, traverse the parent orbit as its next set bit $p$ increases. If a strict drop appears at time $a\le p$, its dyadic lift closes the rest of the positions. If a nonlower value $x=T^a(u)$ instead satisfies $x\equiv2\bmod3$ and $x<T(u)$, then $m=(2x-1)/3$ is positive odd and smaller than $u$. Because $2x=3m+1<3u$, the nonnegative forward intercept forces $2\cdot3^{q-1}<2^a$ for the $q\ge1$ odd departures on this prefix. The one-odd lifting lemma closes every next bit at or beyond $a$ for least-start purposes. If neither event occurs by $p$, visit that child with one fewer unplaced bit, preserving the exact inherited state when all shared coefficients are at least one and otherwise restarting the orbit. Completed candidates at or above the floor still require literal strict descent. If any partial or final search fails at the cap, the run aborts. Induction on the number of further bits proves coverage: the visited children and the certified terminal interval exhaust all possible next set bits.
+
+For the pilot $u=274877911207$ with five further bits at positions at least 42, the internal one-odd version uses 235,215 merger cuts and visits 13,052,728 above-floor literal completions instead of 14,917,882 in the direct proof, a saving of 1,865,154 visits. It also visits 697,976 rather than 786,269 partial nodes. The two methods cover the same class for the **least**-counterexample question, not with the same strict-descent conclusion: the literal clocks 658 and 685 are their maxima on the leaves actually visited, and only the direct proof gives 685 as a class-wide strict-descent bound. This is a node-count comparison, not a benchmark of runtime.
+
+```sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth42.json --first 42 | cmp - results/weight-twelve-depth42-bounded-odd-cuts.json
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner
+/tmp/weight-inner 274877911207 5 2000 42 | cmp - results/weight-twelve-inner-hybrid-pilot.txt
+/tmp/weight-eleven-b16 274877911207 5 2000 42 | cmp - results/weight-twelve-inner-hybrid-direct-pilot.txt
+```
+
 ## Exact reuse of the inherited parity prefix
 
 For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives
