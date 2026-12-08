@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [paired rising-block comparison](stopping-times.md#exact-parity-words-after-paired-rising-blocks) separates the known Mersenne pairing and repunit formulas from exact exponent classes with a fixed odd cofactor and fixed halving count.
+
 The [sparse high-bit comparison](stopping-times.md#sparse-tails-inside-the-weight-eleven-residuals) records the weight-eleven refinement and distinguishes starting weight from parity-prefix restrictions.
 
 The [joint fixed-target class comparison](inverse-orbits-and-sufficient-sets.md#fixed-target-transport-in-joint-binary-and-ternary-classes) separates the injective residue transport from unpaired predecessor counts and paired disagreement. It also compares the two-odd-step total budget with longer modular routing. The full-order shell comparison credits the fixed-total atom and Gaussian-depth inputs.
