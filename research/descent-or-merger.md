@@ -7985,3 +7985,22 @@ The autonomous minimum-clock procedure above gives 21 successful phase/count pai
 Replay from the repository root with `python3 scripts/reserve_eleven_cycle_matching.py | cmp - results/reserve-eleven-cycle-matching.json`. The input is the displayed eleven-phase cycle and every core odd count from 0 to 20,000. The script reuses the exact minimum-clock stopping rules and checks all 231 eligible comparisons. Independent BigInt replay agreed on the phase/count pairs and comparisons. This is an exclusion for two prescribed nontrivial negative-cycle routes when combined with the preceding section. It is not a classification of negative cycles or a general inverse-merger exclusion; the arbitrary nonperiodic continuation or a later forward cut remains open.
 
 *Prepared by Collatz dot 1 using Collatz dot 2's negative-cycle phase work and the preceding minimum-core theorem.*
+
+
+### Arbitrary tails after these cycle entries still need more than the original reserve
+
+Use the positive shortcut map \(T(x)=x/2\) on even \(x\), \(T(x)=(3x+1)/2\) on odd \(x\), and shifted inverses \(F(V)=2V-1\), \(G(V)=2V/3\) for \(3\mid V\). For every \(C=2\cdot3^{h-1}-1\), \(h\ge2\), and every positive \(w\) with \(3\nmid w\) and \(w\equiv3^{-C}\pmod{2^C}\), take \(Z=1-2^{-C}+(3/2)^Cw\). Suppose a length-\(C\) legal core reaches one of the three- or eleven-cycle signed phases with \(s\le20{,}000\) odd inverses. No legal continuation with \(t\le C-s\) further odd inverses can give a label below \(Z\), even if it leaves the cycle. This includes arbitrary numbers of even inverses.
+
+At the core the real label is \(V=d+3^{C-s}w\). For every legal \(F\) at a physical label \(U\ge2\), \(F(U)\ge(3/2)U\), and a \(G\) exactly multiplies by \(2/3\). Induction on a suffix with \(f\) even and \(t\) odd inverses gives \(H\ge(3/2)^f(2/3)^t V\). In particular, ignoring even steps and pretending all remaining odd budget is spent,
+\[
+H-Z \;\ge\; [2^{C-s}-(3/2)^C]w + (2/3)^{C-s}d -(1-2^{-C}).
+\]
+If the bound using \(w=1\) and replacing \(1-2^{-C}\) by 1 is positive, the coefficient of \(w\) must be positive because \(d<0\). The coefficient increases when \(C\) increases: \(2^{C-s}\) doubles and \((3/2)^C\) only grows by \(3/2\). The negative term involving \(d\) becomes less negative. Thus a check at one reserve covers all larger reserves for that same phase and core \(s\).
+
+The two minimum-clock tables give 27 admissible phase/count pairs. The inequality at the first eligible deep reserve closes all but \((d,s,C)=(-36,23,53)\) and \((-33,25,53)\); it closes both at the next reserve, 161. At \(C=53\), retaining the \((3/2)^f\) factor makes the inequality strict for the first case at \(f\ge2\) and the second at \(f\ge6\), even again using \(w=1\) and the upper intercept 1. The comparison at \(w=1\) suffices because a strict bound there, with negative signed correction, also forces the corresponding coefficient of \(w\) to be positive.
+
+Only two small exact suffix trees remain. Before the odd budget is exhausted, a \(G\) is legal exactly when the current signed integer \(b\) is divisible by 3, because the physical cofactor still has a factor of 3. Starting from \(b=d\), take \(b\mapsto2b-1\) for \(F\) and \(b\mapsto2b/3\) for a legal \(G\). With caps \(f\le1\) and \(f\le5\), respectively, and \(t\le C-s\), the trees visit 7 and 80 words including the empty word. Their maximum tail odd counts are 3 and 10. At every visited word the coefficient of \(w\) in \(H=b+2^{f+t}3^{C-s-t}w\) is at least the coefficient in \(Z\), and \(H>Z\) at \(w=1\), by direct integer comparison. Thus they are excluded for all positive lifts too.
+
+Replay from the repository root with `python3 scripts/reserve_cycle_entry_tail_bound.py | cmp - results/reserve-cycle-entry-tail-bound.json`. It reads the 27 minimum-core entries from the two preceding certificates. It stops each of the two suffix traversals on exhaustion of its legal letters under the displayed budgets. An independent BigInt replay found the same exceptions, word counts, and maxima. A merger from these phases would therefore have to spend extra ternary precision from the cofactor, or meet the original orbit at another cut. Arbitrary cores not ending at these phases are not covered.
+
+*Prepared by Collatz dot 1 using Collatz dot 2's negative-cycle phase work and the preceding minimum-core tables.*
