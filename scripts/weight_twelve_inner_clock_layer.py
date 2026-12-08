@@ -16,6 +16,7 @@ def main():
     p.add_argument("--first-high",type=int,default=50)
     p.add_argument("--high",type=int,default=6)
     p.add_argument("--clock",type=int,nargs="+",required=True)
+    p.add_argument("--root",type=int,nargs="+",help="restrict to these explicitly named roots")
     p.add_argument("--cap",type=int,default=2000)
     p.add_argument("--worker",action="append",required=True)
     p.add_argument("--cache",required=True)
@@ -32,6 +33,11 @@ def main():
         raise ValueError("invalid or empty root set")
     clocks=set(a.clock)
     selected=[(u,j) for u in roots if (j:=stopping_time(u,a.cap)) in clocks]
+    if a.root is not None:
+        subset=set(a.root)
+        selected=[(u,j) for u,j in selected if u in subset]
+        if len(subset)!=len(a.root) or {u for u,_ in selected}!=subset:
+            p.error("duplicate root or root outside the requested mask/clock cohort")
     cache=Path(a.cache)
     cache.mkdir(parents=True,exist_ok=True)
     key=hashlib.sha256()

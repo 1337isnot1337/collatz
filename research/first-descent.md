@@ -5035,3 +5035,40 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 97 99 105 107 115 116 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-next.json
 ~~~
+
+## Selected six-high replays at depths 66, 70, 74 and 78
+
+Use the positive shortcut map $T$, with even step $x/2$ and odd step $(3x+1)/2$, and floor $F=2^{71}$. A six-high root has six ones below its stated depth and a budget of six further ones. The following exact replays exclude 29 previously open roots; the selected-root receipts name each root individually and do not certify the unlisted roots at the same clock.
+
+| Depth | Root clocks and counts | Partial nodes | Literal completions | Merger cuts | Maximum certificate clock $H$ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 66 | 89 (11), 91 (4), 92 (8) | 75,855,478 | 1,577,788,160 | 29,343,919 | 883 |
+| 70 | 100 (1) | 7,378,317 | 152,951,023 | 2,857,629 | 796 |
+| 74 | 105 (1), 107 (1) | 9,385,737 | 191,851,819 | 3,630,062 | 850 |
+| 78 | 104 (1), 111 (1), 119 (1) | 16,237,477 | 326,847,725 | 6,272,775 | 791 |
+
+The independent block widths 12 and 16 agree on every row, with no complete leaf below the floor and a cap of 2,000 steps (abort on unresolved nodes). Separate scalar iteration confirms each maximum on the literal witness in the corresponding receipt. At depth 66 the witness at 883 has bits $0,1,3,4,45,55,68,122,262,386,580,699$.
+
+For every $n\ge F$ in a certified residue with at most twelve ones in positions 0 through $H-1$, there is a strict drop or a merger with some positive $m<n$ by $H$ on the $n$ leg. In fact, at each partial node $u$ with certificate clock $a\le H$, either the next represented bit of $n\bmod2^H$ lies below $a$ and consumes one bit in a checked child, or $n=u+2^as$ for an integer $s\ge0$. A shared parity word with $q$ odd steps shifts its endpoint by $3^qs$. A drop has $3^q<2^a$ by the nonnegative offset. An incoming word with length $b$ and $r\le q$ odd steps has its smaller seed shifted by $2^b3^{q-r}s\le2^as$, so preserves the merger and strict ordering. A fully placed leaf has a literal drop, which also lifts. Induction on the remaining bit budget proves the claim. It excludes a least nonconvergent start because every smaller positive start already reaches 1; it does not bound literal first-drop time on all branches removed by a merger.
+
+The frontier changes to 833 depth-66, nine depth-70, thirteen depth-74 and eleven depth-78 classes. Nine depth-82 and seventeen depth-86 classes are unchanged. Of the clock groups touched, seven roots remain at depth 66 (three at 89, two each at 91 and 92), two at depth 70 clock 100, and one each at depth 74 clocks 105 and 107. The depth-78 clocks 104, 111 and 119 are fully closed. No unrestricted first-descent implication follows.
+
+~~~sh
+set -o pipefail
+# Compile /tmp/weight-inner-three and /tmp/weight-inner-three16 as above.
+for d in 66 70 74 78; do
+  case "$d" in
+    66) mask=results/weight-twelve-depth66.json; clocks="89 91 92"; suffix=six-selected ;;
+    70) mask=results/weight-twelve-depth70-seven-high.json; clocks="100"; suffix=six-selected ;;
+    74) mask=results/weight-twelve-depth74-seven-high.json; clocks="105 107"; suffix=six-selected ;;
+    78) mask=results/weight-twelve-depth78-seven-high.json; clocks="104 111 119"; suffix=seven-six-clock104-111-119 ;;
+  esac
+  p=results/weight-twelve-depth$d-$suffix.json
+  roots=$(python3 -c 'import json,sys;print(*(r[0] for r in json.load(open(sys.argv[1]))["roots"]))' "$p")
+  extra=()
+  if [ "$d" != 78 ]; then extra=(--root $roots); fi
+  python3 scripts/weight_twelve_inner_clock_layer.py --mask "$mask" --first-high "$d" \
+    --high 6 --clock $clocks "${extra[@]}" --worker /tmp/weight-inner-three \
+    --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 | cmp - "$p" || exit 1
+done
+~~~
