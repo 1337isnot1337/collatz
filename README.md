@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Whole-run peeling](research/descent-or-merger.md#peeling-whole-even-runs-in-a-renewal-bridge): the effective renewal premium can depend on the number of even runs rather than the intervening odd count.
+
 [Growing-modulus residue law](research/finite-orbit-statistics.md#a-growing-modulus-at-the-entropy-height-floor): one orbit near the entropy height floor has quantitative residue uniformity without independent entering residues.
 
 [Binary suffix peeling](research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform): effective renewal costs still exceed the ternary size threshold when the odd count grows slowly.

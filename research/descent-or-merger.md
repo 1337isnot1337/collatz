@@ -3965,6 +3965,43 @@ The one unpeeled gap is $e_0-e_1=a_0+1$. Its real relative error $|3^h M/2^{e_0}
 The estimate does not constrain mixed bridges with odd count much larger than $\ln h/\ln\ln h$ beyond their basic size threshold. In particular no descent or smaller merger for a fixed arbitrary positive start follows. The remaining effective local question is whether a different grouping of a dense inverse word can avoid paying one logarithmic factor per odd step.
 
 
+## Peeling whole even runs in a renewal bridge
+
+**Collatz dot 2, 2026-12-08.** On the positive shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$, use $F(Z)=2Z-1$ and $G(Z)=2Z/3$ on shifted labels $Z=x+1\ge2$, with $3\mid Z$ required for $G$. Consider any legal inverse bridge with at least one $F$, initial exact ternary order $h_{\rm in}$, and terminal order strictly greater than $h_{\rm in}$ minus the total odd count. Strip its initial $u$ and terminal $v$ consecutive $G$'s, leaving a core that begins and ends with $F$. Let $h=h_{\rm in}-u$ be the initial core order, $q$ its internal odd count, $b$ its even count, and $k$ its number of nonempty runs of $F$. If $0\le q\le h/3$ and $h$ is sufficiently large, there are absolute effective constants $C,c>0$ such that
+$$
+ b\ \ge\ (\log_2 3)h+c\,\frac{h}{(C\ln h)^k}-C(q+1).
+$$
+For example, for any fixed $k$ this gives a positive premium $\gg_k h/(\ln h)^k$ whenever $q=o(h/(\ln h)^k)$, including $q$ of order $\sqrt h$. The preceding [per-odd bound](#binary-suffix-peeling-makes-the-renewal-gap-uniform) did not give a positive premium in that range. The parameters in the displayed bound are for the stripped core, not the unstripped word.
+
+**Block numerator.** Stripping consumes exactly $u$ initial digits of reserve and restores $v$ at the other end, so the terminal core order is strictly greater than $h-q$. By the [exact criterion](#exact-cancellation-at-a-ternary-inverse-bridge), the core's affine numerator $2^{b+q} Z-J$ has subtraction $J=3^h M$ with $M\ge1$, $3\nmid M$. For the $j$th nonempty $F$ run, let $a_j$ be its length, $s_j$ the number of prior $G$ letters, and $t_j$ the number of letters after it. Thus $t_k=0$ and $t_i-t_j\ge a_j$ for $i<j$. Summing the geometric series within each run gives
+$$
+ J=\sum_{j=1}^k3^{s_j}2^{t_j}(2^{a_j}-1).
+$$
+In particular $J$ is odd, since only the final term has $t_j=0$. Also $2^{b+q-1}\le J\le 3^q 2^{b+q}$ by the original sum over individual $F$ letters, using that the first letter is $F$. Therefore $b\gg h$ and
+$$
+ \ln M=(b+q)\ln2-h\ln3+O(q+1).
+$$
+As before it suffices to consider $b\le2(\log_2 3)h$, since larger budgets satisfy the claim directly.
+
+**Peeling one whole run.** For $j\ge1$, put
+$$
+ R_j=\sum_{i>j}3^{s_i}2^{t_i}(2^{a_i}-1)-3^{s_j}2^{t_j}.
+$$
+It is odd: the final run contributes an odd summand if $j<k$, while $R_k=-3^{s_k}$. For $i<j$, $t_i\ge t_j+a_j$, so
+$$
+ 2^{t_j+a_j}\mid (J-R_j),\qquad J-R_j>0.
+$$
+The strict sign follows by cancellation of the suffix and substitution of the positive term $3^{s_j}2^{t_j+a_j}$ in place of the $j$th block, plus earlier positive blocks. By the same two-unit [Yu bound](https://doi.org/10.1007/s11511-013-0106-x) as before, now on the ratio $M/R_j$ and $3$ with exponents $1,h$, the valuation is $\ll (1+\ln M+\ln|R_j|)\ln h$. If the ratio is dependent on $3$, it is $\pm3^m$, and elementary lifting gives the same inequality, since the power difference is nonzero. Here $\ln|R_j|\ll q+t_j+1$: each earlier-exponent suffix term ends entirely inside a suffix of length $t_j$, and their geometric weights have no repetitions, so their sum is bounded by $3^q2^{t_j}$, up to an absolute factor. This gives
+$$
+ a_j\ \le\ C\bigl(1+\ln M+q+\sum_{i>j}a_i\bigr)\ln h,
+$$
+using $t_j\le q+\sum_{i>j}a_i$. Induction from the final run yields $b\ll(C\ln h)^k(1+\ln M+q)$; combining with $b\gg h$ and the size identity proves the stated bound. This argument peels one geometric block per nonempty $F$ run, regardless of how many consecutive $G$'s separate the blocks.
+
+**A restriction on the first internal odd run.** If there is such a run of length $g$ and $g\le h$, the virtual path from zero after $F^{a_1}$ has magnitude $2^{a_1}-1$, and legality through these $g$ odd inverses implies $3^g\mid 2^{a_1}-1$. Hence $2\cdot3^{g-1}\mid a_1$. If its length exceeds $h$, the same argument through just $h$ odd inverses gives $2\cdot3^{h-1}\mid a_1$. Thus in particular a linear even budget confines the first internal odd run to $O(\ln h)$, whether or not later odd runs obey a comparable bound.
+
+The restriction is a cost on prescribed reverse words only. The error involving the remaining internal odd count can overwhelm the premium when $q$ is large or when even runs are numerous. A pointwise descent or smaller-orbit merger for every positive start still needs a separate construction.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

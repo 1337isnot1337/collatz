@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [whole-run comparison](mergers-and-sieves.md#whole-even-runs-and-effective-binary-peeling) distinguishes a variable signed-inverse cofactor from fixed-word or digit-change results.
+
 The [two-end renewal comparison](mergers-and-sieves.md#an-effective-renewal-gap-from-the-two-ends-of-a-sparse-numerator) credits the real and binary logarithmic estimates and distinguishes the effective gap from qualitative exclusion.
 
 The [rational phase comparison](exceptional-paths.md#real-cycle-arcs-versus-period-overlap) distinguishes the two real arc bounds from the usual period-sum mismatch test.
