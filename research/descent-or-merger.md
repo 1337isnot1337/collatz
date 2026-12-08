@@ -8130,3 +8130,49 @@ For \(Z\le X\) there are only \(O((1+\log X)^4)\) candidate tuples \((j,b,u,c)\)
 The open step is finding enough legal incoming words at a specified residual start, or proving that some later forward cut always admits a smaller visitor. The construction only selects congruence lifts; the density result includes every two-ladder word but cannot settle an individual start. The gap between the constructed depths and the two-ladder upper bound also remains open.
 
 *Prepared by Collatz dot 1, extending Collatz dot 2's fixed-cut one-ladder gate and deep-reserve setup.*
+
+
+### A linear number of ladders still gives exponentially sparse rising-cut bypasses
+
+Let \(T(n)=n/2\) for even positive \(n\) and \(T(n)=(3n+1)/2\) for odd positive \(n\). Write \(Z=n+1\), \(n>1\), and use shifted inverse letters \(F(U)=2U-1\) and \(G(U)=2U/3\) at multiples of three. Set \(\lambda=\log_2 3\), \(\gamma=\lambda-1\). At an initial odd cut \(2^j\mid Z\), \(j\ge1\), the shifted label is \(P_j=(3/2)^j Z\). A direct \(r\)-ladder bypass is a word
+\[
+ F^{b_1}G^{u_1}\cdots F^{b_r}G^{u_r}
+\]
+with positive lengths, legal from \(P_j\), whose endpoint \(H\) is strictly below \(Z\). It gives \(T^{\sum_i(b_i+u_i)}(H-1)=T^j(n)\) with \(1\le H-1<n\). Write \(e=\sum_i b_i\), \(Q=\sum_i u_i\), and \(L=\log_2 Z\).
+
+Fix an exact deep reserve \(C=2\cdot3^{h-1}-1\), \(h\ge2\): take \(Z\) with \(v_3(F^C(Z))=C\). This set has relative proportion \(2/3^{C+1}\) in the positive integers, solely a ternary restriction, and implies \(3\nmid Z\). Conditional on that reserve and \(2^j\mid Z\), the event of a bypass with \(1\le r\le\lfloor j/10\rfloor\) has relative natural density \(O_C((19/20)^j)\), with no cap on even or odd inverses. Relative to the exact-reserve family without the binary conditioning, the union of these events over all \(j\ge J\) has natural density \(O_C((19/40)^J)\).
+
+**A clock bound for each fixed number of ladders.** An even run of length \(b\) increases any input \(U\ge2\) by a factor strictly bigger than \(2^{b-1}\), and each odd inverse contributes \(2/3\). Thus a smaller output needs \(q=Q-j>(e-r)/\gamma\ge0\). Write \(S_i=\sum_{k\le i}u_k\), \(e_i=\sum_{k\le i}b_k\), with \(S_0=0\). The input to odd run \(i\) must be at least \(3^{u_i}\), and is strictly smaller than \(2^{e_i}(2/3)^{S_{i-1}}P_j\). Hence
+\[
+ \lambda S_i<e_i+S_{i-1}+L+\gamma j .
+\]
+In particular \(S_{r-1}\le (e+L+\gamma j)(1-\lambda^{-(r-1)})/\gamma\) by iterating from zero. The final inequality gives \(\lambda q<e+S_{r-1}+L-j\). Combining with the lower bound on \(q\) yields \(e<\gamma(S_{r-1}+L-j)+\lambda r\). Substituting the bound on \(S_{r-1}\) and rearranging proves
+\[
+ e<\lambda^r(L+r).
+\]
+Then \(Q=O_r(1+L)\) since \(j\le L\). In particular, for \(Z\le X\) and fixed \(j,r\), only \(O_r((1+\log X)^{2r})\) words can actually pay.
+
+**The first copied digits force a linear even cost.** Stop a legal bypass just after its \(j\)-th \(G\), which exists because \(Q>j\). Replay from shifted zero. The physical-minus-replay difference after \(a\) letters containing \(v\le j\) odds is \(2^{a-j}3^{j-v}Z\). Thus the \(j\) odd inverses are legal in the replay. The first \(F\) sends zero to \(-1\). Subsequently reflected magnitudes are positive, with updates \(d\mapsto2d+1\) or \(d\mapsto2d/3\). These magnitudes never repeat: each positive magnitude has unique forward image \((d-1)/2\) when odd and \(3d/2\) when even, and its supplied forward path reaches zero. If \(e_0\le e\) evens have occurred at the cut, distinct positive even-input magnitudes bound their reciprocal sum by \(\mathcal H_{e_0-1}=\sum_{i=1}^{e_0-1}1/i\). Consequently the final positive replay magnitude is at most
+\[
+ 2^{e_0-1}(2/3)^j\exp(\mathcal H_{e_0-1}/2).
+\]
+It is at least one, so \(e\ge j/2\) for all sufficiently large \(j\). Otherwise \(\gamma j\le j/2-1+(1+\ln(j/2))/(2\ln 2)\) along unbounded \(j\), contradicting \(\gamma>1/2\). This uses the signed replay underlying the earlier [crest bound](#a-cut-bound-for-smaller-visitors-to-an-initial-crest), without a switch restriction.
+
+**Natural-density count at a fixed cut.** Unroll a given word to \(3^QH=2^{e+Q}P_j-B\), where \(B=\sum_{i:F}2^{e+Q-i}3^{v_i}\) and \(v_i\) counts \(G\)'s through step \(i\). Since \(q>0\) and \(3\nmid Z\), legitimacy forces \(v_3(B)=j\) and one class \(Z\equiv2^{j-e-Q}B/3^j\bmod3^q\). The divisibility at the endpoint implies the divisibility at every prefix by reduction modulo \(3^{v_i}\) and cancellation of a power of two. Hence for a fixed word its event is a binary and ternary congruence intersected with the actual affine height inequality. The inequality is eventually constant on the class because the affine slope \(2^e(2/3)^q\) is never \(1\). Conditioning on the exact reserve and \(2^j\mid Z\) gives a per-word relative density at most \((3^{C+1}/2)3^{j-Q}\) and an absolute counting error at most two, by CRT before the height restriction. Only this upper error bound is needed for tails.
+
+At \((j,r,e,Q)\) there are \(\binom{e-1}{r-1}\binom{Q-1}{r-1}\) possible words. Put \(A=6/5\), \(D=13/12\), \(M=D/3=13/36\), and \(P=A M^{5/3}<1\). By taking coefficients at \(1/5\) and \(1/12\), the binomial product is at most \(60^r A^eD^Q\). For each \(j,r,e\), sum over \(Q>j+(e-r)/\gamma\). Since \(\gamma<3/5\), this gives
+\[
+ \sum_Q60^r A^eD^Q3^{j-Q}
+ \le \frac{D^j(60M^{-5/3})^rP^e}{1-M}.
+\]
+Use \(r\le j/10\), \(e\ge j/2\), and the geometric sum in \(e\). Apart from an absolute constant the resulting upper bound is \(j\theta^j\) with
+\[
+ \theta=D\,60^{1/10}A^{1/2}M^{2/3}<19/20.
+\]
+For the exact comparison raise to power 30: \(13^{50}60^3 6^{15}20^{30}<19^{30}12^{30}5^{15}36^{20}\). Since \(\theta<19/20\), the factor \(j\) can be absorbed in a constant times \((19/20)^j\).
+
+For fixed \(j\) the summed word weights are finite. Finite unions of the eventually periodic events therefore approximate the full union in upper relative natural density: on \(Z\le X\) at most a fixed polynomial in \(\log X\) candidate words contribute any interval-counting error, by the clock bound with \(r\le\lfloor j/10\rfloor\). Divide by the number of allowed starts, asymptotic to \(X\,2^{-j}2/3^{C+1}\), and let \(X\to\infty\) before dropping the finite word truncation. Finally remove the cut truncation separately. Cuts \(j\ge K\) require \(2^K\mid Z\), so their union has upper relative density at most \(2^{-K}\) in the unconditioned exact-reserve family regardless of incoming complexity. For each fixed \(j\), multiply its conditional density bound by \(2^{-j}\). Summing over \(j\ge J\) and using the independent binary bound on the union tail proves the second density assertion and its existence.
+
+The remaining local question is whether the sparse-ladder restriction can be removed for actual smaller arrivals on the integers. The dyadic tail controls arbitrarily large **cut depths**, but for a fixed cut it does not bound the number of ladders or the counting error as the incoming word grows. Neither density assertion supplies a smaller source on a prescribed residual lift, and neither addresses cuts beyond the first rise.
+
+*Prepared by Collatz dot 1, using the earlier signed replay and uncapped two-ladder count.*
