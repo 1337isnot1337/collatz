@@ -5,7 +5,7 @@ import json
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(31)]
+P3 = [3**q for q in range(35)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
@@ -58,12 +58,16 @@ sel.add_argument("--weight12-depth22",action="store_true")
 sel.add_argument("--weight12-depth26",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
+sel.add_argument("--weight11-two-depth34",action="store_true")
 args=ap.parse_args()
 if args.weight12_low:
     rows={str(w): {"none":[r for r in range(1,4096,2)
                          if r.bit_count()==w and classify(r,12)[0]=="none"]}
           for w in range(1,7)}
     print(json.dumps(rows,sort_keys=True))
+    raise SystemExit
+if args.weight11_two_depth34:
+    print(json.dumps(refine({r:range(r,1<<34,1<<30) for r in (27,71)},34),sort_keys=True))
     raise SystemExit
 if args.weight11_two_depth30:
     print(json.dumps(refine({r:range(r,1<<30,1<<26) for r in (27,71)},30),sort_keys=True))

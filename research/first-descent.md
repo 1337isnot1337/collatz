@@ -513,6 +513,22 @@ python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-d
 python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth30.json --first-high 30 --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth30-six-high.json
 ```
 
+
+**Refinement to depth 34.** Begin with the two remaining depth-30 classes. Out of their 32 depth-34 lifts, the slope-safe screen excludes one by descent and two by merger. The already-proved sparse-tail induction from position 34 then closes 19 of the other 29 classes with the unchanged floor and cap.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | 83 | 93 | 586 | 184 |
+| 4 | 6 | 9,385 | 128,896 | 28,872 | 505 |
+| 5 | 12 | 448,613 | 7,592,407 | 499,540 | 647 |
+
+The maximum 647 is attained at the start with bits $0,1,3,4,31,33,73,79,215,388,512$ set, independently checked by literal iteration. Ten classes remain at depth 34: eight with six further ones and two with seven.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight11-two-depth34 | cmp - results/weight-eleven-two-depth34.json
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth34.json --first-high 34 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth34-up-to-five-high.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
