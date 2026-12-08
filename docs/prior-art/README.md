@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [forced binary reconstruction comparison](mergers-and-sieves.md#forced-binary-reconstruction-of-reserve-endpoints) distinguishes endpoint parity coding and finite reserve exclusion from local steering and inverse-tree counts.
+
 The [forced ternary renewal comparison](mergers-and-sieves.md#forced-ternary-renewals-and-first-crossing-density) separates exact varying-cofactor witness density from fixed-target inverse trees and weighted Syracuse offsets.
 
 The [cross-odd gate comparison](mergers-and-sieves.md#cross-odd-dominance-on-one-target-progression) distinguishes affine endpoint selection at large height from an exact first-representative cutoff on nested ternary residues.
