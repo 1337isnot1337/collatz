@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [exceptional-fall comparison](mergers-and-sieves.md#matching-ternary-valuations-at-one-exceptional-fall) separates backwards precision transport from inverse-tree counts and already supplied merger histories.
+
 The [finite return word comparison](mergers-and-sieves.md#finite-return-words-and-expanding-repetitions) distinguishes the cofactor cylinder and height estimate from general parity conjugacy and rational-cycle results.
 
 The [repeated expanding block comparison](mergers-and-sieves.md#repeated-expanding-blocks-and-the-first-crossing-comparison) credits the known repeated-110 residue and distinguishes a prescribed completion from a count bound on arbitrary short rises.
