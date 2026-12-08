@@ -1046,6 +1046,20 @@ g++ -O3 -std=c++17 /tmp/inner-three-b16.cc -lgmpxx -lgmp -o /tmp/inner-three-b16
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 51 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock51.json
 ~~~
 
+**The next three six-high clock layers.** At each of the 68 roots whose literal first-descent clock is $j\in\{53,54,56\}$, the allowed first-bit positions are $50\le p<j$ unless an earlier merger shortens this range. The same induction applies to all completions with six further bits. The other integer clocks below 57 have no additional six-high roots in this mask. Both exact evaluators and a literal check of each reported record witness agree:
+
+| Literal root clock | Roots closed | Partial nodes | Above-floor literal completions | Below-floor skips | Internal merger cuts | Largest visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 53 | 18 | 1,690,333 | 30,445,702 | 116,510 | 645,622 | 723 |
+| 54 | 35 | 4,933,626 | 92,008,399 | 295,106 | 1,889,464 | 734 |
+| 56 | 15 | 5,376,804 | 103,283,862 | 189,422 | 2,065,792 | 687 |
+
+The 734 witness has set bits $0,1,2,3,5,43,51,86,90,136,546,619$. The clock-51, 53, 54 and 56 certificates exclude 90 of the 323 six-high roots at depth 50. There are 233 six-high roots left; a clock bound on visited literals still makes no claim about the branches pruned by mergers.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 53 54 56 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock53-56.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
