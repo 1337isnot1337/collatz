@@ -5414,3 +5414,36 @@ python3 scripts/protected_positive_centers.py | cmp - results/protected-positive
 **The shared low-odd part needs no second search.** For any fixed retained prefix whose zero-center scan is complete, and any nonnegative integer center $c$, the projected word at $c$ with at most $q$ odd inverse edges is legal at zero as well. Before its $i$th odd inverse, $i\le q$, the difference is a dyadic multiple of $3^{q-i+1}c$; this gives identical legality, and induction preserves the order of the labels. A negative label at $c$ would therefore imply a negative zero label. A strict contraction at $c$ would also be a strict contraction at zero; if $\lambda=1$, the zero label is $z-c$, and so $z<c$ would also certify a smaller start at zero. None can occur when the zero scan has no negative cut and no ordinary certificate. Thus both genuine gains and new negative cuts have to pass the $(q+1)$st odd inverse. This can be used as a pruning rule independently of how large the matched excess budget is.
 
 What would reopen this route is a later prefix and a matched source, or a sign-changing cut whose continuation reaches a smaller source; the present absence is not an induction on the clock. A separate pointwise route is to refine the surviving sparse binary-weight classes using the number of remaining high bits.
+
+
+## Depth-94 refinement and the first four six-high classes at weight twelve
+
+Let $T$ be the positive shortcut map: $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Use $F=2^{71}$. The five seven-high classes at depth 90 have exactly five low ones, so precisely seven more are needed at weight twelve. For each of these roots $u$ take all sixteen $y=u+i2^{90}$, $0\le i<16$. Check the least start $F+((y-F)\bmod 2^{94})$ in each class. The [backward transfer](#all-depth-90-five-high-classes-and-six-high-clocks-91-through-97) through depth 90 has $\rho=3^{41}/2^{65}$ and sufficient floor 2,633, below $F$. Thus the known absence of the specified certificates up to clock 90 holds for every representative, and the search needs to consider only new clocks 91 through 94.
+
+The ungated integer Python and gated GMP classifications agree on all 80 lifts: 10 strict drops and four slope-safe mergers. The first clocks are 92 (eight), 93 (four), and 94 (two). The remaining 66 classes split into 4, 18, 24, 16 and 4 classes needing three through seven more ones, respectively. The 14 early certificates exclude their classes without a weight restriction.
+
+**Lifting and the finite bit budget.** A witness at clock $a$ with $q$ outgoing odd steps changes its endpoint by $3^qs$ when the represented start increases by $2^as$ with $s\ge0$. This follows by induction, multiplying the difference by $3/2$ or $1/2$ according to the common input parity. For strict descent the forward offset is nonnegative, so $3^q<2^a$ and the lifted start still descends. For a smaller-source merger using $b$ incoming steps and $r\le q$ odds, the incoming seed increases by $2^b3^{q-r}s$. Its parity word is unchanged, and the new endpoint agrees. The recorded slope check $2^b3^{q-r}\le2^a$ preserves strict seed ordering and positivity. If the represented start is partial, consume the first remaining one in a checked child whenever it lies below $a$; otherwise lift the witness. Induction on the number of ones still to place proves the result when the clock bound is $H$ and the low $H$ bits contain at most twelve ones. Bits in positions $H$ or higher do not matter. At complete leaves the replay uses a literal strict drop. Starts below $F$ do not threaten the least-counterexample application by Barina's published bound. A strict drop or a meeting with a smaller positive seed contradicts minimality, because the smaller start reaches 1.
+
+Both strict-descendant block widths give the same 22 short-tail certificates. The four three-high classes take 2,060 partial nodes and 39,566 literal completions, with maximum clock 544. The 18 four-high classes take 161,754 partial nodes and 3,147,514 literal completions, with maximum clock 674. There were no below-floor complete leaves. Independent scalar orbits attain those maxima from bits $0,1,3,4,39,90,91,92,93,117,163,301$ and $0,1,2,6,33,90,91,93,119,197,436,515$ respectively.
+
+The first four six-high classes are selected by literal representative clocks 96, 99, 105 and 108. The two inner-merger block widths agree on 2,798,243 partial nodes, 54,487,050 literal completions, 1,076,550 internal merger cuts and zero below-floor complete leaves. Their certificate clock bounds are 400, 674, 726 and 731, respectively, each attained by the literal witness in the receipt and checked by scalar iteration. Both tail replays stop at the first valid certificate at a partial node, recurse on the required bit positions, and abort rather than asserting coverage if a needed clock exceeds 2,000.
+
+This leaves 40 classes at depth 94 (24 five-high, 12 six-high and four seven-high), plus the five previously retained six-high classes at depth 90; shallower depths are unchanged. The next uncovered implication on this route is that each admissible remaining sparse tail in one of these classes has a later physical descent or a smaller-source meeting. The smallest remaining six-high representative clocks at depth 94 are 113 (two roots). Finite coverage of the stated low-weight classes does not settle any higher-weight or unconstrained orbit.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement94
+python3 scripts/weight_twelve_refinement62_shards.py --depth 94 --skip-certified-parent \
+  --worker /tmp/weight-refinement94 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth94-seven-high.json
+# Compile the two strict-descendant and two inner-merger block widths as at depths 86 and 90.
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth94-seven-high.json --first-high 94 --max-high 4 \
+    --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth94-seven-short-tails.json || exit 1
+done
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth94-seven-high.json --first-high 94 --high 6 \
+  --clock 96 99 105 108 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-clock96-108.json
+~~~

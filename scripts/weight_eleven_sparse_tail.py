@@ -29,7 +29,7 @@ def main():
     p.add_argument("--all-low12", action="store_true",
                    help="instead cover all low-12 odd residues at weight twelve")
     p.add_argument("--low12-mask", help="use a residue receipt instead of all odd low-12 residues")
-    p.add_argument("--first-high", type=int, choices=(12,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90))
+    p.add_argument("--first-high", type=int, choices=(12,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94))
     p.add_argument("--split-first", action="store_true",
                    help="evaluate the first-bit subtrees as separate GMP jobs")
     args = p.parse_args()

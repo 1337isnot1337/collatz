@@ -6,7 +6,7 @@
 #include <vector>
 
 using Z=mpz_class;
-std::array<Z,91> P;
+std::array<Z,95> P;
 struct State { Z x; int b,r; };
 
 bool smaller(const Z& x,const Z& n,int a,int q,bool gate,bool last_odd){
@@ -43,11 +43,11 @@ int main(int argc,char**argv){
     if(argc<2||argc>3)return 2;
     const std::string mode=argc==3 ? argv[2] : "";
     const bool gate=mode!="--ungated";
-    const bool skip74=mode=="--certified-parent74" || mode=="--certified-parent78" || mode=="--certified-parent82" || mode=="--certified-parent86";
+    const bool skip74=mode=="--certified-parent74" || mode=="--certified-parent78" || mode=="--certified-parent82" || mode=="--certified-parent86" || mode=="--certified-parent90";
     if(!mode.empty()&&gate&&!skip74)return 2;
     const int depth=std::stoi(argv[1]);
-    if(depth<1||depth>90||(mode=="--certified-parent74"&&depth!=78)||(mode=="--certified-parent78"&&depth!=82)||(mode=="--certified-parent82"&&depth!=86)||(mode=="--certified-parent86"&&depth!=90))return 2;
-    P[0]=1;for(int i=1;i<=90;++i)P[i]=3*P[i-1];
+    if(depth<1||depth>94||(mode=="--certified-parent74"&&depth!=78)||(mode=="--certified-parent78"&&depth!=82)||(mode=="--certified-parent82"&&depth!=86)||(mode=="--certified-parent86"&&depth!=90)||(mode=="--certified-parent90"&&depth!=94))return 2;
+    P[0]=1;for(int i=1;i<=94;++i)P[i]=3*P[i-1];
     Z u;
     const Z modulus=Z(1)<<depth;
     const Z floor=Z(1)<<71;
