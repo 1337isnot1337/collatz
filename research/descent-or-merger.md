@@ -7358,3 +7358,30 @@ node scripts/deep_reserve_mixed_24_to_30.js | cmp - results/deep-reserve-mixed-2
 The first still-unexcluded depth of this explicit calculation is 31 uncopied odd inverses. Increasing that range is a separate finite computation, not an unbounded result. At an actual cut \(Z=T^i(n)+1\ge n+1\), a smaller-start merger would need a legal inverse output below \(n+1\) so that strong induction applies to the common tail. These exclusions do not decide whether a witness exists at arbitrary depth or at another cut.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's original endpoint census and cubic estimate.*
+
+### A run-input clock bound protects the thirty-first uncopied inverse
+
+Use \(T(x)=x/2\) for even positive \(x\), \(T(x)=(3x+1)/2\) for odd positive \(x\), and shifted inverse branches \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\). For **every** \(359\le h\le10^6\) and \(Z\equiv-1\bmod3^h\) with \(Z\ge(h+31)(3^{h+31}+1)\), no legal inverse word with at most \(h+31\) odd inverses drops below \(Z\). This does not require the deep-reserve family or enumeration of suffix words.
+
+Consider a first dropping prefix. It ends in \(G\), because \(F\) increases positive labels. Fewer than \(h\) odd inverses is ruled out by the existing slope-census comparison: it transports fully, has at most \(h\le K\) even runs, and \(Z\ge4h\). Otherwise stop the transported part at \(h\) odd inverses, and write \(e,\mu,D\) for its even count, slope, and endpoint magnitude at shifted reference \(-1\). We have \(D>M=1{,}333{,}334\), because its first-hit duration exceeds \(358\). Suppose the suffix has \(u\le31\) odd inverses and \(b\) even inverses. Its final full slope is \(\alpha=\mu2^b(2/3)^u\). Before the first drop all nonempty prefix slopes exceed one, since a slope below one would already give an output below \(Z\) (the normalized offset exceeds one after the first \(F\)); equality is impossible. As in the previous section, at most \(u\) even runs each add less than one to the copied normalized offset \(D/\mu<r+1\). Thus the size threshold excludes a drop with \(\alpha>1\). Necessarily
+\[
+ \mu<(3/2)^{31},\qquad e<\log_2(3/2)(h+31)<600019.
+\]
+
+**Three bands for run inputs.** The first even run starts at magnitude \(1\) and contributes less than a factor \(2\) to \(D/\mu\). A later even run at magnitude \(v\) contributes less than \(1+1/v\). All later inputs are distinct positive evens in classes \(0,4\bmod6\), as in the earlier cubic argument. Their arrival times are the exact forward first-hit durations from those labels back to magnitude \(1\) under the map \(v\mapsto3v/2\) on even \(v\), \(v\mapsto(v-1)/2\) on odd \(v\). Later inputs are separated by at least two letters, including the separation from the first input. Consequently:
+ 
+- For \(v\le1702\), the [small run-input census](../results/negative-run-input-bands.json) gives first-hit duration at most \(54\). At most 27 such later inputs can occur. Their product, including the initial factor \(2\), is at most twice the product for the 27 smallest admissible hits; the certificate's exact numerator is less than three times its denominator.
+- For \(1702<v\le M\), the existing census gives first-hit duration at most \(358\), so there are at most 179 such inputs. Their product is at most \((1+1/1703)^{179}\le1703/(1703-179)<9/8\), by comparing the binomial coefficients with powers of \(179\).
+- For \(v>M\), sort the \(B\) inputs as \(v_i\). Since \(M\equiv2\bmod6\), the two allowed classes give \(v_i\ge M+3i-2\). Use \((1+1/v)^3<(v+3/2)/(v-3/2)\) for \(v\ge3\), the cubic inequality from the earlier bound. The right side decreases in \(v\), so at these lower bounds it telescopes to \((M+3B-1/2)/(M-1/2)\). With \(B\le e<600019\) this is less than \(64/27\). The product itself is less than \(4/3\).
+
+Therefore \(D/\mu<3(9/8)(4/3)=9/2\). Combining with the necessary slope restriction gives \(D<(9/2)(3/2)^{31}<M\), the last inequality being an integer comparison after multiplying by \(2^{32}\). This contradicts the exact first-hit horizon, without inspecting legality past the copied endpoint.
+
+The [small census script](../scripts/negative_run_input_bands.js) processes every even \(v\) in \(0,4\bmod6\) between 4 and 1702, stopping at first \(1\), first repetition, or 358 steps. It reports 179 hits, 388 repeats and no timeouts, the longest hit of 54 steps, and the exact product for the least 27 hits. Replay:
+
+~~~sh
+node scripts/negative_run_input_bands.js | cmp - results/negative-run-input-bands.json
+~~~
+
+The older million-label census is reused unchanged. This is a local obstruction, including at a cut \(Z=T^i(n)+1\ge n+1\). A legal inverse output below \(n+1\) would give a smaller positive start with the same tail, sufficient by strong induction; the result neither supplies such an output at a later cut nor excludes unrestricted continuations. The displayed product bound alone does not cover the 32nd uncopied odd inverse: \((9/2)(3/2)^{32}>M\). A time-banded product bound with smaller constants, a higher certified first-hit frontier, or a suffix-specific legality argument would be needed for that step.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's original cubic estimate and endpoint census.*
