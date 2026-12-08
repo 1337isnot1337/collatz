@@ -1080,3 +1080,75 @@ Let \(C\) halve positive even numbers and send positive odds to \(3n+1\), and le
 python3 scripts/lau_density_bootstrap_bridge50_fast.py | cmp - results/lau-density-bootstrap-bridge50-fast.json
 ~~~
 The replay stops after the finite schedule, checks of the analytic tail bounds, and the four conductor bands. Prepared by Collatz dot 2, with credit to Kenny Lau, Lech Mazur, Lyapunov Weaver, the §13 bootstrap contributors and Collatz dot 1's weak endpoint and positive-measure bridge. Independent mathematical review of the composition remains pending. The finite spacing margin is now small; next reduce the early mixing cost rather than raising the same fixed growth ratio past its spacing limit.
+
+## 29. Shifted cells bring the local count online earlier
+
+The §28 uniform quadratic bound replays byte for byte. Work here is downstream of phase 2: retain every word family, the original terminal Fourier bound, the effective selector and the terminal overshoot mask. On the §26 and §28 schedules, start the census at \(J_c'=J_1+15000\) instead of \(J_1+45000\). The §8 shifted-cell packing and rechecked clock inequalities below give \(B_{J_c'}<2^{329}\), with the same \(2^{-29}\) terminal error and both clocks. In particular this applies to the **original** §26 short-window targets \(\mathcal T\), not just a new target family constructed from §28.
+
+**Terminal packing without a shift-count factor.** At fixed \(j\), every selected prefix has the same length \(D_j\), and the degree filter leaves at most \(2\Delta_\Sigma+1\) degrees. In one degree cell let \(w_0\) be the common word weight. Initial sources have the form \((s-\mathrm{off}(w))/w_0\), where \(s\) is the eligible seed and the window and existing boundary bound put \(0\le\mathrm{off}(w)<1\). Thus they lie in an interval of length \(1/w_0\) and endpoint ratio \(<2\). In the reachable regime, the terminal line shift is monotone in that source, and is a ceiling of a base-two logarithm (truncated below at zero). There are at most two consecutive shifts in the cell. Partition the interval into at most two disjoint subintervals of lengths \(I_u\) for these shifts, with \(\sum I_u\le1/w_0\). For each residue modulo \(3^Q\), the distinct odd sources in subinterval \(u\) have spacing \(2\cdot3^Q\). Thus for nonnegative terminal error functions \(f_u\) on \(\mathbb Z/3^Q\mathbb Z\), the weighted sum in this cell is bounded by
+\[
+ \sum_u (w_0 I_u/2+3^Qw_0)\langle f_u\rangle_Q
+ \le(1/2+2\cdot3^Qw_0)\sup_u\langle f_u\rangle_Q .
+\]
+With \(Q=\lfloor13\delta_j/5\rfloor+1\), the checked spacing \(3^Qw_0<2^{-1000}\) makes the multiplier less than one. Apply this to the absolute transfer error, grouped as in [Lau v2, Proposition 6.11](https://hexagonmath.org/pdf/2610.00249v2#page=20); the original transfer and mask estimates hold uniformly in each shift. The prefactor is therefore \(2\Delta_\Sigma+1\), with no additional shift count. Distinctness holds for the same nonperiodic seeds as before. The overshoot-zero-or-one source set used in the weighted census is unchanged.
+
+For the tail, use the existing upper envelope \(\Delta_\Sigma\le M_\Delta\sqrt{3.417\,\delta_j\log\delta_j}\) for all \(j\ge J_1\). Its resulting prefactor (including the \(+1\)) grows by less than the former per-step upper bound \((101001/100000)(1+\log(101001/100000)/\log\delta_j)\), since the square root grows by at most the same bound. Thus the previous monotonic ratios still bound each of the three decreasing products: \(2M_o(\delta_j)\), the degree-six terms, and the smooth overshoot term \(2^{-29-j/56}\) times the new prefactor. The replay gives \(\log_2 T_{J_c'}<-53.48\) on both schedules with the original \(M_o\), more than enough for \(T_j<2^{-29}\) for all \(j\ge J_c'\). The §26 replay at only 13500 phase-3 steps fails the advertised \(-29\) bound on the **error envelope** at \(j=14124\); this is not a lower bound on the true terminal error.
+
+**Recheck rather than import the late-clock margins.** At \(J_c'\) the replay checks
+\[
+ \delta_j-D_j/100-j\le 2^{-40}D_j,\qquad
+ \Delta_{\Sigma,\rm ub}+3\le 2^{-70}\delta_j,\qquad j+1\le2^{-70}D_j .
+\]
+The first left side decreases by \(\lceil\delta_j/100\rceil-\delta_j/100-1<0\); \(D_j\) grows. For the second inequality at later \(j\), use the continuous envelope above and divide by \(\delta_j\); \(\sqrt{\log\delta_j/\delta_j}\) and \(1/\delta_j\) decrease, and the initial integer check is stronger. In particular \(\Delta_\Sigma+3\le2^{-70}D_j\), because the first and third checks give \(\delta_j\le(1/100+2^{-39})D_j<D_j\). For the third, \(\delta_j/D_j>1/101\) persists by the increasing map \(r\mapsto(101/100)r/(1+r)\); this makes \(D_j/(j+1)\) increasing after \(J_c'\). These margins still give the same \(c_{\rm src}=28559/100000\) and each of the two terms used in (8.2), namely \(\Delta_\Sigma\log2<(\log(4/3)/9000)D_j\) and \((j+\delta_j/8)\log2<(219/250000)D_j\). The rational replay checks this without substituting new step coefficients. The unchanged overlap estimate and \(B_{J_c'}=D_{J_c'}+\Delta_{\Sigma,\rm ub}+\delta_{J_c'}\) output give reachability with \(B_{J_c'}<2^{329}\). The terminal size line still gives the §20 \(T_0<7/4\) boundary and the two masses satisfy the old \(>1/160,\ >1/166\) requirements respectively.
+
+**Before and after on the same targets.** In the preceding short-window result set \(J=2^{425}\), \(A=66181+2(J-1)\). The same two seeds for \(t\in\mathcal T\) give one nonperiodic \(s<2^At\), with the same lower height and one-step clock transport. For integers \(N,t\ge1\) with \(3\nmid t\), let \(C\) halve evens and send odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) for positive odds. Count distinct odd \(n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) accelerated steps, simultaneously. The local count for \(t\in\mathcal T\) improves from \(\lfloor N/(t^2 2^{5+2^{760}+2^{427}})\rfloor\) to \(\lfloor N/(t^2 2^{360+2A})\rfloor\). In fact if \(N\ge t2^{360+2A}\), \(X=N/32\) is reachable since \(5+B_{J_c'}+A<360+2A\), and the old \(>2^{-355}X/s^2\) bound implies the count below \(N\). For smaller \(N\) the floor is zero by the bound \(<1/t\le1\). Use the maximum with the unchanged §28 global factor; on the complement of \(\mathcal T\) only that global bound is asserted. Thus no faster-clock or prior target regime is removed.
+
+One can also choose a smaller window \(J'=7\cdot2^{422}\) and \(A'=66181+2(J'-1)\). Its target set \(\mathcal T'\subset\mathcal T\) has density greater than \(2^{-426}\) still: \(J'\eta>7/4\) and the same first moment gives \(\mu(V'\ge2)>\eta-1/J'>(3/7)\eta\); multiply by \(2/3\) for the two target classes. It has denominator \(2^{360+2A'}<2^{2^{427}}\) by the same count and cutoff. This does not say that every original local target belongs to \(\mathcal T'\). After the reachability improvement it is the short-window seed cap, not \(B_{J_c'}\), that determines this local denominator.
+
+Replay the two altered terminal checks from the repository root. The finite loop stops at the stated new cutoff; the continuous envelopes and monotonic ratios certify later generations. The base input receipt of §28 was separately replayed unchanged. No Lean or orbit census is used.
+~~~sh
+PYTHONPATH=scripts python3 - <<'PY'
+from fractions import Fraction as F
+from inspect import getsource
+import lau_density_bootstrap_bridge50 as base
+import lau_density_bootstrap_bridge50_fast as fast
+tracks = (base, fast)
+
+def edited_source(obj):
+    src=getsource(obj)
+    if obj is not fast.a6.verify_full_track:
+        return src
+    marker="    P3_STEPS = 45000"
+    assert src.count(marker)==1
+    p, q=src.split(marker)
+    for old,new in [
+        ("pref_Jc = (H_Jc * shifts_Jc).hi_iv()",
+         "pref_Jc = (Iv.from_int(2) * Delta_S_p611 + one).hi_iv()"),
+        ("1 << 480", "1 << 40"),
+        ("1 << 500", "1 << 70"),
+        ("1 << 250", "1 << 70"),
+        ("1 << 400", "1 << 39"),
+        ("assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(D_Jc,",
+         "assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(d_Jc,"),
+    ]:
+        assert old in q
+        q=q.replace(old,new)
+    return p+"    P3_STEPS = 15000"+q
+
+eps = F(3,10*2**40)+F(2,2**70)
+assert eps < F(26,10*2**22)
+assert F(287682,10**6)-F(347,500)*(F(3,1000)+eps)>F(28559,100000)
+assert F(7,10*2**70)<F(287682,10**6*9000)
+assert (F(1,800)+F(1,2**43)+F(9,8*2**70))*F(7,10)<F(219,250000)
+for track in tracks:
+    track.getsource=edited_source
+    row=track.certificate()["propagation"]
+    b=row["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]
+    term=row["fix4_prop_6_11"]
+    assert b<=329 and term["lt_2_neg29_for_all_j_ge_Jc"]
+    print(term["Jc"], b, term["log2_total_T_Jc_smooth_ub"])
+
+# 15624 329 -53.5833
+# 15617 329 -53.4829
+PY
+~~~
