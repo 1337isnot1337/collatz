@@ -5290,3 +5290,24 @@ python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 6 \
 python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 7 \
   | cmp - results/weight-twelve-shallow-ternary-excess7.json
 ~~~
+
+## The zero ternary phase has no merger at any matched odd budget through clock twelve
+
+**Claim.** Let $T$ be the positive shortcut map, halving even $x$ and sending odd $x$ to $(3x+1)/2$. For every integer $e\ge0$ and every positive $n$ in one of the 33 original shallow residues modulo $4096$ with $3^e\mid n$, no $0\le a\le12$ gives $T^a(n)<n$. Moreover there are no positive $m<n$ and $b\ge0$ with $T^b(m)=T^a(n)$, incoming odd count $r\le q+e$, and $\lambda=2^{b-a}3^{q-r}\le1$, where $q$ is the outgoing odd count. There is no size floor on $n$ or separate bound on $b$ in this claim. It does not say that an individual start with finite $v_3(n)$ has unbounded available precision.
+
+**Projection.** Write the legal outgoing word as $(3^q n+B)/2^a$. Set its starting inverse label to $B/2^a$ in $\mathbb Z[1/2]$, the dyadic rationals. The two projected inverse edges are $y\mapsto2y$ and $y\mapsto(2y-1)/3$ when $2y\equiv1\bmod3$ in this ring. After $j$ inverse steps and $r_j$ odd inverse steps, the physical and projected labels differ by $2^{j-a}3^{q-r_j}n$. This is an induction on the two affine inverse maps. Whenever the physical word takes an odd inverse, $r_j\le r-1\le q+e-1$, so the difference is divisible by 3 in the dyadic ring. Therefore that inverse is also legal on the projection. At its end write $m=\lambda n+z$ with $z$ the projected seed. If $B_{\rm in}$ is the nonnegative affine numerator of the incoming word, then
+\[
+z=\frac{2^{b-a}B-B_{\rm in}}{3^r}\le \lambda B/3^q\le B/3^q.
+\]
+Thus a nonnegative integral projected seed for a qualifying merger must be very small when $B/3^q$ is small.
+
+**A finite certificate with an unbounded incoming conclusion.** Before the first integer, write the reduced projected label as $c/2^k$, $k>0$, where $c$ is odd. Each inverse reduces $k$ by exactly one: use $c$ on E, or $(c-2^{k-1})/3$ on O when this numerator is divisible by 3. For $k=1$ the result is already integral. At every nonempty outgoing prefix, $B$ is odd because the first letter is O; the recurrence adds an even term or leaves $B$ alone thereafter. Thus this part uses at most $a$ inverse steps. Check all fractional stops and first-integer arrivals with the recurrence. Every checked label is nonnegative. An integral label can subsequently only have nonnegative integral inverse labels, with exact forward map $T$ extended at $0$ by $T(0)=0$.
+
+Over all 429 outgoing prefixes, the largest $B/3^q$ is $12377/6561<2$. The only possible final integer seeds are therefore 0 and 1. Seed 0 reaches only 0, and each repeated visit multiplies the inverse slope by 2. Seed 1 first reaches 1 at clock zero and 2 at clock one; each subsequent visit to either state adds a cycle with inverse slope $4/3$. Therefore the check needs no incoming suffix beyond these first visits. The finite replay checks 29,512 projected nodes, 8,657 integer arrivals, and 21,942 candidate slopes. Exactly 429 checked slopes are 1; the smallest checked slope above 1 is $2187/2048$, and no checked slope is below 1. Slope 1 leaves $m=n+z\ge n$ by nonnegativity. The outgoing coefficient $3^q/2^a$ is at least 1 for each of the same prefixes, excluding direct drop since $B\ge0$. The inputs are the 33 roots in the existing seven-excess receipt; each representative $u$ fixes all outgoing parities through step 12. The replay stops at the first integer, replacing its entire inverse continuation by the two possible terminal integers and their first visits.
+
+~~~sh
+set -o pipefail
+python3 scripts/zero_ternary_shallow.py | cmp - results/zero-ternary-shallow.json
+~~~
+
+**Boundary of the claim.** Clock 13 already permits a smaller merger on the dyadic lift $4187\bmod8192$ of root 91. At $n=4187$, the legal outgoing word $\texttt{OOEOOOEOOOOEE}$ reaches 10064, as does $\texttt{OOOEO}$ from $m=3975$. In general let $m=(243n+159)/256$. Increasing $n$ by $8192s$ increases $m$ by $7776s$, divisible by 32, and both displayed endpoints shift by $3^9s$. Therefore the merger holds on the entire progression, including its arbitrarily high zero-phase ternary refinements. It has $r=4<9=q$, so this is **not** a gain due to extra odd budget. It shows why the all-excess exclusion cannot simply be extended to clock 13 for all binary lifts. The next question is whether any still-open binary lift at later clocks admits a genuine extra-odd gain on the zero phase, or remains protected for a pointwise reason.
