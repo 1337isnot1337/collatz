@@ -1,5 +1,7 @@
 # Research state
 
+A large-phase connector can cancel only if it follows its rational center throughout and the following marked stretch is short enough in both total and odd time. The two real cycle arcs bound the overlap by $(\log_3(3/2))p$ for preceding period $p$, without bounding all rational phases in advance. [Real arc cap](../research/first-descent.md#real-return-arcs-limit-cancellation-at-large-rational-phases)
+
 Charging both neighbors of each weak gap admits a first switch at $Q/4$ without shrinking the $[Q,1.0846Q]$ band. A separated pair of later openings makes the mixed reverse numerator nonzero by real size. [Two-neighbor charge](../research/descent-or-merger.md#charging-both-neighboring-gaps-reaches-a-quarter-grade-switch)
 
 A fixed inverse bridge renews beyond its initial reserve minus its odd count only at exact cancellation order. For one odd inverse, the shortest renewals with at most two final even inverses have exponential cost; an effective bound forces each even run to take at least order $h/(\log h)^2$ under a proposed linear total budget. [Exact renewal criterion](../research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge)
