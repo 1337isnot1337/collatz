@@ -8910,3 +8910,112 @@ The two lines give \(\texttt{53 52 -1 84 73 -61}\) and \(\texttt{True 11}\), ind
 The four affine arms, starting the source after its four-step copied prefix and the target at time zero, are \(3^4u-1,\ u+2,\ 3^5u-10,\ 9u+20\). Their coefficients are again odd powers of 3, so the same simultaneous finite-refinement argument works in every binary cylinder and the same density-one conclusion applies for fixed \(D=4\). This replacement uses an additive term not present in the rigid rescaling.
 
 For a concrete four-arm merger within the earlier upstream class \(u\equiv159\bmod1024\), choose \(u\equiv179777697951\bmod2^{38}\) and \(u\equiv75\bmod81\). At the displayed binary representative the four arms reach \(760150910\) at time 38 with respectively \(15,19,14,17\) odd inputs; the total exponent on \(u\) is 19 for each. This uses the same four-word replay command as above with parameter \(179777697951\) and ordered \((a,c)\) inputs \((4,-1),(0,2),(5,-10),(2,20)\), independently evaluated in BigInt. The affine lift and CRT give a positive merged subprogression, including \(u=2653678860447\), \(k=16773871315417\) and \(k'=1572550435821\). Thus depth four needs no new absorbing-word theory for existence, but it still has the same unsolved pointwise quantifier. A finite word chosen by freely setting higher bits cannot force progress on a prescribed exceptional representative.
+
+## Three strict rank decreases on the protected depth-seven lifts
+
+Use the shortcut \(T(n)=n/2\) for even integers and \(T(n)=(3n+1)/2\) for odd integers. The merger relation \(\sim\) is on positive integers; negative integers below only certify parity words. For every positive \(u\equiv-67\bmod 2^{73}\), \(u\equiv60\bmod81\), the \(J=3,D=7\) pair at index \(k=(4096u-87)/81\) has an equivalent merger obligation at each of three strictly smaller genuine \(J=2\) indices. In particular the first decrease holds on **every** lift in this cylinder, including those copying \(-67\) to arbitrarily high precision. It does not require a direct merger of the two source arms.
+
+Write \(u=-67+2^{73}t\), so \(t\ge1\), and use the three positive seeds
+\[
+\begin{split}
+ w_1&=-2569+3^9(u+67)/2^9=-2569+3^9 2^{64}t,\\
+ w_2&=-814+3^4(w_1+2569)/2^8=-814+3^{13}2^{56}t,\\
+ w_3&=-733+3^{10}(w_2+814)/2^{16}=-733+3^{23}2^{40}t .
+\end{split}
+\]
+Each constant is \(23\bmod27\) and each positive perturbation is \(0\bmod27\). Thus \(k_i=(16w_i-17)/27\) is a nonnegative integer and \(9k_i+7=4(4w_i+1)/3\) has valuation \(2\). The odd cofactor \(a_i=(4w_i+1)/3\) satisfies \(9a_i=3(4w_i+1)\equiv3\bmod4\), so the corresponding four-step reduction is exactly \((w_i,9w_i+2)\). We have \(81(k-k_1)=4096u-48w_1-36>0\): substitute \(w_1=(19683u+3433)/512\) and use \(u\ge1\). Also \(w_1-w_2=-1755+3^9 2^{56}(256-81)t>0\), and \(w_2-w_3=-81+3^{13}2^{40}(65536-59049)t>0\). Therefore \(k>k_1>k_2>k_3\).
+
+Here are the signed replays with the coefficient exponents on the **common** parameter \(t\). Write an arm as \(x+2^b3^a t\). For \(0\le j\le b\), after \(j\) steps the expression is \(T^j(x)+2^{b-j}3^{a+q_j(x)}t\), where \(q_j(x)\) counts odd inputs through step \(j\). Indeed at step \(i<j\) the difference is even, the parities agree, and the affine difference is multiplied by \(1/2\) or \(3/2\). The source uses the previous seven-step clearance; each row starts at clearance for that source, or at the seed for \(w_i\).
+
+| Arm | \(x\) | \(b\) | \(a\) | \(j\) | \(q_j(x)\) | \(T^j(x)\) |
+|---|---:|---:|---:|---:|---:|---:|
+| source left | -146530 | 73 | 7 | 52 | 22 | -1 |
+| source right | -146539 | 73 | 7 | 73 | 39 | -61 |
+| \(w_1\) | -2569 | 64 | 9 | 43 | 20 | -1 |
+| \(9w_1+2\) | -23119 | 64 | 11 | 64 | 35 | -61 |
+| \(w_2\) | -814 | 56 | 13 | 56 | 33 | -61 |
+| \(9w_2+2\) | -7324 | 56 | 15 | 35 | 14 | -1 |
+| \(w_3\) | -733 | 40 | 23 | 19 | 6 | -1 |
+| \(9w_3+2\) | -6595 | 40 | 25 | 40 | 21 | -61 |
+
+Every row ending at \(-1\) lifts to \(-1+2^{21}3^{29}t\). Every row ending at \(-61\) lifts to \(-61+3^{46}t\). Hence both orbit labels transport, with the labels swapped at the middle index; the two reduced arms of the source merge if and only if the two reduced arms of any target merge. Strong induction on the special index would therefore discharge this entire cylinder if every smaller special pair were known to merge. This does not prove the smaller obligations. The signed pair at the base remains in distinct cycles and does not contradict the transport.
+
+To reproduce only the eight certificates, use the following command. The inputs and stopping clocks are fixed, and the outputs above were independently evaluated in exact integer arithmetic.
+
+~~~sh
+python3 - <<'PY'
+rows = [(-146530,52),(-146539,73),(-2569,43),(-23119,64),
+        (-814,56),(-7324,35),(-733,19),(-6595,40)]
+for x, j in rows:
+    q = 0
+    for _ in range(j):
+        p = x % 2
+        q += p
+        x = ((1 + 2*p)*x + p)//2
+    print(q, x)
+PY
+~~~
+
+**How to choose the next bridge.** For a current signed arm \(x+3^a h\) that first reaches \(-1\) after \(E\) even steps, compare it to a candidate \(z+3^e h/2^s\). (For a right arm add two to the slope exponent on its seed.) If the two affine endpoints agree, the child clock is the parent clock minus \(s\), and its even-step count upon reaching \(-1\) is \(E+e-a-s\). Extra waiting at \(-1\) uses only odd steps, so the even count is exact. With exactly \(m\) even steps, signed starts for this basin can be enumerated backwards in sets \(B_0=\{-1\}\), \(B_{m+1}=\operatorname{cl}_{G}(2B_m)\), with \(G(z)=(2z-1)/3\) when integral. The closure stops: away from the fixed point \(G\) strictly reduces the absolute value of a negative integer. Once both other signed arms are on cycles, their phases must agree at the shifted clocks, and their cumulative odd counts plus the slope exponents must also agree. Agreement persists, so this check does not impose a merger deadline on the positive starts. Search different dyadic shifts \(s\) when equal clocks do not admit a small coefficient. The next gap is to cover every remaining prescribed binary lift at the adjacent index, or to give a rank bridge construction that accepts all possible signed histories rather than supplying a finite list.
+
+
+**This particular chain stops in the same single-term family.** For the signed base \(W=-733\) of \(w_3\), consider any further \(J=2\) seed \(w'=W'+3^e(w_3+733)/2^s\), with integer \(W'\), integer \(s\), and \(e\ge0\), required to give a smaller index on all sufficiently large lifts of the same cylinder (or any infinite refinement copying \(W\)). The slope is at most 1, so \(s\ge0\); equality is possible only at \(e=s=0\), in which case \(W'<W\) is necessary. The ternary condition is \(W'\equiv23\bmod27\), since all original perturbations are multiples of 27. To match the parent left on a whole cylinder copying the signed base, either \(z=W'\) or \(z=9W'+2\) must match it, with added exponent \(c=0\) or \(c=2\), respectively. Unique factorization forces child clock = parent clock minus \(s\), and the left parent has 13 even steps to \(-1\). Thus \(z\in B_{13+e+c-s}\). With \(3^e\le2^s\) this budget is between 0 and 15. Moreover \(s\le e+15\); \(3^{26}>2^{41}\) and \(3/2>1\) imply \(e\le25\) and \(s\le40\). This is a finite list even though the clocks were not capped. Once the other two arms are both on cycles at their shifted clocks, equality of phase and exponent is necessary: any earlier equality persists, and two different periodic states cannot merge (the map is one-to-one on the union of cycles).
+
+The following enumeration gives \([48,8]\) candidates before the right check (unswapped, swapped) and no match. It checks repetition of a finite signed list with an explicit cap, not bounded positive trajectories.
+
+~~~sh
+python3 - <<'PY'
+def trace(x):
+    pos, seq, q = {}, [], 0
+    while x not in pos:
+        if len(seq) == 1000:
+            raise ValueError("unresolved signed trace")
+        pos[x] = len(seq)
+        seq.append((x,q))
+        p = x % 2
+        q += p
+        x = ((1 + 2*p)*x + p)//2
+    i = pos[x]
+    return seq, i, len(seq)-i, q-seq[i][1]
+
+def tail(trace, n):
+    seq, i, p, count = trace
+    k, r = divmod(n-i,p)
+    x, q = seq[i+r]
+    return x, q+k*count
+
+right = trace(-6595)
+layer, counts, matches = {-1}, [0,0], []
+for m in range(16):
+    for c in (0,2):
+        for s in range(41):
+            e = m-13+s-c
+            if e < 0 or 3**e > 2**s:
+                continue
+            for z in layer:
+                if c and (z-2) % 9:
+                    continue
+                w = (z-2)//9 if c else z
+                if (w-23) % 27 or (s == 0 and w >= -733):
+                    continue
+                counts[c//2] += 1
+                child = trace(w if c else 9*w+2)
+                n = max(right[1], child[1]+s)
+                x, q = tail(child,n-s)
+                y, r = tail(right,n)
+                if x == y and e+2-c+q == 2+r:
+                    matches.append((c,e,s,w))
+    layer = {2*z for z in layer}
+    todo = list(layer)
+    while todo:
+        z = todo.pop()
+        if (2*z-1) % 3 == 0:
+            g = (2*z-1)//3
+            if g not in layer:
+                layer.add(g)
+                todo.append(g)
+print(counts, sorted(matches))
+PY
+~~~
+
+The result rules out this fourth bridge only for fixed affine words copying both prescribed signed histories at \(W\), with nonnegative ternary exponent and a \(J=2\) target. It does not rule out a different target \(J\), a different rank, certificates beyond the signed-copy window on individual lifts, or a direct merger. In particular, to continue this signed branch try the genuine \(J'\ge3\) residue instead of the \(J'=2\) progression; its index slope is different.
