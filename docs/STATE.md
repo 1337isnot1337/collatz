@@ -1,6 +1,6 @@
 # Research state
 
-Mixed inverse words at shifted residue $-1$ transport from a negative first-hit path. A finite endpoint census rules out slope below $4/3$ with at most $10^6$ even runs, and therefore rules out all smaller visitors with up to $Q$ odd inverses at $Z\equiv-1\pmod{3^Q}$ for $3\le Q\le10^6$. [Negative shadow certificate](../research/descent-or-merger.md#mixed-inverse-words-reduce-to-low-slope-paths-from-shifted-minus-one)
+Mixed inverse words at shifted residue $-1$ transport from a negative first-hit path. The admissible run inputs modulo six give a cubic endpoint bound. The unchanged census excludes slopes below $4/3$ through $K=62{,}500{,}000{,}000{,}000{,}000$ even runs, and excludes smaller inverse visitors with at most $Q$ odd inverses at $Z\equiv-1\pmod{3^Q}$ for $3\le Q\le K$. [Cubic cutoff and remaining first-hit gap](../research/descent-or-merger.md#run-inputs-modulo-six-give-a-cubic-cutoff-for-low-inverse-slopes)
 
 The sharp smaller-source ceiling $B^{\log_2 3+o(1)}$ now holds for every **fixed** number of odd runs, with no separate bound on intervening halving lengths. The proof controls exceptional subspaces through fixed-ratio $S$-unit degeneracies; the run budget cannot yet grow at any explicit rate. [Fixed-run merger ceiling](../research/carry-back-height.md#every-fixed-number-of-odd-runs-has-the-same-merger-ceiling)
 

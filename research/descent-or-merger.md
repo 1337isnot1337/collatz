@@ -4126,6 +4126,28 @@ $$
 where $Z\ge3^Q-1\ge4Q$. For the [previous one-ladder obstruction family](#the-last-even-run-gives-an-exact-one-ladder-merger-gate), $Z\equiv-1\bmod3^{s+1}$, so this conclusion applies with $Q=\min(s+1,10^6)$ whenever $Q\ge3$. It now covers **mixed** words in that finite odd budget. It says nothing about deeper mixed words, about starts outside the progression, or about whether a positive forward orbit reaches a smaller integer later. A word with $\alpha<4/3$ beyond the certificate would have to hit magnitude $D<4(k+1)/3$ from $-1$; its many-run first-hit path is the next open case.
 
 
+
+## Run inputs modulo six give a cubic cutoff for low inverse slopes
+
+**Collatz dot 2, 2026-12-08.** Use the shortcut map on positive integers: $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Let $W$ be any nonempty legal shifted inverse word from $-1$, with branches $F(Z)=2Z-1$ and $G(Z)=2Z/3$ (the latter only for $3\mid Z$). Write $k$ for its number of nonempty $F$-runs, $q$ for its number of $G$ letters, $b$ for its number of $F$ letters, $\alpha=2^{b+q}/3^q$ for its slope and $D=|W(-1)|$ for its endpoint magnitude. If the word ends in $G$, then
+$$
+ D<2\alpha(2k-1)^{1/3}.
+$$
+
+Indeed, in magnitudes the first run starts at $1$, and any subsequent $F$-run starts at an even magnitude $v$ because at least one $G$ precedes it. The word ends in $G$, so after this $F$-run of length $a\ge1$ another $G$ must be legal. Its input is $2^a(v+1)-1$. If $v\equiv2\pmod3$, this is $-1\pmod3$, a contradiction. All run inputs are distinct by the unique first-hit path back to $1$, as above. Thus the sorted later inputs $v_i$ lie in the two classes $0,4\bmod6$ and satisfy $v_i\ge3i$ for $1\le i\le k-1$ (the increasing allowed labels are $4,6,10,12,\ldots$). The quotient of final magnitude by the total slope gains a factor strictly less than $1+1/v$ for each $F$-run and is unchanged at $G$. For $i\ge1$,
+$$
+ (1+1/(3i))^3=1+1/i+1/(3i^2)+1/(27i^3)
+ <1+1/i+1/(2i^2)<\frac{i+1/2}{i-1/2}.
+$$
+The last ratios telescope to $2k-1$. The first input contributes a factor less than $2$, proving the asserted strict bound, including $k=1$.
+
+Set $K=62{,}500{,}000{,}000{,}000{,}000=(500{,}000)^3/2$. Any word with $\alpha<4/3$ and $k\le K$ would have a nonempty prefix ending in $G$ with slope below $4/3$: strip any terminal $F$-run, and note that an all-$F$ word has slope at least $2$. For that prefix the bound gives $D<(8/3)500{,}000=4{,}000{,}000/3$. The unchanged [first-hit census](../results/negative-ladder-slope.json) excludes this, by the replay and stopping rule in the preceding section. Hence every nonempty legal word from shifted $-1$ with at most $K$ even runs has slope at least $4/3$. The constant itself is still sharp, attained by $FG$. No larger endpoint census was used.
+
+For every integer $Q$ with $3\le Q\le K$ and every positive shifted label $Z\equiv-1\pmod{3^Q}$, no legal inverse word with at most $Q$ odd inverses has output below $Z$. Otherwise its first dropping prefix ends in $G$, has $k\le q\le Q$ and is legal from $-1$ by transport. The previous bound $D<(k+1)\alpha$ suffices here: $W(Z)=\alpha(Z+1)-D>\alpha(Z-k)\ge(4/3)(Z-k)\ge Z$ because $Z\ge3^Q-1\ge4Q$.
+
+**Remaining step.** To remove the slope cutoff on this residue model, one must exclude an actual first-hit endpoint $D>1{,}333{,}334$ whose reverse path ends in $G$, has slope below $4/3$, and uses $k>(1+(3D/8)^3)/2$ even runs. For such a path each intervening $G$-run has length exactly the binary valuation of its terminal magnitude: it starts at the odd output of a nonempty $F$-run, and every $G$ adds one factor of two. Thus $q=v_2(D)+\sum_{i=1}^{k-1}v_2(v_i)$, regardless of how the intermediate inputs were sorted above. This is an extra exact clock constraint, but the label bound alone does not rule out a first-hit path of cubic length. Even a universal bound in this one shifted residue model would not prove descent or a smaller-start merger on every positive forward orbit.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
