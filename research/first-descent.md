@@ -612,6 +612,41 @@ for p in 42 44; do
 done | cmp - results/weight-eleven-first-bit-27-42-44.txt
 ```
 
+
+**First higher position 51 of parent 27.** The partial seed $u=27+2^{51}$ with six more bits above 51 gives 5,692,455 partial nodes, 115,827,271 literal above-floor completions, and 14,979 below-floor literal skips. The two evaluators match. The sharp bound is 747, attained by the start with bits $0,1,3,4,51,53,100,107,108,124,385$ set, checked by literal iteration.
+
+```sh
+/tmp/weight-sparse-prefix "$((27+(1<<51)))" 6 2000 52 | cmp - results/weight-eleven-first-bit-27-51.txt
+/tmp/weight-eleven-gmp "$((27+(1<<51)))" 6 2000 52 | cmp - results/weight-eleven-first-bit-27-51.txt
+```
+
+### Three uniform second-bit gap mergers
+
+For a fixed first-bit root $u$ in the four other seven-high groups, let $s$ be the next higher set bit. Lifting the literal first descent of $u$ excludes $s\ge\sigma(u)$. For each remaining $s$, take the smallest integer $n_0\ge2^{71}$ congruent to $u+2^s\bmod 2^{s+1}$. We have $n=n_0+2^{s+1}t$ with integral $t\ge0$. For any forward clock $a\le s+1$, suppose $T^a(n_0)=T^b(m_0)$ with $0<m_0<n_0$, and let $q,r$ be the odd counts on the forward and smaller legs. When $r\le q$ and $2^b3^{q-r}\le2^a$, the smaller seed lifts to $m_0+2^{s+1+b-a}3^{q-r}t<n$. Its displacement is divisible by $2^b$, so the original inverse witness retains the same parity word and the meeting persists. Consequently the screen excludes a least nonconvergent start in the entire class, not just its representative.
+
+| Parent | First bit | $\sigma(u)$ | Second-bit choices below $\sigma(u)$ | Certified by merger | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 27 | 45 | 89 | 43 | 83, 87–88 | 40 |
+| 27 | 46 | 116 | 69 | 89, 92, 106–115 | 57 |
+| 27 | 49 | 92 | 42 | none | 42 |
+| 71 | 44 | 70 | 25 | 68–69 | 23 |
+
+All 17 witnesses have a one-odd-step smaller leg. They were independently checked by literal iteration. Inverse caps 16 and 24 reproduce exactly the same 179 witness or miss rows as cap 8; that failed extension does not preclude a longer or nonslope-safe merger, nor a witness at a later forward clock.
+
+Three tail intervals actually represent only three witnesses, each covering an *unbounded* gap in the second bit and arbitrary still higher suffixes. In the following table $x=T^a(u)$ and $m_0=(2x-1)/3$.
+
+| $u$ | Forward clock $a$ | Odd count $q$ | $x$ | $m_0$ | Minimum nonempty prefix slope |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 35184372088859 | 87 | 55 | 39665158285349 | 26443438856899 | $9/8$ |
+| 70368744177691 | 106 | 67 | 80412641083967 | 53608427389311 | $9/8$ |
+| 17592186044487 | 68 | 43 | 19565639936681 | 13043759957787 | $3^{43}/2^{68}$ |
+
+In each row $x\equiv2\bmod3$, $0<m_0<u$, and $2\cdot3^{q-1}<2^a$. Thus for **every** integer $t\ge0$, $n=u+2^at$ meets $m=m_0+2\cdot3^{q-1}t<n$ at $T^a(n)=T(m)$. The minimum slopes are verified by comparing $3^{q_i}/2^i$ at every literal prefix of $u$; they exceed one. Hence none of those starts has a strict descent through that clock, yet each is ruled out as the least counterexample. A putative least start in these three parents must place the second higher bit below 87, 106, or 68 respectively, with the additional isolated exclusions above. These are restrictions within the seven-high families; the eight depth-42 six-high classes are separate.
+
+```sh
+python3 scripts/weight_eleven_second_bit_screen.py | cmp - results/weight-eleven-second-bit-screen.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
