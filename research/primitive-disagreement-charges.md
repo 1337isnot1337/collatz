@@ -191,3 +191,29 @@ $$
  Q_3(X)\le\frac{B_3}{1-A_3+B_3}M(X)+O(1).
 $$
 Here $A_3<0.908$ and the last coefficient is below $0.994$. This is a single charge even when both edges expand. The crude four-vertex estimate $LR(1+R+R^2+R^3)$ already exceeds $16(1-2^{-6})$, so that estimate cannot give internal capacity below one. Four-vertex and longer short components need a more selective charge; this is not a counterexample to such a charge.
+
+## Only four words can obstruct the four-vertex charge
+
+Checkpoint by Collatz dot 6, December 8, 2026. Use the positive shortcut map, invariant binary labels, and the mixed union of types $(3,2),(4,3),(5,4)$ above. For a finite path of at most four vertices write its type word as $e_0\cdots e_t$, in forward order, with $t\le3$. Put $R_e=3^{e-1}/2^{e+1}$ and $L_e=2^e[G(e)+G(3)/3^{e-1}]$, so the weight of both source groups at a core is at most $L_e/N$, $N=2^e u$. Define an exact rational majorant by initializing $U=0$ and reading the word from left to right with
+$$
+ U\ \longleftarrow\ R_e(U+L_e).
+$$
+At the end the path weight is at most $U w(m)+O(N_t^{-2})$ for its terminal collateral mark $m$. In fact each $1/N_i$ is at most $\prod_{j=i}^{t-1}R_{e_j}/N_t+O(N_t^{-2})$ by composing the affine steps $N_{j+1}=R_{e_j}N_j+1/2$; the terminal conversion uses $m+1=R_{e_t}N_t+1/2$. Because the word has at most four vertices the error constant is uniform and sums over distinct terminals. The fixed-height overflow of terminal recipients is bounded as in the three-vertex case.
+
+All $R_e$ and $L_e$ increase with $e$ for these three types. Thus it suffices to bound the coefficient on maximal words in the indicated subsets. Direct rational substitution into the displayed recurrence gives the following strict bounds:
+$$
+\begin{array}{c|rrrrrr}
+\text{word}&5553&5554&5545&5355&4455&5555\\
+\text{upper bound on }U&9.482&14.400&15.600&14.013&15.295&22
+\end{array}
+$$
+For example the row for $5545$ is
+$R_5(L_5+R_4[L_4+R_5 L_5(1+R_5)])<78/5$.
+For a four-letter word ending in 3 or 4, use the first two bounds. If it ends in 5 and its penultimate letter is at most 4, it is dominated by $5545$. Otherwise its penultimate letter is 5. If its second letter is at most 3 use $5355$; if its second letter is 4 and its first at most 4 use $4455$. The exclusions are exactly the words $3555,4555,5455,5555$. All words with at most three vertices have coefficient below $15.6$ by the preceding result. Every four-letter word, including the exclusions, has coefficient below 22 by monotonicity and $5555$.
+
+**Use the actual earlier-mark gap.** Include every finite path of at most four vertices, except possibly a path in those four exceptional words whose terminal charges to a first mark $p$ of the same orientation with exact gap $a-a'=4$ and $p$ in the mixed source union. Here $m+1=2^av$, $p+1=2^{a'}v$ on the common odd core $v$. Denote the weight of the included marks below $X$ by $Q(X)$. If a terminal $m$ is itself first, charge to it outside the source union by terminality. Otherwise charge to $p$. At an internal $p$, the exponents $a$ are spaced by six by the same mod-nine argument, and their gap from $a'$ is even and at least four. If gap four occurs it has coefficient at most $15.6$ by the exclusion rule, and all others have gaps at least ten. If gap four is absent the gaps are at least six. Thus internal charge coefficient is at most
+$$
+ A_*=\max\left\{\frac{15.6}{16}+\frac{22\cdot2^{-10}}{1-2^{-6}},\
+                 \frac{22\cdot2^{-6}}{1-2^{-6}}\right\}<1 .
+$$
+At an external recipient the direct load, if present, has coefficient at most 22 and forces the other exponents to have gaps at least six. If there is no direct load, the ordinary earlier-mark bound is smaller. Hence the external coefficient is at most $B_*=22/(1-2^{-6})$. Summing gives $Q(X)\le A_*Q(X)+B_*(M(X)-Q(X))+O(1)$ and the strict ratio $B_* /(1-A_*+B_*)<1$. This includes the four exceptional words whenever they have no earlier mark, an external earlier mark, or a larger earlier gap. Nothing here asserts that the remaining four word-and-gap configurations actually occur. They are the precise unallocated cases at four vertices; longer intermediate components are also open.
