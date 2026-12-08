@@ -4396,3 +4396,57 @@ g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floo
 python3 scripts/weight_twelve_population50.py --depth62-through-five-and-clock78 \
   --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population-through-five-and-clock78.json
 ~~~
+
+### The first seven depth-66 six-high clock layers
+
+For the positive shortcut map $T$, with even step $x/2$ and odd step $(3x+1)/2$, select from the retained depth-66 mask all roots $u$ with six low ones and literal first-drop clock in $\{67,70,72,73,75,77,78\}$. There are 31 of the 237 six-high roots. Use the [three-odd internal-node recursion](#two--and-three-odd-visits-inside-the-sparse-tail-tree) with maximum reported literal clock 2,000, aborting if any needed witness fails by then. On a partial node any certified cutoff $a$ covers every choice of the next bit at or above $a$: the actual start is $u+2^as$, whose endpoint shifts by $3^qs$. A strict descent lifts since $3^q<2^a$. For an incoming word with $r\le q$ odd departures at clock $b$, the offset of its smaller seed is $2^b3^{q-r}s\le 2^as$, so the merger also lifts. Otherwise visit the child at its lower next bit and use one fewer unplaced bit. With no bits left require strict literal descent. Both block evaluators agree at each root.
+
+| Root clock | Roots | Literal leaves | Maximum literal clock |
+| --- | ---: | ---: | ---: |
+| 67 | 4 | 543,325 | 552 |
+| 70 | 6 | 9,053,625 | 650 |
+| 72 | 2 | 5,690,069 | 652 |
+| 73 | 9 | 94,691,692 | 829 |
+| 75 | 1 | 1,433,802 | 562 |
+| 77 | 2 | 22,673,064 | 717 |
+| 78 | 7 | 62,918,094 | 739 |
+
+In total the replay checks 9,854,047 partial nodes and 197,003,671 literal leaves; 3,794,688 internal nodes use a merger cutoff. Literal shortcut iteration confirms the maximal visited first drop at clock 829 for the witness with bits $0,1,3,4,51,62,71,126,162,258,283,410$. This is a largest visited literal clock, not a strict-drop clock for branches pruned by mergers.
+
+For any positive start $n$ in the 31 classes with at most twelve ones below bit 829, trace the recursion on $n\bmod2^{829}$. If there is no next represented bit at a partial node, all remaining bits of $n$ are at positions at least 829, so the same witness lifts. At a complete low-bit leaf there must be six set bits at positions 66 and higher; there are only five available positions below bit 71, so no such leaf lies below the verified floor. Thus the cutoffs also apply with no bound on upper weight: a least nonconvergent start in any of the 31 classes needs at least thirteen ones below bit 829. The remaining weight-twelve frontier has 955 classes (734 five-high, 206 six-high and 15 seven-high).
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+set -o pipefail
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth66.json \
+  --first-high 66 --high 6 --clock 67 70 72 73 75 77 78 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 5 \
+  | cmp - results/weight-twelve-depth66-six-clock67-78.json
+~~~
+
+
+### No additional five-high root cutoffs at seventeen or eighteen odd visitors
+
+For the 734 depth-66 five-high residues, increasing the incoming odd bound from sixteen to seventeen or eighteen was a separate attempt to shorten the root cutoffs. The expanding-prefix generator examined 1,166,057 and 3,066,527 words, respectively, with 582,868 and 1,469,756 retained progression gates. On every root, both runs reproduce the cutoff array through odd count sixteen, the same selected witnesses, and no extra cutoff at either new count. This is an exact negative result for these inputs and gate rules only; it does not show that no longer or internal-node merger can help. The original sixteen-odd descendant replay continues unchanged.
+
+~~~sh
+for r in 17 18; do
+  python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth66.json \
+    --first 66 --retained-weight 7 --max-odd "$r" --cross-dominant --ballot >"/tmp/w12d66-cuts-$r.json"
+done
+python3 - <<'PY'
+import json
+with open('results/weight-twelve-depth66-five-high-cuts.json') as f:
+    ref = json.load(f)
+for r in (17, 18):
+    with open(f'/tmp/w12d66-cuts-{r}.json') as f:
+        got = json.load(f)
+    assert len(got['rows']) == len(ref['rows']) == 734
+    for original, new in zip(ref['rows'], got['rows']):
+        assert new[:2] == original[:2] and new[2][:17] == original[2] and new[3] == original[3]
+        assert new[2][17:] == [original[2][-1]] * (r-16)
+    print(r, got['enumerated'], got['gates'], sum(got['extra_slots'][16:]))
+PY
+~~~
