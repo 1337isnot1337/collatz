@@ -5352,3 +5352,45 @@ The Python replay and an independent integer traversal agree on the layer totals
 set -o pipefail
 python3 scripts/zero_ternary_frontier.py --depth 21 | cmp - results/zero-ternary-frontier21.json
 ~~~
+
+## Recentered ternary projections expose 126 higher-excess certificates
+
+Let $T$ be the positive shortcut map, with $T(x)=x/2$ on evens and $T(x)=(3x+1)/2$ on odds. Use the original 33 shallow binary roots $u\bmod4096$, the 81 **fixed integer centers** $0\le c\le80$, and $n\ge F=2^{71}$. For each pair $(u,c)$ and every $e\ge0$, restrict $n$ by $n\equiv u\bmod4096$ and $n\equiv c\bmod3^e$. The question is whether there is a smaller positive start $m<n$ meeting by outgoing clock $a\le12$, with inverse odd excess $r-q\le e$ and comparison slope $\lambda=2^{b-a}3^{q-r}\le1$ (incoming clock $b$, outgoing and incoming odd counts $q,r$). Each pair has either an exact least such $e$ or a proof that there is no such $e$. This is not a census of all $3^{35}$ ternary residues; the same small integer center is kept while the precision changes.
+
+**Reduction to finitely many small seeds.** For an outgoing prefix $(3^q n+B)/2^a$, put $A=3^q$ and project its endpoint at the center $c$ to $(Ac+B)/2^a$. The difference between physical and projected labels after $j$ inverse steps is $2^{j-a}3^{q-r_j}(n-c)$. Thus every odd inverse agrees in legality as long as there is a ternary digit left to spend: just before a prescribed odd inverse, $r_j\le q+e-1$. The projected word lifts to a physical word by the same induction, and legal physical reverse branches of a positive endpoint stay positive. For the projected seed $z$, the incoming affine constant $B_{\rm in}\ge0$ gives
+\[
+m=\lambda(n-c)+z,\qquad
+z=\lambda(c+B/A)-B_{\rm in}/3^r\le c+B/A.
+\]
+If $\lambda=1$, the seed is smaller exactly when $z<c$. If $\lambda<1$, use the latter bound on $z$ and the maximum $B/A=12377/6561<2$. At each first certificate in the table, $e\le35$ and the slope denominator divides $2^{12}3^{35}$. Hence $(1-\lambda)(n-c)\ge(F-80)/(2^{12}3^{35})>2$, so $m<n$ for every lift. For larger precision use the already certified word at the least precision. As before, the outgoing coefficient is at least one in these 33 roots through clock 12.
+
+Reduce the dyadic denominator of the projected endpoint, then exhaust each reverse word until it first becomes integral. Record any fractional stopping point along the way. The denominator clears after at most $a$ steps, and not one of these 81-center checks reaches a negative first integer. No earlier negative fractional label can have occurred, because following only inverse doublings would preserve its negative sign. All inverse continuations after that cut are ordinary nonnegative integer paths in reverse. A final integer seed has $0\le z\le\lfloor c+B/A\rfloor\le81$, so replay it forward to the first repeat and match the first-integer arrival against the labels on that replay. Completing another positive cycle multiplies the inverse slope by more than one, by the positive fixed-state affine equation; repeating the loop at 0 multiplies it by 2. Such a repeat cannot improve the odd budget or recover a smaller comparison slope. Thus the finite checks exhaust the incoming paths with **no incoming clock cap**. The script aborts rather than claiming exhaustion if one of its small forwards has not repeated within 1,000 steps; no such abort occurs.
+
+**Results.** Over the 2,673 center-root pairs there are 1,161 with no certificate at any matched precision; 31 centers are protected on every root. The other counts are:
+
+| Least odd excess | Center-root pairs |
+| ---: | ---: |
+| 1 | 891 |
+| 2 | 297 |
+| 4 | 66 |
+| 6 | 33 |
+| 7 | 99 |
+| 14 | 44 |
+| 23 | 3 |
+| 24 | 1 |
+| 28 | 12 |
+| 33 | 33 |
+| 35 | 33 |
+
+The 126 certificates requiring more than seven extra odds use just two projected seeds in a choice of minimum-excess witnesses. From seed 31 there are $(c,e,\#u)=(33,24,1),(36,14,11),(42,28,1),(46,35,33)$. From 47 there are $(55,14,33),(61,33,33),(63,28,11),(66,23,3)$. The counts concern the shrinking classes centered at these integers, not the entire corresponding classes modulo 81. An independent traversal agreed on the minimum-excess histograms for each center and on the absence of negative arrivals.
+
+**Three written constructions.** At $c=55$, use $m=47+2^{22}(n-55)/3^{14}$. The word $\texttt{OOOOEOEOOEOOOEOOOOEOEE}$ takes 47 to 167 in 22 steps with 15 odds. On changing $n$ by $3^{14}s$, $m$ changes by $2^{22}s$, preserving the incoming word and adding $3^{15}s$ to the endpoint. Thus the word reaches $3n+2=2T(n)+1$ for every odd $n$ in the progression. Every one of the 33 binary roots begins $O^\ell EO$. Starting at $T(n)$, the companion identity persists through its $\ell-1$ remaining initial odds. At the first even state $2y$ with $y$ odd, the E,O path from $2y$ and the O,E,E path from $4y+1$ both reach $(3y+1)/2$. This supplies a merger at excess 14. Positivity and $m<n$ follow from $47<55$ and $2^{22}<3^{14}$.
+
+At $c=46$, the first 55 steps of 31 reach 46 with 35 odds. At $c=61$, the first 52 steps of 47 reach 61 with 33 odds. For the corresponding tuple $(c,z,b,e)$, use $m=z+2^b(n-c)/3^e$; an increase of $3^e s$ in $n$ changes $m$ by $2^b s$, retaining the word and increasing its endpoint by exactly $3^e s$. In each tuple $z<c$ and $2^b<3^e$. These two are ancestors of $n$ itself, regardless of its binary root, whereas the 55 construction uses the initial odd-run shape. A smaller positive source rules out a least nonconvergent start, because every smaller positive start would reach the 1–2 shortcut cycle and any common future then reaches it too.
+
+~~~sh
+set -o pipefail
+python3 scripts/shallow_nonzero_centers.py | cmp - results/shallow-nonzero-centers.json
+~~~
+
+The exact gap is a pointwise certificate for the protected pairs at some later outgoing clock, or a separate argument eliminating the starts in those pairs. The nonnegative finite-tail argument does not imply that an actual infinite orbit stays near any of these fixed centers.
