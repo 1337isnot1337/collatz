@@ -250,3 +250,34 @@ For any such relation involving $X_0$, eliminate $X_0$. Now $M$ is a nonzero rat
 Each bounded initial $U$ has a bounded number of steps in a word with at most $r$ odd runs by the same elementary run-by-run bounds (including any leading and trailing even runs). Thus the large-$U$ bound implies the stated uniform large-$B$ bound. The endpoint estimate follows by multiplying the shifted label by at most $3/2$ per odd step and at most $1$ per even step. With a leading even run, restart the odd-count argument at its smaller terminal state, still at most $B$.
 
 **First missing implication.** The proof is nonuniform as $r$ grows: the norm power, dimension, exceptional relations, and all thresholds may grow with $r$. It gives no bound for a family of mixed witnesses with unbounded run count. Nor does it ensure that a single exceptional orbit visits a height and ternary class where some shorter merger exists.
+
+## A small nonsmooth seed factor permits a growing run budget
+
+**Proved and effective; scope restricted to the indicated seeds.** This proof follows the December 8, 02:25 UTC companion review for Collatz dot 5 and the repository's earlier displaced-clock method. Use the positive shortcut map above and fix a finite set $P$ of odd primes containing 3. Write
+\[
+ u+1=2^m k\prod_{p\in P}p^{c_p},\qquad
+ D=1+\ln k,\quad L=\log_2(u+1),\quad H=2+m+\max_{p\in P}c_p,
+\]
+with $k$ odd and coprime to $P$. If a forward word ends during its initial $m$ odd steps it is already below the one-run height ceiling. Otherwise let $t$ be the continuation length after those initial odds and $R$ the number of nonempty runs of either parity in that continuation, including the final run even if truncated. There is an effective constant $C_P$ such that
+\[
+ D+t\le D[C_P\ln(2+H)]^R. \tag{1}
+\]
+In particular, if $D=O(L^\delta)$ for fixed $0\le\delta<1$, then every continuation with $R\le(1-\delta-\eta)\ln L/\ln\ln L$ for fixed $\eta>0$ has $t=o(L)$. Its endpoint satisfies $\log_2(y+1)\le L+(\log_2 3-1)m+o(L)\le(\log_2 3+o(1))L$. A word with $r$ odd runs has at most $2r+1$ continuation runs, so any fixed fraction below $(1-\delta)/2$ of $\ln L/\ln\ln L$ is a valid growing odd-run budget. There is no separate cap on halving-run lengths.
+
+**Proof of (1).** The first $m$ odd steps end at shifted value $X=k3^m\prod_{p\in P}p^{c_p}$, which is odd (if $m=0$ the path starts even). At continuation time $j$, with $o$ odd steps so far, the shifted state $U_j$ satisfies
+\[
+ 2^j U_j=3^o X+C_j.
+\]
+The recurrence is $C_0=0$, with $C_{j+1}=3C_j$ on an odd step and $C_{j+1}=C_j+2^j$ on an even step. Thus $0\le C_j\le3^j$. A legal run of length $a\ge1$ next requires $2^a\mid U_j-d$, with $d=0$ for odd steps and $d=1$ for even steps. Accordingly $v_2(3^o X+A)\ge j+a$, where $A=C_j-d2^j$. This numerator is positive since $U_j\ge2$, and $A$ is odd since $3^o X$ is odd. In particular $A\ne0$. Divide by $-A$ (a binary unit) to put the numerator into product-minus-one form, with the single moving rational base $3^o k/(-A)$ of logarithmic height $O(D+j)$, exponent 1, and the fixed bases $p\in P$ with exponents $c_p$ (using $c_3+m$ for 3). Omit any zero exponents. [Yu's valuation bound as stated by Luca–Oyono, Theorem 3](https://math.colgate.edu/~integers/n33/n33.pdf) bounds this valuation by $C'_P(D+j)\ln(2+H)$. If one uses the positive-base form of the estimate, square the product and handle product $-1$ directly, where the original valuation is one. Product $1$ is excluded by positivity of the numerator. Thus $D+j+a\le C_P(D+j)\ln(2+H)$, and iterating over runs proves (1). Since $H=O(L+1)$, the stated asymptotic follows. The height estimate uses the exact shifted multiplier $3/2$ on odd steps and the decrease on even steps.
+
+**Two-prime refinement.** For $P=\{3\}$ put $b=m+c_3$. At the same run entrance take $W=-A/(3^o k)$ and $z=D+j$. The valuation to bound is $v_2(3^b-W)$, where $W$ is a binary unit of rational logarithmic height $O(z)$. If $b\ge1$ and $3,W$ are multiplicatively independent, [Bugeaud–Laurent, Theorem 3](https://irma.math.unistra.fr/~bugeaud/travaux/logpadicdef.pdf) applied to $3^b/W-1$ has one fixed logarithmic height bound and one of order $z$. The normalized exponent parameter is $O(1+b/z)$; thus $j+a\le C z[1+\ln^2(2+b/z)]$. One can use positive square bases without changing this upper bound. In the dependent case $W=\pm3^q$ with $|q|=O(z)$. The elementary valuations of $3^n-1$ and $3^n+1$ for $n=|b-q|$, with $n=0$ handled directly, give the same upper bound: for $n>0$ they are $O(1+\ln(2+n))$, which is $O(z[1+\ln^2(2+b/z)])$ for $z\ge1$. The vanishing case is excluded. If $b=0$ the numerator's rational height gives $O(z)$ directly. Therefore, for an absolute effective $C_1$,
+\[
+ D+t\le D[C_1(1+\ln^2(2+b/D))]^R. \tag{2}
+\]
+If $D=o(L)$ then $b\asymp L$. To exceed $(u+1)^{\log_2 3+\epsilon}$ for fixed $\epsilon>0$ requires $t\ge\epsilon L/(\log_2 3-1)$, so (2) forces at least $(1/2-o(1))\ln(L/D)/\ln\ln(L/D)$ parity runs, or $(1/4-o(1))\ln(L/D)/\ln\ln(L/D)$ odd runs. For example $D=O(L/\ln L)$ yields an unbounded lower run count of order at least $\ln\ln L/\ln\ln\ln L$. The earlier Yu bound gives the better leading constant for $D=O(L^\delta)$.
+
+**Scope.** The small-cofactor hypothesis is not supplied by the orbit-statistics results. For fixed $P$, fixed $\delta<1$ and fixed $K$, the number of such seeds $u\le B$ satisfying $D\le K(\log_2(u+1))^\delta$ is at most
+\[
+ O_P((1+\ln(B+1))^{|P|+1})\,\exp(O_K((1+\ln(B+1))^\delta))=B^{o(1)}.
+\]
+Indeed each prime exponent has $O(1+\ln(B+1))$ choices, and the remaining integer factor is bounded by the displayed exponential. Neither (1) nor (2) gives a comparable explicit growing-run budget for unrestricted seeds, or forces an exceptional orbit to reach a smaller seed's forward path.
