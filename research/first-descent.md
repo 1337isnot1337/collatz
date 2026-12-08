@@ -1264,6 +1264,32 @@ The 855 witness has set bits $0,1,2,6,40,47,50,73,164,251,421,621$. The 31 paren
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 70 72 73 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock70-73.json
 ~~~
 
+## Depth-58 short tails at weight twelve
+
+Let $T(x)=x/2$ for positive even $x$ and $(3x+1)/2$ for positive odd $x$. Refine the conservative 255 depth-54 roots needing at least six further set bits (using the first 196 certified depth-50 exclusions) by all sixteen assignments of bits 54 through 57. At each of the 4,080 refined residues take the representative $n_0=2^{71}+u$. Scan clocks through 58 for strict first descent or a transportable smaller-source merger. For $n=n_0+2^{58}t$, $t\ge0$, a common clock $a\le58$ with $q$ odd departures translates its endpoint by $3^q2^{58-a}t$. A direct drop persists by the affine slope below one. A merging path from $0<m<n_0$ at clock $b$ with odd count $r\le q$ translates its source by $2^b3^{q-r}2^{58-a}t$, still smaller than $n$ when $2^b3^{q-r}\le2^a$. The Python generator and separate GMP evaluator give identical masks: 175 direct descents, 376 mergers, and 3,529 retained classes.
+
+The reverse scan at target $x$ has current inverse value $w$, inverse clock $b$ and odd count $r$. A candidate requires $b\le a$, so at most $k=\min(a-b,q-r)$ more odd inverses fit. An odd inverse multiplies $w+1$ by $2/3$; an even inverse only increases it. Thus $(2/3)^k(w+1)$ is a lower bound for every possible final shifted source. Independently, using all $k$ additional odd inverses gives a lower bound on the relevant inverse slope, because every even inverse increases it. The screen discards only branches failing one of these bounds and exactly tries the other choices of even departures before each available odd inverse. An even-only suffix cannot rescue a nonqualifying partial visitor. This explains the finite scan used in both implementations.
+
+The sparse-tail recursion covers all 2,249 retained residues with two through four further ones. If a partial value drops at time $j$, all next-bit positions at least $j$ share the descent by affine transport. At each smaller position recurse on one fewer unplaced bit. With none left require a literal strict descent above the verified floor, aborting at the cap of 2,000 if unresolved. Both exact block evaluators agree byte for byte:
+
+| Further ones | Residues closed | Partial nodes | Above-floor literals | Below-floor skips | Upper shortcut clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 187 | 4,012 | 67,459 | 10,136 | 384 |
+| 3 | 786 | 399,138 | 7,968,381 | 150,824 | 623 |
+| 4 | 1,276 | 13,927,345 | 288,511,610 | 586,758 | 845 |
+
+The literal 845 witness has bits $0,1,2,6,33,52,55,57,79,88,149,217$. The three maximizing witnesses were independently rerun by literal shortcut steps. Apply the remaining parent exclusions by reducing the retained residues modulo $2^{50}$ for clocks 70–73, and modulo $2^{54}$ for clocks 56–59. This yields **1,086** still-open classes at depth 58: 781, 276, 28 and 1 with five, six, seven and eight further ones respectively. The filtered file is used only for its residue lists; the other fields still summarize the original conservative mask. The expanding-prefix sixteen-odd root screen excludes 2,028 first-bit positions at 340 of the 781 five-high roots, but the retained descendants must still be certified.
+
+~~~sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth58 --jobs 4 | cmp - results/weight-twelve-depth58.json
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement-exact
+python3 scripts/weight_twelve_refinement_replay.py --worker /tmp/weight-refinement-exact --jobs 4 | cmp - results/weight-twelve-depth58.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth58.json --first-high 58 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth58-up-to-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth58.json --first-high 58 --max-high 4 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth58-up-to-four-high.json
+python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input /tmp/depth58-frontier.json --first 58 --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - results/weight-twelve-depth58-five-high-cuts.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

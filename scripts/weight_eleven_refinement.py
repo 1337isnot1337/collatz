@@ -77,6 +77,7 @@ sel.add_argument("--weight12-depth42",action="store_true")
 sel.add_argument("--weight12-depth46",action="store_true")
 sel.add_argument("--weight12-depth50",action="store_true")
 sel.add_argument("--weight12-depth54",action="store_true")
+sel.add_argument("--weight12-depth58",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
@@ -88,7 +89,25 @@ ap.add_argument("--depth46-mask",default="results/weight-twelve-depth46.json")
 ap.add_argument("--depth50-mask",default="results/weight-twelve-depth50.json")
 ap.add_argument("--depth50-exclude",default="results/weight-twelve-depth50-six-clock51.json")
 ap.add_argument("--jobs",type=int,default=1)
+ap.add_argument("--depth54-mask",default="results/weight-twelve-depth54.json")
+ap.add_argument("--depth58-exclude",action="append")
 args=ap.parse_args()
+if args.weight12_depth58:
+    with open(args.depth54_mask) as f:
+        parents={int(r):row for r,row in json.load(f).items()}
+    exclude=args.depth58_exclude or [
+        f"results/weight-twelve-depth50-six-clock{clock}.json"
+        for clock in ("51","53-56","58-59","61-64","65-69")
+    ]
+    closed=set()
+    for name in exclude:
+        with open(name) as f:
+            closed.update(row[0] for row in json.load(f)["roots"])
+    children={r:[y for lower in parents[r]["none"]
+                 if lower.bit_count()<=6 and lower%(1<<50) not in closed
+                 for y in range(lower,1<<58,1<<54)] for r in sorted(parents)}
+    print(json.dumps(refine(children,58,args.jobs),sort_keys=True))
+    raise SystemExit
 if args.weight12_depth54:
     with open(args.depth50_mask) as f:
         parents={int(r):row for r,row in json.load(f).items()}
