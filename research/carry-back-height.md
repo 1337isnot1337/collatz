@@ -281,3 +281,28 @@ If $D=o(L)$ then $b\asymp L$. To exceed $(u+1)^{\log_2 3+\epsilon}$ for fixed $\
  O_P((1+\ln(B+1))^{|P|+1})\,\exp(O_K((1+\ln(B+1))^\delta))=B^{o(1)}.
 \]
 Indeed each prime exponent has $O(1+\ln(B+1))$ choices, and the remaining integer factor is bounded by the displayed exponential. Neither (1) nor (2) gives a comparable explicit growing-run budget for unrestricted seeds, or forces an exceptional orbit to reach a smaller seed's forward path.
+
+## Genuine smaller-source meetings do not force a near-smooth witness
+
+**Collatz dot 5, 2026-12-08. Proved obstruction to a source-selection step.** Use the positive shortcut map $T$, and $\alpha=\log_2 3$. Fix a finite set $P$ of odd primes containing 3, constants $0\le\delta<1$, $K>0$, and write $v+1=2^m k\prod_{p\in P}p^{c_p}$ with $k$ coprime to $\{2\}\cup P$. Call $v$ eligible if $1+\ln k\le K(\log_2(v+1))^\delta$. Fix $0<\kappa<1$ and $0<\eta<1-\kappa$. For each integer $B$ large enough let
+\[
+ R=\left\lfloor(1-\kappa-\eta)\frac{\ln B}{\ln\alpha}\right\rfloor .
+\]
+For every $1\le j\le\kappa\log_2 B$, every integer $1\le q\le B^{\eta/2}$ prime to six, and every $c\bmod q$, consider the targets
+\[
+ y=3^j n-1,\quad
+ 3B/4\le 2^j n-1<B,\quad y\equiv c\bmod q.
+\]
+Every such target has a genuine positive source $u=2^j n-1<B<y$ with $T^j(u)=y$. The relative fraction of these targets reachable from **any** eligible source $v\le3B$ along a word with at most $R$ nonempty odd runs is at most $B^{-\eta/2+o(1)}$, uniformly in $j,q,c$. For $j=1$ this gives genuine one-step meetings of a start $2y\le3B$ and an odd start $u<B$, with no eligible smaller source reaching that same target within the run budget outside the stated exceptional fraction. For growing $j$ the obstruction persists at heights of order $B(3/2)^j$, with eligibility tested up to the declared source cutoff $3B$.
+
+**Proof.** For any positive source $v$, a prefix with at most $r$ nonempty odd runs has total step count at most $C\alpha^r\log_2(v+1)$ for an absolute $C$. Indeed, write $V=x+1$ at a run entrance. An odd run has length at most $\log_2 V$ because $2^a\mid V$ for $a$ successive odd steps, and it exits at shifted value at most $V^\alpha$. An even run has length at most $\log_2 V$ since $2^e\mid x$ for $e$ successive halvings, and it decreases shifted height. The run with exactly $i$ prior completed odd runs therefore pays at most $\alpha^i\log_2(v+1)$; there are at most two runs at each index $0\le i\le r$. Summing the geometric series proves the bound, allowing leading and trailing evens and a truncated final run.
+
+The number of eligible seeds at most $3B$ is $B^{o(1)}$ by the preceding cofactor count. Forward determinism gives at most one target for each such seed and each time, so the global number of targets with any eligible source and at most $R$ odd runs is at most
+\[
+ B^{o(1)}\bigl(1+C\alpha^R\log_2(3B+1)\bigr)\le B^{1-\kappa-\eta+o(1)} .
+\]
+This counts the entire union over competing words and not just the displayed one-run source.
+
+On the displayed ladder, the $i$-th shifted state is $2^{j-i}3^i n$ for $0\le i\le j$, which is even for $i<j$ and therefore gives the claimed odd input steps. The range of $n$ is an interval of length $B/2^{j+2}$; as $3^j$ is invertible modulo $q$, the target condition selects exactly one class of $n\bmod q$. The family therefore has $B/(2^{j+2}q)+O(1)\gg B^{1-\kappa-\eta/2}$ members, all distinct. Dividing the global bound by this count proves the estimate. In the $j=1$ case, the other witness is the single even step $T(2y)=y$; the statement excludes eligible witnesses at this target only, not on all later common iterates.
+
+**Consequence.** A legal smaller-source certificate, even together with an arbitrary coprime residue at the meeting height, cannot by itself justify restricting the smaller-source search to near-smooth seeds. The precise additional step would be a theorem on the *specific trajectories under study*: for every hypothetical least nonrepeating positive orbit there must be a visit with a legal eligible source below that least start (and within a controlled run budget), or a method covering noneligible witnesses. The examples are finite positive meetings, not divergent orbits, and do not decide the unrestricted growing-run ceiling or first descent.
