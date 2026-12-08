@@ -1362,7 +1362,7 @@ $
 72127979961974855,\quad145241637738512411,\quad
 162164770957426715,\quad216173881625411611,\quad216190374299828295.
 $
-Their current first-bit cutoffs are respectively 153, 139, 145, 135, 130. Those five are not covered by this receipt.
+Their first-bit cutoffs were respectively 153, 139, 145, 135, 130. Those five are not covered by this intermediate receipt; see the completion below.
 
 For every selected residue $u$ and each positive weight-twelve completion $n$, let $p\ge58$ be its first new bit. A verified root cutoff either transports a strict drop or, by the two-leg affine calculation above, transports a merger with some $0<m<n$ whenever $p$ is at or above that cutoff. If $p$ is smaller, visit the checked child $u+2^p$ and recurse with one fewer bit. After the first bit, only literal descent cutoffs are used. At a complete value the replay requires a literal strict drop, or uses the separate verified convergence floor below $2^{71}$. The replay aborts if any required drop is missing at clock 2,000. The induction covers unbounded bit positions; a merger excludes the *least* nonconvergent start because its smaller visitor must reach 1.
 
@@ -1371,6 +1371,18 @@ Of 15,861 first-bit positions below the root descent clocks, 1,879 are removed b
 ~~~sh
 python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
 python3 scripts/weight_twelve_hybrid_subset.py --mask /tmp/depth58-frontier.json --cuts results/weight-twelve-depth58-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --jobs 8 --high 5 --out "$(mktemp -d)" --parent-depth 54 --exclude-parent results/weight-twelve-depth54-six-clock61-65.json --omit-root 72127979961974855 --omit-root 145241637738512411 --omit-root 162164770957426715 --omit-root 216173881625411611 --omit-root 216190374299828295 | cmp - results/weight-twelve-depth58-five-high-683.json
+~~~
+
+### All 688 depth-58 five-high roots are closed
+
+The two exact evaluators have now matched at all 688 selected roots, including the five previously omitted. With the same positive shortcut map and recursion, the sixteen-odd cutoff omits 1,886 of the 16,280 first-bit positions below the original root clocks, across 309 roots. The 14,394 remaining positions give 165,988,192 descendant prefix visits, 3,662,528,386 above-floor literal completions and 592,374 below-floor skips. The largest literal clock is 902, checked separately by direct iteration at bits $0,1,2,6,34,46,56,111,206,238,466,485$. The remaining weight-twelve frontier at depth 58 consists of **280** classes requiring at least six further set bits (251 with six, 28 with seven, and one with eight). Every unclosed class still needs a certificate; the count is not a convergence proof.
+
+The 688 classes also give a population bound independent of total weight. For every positive $n$ in one of them with at most twelve ones below bit 902, follow the first set bits of $u=n\bmod 2^{902}$ through the same certified tree. Every root cutoff is at most 902, as is each descendant cutoff. If a root merger supplies the cutoff, write $n=v+2^a t$ with $t\ge0$ for its original root $v$ and forward clock $a$. Then the strictly smaller visitor at the root lifts by $2^b3^{q-r}t\le2^at$ and meets at the translated endpoint. The same condition applies when there is no next bit of $u$ and the remaining bits begin at or above 902. Every later partial cutoff uses strict descent; after all twelve bits are in place the literal leaf descends and its certificate lifts. For the leaves below the floor, explicitly enumerate all 885,456 completions (688 times $\binom{13}{5}$), not just the recursion's skips. Two literal replays agree that the maximum first drop is 409, attained at 1587037018672343285787. Abort on a missing drop by clock 902. Consequently, in the union of these 688 classes and the 2,249 short-tail classes, a least nonconvergent start needs **at least thirteen ones below bit 902**, regardless of higher bits. The short-tail classes keep their stronger strict clock 845; the 902 result for the larger union permits a smaller-start merger.
+
+~~~sh
+python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
+python3 scripts/weight_twelve_hybrid_subset.py --mask /tmp/depth58-frontier.json --cuts results/weight-twelve-depth58-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --jobs 8 --high 5 --out "$(mktemp -d)" --parent-depth 54 --exclude-parent results/weight-twelve-depth54-six-clock61-65.json | cmp - results/weight-twelve-depth58-five-high-subset.json
+python3 scripts/weight_twelve_population50.py --depth58-hybrid --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth58-population-through-five.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor

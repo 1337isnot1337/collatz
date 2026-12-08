@@ -14,9 +14,11 @@ def load(name):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--worker",required=True)
-    p.add_argument("--depth58-short",action="store_true")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--depth58-short",action="store_true")
+    mode.add_argument("--depth58-hybrid",action="store_true")
     a=p.parse_args()
-    first=58 if a.depth58_short else 50
+    first=58 if (a.depth58_short or a.depth58_hybrid) else 50
     depth=f"weight-twelve-depth{first}"
     mask=load(depth+".json")
     short=load(depth+"-up-to-four-high.json")
@@ -24,7 +26,17 @@ def main():
            if 2<=12-u.bit_count()<=4}
     short_bound=max(node["bound"] for row in short["parents"].values() for node in row.values())
     clock=short_bound
-    if not a.depth58_short:
+    if a.depth58_hybrid:
+        cuts=load(depth+"-five-high-cuts.json")
+        closed={r[0] for r in load("weight-twelve-depth54-six-clock61-65.json")["roots"]}
+        five=load(depth+"-five-high-subset.json")
+        remaining=[row for row in cuts["rows"] if row[0]%(1<<54) not in closed]
+        selected={row[0] for row in remaining}
+        if not len(selected)==len(remaining)==five["roots"] or selected.intersection(roots):
+            raise ValueError("depth-58 five-high receipt/mask mismatch")
+        roots.update((u,5) for u in selected)
+        clock=max(clock,five["descendant_clock_bound"],max(row[1] for row in remaining))
+    if first==50:
         cuts=load("weight-twelve-depth50-five-high-cuts.json")
         five=load("weight-twelve-depth50-five-high.json")
         five_bound=max(five["descendant_clock_bound"],max(row[1] for row in cuts["rows"]))
@@ -47,7 +59,7 @@ def main():
     if [(j[0],j[1]) for j in rs]!=sorted(roots.items()):
         raise ValueError("below-floor receipt/mask mismatch")
     rows={}
-    for k in range(2,5 if a.depth58_short else 7):
+    for k in range(2,1+max(roots.values())):
         selected=[r for r in rs if r[1]==k]
         if any(count!=comb(71-first,k) for _,_,count,_,_ in selected):
             raise ValueError("wrong below-floor branch count")
