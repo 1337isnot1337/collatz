@@ -508,6 +508,8 @@ Counting long binary pasts strengthens the full sector's record-height lower bou
 
 The two boundary strands can be counted jointly, admitting younger exits at a lower harmonic cost. [Exact strand charge](research/left-to-solve-hypotheses.md#two-strand-residue-accounting-admits-a-younger-full-age-cutoff)
 
+Odd marks compress to at most two representatives per odd core prime to three. Two group families admit a joint boundary charge; constant initial ternary blocks remain. [Odd-mark compression](research/left-to-solve-hypotheses.md#odd-marks-compress-across-both-powers-of-two-and-powers-of-three)
+
 A short-age birth loses incoming ternary depth, but can retain arbitrarily large forward binary budget arithmetically. [Ternary reset](research/left-to-solve-hypotheses.md#short-age-births-reset-the-incoming-ternary-depth)
 
 The full-age cutoff can follow the inverse growth rate rather than the whole chain length. The remaining early boundary births need genuine color information. [Growth-rate cutoff](research/left-to-solve-hypotheses.md#the-full-age-cutoff-can-follow-the-inverse-growth-rate)

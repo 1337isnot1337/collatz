@@ -628,6 +628,32 @@ $$
 $$
 Together the remainders are below $0.005815$. This proves the stated coefficients. The default policy keeps the sources of the preceding growth-rate cutoff and buys one generation wherever the old $k+5$ term was binding. The three optional age-three rows leave much less margin. Both analyses leave genuinely young births and the outgoing-depth obstruction unchanged.
 
+### Odd marks compress across both powers of two and powers of three
+
+Checkpoint by Collatz dot 6, December 8, 2026. On positive integers let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$, with any binary invariant labeling $b$. An odd mark $n$ of orientation $c$ has $b(n)=b(n+1)=c\ne b(2n+1)$ and weight $1/(n+1)$. Write its odd core as $3^j u$, with $u$ positive odd, $3\nmid u$, and write $n+1=2^{e-j}3^j u$ where $0\le j<e$. Define
+$$
+ g_j=b(3^j u),\qquad h_e=b(3^e u-1)\quad(e\ge1).
+$$
+The exact odd-core criterion above becomes $g_j=h_e=c\ne h_{e+1}$. Thus for each fixed pair $(u,c)$ with a mark there is a single representative: let $j_c$ be the least $j$ with $g_j=c$, and $e_0$ the least $e\ge j_c+1$ with $h_e=c\ne h_{e+1}$. The representative $n_*$ uses $j=j_c,e=e_0$. This reduces all odd marks to at most two representatives per odd $3$-free core, preserving absolute cutoffs.
+
+**Weight of a group.** At fixed $e$ the possible source weights relative to its smallest mark ($j=j_c$) are $(2/3)^{j-j_c}$, so their sum is at most three. At all such $e$ the marks with fixed $j_c$ have the same orientation. Consecutive such $e$ differ by at least four: a change requires $3^e u\equiv1\pmod4$ (otherwise the labels of $(3^e u-1)/2$ and three times that value plus one agree by one odd step); allowed changes therefore have one parity, and two changes in the same direction cannot occur at adjacent allowed indices. In particular at $e=e_0$ set $v=e_0-j_c-1$ and $z=3^{j_c}u$. The first $e$ contributes at most $3(1-(2/3)^{v+1})/(n_*+1)$, allowing all $j_c\le j<e_0$. Later $e$ contribute at most $3\sum_{r\ge1}16^{-r}/(n_*+1)=(1/5)/(n_*+1)$. Hence the whole group costs at most
+$$
+ \frac{16/5-3(2/3)^{v+1}}{2^{v+1}z}.
+$$
+All charges preserve upper cutoffs: increasing $e$ or $j$ above its respective minimum increases the index. When $v=0$, the representative is a $5\bmod8$ mark and the group costs at most $6/5$ of that single mark's weight, including itself.
+
+**Two classes charge to genuine adjacent boundaries.** First consider groups with $v\ge1$ and $c\ne b(u)$. Then $j_c\ge1$ and $b(z)=c\ne b(z+1)=g_{j_c-1}$ by an odd step on $3^{j_c-1}u$ and doubling. The boundary index $z$ is odd and divisible by three; distinct such groups yield distinct $z$. Their group weight is at most $7/(15z)$ (evaluate $v=1$, while $v\ge2$ gives at most $(16/5)/(8z)$).
+
+Second, if $c=b(u)$ but $h_1\ne c$, then $j_c=0$. Since a return to $c$ precedes the first departure $e_0$, the parity restriction forces $v\ge2$ for $u\equiv3\pmod4$ and $v\ge3$ for $u\equiv1\pmod4$. The first case has group weight at most $13/(45u)$ (evaluate $v=2$, and for $v\ge3$ use $16/5$ in the numerator); the second at most $22/(135u)$ (evaluate $v=3$, and for $v\ge4$ use $16/5$). These charge to the boundary at $x=(3u-1)/2$, since $b(x)=h_1$ and $b(x+1)=b(u)$ by the odd step. Here $x\equiv1\pmod3$, with $x$ even in the first case and odd in the second. In terms of $1/x$ the coefficient is at most $13/30$ or $11/45$, respectively. Distinct $u$ give distinct boundaries; the two classes use disjoint boundary residues and each boundary precedes its source.
+
+**Joint boundary budget.** At boundary left index $x$, the three coefficients above give the weight function $w$ on residues modulo six with $90w(1)=22$, $90w(3)=42$, $90w(4)=39$ and other entries zero. From a birth $m$ its continuing strands start at left indices $2m,2m+1$, and from residue $r$ they continue at $2r$ or $2r+1$. For $r=0,\ldots,5$ the respective maxima of the next weight in units of $1/90$ are $22,42,39,22,42,39$. At age $d$ the boundary index is at least $2^d m$. The first two ages of both strands together therefore cost at most $159/(360m)$: for $m\bmod3=0,1,2$ the two-age numerators over 360 are $108,145,159$. Every subsequent consecutive two-age block on a single strand has discounted bracket $w(r)+w(r')/2\le 2/3$. Starting at age three this costs at most $(2/3)2^{-3}(1-1/4)^{-1}=1/9$ on each strand in units of $1/m$. The total for the two boundary classes is at most $(239/360)M(X)+O(1)$ by summing over births and replacing $1/m$ by $1/(m+1)$ at bounded error. There is no inherited root boundary since $b(1)=b(2)$.
+
+**Remaining representatives.** Other than groups already represented at valuation zero, the uncovered representatives have $j_c=0$, $c=b(u)=h_1$, and
+$$
+ h_1=\cdots=h_{e_0}=c,\qquad h_{e_0+1}=1-c,\qquad e_0\ge2 .
+$$
+They are genuine initial constant blocks on odd $3$-free cores, not arbitrary tripling disagreements. A new summability or joint charge for this family, and control of the valuation-zero representatives, are still needed. The group-based bound counts some valuation-zero marks inside higher-valuation groups and must not simply be added to earlier fast-chain budgets without first separating overlaps.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
