@@ -5006,3 +5006,32 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 88 89 91 92 94 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-low.json
 ~~~
+
+## Closing the depth-82 five-high cohort and six depth-86 six-high classes
+
+Use the shortcut map $T$ on positive integers, with even step $x/2$ and odd step $(3x+1)/2$, and let $F=2^{71}$. All 48 depth-82 roots with seven low ones and a budget of five further ones are now closed. For every $n\ge F$ in one of those residue classes, at most twelve ones in positions 0 through 874 imply a strict drop or a merger with the orbit of a positive $m<n$ by clock 875 on the $n$ leg.
+
+With the sixteen-odd ballot catalog and cross-odd dominance, the checked root mergers shorten the first-bit range at 24 roots and remove 68 of 1,138 original choices. The largest literal root clock is 189 and the largest actual outgoing root merger clock is 171. The two exact block widths agree for all 1,070 remaining first-bit children: 12,780,310 partial nodes, 282,036,240 literal completions and no below-floor complete leaves. Scalar iteration independently verifies first drop at 875 on the witness with bits $0,1,3,4,45,80,81,94,223,383,393,602$.
+
+At depth 86, six more six-high classes close, one each at clocks 97, 99, 105, 107, 115 and 116. Both internal-merger widths agree on 17,532,187 partial nodes, 391,970,444 literal completions, 6,818,135 merger cuts and no below-floor leaves. Scalar iteration gives the largest witness clock 983 on bits $0,1,2,6,33,84,90,161,211,449,565,683$. Every $n\ge F$ in one of those six classes with at most twelve ones in positions 0 through 982 has a drop or a smaller-start merger by clock 983 on the $n$ leg. Replays abort rather than classify an unresolved node at cap 2,000. The clock bounds are for certificates, not literal first descent on merger-pruned branches.
+
+In both cohorts, for the claimed cutoff $H$, follow the checked tree on $n\bmod2^H$. If the next bit is below the recorded witness clock $a$, take its child and reduce the remaining bit allowance. Otherwise $n=u+2^as$ with $s\ge0$ at the current partial start $u$. With $q$ odd outgoing steps the endpoint shifts by $3^qs$. The strict-drop slope is less than one, and for a verified merger word with incoming length $b$ and odd count $r\le q$, the smaller seed shifts by $2^b3^{q-r}s\le2^as$. That integer shift preserves the incoming word and the strict inequality with the lifted start. If the recursion uses all the available bits, a complete leaf has a checked literal drop by $H$. This is induction on a finite bit budget; it makes no assertion for starts with more than twelve ones below the applicable cutoff. If such an $n$ were a least nonconvergent start, either certificate would contradict minimality.
+
+The weight-twelve frontier is now 856 depth-66, 10 depth-70, 15 depth-74, 14 depth-78, nine depth-82 and seventeen depth-86 classes. The nine depth-82 classes are all six-high. At depth 86, ten are six-high and seven are awaiting the refinement to depth 90.
+
+~~~sh
+set -o pipefail
+# Compile the strict-descendant and internal-merger widths as above.
+p=results/weight-twelve-depth82-seven-five-high
+python3 scripts/sparse_tail_bounded_odd_cuts.py \
+  --input results/weight-twelve-depth82-seven-high.json --first 82 --retained-weight 7 \
+  --max-odd 16 --cross-dominant --ballot | cmp - "$p-cuts.json"
+python3 scripts/weight_twelve_hybrid_child_receipts.py \
+  --mask results/weight-twelve-depth82-seven-high.json --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 \
+  --out "$(mktemp -d)" --children "$(mktemp -d)" --jobs 3 --summary | cmp - "$p.json"
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth86-seven-high.json --first-high 86 --high 6 \
+  --clock 97 99 105 107 115 116 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-next.json
+~~~
