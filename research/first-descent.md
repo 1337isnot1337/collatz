@@ -558,6 +558,15 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 python3 scripts/weight_eleven_sparse_tail.py --only-high 4 --gmp /tmp/weight-eleven-gmp --jobs 5 --split-first | cmp - results/weight-eleven-four-high.json
 ```
 
+
+## Low-bit population bounds independent of total weight
+
+Let $T$ be the shortcut map on positive integers: $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For every integer $H\ge1$, write $n=u+2^H v$ with $0\le u<2^H$ and $v\ge0$. If $u>1$ and its first strict descent occurs at $1\le j\le H$, the initial length-$j$ parity words of $n$ and $u$ agree. With $q$ odd departures their endpoint difference is $3^q2^{H-j}v$. Since the affine intercept is nonnegative and $T^j(u)<u$, $3^q<2^j$. Subtracting the starting difference $2^H v$ therefore gives $T^j(n)<n$. No restriction on the bits above $H-1$ is used.
+
+Taking $H=818$, every positive $n>1$ with at most ten ones in positions 0–817 strictly descends by 818: even $n$ descends immediately; odd $n$ has odd residue $u$, and $u>1$ is covered by the weight-ten theorem. If $u=1$, then $n=4k+1$ with $k\ge1$, and $T^2(n)=3k+1<n$. Thus a least nonconvergent start must carry **at least eleven ones below bit 818**, even at arbitrary total weight. In particular, the second-highest bit of a weight-twelve least start is at most 817.
+
+If a least nonconvergent start has at least five ones in positions 0–11, it must have **at least twelve ones below bit 769**. The weight-ten theorem and the five-low-one weight-eleven theorem first exclude total weights at most eleven in this subclass. If the twelfth one is at position $p\ge769$, truncate just below $p$. The truncation has exactly eleven ones, retains its five low ones, and therefore descends by 769. Apply the lifting lemma with $H=p$ to contradict minimality. In particular, a weight-twelve least start in any of the ten five-low-one parents has largest bit at most 768. Neither population bound excludes arbitrary starts with many low binary ones.
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.

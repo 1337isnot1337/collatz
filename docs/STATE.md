@@ -478,6 +478,8 @@ In the 27 binary cylinder the minimum incoming even count for any pre-descent vi
 
 ## Binary weight of a least counterexample
 
+A least counterexample must have at least eleven ones below bit 818, regardless of total weight. If it has at least five ones in positions 0–11, it must have at least twelve ones below bit 769. [Low-bit population bounds](../research/first-descent.md#low-bit-population-bounds-independent-of-total-weight)
+
 Every positive start greater than one with at most nine ones in binary descends within 634 shortcut steps. There is a unique maximizer. Mahler evaluated weights through eight. We completed the 11,713,071 candidate trajectories that his paper counted at weight nine. A least counterexample must therefore have **at least ten ones**, at unrestricted bit length. [Argument, extremizer and replays](../research/first-descent.md#first-descent-for-starts-with-nine-ones-in-binary) · [Sources](prior-art/stopping-times.md#the-weight-nine-frontier)
 
 Every start with exactly ten ones and at least six ones in bits 0–11 descends within 563 shortcut steps, with no bit-length cap. A least counterexample of weight ten must therefore have at most five ones in those bits. [Argument and replay](../research/first-descent.md#first-descent-for-ten-one-starts-with-six-low-ones)
