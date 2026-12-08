@@ -13,6 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
+| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $D_{60}<2^{2^{2^{60}}}$, both original clocks and $t^{-25/11}$; exact replay, independent composition audit pending (§19) | Local head comparison below $2^{80}$, B5-R2 bootstrap, and shorter bilinear bridge |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$99.3212$** (`-226.47` bits, audited, §12); **$107.3351$** (§11) | 3-stage triangle exclusion + nested-union packing (§12); $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
@@ -337,7 +338,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-1. **Full cross-track composition:** Composing §10's bilinear VMVT seed ($\frac{2}{3}\log_2 d_0 + 4.7204$), §13's $L^2$ histogram–mixing coupling ($\log_2 d_0 \approx (\log_2 B_F(A) + 16)/(A - 1/2)$), and merged Fourier bounds (§11 + §12 + entry-kernel sharpening) into a single audited end-to-end certificate is in progress. Section 17 closes the bilinear seed plus histogram splice at the original Track-B depth; the merged Fourier rerun remains open.
+1. **Full cross-track composition:** Composing §10's bilinear VMVT seed ($\frac{2}{3}\log_2 d_0 + 4.7204$), §13's $L^2$ histogram–mixing coupling ($\log_2 d_0 \approx (\log_2 B_F(A) + 16)/(A - 1/2)$), and merged Fourier bounds (§11 + §12 + entry-kernel sharpening) into a single audited end-to-end certificate is in progress. Sections 17–19 close the bilinear seed plus histogram splice and a B5-R2 bootstrap rerun with the old terminal Fourier bound. The lower-cutoff composition awaits independent review; stronger terminal mixing and the §6 splice are separate.
 2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which remains open.
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
@@ -633,3 +634,38 @@ print(q["d_lo_crit"],q["d_hi_crit"],q["sub_count"])
 # 27625935 55251871 94
 PY
 ~~~
+
+## 19. Lower local mixing cutoff and a checked tower-60 bridge
+
+**Local head lemma at the smaller arguments.** Let \(n\ge2^{78}\) be an integer. Retain §13's conditional head bounds \(2.2105/(x+2)\) for \(0\le x\le2n^2\) and \(2.1505/(x+2)\) for \(6\le x\le2n^2\). In the finite replay take \(6\le X=n^{.85}\le2n^2\). Here is the floor check, using the fair-bit exposure of [Lau v2, (4.9)–(4.12) and Lemmas 4.5–4.6](https://hexagonmath.org/pdf/2610.00249v2#page=11); only the local lemma changes.
+
+Write \(M=\lfloor n\log_2 3\rfloor\), \(h=\lceil\sqrt{128n\log n}\rceil\), \(q=\lceil2048\log n\rceil\), and \(k_-=\lfloor(M+1)/2-h\rfloor,\ k_+=\lceil(M+1)/2+h\rceil\). The number \(D\) of successes among the first \(M\) fair bits is binomial. Since \(\log n/n\) decreases here, \(\log 2<1\) gives \(h/n<100/2^{39}+2^{-78}<2^{-31}\) and \(q/n<(2048\cdot78+1)/2^{78}<2^{-60}\). In particular \(0<k_-\le k_+<n\), \(M-q\ge2\) and
+\[
+ 100h+51q+251\le M.
+\]
+This last inequality also has an outward-rounded check at every finite local argument, using \(M\ge(3/2)n-1\). The discarded binomial ranks \(D<k_-\) or \(D\ge k_+\) imply \(|D-M/2|\ge h\); Hoeffding bounds their probability by \(2\exp(-2h^2/M)\le 4n^{-16}\), since \(M<1.6n\). On retained ranks \(r=D\) one has \(|2r-M|\le2h+4\) and \(r<n\). Discarding the heads above \(X\) within those ranks costs at most \(2.15/(X+2)\) by the original unconditional §13 bound: the head then sits within a word of length \(n\), whose offset is at least the head offset.
+
+Given a retained rank \(r\), the first \(M\) bits are a uniform \(r\)-subset. Exposing its first \(q\) memberships gives a likelihood ratio at most \(\exp(q(q+2h+4)/(M-q))\) relative to fair bits, checked \(\le10000/9999\) at each finite local argument. If these bits contain \(K\) successes, the unexposed subset is uniform on \(M-q\) positions with \(r-K\) successes. The displayed inequality is stronger than \(100(r-K-1)\le51(M-q-1)\): use \(r-K\le M/2+h+2\). The empty residual subset has offset zero. For nonempty subsets this is precisely Lau's hypothesis for the square-root moment \(\mathbb E\sqrt{O_f}\le40\); here \(O_f\) is the offset formed from the residual membership positions after shifting by \(q\). The same ratio bound \(r/M\le 51/100\) follows from the displayed inequality. The factorial moments of the exposed \(K\) thus give \(\mathbb E[3^{K/2}2^{-q/2}]\le [(49+51\sqrt3)/(100\sqrt2)]^q<(39/40)^q\le n^{-51.2}\). Markov's inequality shows that the residual term \(3^K2^{-q}O_f\) exceeds \(10^{-4}x\) with probability at most \(4000n^{-51.2}/\sqrt{x}\). For \(1/5\le x\le2n^2\), \((x+2)/\sqrt x\le\sqrt2\,n+2\sqrt5<5n\), so the bound is at most \(20000n^{-50.2}/(x+2)\); the numerator is checked \(<10^{-100}\). For \(x<1/5\) the all-threshold conditional bound is already at least 1. Put \(\lambda=9999/10000\). Under fair bits the exposed head is at most the offset of the first \(q\) geometric letters. Apply the §13 unconditional bound at \(\lambda x\), then multiply by the likelihood ratio; since \(\lambda x+2\ge\lambda(x+2)\), the coefficient increases by at most \(\lambda^{-2}\), and for \(x\ge6\) we still have \(\lambda x\ge5\). Adding the residual error keeps the respective coefficients below \(2.2105,2.1505\).
+
+Thus §13's head layer-cake, packing (an injection of fixed-rank words; \(2^M\le3^n<2^{M+1}\)), binomial sum and Pythagorean chain are unchanged at every finite replay level. The positive conductor lower bound \(m+2-k_+\) is still checked for each link. No terminal or infinite-tail floor is being lowered: phase 3 begins at \(\delta_{J_1}\ge2^{105}\) and grows, and \(M_o\) is unchanged.
+
+**Propagation and endpoint.** Use \(D_0=15\cdot2^{78}\), \(\delta_{j_0}=2^{78}\), \(Q_j=\delta_j+\delta_{j+1}\), growth \(28/25\) for 176 phase-2 steps, and the same B5-R2 bootstrap and \(q=8\) effective starting window as §18. The rational enclosure verifies \(j_0=470,\ J_1=646,\ J_c=45646\), \(Z_j(s)\ge0.085163\) for all terminal \(j\), terminal loss \(<2^{-29}\), \(B_{J_c}<2^{760}\), and the same §8 clock inequalities. In particular \(Z^{\rm term}_{j,X}(s)-2^{-32}>2^{-4}\). At \(d=D_0+\delta_{j_0}=k=2^{82}\) use \(L=9\cdot2^{56}\). The exact §17 four-range replay again verifies the conductor coefficient \(>6397/10^7\), and the integer inequality
+\[
+ 6397L^3(k-1)>10^7(d+2)(d+k+1)(d+k+2).
+\]
+Thus the same full-support selector transports the effective residue and the same bridge yields a nonperiodic odd \(s<2^Et\), where \(E=66181+(k-1)(2\cdot3^L+2)\), with \(\log(s/t)>(k+66176)\log2\); all odd bridge states exceed 4096. The clock proof of §17 therefore uses exactly the same ordinary-cost bound, including stopping at an even \(t\), and the same accelerated cost \(k\).
+
+**Before and after.** On positive integers let \(C\) halve evens and send odds to \(3n+1\); on positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For every positive integer pair \(N,t\) with \(3\nmid t\), count distinct odd \(0<n<N\) reaching \(t\) in at most \(\lfloor10.46\log(n/t)\rfloor\) \(C\)-steps and \(t_{\rm odd}\) in at most \(\lfloor3.4881\log(n/t)\rfloor\) \(S\)-steps. The old \(\lfloor N/(t^{25/11}D'_{61})\rfloor\) is strengthened to
+\[
+ \left\lfloor\frac{N}{t^{25/11} D_{60}}\right\rfloor,\qquad
+ D_{60}=2^{186+\lceil25E/11\rceil}<2^{2^{2^{60}}}.
+\]
+For \(N\ge D_{60}t\), \(X=N/32\) is reachable since \(5+B_{J_c}+E<186+25E/11\) (use \(E>2^{760}\), immediate from \(L>760\)); (6.13) and (5.10) give \(>2^{-181}s^{-25/11}X>N/(t^{25/11}D_{60})\) distinct sources. For \(N<D_{60}t\), the floor vanishes since \(t^{-14/11}\le1\). Next \(186+\lceil25E/11\rceil<8k3^L\) and \(3^{200}<2^{317}\); the replay checks \(200\,\mathrm{bitlength}(8k)+317L<200\,2^{60}\). Both \(L\) and \(k\) are strictly below those in the shorter §18 bridge, with \(E'-E>1\), so the exact denominator improves as well as the tower ceiling. The separate audited faster-clock and stronger-target regimes remain unchanged.
+
+The deterministic replay stops after the finite schedule, exact checks of the analytic infinite-tail envelopes, and the four conductor ranges. It uses no orbit census or Lean. Prepared by Collatz dot 2; the proof uses Kenny Lau's exposure and census, Lech Mazur's construction, and the §10, §12, §13 and §17 teams' input certificates. Independent review of the smaller-floor composition is pending.
+
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge60.py | cmp - results/lau-density-bootstrap-bridge60.json
+~~~
+
+Next: compress the propagation period further by lowering the initial scale and increasing the middle phase just enough to reach \(\delta_{J_1}\ge2^{105}\). Recheck the pre-phase loss and integer spacing before pricing the corresponding bridge. Do not infer a smaller tower from a shorter bridge at fixed period alone.
