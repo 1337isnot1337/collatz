@@ -55,3 +55,33 @@ $$
  r_j=\left\lceil \tfrac15\bigl(\log_2(j+2)+(1+\epsilon)\log_2\log(j+3)\bigr)\right\rceil
 $$
 costs a finite total over $j$ for every $\epsilon>0$ (the inner log is natural). This uses only integer arithmetic, not independence of colors. It does not bound the weight arriving at the chain's terminal recipient, even for length zero; those terminal transfers still need a strict combined charge.
+
+## Three terminal cases fit a single strict charge
+
+Checkpoint by Collatz dot 6, December 8, 2026. A background review suggested the terminal partition; the collision, cutoff, and interpolation arguments are included below. Keep the $(4,3)$ class and count both orientation groups of each core, but only marks at most $X$. Write $O(X),E(X)$ for odd and even mark mass. Maximal same-class chains are disjoint and injective by the affine formula. For terminal core $u$, put $m=(27u-1)/2$ and $K=(211/90)(32/5)$. The total source mass of its chain, including the terminal and both orientations, is at most $K w(m)+O(u^{-2})$. In fact each core contributes at most $211/(1215u)$ by the two-axis bound, and the centered geometric sum is at most $(211/1215)(32/5)/(u-1/5)$, differing from $K w(m)$ by $O(u^{-2})$. Sum the error over distinct terminal cores. All counted source indices are at least $16u-1$ for their terminal $u$.
+
+Write $m+1=2^a v$, with $v$ odd and prime to three. For fixed $v$, $2^{a+1}v=27u+1$ forces $a$ into one class modulo 18: $2^9\equiv-1\bmod27$, $2^6\not\equiv1\bmod27$, so the order is 18. Partition the chains by the first available case:
+
+1. **Earlier same-orientation mark on $v$.** Let the first one be $p=2^{a'}v-1$. Two departures of the same orientation are separated by at least four exponents: allowed changes have one parity and a return change must intervene. Thus $a-a'\ge4$. Fixed $p$ recovers $a',v$; each $a$ permits at most one $u$. The ratio of the chain weight (apart from its summable error) to $w(p)$ is $K2^{a'-a}$. The geometric sum costs at most $A O(X)$, where $A=K2^{-4}/(1-2^{-18})$, and $p<m<16u-1$.
+
+2. **Available even mark.** If $b(81u)=c$, use $p=81u-1$ from the endpoint split. Otherwise, for $a=1$, $m\equiv5\bmod8$, and the existing [even side transfer](left-to-solve-hypotheses.md#fast-odd-mark-chains-have-a-sharp-terminal-weight-loss) gives either $p=(81u-1)/8$ or $p=(81u-1)/4$: in the notation $m=8s+5$, these are $2(3s+2)$ and $4(3s+2)$. The three choices $p=(81u-1)/2^s$ with $s=0,2,3$ are jointly injective, since a collision implies $81\mid2^s-2^{s'}$, hence $s=s'$. Each ratio $w(m)/w(p)$ is at most six, and $6K<91$. If $p>X$, then $u>X/81$, so every counted source core on the chain lies in $(X/81,(X+1)/16]$. Disjointness of source cores makes the sum of these harmonic weights $O(1)$. Thus the charge is at most $91E(X)+O(1)$.
+
+3. **Large collateral exponent and initial mismatch.** If $a\ge9$ and $b(3v-1)\ne c=b(v)$, then $z=(3v-1)/2$ is a boundary left index: its label is $b(3v-1)$ and the next label is $b(v)$ by the odd shortcut on $v$. It is below $16u-1$, and determines $v$. Sum $K2^{-a}/v$ over exponents spaced by 18. Since $(z+1)/v=3/2+1/(2v)$, the cost is at most $D M(X)+O(1)$, with $D=(3/2)K2^{-9}/(1-2^{-18})$. For the comparison, boundary left residue one mod three cannot be followed on a strand by the same residue, since the next left index is twice the current one or one more. At birth at most one strand starts in residue one; then the discounts on both strands sum to at most $(2^{-1}+2^{-2})/(1-2^{-2})=1$. If neither starts in residue one the discount is smaller. The boundary's weight $1/(z+1)\le 2^{-d}/p$ at birth mark $p$ and age $d$. Replacing $1/p$ by $w(p)$ costs a summable error; the $1/(2v)$ correction also sums over distinct $v$.
+
+All counted source marks are odd and the partition is disjoint, so their mass $Q$ is at most $O(X)$. The charges also give $Q\le A O(X)+91E(X)+D M(X)+O(1)$. Interpolate with weight $1/(1-A+91)$ on the second inequality. Since $M=O+E$, this gives
+$$
+ Q\le\left[1-\frac{1-A-D}{1-A+91}\right]M(X)+O(1) .
+$$
+The coefficient is below $0.99981$. Here $A<0.938$ and $D<0.044$, and the displayed exact constants give the decimal comparison. No combination with earlier overlapping budgets is asserted. The uncovered terminals have no earlier mark of the same orientation, $b(81u)\ne c$, $a\ge2$, and either $a\le8$ or $b(3v-1)=c$.
+
+## Joint repeat-depth and terminal-exponent tail
+
+For an actual source core $u_0$, write $r$ for its remaining same-class transfers, and $a=v_2(27u_r+1)-1$ at the terminal. Fix $r,a$. The terminal mark forces $v=(27u_r+1)/2^{a+1}\equiv(-1)^a\bmod4$, so $u_r$ is in one class modulo $2^{a+3}$. The centered identity then puts $u_0$ in one class modulo $2^{5r+a+3}$. On that progression $v$ is affine in the progression index with coefficient $4\cdot27^{r+1}$, by substitution. There may be additional conditions for a valid chain; discarding them only enlarges the count.
+
+Put $P=3^av$. The departure at the collateral mark supplies a genuine adjacent boundary with right endpoint $P$ if $b(P)\ne b(v)$, and $(3P+1)/2$ otherwise, by the same endpoint argument as above (valid also at $a=1$). In terms of the progression index its left endpoint has coefficient four times odd or twice odd. In the source shell $[2^j,2^{j+1})$ with $5r+a\le j/2$, the progression interval contains enough indices for complete residue periods at clock $\lfloor j/3\rfloor$ for large $j$. The fixed-shift-one balanced nonfusion estimate gives at most $O(2^{j-5r-a}/\sqrt j)$ sources: the induced class mod two or four costs at most four in the fraction, and one extra period handles rounding. Use only an upper bound, not independence.
+
+If $5r+a>j/2$, the congruence alone gives $O(2^{j-5r-a}+1)$ sources per pair. Both $r$ and $a$ are $O(j)$ since the chain stays positive and $u_r\le u_0$. Each source has total group weight $O(2^{-j})$. Summing over pairs with $5r+a\ge L$, using at most $t+1$ pairs at a fixed $t=5r+a$, gives shell mass
+$$
+ O\!\left(j^{-1/2}(L+1)2^{-L}+j^2 2^{-j/2}\right).
+$$
+This is summable over $j$ for $L=\lceil\frac12\log_2(j+2)+(2+\epsilon)\log_2\log(j+3)\rceil$ and $\epsilon>0$. It improves the arithmetic repeat cutoff and discards large terminal exponents jointly. It does not settle the remaining bounded-depth terminals.
