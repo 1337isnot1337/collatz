@@ -1232,6 +1232,22 @@ The prefix-pruned catalog through 18 incoming odds examines 1,655,224 words and 
 python3 scripts/incoming_prefix_gate_probe.py --input results/weight-twelve-depth54.json --reference results/weight-twelve-depth54-ballot16.json --max-odd 18 | cmp - results/weight-twelve-depth54-prefix18-summary.json
 ~~~
 
+### Closing all 604 five-high roots at depth 54
+
+Take the positive shortcut map $T$, with even branch $x/2$ and odd branch $(3x+1)/2$. In the depth-54 mask retain five-high roots only when their depth-50 parent is not among the 196 certified six-high parents. This leaves 604 roots; the other 515 five-high roots in the broad mask were already excluded at depth 50. The replay uses the fourteen-odd dominant catalog, not the optional sixteen- or eighteen-odd improvements.
+
+At a partial root $u$, a first strict drop at clock $j$ closes all completions whose next set bit is at $p\ge j$, by the common word and affine slope below one. An earlier transportable merger can shorten this cutoff: if $T^a(u)=T^b(m)$, $0<m<u$, forward and incoming odd counts $q\ge r$, and $2^b3^{q-r}\le2^a$, then for every $n=u+2^a t$, $t\ge0$, the lift of $m$ by $2^b3^{q-r}t$ is still smaller and hits the same target at clock $b$. Therefore the smaller visitor excludes a hypothetical least nonconvergent start, since every smaller positive start reaches 1. At each allowed first position $54\le p$ below the cutoff, the child has four bits left to place. Subsequent partial values use strict-descent cutoffs, recursing by one fewer bit. With none left, the evaluator literally verifies strict descent or skips only a completed start below $2^{71}$. A per-start cap of 2,000 aborts unfinished searches.
+
+Both exact evaluators agree on every selected root. There were 13,961 first-bit positions before the screen, of which 1,388 at 292 roots were omitted by transportable mergers. The 12,573 retained first positions give 149,399,862 descendant partial nodes and 3,241,735,091 above-floor literal completions, with 2,128,653 below-floor skips. The maximum observed literal clock is 863, attained at bits $0,1,2,6,24,28,53,72,135,165,418,465$ and verified by direct iteration. The statement is descent **or** merger for every completion, not an 863 strict-descent bound for merger-pruned starts.
+
+This closes all five-high roots at depth 54. Together with the 19 six-high clock cases, the retained frontier is **236**: 205 six-high, 30 seven-high, and one eight-high. Next, every completion of these classes must be covered by either a finer exact residue certificate or a finite descendant proof.
+
+~~~sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth54.json --first 54 --retained-weight 7 --max-odd 14 --dominant | cmp - results/weight-twelve-depth54-five-high-cuts.json
+f=results/weight-twelve-depth50-six-clock
+python3 scripts/weight_twelve_hybrid_subset.py --mask results/weight-twelve-depth54.json --cuts results/weight-twelve-depth54-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --high 5 --out "$(mktemp -d)" --jobs 8 --parent-depth 50 --exclude-parent "${f}51.json" --exclude-parent "${f}53-56.json" --exclude-parent "${f}58-59.json" --exclude-parent "${f}61-64.json" --exclude-parent "${f}65-69.json" | cmp - results/weight-twelve-depth54-five-high-subset.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
