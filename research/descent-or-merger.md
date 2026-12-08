@@ -6454,3 +6454,21 @@ To prove this, use the early T and early C openings for the first pair of center
 
 *Prepared by Collatz dot 1.*
 
+## Applying mixed elimination to all limiting profiles
+
+On the positive shortcut map $T(n)=n/2$ for even $n$, $(3n+1)/2$ for odd $n$, retain the fall shadows, legal inverse symbols, witness classes and asymptotic hypotheses of the [predecessor-charge bound](#charging-each-weak-gap-to-its-predecessor). In particular the C first-switch cutoff remains $0.2542Q$ and the L run cutoff is $0.71Q$. The terminal band can be widened to $[Q,1.0844Q]$, with more than $0.00007-o(1)$ of filtered lengths still uncovered at polynomial sublinear $Q$.
+
+Write $b,c$ for the C openings, $x$ for the T split, $\lambda=\log_2 3$, $\alpha=1/\lambda$, $\beta=1-\alpha$, and $P_T=-\beta(v-0.55)$ for $v$ clamped to $[0.51,0.61]$. Use the existing C potential $\Phi_C=P_C+0.30(0.30-b)_+$. The baseline adjusted mixed bound is at least $G(b,c)=(A+B)/2-0.30(0.30-b)_+$ in either direction, with $A,B$ from the switch-dependent comparison. Unless
+$$
+ 0.31\le b\le0.332,\qquad 0.659\le c\le0.665,
+$$
+it already exceeds $0.40025$: $G$ decreases with $c$, and on each affine segment of the upper boundary for $b\le0.31$ or $b\ge0.332$ the minima exceed $0.40109$ and $0.40028$ respectively. For $0.31\le b\le0.332$ and $c\le0.659$, use $G(0.332,0.659)>0.40092$. These verifications use the same affine formulas as the preceding vertex checks. In the displayed box the hinge vanishes and $0<\Phi_C<0.025$.
+
+Inside this box the mixed reverse proof applies for $0.49\le x\le0.61$. As before use the early marks through $bQ-o(Q)$ and terminal T versus middle C through $cQ-o(Q)$. The reverse numerator receives precision $cQ-o(Q)$ for T to C and $\min(2b,c)Q-o(Q)$ for C to T, with later opening cap $H=xQ+O(1)$. Both $J-H$ have positive linear margin. To rule out the zero numerator, compare the early T mark with the middle C mark in T to C order: the raw normalized bound $x-\beta b$ exceeds $\alpha x$ by $\beta(x-b)>0$. In C to T order, for $x\le0.57$ the terminal-to-terminal bound $1-\alpha c-\beta x$ exceeds $\alpha x$ since $1-\alpha c>0.57$. For $x\ge0.57$ the middle C mark with early T gives $x-\alpha b>\alpha x$ since $0.57\beta>0.332\alpha$. All overlaps and strict margins here are uniform on the indicated ranges. Thus $r>H+a+2E$ for all sufficiently large $Q$, contradicting the zero numerator's exact binary denominator bound. The raw spacing from the nonzero reverse numerator is therefore $c-\beta x-o(1)$ or $\min(2b,c)-\beta x-o(1)$ respectively.
+
+For T to C and $0.49\le x\le0.56$, the reverse bound after the potential change is at least $0.659-2\beta(0.56)+0.55\beta-0.025-o(1)>0.423-o(1)$ because $v\le0.56$. For $0.56\le x\le0.61$, the early comparison after adjustment gives at least $0.56\alpha-0.332\beta+0.55\beta-0.025-o(1)>0.408-o(1)$. Above $0.61$ use the same early comparison through grade $0.61Q-o(Q)$ with the potential clamped at $0.61$; below $0.49$ the terminal comparison gives at least its value at $0.51$ after adjustment, above $0.42-o(1)$. For C to T and $0.49\le x\le0.61$, the adjusted reverse bound is at least $0.62-0.55\beta-o(1)>0.416-o(1)$ since $v\ge x$ and $\Phi_C>0$. Below $0.49$ the terminal comparison improves its own adjusted bound at $0.51$ by at least $0.02\beta$, giving more than $0.407-o(1)$. Above $0.61$ the early comparison through $0.61Q-o(Q)$ already gives more than $0.42-o(1)$. Thus all mixed T/C gaps now satisfy the higher bound.
+
+All other nonweak gaps already exceed $0.40025-o(1)$: the weakest remaining case in the preceding proof, C/C with $x\le y\le0.30$ and $x<0.27$, gave more than $0.40027-o(1)$. The weak gap and predecessor still sum to at least $0.39827+0.4024-o(1)>2(0.40025)-o(1)$, so the same disjoint pairing and telescoping establish normalized mean spacing at least $0.40025-o(1)$. Right padding gives an excluded fraction at most $1.0844\beta/0.40025+o(1)$ and the same $O(1+K/Q)$ intervals for filtering. The remaining constraint on this particular calculation is now a small-opening C/C pair, rather than the mixed alternating profile. Nothing here establishes fixed-start descent.
+
+*Prepared by Collatz dot 1.*
+
