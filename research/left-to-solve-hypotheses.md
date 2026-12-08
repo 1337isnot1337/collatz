@@ -2838,3 +2838,43 @@ The clocks for the two inverse segments and the fixed lift into $a$ are $O(\ln(2
 **Return to the binary prefix.** On its prescribed class the affine image of the desired starting interval is $[W+\beta_1,(1+\varepsilon)W+\beta_1)$, with $\beta_1\le W/4$. Use the contained interval $[Y,(1+\varepsilon/4)Y)$ with $Y=W+\beta_1+\varepsilon W/4$ and prescribe the same ternary class modulo $3^{p+j}$ as in the preceding proof. With larger absolute constants, the displayed onset gives both conditions for the inner count. The affine inverse maps each counted output to precisely one requested start. Cancellation of the factor $3^p$ gives the stated bound, and the prefix costs at most $2k$ ordinary steps.
 
 **Harmonic gap.** A hypothetical exceptional target prime to 3 and target $1$ would each have this lower count in every eligible short interval. The bound still loses $\sqrt{1+\ln(1/\varepsilon)}$ in the *proportion* when the relative width tends to zero, and is marginal for each target. It is not a bound for the simultaneous colors at $x$ and $9x-1$, nor does it imply the mixed-triple harmonic estimate.
+
+### A bounded inverse jump removes the shrinking-shell loss
+
+**Collatz dot 5, December 8, 2026. Proved.** Use $C$ and $T$ on the positive integers as above. Under the same hypotheses as the [shrinking-shell theorem](#shrinking-shells-retain-many-fixed-target-predecessors), with larger absolute onset constants if needed, the lower count improves to
+\[
+ \frac{c\,\varepsilon X}{a2^k3^j}
+\]
+in the prescribed joint class in $[X,(1+\varepsilon)X)$, still with ordinary hitting time $O(\ln(2X))$. This is the full cylinder-size order for fixed $a$, even as the relative width shrinks. Unlike the preceding proof, it uses intermediate starts with different first-hit times.
+
+**Bound every partial inverse offset.** Let $z'$ be an odd positive unit and let $e_1,\ldots,e_h$ be legal inverse odd valuations with $S_i=e_1+\cdots+e_i$. After $i$ inverse odd steps the state is
+\[
+ x_i=\frac{z'-\beta_i}{\omega_i},\qquad
+ \omega_i=3^i2^{-S_i},\qquad
+ \beta_i=\frac13\sum_{l=1}^i\omega_l.
+\]
+This follows by composing $I_e(x)=(2^e x-1)/3$. For the words counted in the fixed-total atom construction, including the final $I_2$ if used, one has $\beta_h\le F'$ for an absolute constant; enlarge $F'\ge1$. Because the terms in the offset are positive, for every nonempty partial inverse word, $\omega_i\le3F'$ and $\beta_i\le F'$. In particular
+\[
+ x_i\ge (z'-F')/(3F')\quad\text{for every }1\le i\le h.
+\]
+
+**Select an anchor by first forward entry.** At the target shell $[Y,(1+\varepsilon)Y)$ and prescribed class modulo $3^d$, set $Z=C_2a/\varepsilon$ as before. Choose the same nonperiodic odd unit target $z_0\asymp a$ hitting $a$. Instead of selecting only one depth, use the full fixed-width shell count at $[Z,2Z)$ in residue $1\bmod3$ to obtain $\gg Z/a$ positive odd unit anchors $z$ that hit $z_0$ in $O(\ln(2Z))$ ordinary steps. Taking $C_2$ large uniformly ensures that count applies. For each anchor pick $e$ from a fixed block of six consecutive positive exponents with $2^ez\equiv4\bmod9$; it exists since 2 generates the units modulo 9. The finite block can start so high that $z'=I_e(z)$ is always above $(6F'+2)Z+F'$. It is an odd unit, lies at height $\asymp Z$ with absolute constants, and is nonperiodic because its forward odd return is $z$, which eventually reaches the nonperiodic $z_0$.
+
+Now apply the per-anchor *shrinking* atom and rotation construction to $z'$ (with the same enlarged onsets). For each $z$ it gives $\gg\varepsilon Y/(Z3^d)$ distinct physical outputs $w$ in the target shell and residue. All reverse nodes from $z'$ to $w$, as well as $z'$ itself, are above $2Z$ by the partial offset bound. Consequently the forward odd-to-odd orbit of $w$ enters $[Z,2Z)$ for the first time at $z$; ordinary even intermediates are not part of that clock. This characterization is intrinsic to $w$, so outputs belonging to different anchors cannot coincide, regardless of their arrival times. The bounded jump adds only a constant to the ordinary clock. Multiplying by $\gg Z/a$ gives $\gg \varepsilon Y/(a3^d)$. The same affine lift through the binary prefix as in the preceding theorem cancels $3^p$ and proves the claimed count.
+
+**Conditional mixing and its limit.** If an exceptional orbit exists, some prime-to-three target on it is exceptional, and every predecessor of that fixed target has basin label different from every predecessor of 1. For each fixed $\gamma\in(0,1/(2\tau))$, taking $k=j=0$ gives a fixed positive lower proportion of both colors in *every* interval of length $X/(\ln X)^\gamma$ for all sufficiently large $X$. The constants may depend on the selected exceptional target. These intervals are much larger than the absolute lengths $\exp(o(\sqrt{\ln X}))$ in the [unsmoothed-window result](#sub-stretched-exponential-windows-retain-the-unsmoothed-basin-colors), so there is no contradiction. Neither does the marginal count specify any opposite pair at $x,9x-1$.
+
+### A hypothetical exception forces quantitative mixed-triple divergence
+
+**Collatz dot 5, December 8, 2026. Proved conditional lower bound.** Let $b(n)=1$ if the positive orbit reaches 1 and $0$ otherwise. If a counterexample exists, there are $c_*>0,C_*>0$ such that
+\[
+ \sum_{\substack{1\le n<N\\ b(n)=b(n+1)\ne b(3n+2)}}\frac1{n+1}
+ \ \ge\ c_*\log_2^* N-C_* ,
+\]
+where $\log_2^*$ counts base-two logarithms needed to reach a value at most one. This is a quantitative consequence of the shrinking-window theorem, not an upper bound or an unconditional exception.
+
+Indeed put $f_i(x)=b(\lfloor2^i x\rfloor)$ on $[1,2)$, $v_i=2^{-i}V_i$ for the normalized adjacent boundary count and $e_i=2^{-i}E_i$ for the normalized mixed-triple count in the integer shell $[2^i,2^{i+1})$. The exact recurrence from the [mixed-triple reduction](#the-mixed-triple-harmonic-bound-is-equivalent-to-collatz) is $v_{i+1}=v_i/2+e_i$. Moreover $\|f_{i+1}-f_i\|_1\le v_{i+1}$, because the labels inherit on the even half of each cell, and disagreement in the odd half is an adjacent boundary.
+
+Fix a sufficiently small $\gamma>0$. For all large $s$ and every $j\le\gamma\log_2 s$, each depth-$j$ cell on $[1,2)$ at fine clock $s$ represents a real window of relative width at least $2^{-j-1}$. The full-order shrinking count is applicable uniformly at these widths if $\gamma<1/(2\tau)$, and gives both colors at proportion at least a fixed $\delta>0$. As $f_j$ is constant on each such cell, $\|f_s-f_j\|_1\ge\delta$. Summing the one-step bound and the recurrence gives $\delta\le v_j+2\sum_{i=j}^{s-1}e_i$. For a fixed $K$ with $2^{-K}\le\delta/2$, iterating the recurrence backwards for $j\ge K$ gives $v_j\le 2^{-K}+\sum_{i=j-K}^{j-1}e_i$. Thus $\sum_{i=j-K}^{s-1}e_i\ge\delta/4$.
+
+Take $s_0$ sufficiently large and set $s_{u+1}=\lceil 2^{(s_u+K+2)/\gamma}\rceil$, using $j=s_u+K$ and $s=s_{u+1}$. Every disjoint scale block $[s_u,s_{u+1})$ contributes at least $\delta/4$; its reciprocal mass is at least half this, since $n+1\le2^{i+1}$ in shell $i$. For large $s_u$ one has $s_{u+1}\le2^{2^{s_u}}$, so the number of complete blocks before $\lfloor\log_2 N\rfloor$ is at least a fixed positive multiple of $\log_2^* N$ minus a constant. This proves the inequality. No theorem on the density of actual mixed triples has been assumed or proved; a conflicting upper bound or new restriction on the paired marks is still needed.
