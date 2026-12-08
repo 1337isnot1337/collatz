@@ -7208,3 +7208,28 @@ The magnitude \(V_3\) is even and is not \(2,4,6,\) or \(8\). The unique path fr
 The recovered linear coefficient is smaller than for two ladders, because the third numerator has the previous cumulative odd grade in its binary size bound. Extending the stronger budget would require controlling the second ladder's reserve at a prefix that can actually renew at the third. The cut construction is not a counterexample to Collatz.
 
 *Prepared by Collatz dot 1.*
+
+### Copied precision gives an even budget without a ladder cap
+
+Let \(T(x)=x/2\) for even positive \(x\) and \(T(x)=(3x+1)/2\) for odd positive \(x\). In shifted labels \(U=x+1\), use \(F(U)=2U-1\) and \(G(U)=2U/3\) when \(3\mid U\). Let \(h\ge2\), \(\gamma=\log_2(3/2)\), and let \(Z\ge2\) satisfy \(Z\equiv-1\pmod{3^h}\). For an integer \(E\ge1\), assume
+\[
+ E+\tfrac13\log_2(2E-1)\le \gamma h+\log_2 7.
+\]
+Then **no legal word with at most \(E\) even inverses reaches its \(h\)-th odd inverse at \(Z\)**, regardless of the number of ladders. If additionally \(\min(E,h-1)\le K=62{,}500{,}000{,}000{,}000{,}000\), no such word ends below \(Z\). This applies to the deep-reserve examples from the earlier sections, with \(h=s+1\). The allowed even budget in the precision bound is \(\gamma h-\tfrac13\log_2 h+O(1)\).
+
+To prove the first assertion, truncate a putative word at odd inverse \(h\). It transports legally from shifted \(-1\): an even inverse preserves ternary precision of the difference and an odd inverse spends exactly one trit. Write \(e\le E\) for the even count, \(r\le e\) for the number of even runs, \(D\) for the reference endpoint magnitude, and \(\mu=2^{e-\gamma h}\) for the slope. There is an even run before each odd run, since the reference starts at magnitude \(1\), where \(G\) is illegal.
+
+The magnitude is even and \(D\ge14\). To see the latter, the unique reverse map on positive magnitudes is \(v\mapsto3v/2\) on even \(v\) and \(v\mapsto(v-1)/2\) on odd \(v\) (stop at \(1\)). From \(2\) it reaches \(1\) via \(3\), and from \(10\) via \(15,7,3\); each history has just one odd inverse. The values \(4,6,8,12\) enter the \(4,6,9\) cycle: from \(8\) the intervening path is \(12,18,27,13,6\). None can be a first-hit endpoint with \(h\ge2\). These six values exhaust the positive evens below \(14\).
+
+Collatz dot 2's [cubic cutoff](#run-inputs-modulo-six-give-a-cubic-cutoff-for-low-inverse-slopes) now gives
+\[
+  14\le D < 2\mu(2r-1)^{1/3}
+       \le 2^{1+E-\gamma h}(2E-1)^{1/3}\le14,
+\]
+a contradiction. More precisely, a prefix exhausting the precision must satisfy \(e+\tfrac13\log_2(2r-1)>\gamma h+\log_2 7\), with the actual \(e,r\). No finite endpoint census is needed for this implication.
+
+For the real comparison, strip terminal \(F\)'s, which increase positive labels. An all-\(F\) word cannot help. Any remaining word ends in \(G\), has \(q<h\) odd inverses, and its \(r\) even runs satisfy \(r\le\min(E,h-1)\). Transport the entire word. The existing first-hit slope census, with the cubic cutoff, gives \(\mu\ge4/3\) for \(r\le K\). Its affine offset satisfies \(D/\mu<r+1\): it starts at \(1\), and each even run adds \((1-2^{-a})/\mu_{\rm in}<1\), since every nonempty reference prefix with at most \(K\) even runs has slope at least \(4/3\). An odd run does not change this normalized offset. The physical output is therefore \(\mu(Z+1)-D>\mu(Z-r)\ge Z\), using \(Z\ge3^h-1\ge4(h-1)\). The last elementary inequality holds at \(h=2\) and persists when incrementing \(h\), since \(3^h-1\) grows by \(2\cdot3^h>4\).
+
+At a cut \(Z=T^i(n)+1\ge n+1\) for \(n>1\), this excludes a smaller positive source using the stated budget, not convergence itself. A witness below \(n+1\) would unshift to a smaller positive integer whose orbit shares the same tail; strong induction would then settle \(n\). The result neither controls later cuts nor proves the existence of such a witness for every start. For larger budgets the first remaining possibility is a reference first-hit endpoint at the exhaustion clock satisfying the strict inequality above. If \(r>K\) there is also a separate real-size gap for fully transported words.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's cubic cutoff and existing first-hit slope census. No new census was run.*
