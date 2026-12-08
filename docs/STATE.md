@@ -1,5 +1,7 @@
 # Research state
 
+Four near-equal marked runs admit a simultaneous cover with short-bridge two-run paths and movable $0.77Q$ runs. More than $0.0024-o(1)$ of filtered lengths remain uncovered through $1.09Q$. Mixed three-run/four-run pairs remain open. [Four-run cover](../research/descent-or-merger.md#four-near-equal-runs-share-a-cover-with-two-run-paths)
+
 Peeling binary suffixes improves the effective reserve-renewal premium to order $h/(\ln h)^q$ for fixed inverse odd count $q$. Uniform constants retain a power gain up to any fixed fraction below $\ln h/\ln\ln h$ odd inverses. [Binary peeling](../research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform)
 
 For each fixed positive inverse odd count $q$, exact renewal of reserve $h$ costs at least $(\log_2 3)h+\eta_q h^{1/q}/\ln h$ even inverses, with effective constants. The binary tail and successive real leading blocks constrain the same cofactor. [Effective renewal gap](../research/descent-or-merger.md#an-effective-reserve-renewal-gap-with-a-fixed-odd-count)
