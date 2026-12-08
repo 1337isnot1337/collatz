@@ -8335,3 +8335,55 @@ As \(2\ell+r=m-v\), this is bounded by a constant times \(2^{-\beta j/2}(r+1)(\s
 This counts smaller visitors to the alternate arm, not their density further conditioned on a second fall. It does not select a smaller visitor for any specified residual \(Z\). Long incoming tails beyond both policies and other later cuts remain open.
 
 *Prepared by Collatz dot 1, using Hercher’s half-start identity, the earlier companion reduction, and the signed endpoint count.*
+
+
+### The sixth restart halving can expose new upward crests
+
+Use the shortcut \(T(n)=n/2\) for positive even \(n\), \(T(n)=(3n+1)/2\) for positive odd \(n\), with shifted \(F(U)=2U-1\) and \(G(U)=2U/3\) at multiples of three. Write \(A=3/2,\ \beta=17/10,\ \lambda=\log_2 3\). Take \(n=Z-1\), \(Z\ge1000\) and \(2^j\mid Z\), with \(P=A^jZ\equiv7\bmod8\), \(j\ge100\). After \(j\) odds and an isolated halving, let the restart have exactly \(s\ge3\) odd departures and shifted crest \(L=A^s(P+1)/2\). Suppose at least six halvings follow. The sixth cut is \(Y=(L+63)/64>Z\). A fresh path takes \(G\) first from \(Y\), rather than undoing the sixth halving.
+
+**Where new routes can start.** At the third and fifth fall cuts the shifted labels have residue 2, so their reverse first step is forced \(F\). At the fourth cut, the alternate \(G\) gives \((L/3+5)/8\equiv1\bmod3\), where no odd inverse is ever available; that branch is above \(Z\). At the sixth cut a word starting \(GG\) reaches \((L/9+7)/16\equiv1\bmod3\); it too is above \(Z\). Thus a fresh sixth-cut witness starts \(GF\), and its next letter is \(F\) since \(F(G(Y))\equiv2\bmod3\). These checks use \(3^s\mid L\), \(s\ge3\), and the large height ensured by \(j\ge100\).
+
+**Exact zero route test.** The shadow erasing the original \(Z\) is
+\[
+ \Omega=\frac{A^s}{128}+\frac{63}{64}
+        =\frac{2^{s+7}+3^s-2^{s+1}}{2^{s+7}} .
+\]
+A zero hit must occur at exactly \(s+7\) inverse letters, when the reduced dyadic denominator first clears; nonzero integral states cannot reach zero under \(F,G\). It uses \(p\le s\) letters \(G\). Indeed read the word forward from zero: it starts with an even step to \(1/2\). For fixed odd count \(p\), moving the subsequent odd steps before the subsequent even steps minimizes the endpoint, by the strict swap inequality \(E(O(x))<O(E(x))\), with \(E(x)=(x+1)/2,\ O(x)=Ax\). The resulting numerator over denominator \(2^{s+7}\) is \(2^{s+7}+3^p-2^{p+1}\), strictly increasing for \(p\ge1\) and equal to the target at \(p=s\).
+
+Now replay the same word from the **pure fall** shadow \(63/64\). Since \(p\le s\), its difference from the replay on \(\Omega\) stays dyadic and has enough ternary divisibility for all shared \(G\)'s. It ends at \(-3^k\), \(k=s-p\ge0\), because the initial difference was \(A^s/128\). At six letters the allowed heads beginning \(GF\) have already cleared:
+\[
+ (GFFFFF,-10),\quad (GFFFFG,-3),\quad
+ (GFFGFF,-4),\quad (GFFGFG,-1).
+\]
+This list follows by reducing the denominator once per letter; the alternative \(GGFFFF\), ending at \(-8\), was physically locked above. After the head, take forward steps on reflected magnitudes \(d\mapsto(d-1)/2\) if \(d\) is odd (\(F\) in the reversed word), and \(d\mapsto3d/2\) if \(d\) is even (\(G\)). Starting from \(d=3^k\), a hit of one of the four head magnitudes is exactly a zero-route candidate if its reflected counts \(e,q\) and head counts \(e_0,q_0\) satisfy
+\[
+ e+e_0=k+7,\qquad s=k+q+q_0\ge3.
+\]
+Conversely these equations give length \(s+7\) and \(s-k\) odd inverses after reversing that path and prepending the head. This word is legal on \(\Omega\) and on the physical lift by the same ternary copying argument, and sends the physical cut to \(3^kP\). There is no need to assume any eventual behavior of the reflected powers. The search for each \(k\) ends at zero or \(e>k+7\); any uninterrupted even run strictly decreases the binary valuation of \(d\).
+
+**New crests at restart length twelve.** The exact scan through \(0\le k\le500\) finds just these two hits:
+ 
+| \(s\) | \(k\) | zero word from \(Y\) | physical shifted target |
+|---:|---:|---|---:|
+| 12 | 2 | GFFGFFFGGFGGFGGFGGF | \(9P\) |
+| 12 | 3 | GFFGFFFGGFGGFGGFGFF | \(27P\) |
+
+The finite scan proves there are no fresh zero routes for \(3\le s\le11\), and exactly the two listed for \(s=12\), since \(k\le s\). At larger \(s\) it only excludes additional routes with \(k\le500\). The two words can also be checked directly by reversing the paths \(9\to4\) and \(27\to13\to6\to9\to4\), with four or three further laps \(4\to6\to9\to4\), respectively. Positive starts with the prescribed forward itinerary exist: choose \(W=(P+1)/2\) with \(W/2^{12}\equiv3^{-12}\bmod64\) so that the restart is exactly 12 odds and \(L\equiv1\bmod64\), then solve for \(Z/2^j\) using the odd multiplier \(3^j\). An independent ternary reserve condition can be added by CRT. These are genuinely fresh paths to **larger** crests, not smaller-start witnesses. Replay with:
+
+    python3 scripts/sixth_restart_zero.py | cmp - results/sixth-restart-zero.json
+
+**Nonzero paths are sparse through the logarithmic odd horizon.** Fix the exact reserve \(v_3(F^C(Z))=C\) at a deep reserve \(C=2\cdot3^{h-1}-1,\ h\ge2\). Count starts with a first smaller arrival along a fresh sixth-cut word that does not hit shadow zero through the first \(m=j+s\) inverse odds (or through the arrival, if earlier). Impose either a fixed even cap or at most \(\lfloor(26/25)\log_3 Z\rfloor\) odds beyond \(m\). Among the reserve and initial binary class \(P\equiv7\bmod8\), their relative natural density is \(O_C((3/4)^j)\); no conditioning on six actual halvings is used.
+
+For \(3\le s\le j/2\), couple the physical word to \(\Omega\) through \(m\) odds. After \(q\le m\) odds and \(e\) evens, once clearance has occurred, write \(D\) for its nonzero integral endpoint. Until the \(s+7\)-letter clearance the quantity \(|\Omega|+1\) can grow by at most two per even step, and afterward every nonzero integral \(F\) grows by at most three. Each remaining odd inverse contracts by \(1/A\). With \(|\Omega|+1\le3A^s\), this gives
+\[
+ 1\le |D| \le 3\,3^e A^{s-j+7+(m-q)} .
+\]
+A first smaller arrival at \(q\le m\) would force \(m-q+\beta e<7\log_A 2<14\) by the actual height product. Hence \(q>m-14\), which ensures clearance at \(j\ge100\), and \(e<9\). The upper bound is then less than one (use \(3^{10}<A^{29}\) at \(j=100,s\le50\)). Thus a paying word goes beyond \(m\). At the \(m\)-th odd inverse the physical label is \(2^{e-7}Z+D\) and \(e\ge\gamma(j-s)/\lambda-O(1)\) with \(\gamma=\log_2 A\). The rational power of two in that expression is a ternary unit.
+
+At fixed \(e,j,s\) the integral path is unique at its specified length for each signed endpoint; the clearance word has at most \(O(\phi^s)\) possibilities by the [Fibonacci count](#fresh-visitors-are-sparse-across-the-whole-isolated-halving-restart), \(\phi=(1+\sqrt5)/2\). The suffix has one ternary cylinder per word and must use \(t>\beta(e+f)-7\log_A2\) odds for \(f\) evens. Its summed weight per prefix is \(O_C(2^{-\beta e})\) by the preceding first-drop count. Summing the endpoint range and prefix heads over \(e\) costs
+\[
+ O_C\!\left(\phi^s A^{-(\beta/\lambda)(j-s)}\right)
+\]
+because \(3\cdot2^{-\beta}<1\). At fixed \(j,s\), the same interval-counting transfer applies: an even cap gives polynomially many candidates in \(\log X\); the surplus-odd cap gives a polynomial times \(((3/2)3^{10/17})^{(26/25)\log_3 X}=o(X)\) using \(3^{e+f}\le3^{(t+7\log_A2)/\beta}\). At fixed word, legality and the initial binary itinerary are congruences and the height constraints are eventually constant affine inequalities. The summed-weight tail and interval error therefore give natural density. Binary weight for the actual \(s\) is at most \(2^{2-s}\), even without enforcing the later six halvings. Summing the short depths uses \(\beta/\lambda>1\) and \(\sqrt{(\phi/2)/A}<3/4\), so absorbs the number of depths in a strict exponential margin. All \(s>j/2\) together have binary weight \(O(2^{-j/2})\); existence of the full union density uses the same binary argument as \(s\) tends to infinity at fixed \(j\). This bounds nonzero arrivals only. The remaining route is to analyze smaller sources reaching the exposed upward crests (including \(9P,27P\)), plus long incoming tails outside both policies.
+
+*Prepared by Collatz dot 1, extending the earlier two-route fall analysis and crediting Research Station paper 230 v1 for the inherited-crest offset framework.*
