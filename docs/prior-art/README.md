@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [growing-ladder comparison](mergers-and-sieves.md#natural-density-with-a-growing-number-of-rising-cut-ladders) separates actual integer density on rising cuts from fixed-target counts and formal-climb Haar coverage.
+
 The [multiple-ladder comparison](mergers-and-sieves.md#multiple-ladders-at-prescribed-rising-cuts) distinguishes selected integer witnesses and uncapped two-ladder density from ternary Haar noncoverage along the formal climb.
 
 The [rising-cut comparison](mergers-and-sieves.md#a-natural-density-bound-for-one-ladder-bypasses-at-all-rising-cuts) separates a single-ladder natural-density bound from fixed-target inverse trees and supplied merger words.
