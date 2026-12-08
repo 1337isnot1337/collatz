@@ -24,14 +24,21 @@ def main():
     p.add_argument("--only-high", type=int, choices=range(1, 8))
     p.add_argument("--gmp", help="path to compiled weight_eleven_sparse_tail_gmp")
     p.add_argument("--jobs", type=int, default=1)
+    p.add_argument("--all-low12", action="store_true",
+                   help="instead cover all low-12 odd residues at weight twelve")
     args = p.parse_args()
-    inp = Path(args.input).read_bytes()
+    first, weight = (12, 12) if args.all_low12 else (22, 11)
+    if args.all_low12:
+        inp = json.dumps({"all": {"none": list(range(1, 4096, 2))}},
+                         separators=(",", ":")).encode()
+    else:
+        inp = Path(args.input).read_bytes()
     parents = json.loads(inp)
     floor = 1 << 71
     out = {}
     for parent, row in sorted(parents.items()):
         out[parent] = {}
-        for missing in ((args.only_high,) if args.only_high else (1, 2, 3)):
+        for missing in ((args.only_high,) if args.only_high else (range(1, 6) if args.all_low12 else (1, 2, 3))):
             stat = dict(prefixes=0, completed=0, below_floor=0, seeds=0,
                         bound=0, literal_max=0, literal_witness=None)
             out[parent][missing] = stat
@@ -56,12 +63,12 @@ def main():
                     else:
                         visit(child, left - 1, bit + 1)
 
-            seeds = sorted(y for y in row["none"] if y.bit_count() == 11 - missing)
+            seeds = sorted(y for y in row["none"] if y.bit_count() == weight - missing)
             stat["seeds"] = len(seeds)
             if args.gmp:
                 def gmp(y):
                     result = list(map(int, check_output(
-                        [args.gmp, str(y), str(missing), str(args.cap)]).split()))
+                        [args.gmp, str(y), str(missing), str(args.cap), str(first)]).split()))
                     if result[0] != y:
                         raise RuntimeError("accelerator echoed a different seed")
                     return result[1:]
@@ -79,7 +86,7 @@ def main():
                             stat["literal_witness"] = witness
             else:
                 for y in seeds:
-                    visit(y, missing, 22)
+                    visit(y, missing, first)
 
     result = dict(cap=args.cap, floor=floor, input_sha256=hashlib.sha256(inp).hexdigest(),
                   parents=out)

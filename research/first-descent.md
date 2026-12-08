@@ -463,6 +463,29 @@ python3 scripts/weight_eleven_sparse_tail.py --only-high 6 --gmp /tmp/weight-ele
 Only the two residual classes with exactly four low ones remain at weight eleven, namely $27$ and $71\bmod2^{22}$ with seven high ones.
 
 
+
+## Weight twelve with at least seven low ones
+
+**Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
+
+| High ones | Low residues | Partial nodes | Literal completions at or above floor | Skipped below floor | Maximum evaluated clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 11 | 11 | 0 | 127 | 58 |
+| 2 | 55 | 306 | 156 | 3,155 | 170 |
+| 3 | 165 | 6,122 | 22,876 | 58,256 | 349 |
+| 4 | 330 | 124,270 | 1,153,371 | 882,295 | 485 |
+| 5 | 462 | 2,801,474 | 49,580,931 | 7,430,718 | 874 |
+
+The maximum over all five layers is attained at the literal start with set bits $0,1,3,4,8,9,10,35,359,365,516,689$, whose first strict descent at 874 was also verified by literal shortcut iteration. No sharpness is claimed for the one-high-bit row. The exact seed input is the JSON encoding with separators comma and colon of the odd residues 1 through 4095, and the abort cap for any evaluated path is 2,000 shortcut steps.
+
+```sh
+g++ -O3 -std=c++17 scripts/weight_eleven_sparse_tail_gmp.cc -lgmpxx -lgmp -o /tmp/weight-eleven-gmp
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-seven-low.json
+```
+
+A least nonconvergent start of weight twelve therefore has at most six ones in the first twelve bits. Its orbit still needs either a strict descent or a merger into the orbit of a smaller positive start. The next reduction is to apply the existing slope-safe merger and descent screen at depth 12 to those low-weight parents before expanding the next sparse layer.
+
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.

@@ -76,11 +76,11 @@ void visit(const Z& n,int left,int lo,Row& row) {
     }
 }
 int main(int argc,char**argv) {
-    if(argc!=4)return 2;
+    if(argc!=4&&argc!=5)return 2;
     LIMIT=std::stoul(argv[3]);
     Row row;
     make_rules();
-    visit(Z(argv[1]),std::stoi(argv[2]),22,row);
+    visit(Z(argv[1]),std::stoi(argv[2]),argc==5?std::stoi(argv[4]):22,row);
     std::cout<<argv[1]<<" "<<row.prefixes<<" "<<row.completed<<" "
              <<row.below_floor<<" "<<row.bound<<" "<<row.literal_max<<" "
              <<row.witness<<"\n";
