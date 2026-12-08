@@ -1456,6 +1456,28 @@ The maximizing literals match direct iteration, with the 758-step witness at bit
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 64 65 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock64-65.json
 ~~~
 
+### Five more depth-62 six-high clock layers
+
+Under the positive shortcut map $T$ on the positive integers, the retained depth-62 six-high roots with literal first drop at clocks 67, 69, 70, 72 or 73 are all excluded for a least nonconvergent start of weight twelve. The two exact block evaluators agree. At each partial root the induction uses either a strict drop or a smaller-source merger with at most three visitor odds, preserving the witness for every next position at or above its forward clock. For each smaller next position it recurses with one fewer bit. At zero remaining bits the replay requires literal descent or a value below the verified floor, and stops with an error if a required witness is missing at clock 2,000.
+
+| Root first drop | Roots | Partial nodes | Above-floor literals | Below-floor skips | Inner merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 67 | 12 | 1,073,728 | 19,709,537 | 331 | 409,974 | 642 |
+| 69 | 4 | 366,689 | 6,468,141 | 121 | 139,259 | 620 |
+| 70 | 26 | 9,484,073 | 181,402,126 | 1,296 | 3,639,187 | 829 |
+| 72 | 6 | 5,929,323 | 117,605,313 | 343 | 2,284,373 | 852 |
+| 73 | 10 | 3,472,485 | 67,904,761 | 458 | 1,335,789 | 834 |
+
+Every recorded literal maximizer also matches direct iteration. The 852-step one has bits $0,1,2,6,24,53,70,143,177,436,452,519$. With the previous 31 closures, 89 six-high roots are certified and 223 remain. The current frontier has **1,220** classes at depth 62 (977 five-high, 223 six-high and 20 seven-high).
+
+The bound extends to unrestricted total weight in these 89 residues. For every positive $n$ with at most twelve ones below bit 852, follow the represented bits of $n\bmod2^{852}$ through the certified tree. A cutoff $a\le852$ still covers $n$ if the next represented bit is at or above it or if no more bits are represented at a partial node. A drop lifts on the common parity word. For a merger with odd grades $q\ge r$, writing $n=u+2^at$ from the node $u$, the visitor lifts by $2^b3^{q-r}t\le2^at$, so remains smaller. At a complete leaf only the below-floor skips need a new clock check. Enumerate all 7,476 possible starts below $2^{71}$ (89 times $\binom96$). Both literal enumerations found a drop by clock 213 on all of them, with maximum attained at 1655883581360328146971. Thus in the union of the 89 six-high and 2,394 short-tail residues a hypothetical least nonconvergent start needs **thirteen ones below bit 852**, regardless of total weight. This is a descent-or-merger bound; the short tails retain the stronger strict bound 779.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 67 69 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock67-69.json
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 70 72 73 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock70-73.json
+python3 scripts/weight_twelve_population50.py --depth62-through-six-clocks --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population-through-six-clocks.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

@@ -18,8 +18,9 @@ def main():
     mode.add_argument("--depth58-short",action="store_true")
     mode.add_argument("--depth58-hybrid",action="store_true")
     mode.add_argument("--depth62-short",action="store_true")
+    mode.add_argument("--depth62-through-six-clocks",action="store_true")
     a=p.parse_args()
-    first=62 if a.depth62_short else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
+    first=62 if (a.depth62_short or a.depth62_through_six_clocks) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
     depth=f"weight-twelve-depth{first}"
     mask=load(depth+".json")
     short=load(depth+"-up-to-four-high.json")
@@ -37,6 +38,15 @@ def main():
             raise ValueError("depth-58 five-high receipt/mask mismatch")
         roots.update((u,5) for u in selected)
         clock=max(clock,five["descendant_clock_bound"],max(row[1] for row in remaining))
+    if a.depth62_through_six_clocks:
+        allowed={u for row in mask.values() for u in row["none"] if u.bit_count()==6}
+        for tag in ("64-65","67-69","70-73"):
+            block=load(f"{depth}-six-clock{tag}.json")
+            for u,j,prefixes,literal,skipped,bound,m,w,cuts in block["roots"]:
+                if u not in allowed or u in roots:
+                    raise ValueError("six-high receipt overlaps or has wrong residue")
+                roots[u]=6
+                clock=max(clock,j,bound)
     if first==50:
         cuts=load("weight-twelve-depth50-five-high-cuts.json")
         five=load("weight-twelve-depth50-five-high.json")
@@ -60,7 +70,7 @@ def main():
     if [(j[0],j[1]) for j in rs]!=sorted(roots.items()):
         raise ValueError("below-floor receipt/mask mismatch")
     rows={}
-    for k in range(2,1+max(roots.values())):
+    for k in sorted(set(roots.values())):
         selected=[r for r in rs if r[1]==k]
         if any(count!=comb(71-first,k) for _,_,count,_,_ in selected):
             raise ValueError("wrong below-floor branch count")
