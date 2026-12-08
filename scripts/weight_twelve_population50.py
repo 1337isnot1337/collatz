@@ -17,8 +17,9 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument("--depth58-short",action="store_true")
     mode.add_argument("--depth58-hybrid",action="store_true")
+    mode.add_argument("--depth62-short",action="store_true")
     a=p.parse_args()
-    first=58 if (a.depth58_short or a.depth58_hybrid) else 50
+    first=62 if a.depth62_short else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
     depth=f"weight-twelve-depth{first}"
     mask=load(depth+".json")
     short=load(depth+"-up-to-four-high.json")

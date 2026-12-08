@@ -1395,11 +1395,35 @@ m_t=m+2^{b+62-a}3^{q-r}t.
 $
 This is positive and strictly less than $n$, and its incoming parity word is preserved because $m_t-m$ is a multiple of $2^b$. Hence it meets the lifted original orbit at the same clocks and would force a least nonconvergent $n$ to converge. The reverse search bounds its clock by $b\le a$ and uses the shifted-height and slope bounds in the depth-58 argument. The classifier stops at the first qualifying clock or records no certificate by clock 62; a nonqualifying residue is not evidence of a nonconvergent orbit.
 
-The Python and independent GMP implementations matched every clock and outcome on the 4,480 residues. There are 454 direct drops, 323 mergers, and 3,703 retained classes. By the number of further ones needed to reach twelve, the retained counts are 210, 848, 1,336, 977, 312 and 20 (two through seven further ones respectively). The next step is strict sparse-tail recursion on the 2,394 classes with up to four further ones, then the longer tails. No depth-62 retained class is excluded by the present receipt alone.
+The Python and independent GMP implementations matched every clock and outcome on the 4,480 residues. There are 454 direct drops, 323 mergers, and 3,703 retained classes. By the number of further ones needed to reach twelve, the retained counts are 210, 848, 1,336, 977, 312 and 20 (two through seven further ones respectively). The mask alone does not exclude any retained class; the short-tail certificate below handles the 2,394 classes with up to four further ones.
 
 ~~~sh
 g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement-exact
 python3 scripts/weight_twelve_refinement62_shards.py --worker /tmp/weight-refinement-exact --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62.json
+~~~
+
+### Depth-62 short tails and a population bound
+
+Use the positive shortcut map $T$, with even step $x/2$ and odd step $(3x+1)/2$. For every retained depth-62 residue with two, three or four further bits to place at weight twelve, run the strict sparse-tail recursion. At a partial value $u$ with a strict drop at clock $j$, starts $u+2^jt$ with $t\ge0$ have the same parity word and their endpoint minus start changes by $(3^q-2^j)t\le0$. Thus every next bit at or above $j$ is covered. For smaller positions visit each child with one fewer unplaced bit; with none left require a literal drop or a completed start below the verified floor $2^{71}$. The replay aborts if a required drop has not appeared at clock 2,000. This induction covers unbounded bit positions.
+
+The two exact block evaluators agree byte for byte:
+
+| Further bits | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Maximum visited clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 210 | 4,745 | 90,270 | 6,165 | 379 |
+| 3 | 848 | 465,272 | 9,575,792 | 57,136 | 633 |
+| 4 | 1,336 | 14,664,936 | 304,645,610 | 131,393 | 779 |
+
+Each maximizing witness also matches literal iteration. At 779 its bits are $0,1,2,6,37,38,58,61,122,136,231,263$. The remaining 1,309 weight-twelve classes require five, six or seven more bits (977, 312 and 20 respectively). On the 977 five-high roots a sixteen-odd expanding-prefix catalog excludes 2,740 first-bit positions across 458 roots. Both legs of every selected witness and its exact lift inequality were checked by literal iteration. This root screen does not certify the remaining descendants.
+
+There is a stronger implication in the 2,394 short-tail classes. For every positive start $n$ in these classes with at most twelve ones below bit 779, run the recursion on $n\bmod2^{779}$. If the next represented bit is at or above a cutoff, or there is no such bit at an unfinished node, the unexposed bits of $n$ preserve the same parity word. At a complete node the literal clock also lifts. The only missing cases were below-floor complete values: enumerate all $\binom9k$ placements in positions 62–70 at each root with $k$ remaining bits, aborting if a value has not dropped by 779. The C++ and separate Python literal enumerations agree on 7,560, 71,232 and 168,336 values with maximal clocks 297, 325 and 311. Consequently **at least thirteen ones below bit 779** are necessary for a least nonconvergent start in these 2,394 residues, regardless of total weight.
+
+~~~sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth62.json --first-high 62 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth62-up-to-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth62.json --first-high 62 --max-high 4 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth62-up-to-four-high.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth62.json --first 62 --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - results/weight-twelve-depth62-five-high-cuts.json
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floor
+python3 scripts/weight_twelve_population50.py --depth62-short --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor
