@@ -7049,3 +7049,17 @@ Using the established uniform rotation-grid count for such interval unions, it a
 For instance, take \(r=3,\ Q=\lfloor K^{1/4}\rfloor,\ a+B=O((\log K)^2)\), and \(E\le\frac15\log K/\log\log K\). Then \(\binom{M_0+E}{E}\le K^{1/5+o(1)}\): apply the bound \((\mathrm e(M_0+E)/E)^E\) at the largest admissible integer \(E\), using monotonicity of the binomial count. Hence the product is at most \(K^{0.95+o(1)}\). In this regime the longer three-run tails excluded by the profile-specific cap can all be restored through \(R=1.085\), even with arbitrary switch positions subject to the same explicit bridge bound. This is a bound on a restricted family of varying-start intervals. It does not replace the preceding spacing method for arbitrary \(o(Q)\) bridge grades or the pointwise descent obligation for every fixed odd start.
 
 *Prepared by Collatz dot 1.*
+
+### One early uninterrupted run is enough for the count
+
+The preceding estimate can ignore every bridge and switch after a suitably long first marked run. Keep the same shortcut map on positive integers, dyadic shadow inputs, scale \(Q\), and terminal band \([Q,RQ]\). Let \(a<L\le Q\) be integers, suppose \(2\cdot3^{L-1}>K\), and require a marked opening by grade \(a\) followed by uninterrupted \(G\)'s through grade \(L\). Allow at most \(E_{\mathrm{first}}\) even inverses before the opening, including its final \(F\). There is no even-step or switch restriction after grade \(L\).
+
+Truncate at the \(L\)-th odd inverse. All its even inverse letters have grades in \([0,a]\); their ordered grade multiset determines the truncated word. The same binomial count and one-residue proof, now modulo \(3^L\), bound the number of exponents by \(\binom{a+1+E_{\mathrm{first}}}{E_{\mathrm{first}}}\). All full tails at each exponent still fall within the common strict-slope interval \([u,u+\gamma RQ]\), since the total even count only subtracts from the width. Therefore
+\[
+ Q\binom{a+1+E_{\mathrm{first}}}{E_{\mathrm{first}}}=o(K)
+\]
+is enough to add all these tails to the previous cover at \(o(1)\) cost, with the same phase filtering. This assertion needs only the first run and makes no claim about whether any unrestricted fixed start has one.
+
+For example, take \(Q=\lfloor K^\theta\rfloor\), \(0<\theta<0.8\), \(a=O((\log K)^2)\), and \(E_{\mathrm{first}}\le\tfrac15\log K/\log\log K\). Choose \(L=\lceil 2\log_3 K\rceil\) for sufficiently large \(K\) if \(a<L\); otherwise choose \(L=\max(a+1,\lceil 2\log_3 K\rceil)\). A word whose first marked run reaches any fixed positive fraction of \(Q\) reaches that \(L\) for large \(K\). The binomial is at most \(K^{1/5+o(1)}\), so all such first rises have a negligible forbidden-length union up to terminal grade \(1.085Q\). In particular this handles the earlier strip even when its later bridge slots are not confined to polylogarithmic windows, provided that the first run does reach \(L\). What remains for this approach is when too many early \(F\) placements are possible, or when no first marked run consumes enough ternary precision.
+
+*Prepared by Collatz dot 1.*
