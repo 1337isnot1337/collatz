@@ -18,7 +18,7 @@ A switch-dependent potential retains the four-class cover through $1.085Q$ while
 
 The same spacing and band survive a region of moving four-run switches. If the first two switches are delayed together, the three-run range extends to $0.3115Q$ in that restricted comparison. [Coordinated switches](../research/descent-or-merger.md#the-four-run-switches-can-move-together)
 
-Even with exact quarter-grade profiles included, the first three-run cutoff can move to $0.31125Q$ without shrinking the $1.085Q$ band. In the weak mean-spacing regime, the long gaps in one direction force uncovered holes. [Directional holes](../research/descent-or-merger.md#counting-holes-in-the-correct-direction)
+With exact quarter-grade profiles included, the first three-run cutoff reaches $0.3025Q$ at terminal grade $1.085Q$. Short arrivals borrow from their actual successors, except when that successor already forces an uncovered hole. [Successor charge](../research/descent-or-merger.md#a-short-arrival-can-borrow-from-its-actual-successor)
 
 A late first mark yields mixed three-run/four-run spacing. One cover now handles near-equal four-run paths, three-run switches in $[0.33Q,0.345Q]$ and $[0.655Q,0.665Q]$, short-bridge two-run paths, and movable $0.77Q$ runs through terminal grade $1.085Q$. [Joint three/four-run cover](../research/descent-or-merger.md#a-joint-cover-with-three-and-four-substantial-runs)
 
