@@ -402,3 +402,67 @@ assert 2**19 < 3**12
 assert 19*(v+w) - 5*(D+u) > 0
 PY
 ~~~
+
+## 15. Exact Track-B denominator and a residue-wise bilinear splice
+
+Use \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odd \(n\). For integers \(N,t\ge1\) with \(3\nmid t\), count odd \(n<N\) satisfying both clocks: \(\lfloor(523/50)\log(n/t)\rfloor\) ordinary steps to \(t\), and \(\lfloor(34881/10000)\log(n/t)\rfloor\) accelerated steps to \(t_{\rm odd}\). The comparison holds these clocks and the exponent \(25/11\) fixed; it does not replace the separate stronger target dependence or tighter-clock regimes.
+
+### Removing headline rounding requires no new mixing or seed lemma
+
+In Track B take its certified period
+\[
+ d=43413009752689179515368662,\qquad P=3^d,\qquad
+ D_{\mathrm{exact}}=2^{\lceil100P/11\rceil+151000}.
+\]
+The previous count at these parameters was \(\lfloor N/(t^{25/11}2^{2^{2^{86}}})\rfloor\); the count is at least \(\lfloor N/(t^{25/11}D_{\mathrm{exact}})\rfloor\). This only optimizes the last denominator comparison, not the integer tower exponent 86.
+
+Indeed, select the same good residue class as Track B and use Lau's Lemma 7.2 in the two consecutive periods \(0\le i<P\), \(P\le i<2P\). At most one of the two distinct seeds is \(S\)-periodic, since they have the same successor \(t_{\rm odd}\). The retained \(t_1=(2^a t-1)/3\) has \(t_1>2^{66176}t\) and \(a<4P+66179\). The Track-B terminal certificate retains \(Z_j(t_1)>2^{-28}\) and terminal error below \(2^{-29}\) for \(j\ge J_c=45653\). As in Lau (6.13) and Proposition 7.1, this gives \(>2^{-207}t_1^{-25/11}X\) odd starts in \([X,32X)\) with the required clocks at a reachable \(X\). Replacing Lau's threshold by the certified \(2^{B_{J_c}}t_1\) uses \(B_{J_c}<2^{761}<P\), as in the Track-B proof of Proposition 6.9.
+
+Take \(X=N/32\). If \(N\ge D_{\rm exact}t\), then \(X\ge2^{B_{J_c}}t_1\), because \(\log_2D_{\rm exact}>9P>5+B_{J_c}+4P+66179\). Applying the count,
+\[
+ 2^{-212}t_1^{-25/11}N >
+ 2^{-212-(25/11)(4P+66179)}t^{-25/11}N >
+ \frac{N}{t^{25/11}D_{\rm exact}},
+\]
+using \(11\cdot151000>11\cdot212+25\cdot66179\). Below the threshold, \(N/(t^{25/11}D_{\rm exact})<t^{-14/11}\le1\), so the floor is zero. The clocks are unchanged. Finally \(\log_2D_{\rm exact}<10P<16P<2^{4+(317/200)d}<2^{2^{86}}\); the last inequality is the exact Track-B headline check. No huge power needs to be materialized.
+
+### A conditional seed replacement with no bound on the selector function
+
+The following splice isolates a sufficient **pointwise** exponential-sum bound, rather than using the §10 averaging argument specific to Lau's original seed statistic. Fix the above \(d\), let \(L=2^{61}\), \(k=\lfloor7071d/10000\rfloor\), \(M=2\cdot3^L\), and let \(\kappa=6397/10^7\). The needed W2 assertion at this pair is:
+\[
+ \left|\frac1M\sum_{i=1}^{M}\exp(2\pi\mathrm{i}u2^i/3^m)\right|
+ \le 3^{-\kappa L^3/m^2}
+ \quad (L+2\le m\le d+k,\quad 3\nmid u).
+ \tag{15.1}
+\]
+The exact verification of (15.1) for this enlarged \(L\) is not supplied here; the §10 table verifies other pairs and its final averaged-seed check is not a substitute. The residue-wise argument below would combine the new seed with **unchanged** Track-B propagation and clocks. It does not use the merged Fourier estimate or require a supremum bound for a Track-B selector.
+
+Fix \(t\) as above and independently choose cumulative halving exponents \(e_i\) uniformly on the \(M\) consecutive integers starting at \(66180+(i-1)(M+2)\), \(1\le i<k\). Fix \(e_k=66180+(k-1)(M+2)\) or that integer plus one. Put
+\[
+ A_k=2^{e_k}t-\sum_{i=1}^k3^{i-1}2^{e_k-e_i}.
+\]
+A hit \(A_k\equiv3^k y\bmod3^{k+d}\) gives the integer seed \(s=A_k/3^k\equiv y\bmod3^d\). All intermediate numerators are divisible by the corresponding powers of 3: reducing \(A_k\) modulo \(3^j\) leaves \(2^{e_k-e_j}A_j\), with \(A_j\) given by the same formula at \(j\). Every step uses \(a_i=e_i-e_{i-1}\ge3\), with \(e_0=0\), so the seeds are odd and positive. Moreover \(\sum_{i=1}^k3^{i-1}2^{-e_i}<4\cdot2^{-66180}<t/2\). Thus \(2^{e_k}t/(2\cdot3^k)<s<2^{e_k}t/3^k\), in particular \(s>2^{k+66176}t\); the two fixed values of \(e_k\) give disjoint seed intervals. A periodic seed of length \(k\) must be the unique \(k\)-step predecessor on the cycle of \(t_{\rm odd}\) if that cycle exists. This leaves a nonperiodic seed.
+
+Here every \(y\) is hit for either fixed \(e_k\), conditional on (15.1). For a character of conductor \(3^m\), the independent factors have conductors \(3^{m-i+1}\), for \(1\le i<k\), ignoring trivial factors. For \(2\le m\le k+L-1\) at least one is a conductor \(3^h\) with \(2\le h\le L+1\). The interval length is a multiple of \(2\cdot3^{h-1}\), the order of 2 modulo \(3^h\), so the primitive Ramanujan sum over the units gives zero. For \(m\ge k+L\) all \(k-1\) nonconstant factors have \(h\ge L+2\). Reversing a consecutive interval for \(2^{-e_i}\) only changes the unit multiplier. By (15.1) and the integral of \(x^{-2}\), the saving in base 3 is at least
+\[
+ \kappa L^3\sum_{h=m-k+2}^{m}h^{-2}
+ \ \ge\ \frac{\kappa L^3(k-1)}{(d+2)(d+k+1)}
+ \ >\ d+k+2 .
+\]
+At conductor 3, \(A_k\equiv0\bmod3\) with probability \(1/2\), as the first exponent has either parity equally often. The zero and conductor-3 terms in Fourier inversion for a residue divisible by 3 therefore sum to \(3/2\) before division by \(3^{d+k}\). All higher terms have total absolute value below \(1/9\), proving full support on the required residues. This avoids assuming the original lower bound \(Z_{j_0}>13/15\) applies to the Track-B selector.
+
+For any residue to which the Track-B good-seed argument applies, this would give the same all-\(N,t\) count with \(D_{\rm full}=2^{2^{2^{62}}}\). The upper bridge exponent satisfies \(e_k<3k3^L\). In the proof of Proposition 8.4, the accelerated cost is now \(\lvert wv\rvert+k\): replace the \(+c_{\rm gain}\) in (8.2) by \(+kc_{\rm gain}\), absorbed by \(\log(s/t)>(k+66176)\log2\) at the seed (replace \(s\) by the counted source only after this absorption). The ordinary cost includes \(k+e_k\) on the bridge; all intermediate odd values exceed 4096, so the same degree telescoping and (8.4) apply, including for even \(t\) where the bridge stops at \(t\). More explicitly, the height used for absorption is the seed height minus the target height, not the counted source height. Rounding both integer clocks down remains valid.
+
+For the count, the reachable threshold with \(X=N/32\) and the count factor are both absorbed by \(\log_2D_{\rm full}>8k3^L\): this exceeds \(5+B_{J_c}+3k3^L\) and \(212+(75/11)k3^L\). Below \(N=D_{\rm full}t\) the floor is zero as above. The needed constant comparisons use only the following integer arithmetic:
+~~~python
+d = 43413009752689179515368662
+L = 1 << 61
+k = 7071*d//10000
+print(11*151000 > 11*212 + 25*66179)
+print(4*200 + 317*d < 200*2**86)
+print(6397*L**3*(k-1) > 10**7*(d+2)*(d+k+1)*(d+k+2))
+print(200*(8*k).bit_length() + 317*L < 200*2**62)
+# All four comparisons are True.
+~~~
+
+The stronger tower remains conditional: verify (15.1) uniformly on the stated conductor range at this exact \((d,L,k)\), and check that the good Track-B seed class transports all initialization data, not only its mean. Merged bootstrap/census Fourier bounds may reduce \(d\) further, but require their own rerun of the propagation and terminal gates at the smaller scale. Neither the existing §10 seed headline nor the smaller bootstrap constant alone proves that improvement.
