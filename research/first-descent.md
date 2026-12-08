@@ -989,6 +989,22 @@ python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-de
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 6 --max-odd 14 --dominant
 ~~~
 
+### A smaller odd count can dominate an entire target progression
+
+For the positive shortcut map, a length-$b$ incoming word with odd count $r$ and affine numerator offset $C$ has source $m(x)=(Dx-C)/A$, with $D=2^b$ and $A=3^r$. It is integral on the residue $s=C D^{-1}\pmod A$. Fix any lower target bound $F_0\ge1$, and take $x_0$ to be the least integer at or above $F_0$ in this residue. Suppose a second incoming word has fewer odd departures $r'<r$, denominator factor $B=3^{r'}$, clock factor $E=2^{b'}$, offset $F$, and admits the same residue modulo $B$. If
+$$
+ E/B\le D/A,\qquad 0<(Ex_0-F)/B\le(Dx_0-C)/A,
+$$
+then the second word dominates on **every** $x=x_0+At$ with integer $t\ge0$. Both sources are integral there. The alternative remains positive, and the source difference is affine in $t$ with nonnegative slope $D-EA/B$. For a forward leg with odd count $q\ge r$ and length $a$, the alternate also meets the odd-count requirement and its transport factor $2^{-a}3^q E/B$ is no larger. Consequently whenever the original word gives a transportable smaller visitor, so does the alternate at the same forward time. Keep only words not dominated by an already retained lower-odd word; this ensures every discarded word has a retained replacement.
+
+Fewer odd departures alone do not imply domination. For the positive target 17, the one-odd source is $11$ with slope $2/3$, whereas the two-odd word $11$ has source $7$ and slope $4/9$, on the actual path $7\to11\to17$. The two target gates overlap but the one-odd word is worse in both comparisons.
+
+At target floor 582, the fourteen-odd catalog falls from the 254,646 same-odd representatives to **38,174** by the cross-odd rule. On all 993 depth-50 five-high roots the full rows, including every cutoff and selected witness, are unchanged. This is a catalog reduction, not an elapsed-time or coverage claim. The same calculation is applicable at deeper roots if their targets satisfy the floor and the original catalog's expanding-clock hypotheses.
+
+~~~sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth50.json --first 50 --retained-weight 7 --max-odd 14 --cross-dominant | cmp - <(sed 's/"gates":254646/"gates":38174/' results/weight-twelve-depth50-five-high-cuts.json)
+~~~
+
 ### The 796 five-high classes at depth 46 are excluded
 
 For every positive start $n\ge2^{71}$ of binary weight twelve whose low 46 bits form one of these 796 roots $u$, either its shortcut trajectory strictly descends or it meets an orbit of a strictly smaller positive start. Here $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Thus no such $n$ is a least nonconvergent start. The argument uses the nine-odd root screen, not the slightly stronger fourteen-odd calculation.
@@ -1086,6 +1102,22 @@ The 793 witness has set bits $0,1,3,4,25,26,55,86,144,207,372,553$. Altogether 1
 
 ~~~sh
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 58 59 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock58-59.json
+~~~
+
+### Six-high root clocks 61, 62 and 64 at depth 50
+
+The same finite branching and inner one- through three-odd merger rules exclude all 37 six-high roots at literal clocks 61, 62 or 64. The two widths agree byte for byte. Every maximizing literal witness was also checked by direct shortcut steps.
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Internal merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 61 | 9 | 7,317,798 | 153,700,716 | 166,580 | 2,830,238 | 802 |
+| 62 | 17 | 17,333,895 | 339,576,547 | 359,842 | 6,675,255 | 850 |
+| 64 | 11 | 13,128,286 | 277,805,221 | 218,161 | 5,078,618 | 833 |
+
+The 850 witness has bits $0,1,3,4,37,42,54,108,133,136,236,262$. There are now 196 unresolved classes at depth 50: 164 six-high, 30 seven-high and 2 eight-high. This does not change the earlier 841 population bound on its stated cohort; the wider set includes a literal clock of 850.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 61 62 64 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock61-64.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor

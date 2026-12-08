@@ -31,6 +31,29 @@ def word_gates(max_odd,dominant=False):
     return by_odd,count
 
 
+def cross_dominant(gates,floor):
+    # The smaller-odd source must remain positive and no larger at every lift.
+    accepted=[None]
+    for r,(A,buckets) in enumerate(gates[1:],1):
+        kept={}
+        for residue,vs in buckets.items():
+            _,D,C=vs[0]
+            x=floor+(residue-floor)%A
+            rhs=D*x-C
+            for B,shorter in accepted[1:]:
+                alternate=shorter.get(residue%B)
+                if alternate is None:
+                    continue
+                _,E,F=alternate[0]
+                lhs=E*x-F
+                if E*A<=D*B and lhs>0 and lhs*A<=rhs*B:
+                    break
+            else:
+                kept[residue]=vs
+        accepted.append((A,kept))
+    return accepted
+
+
 def cut(u,first,cap,gates,max_odd):
     x,q=u,0
     firsts={}
@@ -69,7 +92,10 @@ def main():
     p.add_argument("--max-odd",type=int,default=6)
     p.add_argument("--cap",type=int,default=2000)
     p.add_argument("--dominant",action="store_true")
+    p.add_argument("--cross-dominant",action="store_true")
     args=p.parse_args()
+    if args.cross_dominant:
+        args.dominant=True
     roots=sorted(u for row in json.loads(Path(args.input).read_text()).values()
                  for u in row["none"] if u.bit_count()==args.retained_weight)
     floor=max(clock_row(r,0)["trimmed_floor"] for r in range(1,args.max_odd+1))
@@ -80,6 +106,8 @@ def main():
             not (floor<=u<1<<args.first and u&1) for u in roots):
         raise RuntimeError("input below the proved incoming slope floor")
     gates,count=word_gates(args.max_odd,args.dominant)
+    if args.cross_dominant:
+        gates=cross_dominant(gates,floor)
     if args.dominant:
         count=sum(len(d) for A,d in gates[1:])
     rows=[cut(u,args.first,args.cap,gates,args.max_odd) for u in roots]
