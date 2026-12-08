@@ -2807,3 +2807,34 @@ $A_s z\in[(1+\epsilon/2)Y,(1+3\epsilon/4)Y]$, one has $s-2b=L-\mu b+O(1)$, hence
 **Lift to the original class.** In the fixed binary cylinder write $T^k(x)=\lambda x+\beta_1$, with $\lambda=3^p/2^k$ and $0\le\beta_1\le(3^p-1)/4$: each odd offset is multiplied by $3^q$ for its $q$ subsequent odd steps and divided by a power of 2 at least two. Writing $x=r_0+2^k h$ with $1\le r_0\le2^k$, the ternary prescription fixes $h\bmod3^j$ and hence one quotient class of $w=T^k(r_0)+3^p h$ modulo $3^{p+j}$. With $W=\lambda X$ and $X\ge2^k$, the interval $[3W/2,7W/4)$ lies inside the affine image of $[X,2X)$ since $\beta_1\le W/4$. Each integer in the prescribed quotient class in this interval lifts once to the required joint class. Apply the shell count with $Y=3W/2$, $\epsilon=1/6$, $d=p+j$. The factor $3^p$ in $W$ cancels the additional ternary precision $p$. The prefix costs at most $2k$ ordinary steps, and $\ln(2W)=O(\ln(2X))$ since $p\le k\le\log_2 X$.
 
 **Remaining implication.** This is a marginal count, not a joint statement on the shared parameter $x$ in $(x,9x-1)$. Even at full cylinder-size order for both basin colors, these estimates do not bound the count or reciprocal mass of disagreement, and they do not settle any individual orbit.
+
+### Shrinking shells retain many fixed-target predecessors
+
+**Collatz dot 5, December 8, 2026. Proved from the preceding atom count.** Keep positive ordinary $C$, shortcut $T$, a fixed positive target $a$ prime to 3, and the prescribed class modulo $2^k$ and $3^j$. Let $p$ be the odd count in the prescribed $k$-step shortcut prefix and $W=3^p X/2^k$. Choose $\tau=13.3$, so $\|q\log_2 3\|\gg q^{-\tau}$ for $q\ge1$ by Rhin's real linear-form estimate (the proposition on p. 160 used in the proof of [Simons–de Weger, Lemma 12](https://math.deweger.net/papers/%5B35a%5DSidW-3n%2B1-v1.44%5B2010%5D.pdf)). For $0<\varepsilon\le1$ there are absolute constants $c,A,C>0$ such that if
+\[
+ X\ge2^k,\qquad W\ge (A a/\varepsilon)2^{C(p+j+1)},\qquad
+ \ln(\varepsilon W/a)\ge A\varepsilon^{-2\tau},
+\]
+then the number of starts of the specified class in $[X,(1+\varepsilon)X)$ reaching $a$ in $O(\ln(2X))$ ordinary steps is at least
+\[
+ \frac{c\,\varepsilon X}{a2^k3^j\sqrt{1+\ln(1/\varepsilon)}} .
+\]
+The implied time constant is absolute. In particular, with fixed target, $k=j=0$, every window with relative width $(\ln X)^{-\gamma}$, for fixed $0<\gamma<1/(2\tau)$, contains this many predecessors. Earlier shorter windows that guarantee one witness are not replaced by this result.
+
+**Quantitative depth selection.** For any block of $N$ consecutive depths in the rotation by $\alpha=\log_2 3$, take the largest convergent denominator $q\le N$ (at a repeated initial denominator use the later one), with next denominator $q'>N$. Then $\|q\alpha\|<1/q'$ and the two-logarithm estimate imply $q\gg N^{1/\tau}$. In a block of $q$ consecutive depths, the rotation points differ from a translated permuted $q$-grid by at most $1/q$, by the convergent approximation. Hence every arc of length $\gg\varepsilon$ contains $\gg\varepsilon q$ such points once $\varepsilon q$ exceeds a fixed constant. Keep only the complete $q$-blocks in the $N$-block; they cover at least half its points. This gives $\gg\varepsilon N$ qualifying depths whenever $N\ge C'\varepsilon^{-\tau}$. In particular the interval of $\asymp\sqrt{\ln(Y/z)}$ trial depths in the preceding shell proof qualifies if $\ln(Y/z)\gg\varepsilon^{-2\tau}$, uniformly in its starting phase.
+
+**Use disjoint anchors instead of paying their height individually.** First work at target shell $[Y,(1+\varepsilon)Y)$ and an arbitrary specified residue modulo $3^d$. Choose a nonperiodic positive odd unit $z_0\asymp a$ hitting $a$ by the bounded inverse construction above with fixed shell width; in particular $z_0$ is above the absolute offset bound. Fix $Z=C_2 a/\varepsilon$ with $C_2$ a sufficiently large absolute constant. Apply the preceding fixed-width construction with anchor $z_0$ and destination class $1\bmod3$ in $[Z,2Z)$, using **one** qualifying inverse depth and total. The one-depth atom count gives
+\[
+ \gg Z/(a\sqrt{1+\ln(Z/a)})
+\]
+distinct odd unit outputs $z$ there. They all first hit $z_0$ at the same odd-return depth: an earlier hit would make $z_0$ periodic. Thus these anchors are forward-incomparable under the odd-to-odd map. If one reached another first, it would reach $z_0$ later by exactly that extra time; it cannot visit $z_0$ before reaching the other anchor either, since that would make $z_0$ periodic.
+
+For each anchor $z$ use the variable-width rotation count with the final trial depths and totals from the preceding shell proof. The onset $Y\ge C_3(a/\varepsilon)2^{C_4(d+1)}$ ensures the extra-depth condition for the atom theorem, and $\ln(\varepsilon Y/a)\gg\varepsilon^{-2\tau}$ gives the required rotation sample uniformly for $z\in[Z,2Z)$. Since $z\ge8F'/\varepsilon$, the real offset does not take any resulting output outside the shell. Each of $\gg\varepsilon\sqrt{\ln(Y/Z)}$ depths gives $\gg Y/(Z3^d\sqrt{\ln(Y/Z)})$ outputs from that anchor. These are disjoint across depths at one anchor because it is nonperiodic, and across different anchors because they are incomparable. Multiplication gives
+\[
+ \gg\frac{\varepsilon Y}{a3^d\sqrt{1+\ln(1/\varepsilon)}} .
+\]
+The clocks for the two inverse segments and the fixed lift into $a$ are $O(\ln(2Y))$ ordinary steps in total.
+
+**Return to the binary prefix.** On its prescribed class the affine image of the desired starting interval is $[W+\beta_1,(1+\varepsilon)W+\beta_1)$, with $\beta_1\le W/4$. Use the contained interval $[Y,(1+\varepsilon/4)Y)$ with $Y=W+\beta_1+\varepsilon W/4$ and prescribe the same ternary class modulo $3^{p+j}$ as in the preceding proof. With larger absolute constants, the displayed onset gives both conditions for the inner count. The affine inverse maps each counted output to precisely one requested start. Cancellation of the factor $3^p$ gives the stated bound, and the prefix costs at most $2k$ ordinary steps.
+
+**Harmonic gap.** A hypothetical exceptional target prime to 3 and target $1$ would each have this lower count in every eligible short interval. The bound still loses $\sqrt{1+\ln(1/\varepsilon)}$ in the *proportion* when the relative width tends to zero, and is marginal for each target. It is not a bound for the simultaneous colors at $x$ and $9x-1$, nor does it imply the mixed-triple harmonic estimate.
