@@ -14,6 +14,8 @@ A switch-dependent potential retains the four-class cover through $1.085Q$ while
 
 The same spacing and band survive a region of moving four-run switches. If the first two switches are delayed together, the three-run range extends to $0.3115Q$ in that restricted comparison. [Coordinated switches](../research/descent-or-merger.md#the-four-run-switches-can-move-together)
 
+Even with exact quarter-grade profiles included, the first three-run cutoff can move to $0.3116Q$ without shrinking the $1.085Q$ band. At $0.3115Q$, saturation would require nearly alternating profiles and near-maximal terminal grades. [Quarter-grade edge](../research/descent-or-merger.md#the-quarter-grade-edge-and-a-necessary-alternating-pattern)
+
 A late first mark yields mixed three-run/four-run spacing. One cover now handles near-equal four-run paths, three-run switches in $[0.33Q,0.345Q]$ and $[0.655Q,0.665Q]$, short-bridge two-run paths, and movable $0.77Q$ runs through terminal grade $1.085Q$. [Joint three/four-run cover](../research/descent-or-merger.md#a-joint-cover-with-three-and-four-substantial-runs)
 
 Whole-even-run peeling charges one logarithmic factor per nonempty even run, not per intervening odd step. For fixed run count $k$, the effective premium is of order $h/(\ln h)^k$ when the stripped core has $q=o(h/(\ln h)^k)$ odd inverses. [Whole-run peeling](../research/descent-or-merger.md#peeling-whole-even-runs-in-a-renewal-bridge)
