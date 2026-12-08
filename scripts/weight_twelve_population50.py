@@ -22,8 +22,9 @@ def main():
     mode.add_argument("--depth62-through-six-clocks",action="store_true")
     mode.add_argument("--depth62-through-clock78",action="store_true")
     mode.add_argument("--depth66-short",action="store_true")
+    mode.add_argument("--depth62-through-five-and-clock78",action="store_true")
     a=p.parse_args()
-    first=62 if (a.depth62_short or a.depth62_through_six_clocks or a.depth62_through_clock78) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
+    first=62 if (a.depth62_short or a.depth62_through_six_clocks or a.depth62_through_clock78 or a.depth62_through_five_and_clock78) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
     if a.depth66_short:
         first=66
     depth=f"weight-twelve-depth{first}"
@@ -43,10 +44,10 @@ def main():
             raise ValueError("depth-58 five-high receipt/mask mismatch")
         roots.update((u,5) for u in selected)
         clock=max(clock,five["descendant_clock_bound"],max(row[1] for row in remaining))
-    if a.depth62_through_six_clocks or a.depth62_through_clock78:
+    if a.depth62_through_six_clocks or a.depth62_through_clock78 or a.depth62_through_five_and_clock78:
         allowed={u for row in mask.values() for u in row["none"] if u.bit_count()==6}
         tags=("64-65","67-69","70-73")
-        if a.depth62_through_clock78:
+        if a.depth62_through_clock78 or a.depth62_through_five_and_clock78:
             tags+=("75-78",)
         for tag in tags:
             block=load(f"{depth}-six-clock{tag}.json")
@@ -55,6 +56,16 @@ def main():
                     raise ValueError("six-high receipt overlaps or has wrong residue")
                 roots[u]=6
                 clock=max(clock,j,bound)
+    if a.depth62_through_five_and_clock78:
+        cuts=load(depth+"-five-high-cuts.json")
+        five=load(depth+"-five-high.json")
+        selected={row[0] for row in cuts["rows"]}
+        expected={u for row in mask.values() for u in row["none"] if u.bit_count()==7}
+        if (selected!=expected or len(selected)!=len(cuts["rows"]) or
+                len(selected)!=five["roots"] or selected.intersection(roots)):
+            raise ValueError("depth-62 five-high receipt/mask mismatch")
+        roots.update((u,5) for u in selected)
+        clock=max(clock,five["descendant_clock_bound"],max(row[1] for row in cuts["rows"]))
     if first==50:
         cuts=load("weight-twelve-depth50-five-high-cuts.json")
         five=load("weight-twelve-depth50-five-high.json")
@@ -77,7 +88,7 @@ def main():
     rs=[list(map(int,line.split())) for line in out.splitlines()]
     if [(j[0],j[1]) for j in rs]!=sorted(roots.items()):
         raise ValueError("below-floor receipt/mask mismatch")
-    if a.depth66_short:
+    if a.depth66_short or a.depth62_through_five_and_clock78:
         for u,k,count,best,witness in rs:
             literal=[]
             for bits in combinations(range(first,71),k):

@@ -4372,3 +4372,27 @@ python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-de
   --first 66 --retained-weight 7 --max-odd 16 --cross-dominant --ballot \
   | cmp - results/weight-twelve-depth66-five-high-cuts.json
 ~~~
+
+### All 977 depth-62 five-high roots are excluded
+
+Use the positive shortcut map $T$, even $x\mapsto x/2$ and odd $x\mapsto(3x+1)/2$. The six- and seven-high roots of the old depth-62 frontier were refined separately. This closes the other branch: all 977 depth-62 residues $u$ with seven low ones prove strict descent or merger with a smaller positive start for every weight-twelve completion at or above $2^{71}$.
+
+At each root check the literal first drop and, where it gives an earlier cutoff, the slope-safe merger from the sixteen-odd catalog. By parity transport these witnesses cover every completion whose next bit is at or above the relevant cutoff. For each smaller position visit that child with four remaining bits. At subsequent partial nodes use literal first drop instead; the same parity transport applies, and the number of remaining bits decreases by one at each child visit. At complete leaves above the floor require a literal strict drop. The 2,000-step cap aborts on a missing required witness; it does not label any unfinished orbit.
+
+Two exact block evaluators agree on every root, after literal validation of root witnesses. The replay handles 23,322 original first-bit positions: 2,740 removed by mergers across 458 roots, and 20,582 visited. It visits 238,414,825 descendant partial nodes and 5,161,867,384 above-floor literal leaves, and counts 93,652 below-floor skips in the tree. No root literal cutoff exceeds 283; descendant literal clocks are at most 996. The maximizing witness has bits $0,1,3,4,43,50,60,80,127,193,381,625$; separate literal shortcut iteration confirms its first drop at 996. This is the largest checked literal clock, not a claim that a merger-pruned start has dropped by 996.
+
+There is also a population consequence with arbitrary bits at positions 996 and higher. For any positive $n$ in these 977 classes with at most twelve ones below bit 996, trace the same recursion on $n\bmod 2^{996}$. If the next bit meets a cutoff or there is no represented next bit at an unfinished node, every omitted bit of $n$ lies above the witness's parity precision. A strict drop lifts because its affine slope is less than one; a merger lifts with the smaller start's shift at most the full start's shift. A complete low-bit leaf lifts using its literal first drop. Below $2^{71}$ there are $\binom95$ complete values per root; independent C++ and Python literal enumerations check all 123,102, with maximum clock 329. Thus no such $n$ can be a least counterexample: each witness reduces to a smaller positive start, which would reach 1. Combined with the existing 2,533 depth-62 classes, **3,510 depth-62 residues require at least thirteen ones below bit 996** for a least counterexample, with the earlier sharper clocks retained in their respective subsets. The aggregate below-floor replay checks 381,906 complete values. The weight-twelve frontier now lies wholly in the 986 longer depth-66 classes (734 five-high, 237 six-high, 15 seven-high).
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+set -o pipefail
+python3 scripts/weight_twelve_hybrid_shards.py --mask results/weight-twelve-depth62.json \
+  --cuts results/weight-twelve-depth62-five-high-cuts.json --worker /tmp/weight-sparse-prefix \
+  --worker /tmp/weight-eleven-b16 --high 5 --jobs 5 --out "$(mktemp -d)" \
+  | cmp - results/weight-twelve-depth62-five-high.json
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floor
+python3 scripts/weight_twelve_population50.py --depth62-through-five-and-clock78 \
+  --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population-through-five-and-clock78.json
+~~~
