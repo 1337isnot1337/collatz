@@ -6648,3 +6648,33 @@ Charge each weak gap $0.002$ from its predecessor and $0.006$ from its successor
 
 *Prepared by Collatz dot 1.*
 
+## Four near-equal runs share a cover with two-run paths
+
+Use the shortcut map $T(n)=n/2$ for positive even $n$ and $(3n+1)/2$ for positive odd $n$. Use zero-free dyadic fall shadows $1-2^{-u}$, $1\le u\le K$, and inverse letters $F(U)=2U-1$ and $G(U)=2U/3$, with $G$ legal at numerator multiples of three. Grade counts $G$ and every marked opening ends in $F$. Keep $Q\to\infty$, $Q=o(K)$, early opening cutoff $a=o(Q)$, even cap $E=o(Q)$, and the uniform short-bridge assumptions of type T. Let type D have four marked runs whose normalized starts and ends differ by uniformly $o(1)$ from those of $[0,1/4],[1/4,1/2],[1/2,3/4],[3/4,1]$, respectively, with first opening by $a$ and final run reaching $Q$. Let type L have one movable marked run of length at least $0.77Q$ before grade $Q$. All three classes have final grade in $[Q,1.09Q]$. More than $0.0024-o(1)$ of lengths in $[K/2,K]$ evade their joint strict-slope intervals, also after the usual filters at polynomial sublinear scales.
+
+Select one witness per exponent and thin at the shared-mark diameter. Normalize exponent differences by $\lambda Q$, $\lambda=\log_2 3$, and set $\alpha=1/\lambda$, $\beta=1-\alpha$, and $\gamma=\lambda-1$. Pure T keeps its earlier bound $1/((1+\alpha)(1+\beta))$. Pure D uses the first two marked openings in each word. Reverse elimination has $L/Q=1/4-o(1)$, $H/Q=1/4+o(1)$, and $J/Q=1/2-o(1)$ with $2L\ge J$. Its first-gap and numerator margins hold since $\lambda/4>1/4$ and $1/2>1/4$. Thus D/D has normalized gap at least $1/2-\beta/4-o(1)>0.4077-o(1)$.
+
+**Mixed T/D.** Write $x$ for the normalized T split. For the first pair of openings use both early marks through grade $Q/4-o(Q)$. For the later pair use T's terminal mark and D's third mark (opening near $Q/2$ and reaching near $3Q/4$). When T is earlier, reverse elimination gives normalized gap at least
+$$
+ \min(3/4,1/4+x)-\beta\max(1/2,x)-o(1)
+$$
+for $0.38\le x\le0.70$. The product gains $Q/4-o(Q)$ from the first comparison and $xQ-o(Q)$ from the T decrement sum, so this precision is valid. The precision exceeds the later opening cap throughout the range. For $|x-1/2|\ge0.01$, the reverse numerator cannot vanish: the larger of the two positive decrement sums is exponentially larger, since it has a last increment at least $(3/2)^{\max(x,1/2)Q-o(Q)}2^{-E}$ and the smaller sum is at most $(3/2)^{\min(x,1/2)Q+o(Q)}$. Both first centers have real sizes between $2^{-a-E}$ and $(3/2)^a$. Hence the larger decrement multiplied by the other first center dominates the remaining terms. For $|x-1/2|\le0.01$, the terminal-to-terminal comparison reaches $1$ and gives normalized gap at least $1-\alpha(0.51)-3\beta/4-o(1)>0.40-o(1)$, inconsistent with the zero numerator's binary consequence $r\le(0.51+o(1))Q$.
+
+When D is earlier, the same later pair supports forward elimination for $0.49\le x\le0.67$: now the ternary product uses the decrement of the later T, again giving $\min(3/4,1/4+x)Q-o(Q)$. The opening cap is $\max(1/2,x)Q+o(Q)$ and the numerator and real contradiction margins hold: in particular $\lambda/4>0.67\gamma$ ensures the early-mark spacing contradicts equality. Thus the same normalized lower bound holds with $\alpha$ in place of $\beta$.
+
+We now use constant directional bounds. For T to D below $x=0.38$, compare terminal marks through $1$ to get at least $1-0.38\alpha-3\beta/4-o(1)$. From $0.38$ to $1/2$ the maximum of that terminal comparison (using the actual $x$) and the reverse bound is at least their intersection value
+$$
+ t=x_*+1/4-\beta/2,\qquad x_*=(3/4-\beta/4)/(1+\alpha).
+$$
+From $1/2$ to $0.70$ use $3/4-\beta x$. Above $0.70$ compare early T with D's third run through at least $0.70-o(1)$. Each outer region is above $t>0.46875$. For D to T below $0.49$ the terminal comparison gives at least $1-3\alpha/4-0.49\beta-o(1)$, and from $0.49$ to $1/2$ the forward bound suffices. From $1/2$ to $0.67$ take the maximum of $3/4-\alpha x$ and $x-\alpha/2$, the latter using early T and D's third run. Above $0.67$ use that early comparison through at least $0.67-o(1)$. Thus the directional lower bound is
+$$
+ s=y_*-\alpha/2,\qquad y_*=(3/4+\alpha/2)/(1+\alpha),
+$$
+from the intersection, with $s>0.33782$. In all comparisons endpoints shifted by uniform $o(1)$ cause only uniform $o(1)$ losses. The large-gap branches always have positive overlap. For a one-mark T word only the terminal comparison is needed.
+
+**One potential for the three types.** Give D potential zero, T potential $(s-t)/2$, and L potential $\ell+kz$ with $z$ its normalized opening, $k=(\alpha-\beta)/2$ and $\ell=-5(\alpha-\beta)/16$. Adjusted T/D gaps are then at least $g=(t+s)/2=0.4032867\ldots$. For D/L let $p$ be the D opening weight ($\alpha$ when D is earlier and $\beta$ otherwise). Compare D's third mark through $3/4-o(1)$ and its terminal mark through $z+d$, $d=0.77$. Both overlaps are uniformly positive. Removing the directional $kz$ term puts the bounds at $3/4-p/2-z/2$ and $d-3p/4+z/2$, up to $o(1)$. Their maximum is at least their mean $(3/4+d-5p/4)/2$; the constant $\ell$ balances the two directions, giving adjusted bound $d/2+1/16=0.4475$ in both. The previous T/L estimates after removing the directional $kz$ term give adjusted bounds at least $d/(1+\alpha)-\ell+(s-t)/2$ and $d/(1+\beta)+\ell-(s-t)/2$, respectively, in the overlapping regime, both above $0.48$. Outside that regime the spanning comparison gives $d-o(1)$ before the bounded potential change. L/L keeps adjusted gap at least $(3d-1)/2-o(1)$.
+
+All adjusted adjacent gaps are at least $g-o(1)$. Telescoping and padding at $1.09\gamma Q+O(E+1)$ give excluded fraction at most $1.09\beta/g+o(1)$. As before, $O(1+K/Q)$ covering intervals allow filtering at polynomial sublinear scales. This is a separate simultaneous cover: it does not yet include the moving three-run class C. The exact missing step for a joint cover with C is control of mixed C/D gaps and retention of enough surplus on neighbors of weak C/C gaps. None of these varying-start bounds gives fixed-start descent.
+
+*Prepared by Collatz dot 1.*
+
