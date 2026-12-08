@@ -484,6 +484,28 @@ python3 scripts/weight_eleven_refinement.py --weight11-seven-depth26 | cmp - res
 python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-seven-high-depth26.json --first-high 26 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth26-up-to-five-high.json
 ```
 
+
+**Closing the six-high-one depth-26 layer.** All seven classes in this layer strictly descend. The $27$ parent contributes 3,528,101 partial nodes, 64,802,750 literal above-floor completions and 3,001,136 skipped below-floor completions, with sharp clock 726. The $71$ parent contributes 3,655,819 partial nodes, 71,136,512 literal above-floor completions and 1,117,510 skipped below-floor completions, with sharp clock 733. The maximizing starts with smallest value in their rows have set bits $0,1,3,4,24,26,39,60,168,194,210$ and $0,1,2,6,24,50,89,133,185,196,424$, respectively. Literal iteration independently checked both. The two remaining classes are $27$ and $71$ modulo $2^{26}$, now with seven further ones at or above position 26.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-seven-high-depth26.json --first-high 26 --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth26-six-high.json
+```
+
+**Refinement to depth 30.** The two remaining classes each have 16 lifts modulo $2^{30}$. Applying the same slope-safe screen with clock 30 excludes five by merger in each parent and no additional lifts by direct descent. Of its 22 survivors, short sparse tails close 13. The floor and cap are unchanged.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | 207 | 852 | 1,611 | 260 |
+| 4 | 4 | 21,057 | 331,854 | 65,050 | 517 |
+| 5 | 8 | 97,667 | 1,352,776 | 285,751 | 538 |
+
+The 538-step bound is attained by the start with bits $0,1,2,6,27,28,35,55,89,136,310$ set; literal iteration confirms its clock. Nine classes remain at depth 30, seven with six further ones and two with seven. The screens exclude a least nonconvergent start; routes removed by merger need not have the stated strict descent clocks.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight11-two-depth30 | cmp - results/weight-eleven-two-depth30.json
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth30.json --first-high 30 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth30-up-to-five-high.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
