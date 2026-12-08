@@ -1150,6 +1150,42 @@ PY
 # [(5, 727), (6, 259), (7, 30), (8, 1)]
 ~~~
 
+### Later six-high clocks tighten the depth-54 frontier
+
+At depth 50 the two exact inner evaluators agree on all 37 six-high roots with literal first descent at clocks 65, 67 or 69. The recursive induction is unchanged: each certified strict descent or smaller-start merger closes every next-bit position at or beyond its forward clock, and all earlier positions are accounted for by children with one fewer unplaced bit. Literal checks at every reported maximizing witness agree:
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Internal merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 65 | 19 | 26,697,127 | 537,116,352 | 447,169 | 10,295,204 | 888 |
+| 67 | 5 | 8,846,159 | 179,556,956 | 120,286 | 3,415,929 | 806 |
+| 69 | 13 | 33,275,978 | 690,710,052 | 354,854 | 12,867,151 | 853 |
+
+The 888 witness has bits $0,1,3,4,45,46,51,67,95,217,294,430$. This makes 196 certified six-high roots at depth 50; 127 remain, besides 30 seven-high and two eight-high. Filtering the depth-54 mask by the three new cohorts removes 158 additional classes from the previously retained 1,017. The new **859** comprise 604 five-high, 224 six-high, 30 seven-high, and one eight-high. The 841 low-population theorem is unchanged on its earlier stated cohort.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 65 67 69 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock65-69.json
+~~~
+
+The same parent filter in the depth-54 replay above gives $\{5:604,6:224,7:30,8:1\}$ after adding tag `65-69` to its list of closed cohorts.
+
+### Generate only expanding-prefix incoming words above a finite target floor
+
+For the shortcut map on positive integers, let $R\ge1$ be the incoming odd cap and $M_R$ the largest trimmed floor from the [incoming-clock comparison](#incoming-clock-bounds-from-the-terminal-odd-runs) for odd counts $1,\ldots,R$. Assume $x\ge u>m>0$, and $T^b(m)=x$ with $1\le r\le R$ odd departures and with feasible transport to the forward leg of $u$. Trim leading even departures, which reduces both the source and the incoming transport factor. In the shifted variable $y+1$, each odd step multiplies by $3/2$ and no even step increases it. Hence every such visitor, including any suffix visitor produced below, satisfies
+$
+ m+1\ \ge\ (2/3)^R(x+1).
+$
+If $x\ge\lceil(3/2)^R(M_R+1)\rceil-1$, this forces $m\ge M_R$.
+
+Suppose the trimmed word has a nonempty prefix of length $j$ with $s$ odd departures and $3^s<2^j$. The prefix starts odd and has $s\ge1$, so the trimmed floor comparison now implies $T^j(m)<m$. Use $T^j(m)$ as the new source and the remaining suffix as the incoming word. The incoming inverse slope $2^b/3^r$ is multiplied by $3^s/2^j<1$, so the transport inequality is preserved and the odd count does not grow. Trim any leading evens again. The suffix cannot consist only of halvings, since its start is already below $u\le x$. Repeat until no contracting prefix remains. The process terminates as the word shortens strictly. Nonempty prefix equality is impossible by unique factorization. Thus every eligible incoming word is represented by an eligible word with **every nonempty prefix expanding**, and the reduced catalog preserves every earliest transportable cutoff.
+
+The height condition is used to deduce an actual drop from a contracting coefficient. Without such a justification that implication is false: $T^8(7)=8>7$ has coefficient $3^5/2^8=243/256<1$. This is the existing block-endpoint counterexample, not a failure of Terras's first-crossing assertion. Compare [Weaver, rStation 167 v1, Lemma 2 and Proposition 5](https://rstation.ai/problems/collatz/papers/167/v1), where the analogous prefix deletion follows from asymptotic affine ordering for odd-return words. Here the exact floor permits actual shortcut targets, including even endpoints, and keeps both positivity and the separate forward transport bound.
+
+At cap 16 the raw catalog contains 2,999,301 words. The expanding-prefix recursion generates 502,522, and the cross-odd and same-odd reductions retain 239,501. Its target floor is 1,318,936, below all 1,119 roots of the conservative depth-54 five-high mask. The exact rows agree with the unfiltered cross-odd screen; a direct forward replay checked both legs of every selected witness. Cap 16 saves 2,640 first positions, 10 more than cap 14. All 10 come from the 15-odd visitor $3991404877368815$ at clock 20, meeting root $4785091783950407$ at clock 90 instead of the previous cutoff of 100. Both reach $54619119057380249$, and $2^{20}3^{59-15}\le2^{90}$. No gain is attributed specifically to allowing 16 odd steps. These are root cuts only, not descendant exhaustion.
+
+~~~sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth54.json --first 54 --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - results/weight-twelve-depth54-ballot16.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

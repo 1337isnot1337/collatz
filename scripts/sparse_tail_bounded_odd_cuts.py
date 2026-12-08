@@ -31,6 +31,29 @@ def word_gates(max_odd,dominant=False):
     return by_odd,count
 
 
+def ballot_gates(max_odd):
+    p3=[3**r for r in range(max_odd+1)]
+    buckets=[{} for _ in p3]
+    inverses={(r,b):pow(1<<b,-1,p3[r]) for r in range(1,max_odd+1)
+              for b in range(r,p3[r].bit_length())}
+    todo=[(1,1,1)]  # odd count, shortcut length, affine numerator offset
+    count=0
+    while todo:
+        r,b,C=todo.pop()
+        D=1<<b
+        A=p3[r]
+        residue=C*inverses[r,b]%A
+        existing=buckets[r].get(residue)
+        if existing is None or (b,-C)<(existing[0][0],-existing[0][2]):
+            buckets[r][residue]=[(b,D,C)]
+        count+=1
+        if 2*D<A:
+            todo.append((r,b+1,C))
+        if r<max_odd:
+            todo.append((r+1,b+1,3*C+D))
+    return list(zip(p3,buckets)),count
+
+
 def cross_dominant(gates,floor):
     # The smaller-odd source must remain positive and no larger at every lift.
     accepted=[None]
@@ -93,19 +116,23 @@ def main():
     p.add_argument("--cap",type=int,default=2000)
     p.add_argument("--dominant",action="store_true")
     p.add_argument("--cross-dominant",action="store_true")
+    p.add_argument("--ballot",action="store_true")
     args=p.parse_args()
-    if args.cross_dominant:
+    if args.cross_dominant or args.ballot:
         args.dominant=True
     roots=sorted(u for row in json.loads(Path(args.input).read_text()).values()
                  for u in row["none"] if u.bit_count()==args.retained_weight)
     floor=max(clock_row(r,0)["trimmed_floor"] for r in range(1,args.max_odd+1))
+    r=args.max_odd
+    if args.ballot:
+        floor=max(floor,((floor+1)*3**r-1)//2**r)
     if args.dominant:
-        r=args.max_odd
         floor=max(floor,2*(3**r-2**r)//2**r+1)
     if not roots or len(set(roots))!=len(roots) or any(
             not (floor<=u<1<<args.first and u&1) for u in roots):
         raise RuntimeError("input below the proved incoming slope floor")
-    gates,count=word_gates(args.max_odd,args.dominant)
+    gates,count=(ballot_gates(r) if args.ballot else word_gates(r,args.dominant))
+    enumerated=count
     if args.cross_dominant:
         gates=cross_dominant(gates,floor)
     if args.dominant:
@@ -115,9 +142,12 @@ def main():
              for r in range(1,args.max_odd+1)]
     gains=[sum(row[2][r-1]>row[2][r] for row in rows)
            for r in range(1,args.max_odd+1)]
-    print(json.dumps(dict(cap=args.cap,first=args.first,roots=len(roots),
+    result=dict(cap=args.cap,first=args.first,roots=len(roots),
           min_root=min(roots),floor=floor,gates=count,max_odd=args.max_odd,
-          extra_slots=savings,improved=gains,rows=rows),separators=(",",":")))
+          extra_slots=savings,improved=gains,rows=rows)
+    if args.ballot:
+        result["enumerated"]=enumerated
+    print(json.dumps(result,separators=(",",":")))
 
 
 if __name__=="__main__":
