@@ -19,6 +19,7 @@ def main():
     p.add_argument("--jobs",type=int,default=1)
     p.add_argument("--parent-depth",type=int,required=True)
     p.add_argument("--exclude-parent",action="append",required=True)
+    p.add_argument("--omit-root",action="append",type=int,default=[])
     a=p.parse_args()
     if len(a.worker)!=2:
         raise ValueError("provide two evaluators")
@@ -32,6 +33,10 @@ def main():
         raise ValueError("invalid parent depth")
     closed={row[0] for p in a.exclude_parent for row in json.loads(Path(p).read_text())["roots"]}
     rows=[row for row in rows if row[0]%(1<<a.parent_depth) not in closed]
+    omitted=set(a.omit_root)
+    if not omitted.issubset({row[0] for row in rows}):
+        raise ValueError("omitted root is not in the selected frontier")
+    rows=[row for row in rows if row[0] not in omitted]
     if not rows:
         raise ValueError("empty retained set")
     out=Path(a.out)

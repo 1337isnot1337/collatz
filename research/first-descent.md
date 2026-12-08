@@ -1355,6 +1355,24 @@ python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
 python3 scripts/incoming_prefix_gate_probe.py --input /tmp/depth58-frontier.json --first 58 --max-odd 18 --reference results/weight-twelve-depth58-five-high-cuts.json --exclude-parent results/weight-twelve-depth54-six-clock61-65.json | cmp - results/weight-twelve-depth58-prefix18-summary.json
 ~~~
 
+### Five depth-58 five-high roots remain
+
+Take $T(x)=x/2$ for positive even $x$ and $(3x+1)/2$ for positive odd $x$. Of the 688 five-high roots remaining after the parent exclusions, the two exact block evaluators agree at 683 using the original sixteen-odd root cutoffs. Omit exactly the five roots
+$
+72127979961974855,\quad145241637738512411,\quad
+162164770957426715,\quad216173881625411611,\quad216190374299828295.
+$
+Their current first-bit cutoffs are respectively 153, 139, 145, 135, 130. Those five are not covered by this receipt.
+
+For every selected residue $u$ and each positive weight-twelve completion $n$, let $p\ge58$ be its first new bit. A verified root cutoff either transports a strict drop or, by the two-leg affine calculation above, transports a merger with some $0<m<n$ whenever $p$ is at or above that cutoff. If $p$ is smaller, visit the checked child $u+2^p$ and recurse with one fewer bit. After the first bit, only literal descent cutoffs are used. At a complete value the replay requires a literal strict drop, or uses the separate verified convergence floor below $2^{71}$. The replay aborts if any required drop is missing at clock 2,000. The induction covers unbounded bit positions; a merger excludes the *least* nonconvergent start because its smaller visitor must reach 1.
+
+Of 15,861 first-bit positions below the root descent clocks, 1,879 are removed by verified root mergers at 308 roots. The remaining 13,982 give 151,185,005 descendant prefix visits, 3,285,868,596 above-floor literal completions and 586,188 below-floor skips. The largest literal clock is 855, verified separately by direct iteration at bits $0,1,3,4,39,43,54,94,141,361,456,580$. It is not a strict-descent bound on merger-pruned alternatives. The receipt leaves 285 classes in total at this modulus (5, 251, 28 and 1 with five, six, seven and eight unplaced bits).
+
+~~~sh
+python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
+python3 scripts/weight_twelve_hybrid_subset.py --mask /tmp/depth58-frontier.json --cuts results/weight-twelve-depth58-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --jobs 8 --high 5 --out "$(mktemp -d)" --parent-depth 54 --exclude-parent results/weight-twelve-depth54-six-clock61-65.json --omit-root 72127979961974855 --omit-root 145241637738512411 --omit-root 162164770957426715 --omit-root 216173881625411611 --omit-root 216190374299828295 | cmp - results/weight-twelve-depth58-five-high-683.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
