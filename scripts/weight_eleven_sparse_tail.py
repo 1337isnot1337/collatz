@@ -21,14 +21,23 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", default="results/weight-eleven-depth22.json")
     p.add_argument("--cap", type=int, default=2000)
-    p.add_argument("--only-high", type=int, choices=range(1, 8))
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument("--only-high", type=int, choices=range(1, 9))
+    selection.add_argument("--max-high", type=int, choices=range(1, 9))
     p.add_argument("--gmp", help="path to compiled weight_eleven_sparse_tail_gmp")
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--all-low12", action="store_true",
                    help="instead cover all low-12 odd residues at weight twelve")
+    p.add_argument("--low12-mask", help="use a residue receipt instead of all odd low-12 residues")
+    p.add_argument("--first-high", type=int, choices=(12,18,22))
     args = p.parse_args()
+    if args.low12_mask and not args.all_low12:
+        p.error("--low12-mask requires --all-low12")
     first, weight = (12, 12) if args.all_low12 else (22, 11)
-    if args.all_low12:
+    first = args.first_high or first
+    if args.low12_mask:
+        inp = Path(args.low12_mask).read_bytes()
+    elif args.all_low12:
         inp = json.dumps({"all": {"none": list(range(1, 4096, 2))}},
                          separators=(",", ":")).encode()
     else:
@@ -38,7 +47,9 @@ def main():
     out = {}
     for parent, row in sorted(parents.items()):
         out[parent] = {}
-        for missing in ((args.only_high,) if args.only_high else (range(1, 6) if args.all_low12 else (1, 2, 3))):
+        high_counts = ((args.only_high,) if args.only_high else
+                       range(1, (args.max_high or (5 if args.all_low12 else 3)) + 1))
+        for missing in high_counts:
             stat = dict(prefixes=0, completed=0, below_floor=0, seeds=0,
                         bound=0, literal_max=0, literal_witness=None)
             out[parent][missing] = stat

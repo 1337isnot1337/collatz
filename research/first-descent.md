@@ -501,6 +501,31 @@ python3 scripts/weight_eleven_refinement.py --weight12-low | cmp - results/weigh
 ```
 The 21 low-weight-six residues are the next sparse-tail layer, requiring six further ones. The two lightest surviving parents are 27 and 71, each requiring eight further ones at weight twelve.
 
+
+**The six-low-one layer after the depth-12 screen.** The same sparse-tail induction with first allowed position 12 covers the 21 surviving low residues of weight six, with exactly six high ones. At the floor $2^{71}$ and abort cap 2,000 the replay evaluates 23,169,117 partial nodes and 414,862,473 literal completions, skipping 33,175,778 below-floor literal completions. Every start in these 21 infinite classes under the weight constraint strictly descends by shortcut time 769. This is sharp, attained by the start with bits $0,1,2,3,4,10,47,95,113,280,357,573$; literal iteration also confirms the clock.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth12-low.json --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-six-low.json
+```
+
+The 12 remaining depth-12 parents for a least nonconvergent start of weight twelve have exactly four or five low ones. These are exactly the original 12 parents in Collatz dot 3's [depth-18 receipt](../results/weight-eleven-depth18.json). Use all 301 entries in its `none` lists. The earlier `weight_exclusions` list applies to weight eleven only, so its single entry must be retained at weight twelve. There are 1, 14, 50 and 92 classes needing one, two, three and four ones above bit 17, respectively. The next step is to close those short sparse tails before expanding the larger subtrees.
+
+
+**Depth-18 short sparse tails.** Reusing the receipt just described excludes the following additional 157 classes at weight twelve and $n\ge2^{71}$, with no bit-length cap. The sparse-tail induction now starts at position 18, and the exact block replay aborts if a required path takes more than 2,000 shortcut steps.
+
+| Further ones | Residues | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 0 | 6 | 24 |
+| 2 | 14 | 183 | 213 | 2,281 | 195 |
+| 3 | 50 | 10,784 | 74,538 | 93,979 | 441 |
+| 4 | 92 | 476,027 | 6,237,345 | 2,477,898 | 577 |
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-eleven-depth18.json --first-high 18 --max-high 4 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth18-up-to-four-high.json
+```
+
+This leaves 144 depth-18 classes, requiring five, six, seven or eight further set bits (81, 47, 14 and 2 classes respectively). These counts are conditional on the least-start screen, not a classification of all weight-twelve integers.
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.
