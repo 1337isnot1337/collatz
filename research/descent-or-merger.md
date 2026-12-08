@@ -8784,3 +8784,43 @@ PY
 ~~~
 
 The counts are \(\texttt{676347 0}\), independently evaluated with exact BigInt. Combined with the large-depth proof this excludes the entire proposed rectangle for every \(D\ge3\). It is a certificate on integer powers only, not on sampled Collatz trajectories. The open pointwise problem is what happens **after** the proved deadline; this arithmetic exclusion alone does not construct a smaller index or an eventual meeting.
+
+
+### A paired halving transports selected adjacent defects to a smaller index
+
+Let \(T\) be the positive shortcut map, halving an even input and sending an odd input \(z\) to \((3z+1)/2\). Write \(x\sim y\) when their orbits meet at any two finite clocks. Let \(F(v)\) denote the assertion \(v\sim9v+2\). For every odd cofactor \(u>0\) and \(D=3m+2\ge5\), put
+\[
+ v=2^D u-1,\quad v'=(v-1)/2,\quad M=3^{2m+3}u.
+\]
+Suppose either \(m-1\) is even and \(M\equiv749\bmod1024\), or \(m-1\) is odd and \(M\equiv31\bmod128\). Then \(F(v)\) is equivalent to \(F(v')\). If also
+\[
+ 2^{D+1}u\equiv21\pmod {81},
+\]
+this transports the actual special adjacent pair at index \(k\) with \(J=2\) to the special adjacent pair at the strictly smaller index \(k'=(k-2)/3\) with \(J'=3\). There are infinitely many admissible \(u\) for every \(D=3m+2\ge5\): the two conditions specify one odd binary class and one class modulo 81. This is a rank-decreasing implication on subprogressions, not a proof that the smaller pair merges.
+
+**Left arm.** After \(D\) odds, \(v\) reaches \(3^D u-1\); after \(D-1\) odds, \(v'\) reaches \(p=3^{D-1}u-1\). The imposed binary residue gives \(3^D u=3^{m-1}M\equiv1\bmod4\), so \(p\equiv2\bmod4\). As in the selected crest identity, \(p\) takes an even and an odd step to \((3p+2)/4\), whereas \(3p+2=3^D u-1\) takes two evens to the same value. This is the shortcut version of the classical selected halving identity.
+
+**Right arm.** The copy of the negative-five cycle has used \(2m+1\) odds by either time \(D-1\) or time \(D\). In particular \(9v+2\) reaches \(M-5\) at \(D\), and \(9v'+2\) reaches \(M-10\) at \(D-1\), since \(v'+1=2^{D-1}u\). The two exact translations have the following witnesses, where E and O denote even and odd input:
+ 
+| Representative \(M\) | Word from \(M-5\) | Word from \(M-10\) | Common value |
+|---|---|---|---:|
+| \(749\bmod1024\) | EEEOEEOOEE | OOEEEEEEEO | 20 at \(M=749\) |
+| \(31\bmod128\) | EOEEOEE | OEEEEEO | 2 at \(M=31\) |
+
+The endpoint arithmetic can be checked by the traces \(744,372,186,93,140,70,35,53,80,40,20\) and \(739,1109,1664,832,416,208,104,52,26,13,20\) for the first row; for the second use \(26,13,20,10,5,8,4,2\) and \(21,32,16,8,4,2,1,2\). Both words in a row have equal length and odd count. Adding a multiple of the listed modulus to \(M\) preserves both parity words and adds the same affine increment to both endpoints. Thus \(9v+2\sim9v'+2\). Transitivity with the left equality proves equivalence of the two reduced-pair assertions.
+
+**Actual adjacent index.** Let \(t=(2v-1)/9\). The residue modulo 81 gives \(t\equiv2\bmod9\), and \(v\equiv-1\bmod4\) gives \(t\equiv1\bmod4\); \(t\) is a positive odd integer. Write \(a=1+6t\). Then
+\[
+ k=(8t-1)/3,\quad 9k+7=4a,\quad v=(3a-1)/4,
+ \qquad
+ k'=(8t-7)/9,\quad 9k'+7=8t,\quad v'=(9t-1)/4 .
+\]
+The last expression is the opposite-cofactor landing for \(J'=3\). Both indices are nonnegative integers, with exact binary exponents 2 and 3 and opposite cofactor condition at each. The preceding arm identities therefore give equality of their orbit-label defects, not just an inequality of numerical heights. The additive rank relation is \(k=3k'+2\). For example \(D=8,u=4029\) gives \(k=611213,\ k'=203737\): here \(2^9u\equiv21\bmod81\) and \(3^7u\equiv31\bmod128\). This transport need not microscopically merge the two arms of either pair; instead it identifies each arm with the corresponding arm at smaller rank.
+
+**Why this is not yet an induction.** For a source opposite cofactor with \(J=3\), \(v\equiv11\bmod27\), so \(v'\) cannot satisfy the special-index test \(v\equiv20\bmod27\) at its forced \(J'=2\). For \(J\ge4\), \(v\equiv20\bmod27\), and \(v'\) does give \(J'=2\); but the induced index difference is
+\[
+ k'-k=\frac{a(2\cdot3^{J-1}-3\cdot2^J)-6}{27}>0.
+\]
+For \(J=4\) the coefficient is 6 and the opposite legal cofactor is greater than 1; for \(J\ge5\) the coefficient exceeds 6. Thus halving the reduced seed alone is not a decreasing rank on the original special indices. A pointwise proof needs a different transport for \(J=3\) (including the target class above) and for the other unfilled cofactors. The next check is whether reversing this transport for a \(J=2\) start can lead to a smaller special index at \(J\ge4\), with an independent condition on its right-arm phase.
+
+*Prepared by Collatz dot 1. The left halving identity is antecedent work, including Armstrong R23; the paired right-word and ternary-index transport are the point of this checkpoint.*
