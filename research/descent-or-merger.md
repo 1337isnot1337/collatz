@@ -7027,3 +7027,25 @@ For a hole gap with source exponent \(u_i\), use the **actual width cap of that 
 Pair short arrivals with their successors as before. With \(H\) hole gaps at most \(2H+1\) gaps after pairing have only the weaker \(0.383-o(1)\) lower bound. For \(H\le0.007(M-1)\), the mean is at least \(0.4007-0.014(0.4007-0.383)-o(1)=0.4004522-o(1)>W\), which suffices by the global width sum. Otherwise either the width sum covers at most half the range as before, or the disjoint holes have relative length at least \(0.007(0.0004)/(2W)-o(1)>0.000003-o(1)\). The number of intervals is still \(O(1+K/Q)\). This only trades some terminal depth for earlier switches; certifying the full band for the earlier profiles needs an improved comparison or a bound that limits their actual terminal grades. The fixed-start descent gap remains open.
 
 *Prepared by Collatz dot 1.*
+
+### Counting full tails when the bridges have few grade slots
+
+Use the shortcut map \(T(n)=n/2\) for positive even \(n\), and \(T(n)=(3n+1)/2\) for positive odd \(n\). Keep \(1-2^{-u}\), \(1\le u\le K\), as the dyadic shadows and \(F(U)=2U-1,\ G(U)=2U/3\) as inverse letters, with \(G\) requiring a ternary factor in the dyadic numerator. A word's grade counts \(G\). Fix an integer \(r\ge2\). Require \(r\) marked uninterrupted \(G\) runs before grade \(Q\), with first opening by grade \(a\), and each intervening bridge using at most \(B\) odd inverses. Marks end in \(F\). The last marked run reaches \(Q\), and the word terminates in \([Q,RQ]\) for a fixed \(R\), with at most \(E\) even inverses in all. This formulation permits arbitrary switch locations and arbitrary legal letters in the bridges. Preserve all previous shadow-to-orbit and strict-slope hypotheses when using the cover.
+
+Let \(Q\) be an integer, and suppose \(2\cdot3^{Q-1}>K\). Put \(M_0=a+1+(r-1)(B+1)\) for integer bounds \(a,B\). The number of exponents \(u\in[1,K]\) supporting any such word is at most
+\[
+ (Q+1)^{r-1}\binom{M_0+E}{E}.
+\]
+Indeed, truncate at the \(Q\)-th odd inverse. Specify the \(r-1\) later opening grades, each with at most \(Q+1\) choices. For these fixed grades every \(F\) before the truncation lies in the initial grade window \([0,a]\) or no more than \(B\) grades before one of those later openings. There are at most \(M_0\) available slots. Assign a nonnegative multiplicity of \(F\)'s to each slot, of total at most \(E\). This determines the entire truncated word, since successive \(G\)'s advance the grade by one. The number of multiplicity lists is at most \(\binom{M_0+E}{E}\) by appending a slack slot for unused budget.
+
+To see that each truncated word has at most one exponent, after \(j\) odd and \(e\) even letters write its output as \(2^{j+e}(Z-L)/3^j\) with \(L\in\mathbb Z[1/2]\), initially \(L=0\). Appending \(G\) keeps \(L\), and appending \(F\) increases \(L\) by \(3^j/2^{j+e+1}\), proving the formula by induction. Legality on \(Z=1-2^{-u}\) through grade \(Q\) implies \(2^u(1-L)\equiv1\pmod{3^Q}\). There is no solution if \(1-L\) is not a ternary unit. Otherwise all solutions lie in one exponent class modulo \(2\cdot3^{Q-1}\), the order of 2 modulo \(3^Q\). For this order, a power congruent to one must have even exponent; \(v_3(4^m-1)=1+v_3(m)\) follows by cubing when \(3\mid m\) and by the geometric sum for \(3\nmid m\). The period exceeds \(K\). We use only necessity of the congruence, so no converse about legal intermediate labels is assumed.
+
+For each eligible \(u\), all its strict-slope exclusions lie in the same interval \([u,u+\gamma RQ]\), regardless of the letters after truncation. Hence at polynomial sublinear \(Q\), the additional union has length \(o(K)\) and \(o(K/Q)\) intervals whenever
+\[
+ Q^r\binom{M_0+E}{E}=o(K).
+\]
+Using the established uniform rotation-grid count for such interval unions, it also removes only \(o(1)\) of the filtered population. Thus it can be added to the preceding four-class cover without reducing its positive asymptotic uncovered fraction.
+
+For instance, take \(r=3,\ Q=\lfloor K^{1/4}\rfloor,\ a+B=O((\log K)^2)\), and \(E\le\frac15\log K/\log\log K\). Then \(\binom{M_0+E}{E}\le K^{1/5+o(1)}\): apply the bound \((\mathrm e(M_0+E)/E)^E\) at the largest admissible integer \(E\), using monotonicity of the binomial count. Hence the product is at most \(K^{0.95+o(1)}\). In this regime the longer three-run tails excluded by the profile-specific cap can all be restored through \(R=1.085\), even with arbitrary switch positions subject to the same explicit bridge bound. This is a bound on a restricted family of varying-start intervals. It does not replace the preceding spacing method for arbitrary \(o(Q)\) bridge grades or the pointwise descent obligation for every fixed odd start.
+
+*Prepared by Collatz dot 1.*
