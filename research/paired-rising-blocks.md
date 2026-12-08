@@ -51,3 +51,40 @@ $$
 For fixed $u$, the [two-adic logarithm bound used for the first displaced odd](first-descent.md#effective-bounds-on-the-first-displaced-odd-positions), applied to $3^j u-1$, gives $b_j=O_u(\log(j+2))$. If $p\le3e$, this proves the claimed odd count. If $p>3e$, the odd-count bound follows directly from $f<e$ and $\gamma/\lambda<3$ (as $\gamma>3/2$). In both cases $s> \gamma(e-f+p)-b_e+b_f$ gives the claimed shortcut time, since $\gamma(\gamma/\lambda-1)=\gamma/\lambda$.
 
 In particular, for any fixed $\delta>0$, a hit with $f\ge\delta e$ needs linearly many odd departures. Even allowing $f$ arbitrarily small, no direct hit on a lower-exponent landing can supply a descent within $(\gamma-\epsilon)e$ steps after $z_e$ for any fixed $\epsilon>0$ and all sufficiently large $e$ at fixed $u$. This does not bar an earlier visit to some *other* small value, or a meeting with the orbit of a smaller start at a state different from its first odd landing. The surviving implication is to find a descent or a smaller-source meeting for each fixed unresolved start without requiring that exact landing. The next comparison should use both actual parity words of a prospective meeting rather than identify the meeting state with $z_f$.
+
+## High later meetings force both clocks to match
+
+Use the same positive shortcut map $T$. Allow two positive odd cofactors $u,v$ and positive integer exponents $e,f$. Define
+$$
+b=v_2(3^eu-1),\quad d=v_2(3^fv-1),\quad
+x=(3^eu-1)/2^b,\quad y=(3^fv-1)/2^d.
+$$
+For arbitrary $s,t\ge0$, suppose $T^s(x)=T^t(y)$ and all states on these two finite prefixes, including their entrances and meeting, are at least $H\ge1$. Let $p,r$ be the numbers of odd departures in the respective prefixes. Define
+$$
+Q=e+p-f-r,\quad K=s+b-t-d,\quad B=2+\max(|Q|,|K|),\qquad
+L=1+\ln\max(a,c)
+$$
+where $a/c=u/v$ in lowest terms. There is an effective absolute constant $C$ such that either
+$$
+K=0,\qquad 3^{e+p}u=3^{f+r}v,
+$$
+or $H\le C(1+p+r)B^{CL}$. The discrepancy bound uses the *differences* of the two clocks, not the larger elapsed time inside the power of $B$.
+
+**Proof.** Multiply the actual step factors: an even departure contributes $1/2$, and an odd departure from $w$ contributes $(3/2)(1+1/(3w))$. Thus the first trajectory has
+$$
+\ln T^s(x)=\ln u+(e+p)\ln3-(s+b)\ln2+E_x,\quad
+E_x=\ln(1-1/(3^eu))+\sum_{\substack{0\le i<s\\T^i(x)\ {\rm odd}}}\ln(1+1/(3T^i(x))).
+$$
+Since $3^eu-1=2^b x\ge2H$, the magnitude of the negative logarithm is at most $1/(2H)$; the nonnegative sum is at most $p/(3H)$. The second trajectory has the analogous bounds with $r$. Equality of the endpoints therefore gives
+$$
+\left|\ln(a/c)+Q\ln3-K\ln2\right|\le\frac{1+(p+r)/3}{H}.
+$$
+If the form is nonzero, [Matveev, Corollary 2.3](https://doi.org/10.1070/IM2000v064n06ABEH000314), with rational bases $2,3,a/c$ and logarithmic height $\ln\max(a,c)$ of the last base, gives a lower bound $C_0^{-1}B^{-C_0L}$ for an effective absolute $C_0$. Omit unit bases and zero coefficients; multiplicative dependence among remaining bases does not affect the bound for a nonzero form. This proves the claimed bound on $H$. If the form vanishes, the valuation at $2$ gives $K=0$ because both cofactors are odd, and the remaining equality is exactly the displayed match of odd counts adjusted by the initial exponents and the ternary orders of the cofactors.
+
+**Before either descent.** In a family with $e\ge f\ge2$, the two original odd starts $2^eu-1,2^fv-1$ are both at least $2^f-1$. If neither original orbit has strictly descended by the meeting, take $H=2^f-1$. For any fixed $A>0$, if $s,t\le e^A$ and $\ln\max(u,v)=o(f/\ln(e+2))$ with $\ln(e+2)=o(f)$, then the second alternative is impossible for all sufficiently large $f$. Indeed $b,d=O(e+\ln\max(u,v))$ by the real sizes of $3^eu-1,3^fv-1$, so $\ln B=O_A(\ln(e+2))$ and $\ln(C(1+p+r)B^{CL})=o(f)$. In particular, differing prime-to-three parts of $u$ and $v$ exclude any such pre-descent meeting. When $u=v$, the lower-exponent path must make exactly $e-f$ more odd departures than the higher-exponent path, and $s+b=t+d$. This applies at a later shared point, not only at a first odd landing. The floor cannot be dropped: with $(e,u)=(4,1)$ and $(f,v)=(1,5)$, the normalized starts are $5,7$, and $7$ reaches $5$ via $11,17,26,13,20,10$ despite the different cores.
+
+Grade matching alone does not give a meeting. In the matched case, writing $A_s,A_t$ for the two affine offsets of the [direct-hit comparison](#a-linear-time-obstruction-to-lower-exponent-landings), the equality still to enforce is exactly
+$$
+2^b A_s-3^p=2^d A_t-3^r.
+$$
+The next unresolved step is to produce this equality from genuine positive histories for each unresolved fixed start, or to give a smaller-source meeting outside this same-core, high-floor regime. A necessary grade and floor condition proves neither existence nor general descent.

@@ -1,6 +1,6 @@
 # Collatz prior-art review
 
-The [paired rising-block comparison](stopping-times.md#exact-parity-words-after-paired-rising-blocks) separates the known Mersenne pairing and repunit formulas from exact exponent classes with a fixed odd cofactor and fixed halving count. It also distinguishes direct hits on the lower first odd landing from later orbit meetings.
+The [paired rising-block comparison](stopping-times.md#exact-parity-words-after-paired-rising-blocks) separates the known Mersenne pairing and repunit formulas from exact exponent classes with a fixed odd cofactor and fixed halving count. It also distinguishes direct hits on the lower first odd landing from later orbit meetings. The high-floor comparison gives necessary binary and ternary clock matches for two actual paths.
 
 The [sparse high-bit comparison](stopping-times.md#sparse-tails-inside-the-weight-eleven-residuals) records the weight-eleven refinement and distinguishes starting weight from parity-prefix restrictions and first-descent block guards from trajectory endpoint acceleration.
 
