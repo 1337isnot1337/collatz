@@ -1,19 +1,20 @@
 """Compress reserve-161 first-crossing endpoints into progressions."""
 import json
+import sys
 from collections import defaultdict
 
 C, LIMIT, CAP = 161, 185, 100_000
-Q = [3**j for j in range(LIMIT + 2)]
-P = [2**j for j in range(Q[LIMIT].bit_length())]
+Q = [3**j for j in range(192)]
+P = [2**j for j in range(Q[190].bit_length())]
 
 
-def forward_envelope():
+def forward_envelope(limit=LIMIT):
     mm = [{0: (P[C] - 1, P[C] - 1)}]
-    for j in range(1, len(P)):
+    for j in range(1, Q[limit].bit_length()):
         dest = {}
         for s, (lo, hi) in mm[-1].items():
             for ss, c in ((s, P[C] * Q[s]), (s + 1, 0)):
-                if ss > LIMIT or P[j] < Q[ss]:
+                if ss > limit or P[j] < Q[ss]:
                     continue
                 x, y = 2 * lo - c, 2 * hi - c
                 if ss in dest:
@@ -39,7 +40,7 @@ def join(groups):
     return merged
 
 
-def scan(q, i, mm):
+def scan(q, i, mm, cap=CAP, singletons=False):
     m = Q[q - C]
     lo, hi = (-(i - q) * m) // 2 + 1, m - 1
     current = []
@@ -76,10 +77,18 @@ def scan(q, i, mm):
                 x += d * max(0, (a - mul * x - bias + jump - 1) // jump)
                 y -= d * max(0, (mul * y + bias - b + jump - 1) // jump)
                 if x <= y:
+                    if singletons and x == y:
+                        d = 1
                     groups[ss, d, x % d].append((x, y))
         current = join(groups)
+        if singletons and any(d != 1 and lo == hi for _, d, lo, hi in current):
+            canonical = defaultdict(list)
+            for s, d, lo, hi in current:
+                d = 1 if lo == hi else d
+                canonical[s, d, lo % d].append((lo, hi))
+            current = join(canonical)
         stop, peak = j - 1, max(peak, len(current))
-        if len(current) > CAP:
+        if len(current) > cap:
             return dict(q=q, clock=i, peak=peak, visits=visits, stop=stop, status="cap")
     found = any(s == 0 and lo <= 1 <= hi and (1 - lo) % d == 0
                 for s, d, lo, hi in current)
@@ -88,13 +97,17 @@ def scan(q, i, mm):
 
 
 def main():
-    mm = forward_envelope()
+    if sys.argv[1:] not in ([], ['--singletons']):
+        raise SystemExit('usage: reserve_161_progressions.py [--singletons]')
+    singletons = bool(sys.argv[1:])
+    first, limit, cap = (185, 190, 400_000) if singletons else (C + 1, LIMIT, CAP)
+    mm = forward_envelope(limit)
     rows = []
-    for q in range(C + 1, LIMIT + 1):
+    for q in range(first, limit + 1):
         i = Q[q].bit_length() - 1
         if P[i - 1] >= Q[q - 1]:
-            rows.append(scan(q, i, mm))
-    print(json.dumps(dict(C=C, limit=LIMIT, layer_cap=CAP, rows=rows), indent=2))
+            rows.append(scan(q, i, mm, cap, singletons))
+    print(json.dumps(dict(C=C, limit=limit, layer_cap=cap, rows=rows), indent=2))
 
 
 if __name__ == "__main__":
