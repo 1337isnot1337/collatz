@@ -1,5 +1,7 @@
 # Research state
 
+Two inverse cuts with shared unused ternary precision cost extra even steps without any switch bound. For an immediate even inverse and endpoints of reserve at least $h$, a bridge with $q\le h$ odd inverses costs at least $(\log_2 3)h-q-O(\log b)$ even steps. [Overlap bound](../research/descent-or-merger.md#overlapping-ternary-reserves-charge-extra-even-inverses)
+
 Distinct positive segments covered by boundedly many repeated patterns, with sublinear total pattern and connector lengths, have $\log_2(x+1)\ge N-o(N)$. Positive fixed points of motifs are allowed, provided the actual segment never repeats a state. Many phase changes remain open. [Repeated-pattern duration](../research/first-descent.md#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost)
 
 The mixed two-opening comparison now treats every limiting two-run/three-run pair. Combined with the predecessor charge, it widens the joint grade band to $[Q,1.0844Q]$ with the same $0.2542Q$ first-switch cutoff. [Full mixed comparison](../research/descent-or-merger.md#applying-mixed-elimination-to-all-limiting-profiles)

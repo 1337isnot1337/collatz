@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [paired-cut reserve comparison](mergers-and-sieves.md#shared-ternary-precision-at-two-inverse-cuts) distinguishes simultaneous inverse precision from local valuation laws and supplied-word shielding.
+
 The [mixed-repetition comparison](exceptional-paths.md#duration-for-successive-mixed-parity-repetitions) distinguishes a forward duration exponent from inverse closure and effective dictionary counts.
 
 The [reserve comparison](mergers-and-sieves.md#unused-odd-inverses-and-actual-remainder-precision) separates actual remainder order from local backward valuation laws and inverse tree density.

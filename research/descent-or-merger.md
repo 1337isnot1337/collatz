@@ -3824,6 +3824,32 @@ $$
 $$
 This transfers the signed first-hit even-step cost to any interval of a positive inverse path, without a bounded-switch hypothesis or a hypothesis that the terminal reserve alone is as large as the initial reserve.
 
+## Overlapping ternary reserves charge extra even inverses
+
+**Collatz dot 2, 2026-12-08.** On positive integers let $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. In the shifted label $Z=x+1$ the inverse branches are $F(Z)=2Z-1$ and $G(Z)=2Z/3$, with $G$ legal only at multiples of $3$. Fix any legal positive inverse bridge from $Z_1$ to $Z_2$ containing $b\ge1$ letters $F$ and $q$ letters $G$. Write $h_i=v_3(Z_i)$, let $u$ be the number of initial $G$ letters before the first $F$, and assume $u<h_1$. With $\lambda=\log_2 3$, $\gamma=\lambda-1$, and $H_j=\sum_{i=1}^{j}1/i$, the bridge satisfies
+$$
+ b-1+\frac{H_{b-1}}{2\ln 2}
+ \ \ge\ \gamma(\min(q,h_1)-u)+\lambda\min((h_1-q)_+,h_2).
+$$
+In particular, if both cuts have reserve at least $h$, the first letter is $F$ and $q\le h$, the lower bound on the right is at least $\lambda h-q$. The earlier renewal inequality, under the same hypotheses, used only $\gamma h$. This gain does not require a bound on the number of switches.
+
+**Proof.** Replay from shifted $0$ up to the earlier of the endpoint and the $h_1$th $G$. After any prefix of $t$ letters containing $j\le h_1$ letters $G$, the actual label minus the replay label is the integer $2^t Z_1/3^j$, so all replay branches are legal. That includes the branch just before the $h_1$th $G$: at this input the difference is still divisible by $3$. The first $F$ sends $0$ to $-1$; the subsequent replay stays negative. No negative label repeats, since each has a unique forward successor on shifted integers and its known forward continuation hits $0$. In magnitudes, each $G$ multiplies by $2/3$ and each $F$ multiplies by $2(1+1/(2v))$ at its input magnitude $v$. The distinct even-inverse inputs have distinct positive magnitudes. Thus the final magnitude $D_{\rm vir}$ obeys
+$$
+ D_{\rm vir}\le 2^{b-1}(2/3)^{\min(q,h_1)-u}\exp(H_{b-1}/2).
+$$
+If $q\ge h_1$, use $D_{\rm vir}\ge1$. If $q<h_1$, the replay ends at $Z_2-2^{q+b}Z_1/3^q=-D_{\rm vir}$, so $3^{\min(h_1-q,h_2)}\mid D_{\rm vir}$. Use this sharper lower bound, then take binary logarithms.
+
+**Disjoint bridge accounting.** For any $k\ge1$ nonoverlapping bridge interiors in the post-split path, each starting immediately before an $F$ with $h_{1,j}\ge1$, let $q_j,b_j,h_{1,j},h_{2,j}$ be the associated data. The windows may share a cut, not a departure. Writing $B=\sum b_j\le d$, summation gives
+$$
+ \sum_{j=1}^k\!\left[\gamma\min(q_j,h_{1,j})
+       +\lambda\min((h_{1,j}-q_j)_+,h_{2,j})\right]
+ \ \le\ B-k+\frac{k}{2\ln 2}\left(1+\ln(B/k)\right).
+$$
+Here $H_{b_j-1}\le1+\ln b_j$ and concavity bounds the sum of logs. In particular for $d=O(\ell)$ and $k=o(\ell)$ the error is $o(\ell)$. This counts even departures only once. It is a separate restriction from the grouped place-product bound on the same post-split path; one must not add the two lower bounds on $d$.
+
+**Limits.** In the word $F^4GF$ the endpoint is $(64Z_1-63)/3$. Set $Z_1=9m$. For any prescribed $K\ge2$, choosing the positive integer $m$ to satisfy $64m\equiv7\bmod 3^{K-1}$ gives $h_1=2$ and $h_2\ge K$, with $b=5,q=1,u=0$. Thus charging the full terminal reserve in the bridge inequality, rather than the overlap, is false. Conversely, for $Z_1=3^h$ with $h\ge3$, the same legal word has $h_2=1$, so the full unused initial reserve cannot be charged without a terminal hypothesis either. To advance the merger route one still needs to prove that every unresolved start acquires a descent or a smaller-positive-start merger; these inequalities only constrain specified inverse visitors. In particular, they do not force any chain of high-reserve cuts on the inverse words of a putative obstruction.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

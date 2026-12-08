@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Overlapping ternary reserves](research/descent-or-merger.md#overlapping-ternary-reserves-charge-extra-even-inverses): a mixed inverse bridge pays for the precision shared by its two endpoint labels, even with arbitrarily many switches.
+
 [Repeated-pattern duration](research/first-descent.md#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost): boundedly many repetitive stretches with short connectors force the full least-start height rate on distinct positive paths.
 
 [Reserve renewal](research/descent-or-merger.md#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count): bounded-switch bridges cannot renew deep ternary precision without spending it; an unrestricted bridge pays an exact harmonic even-step cost.
