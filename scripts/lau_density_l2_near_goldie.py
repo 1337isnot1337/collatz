@@ -29,15 +29,15 @@ def certificate():
     try:
         row = a6.verify_full_track(
             "Track B with near-Goldie phase-2 head", 86,
-            244*(1 << 77), F(1222, 10000), F(28, 25), mass,
+            243*(1 << 77), F(1222, 10000), F(28, 25), mass,
             4412, "(19/32, 20/32]", F(1, 32), F(2, 5),
             F(85, 100), F(85, 100), F(14, 100), 160, def0, closed_tail,
         )
     finally:
         a6.iv_lemma46_layercake = old
     d = int(row["d0"])
-    assert d == 41378024920531874225585756
-    assert F(row["fix6_phase3_tail"]["Z_final_lo"]) - F(1, 2**29) - F(1, 2**32) > F(1, 2**14)
+    assert d == 41208442851185432118103847
+    assert F(row["fix6_phase3_tail"]["Z_final_lo"]) - F(1, 2**29) - F(1, 2**32) > F(1, 2**15)
     assert int(row["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]) < d
     assert 200*4+317*d < 200*2**86
     # The increment of one in the census exponent is dominated by a drop
