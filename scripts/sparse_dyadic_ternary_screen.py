@@ -41,7 +41,7 @@ def first(n, excess):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--max-excess",type=int,choices=range(7),default=6)
+    p.add_argument("--max-excess",type=int,choices=range(8),default=6)
     args=p.parse_args()
     roots=[u for u in range(1,1<<D,2) if u.bit_count()<=6 and first(F+u,0)[0] is None]
     reports=[]

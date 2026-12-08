@@ -14,7 +14,7 @@ The [special adjacent-pair comparison](mergers-and-sieves.md#special-adjacent-pa
 
 The [binary-weight comparison](mergers-and-sieves.md#the-sparse-adjacent-index-cylinders-force-dense-left-endpoints) separates rare index cylinders from low Hamming weight of the adjacent starts.
 
-The [extra-odd gate comparison](mergers-and-sieves.md#a-four-extra-odd-shortcut-gate-on-shallow-survivor-classes) credits the pinned smaller-seed and companion identities and verifies their use on shallow dyadic survivors.
+The [extra-odd gate comparison](mergers-and-sieves.md#a-four-extra-odd-shortcut-gate-on-shallow-survivor-classes) credits the pinned smaller-seed and companion identities and verifies their use on shallow dyadic survivors. The [seven-excess comparison](mergers-and-sieves.md#seven-excess-cells-versus-a-prescribed-rational-shadow) identifies one clock-zero word with the known denominator-139 shadow and separates it from the new bounded first-clock enumeration.
 
 The [shallow-reserve selection comparison](mergers-and-sieves.md#exact-shallow-reserve-cylinder-selection) distinguishes exact bounded-budget coverage from supplied histories and conditional first-meeting bounds.
 

@@ -5227,3 +5227,66 @@ set -o pipefail
 python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 6 \
   | cmp - results/weight-twelve-shallow-ternary-excess6.json
 ~~~
+
+## Seven excess odds separate two later ternary phases
+
+Use the positive shortcut map $T(x)=x/2$ on evens and $T(x)=(3x+1)/2$ on odds. Keep the 33 original low-weight dyadic roots modulo $2^{12}$ and $n\ge F=2^{71}$, not just the dyadic roots still open in the deeper binary-weight calculation. Give the incoming path at most seven more odd inputs than the outgoing path. The largest strict comparison slope is still $243/256$: the new negative-exponent ratio is at most $2048/2187<243/256$. The preceding completeness and signed transport proof therefore holds without further change. The outgoing cap is 12 and the incoming cap at outgoing clock $a$ is $a+11$.
+
+Relative to lifting the six-excess census, **1,004** of the $33\cdot2187=72,171$ cells acquire a certificate. Of these, 990 come from 30 new phases common to all 33 roots and 14 from the two later phases described below. There are 33,429 first certificates at clock zero and 2,126 first certificates at positive clocks. The remaining **36,616** cells are not certified by these caps. In particular, $n\equiv0\pmod{2187}$ remains open for each of the 33 roots in this screen. Neither absence at a fixed cap nor the fraction covered asserts anything about nonconvergence.
+
+**Three early targets.** For each row put $m=(2048n-C)/2187$. All rows hold for every positive odd $n$ in their phase. In the table, $O$ and $E$ are odd and even input steps from $m$.
+
+| $n\bmod2187$ | $C$ | Incoming word | Target |
+| --- | ---: | --- | --- |
+| 30 | 2391 | `OOEOOOOOEOEE` | $T(n)$ |
+| 34 | 1835 | `OOOOOEOEOOEE` | $T(n)$ |
+| 51 | 1659 | `OOOOEOEOOE` | $2n+1$ |
+| 111 | 2067 | `OOOEOOOOEOEE` | $T(n)$ |
+| 205 | 2123 | `OOOOOOEOEEE` | $n$ |
+| 325 | 2939 | `OOOOEOEOEOE` | $n$ |
+| 444 | 1707 | `OOOOOEOOEOEE` | $T(n)$ |
+| 645 | 2199 | `OOEOOOEOOE` | $2n+1$ |
+| 666 | 1467 | `OOOOEOOEOE` | $2n+1$ |
+| 726 | 1875 | `OOOEOOEOOE` | $2n+1$ |
+| 816 | 2487 | `OOEOOEOOOE` | $2n+1$ |
+| 897 | 2163 | `OOOEOEOOOE` | $2n+1$ |
+| 919 | 3479 | `OOEOOOEOEOE` | $n$ |
+| 991 | 2219 | `OOOOOEOOEEE` | $n$ |
+| 1000 | 3155 | `OOOEOOEOEOE` | $n$ |
+| 1090 | 3767 | `OOEOOEOOEOE` | $n$ |
+| 1171 | 3443 | `OOOEOEOOEOE` | $n$ |
+| 1213 | 1979 | `OOOOEOOEOOEE` | $T(n)$ |
+| 1260 | 2007 | `OOEOOOOEOE` | $2n+1$ |
+| 1341 | 1683 | `OOOEOOOEOE` | $2n+1$ |
+| 1623 | 1851 | `OOOOEOOOEOEE` | $T(n)$ |
+| 1674 | 1323 | `OOOOOEOEOE` | $2n+1$ |
+| 1807 | 2519 | `OOEOOOOEOOEE` | $T(n)$ |
+| 1845 | 1611 | `OOOOOOEOEOEE` | $T(n)$ |
+| 1888 | 2195 | `OOOEOOOEOOEE` | $T(n)$ |
+| 2170 | 2363 | `OOOOEOOOEEE` | $n$ |
+
+To verify a row, substitute the least positive odd representative $n_0$ and follow the displayed word from $m_0=(2048n_0-C)/2187$. It is integral, positive and less than $n_0$. Equivalently, on each displayed word update $(A,B,D)=(1,0,1)$ to $(3A,3B+D,2D)$ on $O$ and $(A,B,2D)$ on $E$: the final $(Am+B)/D$ is the target. Increasing $n_0$ by $4374s$ increases $m_0$ by $4096s$, divisible by $2^b$ for every listed word of length $b\le12$; the word stays legal and has the asserted affine endpoint. The $2n+1$ rows then use the preceding companion identity through the first $O^\ell EO$ block.
+
+**Four phases use the companion one step later.** For $(n\bmod2187,C,W)$ equal to $(136,779,\texttt{OOOOOOOEOEE})$, $(717,939,\texttt{OOOOOEOOOEE})$, $(1896,1083,\texttt{OOOOEOOOOEE})$, or $(2118,843,\texttt{OOOOOOEOOEE})$, the same $m$ reaches $2T(n)+1=3n+2$ by $W$. The least positive odd representatives and their starts are $(2323,2175)$, $(717,671)$, $(4083,3823)$, $(4305,4031)$; the endpoint is verified by the same affine recurrence, and the same shift preserves all 11 letters. From that point the two arms merge at the end of $O^\ell EO$ on the original leg: the incoming word is $W O^\ell EE$, with $\ell+8$ odds versus $\ell+1$. A search that requires entry at $2n+1$ misses these four phases.
+
+**Two phases depend on the deeper binary prefix.** At $n\equiv819\pmod{2187}$ with an outgoing prefix $OOE O^j EO$, $j\ge1$, take $C=-117$. The least positive odd $n_0$ in that ternary phase beginning with $OOEO$ is 18315, with $T^4(n_0)=30908$ and $m_0=17151$. The word $\texttt{OOOOOOOOEOEOEE}$ takes $m_0$ to 61817, exactly $2T^4(n_0)+1$. For every other positive $n$ satisfying the same phase and four-letter word, $n-n_0=16\cdot2187s$ and $m-m_0=2^{15}s$. Divisibility by $2^{14}$ keeps the incoming prefix legal; its target shifts by $2\cdot3^{10}s$, the same as $2T^4(n)+1$. Append $O^j EE$ to merge by outgoing clock $j+5$, at excess seven. There are eleven matching roots through clock 12: 27, 91, 603, 667, 1051, 1115, 1179, 1307, 2075, 2139, 3099.
+
+At $n\equiv1092\pmod{2187}$ take $C=-885$. The remaining three cells use the following complete words.
+
+| $n\bmod4096$ | Outgoing word | Incoming word |
+| --- | --- | --- |
+| 303 | $O^4(EO)^4$ | $\texttt{OOOOOOOOOOEOEEOOEOEEOEE}$ |
+| 603 | $\texttt{OOEOOOEOOEO}$ | $\texttt{OOOOOOOOOOEOEOEOEEOOEE}$ |
+| 1115 | $\texttt{OOEOOOEOOOEO}$ | $\texttt{OOOOOOOOOOEOEOEOEEOOOEE}$ |
+
+For a representative $F+u+4096c$ with the specified phase, direct substitution in the affine recurrence above gives equal endpoints on both words; the count difference is seven and the incoming length is the outgoing length plus eleven. Shift $n$ by $4096\cdot2187s$ and $m$ by $2^{23}s$; this preserves both words and adds equal increments to their endpoints. This clause only claims certificates on the three listed binary roots at that ternary phase, not on the other 30. In all cases the positive smaller $m$ rules out a least nonconvergent $n$: if $T^d(m)=1$ then any common future of the two orbits also reaches 1, since $1,2$ is a cycle.
+
+The independent exact-integer traversal gave the same first-clock counts and positive-clock profiles as the Python replay. Each searches the actual inverse edges and stops at the first qualifying witness or after the stated caps. The next gap within this route is a new witness for each still-open cell, or a separate pointwise argument; moving to a larger cap alone does not settle it.
+
+~~~sh
+set -o pipefail
+python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 6 \
+  | cmp - results/weight-twelve-shallow-ternary-excess6.json
+python3 scripts/sparse_dyadic_ternary_screen.py --max-excess 7 \
+  | cmp - results/weight-twelve-shallow-ternary-excess7.json
+~~~
