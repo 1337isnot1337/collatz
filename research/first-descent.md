@@ -4511,3 +4511,36 @@ for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
     --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth70-seven-up-to-four-high.json
 done
 ~~~
+
+### Depth-66 clocks 83 and 85 and all depth-70 five-high roots
+
+For positive integers use $T(x)=x/2$ on evens and $(3x+1)/2$ on odds. Select from the depth-66 mask the 24 six-high roots with first strict-drop clocks 83 and 85. The two internal-merger block replays agree on every root:
+
+| Root clock | Roots | Partial nodes | Literal leaves | Inner merger cuts | Maximum literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 83 | 15 | 23,585,171 | 469,627,542 | 9,097,565 | 890 |
+| 85 | 9 | 18,492,390 | 370,086,036 | 7,134,523 | 801 |
+
+Separate literal iteration confirms that the witness with bits $0,1,3,4,46,63,70,87,96,162,387,645$ first descends at 890. Neither cohort has below-floor complete leaves: six further bits cannot fit in positions 66 through 70.
+
+For the depth-70 refinement of the seven-high parents, the sixteen-odd root screen certifies 186 of 1,338 first-bit positions by mergers on 40 of the 80 five-high roots. Root drop clocks are at most 137. On the 1,152 remaining positions, both exact strict-descendant evaluators agree on every root, covering 10,317,218 partial nodes and 214,148,733 literal leaves. There are no below-floor complete leaves, since five future bits cannot fit in position 70 alone. A separate literal replay verifies the maximum first drop, 802, attained at bits $0,1,3,4,40,66,68,75,120,164,335,547$. Both computations abort at 2,000 shortcut steps if a required certificate is missing.
+
+For either cohort let $J$ be its combined upper clock (890 or 802). For **every** positive $n$ in one of the corresponding classes with at most twelve ones below bit $J$, trace the sparse recursion on $n\bmod2^J$. At a partial node, if the next represented bit meets the cutoff, or there is no such bit, every unexposed bit of $n$ is at or above the certified parity precision. A strict drop lifts because its affine slope is less than one. A merger lifts because the smaller seed's shift is at most the original seed's shift and both endpoints shift identically. Otherwise the checked child uses one additional bit, decreasing the remaining count. Complete leaves cannot lie below the floor here and have literal drops. Thus a least nonconvergent start would need thirteen ones below bit 890 in the 24 depth-66 classes or below bit 802 in the 80 depth-70 classes. This is not a strict-drop bound on merger-pruned branches.
+
+The open weight-twelve frontier has 887 depth-66 classes (734 five-high and 153 six-high), and 59 depth-70 classes (48 six-high and 11 seven-high) over the separately refined parents.
+
+~~~sh
+set -o pipefail
+# Use the two exact inner workers and the two sparse-tail workers built above.
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth66.json \
+  --first-high 66 --high 6 --clock 83 85 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
+  | cmp - results/weight-twelve-depth66-six-clock83-85.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth70-seven-high.json \
+  --first 70 --retained-weight 7 --max-odd 16 --cross-dominant --ballot \
+  | cmp - results/weight-twelve-depth70-seven-five-high-cuts.json
+python3 scripts/weight_twelve_hybrid_shards.py --mask results/weight-twelve-depth70-seven-high.json \
+  --cuts results/weight-twelve-depth70-seven-five-high-cuts.json --worker /tmp/weight-sparse-prefix \
+  --worker /tmp/weight-eleven-b16 --high 5 --jobs 3 --out "$(mktemp -d)" \
+  | cmp - results/weight-twelve-depth70-seven-five-high.json
+~~~
