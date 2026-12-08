@@ -7897,3 +7897,27 @@ For \(q\le185\) the preceding Farey argument still applies. At a first actual dr
 The compressed sweep uses \(C=161\), odd counts 162 through 185, and a cap of 100,000 merged progressions per layer. It excludes all admissible clocks through \(q=184\), adding six clock exclusions beyond the previous run. At \(q=183\), clock 290, the peak is 61,964 progressions and the last layer becomes empty at clock 23. Count 185, clock 293, reaches 116,771 progressions at clock 251 and is not classified. No claim is made for a capped layer or for a different forward cut. Replay from the repository root with `python3 scripts/reserve_161_progressions.py | cmp - results/reserve-161-progressions.json`; the Python and BigInt implementations agree. The precise next step is to classify the surviving progressions at clock 251 or find a smaller merger at a different forward cut.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding overdrawn-count reconstruction.*
+
+
+### Canonical singleton progressions close reserve 161 through 189 odd inverses
+
+Use the shortcut \(T\) on positive integers, \(T(x)=x/2\) for even \(x\) and \(T(x)=(3x+1)/2\) for odd \(x\). Keep the shifted inverse letters \(F(V)=2V-1\), \(G(V)=2V/3\) when \(3\mid V\), and \(C=161\), \(Z=1+(3^Cw-1)/2^C\), for every positive unit \(w\bmod3\) with \(w\equiv3^{-C}\pmod{2^C}\). If a legal inverse word from such \(Z\) first reaches a label smaller than \(Z\), it uses at least 190 letters \(G\). The word length is not bounded in the claim.
+
+**Exact simplification.** A clipped progression with equal ends \(x=y\) represents \(\{x\}\) regardless of its stride. Replace its stride by 1 and join it with the other unit-stride progressions in the same clock and odd count. For this singleton, the parity split still sends it entirely into its own parity branch: the opposite branch is empty. Replacing its stride thus leaves the state set unchanged at its layer and after every subsequent step, by induction using the preceding parity split and exact union rule. This is not a fixed loss of ternary precision on nonsingleton progressions.
+
+It is false that peeling a common quotient interval from three finer sibling progressions always decreases the number of progressions in that rewrite. At stride 3 take \(\{0,3,6\}\), \(\{-2,1,4\}\), and \(\{5,8,11\}\), one progression per residue. The common quotient interval is the single quotient 1, yielding \(\{3,4,5\}\). The remaining two singletons \(0,6\), the progression \(\{-2,1\}\), and the progression \(\{8,11\}\) give five records total. This example concerns the immediate rewrite with the fringes at their original stride, not the minimum possible representation of the union. Canonicalizing singletons and joining at equal stride avoid this problem without any ternary overapproximation.
+
+**Exact exclusion through 189.** For \(q\le190\), the Farey bound on superunit slopes still applies. Through clock 301 the additive contributions are at most \(301/2\) before or at a first drop, and beyond it sum to at most \(3^{190}/2^{301}<2\), since \(3^{190}<2^{302}\). The offset is less than 153, and \(613\cdot153<Z\), so a first actual drop in this count range is a first coefficient crossing. Counts through 184 were excluded earlier. Of counts 185 to 190 only 185, 187, 189, and 190 allow a first coefficient crossing, at clocks 293, 296, 299, and 301 respectively. With the same forward envelopes, exact singleton consolidation, and a 400,000-progression layer cap, the first three runs exhaust. Count 190 caps and remains open.
+
+| Odd count | Candidate clock | Peak merged progressions | Last processed layer | Outcome |
+| ---: | ---: | ---: | ---: | --- |
+| 185 | 293 | 101,414 | 7 | Empty |
+| 187 | 296 | 191,837 | 4 | Empty |
+| 189 | 299 | 363,228 | 4 | Empty |
+| 190 | 301 | 578,398 | 252 | Capped |
+
+At the previously capped clock 251 for count 185, singleton consolidation reduces the frontier from 116,771 to 101,414. A larger cap was still necessary, and the peak continues to grow across the exact runs. No asymptotic bound follows from the measured peaks.
+
+Replay from the repository root with `python3 scripts/reserve_161_progressions.py --singletons | cmp - results/reserve-161-singletons.json`. Inputs are \(C=161\), odd counts 185 through 190, and the 400,000-layer cap. It stops at an empty layer, clock zero, or a capped layer. A separate BigInt replay agreed on the outcomes and progression counts. The open case on this cut begins at 190; the fixed-cut exclusions do not rule out smaller mergers at a later forward cut.
+
+*Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve family and the preceding progression reconstruction.*
