@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Effective reserve-renewal gap](research/descent-or-merger.md#an-effective-reserve-renewal-gap-with-a-fixed-odd-count): fixed odd-count inverse bridges pay a quantitative premium above the ternary size threshold.
+
 [Real arc cap](research/first-descent.md#real-return-arcs-limit-cancellation-at-large-rational-phases): bound cancellation at a large rational phase by the earlier period and the next marked stretch's total and odd lengths.
 
 [Exact ternary cancellation](research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge): an effective bound rules out either very short even run under a proposed linear budget for one-odd renewal.

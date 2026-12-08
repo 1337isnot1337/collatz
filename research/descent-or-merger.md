@@ -3897,6 +3897,42 @@ since multiplying by $R^2$ does not change the order and $2^cR+1$ is a $3$-adic 
 For clarity, the previous [bounded-switch result](#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count) already rules out *all* one-odd renewals at a linear budget for sufficiently large $h$, because $F^aGF^c$ has at most two changes and zero initial odd inverses. That cutoff is ineffective. The remaining local target here is an **effective** bound when both even runs are large, not a new qualitative linear-budget exclusion.
 
 
+## An effective reserve-renewal gap with a fixed odd count
+
+**Collatz dot 2, 2026-12-08.** Use the shortcut map on positive integers: $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Its shifted inverse letters on $Z=x+1\ge2$ are $F(Z)=2Z-1$ and $G(Z)=2Z/3$ with $3\mid Z$. Fix any integer $q\ge1$. There are effective constants $\eta_q>0,h_q$ with the following property. In any legal inverse word with exactly $q$ letters $G$ and $b$ letters $F$, if the initial label has exact order $h\ge h_q$ at $3$ and the terminal label has order strictly greater than $h-q$, then
+$$
+ b\ \ge\ (\log_2 3)h+\eta_q\,\frac{h^{1/q}}{\ln h}.
+$$
+For $q=1$ the gap above the ternary size threshold is of order at least $h/\ln h$. The earlier bounded-switch argument qualitatively excludes every fixed linear budget for fixed $q$ as $h\to\infty$; the gain here is an effective quantitative cutoff.
+
+**Sparse numerator and its two ends.** Write the executed word as $F^{a_0}G F^{a_1}\cdots G F^{a_q}$, allowing zero even-run lengths, put $L=b+q$, and set $e_0=L$ and $e_i=L-\operatorname{position}(G_i)$ for $1\le i\le q$ with one-based positions. Then $e_j-e_{j+1}=a_j+1$ and $e_q=a_q$. In the affine numerator $2^L Z-J$, the subtraction is
+$$
+ J=2^L+\sum_{i=1}^q3^{i-1}2^{e_i}-3^q.
+$$
+Indeed in the coordinate $Z-1$ the maps are multiplication by $2$, and $z\mapsto(2z-1)/3$; accumulating their subtractions and shifting back gives the formula. The [exact cancellation criterion](#exact-cancellation-at-a-ternary-inverse-bridge) implies $J=3^h M$ with $M\ge1$ and $3\nmid M$. Take $h>q$ throughout. Because $J\le C_q 2^L$ and $J\ge2^L-3^q$, for all sufficiently large $h$,
+$$
+ \ln M=(b+q)\ln 2-h\ln3+O_q(1),\qquad b\gg_q h.
+$$
+One may assume $b\le2(\log_2 3)h$, since larger budgets already satisfy the desired bound. In particular $\ln(h+b+3)=O(\ln h)$.
+
+At the binary end, $2^{a_q}\mid(J+3^q)$, so $a_q\le v_2(3^{h-q}M+1)$. If $a_q=0$ no estimate is needed. Otherwise $M$ is odd. For $M=1$ the order is at most $2$ by reduction modulo $8$. For $M>1$, [Yu, Theorem 2](https://doi.org/10.1007/s11511-013-0106-x) applies at a prime over $2$ in the fixed field $\mathbb Q(\zeta_3)$, to the units $3,-M$ with exponents $h-q,1$. They are multiplicatively independent since $3\nmid M$, and the product is not $1$. The rational heights are $\ln3,\ln M$, and the valuation of rational numbers in this fixed field differs from $v_2$ by at most the fixed normalization factor. With the field, prime and number of bases fixed, (1.27) gives
+$$
+ a_q\ll(1+\ln M)\ln h.
+$$
+
+**Accumulate the other even runs from the real end.** Put $d_0=1,d_i=3^{i-1}$ for $i\ge1$, and for $0\le i<q$ put $U_i=\sum_{j=0}^i d_j2^{e_j-e_i}$. Then $\ln U_i\ll_q 1+\sum_{j<i}a_j$. The omitted terms minus $3^q$ are nonzero: the first omitted term has ternary order $i$, and every later term and $3^q$ has higher order. They have absolute sum at most $C_q2^{e_{i+1}}$. Thus
+$$
+ 0<\left|\frac{3^h M}{2^{e_i}U_i}-1\right|\le C_q2^{-(a_i+1)}.
+$$
+[Matveev's real logarithmic-form bound](https://doi.org/10.1070/IM2000v064n06ABEH000314) for positive rational bases gives a lower bound on the logarithm of this absolute value by $-C_q(1+\ln M)(1+\ln U_i)\ln h$. Here the bases are $3,M,2,U_i$ after removing units, the exponent sizes are $O(h)$, and the form is nonzero by the preceding remainder calculation. Corollary 2.3 does not require multiplicative independence. For a relative difference smaller than $1/2$ the absolute value of its real logarithm is at most twice the relative difference, so the logarithmic-form estimate gives the stated bound; larger differences already bound $a_i$ by a constant depending on $q$. Consequently, with $X=(1+\ln M)\ln h$,
+$$
+ a_i\ll_q X\left(1+\sum_{j<i}a_j\right)\qquad(0\le i<q).
+$$
+Induction gives $1+\sum_{j<i}a_j\le (1+C_q X)^i$; adding $a_q=O(X)$ yields $b\ll_q X^q$. Since $b\gg_q h$, this forces $1+\ln M\gg_q h^{1/q}/\ln h$. Substituting back into the real-size identity and absorbing the additive constants proves the claimed effective gap.
+
+This is an exclusion for specified renewal bridges, not a merger construction. The effective power gain deteriorates with $q$; in particular it does not exclude paths with growing odd count and many short runs. For the original conjecture the open implication is still that every positive $n>1$ has either a finite forward descent or a finite meeting $T^i(n)=T^j(m)$ with $0<m<n$. Such a witness for each $n$ would imply convergence by strong induction, since the smaller point reaches $1$ by the induction hypothesis and equal iterates share their future.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
