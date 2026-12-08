@@ -388,7 +388,7 @@ d = int(b["d0"])
 assert d == 43413009752689179515368662
 assert b["phase2"]["R_prop_steps"] == 160
 assert int(b["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]) < d
-assert F(b["fix6_phase3_tail"]["Z_final_lo_sci"]) >= F(14550,10**8)
+assert F(b["fix6_phase3_tail"]["Z_final_lo"]) >= F(14550,10**8)
 assert b["fix4_prop_6_11"]["lt_2_neg29_for_all_j_ge_Jc"]
 assert F(14550,10**8) - F(1,2**29) - F(1,2**32) > F(1,2**13)
 assert 195 + F(25*66180,11) + 1 < F(76,11)*2**20
@@ -396,7 +396,7 @@ assert 200*4 + 317*d < 200*2**86
 assert 3**200 < 2**317
 D = 184*2**77
 u = 1189*D//10000
-v, w = 6*u//5, 36*u//25
+v = 6*u//5
 w = 6*v//5
 assert 2**19 < 3**12
 assert 19*(v+w) - 5*(D+u) > 0
