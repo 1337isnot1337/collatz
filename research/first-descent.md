@@ -5504,3 +5504,50 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
 For (1) implies (2), at a partial seed $v$ whose next allowed bit starts at index $\ell$, choose an admissible witness at $a$. Any completion with no next one below $a$ is $v+2^as$ for $s\ge0$. The common outgoing parity word sends the lift to the old target plus $3^qs$; a strict descent remains strict by its slope below one, and a meeting stays smaller by increasing its incoming seed by $2^b3^{q-r}s\le2^as$. Otherwise the first new one is at one of the finitely many indices $\ell\le p<a$. Recurse at $v+2^p$ with next allowed index $p+1$ and one fewer available bit. At zero remaining bits there are no children. All partial seeds belong to $S$, so every requested witness exists by (1). Induction on the number of remaining bits gives a finite tree. Take $H$ to be the maximum of $d$ and its witness clocks. Follow the low $H$ bits of any integer in (2); every followed child consumes one of the at most $k$ ones, and every witness lifts when the next one is past its clock. This gives (2). The reverse implication is immediate from the global bit bound in $S$. The same proof gives the equivalence with strict descent alone if admissible is replaced by strict descent in both clauses.
 
 The argument requires a witness at each partial seed, not a density result on the set of all integers. A matched ternary merger alone is not a substitute: $3$ is a smaller predecessor of $5$, but this single inverse-odd word at clock zero fails for the arbitrarily close dyadic lifts $5+2^Hs$ with $3\nmid s$. This is a counterexample to transport of that word, not to coverage by other words. A finite clock cap neither proves that an unclosed seed lacks every witness nor establishes (1) for the remaining roots. The next pointwise step is to find an admissible certificate for each still-uncovered sparse completion, or a separate descent argument that covers them.
+
+
+### Three late six-high classes and the sharp finite-tree clock
+
+Use the positive shortcut map $T(x)=x/2$ for even $x$, and $T(x)=(3x+1)/2$ for odd $x$. For each of the three residues in the table, every $n\ge2^{71}$ in that class modulo $2^{94}$ with at most twelve ones below bit $H$ has a strict drop or a meeting with a smaller positive source by outgoing clock $H$. Each residue has six low ones. The representative clock is its literal first drop, not a bound for the entire class.
+
+| Residue | Representative clock | $H$ |
+| --- | ---: | ---: |
+| 2475880078570760584157986887 | 127 | 753 |
+| 4951760157141521108186431559 | 129 | 928 |
+| 2475880078570761099554062363 | 153 | 1002 |
+
+Both inner-merger block widths agree on 25,005,221 partial nodes, 549,681,782 literal completions, 9,715,381 merger cuts, and no below-floor leaves. The preceding sparse-tree induction applies: a next one below a certificate clock selects a checked child; otherwise a shift by a nonnegative multiple of $2^a$ lifts the certificate at clock $a$. The incoming seed moves by no more than the start. The replay selects only the three named roots from the pinned mask, and both widths abort if a required clock exceeds 2,000. This is one of the two clock-127 roots. The depth-94 branch now has 31 outstanding classes: 24 five-high, three six-high and four seven-high, with five earlier six-high classes at depth 90. For the three six-high roots still open here, the representative clocks are 126, 127 and 180.
+
+~~~sh
+set -o pipefail
+# Use the same two inner-merger executables as in the preceding section.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth94-seven-high.json --first-high 94 --high 6 \
+  --clock 127 129 153 \
+  --root 2475880078570760584157986887 4951760157141521108186431559 2475880078570761099554062363 \
+  --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-selected127-153.json
+~~~
+
+**Optimal clock for the full admissible rule.** In the preceding finite-tree criterion, let $\tau(v)$ be the earliest admissible outgoing clock at $v\in S$, and use the value $\infty$ if no witness exists. At each fixed $a$ the full admissible search is finite: $r\le q$ and $2^b3^{q-r}\le2^a$ imply $b\le a$, so one can search the binary inverse tree up to length $a$ at $T^a(v)$. Assume every $\tau(v)$ is finite. Run the proof's tree with the earliest clock at every partial and complete node, and let $M$ be the maximum clock visited. The tree is finite by induction on the remaining bit budget. For any $v\in S$, tracing its actual bits gives a visited node whose certificate lifts to $v$, so $\tau(v)\le M$. Conversely every visited node belongs to $S$, and one of them has clock $M$. Thus $M=\max_{v\in S}\tau(v)$, and the least uniform horizon with the low-bit condition is $\max(d,M)$: sufficiency is the tree transport, and necessity follows because it must cover every $v\in S$. This does not assert that the full rule's search terminates on any particular open root.
+
+**Why a literal witness does not certify optimality of a mixed replay.** The two-width replay uses literal descent at full leaves. Let $w$ have its ones at bits $0,1,3,4,39,91,143,161,344,468,712,844$, the clock-1002 witness in the last row. Scalar iteration gives first drop at 1002, but $x=T^{892}(w)$ already satisfies $x\equiv2\pmod3$ and $x<(3w+1)/2$. Thus $m=(2x-1)/3$ is a smaller positive odd predecessor with $T(m)=x$. The outgoing word has 563 odds, and the strict one-odd gate proves its slope is below one. In particular $\tau(w)\le892$ even though the recorded literal clock is 1002. This refutes the inference from a maximum literal leaf to a sharp mixed-certificate bound; it does not determine the sharp bound for the whole row. To compute that bound one would need earliest certificates also at full leaves, or a matching lower-bound witness that rules out all earlier admissible incoming words.
+
+~~~sh
+python3 - <<'PY'
+w = sum(1 << p for p in (0,1,3,4,39,91,143,161,344,468,712,844))
+x, q = w, 0
+for a in range(1, 1003):
+    q += x & 1
+    x = (3*x+1)//2 if x&1 else x//2
+    if a == 892:
+        assert q == 563 and x%3 == 2 and x < (3*w+1)//2
+        m = (2*x-1)//3
+        assert 0 < m < w and m&1 and (3*m+1)//2 == x
+    if x < w:
+        assert a == 1002
+        break
+else:
+    raise RuntimeError("no claimed first drop")
+PY
+~~~
