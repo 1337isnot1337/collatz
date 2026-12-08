@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [fixed-period seed comparison](forward-density.md#fixed-period-seed-selection-and-the-residue-wise-splice) credits Lau’s exact period selection and distinguishes the new conditional full-support splice from joint-law floors.
+
 The [exceptional-fall comparison](mergers-and-sieves.md#matching-ternary-valuations-at-one-exceptional-fall) separates backwards precision transport from inverse-tree counts and already supplied merger histories.
 
 The [finite return word comparison](mergers-and-sieves.md#finite-return-words-and-expanding-repetitions) distinguishes the cofactor cylinder and height estimate from general parity conjugacy and rational-cycle results.
