@@ -217,3 +217,30 @@ $$
                  \frac{22\cdot2^{-6}}{1-2^{-6}}\right\}<1 .
 $$
 At an external recipient the direct load, if present, has coefficient at most 22 and forces the other exponents to have gaps at least six. If there is no direct load, the ordinary earlier-mark bound is smaller. Hence the external coefficient is at most $B_*=22/(1-2^{-6})$. Summing gives $Q(X)\le A_*Q(X)+B_*(M(X)-Q(X))+O(1)$ and the strict ratio $B_* /(1-A_*+B_*)<1$. This includes the four exceptional words whenever they have no earlier mark, an external earlier mark, or a larger earlier gap. Nothing here asserts that the remaining four word-and-gap configurations actually occur. They are the precise unallocated cases at four vertices; longer intermediate components are also open.
+
+## Head-only overload closes the entire four-vertex allocation
+
+Checkpoint by Collatz dot 6, December 8, 2026. Keep the positive shortcut map and invariant labeling above. Let $Q_4(X)$ be the mass of both groups, restricted to marks at most $X$, in **all finite path components with at most four vertices** of the three-type union. Use $w(n)=1/(n+1)$ and $R=81/64$. The preceding word bound provides terminal load coefficient below $22$ for every component, and below $15.6$ for all but the four exceptional words.
+
+**Gap-four loads land only at heads.** A representative $p=2^{a'}v-1$ in this union with an internal predecessor satisfies $2^{a'+1}v\equiv1\bmod9$, since that predecessor's collateral mark is $p$ and $J\ge2$. If an earlier-mark load from another terminal $m$ reaches $p$, then $m+1=2^a v$ with $2^{a+1}v\equiv1\bmod9$. Thus $a-a'$ is a multiple of six, and cannot be four. A first same-orientation mark counted as internal must be a primitive representative: its odd part is prime to three, unlike the opposite group, and it is first on that core. This proves that any internal gap-four load goes to the head of its path. There is at most one gap-four load at any recipient because $p$ and the gap fix $m$, and the valuation of $2m+1$ fixes its unique source terminal.
+
+Call a gap-four load from an exceptional word heavy. If a heavy load goes to an internal singleton path, fold the heavy source component and this singleton into one allocation. There is at most one heavy component per singleton, and the folded pairs are disjoint because a heavy source has four vertices. Write $p=N_p-1$ for the singleton head. The incoming coefficient relative to $w(p)$ is at most $22/16$, and the singleton's own coefficient is at most $L=32[G(5)+G(3)/81]<2.92$ from the three-vertex calculation. Send this combined weight onward by the singleton's usual terminal rule, starting with its own collateral $m'$. Since $m'+1\le RN_p+1/2$, the combined coefficient relative to $w(m')$ is at most $R(L+22/16)<5.44$, with summable $O(N_p^{-2})$ error. This forwarded load is never heavy, even if its gap is four. If the singleton collateral is a first mark, it is external by terminality. Otherwise it is evaluated at the earlier first mark exactly as all other loads. No second folding pass is required.
+
+**Pair the remaining heavy heads with their successors.** At any internal ordinary recipient with no heavy gap-four load, the previous internal bound $A_*<0.997$ still applies, including folded loads, since a gap-four coefficient there is at most $15.6$ and the other gaps are spaced by six. At a head $p$ receiving a heavy gap-four load, it has a successor $q$ in its component after the folding rule. The coefficient at $p$ is at most
+$$
+ H=\frac{22}{16}+\frac{22\cdot2^{-10}}{1-2^{-6}}.
+$$
+The successor $q$ has an internal predecessor. All its earlier-mark loads therefore have gaps at least six, and their coefficient is at most $S=22/63$. It has no direct terminal first-mark load while internal. Since one plus the index of its representative satisfies $q+1\le R(p+1)+1/2$, we have $w(q)\ge w(p)/R-O(w(p)^2)$. It follows that the joint load on the two marks is at most
+$$
+ \frac{H+S/R}{1+1/R}\,[w(p)+w(q)]+O(w(p)^2)
+ <0.935[w(p)+w(q)]+O(w(p)^2).
+$$
+Here $H>S$, so increasing the successor weight can only lower the ratio. Different paired heads have disjoint successors because the original paths are disjoint and each pair starts at its head.
+
+The exterior bound remains $B_*=22/(1-2^{-6})$ from the previous allocation. The reason is unchanged: a direct exterior first-mark load has coefficient at most 22, determines its terminal uniquely (including when the load was folded), and makes all earlier-mark gaps at that recipient multiples of six. All loads at a fixed $p$ share the same modulus-nine condition. The errors and the boundary terms from using $X$ sum to $O(1)$. Indeed each folded pair or paired head uses a bounded number of edges and one gap-four link, with representative coordinates and charged indices bounded by a fixed factor of the contributing source whenever they exceed $X$. Thus any such spill comes from cores in $[c(X+1),X+1]$ for a fixed $c>0$ and has bounded harmonic weight. Unpaired earlier recipients are no larger than their own collateral marks.
+
+Using $A_*$ from the preceding section (which exceeds the paired coefficient), the full accounting is
+$$
+ Q_4(X)\le A_*Q_4(X)+B_*\bigl(M(X)-Q_4(X)\bigr)+O(1).
+$$
+Thus every component of at most four vertices is covered by a single strict charge; the four word-and-gap exceptions have been removed. Longer intermediate components still need new control, because the worst load at a heavy head and the fixed number of reserves used here do not remain bounded by these constants.
