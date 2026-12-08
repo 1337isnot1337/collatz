@@ -7595,3 +7595,31 @@ Strict convexity, \(m(0)=1\), negative derivative at 0, and growth to infinity g
 A hit at a smaller shifted label \(H\) gives \(H-1<Z-1\) in the same forward orbit component, sufficient to settle that start if all smaller positive starts reach one. The unbounded *actual* first-passage law is not established: unlike the killed policy, the survivor fraction is one, and the residue counting error is uncontrolled beyond the logarithmic horizon. Nor does this deterministic choice control all mixed even counts. The next mathematical question is whether choosing extra even steps before a later dead digit, rather than paying on the decision that exposes it, can strictly improve the cost down to \(\gamma\) or below.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding forced-branch comparison.*
+
+### All renewals after the selected prefixes still cover exponentially few lifts
+
+Fix \(h\ge2\), \(C=2\cdot3^{h-1}-1\), and \(\epsilon=0\) or 1 with the corresponding unit choice and selected prefix above. Thus \(F^C(Z)=3^Cw\) and the prefix ends at \(Y=2^{C-\epsilon}w\equiv2\bmod3\). On positive integers use \(T(x)=x/2\) for even \(x\), \(T(x)=(3x+1)/2\) for odd \(x\); on shifted labels at least 2 the inverse steps are \(F(V)=2V-1\) and \(G(V)=2V/3\) when \(3\mid V\). Put \(\gamma=\log_2(3/2)\), \(B=C-\epsilon-\gamma C>0\) and \(m_*=\sqrt{3}/(2\sqrt{2}-1)<1\).
+
+Allow **every** finite legal inverse suffix from \(Y\), with no policy restriction. A first smaller arrival must end at a \(G\) since \(Y>Z\) and \(F\) increases all positive shifted labels. In application order its suffix is described by \(q\ge1\) successive blocks \(F^{j_i}G\) with \(j_i\ge0\). For every fixed
+\[
+ 0<\eta<\frac{\ln 3}{\ln(3m_*)},
+\]
+the relative natural density of cofactors admitting an actual strict smaller arrival by \(q\le\lfloor\eta\log_3 w\rfloor\) exists. It equals the ternary measure \(P_{\mathrm{all}}\) of the union of all legal subunit-slope suffixes, and
+\[
+ P_{\mathrm{all}}\le \frac35\,2^{-2B}.
+\]
+The horizon includes a fixed range of multipliers above one. All statements still hold under an additional fixed binary condition on the cofactor, such as a prescribed initial rise. The preceding repair policy also gives \(P_{\mathrm{all}}\ge 2^{-\kappa(B+1+\gamma)}\) with its own exponent \(\kappa\).
+
+**Class and prefix count.** For a fixed word, each \(F^jG\) is legal on one residue class modulo three and maps that class onto the full 3-adic integers with unit coefficient in the free variable. Iterating proves that its legal inputs \(Y\) form exactly one class modulo \(3^q\). The first count \(j_1\) must be odd to agree with the fixed unit \(Y\equiv2\bmod3\), and then the relative measure is \(3^{1-q}\). Define \(S_q=\gamma q-\sum_i j_i\), so full slope is \(2^{B-S_q}\). Take the abstract finite words with \(j_1\) odd that first cross \(S>B\) at their last block. These are prefix-free as count words, regardless of overlap among their residue classes. For the product probability on the counts with probabilities \(p_j=(3/4)4^{-j}\), the word weight is \(3^{-q}2^{2S_q}\). The first-crossing words together have product probability at most \(\sum_{j\ \mathrm{odd}}p_j=1/5\). Their legal-input union has measure at most the sum of \(3^{1-q}=3\,2^{-2S_q}\prod_i p_{j_i}\), at most \((3/5)2^{-2B}\). A longer word with subunit slope does not enlarge the union beyond these first-crossing prefixes.
+
+**Physical arrivals through the growing horizon.** For \(Z\ge M\ge2\), at a first actual drop all earlier block inputs \(V\) are at least \(Z\). The exact block output is \(2^{j+1}(V-1+2^{-j})/3\), hence at least \(2^{j+1}V(1-1/M)/3\). Since \(Y\ge 2^B Z/2\), a first drop after \(q\) blocks requires \(S_q+q\delta_M>B-1\), for \(\delta_M=-\log_2(1-1/M)\). For \(s=3/2\), the sum of \(2^{s(\gamma-j)}/3\) over all \(j\ge0\) is \(m_*\); the inequality \(m_*<1\) follows by squaring \(2\sqrt2>1+\sqrt3\). The number of candidate count words satisfying the necessary inequality is at most
+\[
+ K(3\rho)^q,\qquad K=2^{-s(B-1)},\qquad \rho=m_*2^{s\delta_M},
+\]
+by summing \(2^{s(S_q+q\delta_M-B+1)}\) over all count words, including those with even first count. Choose \(M\) large enough that \(\rho<1\) and \(\eta\ln(3\rho)<\ln3\). Their union of residue classes then has relative measure at most \(3K\rho^q\). For cofactors at most \(X\), the error in counting that union is at most \(K(3\rho)^q\), since each class contributes error at most one. Sum over \(N<q\le\lfloor\eta\log_3 X\rfloor\): the relative main term tends to zero as \(N\to\infty\), and the total absolute error is \(O((3\rho)^{\lfloor\eta\log_3 X\rfloor})=o(X)\).
+
+For each fixed clock cap \(N\), only finitely many words can first drop for \(Z\ge M\), by the same constraint on \(\sum j_i\). There are also finitely many subunit-slope words through \(N\). Each word gives an affine map of \(Z\) with strictly negative constant term and slope never one. Legal subunit-slope words always give actual drops, and each fixed greater-slope word gives actual drops only at finitely many starts. Hence actual and affine crossing sets at fixed cap have the same density. Taking the tail bound into account proves equality with \(P_{\mathrm{all}}\) at the stated growing cap. The cap eventually admits each fixed prefix.
+
+A strict smaller label \(H<Z\) yields a positive source \(H-1<Z-1\) whose forward orbit contains \(Z-1\); if all smaller starts reach 1, that settles \(Z-1\) by strong induction. This result bounds every continuation after the stated prefixes, not other prefixes or other physical cuts. The missing transfer is a bound on actual first smaller arrivals beyond the logarithmic clock, where the count of possible ternary classes can dominate the interval length. To reach the remaining cofactors by a different construction, the alternative must avoid paying the full initial reserve slope \(2^B\) or use a later cut while comparing to the original start.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding repair and forced-branch comparisons.*
