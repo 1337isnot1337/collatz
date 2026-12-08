@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [rational phase comparison](exceptional-paths.md#real-cycle-arcs-versus-period-overlap) distinguishes the two real arc bounds from the usual period-sum mismatch test.
+
 The [exact renewal comparison](mergers-and-sieves.md#exact-cancellation-in-reserve-renewal) separates paired-cut cancellation from fixed-word transport and credits the two-logarithm bound.
 
 The [junction order comparison](exceptional-paths.md#binary-junction-order-from-the-first-periodic-mismatch) distinguishes open forward connectors and first mismatches from cycle closure and paired inverse reserves.
