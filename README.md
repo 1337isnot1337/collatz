@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Rational mismatch order](research/first-descent.md#the-first-rational-parity-mismatch-orders-all-nonzero-connectors): the first wrong parity separates long connector corrections when motif phases have subexponential height.
+
 [Long connectors](research/first-descent.md#long-connectors-leave-an-exact-repeated-pattern-precision-alternative): charge two repeated stretches even across a long gap, and identify exact binary and ternary ties for more stretches.
 
 [Overlapping ternary reserves](research/descent-or-merger.md#overlapping-ternary-reserves-charge-extra-even-inverses): a mixed inverse bridge pays for the precision shared by its two endpoint labels, even with arbitrarily many switches.
