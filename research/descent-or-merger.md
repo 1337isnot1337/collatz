@@ -9029,3 +9029,18 @@ w_4=-826+9P/8=-826+3^{25}2^{37}t .
 This is positive and \(65\bmod81\), giving the genuine \(J'=3\) index \(k_4=(32w_4-55)/81\). Indeed \(a'=(4w_4+1)/9\) is odd, \(9k_4+7=8a'\), and \(27a'\equiv3\bmod4\). Despite increasing the seed slope, the **index** decreases: \(81(k_3-k_4)=48w_3-32w_4+4=12P-8748>0\) for every \(t\ge1\).
 
 The signed seeds \(-826\) and \(9(-826)+2=-7432\) reach \(-1\) in 16 steps with four odd inputs, and \(-61\) in 37 steps with 19 odd inputs, respectively. To replay, use the same finite command above with rows \((-826,16)\) and \((-7432,37)\), giving \((4,-1)\) and \((19,-61)\) in the order printed. The lifted coefficients are \(2^{37-16}3^{25+4}\) and \(2^{37-37}3^{27+19}\), exactly those at the two original endpoints. Thus this gives a fourth strict rank decrease, on the same entire cylinder and without prescribing further digits. No fourth \(J'=2\) bridge was needed. The first remaining implication for this line is either a terminating rank move from the new \(-826\) shadow to a resolved pair, or a rank-move rule for every prescribed outstanding pair (including signed bases outside this branch).
+
+### Dividing the parameter by a power of three gives a fifth decrease
+
+The parameter already contains powers of 3, so a negative **relative** ternary exponent can still give an integer seed on every lift. Put
+\[
+ w_5=-3463+2^{10}(w_4+826)/3^5=-3463+3^{20}2^{47}t .
+\]
+Here \(4(-3463)+1=-19\cdot3^6\), and \(4(w_5+3463)\) is divisible by \(3^8\). Consequently \(a_5=(4w_5+1)/3^6\) is odd, \(2^7a_5\equiv7\bmod9\), and \(a_5 3^7\equiv3\bmod4\). The genuine index is \(J'=7\) with
+\[
+ k_5=(128a_5-7)/9=-271+2^{56}3^{12}t
+ < -327+2^{42}3^{21}t=k_4 .
+\]
+The inequality holds for every \(t\ge1\) since \(k_4-k_5=-56+2^{42}3^{12}(19683-16384)t\).
+
+The signed rows \((-3463,26)\), \((-31165,47)\) in the same replay reach \(-1\) and \(-61\) with respectively 9 and 24 odd inputs. Their lifted coefficients are \(2^{21}3^{20+9}\) and \(3^{22+24}\), as required. Thus \(k>k_1>k_2>k_3>k_4>k_5\) is a chain of strict label-preserving decreases on every lift of the protected cylinder. The fixed signed endpoint distinction still precludes a direct finite-word merger there. The next question is whether signed rank transport can be iterated by a rule on the unused binary and ternary valuations, or whether one needs an independent argument on the smallest signed-compatible targets. These five moves are not a termination argument.
