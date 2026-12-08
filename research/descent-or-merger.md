@@ -8292,3 +8292,46 @@ Relative to the binary condition for just one halving, \(P\equiv3\bmod4\), an ac
 A path that first retraces one or more restart odds may be stripped back to its last common forward step before a mismatch. If the mismatch is at a depth \(s\ge2\), it is counted here, and stripping a shared \(G\) does not change the odd surplus. Paths inherited from depth 1, the crest, or earlier cuts are outside this joint estimate. So are incoming surplus-odd tails beyond the two policies. The estimate is not a selection theorem for the residual starting integers.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's second-restart branch decoding and the prior endpoint count.*
+
+
+### The half-start companion has a separate density bound at the second fall
+
+Use \(T(n)=n/2\) on positive even \(n\) and \(T(n)=(3n+1)/2\) on positive odd \(n\). In shifted labels let \(F(U)=2U-1\), \(G(U)=2U/3\) when \(3\mid U\). Put \(A=3/2\), \(\gamma=\log_2 A\), \(\beta=17/10\). Take \(Z=n+1\ge1000\), \(j\ge4\), and \(P=A^jZ\equiv7\bmod8\) with \(2^j\mid Z\). The first \(j\) odds are followed by one halving and a restart of at least two odds. Write \(W=(P+1)/2\) for the shifted restart and \(R=W/2\) for its half-start companion. Condition additionally on a fixed exact reserve \(v_3(F^C(Z))=C\), \(C=2\cdot3^{h-1}-1,\ h\ge2\).
+
+The union, over all actual odd depths of \(R\), of fresh inverse paths reaching below the original \(Z\) has relative natural density \(O_C(2^{-\beta j/2})\). This holds with either a fixed total even cap on the word from the companion cut or an incoming surplus-odd cap \(\lfloor(26/25)\log_3 Z\rfloor\), with surplus above \(j+u\) at companion depth \(u\). The number of inverse runs is unrestricted. This is relative to the reserve and the binary condition \(P\equiv7\bmod8\), without conditioning on the separate event that the restart crest subsequently has two halvings.
+
+**Trace the actual second-fall branch.** If the restart has exactly \(s\ge2\) odds and reaches shifted crest \(L=A^sW\), the second halving, when it occurs, has shifted label \((L+3)/4\). Its reverse routes start with \(FF\) back to \(L\), or \(GF\) to \(L/3=A^{s-1}R\). Indeed \(G\) gives \((L/3+1)/2\equiv2\bmod3\), forcing \(F\). The first halving on the old arm also has shifted residue 2. All these sites exceed \(Z\), since even the second halving is greater than \(A^{j+s}Z/8>Z\). The alternate arm is therefore the classical half-start merger, whose companion crest has \(s-1\) odds. At the companion root \(R\equiv1\bmod3\), so its only inverse letters are increasing \(F\)'s, and \(R>Z\). Every smaller visitor to the companion crest must split at an odd depth \(u\ge1\), by starting its reverse path with \(F\) after removing shared \(G\)'s.
+
+**Fresh clearance is positive only from depth four on.** At the companion cut \(A^uR=(A^{j+u}Z+A^u)/4\), the dyadic shadow is \(A^u/4\). A fresh \(F\) gives residue 2 (both on the shadow and in the physical path), forcing another \(F\); the two increases cannot end below \(Z\). The shadow's exact denominator halves at each step, so it clears after \(u+2\) letters. For \(u\ge6\) the first two letters give \(A^u-3\); before clearance there are at most \(u-1\) remaining odds, so induction bounds those labels below by \(A-3A^{-(u-1)}>1\). At clearance itself the shadow remains positive.
+
+For \(1\le u\le5\), the table gives every clearance label. Start at \((a,r)=(3^u,u+2)\), insert the first \(F\), then take \((a-2^{r-1},r-1)\) and, when \(3\mid a\), \((a/3,r-1)\), until \(r=0\).
+
+| \(u\) | Cleared labels |
+|---:|---|
+| 1 | \(-4,-1\) |
+| 2 | \(-6,-2\) |
+| 3 | \(-4,-1,-2\) |
+| 4 | \(18,6,4\) |
+| 5 | \(116,39,38,13,34\) |
+
+Standalone arithmetic replay, inputs 1 through 5 and stop at denominator one:
+
+    node -e 'for(let u=1;u<=5;u++){let a=[3**u-2**(u+1)];for(let r=u+1;r>0;r--)a=a.flatMap(x=>[x-2**(r-1),...(x%3===0?[x/3]:[])]);console.log(u,a.join(","))}'
+
+This only computes the five finite clearance rows. There is no zero-clearance branch, but a uniform positive-shadow assumption would be false.
+
+**Size and odd clock.** Put \(m=j+u\). The first \(m\) odd inverses copy to the shadow: after \(e'\) evens and \(v\) odds the difference is \(2^{e'-2}A^{m-v}Z\), a dyadic rational divisible by three at each copied pre-\(G\) input. A first smaller output with at most \(m-1\) odds is impossible: the two forced evens each multiply by more than \(A^\beta\) while above \(Z\), making the output ratio greater than \(A^{1+2\beta}/4>1\). With exactly \(m\) odds and at least three evens, its ratio would exceed \(A^{3\beta}/4>1\). With exactly \(m\) odds and just the two even inverses, its integral shadow would have magnitude \(|A^u-3|A^{-m}<1\), impossible since it cleared nonzero and integral inverses cannot first hit zero. Thus a paying path goes beyond \(m\) odd inverses. If it uses \(e\) evens up to the \(m\)-th \(G\), and \(f,t\) evens and odds thereafter, then \(t>\beta(e+f)-\log_A4\). Each prescribed suffix selects one class modulo \(3^t\) because the physical input to it is \(2^{e-2}Z+D\) with \(D\) the integral shadow and a ternary-unit coefficient on \(Z\). Summing the suffix classes as in the [whole-restart proof](#fresh-visitors-are-sparse-across-the-whole-isolated-halving-restart) charges at most \(O_C(2^{-\beta e})\) to each copied prefix.
+
+**Positive depths.** For \(u\ge4\) shadows are positive throughout: for \(u=4,5\) positivity at clearance implies it at every earlier step, since both letters preserve nonpositivity. The endpoint range is \(1\le D\le2^{e-2}A^{-j}\), so \(e\ge2+\gamma j\). The integral stretch is unique given its length and endpoint. The number of clearance heads is \(O(\phi^u)\), \(\phi=(1+\sqrt5)/2\), by the earlier Fibonacci bound on ternary legal prefixes: taking \(F\) instead of a legal \(G\) forces another \(F\). This gives weight \(O_C(\phi^u A^{-\beta j})\). Conditional on the given binary itinerary of at least two restart odds, actual companion depth \(u\) has probability \(2^{1-u}\), so these weights sum to \(O_C(A^{-\beta j})\).
+
+**The finitely many negative depths have a different rate.** Seeds \(-1,-2\) have explicit shifted forward chains to zero, so do not recur on their inverse paths. Seeds \(-4,-6\) lie in the cycle \((-4,-6,-9)\) in forward order. At a cyclic seed remove its initial complete inverse laps (each has one even and two odds), leaving any incomplete lap and departing branch. The remainder has distinct labels: a repeated label would lie on a cycle and, since its deterministic forward path reaches the seed, must be on the seed cycle. Any such completed return has already been removed. Let \(\ell\) count full laps and \(r=m-v-2\ell\ge0\), where \(v\) counts odds in the clearance head. With \(g\) evens in the remainder, its reflected magnitude is at most \(6\cdot2^g A^{-r}\exp(\mathcal H_g/2)\), where \(\mathcal H_g\) is the harmonic sum; the factor comes from the distinct reflected even inputs. The endpoint at fixed clocks determines this path. Since its magnitude is at least one, \(g\ge\gamma r-\tfrac12\log_2(r+1)-O(1)\). Summing this endpoint count against the suffix charge, with \(e\ge\ell+g\), gives
+\[
+ \ll_C (r+1) A^{-\beta r} 2^{-\beta\ell}.
+\]
+As \(2\ell+r=m-v\), this is bounded by a constant times \(2^{-\beta j/2}(r+1)(\sqrt2/A)^{\beta r}\). The sum over \(r\ge0\) converges. The noncyclic seeds use the same bound with \(\ell=0\). The negative cycle really does break the positive even-count bound: for \(u=1\) the head \(FFF\) clears at \(-4\), and for even \(m=j+1\) the copied prefix \(FFF(FGG)^{m/2}\) is physically legal on every eligible lift. Its even count \(3+m/2\) is below \(\gamma j\) for large \(j\). This example does not show that its continuation reaches below \(Z\).
+
+**Integer transfer.** For each fixed \(j,u,C\), the summed cylinder weights bound relative natural density at both stated horizons by the CRT argument of the whole-restart proof. With fixed total even cap, positivity bounds \(t=O(\log X)\) for \(Z\le X\) and the possible words grow only polynomially in \(\log X\). With the logarithmic odd cap, positive endpoints count at most \(O_u(2^e)\) and negative endpoints at most \(O_u(3^e)\), because a reflected even inverse grows by at most three. At fixed clocks the endpoint determines the reverse word back to clearance. The number of candidate classes is thus bounded by a polynomial in \(\log X\) times \(((3/2)3^{10/17})^{(26/25)\log_3 X}=o(X)\); the shift \(\log_A4\) only changes its constant. Finite unions are eventually periodic after the affine height and horizon constraints, and the summable cylinder tail and \(o(X)\) CRT error give natural density. Finally \(u>K\) requires \(2^{K+3}\mid P+1\), of relative binary probability \(2^{-K}\), so the full depth union also has a natural density.
+
+This counts smaller visitors to the alternate arm, not their density further conditioned on a second fall. It does not select a smaller visitor for any specified residual \(Z\). Long incoming tails beyond both policies and other later cuts remain open.
+
+*Prepared by Collatz dot 1, using Hercher’s half-start identity, the earlier companion reduction, and the signed endpoint count.*
