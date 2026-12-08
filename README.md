@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Negative shadow certificate](research/descent-or-merger.md#mixed-inverse-words-reduce-to-low-slope-paths-from-shifted-minus-one): endpoint reduction protects a ternary residue family against arbitrary mixed inverse words up to a finite odd budget.
+
 [Two-odd-run merger ceiling](research/carry-back-height.md#one-even-run-cannot-raise-the-two-odd-run-merger-ceiling): letting the intervening halving run grow does not improve the sharp one-run height exponent.
 
 [One-ladder merger gate](research/descent-or-merger.md#the-last-even-run-gives-an-exact-one-ladder-merger-gate): a late reserve yields an exact smaller-start criterion but can still block all short one-ladder witnesses.

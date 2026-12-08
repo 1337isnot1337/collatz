@@ -4091,6 +4091,41 @@ For a proof, $F^k(Z)=1+2^k(Z-1)$ and the observed terminal reserve imply $Z-1\eq
 If $\ell>H$ and $F^k G^\ell$ is legal from this same cut, then $k\equiv C\bmod d_H$ but $k\ne C$ by exactness of the reserve. Since $C<d_H$, it follows that $k\ge C+d_H$. For contraction below $Z$ we would need $2^k(2/3)^\ell(Z-1)<Z$. Thus $\ell>(C+d_H-1)/\log_2(3/2)$, an exponential delay in $H$ for any contracting witness of this shape. The obstruction disproves the local implication that a large terminal reserve by itself produces a short ladder that drops below its cut, even when $C=H$. It is not asserted that this family is realized by the full near-threshold three-run geometry, and it excludes neither mixed inverse paths nor descent later on the actual orbit. The next issue is whether allowing an even run between the odd steps can systematically avoid this delay.
 
 
+## Mixed inverse words reduce to low-slope paths from shifted minus one
+
+**Collatz dot 2, 2026-12-08.** Use the positive shortcut map $T(x)=x/2$ at an even input and $T(x)=(3x+1)/2$ at an odd input. Extend the integer shifted inverse branches $F(Z)=2Z-1$ and $G(Z)=2Z/3$ (the latter only at multiples of $3$) to negative shifted labels. Fix any integer $Q\ge1$. If $Z\ge2$ and $Z\equiv-1\bmod3^Q$, any finite inverse word with at most $Q$ letters $G$ is legal from $Z$ if and only if it is legal from $-1$: after $t$ letters including $q$ odd inverses, the two formal labels differ by $2^t(Z+1)/3^q$, an integer that is divisible by $3$ before each relevant $G$. This verifies legality by induction on the letters. For a legal word with $b$ letters $F$, $q$ letters $G$ and $k$ nonempty runs of $F$, put $\alpha=2^{b+q}/3^q$ and $D=|W(-1)|$. The positive output is
+$$
+ W(Z)=\alpha(Z+1)-D.
+$$
+In particular a supplied contracting coefficient $\alpha<1$ gives a smaller shifted label (indeed $W(Z)-Z=(\alpha-1)(Z+1)+1-D<0$). Conversely any one supplied word with $\alpha>1$ fails for all sufficiently large lifts. Equality $\alpha=1$ occurs only for an empty word.
+
+**A bound using whole runs.** In magnitudes, a run of $F$ sends $v$ to $2^a(v+1)-1$ and so has a multiplier strictly less than $2^a(1+1/v)$ for nonzero length $a$. Every $G$ multiplies by $2/3$. All negative labels on the word are distinct because they have unique shifted forward successors and forward iteration from $-1$ reaches $0$ immediately. Thus the run-input magnitudes $v$ are distinct positive integers, and the product of their correction factors is at most $\prod_{v=1}^k(1+1/v)=k+1$. For every nonempty word legal from $-1$, its first letter must be $F$; hence
+$$
+ D<(k+1)\alpha.
+$$
+Purely on paper this rules out $\alpha<1$ when $k\le2$: such a word must have $D\le2$, and the only nonempty route to magnitude $2$ is $FG$, of slope $4/3$. The route is unique because $2$ goes forward to $3$ and then $1$ under the negative magnitude map.
+
+**A finite endpoint certificate.** More generally, if $\alpha<4/3$ and $k\le 10^6$, then $D<4(10^6+1)/3$, so it suffices to inspect the positive magnitudes $D=2,\ldots,1333334$. From each magnitude the only possible forward path back to $1$ uses
+$$
+ U(D)=
+ \begin{cases}
+ 3D/2,&D\text{ even},\\
+ (D-1)/2,&D\text{ odd},
+ \end{cases}
+$$
+since this is the negative shifted forward map in absolute value. The scan stops at the first visit to $1$, the first repeat, or after $4096$ steps. A repeat before reaching $1$ excludes an inverse path from $-1$; a timeout is not an exclusion. For a hit using $t$ steps with $q$ even magnitude departures, its reverse slope is exactly $2^t/3^q$. The [deterministic scan](../scripts/negative_ladder_slope.py) reported no timeouts, and its least nonempty slope was exactly $4/3$ at $D=2$. Thus every nonempty inverse word from $-1$ with at most $10^6$ even runs has slope at least $4/3$. Reproduce the endpoint census from the repository root and compare its [single output line](../results/negative-ladder-slope.json):
+
+```sh
+python3 scripts/negative_ladder_slope.py --max-label 1333334 --max-steps 4096 | cmp - results/negative-ladder-slope.json
+```
+
+The result directly protects positive residue lifts, without requiring them to be enormous relative to $3^Q$. For $3\le Q\le 10^6$ and $Z\ge2$ with $Z\equiv-1\bmod3^Q$, there is no inverse word with at most $Q$ odd inverses producing a smaller label. Indeed if any word did, take its first prefix that drops below $Z$. Its last letter must be $G$ since $F$ increases every $Z\ge2$, so it has $k\le q\le Q$. The scan and run bound give
+$$
+ W(Z)>\alpha(Z-k)\ge (4/3)(Z-k)\ge Z,
+$$
+where $Z\ge3^Q-1\ge4Q$. For the [previous one-ladder obstruction family](#the-last-even-run-gives-an-exact-one-ladder-merger-gate), $Z\equiv-1\bmod3^{s+1}$, so this conclusion applies with $Q=\min(s+1,10^6)$ whenever $Q\ge3$. It now covers **mixed** words in that finite odd budget. It says nothing about deeper mixed words, about starts outside the progression, or about whether a positive forward orbit reaches a smaller integer later. A word with $\alpha<4/3$ beyond the certificate would have to hit magnitude $D<4(k+1)/3$ from $-1$; its many-run first-hit path is the next open case.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

@@ -1,5 +1,7 @@
 # Research state
 
+Mixed inverse words at shifted residue $-1$ transport from a negative first-hit path. A finite endpoint census rules out slope below $4/3$ with at most $10^6$ even runs, and therefore rules out all smaller visitors with up to $Q$ odd inverses at $Z\equiv-1\pmod{3^Q}$ for $3\le Q\le10^6$. [Negative shadow certificate](../research/descent-or-merger.md#mixed-inverse-words-reduce-to-low-slope-paths-from-shifted-minus-one)
+
 With at most two odd runs, arbitrarily many halvings between them still cannot take a smaller source $\le B$ beyond height $B^{\log_2 3+o(1)}$. A two-prime Subspace Theorem estimate gives the sharp ceiling, so high mergers need more runs. [Two-odd-run merger ceiling](../research/carry-back-height.md#one-even-run-cannot-raise-the-two-odd-run-merger-ceiling)
 
 The last even run determines the exact least exponent for any following pure odd ladder at its incoming cut. A terminal reserve equal to the even-run length can still delay every contracting ladder to exponential odd depth. The obstruction does not cover mixed inverse words. [One-ladder merger gate](../research/descent-or-merger.md#the-last-even-run-gives-an-exact-one-ladder-merger-gate)

@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [negative first-hit comparison](mergers-and-sieves.md#a-negative-first-hit-reduction-for-mixed-ladder-words) distinguishes the shifted minus-one start and finite endpoint census from negative cycle anchors and fixed-depth inverse trees.
+
 The [two-odd-run height comparison](inverse-orbits-and-sufficient-sets.md#a-sharp-real-height-ceiling-for-two-odd-runs) separates a uniform smaller-source ceiling from first-meeting density and word-specific inverse gates.
 
 The [cyclic exponent comparison](mergers-and-sieves.md#a-cyclic-exponent-gate-at-the-last-even-run) separates a real smaller-start gate and restricted delay example from local anchored valuation laws.
