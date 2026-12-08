@@ -42,7 +42,7 @@ The [two-end renewal comparison](mergers-and-sieves.md#an-effective-renewal-gap-
 
 The [rational phase comparison](exceptional-paths.md#real-cycle-arcs-versus-period-overlap) distinguishes the two real arc bounds from the usual period-sum mismatch test.
 
-The [exact renewal comparison](mergers-and-sieves.md#exact-cancellation-in-reserve-renewal) separates paired-cut cancellation from fixed-word transport and credits the two-logarithm bound.
+The [exact renewal comparison](mergers-and-sieves.md#exact-cancellation-in-reserve-renewal) separates paired-cut cancellation from fixed-word transport and credits the two-logarithm bound. It also distinguishes the cofactor-selected deep-reserve merger progression from supplied history cells.
 
 The [junction order comparison](exceptional-paths.md#binary-junction-order-from-the-first-periodic-mismatch) distinguishes open forward connectors and first mismatches from cycle closure and paired inverse reserves.
 
