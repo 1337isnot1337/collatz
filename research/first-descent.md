@@ -647,6 +647,15 @@ In each row $x\equiv2\bmod3$, $0<m_0<u$, and $2\cdot3^{q-1}<2^a$. Thus for **eve
 python3 scripts/weight_eleven_second_bit_screen.py | cmp - results/weight-eleven-second-bit-screen.json
 ```
 
+
+**Closing first bit 44 of parent 71.** The complete tail enumeration from $u=71+2^{44}$ with six further set bits visits 3,812,330 partial nodes and 76,954,608 literal above-floor completions and skips 97,082 below-floor completions. Its sharp bound is 704, attained at the start with bits $0,1,2,6,44,46,58,102,212,298,366$ set, also checked by literal iteration. The inherited-prefix evaluator and the basic evaluator at block width 16 give the same receipt. This finishes parent 71's seven-high family. The only unclosed first-bit groups in the seven-high layer are now $45,46,49$ of parent 27, with 139 second-bit choices after their mergers are removed.
+
+```sh
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc > /tmp/weight-eleven-b16.cc
+g++ -std=c++17 -O3 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+/tmp/weight-eleven-b16 "$((71+(1<<44)))" 6 2000 45 | cmp - results/weight-eleven-first-bit-71-44.txt
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
@@ -822,6 +831,17 @@ The 685-step bound is attained by the start with bits $0,1,3,4,24,26,30,33,66,18
 ```sh
 python3 scripts/weight_eleven_refinement.py --weight12-depth34 | cmp - results/weight-twelve-depth34.json
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth34.json --first-high 34 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-twelve-depth34-up-to-four-high.json
+```
+
+
+## Earlier sparse-tail cuts from one odd predecessor
+
+The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
+
+For the 493 remaining depth-34 weight-twelve roots with exactly five higher ones to place, literal iteration with an abort cap of 2,000 finds an earlier one-odd merger on 170 roots. It eliminates 586 first higher-bit positions that the strict-descent recursion would otherwise visit. The largest gain per root is 26 positions. For example, $u=4431282203$ has strict descent at 64, but at clock 38 its orbit reaches $4553021351$ with 24 odd departures. The smaller odd seed is $3035347567$, and the preceding lift computation removes all next positions 38–63. The minimum nonempty prefix slope through step 38 is $3^{24}/2^{38}>1$, so this is not a strict descent certificate at the merger clock. The 170 witnesses and the literal descent clocks were independently checked. This is a root-level count, not a terminal count or an exhaustion of any of the 493 roots.
+
+```sh
+python3 scripts/sparse_tail_one_odd_cut.py | cmp - results/weight-twelve-depth34-one-odd-tail-cuts.json
 ```
 
 ## Exact reuse of the inherited parity prefix
