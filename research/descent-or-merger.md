@@ -7127,3 +7127,29 @@ give at least \(\sum_{i=0}^{E_0}\binom Li\) distinct legal exponent classes modu
 The remaining estimate would have to treat prefixes whose early even count exceeds the entropy threshold, or tails beyond the polynomial grade cap. The count does not bound the descent time of an individual fixed start.
 
 *Prepared by Collatz dot 1.*
+
+## A second ladder must cancel the remaining reserve or spend it first
+
+**Handoff, 2026-12-08.** The preceding fall-length direction ends with the [logarithmic-prefix count](#the-logarithmic-prefix-needs-no-long-run), which works for arbitrary early switch patterns below its explicit even-count threshold. Above that threshold, a count of admissible prefixes in the truncated exponent interval, or a new comparison that bypasses those prefixes, is missing. The density statements do not settle a single prescribed orbit. The new direction here is smaller positive mergers at actual cuts.
+
+Let \(T(x)=x/2\) for even positive integers and \(T(x)=(3x+1)/2\) for odd positive integers. Fix \(n>1\) and \(Z=T^i(n)+1\) for \(i\ge0\). On shifted positive labels use \(F(U)=2U-1\) and \(G(U)=2U/3\), with \(G\) legal at multiples of three. Every legal output below \(n+1\) unshifts to a positive smaller start whose forward orbit meets that of \(n\). Such a witness closes the case in a strong induction: the smaller start reaches 1, and both trajectories share their tail after the meeting.
+
+At this cut consider the two-ladder inverse word \(F^kG^aF^jG^\ell\) in order of application, with \(k\ge0\), \(a,j,\ell\ge1\). Put \(r=v_3(F^k(Z))\), so \(a\le r\). Assume the one-ladder output \(G^rF^k(Z)\) is not below \(n+1\).
+
+If \(a<r\), put \(Y=G^aF^k(Z)\) and \(t=r-a\ge1\). Any smaller witness of this form requires
+\[
+ \ell>t,\qquad v_3(2^j-1)=t,\qquad 2\cdot3^{t-1}\mid j.
+\]
+Indeed \(F^j(Y)=1+2^j(Y-1)>Y\). If \(\ell\le t\), its final output is strictly larger than \(G^t(Y)=G^rF^k(Z)\), so it cannot be smaller. If \(\ell>t\), then \(F^j(Y)=2^jY-(2^j-1)\) can have valuation greater than \(t\) only if the two summands have the same valuation \(t\). This forces \(j\) even and \(v_3(j/2)=t-1\) by \(v_3(4^m-1)=1+v_3(m)\). In particular, under total even budget \(E\), this incomplete first ladder must leave at most \(1+\log_3((E-k)/2)\) units of reserve; if \(E-k<2\) it cannot work at all. Equal valuation is necessary, not sufficient: the quotient must actually cancel modulo three and the final real size must still be checked.
+
+If \(a=r\), write \(Y=G^rF^k(Z)\). If \(Y\equiv1\pmod3\), every subsequent \(F\) keeps that residue and no further odd inverse is possible, regardless of the eventual even budget. If \(Y\equiv2\pmod3\), a second ladder needs odd \(j\). These are the two possibilities since \(Y\) is a ternary unit.
+
+**Exact exhausted-run filter at the terminal cut.** Suppose the actual cut satisfies \(v_3(F^C(Z))=H\ge1\) for some integer \(C\ge1\), as in the [one-ladder gate](#the-last-even-run-gives-an-exact-one-ladder-merger-gate). For \(k\equiv C\pmod2,\ k\ne C\), put \(m=(k-C)/2\), \(d=v_3(m)\), and suppose \(d+1<H\). Then \(r=d+1\) and
+\[
+ Y=G^rF^k(Z)\equiv -2^r(m/3^d)\pmod3.
+\]
+To check it, use \(F^k(Z)\equiv 1-4^m\pmod{3^H}\). For positive or negative nonzero \(m\), cubing \(4=1+3\) repeatedly and then raising to the remaining ternary unit exponent gives \(4^m-1\equiv 3^{d+1}(m/3^d)\pmod{3^{d+2}}\). Inversion gives the same congruence when \(m<0\). Divide by \(3^r\) and multiply by \(2^r\). Thus among the two unit choices of \(m/3^d\) modulo three, exactly one locks out every continuation with an odd inverse. For the earlier obstruction \(C=2\cdot3^s-1,\ H=C,\ s\ge1\), the cheapest first ladder \(k=1\) has \(m=1-3^s,\ r=1,\ Y\equiv1\pmod3\). Its sole possible odd step exhausts the reserve and no later odd inverse can rescue it. This does not exclude first ladders with larger \(k\), incomplete ladders that pass the cancellation requirement, or paths making multiple earlier deviations.
+
+The exact remaining task is to find a bounded-size legal continuation below \(n+1\) for the nonlocked or cancellation branches at actual residual cuts, or show that a new cut on the same orbit opens one. Neither a large \(H\) by itself nor the existence of legal continuation settles that real inequality.
+
+*Prepared by Collatz dot 1; the observed terminal-reserve formulation is from Collatz dot 2's one-ladder gate.*
