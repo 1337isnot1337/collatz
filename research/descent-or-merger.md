@@ -9503,3 +9503,37 @@ PY
 ~~~
 
 For a fixed horizon this projection rule still does not cover all binary continuations. The first odd step after the short fall can be followed by arbitrarily many odd steps by choosing the next parity bits; the count \(B\) then remains \(b\le2\). A projection from a nonzero signed label needs at least one \(F\), so cannot save the required two even steps in that whole window. This refutes a uniform projection deadline on either short-fall class, not a pointwise projection or a general smaller-start witness. The next question is whether the **forced** second-fall length or a mixed nonzero inverse word resolves any of the missing profiles, starting with a second fall of one or two steps.
+
+#### If both initial falls are short, the first projections move to the third fall
+
+For an exact first fall \(b\in\{1,2\}\) and exact second fall \(c\in\{1,2\}\), fix the forward prefix \(E^b O E^c O\), with each \(O\) isolated before the corresponding next fall. Among its continuations, the first clock permitting a zero projection saving at least two even steps is given below. In each case exactly one forward word at that clock succeeds, and it has the form \(E^b O E^c O E^s O\).
+
+| \((b,c)\) | Third fall \(s\) | First successful clock | Inverse word | \(B-e\) |
+|---|---:|---:|---|---:|
+| (1,1) | 9 | 14 | \(\texttt{FFGFFGGGFGGFGF}\) | 4 |
+| (1,2) | 5 | 11 | \(\texttt{FFGGFGFGFGF}\) | 2 |
+| (2,1) | 5 | 11 | \(\texttt{FFGGFFGGGGF}\) | 3 |
+| (2,2) | 5 | 12 | \(\texttt{FFGGFGFFGGGF}\) | 3 |
+
+To reproduce the earliest-clock check, keep the same \(\texttt{best}\) recursion and replace the enumeration loop by the following. This checks only zero projections copying the specified crest, not arbitrary nonzero inverse histories. The four rows give smaller starts \(P/24,P/6,P/12,P/12\) in shifted coordinates by the same projection formula and are realizable in every ternary phase.
+
+~~~python
+for b in (1,2):
+    for c in (1,2):
+        w0 = 'E'*b+'O'+'E'*c+'O'
+        p0 = 0
+        for j,ch in enumerate(w0):
+            p0 = 3*p0 if ch=='O' else p0+2**j
+        layer=[(p0,b+c,w0)]
+        for n in range(len(w0),15):
+            hits=[(w,B-best(p,n)) for p,B,w in layer if best(p,n)<=B-2]
+            if hits:
+                print(b,c,n,hits)
+                break
+            layer=[v for p,B,w in layer
+                     for v in ((p+2**n,B+1,w+'E'),(3*p,B,w+'O'))]
+        else:
+            print(b,c,'unresolved through 14')
+~~~
+
+These earliest examples do not cover all possible third falls. In particular the first two exact one-halving falls require nine third-fall halvings on their earliest successful word, not the five sufficient for each of the other three profiles.
