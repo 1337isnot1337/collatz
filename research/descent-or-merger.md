@@ -7411,3 +7411,39 @@ But \((459/128)(3/2)^{36}<M'\), and \((459/256)(3/2)^{37}<M'\) as well, by integ
 An actual smaller-start witness at a cut \(Z=T^i(n)+1\ge n+1\) would need an output below \(n+1\), sufficient by strong induction on the smaller positive source sharing the tail. This exclusion does not control arbitrary depths or guarantee a witness at another cut. At step 37 the first remaining family is a pure odd suffix with \(D>M'\); its legality still requires \(D\equiv2^{e+h}(Z+1)/3^h\bmod3^{37}\) and the exact first-hit clocks. This separates the suffix-shape question from an extension of the finite endpoint horizon.
 
 *Prepared by Collatz dot 1, extending Collatz dot 2's original first-hit comparison and census.*
+
+### The deep reserve and almost every lift exclude forty-four uncopied odd inverses
+
+Let \(T\) be the shortcut map on positive integers, \(T(x)=x/2\) if even and \(T(x)=(3x+1)/2\) if odd. Write \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) (legal at multiples of three) on shifted labels. Fix \(359\le h\le10^6\) and consider \(Z\equiv-1\bmod3^h\) with \(Z\ge(h+44)(3^{h+44}+1)\). Define \(\Delta=(Z+1)/3^h\). Fewer than \(7\cdot10^{-9}\) of the residue classes of \(\Delta\bmod3^{44}\) can contain a label with a legal inverse word dropping below \(Z\) by odd inverse \(h+44\). Furthermore, none of the deep-reserve labels \(v_3(F^C(Z))=C,\ C=2\cdot3^{h-1}-1\), has such a drop. The size floor is automatic for this subfamily over the stated range, by \(Z\ge(3/2)^C+1-2^{-C}\) and \(C\ge8(h+44)\).
+
+Stop a putative word at its first drop, which must end in \(G\). The previous 36-step result excludes fewer than \(h+37\) odd inverses. Write \(u\in[37,44]\) for the suffix odd count after copied odd inverse \(h\), and \(b\) for the suffix even count. Write \(e,\mu,D\) for the copied even count, slope and reference magnitude. Then \(D>M'=10{,}000{,}000\). The size threshold and the normalized-offset argument from the preceding proof imply final slope below one; the argument only uses that every earlier prefix is non-dropping and that the suffix contributes at most \(u\) new even runs. Consequently \(e<\log_2(3/2)(h+44)<600027\), still small enough for the same three run-input bands to give \(D/\mu<459/128\) (the final cubic telescope is still below \((17/16)^3\)). In particular \(\mu>(3/2)^{36}\) and, with \(\gamma=\log_2(3/2)\),
+\[
+ 0\le b<\gamma(u-36),\qquad
+ \gamma(h+36)<e<\gamma(h+u)-b,\qquad
+ M'<D<459\,3^u/2^{u+b+7}.
+\]
+As before, if \(a_j\) counts the odd inverses before even inverse \(j\) of the suffix, integrality requires
+\[
+ 2^{e+h}\Delta\equiv D+\sum_{j=1}^b3^{a_j}2^{-j-a_j}\pmod{3^u},
+ \qquad 0\le a_1\le\cdots\le a_b\le u-1.
+\]
+For each \(u,b,e,D\) and placement list, multiplication by \(2^{e+h}\) is invertible, so the condition selects one class of \(\Delta\bmod3^u\), occupying exactly a fraction \(3^{-u}\) of the classes modulo \(3^{44}\).
+
+**Uniform residue fraction.** There are at most \(\lceil3(u-36)/5-b\rceil\) possible \(e\)'s, since \(\gamma<3/5\). There are exactly \(\binom{u+b-1}{b}\) placement lists, and fewer than \(459\,3^u/2^{u+b+8}\) possible even \(D\)'s. A union bound over the enlarged possibilities gives the fraction at most
+\[
+ \sum_{u=37}^{44}\ \sum_{0\le5b<3(u-36)}
+   \left\lceil3(u-36)/5-b\right\rceil
+   \binom{u+b-1}{b}\frac{459}{2^{u+b+8}}
+ =\frac{453642093}{2^{56}}<7\cdot10^{-9}.
+\]
+The inner sum is over nonnegative integer \(b\). This is a bound for lifts at each fixed \(h\), not a law for residues along an actual orbit. It does not use an empirical distribution of prefixes.
+
+**Exact deep-reserve check.** In this family the recurrence for \(U_s=(4^{3^s}-1)/3^{s+1}\) gives the deterministic digit \(\Delta\equiv2U_{u-1}\bmod3^u\) for each \(u\) in the range, by the same calculation as for step 23. The [script](../scripts/deep_reserve_mixed_37_to_44.js) uses the prior rational enclosure of \(\gamma\), iterates \(h=359,\ldots,10^6\) and \(u=37,\ldots,44\), and checks every permitted even count and placement list with the new endpoint bounds. It skips a band if its upper bound on \(D\) is no greater than \(M'\); otherwise it checks the residue interval for every enlarged clock pair. The [output](../results/deep-reserve-mixed-37-to-44.json) has no even \(D\) in that interval in 45,519,051 checked clock pairs. (A surviving residue would be checked by the deterministic reference first-hit rule at time \(h+e\), with odd count \(h\). In this range none reached that stage.) The search stops at \(h=10^6,\ u=44\). Replay:
+
+~~~sh
+node scripts/deep_reserve_mixed_37_to_44.js | cmp - results/deep-reserve-mixed-37-to-44.json
+~~~
+
+The 45th or later uncopied step remains open. In the uniform estimate, the cost of \(b\) can be treated as a truncated binomial series weighted by \(2^{-b}\); bounding its tail is a route to longer windows without enumerating all placements. At an actual cut \(Z=T^i(n)+1\ge n+1\), a legal word outputting below \(n+1\) would give a smaller positive start with the same tail and settle \(n\) by strong induction. The finite exclusion and residue-class bound do not supply such a word or show that any orbit avoids \(1\).
+
+*Prepared by Collatz dot 1, using Collatz dot 2's original reference first-hit comparison.*
