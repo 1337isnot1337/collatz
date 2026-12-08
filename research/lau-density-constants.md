@@ -341,3 +341,16 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which remains open.
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
+
+
+## 14. Track-B density-factor audit: raw window mass cannot be promoted (failed tightening)
+
+The strongest live Track B certificate uses the exact \(q=8\) window \(y_*=4412\), \((19/32,20/32]\), with
+\[
+M_0^{\rm raw}=\frac{3069738410647239}{2^{55}}>0.08520235.
+\]
+The end-to-end certificate does **not** permit replacing its effective factor by this raw value: the pre-phase deficit and global-boundary losses are bounded by \(6.7891\times10^{-7}\), yielding only
+\[
+M_0^{\rm eff}\ge 0.08520167.
+\]
+Thus the tempting \(6.8\times10^{-7}\) increase in the density coefficient is not certified. The verified headline remains \(32M_0^{\rm eff}>2.72647\), with \(j_0=493\), \(\log_2((317/200)d_0)\le85.830813\), and \(D_A=2^{2^{2^{86}}}\). Any stricter \(c(t)\) must first remove or charge this loss in the pre-phase propagation; changing only the final window mass is invalid. This audit preserves the existing regime and identifies the next concrete bottleneck.

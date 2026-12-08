@@ -1,5 +1,9 @@
 # Research state
 
+## Research checkpoint: Track-B density-factor tightening audit
+
+For the exact \(q=8\) window \(y_*=4412\), the raw mass is \(M_0^{raw}=3069738410647239/2^{55}>0.08520235\), but the certified pre-phase/global-boundary loss \(<6.7891\times10^{-7}\) leaves only \(M_0^{eff}\ge0.08520167\). Therefore replacing the effective factor by the raw mass, a tempting \(6.8\times10^{-7}\) gain in \(c(t)\), is not justified. The verified bound remains \(32M_0^{eff}>2.72647\), with \(D_A=2^{2^{2^{86}}}\). [Audit](../research/lau-density-constants.md#14-track-b-density-factor-audit-raw-window-mass-cannot-be-promoted-failed-tightening) The next step is to remove or absorb that loss, not to retune the final window alone.
+
 ## Research checkpoint: mixed-suffix affine threshold
 
 For \(n=2^a u-1\) with odd \(u\), any realized suffix word of length \(t\) after the initial rising odd block has an exact descent numerator \(Pu+Q\), where \(P=2^{a+t}-3^{a+s}\) and \(Q=3^s-B_v-2^t\). Thus \(P>0\) gives descent only above the start-dependent threshold \(u>-Q/P\); coefficient crossing alone is insufficient when \(Q\le-P\). [Detailed criterion](../research/first-descent-universal-block.md#mixed-suffix-affine-criterion-new-exact-reduction) The unresolved step is to control the least legal cofactor in every suffix class or force a pure block meeting the universal threshold.
