@@ -18,6 +18,8 @@ The [terminal-run clock comparison](mergers-and-sieves.md#bounding-an-incoming-c
 
 The [short strict-slope visitor comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) separates the composite source-height bound from the forward height-floor correction.
 
+The [dyadic representative comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes transport of first-certificate absence from supplied-word cells and sufficient forward sieves.
+
 The [earliest-clock cancellation comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes a necessary opposite-parity predecessor for arbitrary slope-safe first meetings from source-specific local sufficient gates.
 
 The [canonical two-odd comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes Angeltveit's local gates from exhaustive bounded-odd incoming clocks and earliest-target reduction.

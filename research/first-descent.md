@@ -4674,3 +4674,24 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask "$mask" --first-high 7
   --clock 75 77 78 80 81 83 85 86 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth74-seven-six-clock75-86.json
 ~~~
+
+## One large representative decides the early certificate of a dyadic class
+
+Let $T:\mathbb Z\to\mathbb Z$ halve evens and send odds to $(3x+1)/2$, with convergence asked only for positive starts. For every $1\le d\le78$, let $u,v\ge2300$ be positive integers with $u\equiv v\pmod{2^d}$. Through clock $d$, compare strict descents and mergers with $0<m<n$, incoming length $b$ and odd count $r\le q$, where $q$ is the outgoing odd count at clock $a$ and $\lambda=2^{b-a}3^{q-r}\le1$. The first certificate clock, including absence, and its type when a descent has priority, are identical for $u,v$. This is not an assertion about unrestricted mergers.
+
+Here is the proof. For $n\ge2300$, before any smaller iterate and with $a\le78$, the target $x=T^a(n)$ satisfies $x\le n(3^q/2^a)/(1-78/(3n))$: the relative factor on each odd step is at most $1+1/(3n)$ and $\binom qj\le q^j$. Every legal incoming word has nonnegative forward intercept, so $m/n\le\lambda/(1-78/(3n))$. The maximum strict ratio of this form with $r\le q$ and $a\le78$ is $3^{41}/2^{65}<1-78/6900$ (check powers as below); in particular $m<n$ whenever $\lambda<1$. For a strict descent at either start, the outgoing coefficient $3^q/2^a$ is strictly below one by the nonnegative intercept. The same bound, with the empty incoming word, makes it a strict descent at the other start if neither had a prior drop.
+
+At clock $a\le d$, write $u-v=2^as$ with integer $s$ of either sign. Induction on the common parity prefix gives $T^a(u)-T^a(v)=3^qs$. If an incoming word at $u$ has source $m$, put $m'=m-2^b3^{q-r}s$. Since $r\le q$, this is integral and $m'\equiv m\pmod{2^b}$. The same $b$ parities are legal on $\mathbb Z$ and give $T^b(m')=T^a(v)>0$. The nonpositive integers are forward-invariant under $T$, so $m'>0$. For $\lambda<1$ the preceding height bound gives $m'<v$ if there was no prior drop at $v$; for $\lambda=1$ the difference $m'-v=m-u$ holds exactly. The construction is symmetric in $u,v$. Induction through clock $d$ now proves the first-certificate assertion: if both have no earlier certificate, apply descent equivalence first and then merger equivalence. This also proves absence at all clocks up to $d$ from absence at one representative.
+
+The hypotheses matter. For the least representative $v=1$ and $u=5$ modulo 4, there is no smaller positive start relative to 1 and its first two iterates are not below 1, but $T^2(5)=4<5$. Conversely, merely knowing a legal word with more incoming odds does not allow the same dyadic transport even without a height issue: $T(5)=T^2(3)=8$ has $q=1,r=2$, and shifting the outgoing start from 5 to 3 would formally shift the two-odd source by $4/3$, which is not an integer. The latter example is about legality, not a counterexample within the slope-safe hypotheses.
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction
+rho, a, q = max((Fraction(3**q,2**a),a,q)
+                for a in range(1,79) for q in range(79) if 3**q < 2**a)
+assert (a,q)==(65,41) and rho < 1-Fraction(78,6900)
+PY
+~~~
+
+For each surviving depth-74 mask class, the least above-floor representative had no certificate through clock 74. Every depth-78 child above the floor has the same absence through clock 74 by this lemma. Its refinement may compute the first 74 forward steps to recover the endpoint and odd count, but it need not perform the inverse checks or test descents there. This removes a redundant search; it does not yet classify clocks 75 through 78 or provide a universal first-descent bound.
