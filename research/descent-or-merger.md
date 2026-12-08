@@ -8754,3 +8754,33 @@ PY
 ~~~
 
 The output is \(1,\mathrm{True}\) on the first line, \(\mathrm{True}\) on the second, and three true comparisons on the third. The arithmetic was independently checked with exact BigInt; no orbit suite or Lean was used. This settles the proposed early rectangle, but not eventual coalescence. Applying \(T^{J+2}\) to any equality of the original adjacent starts gives an equality of the reduced pair at the same two clocks, so the bound also applies to those original clocks. To advance toward a merger, the next step is to construct a smaller-index transport beyond this ruled-out horizon rather than lengthen a fixed-clock library.
+
+
+**Small copied depths.** The same no-meeting conclusion holds for \(3\le D<90\) with horizon \(\max(D,D+d)\). For \(D\le7\), \(d\le0\) and the two copied prefixes already suffice. For \(D=9,10\), \(d=1\) and the largest right copied multiplier is at most \(4/3\) times the right multiplier at \(D\), by the displayed three phase coefficients. This is smaller than the left height reserve \(3^d/2^d=3/2\), so the rectangle with only the left arm after clearance is excluded as before. At \(D=8,d=1\), \(X_9=(3^8u-1)/2\). If \(X_9=Y_j\) for \(j\le8\), multiplying by two makes a multiple of 9 equal to \(2s_j+1\). The only possible phase is \(s_j=-5\), for which both homogeneous terms are multiples of 27 but \(2s_j+1=-9\) is not. This excludes that case too. The both-after rectangle uses the same height proof without change.
+
+In the opposite mixed rectangle it remains to compare powers for \(8\le D<90\). The signed-offset proof applies verbatim there: \(b_D\ge2b+3\) whenever \(1\le b\le d\), and the same divisibility gives \(B>0\). Instead of screening coarse exponent ranges, retain \(A=D-i+b,\ B=b_D+2+q-i\) with \(0\le q\le b\). If a meeting occurred, the reduction to powers and \((2/3)^i/u\le1\) would give
+\[
+ |2^A-3^B|\,2^{D+b}\le 2^A3^q \max(9,2^b-1).
+\]
+The following exact arithmetic replay enumerates every such exponent tuple, without assuming that every such \(q\) represents a valid word, and stops at \(D=89\):
+ 
+~~~sh
+python3 - <<'PY'
+checked = survivors = 0
+for D in range(8, 90):
+    c = 2*(D//3) + (D%3 != 0)
+    for b in range(1, D-1-c):
+        M = max(9, 2**b-1)
+        for i in range(D):
+            A = D-i+b
+            for q in range(b+1):
+                B = c+2+q-i
+                if B <= 0:
+                    continue
+                checked += 1
+                survivors += abs(2**A-3**B)*2**(D+b) <= 2**A*3**q*M
+print(checked, survivors)
+PY
+~~~
+
+The counts are \(\texttt{676347 0}\), independently evaluated with exact BigInt. Combined with the large-depth proof this excludes the entire proposed rectangle for every \(D\ge3\). It is a certificate on integer powers only, not on sampled Collatz trajectories. The open pointwise problem is what happens **after** the proved deadline; this arithmetic exclusion alone does not construct a smaller index or an eventual meeting.
