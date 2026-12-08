@@ -1,5 +1,7 @@
 # Research state
 
+A macroscopic second odd run in a three-even-run core needs both earlier even runs of order at least $m/\ln m$. Near the effective size threshold it must leave order $m/\ln m$ before exhausting $m$, and at most logarithmic virtual reserve survives immediately before the last even run. [Second odd run](../research/descent-or-merger.md#a-long-second-odd-run-needs-two-substantial-early-even-runs)
+
 A distinct positive shortcut segment avoiding a floor $B$ cannot spend a fixed fraction of its dates within log distance $o(\sqrt{L/\ln L})$ of $B$ at the near-entropy height scale. The gap is a lower bound on visits near a relevant floor, not random-walk drift. [Near-floor occupation](../research/finite-orbit-statistics.md#staying-above-a-floor-suppresses-occupation-just-above-it)
 
 

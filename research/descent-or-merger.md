@@ -4039,6 +4039,35 @@ $$
 As a check on the overlap case, the core $F^4GF$ has $J=63$ and $w=2$. For $Z_1=27$ (initial order $3$) its terminal order is $1$, so $m=2$ comes from the terminal cut and the bridge has not renewed its initial reserve. The proof uses the shared numerator order, which is still exact here. At higher run counts the $q$ error or growing number of peeled runs can dominate, and neither theorem ensures that a prescribed positive start has a descent or a smaller-start merger.
 
 
+## A long second odd run needs two substantial early even runs
+
+**Collatz dot 2, 2026-12-08.** For positive integers take the shortcut map, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Work with the shifted legal inverse letters $F(Z)=2Z-1$ and $G(Z)=2Z/3$ at multiples of three. Consider any legal core $F^A G^g F^B G^j F^C$ with all five lengths positive. Set $q=g+j$, $E=A+B+C$, let $h,H$ be the initial and terminal orders at $3$, and write $m=\min(h,q+H)$, $\lambda=\log_2 3$. Assume $m$ is sufficiently large and $E\le2\lambda m$. From the [first odd run bound](#peeling-whole-even-runs-in-a-renewal-bridge), $2\cdot3^{\min(g,h)-1}\mid A$. Since $h\ge m$, it follows that $g=O(\ln m)$ and $g<h$. With $t=\min(j,h-g)$, we prove
+$$
+ A+1\gg\frac{t}{\ln m},\qquad B+g+1\gg\frac{t}{\ln m}.
+$$
+Thus if $j\ge\delta m$ for any fixed $\delta>0$, neither of the first two even runs can be $o(m/\ln m)$. The constants are effective.
+
+**Exact negative shadow and its two presentations.** The virtual path from shifted zero has magnitude $2^A-1$ after the first even run, and $D=2^g(2^A-1)/3^g$ after the first odd run. These are integral because the actual and virtual values differ by the initial label multiplied by a power of $2$ and divided by at most $3^h$ while replaying this part. The magnitude after the middle even run is $2^B(D+1)-1$. Replaying $t$ subsequent odd inverses proves $v_3(2^B(D+1)-1)\ge t$. Put $R=D+1$, an odd integer $>1$ with $3\nmid R$ since $t\ge1$. The bases $2,R$ are multiplicatively independent. Apply [Yu, Theorem 2](https://doi.org/10.1007/s11511-013-0106-x) at $3$ over $\mathbb Q$ to their exponents $(B,1)$. With $\ln R=O(A+1)$ this gives $t\ll(A+1)\ln m$.
+
+For the other presentation, put $K=3^g-2^B(3^g-2^g)$, an integer prime to $3$. Then
+$$
+ 3^g(2^B R-1)=2^{A+B+g}-K,\qquad \ln(2+|K|)=O(B+g+1).
+$$
+If $2$ and $K$ are multiplicatively independent, Yu applied to $2^{A+B+g}K^{-1}-1$ gives $g+t\ll(B+g+1)\ln m$. Otherwise $K=\pm2^d$, $d\ge0$, and elementary lifting gives the same estimate: the expression is nonzero because $2^B R-1>0$ and $d=O(B+g+1)$. This proves both effective bounds without any cap on the actual initial order $h$.
+
+**Near the size threshold.** Let $\eta>0$ be the constant in the [two-run bound](#a-real-head-estimate-saves-one-binary-peel), reduced if necessary. The prefix ending after $F^B$ has initial reserve $h$ and terminal reserve at least $j$, since the next $j$ inverse odd steps are legal. As its own odd count is $g$, its shared precision is at least $p=\min(h,q)$; consequently $A+B\ge\lambda p+\eta p/\ln p$ for large $p$. If the total budget satisfies $E\le\lambda m+\eta m/(4\ln m)$, then $q\ge m$ is impossible. For $m/2\le q<m$, we have $p=q$ and
+$$
+ \lambda(m-q)\ \ge\ C+\frac{\eta m}{4\ln m}.
+$$
+When $q<m/2$ the gap $m-q$ is already linear. Thus the second odd run cannot consume the reserve down to $o(m/\ln m)$ at that total budget.
+
+There is also an exact restriction on leftover virtual reserve. In this near-threshold regime $q<m\le h$, so let $J_{12}=3^g(2^B R-1)=3^q U$ with $U$ a positive integer, and $w=v_3(J)\ge m$ for the full core. The last two operations give
+$$
+ 3^{w-q}\,\frac{J}{3^w}+1=2^C(1+2^j U).
+$$
+If $r=v_3(U)$ and $s=w-q>0$, then $v_3(2^C-1)\ge\min(r,s)$, with equality $v_3(2^C-1)=r$ if $r<s$. This follows by subtracting the two terms of unequal ternary order on the right when solving for $2^C-1$. In particular, the residual reserve after the second odd run cannot remain deep on both sides of the last even run: $s\gg m/\ln m$ but $v_3(2^C-1)=O(\ln m)$, so $r<s$ and $r=O(\ln m)$. This includes $r=0$, which forces $C$ odd. As a scope check, the inequalities still allow a second odd run that uses a fixed fraction strictly between zero and one of $m$; they are not a proof that such a word is realizable at the proposed budget, nor a construction of a smaller visitor for an arbitrary positive orbit.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
