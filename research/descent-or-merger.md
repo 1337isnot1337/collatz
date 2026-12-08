@@ -7921,3 +7921,22 @@ At the previously capped clock 251 for count 185, singleton consolidation reduce
 Replay from the repository root with `python3 scripts/reserve_161_progressions.py --singletons | cmp - results/reserve-161-singletons.json`. Inputs are \(C=161\), odd counts 185 through 190, and the 400,000-layer cap. It stops at an empty layer, clock zero, or a capped layer. A separate BigInt replay agreed on the outcomes and progression counts. The open case on this cut begins at 190; the fixed-cut exclusions do not rule out smaller mergers at a later forward cut.
 
 *Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve family and the preceding progression reconstruction.*
+
+
+### The signed three-step cycle yields a smaller merger at reserve 83
+
+The residue condition \(C\equiv5\pmod6\) alone cannot explain the fixed-cut exclusions for the deep-reserve sequence. In the enlarged exact-reserve family, \(C=83\equiv5\pmod6\) admits a smaller positive arrival using only 77 odd inverses, for every positive unit cofactor in the family. This does not contradict exclusions for \(C=2\cdot3^{h-1}-1\); 83 is not one of those reserves.
+
+Let \(T(x)=x/2\) for even positive \(x\) and \(T(x)=(3x+1)/2\) for odd positive \(x\). The shifted inverse letters are \(F(V)=2V-1\), \(G(V)=2V/3\) when \(3\mid V\). If a positive shifted label is \(-4+M\) with integer \(M\ge6\), then \(FGG\) is legal exactly when \(9\mid M\). The intermediate labels are \(-9+2M\), then \(-6+4M/3\), and the last label is \(-4+8M/9\). The first odd inverse requires \(3\mid M\); conditional on that, the second requires \(9\mid M\). In particular the signed shadow \(-4\) is fixed by the formal three-step map. If a reserve-\(C\) core reaches that shadow with \(s\) odd inverses, its positive label is \(-4+3^{C-s}w\). For a cofactor unit \(w\), \(R\) repetitions are legal whenever \(2R\le C-s\). The final label is smaller than the original \(Z=1-2^{-C}+3^Cw/2^C\) if \(2^{C+3R}<3^{s+2R}\), because both slope and intercept are then smaller.
+
+For \(C=83\), use this core in application order:
+
+```text
+FFFGFGFGFGFGGFFGGFFGFGGGGFGFFGFFFFGGGGFFGFFGGGGGGGGGGFFGGFGGGGFGGGFGGGGGFFGGGGFGGGF
+```
+
+Its 83 steps use 51 odd inverses. In the signed numerator recurrence start with \(a=2^{83}-1\); at clock \(j\) subtract \(2^{83-j}\) on \(F\), and divide by three on \(G\). Each such division is exact and the final value is \(-4\). At every odd letter the cofactor term also has a factor of 3, since fewer than 83 odds have been used. This proves legality for every \(w>0\) with \(3\nmid w\) and \(w\equiv3^{-83}\pmod{2^{83}}\), not just the replayed representative. Take \(R=13\): \(26\le83-51\), \(C+3R=122\), \(s+2R=77\), and \(2^{122}<3^{77}\). Thus the resulting shifted label \(H=-4+2^{39}3^6w\) is positive and strictly below \(Z\), with \(T^{122}(H-1)=Z-1\). This is a smaller-start merger, not a proof that either start reaches 1 without an induction hypothesis.
+
+Replay the signed core and the least positive unit cofactor with `python3 scripts/reserve_83_cycle_witness.py | cmp - results/reserve-83-cycle-witness.json`. The command traverses exactly the stated 122 letters. It does not test the conjecture or a whole orbit. The uniform result is the affine calculation above. The next question is whether one of the exact signed-cycle labels can be reached at a deep-reserve cut with a large enough odd count and enough unused ternary precision; hitting the signed state by itself is not sufficient.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's reserve parametrization and the preceding forced endpoint reconstruction.*
