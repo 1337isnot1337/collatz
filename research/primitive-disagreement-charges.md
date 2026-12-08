@@ -85,3 +85,19 @@ $$
  O\!\left(j^{-1/2}(L+1)2^{-L}+j^2 2^{-j/2}\right).
 $$
 This is summable over $j$ for $L=\lceil\frac12\log_2(j+2)+(2+\epsilon)\log_2\log(j+3)\rceil$ and $\epsilon>0$. It improves the arithmetic repeat cutoff and discards large terminal exponents jointly. It does not settle the remaining bounded-depth terminals.
+
+## All exponent-four late terminals charge by separating source marks
+
+Checkpoint by Collatz dot 6, December 8, 2026. Retain the positive shortcut map, invariant binary label, and weight $w(n)=1/(n+1)$. Let $Q(X)$ be the mass of all odd marks at most $X$ in the two orientation groups of cores of type $(e,J)=(4,3)$. Count no other cores in $Q$. For each same-class chain whose sources contribute at the cutoff, the terminal core $u$, collateral mark $m=(27u-1)/2$ and $m+1=2^a v$ are as above. The collapsed weight is at most $K w(m)+O(u^{-2})$, $K=(211/90)(32/5)$, including both groups. Each such $m$ and any smaller recipient lie below $X$ because $m<16u-1$ and the original source cores are at least $u$.
+
+**First-mark recipients are outside $Q$.** Assume $m$ is the first mark of its orientation on its odd core $v$. Since $3\nmid m+1$, its two-axis expression has no ternary factor, so the only source group counted in $Q$ that could contain it is the primitive orientation of core $v$ (the opposite orientation there has least index $J=3$ along the tripled cores). If $v$ is such a source core, its first mark of the primitive orientation with odd part $v$ is $16v-1$. Hence membership of $m$ in $Q$ would force $a=4$ and $v$ to be a core of type $(4,3)$. This gives another same-class step from $u$ to $v$, contrary to terminality. Consequently send the whole chain load to this external mark $m$. The map $u\mapsto m$ is injective.
+
+**Earlier-mark recipients.** Otherwise charge the chain to the first mark $p=2^{a'}v-1$ of its orientation on the odd core $v$. As above $a-a'\ge4$, and the exponents $a$ for fixed $p$ lie in one class modulo 18. Thus their total load apart from the summable chain errors is at most $A w(p)$, $A=K2^{-4}/(1-2^{-18})<1$. If an external $p$ also receives a whole load from the first case, then $p=(27u'+1)/2-1$ for some first-mark recipient core $u'$. Both $a'$ and every contributing $a$ now satisfy $2^{a+1}v\equiv1\bmod27$, so $a-a'\ge18$. At such a collision the combined coefficient is at most $B=K+K2^{-18}/(1-2^{-18})=K/(1-2^{-18})$. An external mark without a whole load only sees the earlier-mark coefficient, at most $A\le B$.
+
+Summing the capacities over internal and external marks separately gives
+$$
+ Q(X)\le A Q(X)+B\bigl(M(X)-Q(X)\bigr)+O(1),
+ \qquad
+ Q(X)\le\frac{B}{1-A+B}M(X)+O(1).
+$$
+The coefficient is less than $0.996$ because $A<0.938$ and $B<15.005$ (the exact fraction above can also be used). This covers every terminal exponent and every chain length without a finite-clock assumption. It is a strict charge for this class, not finite total mass or an additive bound for all classes. The next implication is to show that recipients external to this class cannot concentrate in other classes being charged at the same time, or construct a joint allocation that handles those cross-class transfers.
