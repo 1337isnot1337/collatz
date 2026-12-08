@@ -9044,3 +9044,98 @@ Here \(4(-3463)+1=-19\cdot3^6\), and \(4(w_5+3463)\) is divisible by \(3^8\). Co
 The inequality holds for every \(t\ge1\) since \(k_4-k_5=-56+2^{42}3^{12}(19683-16384)t\).
 
 The signed rows \((-3463,26)\), \((-31165,47)\) in the same replay reach \(-1\) and \(-61\) with respectively 9 and 24 odd inputs. Their lifted coefficients are \(2^{21}3^{20+9}\) and \(3^{22+24}\), as required. Thus \(k>k_1>k_2>k_3>k_4>k_5\) is a chain of strict label-preserving decreases on every lift of the protected cylinder. The fixed signed endpoint distinction still precludes a direct finite-word merger there. The next question is whether signed rank transport can be iterated by a rule on the unused binary and ternary valuations, or whether one needs an independent argument on the smallest signed-compatible targets. These five moves are not a termination argument.
+
+### No sixth opposite-cofactor bridge copying the same signed center
+
+For every \(d\ge0\), restrict the original parameter to \(t=2^d h\), \(h>0\), \(2^d h\equiv50\bmod81\). There is no sixth strict smaller-index bridge on all of these lifts to an opposite-cofactor index \(J\ge2\) of the form
+\[
+ w=W+2^B3^A h,\qquad W\in\mathbb Z,\quad A,B\in\mathbb Z_{\ge0},
+\]
+using two fixed affine-word identities whose parity words copy the same signed center \(h=0\). This allows either assignment of the two arms and unequal clocks. It is a restricted obstruction: in particular, a bridge at a new signed center need not satisfy it.
+
+The parent is \(w_5=-3463+2^{47+d}3^{20}h\); its right arm starts at \(-31165+2^{47+d}3^{22}h\). Let \(c=0\) or \(2\) according as the child arm assigned to the parent's left is \(z=W\) or \(z=9W+2\). Its coefficient at \(h\) starts with ternary exponent \(A+c\). Write \(b=B-d\). Because the denominators of the affine slopes are powers of 2 and the numerators are powers of 3, equality on infinitely many lifts forces child clock = parent clock \(+b-47\) on both comparisons. The parent's left signed trace reaches \(-1\) with 17 even inputs. If the child reaches \(-1\) with \(m\) even inputs, exponent equality, persisting after the meeting, gives
+\[
+ m=b-50+A+c.
+\]
+Extra time at \(-1\) involves only odd inputs, so \(m\ge0\) is exact and \(z\in B_m\) by the earlier inverse construction.
+
+The general target index has \(9k'+7=2^J(4w+1)/3^{J-1}\). Thus \(2^J(4w+1)\equiv7\cdot3^{J-1}\bmod3^{J+1}\). Comparing two consecutive admissible \(h\)'s gives \(J\le A+3\). To have \(k'<k_5\) on every lift, its slope in \(h\) cannot exceed that of \(k_5\). This yields
+\[
+ 2^{b+J+2}3^A\le2^{56}3^{J+13},
+ \qquad 2^{m-c+J-4}\le3^{13+J-A}.
+\]
+For \(J=2\) the latter gives \(2^{m-4}\le3^{15}<2^{24}\); for \(J\ge3\) it gives \(2^{m-3}\le3^{16}<2^{26}\). Thus \(m\le28\) in all cases. Every value in \(B_m\) has absolute value at most \(2^m\), since the inverse halving doubles it and legal odd inverses do not increase it. Whether swapped or not, \(|W|\le2^{28}\) and \(0<|4W+1|\le 2^{30}+1<3^{19}\). If \(J-1\le A\), then \(3^{J-1}\mid4W+1\) gives \(J\le19\). If \(J-1>A\), then the coefficient term has ternary valuation exactly \(A\) since \(3\nmid h\); cancellation forces \(v_3(4W+1)=A\le18\), and \(J\le A+3\le21\). Now \(3^A\le 2^{4+c-J-m}3^{13+J}\le2^4 3^{34}<3^{38}\), so \(A\le37\) and \(b=50+m-A-c\ge11\). All bounds are independent of \(d\). The child ternary condition can now be checked at \(t=50\), because its seed is \(W+2^b3^A t\). In the equal-slope case compare the signed index intercepts and require the child to be strictly smaller.
+
+Only the right comparison remains. At parent and child clocks \(n,n+b-47\), take the first \(n\) for which both signed trajectories are on their detected cycles. If the states differ, they never subsequently agree, because \(T\) is injective on the union of its cycles. If they agree but the accumulated odd exponents differ, the difference persists. Any earlier equality would have persisted to this check. This relaxation allows comparison beyond the available positive parity bits, so failure is sufficient for exclusion inside the signed-copy region.
+
+The following finite replay enumerates \(22,626\) slope specifications and \(15,548\) signed candidates (counted with their specifications) passing the ternary and rank-intercept filters. There are no right matches. The longest list for a right candidate before first repetition has 260 states; the command treats hitting its cap of 1000 as unresolved. It does not assume every negative orbit is periodic.
+
+~~~sh
+python3 - <<'PY'
+from functools import cache
+
+@cache
+def trace(x):
+    seq, seen, q = [], {}, 0
+    while x not in seen:
+        if len(seq) == 1000:
+            raise ValueError("unresolved signed trace")
+        seen[x] = len(seq)
+        seq.append((x,q))
+        p = x % 2
+        q += p
+        x = ((1+2*p)*x+p)//2
+    i = seen[x]
+    return seq, i, len(seq)-i, q-seq[i][1]
+
+def tail(row, n):
+    seq, i, period, weight = row
+    k, r = divmod(n-i,period)
+    x, q = seq[i+r]
+    return x, q+k*weight
+
+parent = trace(-31165)
+layer, specs, candidates, longest, matches = {-1}, 0, 0, 0, []
+for m in range(29):
+    for c in (0,2):
+        for A in range(38):
+            b = 50+m-A-c
+            for J in range(2,min(A+3,21)+1):
+                L, R = 2**(b+J+2)*3**A, 2**56*3**(J+13)
+                if L > R:
+                    continue
+                specs += 1
+                D, F = 3**(J+1), 3**(J-1)
+                dt = 2**b*3**A*50 % D
+                for z in layer:
+                    if c and (z-2) % 9:
+                        continue
+                    W = (z-2)//9 if c else z
+                    base = 2**J*(4*W+1)
+                    if (base+4*2**J*dt-7*F) % D:
+                        continue
+                    if L == R and base >= -2432*F:
+                        continue
+                    candidates += 1
+                    child = trace(W if c else 9*W+2)
+                    longest = max(longest,len(child[0]))
+                    n = max(parent[1],child[1]+47-b)
+                    x, q = tail(parent,n)
+                    y, r = tail(child,n+b-47)
+                    if x == y and 22+q == A+2-c+r:
+                        matches.append((m,c,A,J,b,W,n))
+    if m < 28:
+        layer = {2*z for z in layer}
+        todo = list(layer)
+        while todo:
+            z = todo.pop()
+            if (2*z-1) % 3 == 0:
+                g = (2*z-1)//3
+                if g not in layer:
+                    layer.add(g)
+                    todo.append(g)
+print(specs, candidates, longest, sorted(matches))
+PY
+~~~
+
+The result is \(22626,15548,260,[]\), calculated independently with exact modular and slope arithmetic. Deeper refinements keeping \(t=0\) as signed center do not reopen this fixed-affine opposite-cofactor route. A first alternative is to recenter at the first nonzero binary digit of \(t\), rather than keep the same signed histories, and then seek rank reduction or direct descent. That digit varies with each positive lift; its existence does not by itself supply a merger.
