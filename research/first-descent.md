@@ -4695,3 +4695,45 @@ PY
 ~~~
 
 For each surviving depth-74 mask class, the least above-floor representative had no certificate through clock 74. Every depth-78 child above the floor has the same absence through clock 74 by this lemma. Its refinement may compute the first 74 forward steps to recover the endpoint and odd count, but it need not perform the inverse checks or test descents there. This removes a redundant search; it does not yet classify clocks 75 through 78 or provide a universal first-descent bound.
+
+## Depth-78 mask and the next nine depth-74 six-high roots
+
+Use the positive shortcut map $T(x)=x/2$ on evens and $T(x)=(3x+1)/2$ on odds. From the depth-74 mask take each of the ten retained roots $u$ with five low ones and all sixteen lifts $y=u+i2^{74}$ for $0\le i<16$. Classify each on its least representative above the verification floor $2^{71}$. At each clock through 78, a strict descent takes priority over a positive smaller-source merger with incoming odds $r\le q$ and composite slope $2^{b-a}3^{q-r}\le1$ (outgoing clock $a$, outgoing odds $q$, incoming clock $b$). The ungated Python and opposite-predecessor GMP searches agree on all 160 classifications and clocks: five strict drops at 78, four mergers at 76, and 151 retained classes. Skipping witness checks at clocks 1–74 by the preceding lemma produces the same output; the forward states and odd counts at those clocks are still computed. The 151 retained classes have 9, 38, 57, 37 and 10 roots requiring respectively three, four, five, six and seven future ones at weight twelve. The nine excluded classes are valid for arbitrary higher bits: a strict drop shifts by $3^qs<2^as$ for a positive lift, and a merger shifts its smaller source by $2^b3^{q-r}s\le2^as$ with identical endpoint shift.
+
+Separately, in the depth-74 six-high cohort, take all roots with their own literal first drop at clocks $89,92,94,97,100,102$. The respective counts are $1,1,3,1,2,1$. Both three-odd internal merger block widths agree on every root: 30,592,061 partial nodes, 651,253,369 literal completions, 11,867,681 merger cuts and no below-floor complete leaves. They abort on a missing certificate at cap 2,000. The largest witness clock is 860, verified by a separate literal iteration on bits $0,1,3,4,41,72,77,155,216,225,479,486$.
+
+For every $n\ge2^{71}$ in those nine depth-74 classes with at most twelve ones below bit 860, trace the checked tree on $n\bmod 2^{860}$. If the next bit lies below a certified clock, the checked child uses one remaining bit. Otherwise the actual unexposed high bits preserve that word and lift the descent or smaller-source merger by the formulas above. A complete leaf has six bits at positions $\ge74$ and hence lies above the floor, where it was checked for a literal drop. Thus a least nonconvergent start in these classes would need thirteen ones below bit 860. This does not bound the literal stopping time on branches closed by mergers.
+
+The frontier at weight twelve is now 862 depth-66 classes, 11 depth-70 classes, 16 depth-74 six-high classes and 151 depth-78 classes before the short-tail replay. The mask says nothing about clocks after 78 in the retained classes, and neither replay settles universal descent.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement78
+python3 scripts/weight_twelve_refinement62_shards.py --depth 78 --worker /tmp/weight-refinement78 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth78-seven-high.json
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth74-seven-high.json \
+  --first-high 74 --high 6 --clock 89 92 94 97 100 102 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 2 \
+  | cmp - results/weight-twelve-depth74-seven-six-clock89-102.json
+~~~
+
+### Depth-78 short tails
+
+In the 151 retained classes, the two strict-descendant widths agree on all nine three-high and 38 four-high roots. The former visit 4,835 partial nodes and 117,193 literal leaves with maximum clock 481; the latter visit 516,403 partial nodes and 10,922,534 literal leaves with maximum clock 680. There are no below-floor leaves. Separate scalar iteration gives first drop 680 for the start with bits $0,1,3,4,45,74,75,77,131,169,255,264$. The replay aborts on a missing drop at cap 2,000.
+
+For every positive $n$ in these classes with at most twelve ones below bit 680, the same sparse-tree induction applies, now using strict drops only: either its next unexposed bit is below the certified drop clock and a checked child consumes one of the remaining bits, or all unexposed bits lift that drop to $n$. The complete leaves lie above the floor and have literal drops. Thus these 47 classes force strict descent by 680, without bounding bits at or above 680. This leaves 104 depth-78 classes (57 five-high, 37 six-high, ten seven-high), plus the 16 depth-74, 11 depth-70 and 862 depth-66 classes.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+for width in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth78-seven-high.json --first-high 78 --max-high 4 \
+    --gmp "$width" --jobs 3 | cmp - results/weight-twelve-depth78-seven-short-tails.json || exit 1
+done
+~~~

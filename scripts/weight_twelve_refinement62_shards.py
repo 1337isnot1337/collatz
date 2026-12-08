@@ -42,7 +42,7 @@ def main():
     p.add_argument("--worker",required=True)
     p.add_argument("--cache",required=True)
     p.add_argument("--jobs",type=int,default=3)
-    p.add_argument("--depth",type=int,choices=(62,66,70,74),default=62)
+    p.add_argument("--depth",type=int,choices=(62,66,70,74,78),default=62)
     p.add_argument("--exclude-parent",action="append",default=[])
     a=p.parse_args()
     Path(a.cache).mkdir(parents=True,exist_ok=True)
@@ -76,8 +76,8 @@ def main():
             return u not in closed
     else:
         if a.exclude_parent:
-            p.error("depth 70 and 74 use the weight-five parents from their pinned masks")
-        files=(("depth66" if a.depth==70 else "depth70-seven-high"),)
+            p.error("depth 70, 74 and 78 use the weight-five parents from their pinned masks")
+        files=({70:"depth66",74:"depth70-seven-high",78:"depth74-seven-high"}[a.depth],)
         mask=load(files[0])
         def keep(u):
             return u.bit_count()==5
