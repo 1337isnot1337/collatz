@@ -7233,3 +7233,27 @@ For the real comparison, strip terminal \(F\)'s, which increase positive labels.
 At a cut \(Z=T^i(n)+1\ge n+1\) for \(n>1\), this excludes a smaller positive source using the stated budget, not convergence itself. A witness below \(n+1\) would unshift to a smaller positive integer whose orbit shares the same tail; strong induction would then settle \(n\). The result neither controls later cuts nor proves the existence of such a witness for every start. For larger budgets the first remaining possibility is a reference first-hit endpoint at the exhaustion clock satisfying the strict inequality above. If \(r>K\) there is also a separate real-size gap for fully transported words.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's cubic cutoff and existing first-hit slope census. No new census was run.*
+
+### A single clock can contract at the first uncopied odd inverse
+
+Let \(T(x)=x/2\) on even positive \(x\) and \(T(x)=(3x+1)/2\) on odd positive \(x\). Work with shifted labels \(Z=x+1\), \(F(Z)=2Z-1\), and \(G(Z)=2Z/3\) when \(3\mid Z\). Take \(h\ge2\) and \(Z\equiv-1\bmod 3^h\), and write \(\delta=(Z+1)/3^h\bmod3\). Let \(W\) be any legal prefix at \(Z\) stopped just after its \(h\)-th \(G\), with \(e\) even inverses, \(r\le K\) even runs (using the existing slope census), slope \(\mu=2^{e+h}/3^h\), and endpoint \(-D=W(-1)\) on the transported reference. Let \(j\ge0\). Then the first uncopied \(G\) in \(WF^jG\), written in order of application, is legal exactly when
+\[
+   D\equiv (-1)^{e+h}\delta -1+(-1)^j\pmod3.
+\]
+Indeed \(W(Z)=\mu(Z+1)-D\), and \(F^j\) changes that to \(1+2^j(\mu(Z+1)-D-1)\). Divide the condition that this label be zero modulo 3 by \(2^j\). All intermediate labels are positive shifted labels, so there is no separate sign exception. If \(D\equiv(-1)^{e+h}\delta-1\bmod3\), no \(j\) works at all. The other two residues each force exactly one parity of \(j\).
+
+Suppose in addition that \(Z\ge(h+1)(3^{h+1}+1)\). Whenever legal, the label after \(WF^jG\) is
+\[
+ \alpha\left(Z+1-\beta\right),\qquad
+ \alpha=\frac{2^{e+j+h+1}}{3^{h+1}},\qquad
+ \beta=\frac{D+1-2^{-j}}{\mu}.
+\]
+Here \(1<\beta<r+1+3/4\): at least one even inverse strictly increases the reference magnitude divided by slope above its initial value \(1\); the preceding real comparison gives \(D/\mu<r+1\) and \(\mu\ge4/3\). Since \(r\le h\), this gives \(0<\beta-1<h+1\). The endpoint is below \(Z\) exactly when \(\alpha<1\). Indeed \(\alpha=1\) is impossible by unique factorization. When \(\alpha>1\), integrality of the numerator gives \(\alpha/(\alpha-1)\le3^{h+1}+1\). Our threshold gives \(Z>(\alpha/(\alpha-1))(\beta-1)\). When \(\alpha<1\), use \(\beta>1\).
+
+Consequently \(j=0\) is necessary for contraction: \(j\ge1\) gives \(\alpha\ge(4/3)(4/3)>1\). Put \(\gamma=\log_2(3/2)\) and \(m=\lfloor\gamma(h+1)\rfloor\); the only possible even count is \(e=m\), and the phase restriction is \(\{\gamma(h+1)\}\le\log_2(9/8)\). To check this, \(\alpha<1\) forces \(e<\gamma(h+1)\), while \(\mu\ge4/3\) forces \(e\ge \gamma(h+1)-\log_2(9/8)\); the interval has length less than one and its upper endpoint is nonintegral.
+
+For the deep-reserve family \(C=2\cdot3^s-1,\ v_3(F^C(Z))=C,\ h=s+1\), one has \(\delta=2\bmod3\). In fact \(Z+1\equiv2(1-4^{-3^s})\bmod3^C\), and \(4^{3^s}\equiv1+3^{s+1}\bmod3^{s+2}\), by cubing inductively from \(4=1+3\). Since \(C\ge h+1\), division by \(3^h\) gives the stated digit. At family cuts meeting the uniform size threshold, contraction precisely at the first uncopied inverse thus needs an actual reference endpoint with clocks \(e=m,\ q=h\), in residue \(2(-1)^{m+h}\bmod3\), and the phase restriction above. Conversely, such a legal reference history with \(r\le K\) transports through \(h\) odd inverses and the residue opens the contracting next step. These conditions concern going below \(Z\); they do not guarantee going below \(n+1\) at a later orbit cut \(Z=T^i(n)+1>n+1\).
+
+The remaining question is which of those first-hit endpoints exist at the prescribed clocks and residue, and what later continuations can do if this first uncopied step fails the size inequality. No claim is made about all positive starts: a legal inverse output below \(n+1\) would give a smaller positive start with the same orbit tail as \(n\), enough for strong induction, but this gate does not supply one.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's first-hit slope census.*
