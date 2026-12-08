@@ -927,6 +927,32 @@ python3 scripts/weight_twelve_hybrid_root_replay.py --mask results/weight-twelve
 python3 scripts/weight_twelve_hybrid_root_replay.py --mask results/weight-twelve-depth42.json --cuts results/weight-twelve-depth42-bounded-odd-cuts.json --worker /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth42-five-high-hybrid.json
 ```
 
+## Depth-46 short tails at weight twelve
+
+At weight twelve, the 262 remaining depth-42 classes have at most six ones below bit 42. Select precisely those rows of the depth-42 mask and refine each residue by all 16 assignments of bits 42 through 45. The positive shortcut map is $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Use the representative $n_0=2^{71}+u$ for each lifted residue $u$ and inspect clocks $1\le a\le46$. Every positive start $n\ge2^{71}$ in that class is $n_0+2^{46}t$ with $t\ge0$.
+
+For a genuine strict drop at $a$, the common affine slope is $3^q/2^a<1$, so every lift has a strict drop at the same clock. For a smaller visitor $0<m<n_0$ at clock $b$ with $r\le q$ odd departures and $2^b3^{q-r}\le2^a$, the lifted visitor $m+2^b3^{q-r}2^{46-a}t$ is still strictly smaller and meets the lifted orbit. Every positive start less than a least nonconvergent start reaches 1 by definition, so either kind of witness excludes that start. The 4,192 lifts split into 934 strict descents, 276 transported mergers, and 2,982 retained residues. Parallel and serial masks agree byte for byte.
+
+The exact sparse-tail replay closes every retained residue with two, three or four further set bits. If a partial start $v$ strictly descends at clock $j$, then for every completion whose next set bit has position $p\ge j$, the same length-$j$ parity word and a slope below one force descent. Therefore it suffices to extend by each next bit position strictly below $j$ and repeat with one fewer unplaced bit. With no bits left, literally iterate the orbit. The cap 2,000 aborts rather than certifying any unfinished branch; only complete starts below the verified $2^{71}$ floor are skipped. The inherited-prefix and width-16 evaluators agreed byte for byte:
+
+| Further ones | Residues closed | Literal completions at or above floor | Below-floor skips | Upper shortcut clock |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 163 | 37,635 | 21,649 | 422 |
+| 3 | 668 | 4,534,023 | 590,078 | 585 |
+| 4 | 1,066 | 147,057,999 | 4,796,449 | 728 |
+
+That leaves 1,085 classes at depth 46: 796, 256, 31 and 2 with respectively five, six, seven and eight further ones. The bounded-odd screen on the 796 five-high roots removes 2,086 first-bit positions across 422 roots with transportable smaller visitors, before exhaustive descent of the retained descendants. This root count does not close the 796 classes. It also makes no assertion about bounded stopping time for arbitrary positive starts.
+
+Reproduce the mask, short-tail receipt (repeat with the width-16 evaluator), and root certificates from the repository root:
+
+~~~sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth46 | cmp - results/weight-twelve-depth46.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth46.json --first-high 46 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth46-up-to-four-high.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 | cmp - results/weight-twelve-depth46-bounded-odd-cuts.json
+~~~
+
+The residue transport uses the Terras parity-word identity; exact block guards are credited to Collatz dot 3 and next-bit pruning to Mahler. The first open weight-twelve step at this modulus is to close all 796 five-high classes by a certified merger or strict descent for every completion with five further bits.
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

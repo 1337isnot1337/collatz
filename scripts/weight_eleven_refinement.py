@@ -65,13 +65,22 @@ sel.add_argument("--weight12-depth30",action="store_true")
 sel.add_argument("--weight12-depth34",action="store_true")
 sel.add_argument("--weight12-depth38",action="store_true")
 sel.add_argument("--weight12-depth42",action="store_true")
+sel.add_argument("--weight12-depth46",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
 sel.add_argument("--weight11-two-depth38",action="store_true")
 sel.add_argument("--weight11-two-depth42",action="store_true")
 sel.add_argument("--weight11-first-high-at42",action="store_true")
+ap.add_argument("--depth42-mask",default="results/weight-twelve-depth42.json")
 args=ap.parse_args()
+if args.weight12_depth46:
+    with open(args.depth42_mask) as f:
+        parents={int(r):row for r,row in json.load(f).items()}
+    children={r:[y for lower in parents[r]["none"] if lower.bit_count()<=6
+                 for y in range(lower,1<<46,1<<42)] for r in sorted(parents)}
+    print(json.dumps(refine(children,46),sort_keys=True))
+    raise SystemExit
 if args.weight12_low:
     rows={str(w): {"none":[r for r in range(1,4096,2)
                          if r.bit_count()==w and classify(r,12)[0]=="none"]}
@@ -101,9 +110,9 @@ if args.weight11_seven_depth26:
     raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
 if args.weight12_depth22 or args.weight12_depth26 or args.weight12_depth30 or args.weight12_depth34 or args.weight12_depth38 or args.weight12_depth42:
-    limit=42 if args.weight12_depth42 else (38 if args.weight12_depth38 else
-          (34 if args.weight12_depth34 else (30 if args.weight12_depth30 else
-          (26 if args.weight12_depth26 else 22))))
+    limit=(42 if args.weight12_depth42 else
+          (38 if args.weight12_depth38 else (34 if args.weight12_depth34 else
+          (30 if args.weight12_depth30 else (26 if args.weight12_depth26 else 22)))))
     rows=d18
     for depth in range(22,limit+1,4):
         children={r:[y for lower in rows[r]["none"] if lower.bit_count()<=6
