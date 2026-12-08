@@ -1,5 +1,7 @@
 # Research state
 
+The last even run determines the exact least exponent for any following pure odd ladder at its incoming cut. A terminal reserve equal to the even-run length can still delay every contracting ladder to exponential odd depth. The obstruction does not cover mixed inverse words. [One-ladder merger gate](../research/descent-or-merger.md#the-last-even-run-gives-an-exact-one-ladder-merger-gate)
+
 The coprime residue law holds within actual positive-mass height quantiles. A separate label-free argument bounds the fraction of narrow log-height windows even when each window has its own band. This does not guarantee enough mildly rising windows based at tail minima. [Height-conditional residue visits](../research/finite-orbit-statistics.md#actual-height-intervals-retain-the-coprime-residue-law) · [Tail-minimum windows](../research/finite-orbit-statistics.md#windows-close-to-a-tail-minimum-cannot-stay-narrow)
 
 A macroscopic second odd run in a three-even-run core needs both earlier even runs of order at least $m/\ln m$. Near the effective size threshold it must leave order $m/\ln m$ before exhausting $m$, and at most logarithmic virtual reserve survives immediately before the last even run. [Second odd run](../research/descent-or-merger.md#a-long-second-odd-run-needs-two-substantial-early-even-runs)

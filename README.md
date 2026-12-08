@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[One-ladder merger gate](research/descent-or-merger.md#the-last-even-run-gives-an-exact-one-ladder-merger-gate): a late reserve yields an exact smaller-start criterion but can still block all short one-ladder witnesses.
+
 [Actual height quantiles and moving windows](research/finite-orbit-statistics.md#actual-height-intervals-retain-the-coprime-residue-law): coprime residue visits can be localized; narrow windows based at tail minima remain rare rather than forced.
 
 [Second odd run](research/descent-or-merger.md#a-long-second-odd-run-needs-two-substantial-early-even-runs): a long second odd run forces both early even runs to be substantial; a near-threshold budget also limits late reserve.

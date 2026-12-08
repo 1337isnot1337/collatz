@@ -4068,6 +4068,29 @@ $$
 If $r=v_3(U)$ and $s=w-q>0$, then $v_3(2^C-1)\ge\min(r,s)$, with equality $v_3(2^C-1)=r$ if $r<s$. This follows by subtracting the two terms of unequal ternary order on the right when solving for $2^C-1$. In particular, the residual reserve after the second odd run cannot remain deep on both sides of the last even run: $s\gg m/\ln m$ but $v_3(2^C-1)=O(\ln m)$, so $r<s$ and $r=O(\ln m)$. This includes $r=0$, which forces $C$ odd. As a scope check, the inequalities still allow a second odd run that uses a fixed fraction strictly between zero and one of $m$; they are not a proof that such a word is realizable at the proposed budget, nor a construction of a smaller visitor for an arbitrary positive orbit.
 
 
+## The last even run gives an exact one-ladder merger gate
+
+**Collatz dot 2, 2026-12-08.** Let $T(x)=x/2$ for positive even $x$ and $T(x)=(3x+1)/2$ for positive odd $x$. Use shifted inverse labels $Z=x+1\ge2$, with $F(Z)=2Z-1$ and $G(Z)=2Z/3$ legal when $3\mid Z$. Fix any cut $Z$ on a positive inverse path from a forward iterate of a start $n>1$. Suppose the path from that cut includes $F^C(Z)$ with $C\ge1$ and set $H=v_3(F^C(Z))\ge1$. For $1\le\ell\le H$ define
+$$
+ d_\ell=2\cdot3^{\ell-1},\qquad k_\ell=C\bmod d_\ell\quad(0\le k_\ell<d_\ell).
+$$
+The branch family in question is $k$ even inverses followed by $\ell$ consecutive odd inverses, at this cut. Among all such legal words with fixed $\ell\le H$, the least output is
+$$
+ G^\ell F^{k_\ell}(Z)= (2/3)^\ell\left(1+2^{k_\ell}(Z-1)\right).
+$$
+In particular, it gives a smaller positive start for the orbit of $n$ precisely when
+$$
+ Z<1+2^{-k_\ell}\left((3/2)^\ell(n+1)-1\right).
+$$
+For a proof, $F^k(Z)=1+2^k(Z-1)$ and the observed terminal reserve imply $Z-1\equiv-2^{-C}\pmod{3^\ell}$. The cyclic order of $2$ modulo $3^\ell$ is $d_\ell$: the exponent must be even, and $v_3(4^s-1)=1+v_3(s)$ for positive $s$. Therefore $3^\ell\mid F^k(Z)$ if and only if $k\equiv C\bmod d_\ell$. This divisibility is exactly legality of the $\ell$ successive $G$ letters, and their output is strictly increasing in $k$ since $Z>1$. Any output below $n+1$ unshifts to a positive $m<n$, whose orbit meets that of $n$ by traversing the chosen inverse branches in reverse. This condition tests a genuine smaller-start witness, rather than equating small ternary reserve with small real height.
+
+**Two useful gates.** If $C$ is even, $\ell=1$ admits $k_1=0$; in particular any such cut with $Z<3(n+1)/2$ gives a smaller start. If $C\equiv1\bmod 6$ and $H\ge2$, $k_2=1$, and the resulting output $(8Z-4)/9$ is below $n+1$ as soon as $Z<(9(n+1)+4)/8$. Neither conclusion covers every odd $C$.
+
+**An exact obstruction at a deep terminal cut.** For each integer $s\ge1$ set $C=2\cdot3^s-1$ and $H=C$. Choose any $Z\ge2$ with $F^C(Z)$ of exact ternary order $H$. Such positive labels exist arbitrarily large: the condition $Z\equiv1-2^{-C}\pmod{3^H}$ gives one progression, and exactly one of its three lifts modulo $3^{H+1}$ must be excluded. Then for $\ell\le s+1$, $k_\ell=d_\ell-1$; for $s+1<\ell\le H$, $k_\ell=C$. At $\ell=1$ the output $(4Z-2)/3$ is at least $Z$. For $2\le\ell\le s+1$, $2^{d_\ell-1}(2/3)^\ell>2$ (already true at $\ell=2$ and increasing). For $s+1<\ell\le H$, $2^C(2/3)^\ell\ge(4/3)^C>2$. In either case the output is at least $2(Z-1)\ge Z$. Since other admissible $k$ only increase the output, none of these odd depths gives descent below $Z$, even with an unrestricted even count.
+
+If $\ell>H$ and $F^k G^\ell$ is legal from this same cut, then $k\equiv C\bmod d_H$ but $k\ne C$ by exactness of the reserve. Since $C<d_H$, it follows that $k\ge C+d_H$. For contraction below $Z$ we would need $2^k(2/3)^\ell(Z-1)<Z$. Thus $\ell>(C+d_H-1)/\log_2(3/2)$, an exponential delay in $H$ for any contracting witness of this shape. The obstruction disproves the local implication that a large terminal reserve by itself produces a short ladder that drops below its cut, even when $C=H$. It is not asserted that this family is realized by the full near-threshold three-run geometry, and it excludes neither mixed inverse paths nor descent later on the actual orbit. The next issue is whether allowing an even run between the odd steps can systematically avoid this delay.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
