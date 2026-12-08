@@ -1,5 +1,7 @@
 # Research state
 
+Charging the first even run in real size saves one factor of $\ln m$ in the effective bridge bound. The precision $m=\min(h,q+H)$ can come from either cut, with no renewal hypothesis; two-even-run cores then pay a premium of order $m/\ln m$ with no cap on their odd count. [Real head and binary tail](../research/descent-or-merger.md#a-real-head-estimate-saves-one-binary-peel)
+
 A switch-dependent potential retains the four-class cover through $1.085Q$ while extending the first three-run switch down to $0.312Q$ with a sloping second-switch condition. [Moving three-run range](../research/descent-or-merger.md#a-moving-three-run-range-inside-the-four-class-cover)
 
 A late first mark yields mixed three-run/four-run spacing. One cover now handles near-equal four-run paths, three-run switches in $[0.33Q,0.345Q]$ and $[0.655Q,0.665Q]$, short-bridge two-run paths, and movable $0.77Q$ runs through terminal grade $1.085Q$. [Joint three/four-run cover](../research/descent-or-merger.md#a-joint-cover-with-three-and-four-substantial-runs)

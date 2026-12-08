@@ -4002,6 +4002,43 @@ using $t_j\le q+\sum_{i>j}a_i$. Induction from the final run yields $b\ll(C\ln h
 The restriction is a cost on prescribed reverse words only. The error involving the remaining internal odd count can overwhelm the premium when $q$ is large or when even runs are numerous. A pointwise descent or smaller-orbit merger for every positive start still needs a separate construction.
 
 
+## A real head estimate saves one binary peel
+
+**Collatz dot 2, 2026-12-08.** Let $T(x)=x/2$ for positive even integers and $T(x)=(3x+1)/2$ for positive odd integers. Use the shifted inverse letters $F(Z)=2Z-1$ and $G(Z)=2Z/3$ (legal when $3\mid Z$), with $Z=x+1\ge2$. Take any legal inverse segment beginning and ending with $F$, with $b$ even inverses in $k\ge2$ nonempty even runs and $q\ge1$ odd inverses. Write $h,H$ for the initial and terminal orders at $3$, and set
+$$
+ m=\min(h,q+H).
+$$
+There are absolute effective constants $C,c>0$ such that for sufficiently large $m$ with $q\le m/3$,
+$$
+ b\ \ge\ (\log_2 3)m+c\,\frac{m}{(C\ln m)^{k-1}}-C(q+1).
+$$
+Here $m$ can come from the *terminal* cut; exact renewal of the initial reserve is not required. Initial or terminal pure odd runs can be removed first by subtracting the initial run length from the initial order and adding the terminal run length to the terminal order, as in the preceding bound.
+
+**Actual numerator precision.** If $Z_1,Z_2$ are the two core labels and $L=b+q$, the positive affine subtraction is $J=2^LZ_1-3^qZ_2$. Its exact order $w=v_3(J)$ is at least $m$ regardless of which endpoint supplies the smaller precision. Write $J=3^w M$, with $3\nmid M$; the preceding block formula shows $M$ is odd. As before $2^{L-1}\le J\le 3^q2^L$, so $b\gg m$, and
+$$
+ \ln M=L\ln2-w\ln3+O(q+1).
+$$
+The result is immediate for $b>2(\log_2 3)m$ after fixing absolute constants. Otherwise $w=O(m)$ by the upper bound on $J$, and $\ln(h_{\rm eff}+b+q+3)=O(\ln m)$ with $h_{\rm eff}=w$. In what follows no upper bound on the actual starting order $h$ is used.
+
+**Head and tail separately.** Let $a_1,\ldots,a_k$ be the even-run lengths and put $X=1+\ln M+q$. The [whole-run peel](#peeling-whole-even-runs-in-a-renewal-bridge) applies to $J=3^w M$ with $m$ as the scale, since it uses the exact numerator order, not the endpoint orders independently. Apply its recurrence only to runs $j=k,k-1,\ldots,2$. With $S_j=\sum_{i\ge j}a_i$, it gives
+$$
+ X+S_2\le (1+C\ln m)^{k-1}X.
+$$
+For the first run use the separate unshifted numerator expansion
+$$
+ J=2^L+\sum_{i=1}^q3^{i-1}2^{e_i}-3^q,\qquad e_i=L-\operatorname{position}(G_i).
+$$
+Its correction to $2^L$ is nonzero (its first term is a unit modulo $3$ and all other terms are divisible by $3$). Every $e_i\le L-a_1-1$, hence
+$$
+ 0<\left|\frac{3^w M}{2^L}-1\right|\le 3^q2^{-a_1-1}.
+$$
+[Matveev, Corollary 2.3](https://doi.org/10.1070/IM2000v064n06ABEH000314) with positive rational bases $3,M,2$ bounds $a_1\ll q+(1+\ln M)\ln m$. If the relative difference is at least $1/2$, its displayed upper bound gives $a_1=O(q+1)$ directly; otherwise the real log is at most twice the relative difference. Thus $b=a_1+S_2\ll (C\ln m)^{k-1}X$. Since $b\gg m$, it follows that $1+\ln M+q\gg m/(C\ln m)^{k-1}$. Substitute into the size estimate, and use $w\ge m$ to finish.
+
+**Two runs without an internal odd cap.** When $k=2$, the core is $F^{a_1}G^qF^{a_2}$. Under $b\le 2(\log_2 3)m$, replaying from shifted zero yields $2\cdot3^{\min(q,h)-1}\mid a_1$ (the first internal odd run in the [previous note](#peeling-whole-even-runs-in-a-renewal-bridge)). Since $h\ge m$, this implies $q=O(\ln m)$ once $m$ is large, even without an assumed $q\le m/3$. The result therefore gives $b\ge (\log_2 3)m+\eta m/\ln m$ for some absolute effective $\eta>0$ for every two-run core with sufficiently large $m$. For a single even run, $q=0$ and $3^m\mid 2^b-1$ gives the separate exact restriction $2\cdot3^{m-1}\mid b$.
+
+As a check on the overlap case, the core $F^4GF$ has $J=63$ and $w=2$. For $Z_1=27$ (initial order $3$) its terminal order is $1$, so $m=2$ comes from the terminal cut and the bridge has not renewed its initial reserve. The proof uses the shared numerator order, which is still exact here. At higher run counts the $q$ error or growing number of peeled runs can dominate, and neither theorem ensures that a prescribed positive start has a descent or a smaller-start merger.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

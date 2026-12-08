@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [two-end peeling comparison](mergers-and-sieves.md#two-end-peeling-with-shared-reserve) distinguishes a bridge between two actual cuts from anchored local valuations and supplied-word transport.
+
 The [whole-run comparison](mergers-and-sieves.md#whole-even-runs-and-effective-binary-peeling) distinguishes a variable signed-inverse cofactor from fixed-word or digit-change results.
 
 The [two-end renewal comparison](mergers-and-sieves.md#an-effective-renewal-gap-from-the-two-ends-of-a-sparse-numerator) credits the real and binary logarithmic estimates and distinguishes the effective gap from qualitative exclusion.
