@@ -3884,7 +3884,17 @@ $$
 $$
 Take $M=a+c+1$, $K=2^c-3$. The exact cancellation criterion gives $v_3(2^M+K)=h$. Both bases $4$ and $K^2$ are positive $3$-adic units congruent to $1$ modulo $3$; $K$ is odd and at least $5$, so the bases are multiplicatively independent. The exponents $(M,1)$ have no common factor with the modulus $3$. Apply [Bugeaud, Theorem 2](https://doi.org/10.1023/A:1015825809661) with modulus $3$ and $g=1$ to $4^M-(K^2)^1$. Its order equals $h$, since the other factor $2^M-K$ is a unit modulo $3$. Taking $\log A_1=\log4$ and $\log A_2=2\log K=O(c)$ in that theorem leaves a squared logarithm of $O(M+1)$ inside the bound. This excludes $a+c=O(h)$ for bounded $c$ and shows that a linear total even budget requires $c\gg h/(\log h)^2$ when $h$ tends to infinity.
 
-The first remaining local case is a one-odd bridge with many final even inverses satisfying this lower bound; the argument does not exclude all $a+c=O(h)$ there. Nor does the fixed-word density say that every odd $n>1$ has a finite iterate below $n$ or a finite meeting with a start $0<m<n$. Those witnesses would settle convergence by strong induction from $1$, but the result here does not construct one for each start.
+The two-logarithm estimate alone does not exclude all $a+c=O(h)$. Nor does the fixed-word density say that every odd $n>1$ has a finite iterate below $n$ or a finite meeting with a start $0<m<n$. Those witnesses would settle convergence by strong induction from $1$, but the result here does not construct one for each start.
+
+
+
+**The initial even run is also effectively constrained.** Under the same renewal hypotheses, assume $h\ge2$ and $a\ge1$ (necessarily even by legality). From $J=2^c(2^{a+1}+1)-3$ and $9\mid J$ we get $v_3(2^{a+1}+1)=1$, so $3\nmid a+1$ and $a\ge4$. Put $R=(2^{a+1}+1)/3$; it is an odd $3$-adic unit and $R>1$. Then $v_3(2^c R-1)=h-1$, hence
+$$
+ v_3\big(4^c-(R^{-2})^1\big)=h-1,
+$$
+since multiplying by $R^2$ does not change the order and $2^cR+1$ is a $3$-adic unit. For $c\ge1$, apply the same Theorem 2 with $g=1$ to the multiplicatively independent rational bases $4,R^{-2}$ and exponents $(c,1)$. Now $\log A_2=2\log R=O(a+1)$ and the same estimate gives $h-1\ll(a+1)(\log(c+2))^2$ effectively. Thus any renewal under a proposed cap $a+c\le Ch$ for a fixed $C$ forces **both** even runs to have length $\gg_C h/(\log h)^2$ for large $h$. This gives effective exclusions for each imbalanced end.
+
+For clarity, the previous [bounded-switch result](#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count) already rules out *all* one-odd renewals at a linear budget for sufficiently large $h$, because $F^aGF^c$ has at most two changes and zero initial odd inverses. That cutoff is ineffective. The remaining local target here is an **effective** bound when both even runs are large, not a new qualitative linear-budget exclusion.
 
 
 ## A minimum asymptotic height in an escaping coalescence class

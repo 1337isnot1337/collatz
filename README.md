@@ -1,6 +1,6 @@
 # The Collatz conjecture
 
-[Exact ternary cancellation](research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge): one odd inverse with a short even tail cannot renew a high ternary reserve on a linear budget.
+[Exact ternary cancellation](research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge): an effective bound rules out either very short even run under a proposed linear budget for one-odd renewal.
 
 [Rational mismatch order](research/first-descent.md#the-first-rational-parity-mismatch-orders-all-nonzero-connectors): the first wrong parity separates long connector corrections when motif phases have subexponential height.
 

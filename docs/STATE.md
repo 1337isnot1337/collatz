@@ -1,6 +1,6 @@
 # Research state
 
-A fixed inverse bridge renews beyond its initial reserve minus its odd count only at exact cancellation order. For one odd inverse, the shortest renewals with at most two final even inverses have exponential cost; a linear budget instead needs at least order $h/(\log h)^2$ final even inverses. [Exact renewal criterion](../research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge)
+A fixed inverse bridge renews beyond its initial reserve minus its odd count only at exact cancellation order. For one odd inverse, the shortest renewals with at most two final even inverses have exponential cost; an effective bound forces each even run to take at least order $h/(\log h)^2$ under a proposed linear total budget. [Exact renewal criterion](../research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge)
 
 The first mismatch against a rational motif's parity gives the exact binary order of its connector. For small rational phase heights, all nonzero connector orders separate, and exact center transports merge. The resulting weighted duration bound holds for any bounded number of marked stretches with arbitrary connectors. [Rational mismatch order](../research/first-descent.md#the-first-rational-parity-mismatch-orders-all-nonzero-connectors)
 
