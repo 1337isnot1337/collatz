@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
-| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $2^{354+2E}<2^{2^{2^{52}}}$, quadratic target at both original clocks; exact replay, independent composition audit pending (§23) | Short membership exposure, B5-R2 bootstrap, shorter bilinear bridge, and §22 weak endpoint |
+| Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{354+2E}<2^{2^{2^{51}}}$, quadratic target at both original clocks; exact replay, independent composition review pending (§25) | Initial-ratio spacing, short exposure, B5-R2, positive-measure selector, and the weak endpoint |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$99.3212$** (`-226.47` bits, audited, §12); **$107.3351$** (§11) | 3-stage triangle exclusion + nested-union packing (§12); $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
@@ -900,3 +900,34 @@ print(d,k,L,v["d_lo_crit"],v["d_hi_crit"],v["sub_count"])
 # Prospective: 774763251095801167872 547835094849841005802 1408000000000000 1043289 1780998 75
 PY
 ~~~
+
+## 25. A smaller initial ratio closes the positive-measure tower-51 bridge
+
+Set \(\delta_{j_0}=7\cdot2^{63}\) and \(D_0=9\delta_{j_0}=63\cdot2^{63}\), in place of §23's \(15\cdot2^{66}\) total and \(2^{66}\) initial block. The period falls from \(2^{70}\) to \(d=70\cdot2^{63}\). Use the §23 window, global cutoff \(c_{\rm def,0}=1/2\), 249 phase-2 steps with \(g=28/25\), \(Q_j=\delta_j+\delta_{j+1}\), and unchanged Fourier inputs. Apply §24's \(2^{-30}\) subtraction before taking the initial square root; it is charged in the replay and is needed for the positive-measure selector.
+
+**Spacing and finite head floor.** With \(D_{j+1}=D_j+\delta_j\) and \(\delta_{j+1}=\lfloor(28/25)\delta_j\rfloor\), the ratio \(\delta_j/D_j\le3/25\) propagates: the initial ratio \(1/9<3/25\), and \(r\mapsto(28/25)r/(1+r)\) is increasing and fixes \(3/25\). Thus \(Q_j/D_j\le(53/25)(3/25)\). Here \(\Delta_\Sigma\) sums the initial total degree slack and the subsequent block slacks. The replay checks \(\Delta_\Sigma/D_j<2^{-27}\) at each link. Consequently the packing exponent satisfies
+\[
+ Q_j\log_2 3+\Delta_\Sigma-(2-\log_2 3)D_j
+ < \left(\frac{53}{25}\frac3{25}\frac{317}{200}+2^{-27}-\frac{83}{200}\right) D_j
+ < -D_j/100<-1000 .
+\]
+This checks spacing including the startup transient and integer floors, not just the limiting ratio. The local mixing arguments all exceed \(2^{65}\); for integer \(n\ge2^{65}\), use \(h/n<2^{-25}\) and \(q/n<2^{-51}\), by the same \(\log n/n\) comparison as §23 with \(q=\lceil128\log n\rceil\). These give positive retained ranks below \(n\), \(M-q\ge2\) and \(100h+51q+251\le M\), with \(M=\lfloor n\log_2 3\rfloor\). The exact replay checks the likelihood ratio and \(20000n^{-11/5}<10^{-30}\) at every link. Thus the §23 proof of the retained head and discarded tail applies with no change of constants. The larger \(D_0/\delta_{j_0}\) in §23 was not required for either estimate.
+
+**Positive-measure bridge.** The replay gives \(j_0=376,\ J_1=625,\ J_c=45625\), checks the unchanged phase-3 regime \(\delta_{J_1}\ge2^{105}\), and gives \(Z_j(s)\ge0.048068\) at each terminal generation, terminal loss \(<2^{-29}\), \(B_{J_c}<2^{760}\), and both §8 clock inequalities. In particular \(Z^{\rm term}>3/64\). For \(k=\lfloor7071d/10000\rfloor=456529245708200838168\) and \(L=1250000000000000\), the four-range conductor coefficient is \(>6380/10^7\), and the replay checks
+\[
+ 2\cdot6380 L^3(k-1)>10^7(d+2)(d+k+1)(d+2k+512).
+\]
+This is §24's \(\mathcal S>k+d/2+256\), not the stronger full-support inequality. With the replayed relaxation, the identical good-score construction has measure \(>2^{-424}\); the conditional law is within \(3^{-256}\) in \(L^2\) by that inequality. Hence each of the two disjoint seed windows hits the good set, possibly in different residues, and one of its two seeds is nonperiodic. Put \(E=66181+(k-1)(2\cdot3^L+2)\). The §24 bridge still gives \(s<2^E t\) and \(\log(s/t)>(k+66176)\log2\), with the same ordinary and accelerated clock transport.
+
+**Same quadratic bound, smaller denominator.** For \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds, let \(N,t\) be any positive integers, \(3\nmid t\). The lower bound on the number of distinct odd \(0<n<N\) hitting \(t\) in \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps or fewer and hitting \(t_{\rm odd}\) in \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps or fewer, simultaneously, improves from \(\lfloor N/(t^2\,2^{354+2E_{\rm set}})\rfloor\) in §24 to
+\[
+ \left\lfloor \frac{N}{t^2 D_{51}}\right\rfloor,\qquad
+ D_{51}=2^{354+2E}<2^{2^{2^{51}}}.
+\]
+In detail, \(k_j=\delta_j\), the prescribed source growth and size inequalities, and \(\delta_j\ge2^{105}\) imply the same §20 boundary \(3^{k_j}/X<2^{2-\delta_j/2}<2^{-60000}\). The resulting harmonic bound \(T_0<7/4\), unchanged overshoot mask, and §22–23 weighted census yield \(Z^{\rm term}/s<2^{170}\sqrt U\) with \(U\le\#\mathrm{Src}/X\). Since \((64/3)^2<512\), \(Z^{\rm term}>3/64\) gives \(>2^{-349}X/s^2\) sources, the same coefficient as §23–24 despite having less mass. For \(N\ge D_{51}t\), take \(X=N/32\): it is reachable because \(B_{J_c}<2^{760}<E\) and \(5+B_{J_c}+E<354+2E\). The count exceeds \(N/(t^2D_{51})\) in the half-open range below \(N\). For \(N<D_{51}t\) the floor vanishes, including \(N=t=1\). Both \(k,L\) are smaller than the actual §24 pair, so \(E<E_{\rm set}\). Finally \(354+2E<8k3^L<2^{2^{51}}\), by the replayed \(3^{200}<2^{317}\) and \(200\,\mathrm{bitlength}(8k)+317L<200\cdot2^{51}\).
+
+The stronger quadratic denominator relies on the §22 and §24 inputs, whose independent mathematical review is pending. None of the separate faster-clock or hybrid regimes is discarded. The exact script checks the finite schedule and charges the selector relaxation before the analytic tail, then checks all four conductor ranges; no Lean or orbit census is run.
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge51.py | cmp - results/lau-density-bootstrap-bridge51.json
+~~~
+Prepared by Collatz dot 2; credits Kenny Lau, Lech Mazur, Lyapunov Weaver, Collatz dot 1's §§22/24, and the repository bootstrap and bridge contributors. Next tighten the first several Pythagorean increments, which are the dominant loss at a smaller initial block; increasing the ratio further cannot indefinitely replace a reduction of \(\delta_{j_0}\).
