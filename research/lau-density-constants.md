@@ -556,3 +556,5 @@ PY
 ~~~
 
 The merged bootstrap and terminal Fourier constants are not used here. Next, reduce the Track-B period using those constants while rechecking the coupling and terminal inequalities, then retune \(L,k\) against the monotone conductor envelope.
+
+A complementary seed replay already passes for period \(d'=2^{84}\), \(k=d'\), \(L=5\cdot2^{58}\), and tower exponent \(61\). In the exact replay above replace the line assigning \(d,L\), set \(k=d\) and \(61\) as the verifier's final exponent and the right-hand power in the rounding inequality, and omit the §16 comparison. The output is \((25447681,50895362,94)\). A propagation period \(d_{\rm prop}\le d'\) would suffice, since each class modulo \(3^{d_{\rm prop}}\) lifts to one modulo \(3^{d'}\). At the original Track-B reachability scale \(B_{J_c}<2^{761}\) the count arithmetic has ample room; at the new propagation parameters both reachability and the clocks must be rechecked. This is a parameter target for the Fourier rerun, not an end-to-end tower-61 result.
