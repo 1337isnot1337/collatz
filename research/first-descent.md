@@ -1019,12 +1019,31 @@ The exact sparse-tail induction closes all 2,423 retained classes with two throu
 | 3 | 865 | 375,076 | 6,821,825 | 541,021 | 593 |
 | 4 | 1,344 | 11,800,366 | 234,860,064 | 3,607,672 | 788 |
 
-The open classes at depth 50 number 1,348, with 993, 323, 30, and 2 classes needing five, six, seven, and eight further ones respectively. The next step is to prove strict descent or a smaller-start merger for every weight-twelve completion of the 993 five-high roots. The finer count is not directly comparable to the number of remaining classes at depth 46.
+The initial retained classes at depth 50 number 1,348, with 993, 323, 30, and 2 classes needing five, six, seven, and eight further ones respectively. The next step is to prove strict descent or a smaller-start merger for every weight-twelve completion of the 993 five-high roots. The finer count is not directly comparable to the number of remaining classes at depth 46.
 
 ~~~sh
 python3 scripts/weight_eleven_refinement.py --weight12-depth50 | cmp - results/weight-twelve-depth50.json
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth50.json --first-high 50 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth50-up-to-four-high.json
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth50.json --first-high 50 --max-high 4 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth50-up-to-four-high.json
+~~~
+
+### The first clock layer of six-high roots at depth 50
+
+Take the positive shortcut map $T(x)=x/2$ for even $x$, $(3x+1)/2$ for odd $x$. In the depth-50 mask there are exactly 22 roots $u$ with six set bits and literal first descent at shortcut clock 51. For every positive weight-twelve completion $n$ of one of these roots with $n\ge2^{71}$, either $T^j(n)<n$ for some finite $j>0$ or $T^a(n)=T^b(m)$ for some $0<m<n$ and finite clocks $a,b$. Thus none of these residue classes can contain the least nonconvergent positive start of weight twelve.
+
+Here is the finite branching reduction. If $p$ is the first of the six additional bit positions and $p\ge51$, the first 51 parities agree with $u$. With $n=u+2^p t$, $t\ge1$, the endpoint difference is
+$
+T^{51}(n)-n=T^{51}(u)-u-(2^{51}-3^q)2^{p-51}t<0,
+$
+where $q$ counts the odd inputs and $3^q<2^{51}$ follows from the strict descent and the nonnegative intercept. The only first position still requiring a branch is therefore $p=50$. In the actual replay, at every partial root and clock $a$ the same strict-descent cutoff is supplemented by the [one- through three-odd merger rule](#two--and-three-odd-visits-inside-the-sparse-tail-tree). If $T^a(v)=T^b(m)$, $0<m<v$, with odd counts $q\ge r$ and $2^b3^{q-r}\le2^a$, every completion with its next bit at least $a$ has a smaller visitor after translating the legs by $2^at$ and $2^b3^{q-r}t$. If no cutoff applies yet, place the bit and recurse with one fewer bit left. At zero remaining bits, require literal strict descent unless the completed start is below $2^{71}$. An unfinished path at 2,000 shortcut steps aborts. This proves the claimed disjunction by induction on the number of remaining bits, without bounding the highest allowed bit in advance.
+
+The clock-layer selector recomputes the literal clock of every six-high mask root and independently runs the exact inner evaluator with block widths 12 and 16. The 22 matching receipts cover 300,709 partial nodes, 5,273,987 above-floor literals, 32,174 below-floor skips and 114,682 merger cuts. The largest observed literal clock is 600; the representative with set bits $0,1,3,4,25,27,50,56,73,201,266,307$ attains it. All 22 maximizing literal witnesses were also checked by successive shortcut steps. The bound 600 is not claimed for merger-pruned starts. The result leaves 301 six-high classes at depth 50 before addressing any further clock layers.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/inner-three-b16.cc
+g++ -O3 -std=c++17 /tmp/inner-three-b16.cc -lgmpxx -lgmp -o /tmp/inner-three-b16
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 51 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock51.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor
