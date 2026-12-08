@@ -7643,3 +7643,27 @@ Here \(k=2\) is the offset-free case. For every even \(k\ge4\) the remaining ter
 The first open variant is to retain a large ternary factor despite a nonzero offset by using two or more odd inverses in the core. The zero-reference argument does not exclude such a high-valuation nonzero offset. Nor does it exclude a renewal that spends a smaller reserve at a different actual orbit cut.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the two earlier reserve constructions.*
+
+### A nonzero length-reserve core loses a fixed share of its remaining precision
+
+Let \(C\ge2\) be an integer, and consider \(Z=1+(3^Cw-1)/2^C\ge2\) for positive integers \(w\) with \(F^C(Z)=3^Cw\) and \(3\nmid w\). Use the shortcut map on positive integers, \(T(x)=x/2\) when even and \(T(x)=(3x+1)/2\) when odd. Its inverses on shifted labels are \(F(V)=2V-1\) and \(G(V)=2V/3\) if \(3\mid V\). Put \(z_0=1-2^{-C}\), and consider a legal core of exactly \(C\) such steps with \(e\) occurrences of \(F\) and \(s=C-e\) occurrences of \(G\). Write \(D\) for its formal value at \(z_0\).
+
+If \(D\ne0\), the maximum length \(t\) of a following uninterrupted \(G\) ladder is independent of \(w\) and satisfies
+\[
+ t=v_3(D)<e\log_3 2 .
+\]
+In particular \(s+t<C\). The two exact zero-offset cores classified above are the only length-\(C\) cores that can spend all \(C\) odd inverses by adding an uninterrupted odd ladder. If \(\gamma=\log_2(3/2)\), a nonzero-offset core and its pure tail can have slope below one only if
+\[
+ \frac{s}{C}>\frac{1}{1+\gamma\log_2 3}.
+\]
+Thus allowing any internal run pattern does not buy contraction with at most half the core odd. This is a statement about the completed core and its pure tail, not about smaller witnesses at earlier cuts of the core or after another even step.
+
+**Proof.** For a length-\(l\) prefix of the core, with \(s_l\) odd inverses, the actual value and its formal value at \(z_0\) differ by \(2^{l-C}3^{C-s_l}w\). This follows by multiplying the initial difference \(3^Cw/2^C\) by \(2\) on each step and dividing by \(3\) on each \(G\). In the common dyadic denominator \(2^{C-l}\), the shadow numerator starts at \(a=2^C-1\). On step \(l+1\), \(F\) changes \(a\) to \(a-2^{C-l-1}\), and \(G\) changes \(a\) to \(a/3\). Before each such \(G\), the difference term in the numerator is divisible by 3. Hence legality through clock \(C\) is exactly integrality in this shadow recurrence, step by step, and is independent of the allowed cofactor. At clock \(C\), the actual label is \(3^e w+D\), with \(D\) an integer.
+
+The formal shadow starts in \((0,1)\) and remains below 1. It stays above \(1-2^{e_l}\) where \(e_l\) is the number of \(F\)'s used so far: this holds initially; an \(F\) sends the lower bound to \(1-2^{e_l+1}\); a \(G\) increases a negative label towards zero and preserves positivity of a positive label. Thus nonzero \(D\) is a negative integer and \(0<|D|<2^e\). Then \(3^{v_3(D)}\le |D|<2^e<3^e\), so \(v_3(3^e w+D)=v_3(D)\), for every allowed \(w\). A pure \(G\) uses one factor of 3 per step. For any permitted tail the log slope is at least \(e-\gamma(s+t)> e\log_3 2-\gamma s\), using \(1-\gamma\log_3 2=\log_3 2\). Rearranging the necessary strict negativity gives the threshold above. It is greater than \(1/2\) since \(\gamma<\log_3 2\), which follows, for example, from \(\gamma<3/5<\log_3 2\) by \(3^5<2^8\).
+
+A slope above one excludes all sufficiently large lifts, even with the negative affine correction. For a permitted tail of length \(r\le t\) and slope \(\alpha>1\), the endpoint is \(\alpha(Z-z_0)+(2/3)^rD\). The ratio \(\alpha/(\alpha-1)\le 3^{s+r}+1\) because the numerator of \(\alpha-1\) over \(3^{s+r}\) is a positive integer. Also \(|D|(2/3)^r/\alpha<(3/2)^s\). So every \(Z\ge(1+(3/2)^s)(3^{s+r}+1)\) excludes a strict drop at that endpoint. If instead a legal word does end at \(H<Z\), the positive source \(H-1\) reaches \(Z-1\) in forward time; that settles \(Z-1\) under the strong induction hypothesis for smaller starts.
+
+The same shadow-size proof works at any \(l\le C\): a nonzero integral shadow numerator has \(|a|<2^{C-s_l}\), so its valuation is below \((C-s_l)\log_3 2\), and the actual cofactor term cannot alter it. For cores of length \(C\), the next question is whether legal nonzero cores can attain the necessary odd majority while retaining enough of that valuation for a strict smaller arrival. The integer recurrence above separates that question from enumeration over cofactors.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding exact-cancellation classification.*
