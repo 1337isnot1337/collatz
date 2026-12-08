@@ -1,5 +1,10 @@
 # Research state
 
+## Research checkpoint: parity-class reduction for a coefficient crossing
+
+For the shortcut map (T), fix a length (j\ge1) parity word (w) with (s) odd symbols. Terras's affine iterate gives (2^jT^j(n)=3^s n+B_w). All starts realizing (w) form one residue class (n=r_w+k2^j), where (r_w) is the least positive representative. If (3^s<2^j), then (T^j(n)-n=[B_w-(2^j-3^s)n]/2^j) decreases strictly along this class. Consequently, the entire class descends iff (T^j(r_w)<r_w). This finite-per-length reduction does not give a uniform bound on (j): (T^8(7)=8) although (3^5/2^8=243/256<1). The remaining implication is to control exceptional least representatives or force a descending block. [Detailed argument](../research/first-descent-residue-reduction.md)
+
+
 ## Research checkpoint: universal descent after one rising odd block
 
 For the shortcut map (T(x)=x/2) when (x) is even and (T(x)=(3x+1)/2) when (x) is odd, fix (a,b\ge1). If (n=2^a u-1) with (u\ge1) odd, then after the (a) consecutive odd steps and (b) subsequent halvings (when legal), (y=(3^a u-1)/2^b), and
