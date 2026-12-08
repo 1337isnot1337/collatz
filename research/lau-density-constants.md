@@ -825,3 +825,78 @@ The deterministic certificate stops after the finite propagation, checks of the 
 python3 scripts/lau_density_bootstrap_bridge52.py | cmp - results/lau-density-bootstrap-bridge52.json
 ~~~
 Prepared by Collatz dot 2. Credits Kenny Lau, Lech Mazur, Lyapunov Weaver, and the repository §6, §10, §12, §13, §17, §20 and §22 contributors. Independent review of the smaller-scale composition is pending. Next, reducing the period further requires pricing the actual phase-2 loss (especially the \(\sum\alpha_j\) retained-head term), rather than merely reducing the local exposure length again.
+
+## 24. Hitting a positive-measure selector shortens the bridge
+
+Keep §23's checked propagation period \(d=2^{70}\), the same seed score \(F\) of §17, and both clock proofs. The new parameters are \(k=\lfloor7071d/10000\rfloor=834796335009281532651\) and \(L=1860000000000000\), instead of \(k=d,L=2^{51}\). The change uses §22's uniform set estimate for the **seed** law as well as for the census; full residue support is no longer required.
+
+**A good set of explicit measure.** On \(G_d=\mathbb Z/3^d\mathbb Z\) write \(\mu\) for uniform probability and \(Q\) for the selected residue class modulo \(3^8\). Let \(a>0\) be the original certified lower endpoint for the §17 Jensen initialization \(F=Z-a_0\sqrt W-b_0-\lambda W\), so \(\mathbb E(F\mid Q)\ge a\). In the exact §23 replay subtract \(2^{-30}\) from that initial squared amplitude (before taking the lower endpoint and square root). This still certifies \(Z^{\rm term}>1/20\), the same tail, reachability and clocks. In particular the relaxed qualifying threshold is no greater than \(a-2^{-30}\), which is positive (the replay checks the shifted amplitude before taking the square root). Take \(G=Q\cap\{F\ge a-2^{-30}\}\). For every residue \(F\le Z\le \rho_d\), since the selected length-\(D_0\) words are a subset of the entire length-\(D_0\) transfer sum giving \(\rho_{D_0+\delta_{j_0}}\). Thus
+\[
+ \int_G\rho_d\,d\mu\ge 3^{-8}2^{-30},\qquad \mu(G)>2^{-424},
+\]
+where the second inequality uses §22's \(\int_A\rho_d\,d\mu\le2^{169}\sqrt{\mu(A)}\) and \(3^8<2^{13}\). The first follows by bounding \(F\) by \(a-2^{-30}\) outside \(G\) in \(Q\), and by \(\rho_d\) on \(G\).
+
+**Conditional law and the saving.** For either of the two §15 endpoint exponents, let \(\nu\) be the law of \(A_k\) on \(G_{d+k}\). As before conductors \(2\le m\le k+L-1\) vanish; the zero and conductor-one terms give exactly \(P(3^k\mid A_k)=(3/2)3^{-k}\). Let \(p\) be the probability mass function of \(A_k/3^k\) modulo \(3^d\) conditioned on this divisibility event, and \(\widehat{\nu}\) the character expectation. For any nonzero \(b\in G_d\),
+\[
+ \widehat p(b)=\frac23\sum_{\ell\bmod 3^k}\widehat\nu(b+\ell3^d).
+\]
+All lifts of \(b\) have the same conductor exponent (the 3-adic valuation of \(b\) is strictly below \(d\)). If not killed by the exact zeros, each has modulus at most \(3^{-\mathcal S}\) with \(\mathcal S=\kappa L^3(k-1)/[(d+2)(d+k+1)]\), by the monotone envelope of §17 and the same integral. For \(\kappa=6380/10^7\), exact replay now certifies
+\[
+ \mathcal S> k+d/2+256
+\]
+at the stated shorter pair, including the lower-conductor flat range. Parseval gives \(\|3^dp-1\|_{L^2(\mu)}<3^{-256}\). Thus \(p(G)\ge\mu(G)-3^{-256}\sqrt{\mu(G)}>0\). Each endpoint window hits the good set, possibly at different residues. The §15 intervals for the resulting seeds are disjoint, so the at-most-one periodic seed argument still works; it does not require both seeds to hit the *same* good residue.
+
+**Count.** Let \(C\) halve positive evens and send positive odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every positive integer \(N,t\) with \(3\nmid t\), the previous §23 lower bound \(\lfloor N/(t^2D_{52})\rfloor\) counting odd \(n<N\) at the two clocks \(\lfloor10.46\log(n/t)\rfloor,\ \lfloor3.4881\log(n/t)\rfloor\) improves to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{354+2E_{\rm set}}}\right\rfloor,\qquad
+ E_{\rm set}=66181+(k-1)(2\cdot3^L+2).
+\]
+The §15 bridge inequalities hold at this pair, in particular \(s<2^{E_{\rm set}}t\) and \(\log(s/t)>(k+66176)\log2\). For \(N\ge t2^{354+2E_{\rm set}}\) take \(X=N/32\), reachable by \(B_{J_c}<2^{760}<E_{\rm set}\). The §23 count at mass \(>1/20\) gives \(>2^{-349}X/s^2\) of the same sources at both clocks, which yields the claimed floor. Below that threshold the floor is zero, including \(N=t=1\). Both \(k\) and \(L\) are strictly lower than in §23, so the exact denominator decreases. It stays below tower ceiling 52; no faster-clock bound is being claimed.
+
+At this fixed \(d\), the new sufficient inequality requires \(\kappa L^3>(3/2+\sqrt2)d^2\): set \(x=k/d>0\) and use \((1+x)(x+1/2)/x=3/2+x+1/(2x)\ge3/2+\sqrt2\). The strict bound uses \(d+2>d\), \(k-1<k\), \(d+k+1>d+k\), and the \(+256\) slack. A tower-51 window with \(L\log_2 3<2^{51}\) would instead have \(\kappa L^3/d^2<\kappa(8/27)2^{13}<2\), so this comparison by itself cannot reach 51 without lowering \(d\). At the prospective period \(d'=21\cdot2^{65}\), the four-range **seed only** replay already passes with \(L'=1408000000000000\) and \(k'=\lfloor7071d'/10000\rfloor\) below ceiling 51. A propagation period at most \(d'\) can use the same padded period (all measures and selector estimates lift); its own relaxed-initialization and terminal thresholds must still be verified.
+
+**Targeted replay.** The original §23 certificate was independently reproduced byte for byte. The new replay below stops after the existing finite propagation and conductor checks, modified only by the stated selector and seed changes, and then the prospective seed-only pair. It does not run Lean or a test suite.
+~~~sh
+PYTHONPATH=scripts python3 - <<'PY'
+from fractions import Fraction as F
+from pathlib import Path
+from inspect import getsource
+import lau_density_bootstrap_bridge52 as bridge
+import lau_density_l2_coupling as a
+old = "    c_cur = avail.lo_iv().sqrt().lo_iv()"
+src = getsource(a.verify_full_track)
+assert src.count(old) == 1
+ns = {}
+exec(compile(src.replace(old, "    avail = avail - Iv.pow2(-30)\n    assert avail.gt(Iv.from_int(0))\n"+old), "widened_selector", "exec"), vars(a), ns)
+a.verify_full_track = ns["verify_full_track"]
+
+q = getsource(bridge.certificate)
+pairs = [
+    ("k, L = d, 1 << 51", "k, L = 7071*d//10000, 1860000000000000"),
+    ("assert 6380*L**3*(k-1) > 10**7*(d+2)*(d+k+1)*(d+k+2)",
+     "assert 2*6380*L**3*(k-1) > 10**7*(d+2)*(d+k+1)*(d+2*k+512)"),
+]
+for a0,b0 in pairs:
+    assert q.count(a0) == 1
+    q = q.replace(a0,b0)
+scope = {}
+exec(compile(q, "shorter_bridge", "exec"), vars(bridge), scope)
+row = scope["certificate"]()
+print(row["bridge"])
+print(row["propagation"]["fix6_phase3_tail"]["Z_final_lo"])
+
+src=Path("scripts/lau_density_vmvt_seed.py").read_text()
+env={"__name__":"candidate_51"}
+exec(src.replace('"C_cert": float(C_cert),','"C_cert": C_cert,'),env)
+d=21*2**65; k=7071*d//10000; L=1408000000000000
+v=env["verify_w2_theorem"]("positive_measure_period_51",d,L,k,51,env["prove_constants"]())
+assert v["C_cert"]>F(6380,10**7)
+assert 2*6380*L**3*(k-1)>10**7*(d+2)*(d+k+1)*(d+2*k+512)
+assert 317*L+200*(8*k).bit_length()<200*2**51
+print(d,k,L,v["d_lo_crit"],v["d_hi_crit"],v["sub_count"])
+
+# Smaller fixed-period: degree endpoints 1203441, 2054395, bridge subranges 76;
+# Z_final_lo = 5.1478e-2, with the unchanged strict terminal check.
+# Prospective: 774763251095801167872 547835094849841005802 1408000000000000 1043289 1780998 75
+PY
+~~~
