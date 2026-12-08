@@ -4359,3 +4359,16 @@ g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floo
 python3 scripts/weight_twelve_population50.py --depth66-short --worker /tmp/weight-below-floor \
   | cmp - results/weight-twelve-depth66-population.json
 ~~~
+
+### A sixteen-odd root screen for the depth-66 five-high tails
+
+For the positive shortcut map and each of the 734 retained depth-66 residues $u$ with seven low ones, the literal first drop at clock $j$ already covers any weight-twelve completion whose first further bit is at position at least $\max(66,j)$. The existing expanding-prefix inverse catalog, capped at sixteen odd departures on the incoming leg, supplies an earlier cutoff for 352 of these residues. A checked witness is a meeting $T^a(u)=T^b(m)$ with $0<m<u$, $r\le q$ incoming versus outgoing odd departures, and $2^b3^{q-r}\le 2^a$. If the first unplaced bit is at $p\ge a$, the full start is $u+2^as$ for some integer $s\ge0$. The smaller witness lifts to $m+2^b3^{q-r}s$ and reaches the same lifted endpoint; its shift is at most $2^as$, so it is still strictly smaller. No later bit positions need to be sampled for those pruned branches.
+
+The catalog reduces the number of first-bit subtrees from 18,939 to 17,118, removing 1,821. The largest reduction at one root is 56. Literal shortcut iteration independently checks the root descent clocks and both legs of every retained improvement, as well as positivity and the lift inequality. This is only a root screen: the unpruned descendant subtrees are not certified by this receipt. The two block replays are checking those subtrees separately.
+
+~~~sh
+set -o pipefail
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth66.json \
+  --first 66 --retained-weight 7 --max-odd 16 --cross-dominant --ballot \
+  | cmp - results/weight-twelve-depth66-five-high-cuts.json
+~~~
