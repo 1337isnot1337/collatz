@@ -546,6 +546,8 @@ Three exponent-four terminal cases share a strict charge, including all their in
 
 Every terminal of the $(4,3)$ primitive class now fits one strict charge: first-mark recipients fall outside its source groups, and later-mark recipients have a discounted multiplicity. Cross-class overlap remains open. [All terminal cases](../research/primitive-disagreement-charges.md#all-exponent-four-late-terminals-charge-by-separating-source-marks)
 
+The first two late-change classes also admit one joint strict charge. Mixed transfers decrease the first-representative coordinate, but this fails at the next exponent. [Joint late classes](../research/primitive-disagreement-charges.md#a-joint-strict-charge-for-the-two-neighboring-late-change-classes)
+
 The exact odd rule reinserts the coarse averaging loss as Haar detail. Under an exception the signed disagreement opportunities follow a symmetric random walk when indexed by opportunity, not by depth. [Energy identity and signed criterion](../research/left-to-solve-hypotheses.md#exact-haar-energy-reinjection-and-a-random-walk-at-disagreement-opportunities)
 
 A uniform second-moment bound for signed discrepancies on one dyadic cylinder would settle Collatz. An exception instead forces calendar opportunity counts to grow at least at an iterated logarithm. [Signed criterion and clock bound](../research/left-to-solve-hypotheses.md#a-one-cylinder-signed-criterion-and-a-lower-bound-on-the-opportunity-clock)

@@ -101,3 +101,22 @@ $$
  Q(X)\le\frac{B}{1-A+B}M(X)+O(1).
 $$
 The coefficient is less than $0.996$ because $A<0.938$ and $B<15.005$ (the exact fraction above can also be used). This covers every terminal exponent and every chain length without a finite-clock assumption. It is a strict charge for this class, not finite total mass or an additive bound for all classes. The next implication is to show that recipients external to this class cannot concentrate in other classes being charged at the same time, or construct a joint allocation that handles those cross-class transfers.
+
+## A joint strict charge for the two neighboring late-change classes
+
+Keep the same map and labeling. Let $Q(X)$ count only marks at most $X$ in the two orientation groups of cores in the union of types $(3,2)$ and $(4,3)$. For such a core let $N=2^eu$ be one plus its primitive representative. Its collateral mark $m=(3^Ju-1)/2$ has $m+1=2^av$ with $3\nmid v$. When $m$ is the first mark of its orientation on $v$ and belongs to one of the source groups in this union, necessarily $v$ is a source core and $a$ its primitive departure exponent: the opposite group uses tripled cores, while $m+1$ has no ternary factor. Send the chain to that source core. Then its new representative coordinate is exactly
+$$
+ N'=m+1=\frac{3^J}{2^{e+1}}N+\tfrac12
+ \le\frac{27}{32}N+\tfrac12.
+$$
+Thus $N'-16/5\le(27/32)(N-16/5)$ and $N'<N$ since $N\ge8$. The next edge is unique, as is the predecessor: $2m+1$ determines $J$ by its ternary valuation and then determines $u$. This allows transfers between the two types, so same-type terminality is not required.
+
+The source mass of one core is at most $L/N$ with $L=3376/1215$: the coefficient is $208/81$ at $(3,2)$ from $8[G(3)+G(3)/9]$, and $3376/1215$ at $(4,3)$ from $16[G(4)+G(3)/27]$. By the centered geometric summation, all predecessors of a terminal plus the terminal cost at most $(32/5)L/(N-16/5)$. At the terminal this is bounded by $K w(m)+O(N^{-2})$ with $K=(27/5)L=(211/90)(32/5)$, using $m+1\le(27/32)N+1/2$. Errors sum because each terminal representative identifies at most one core. The recipient precedes the last representative, and it is at most $X$ whenever the chain contributes, even if the last core's source weight was not yet counted.
+
+If the terminal collateral mark is first on $v$ in its orientation, then it is outside $Q$, or the chain would continue. Otherwise use the first same-orientation mark $p=2^{a'}v-1$. For either type, $2^{a+1}v=3^Ju+1\equiv1\bmod9$. Thus at fixed $p$, all contributing exponents $a$ lie in one class modulo six, and each $a$ produces at most one terminal by the exact valuation of $2^{a+1}v-1$. As $a-a'\ge4$ from the orientation rule, the earlier shares total at most $A' w(p)$ with $A'=K2^{-4}/(1-2^{-6})<1$. If $p$ also is itself a first-mark recipient, its exponent shares that class, and the gap is at least six instead of four. Thus the external capacity can be set to $B'=K/(1-2^{-6})$, including the one possible direct collateral load. Internal recipients have capacity $A'$ only. Consequently
+$$
+ Q(X)\le A'Q(X)+B'[M(X)-Q(X)]+O(1),
+ \qquad
+ Q(X)\le\frac{B'}{1-A'+B'}M(X)+O(1).
+$$
+This is one strict inequality (coefficient less than $0.997$) for the union, not the sum of two individual bounds. For $(5,4)$ the representative coordinate multiplier becomes $81/64>1$, so the decreasing-chain argument cannot simply include the next late-change class.
