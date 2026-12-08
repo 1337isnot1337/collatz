@@ -8256,9 +8256,9 @@ Use \(T(n)=n/2\) on even positive \(n\) and \(T(n)=(3n+1)/2\) on odd positive \(
 
 Fix a deep reserve \(C=2\cdot3^{h-1}-1,\ h\ge2\), so \(v_3(F^C(Z))=C\). Conditional on this reserve and on \(O^jEO^s\), the relative natural density of fresh visitors at depth \(s\) is
 \[
- O_C(2^s A^{-\beta j}).
+ O_C(\phi^s A^{-\beta j}),\quad \phi=(1+\sqrt5)/2.
 \]
-Conditional instead on the reserve and just \(O^j E O\), the union over **all actual** \(s\ge2\) has relative natural density \(O_C((j+1)A^{-\beta j})\), with no cap on restart length. Both bounds use either a fixed (in \(Z\)) total even-inverse cap or the policy that the odd count beyond the first \(j+s\) inverse odds is at most \(\lfloor(26/25)\log_3 Z\rfloor\). There is no ladder cap. The constants are uniform in \(j,s\) and in the fixed even cap. The case \(s=1\) is not included.
+Conditional instead on the reserve and just \(O^j E O\), the union over **all actual** \(s\ge2\) has relative natural density \(O_C(A^{-\beta j})\), with no cap on restart length. Both bounds use either a fixed (in \(Z\)) total even-inverse cap or the policy that the odd count beyond the first \(j+s\) inverse odds is at most \(\lfloor(26/25)\log_3 Z\rfloor\). There is no ladder cap. The constants are uniform in \(j,s\) and in the fixed even cap. The case \(s=1\) is not included.
 
 **Positive clearance on every fresh route.** At the cut use the dyadic shadow \(A^s/2=3^s/2^{s+1}\). When the \(G\) letter is legal on the shadow, its reduced numerator is divisible by \(3\); before denominator clearance each inverse letter decreases its exact denominator by a factor two. Thus the replay becomes integral after exactly \(s+1\) letters. If \(s\ge3\), the initial \(F\) sends the shadow to \(A^s-1>1\). Before clearance there can be at most \(s-1\) further \(G\)'s, so the replay stays at least
 \[
@@ -8277,17 +8277,17 @@ For completeness, a first actual smaller arrival **cannot precede or coincide wi
  t>\beta(e+f)-\mu.
 \]
 
-At fixed \(e,m,s\), each integer \(D\) determines the entire integral portion by the unique shifted forward map for the specified length \(e+m-(s+1)\). There are at most \(2^{s+1}\) possibilities for the clearance word. The number of prefixes is thus at most \(2^s 2^e A^{-j}\) (use the integer range bound for \(D\)); no disjointness of clearance paths is assumed. This is a uniform count even when integer replay paths repeat.
+At fixed \(e,m,s\), each integer \(D\) determines the entire integral portion by the unique shifted forward map for the specified length \(e+m-(s+1)\). To count clearance words, let \(N_\ell\) be their maximum number at any dyadic input with \(\ell\) letters left. We have \(N_0=1,N_1\le2\) and \(N_\ell\le N_{\ell-1}+N_{\ell-2}\) for \(\ell\ge2\): whenever \(G\) is available, taking \(F\) instead lands at residue \(2\bmod3\), where the next letter is forced \(F\). When \(G\) is unavailable there is only one first letter. Thus \(N_\ell\le\phi^{\ell+1}\) by induction. Multiplying by the integer range bound for \(D\), the number of prefixes is \(O(\phi^s 2^e A^{-j})\); no disjointness of clearance paths is assumed. This is a uniform count even when integer replay paths repeat.
 
 **Transfer to a single cut, then sum over all restart depths.** A prescribed suffix with \(t\) odd inverses selects at most one residue \(Z\bmod3^t\): the terminal numerator has unit coefficient \(2^{e-1+t+f}\). Its weight among exact-reserve classes is at most \((3^{C+1}/2)3^{-t}\), independently of the binary prefix. The number of suffixes is at most \((3/2)^t3^f\), as in the [rising-cut bound](#counting-distinct-signed-endpoints-removes-the-ladder-cap-at-a-logarithmic-odd-horizon). Therefore the cylinder sum is bounded by a constant depending only on \(C\) times
 \[
- 2^s A^{-j}\sum_{e>1+\gamma j}
+ \phi^s A^{-j}\sum_{e>1+\gamma j}
  2^e\sum_{f\ge0}\sum_{t>\beta(e+f)-\mu}3^f2^{-t}
- \ll 2^s A^{-\beta j}.
+ \ll \phi^s A^{-\beta j}.
 \]
 The shift \(\mu\) only contributes an absolute factor to the geometric sum. At fixed \(j,s,C\), the counting-error transfer in the rising-cut proof applies verbatim with this constant shift: at a fixed total even cap, \(H\le A^{-t}2^f(2^{e-1}Z+D)\) bounds \(t\) by \(O(\log X)\) for \(Z\le X\); at the logarithmic odd horizon, the number of candidate words is a polynomial in \(\log X\) times \(((3/2)3^{10/17})^{(26/25)\log_3 X}=o(X)\). The shift gives only a constant factor, since \(2^e3^f\le3^{(t+\mu)/\beta}\). Each CRT cylinder contributes at most two units of upper counting error, and a fixed word gives an eventually periodic event after imposing the first-drop affine inequalities and its fixed horizon threshold. The summable weight tail yields existence as well as the stated bound on natural density.
 
-Relative to the binary condition for just one halving, \(P\equiv3\bmod4\), an actual depth \(s\ge2\) has probability \(2^{-(s-1)}\), independently of the reserve. Multiplying by the per-cut bound removes the factor \(2^s\). Moreover all depths \(s>K\) require \(P\equiv-1\bmod2^{K+2}\), an event of relative probability \(2^{-K}\), regardless of the inverse words. This proves existence of the joint natural density by a separate depth truncation. Take \(K=\max(2,\lceil\beta\gamma j\rceil)\) to bound it by \(O_C((j+1)A^{-\beta j})\).
+Relative to the binary condition for just one halving, \(P\equiv3\bmod4\), an actual depth \(s\ge2\) has probability \(2^{-(s-1)}\), independently of the reserve. Multiplying by the per-cut bound gives a summable geometric factor \((\phi/2)^s\). Moreover all depths \(s>K\) require \(P\equiv-1\bmod2^{K+2}\), an event of relative probability \(2^{-K}\), regardless of the inverse words. This proves existence of the joint natural density by a separate depth truncation. Sum the geometric bound and let \(K\to\infty\) to get \(O_C(A^{-\beta j})\).
 
 A path that first retraces one or more restart odds may be stripped back to its last common forward step before a mismatch. If the mismatch is at a depth \(s\ge2\), it is counted here, and stripping a shared \(G\) does not change the odd surplus. Paths inherited from depth 1, the crest, or earlier cuts are outside this joint estimate. So are incoming surplus-odd tails beyond the two policies. The estimate is not a selection theorem for the residual starting integers.
 
