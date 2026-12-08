@@ -1493,6 +1493,18 @@ Literal iteration also verifies each recorded maximizing start. The 864-step wit
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 75 77 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock75-77.json
 ~~~
 
+### All 26 depth-62 six-high roots at clock 78 are closed
+
+The two exact evaluators now also close every weight-twelve completion of all 26 retained six-high roots whose literal first drop under the positive shortcut map is at clock 78. The same induction on unplaced bits applies. If a partial value $u$ has an incoming merger at clock $a$ and $n=u+2^at$, $t\ge0$, the smaller source grows by $2^b3^{q-r}t\le2^at$ and still merges. A strict drop similarly transports by its slope below one. For each smaller bit position visit the child with one fewer bit and, at zero remaining bits, use strict descent or the verified floor. Any required clock beyond 2,000 would abort the certificate rather than count as closure.
+
+The clock-78 group adds 46,676,643 partial nodes, 972,509,807 above-floor literals, 1,607 below-floor skips and 18,058,404 inner merger cuts. Direct literal iteration verifies each reported record, including the 944-step witness at bits $0,1,3,4,40,54,62,87,235,270,420,641$. That clock is not a bound on strict descent for merger-pruned starts. The combined receipt includes the previous 75 and 77 rows, which agree exactly with the earlier receipt and must not be counted twice.
+
+After excluding all 139 certified six-high parents, **1,170** classes remain at depth 62 (977 five-high, 173 six-high and 20 seven-high). The 193 six- or seven-high parents can be refined independently of the ongoing five-high replay.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 75 77 78 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock75-78.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
