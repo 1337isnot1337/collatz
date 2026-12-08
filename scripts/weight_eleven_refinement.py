@@ -5,7 +5,7 @@ import json
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(39)]
+P3 = [3**q for q in range(60)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
@@ -21,10 +21,11 @@ def inverse(v, n, a, q):
         # The best possible remaining suffix uses only odd inverses.
         if (1<<(b+k))*P3[q-r-k] > (1<<a) or ((w+1)<<k) > n*P3[k]:
             continue
-        if b<a:
-            todo.append((2*w,b+1,r))
-            if r<q and w%3==2:
-                todo.append(((2*w-1)//3,b+1,r+1))
+        # A rejected even-only continuation can never become acceptable.
+        if r<q and w%3:
+            first_even_count=0 if w%3==2 else 1
+            for e in range(first_even_count,a-b,2):
+                todo.append((((w<<(e+1))-1)//3,b+e+1,r+1))
     return False
 
 def classify(y, cap):
@@ -61,16 +62,28 @@ sel.add_argument("--weight12-low",action="store_true")
 sel.add_argument("--weight12-depth22",action="store_true")
 sel.add_argument("--weight12-depth26",action="store_true")
 sel.add_argument("--weight12-depth30",action="store_true")
+sel.add_argument("--weight12-depth34",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
 sel.add_argument("--weight11-two-depth38",action="store_true")
+sel.add_argument("--weight11-two-depth42",action="store_true")
+sel.add_argument("--weight11-first-high-at42",action="store_true")
 args=ap.parse_args()
 if args.weight12_low:
     rows={str(w): {"none":[r for r in range(1,4096,2)
                          if r.bit_count()==w and classify(r,12)[0]=="none"]}
           for w in range(1,7)}
     print(json.dumps(rows,sort_keys=True))
+    raise SystemExit
+if args.weight11_first_high_at42:
+    for r,limit in ((27,59),(71,51)):
+        for p in range(42,limit):
+            mode,clock=classify(r+(1<<p),p+1)
+            print(r,p,mode,clock)
+    raise SystemExit
+if args.weight11_two_depth42:
+    print(json.dumps(refine({r:range(r,1<<42,1<<38) for r in (27,71)},42),sort_keys=True))
     raise SystemExit
 if args.weight11_two_depth38:
     print(json.dumps(refine({r:range(r,1<<38,1<<34) for r in (27,71)},38),sort_keys=True))
@@ -85,8 +98,9 @@ if args.weight11_seven_depth26:
     print(json.dumps(refine({r:range(r,1<<26,1<<22) for r in (27,71)},26),sort_keys=True))
     raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
-if args.weight12_depth22 or args.weight12_depth26 or args.weight12_depth30:
-    limit=30 if args.weight12_depth30 else (26 if args.weight12_depth26 else 22)
+if args.weight12_depth22 or args.weight12_depth26 or args.weight12_depth30 or args.weight12_depth34:
+    limit=34 if args.weight12_depth34 else (30 if args.weight12_depth30 else
+                                          (26 if args.weight12_depth26 else 22))
     rows=d18
     for depth in range(22,limit+1,4):
         children={r:[y for lower in rows[r]["none"] if lower.bit_count()<=6

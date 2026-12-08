@@ -548,6 +548,23 @@ python3 scripts/weight_eleven_refinement.py --weight11-two-depth38 | cmp - resul
 python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth38.json --first-high 38 --max-high 5 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-eleven-depth38-up-to-five-high.json
 ```
 
+
+## One-odd merger at the first higher bit 56
+
+**Jump over even-only inverse chains.** At a rejected state $(w,b,r)$, taking only even inverses increases both $w$ and $2^b3^{q-r}$, so a successful continuation must have a first odd inverse. If $3\mid w$ there is no legal odd inverse after any even chain. Otherwise the number $e$ of intervening even inverses must make $2^e w\equiv2\bmod3$, so it is even for $w\equiv2\bmod3$ and odd for $w\equiv1\bmod3$. Hence it suffices to enumerate the jumps to $((2^{e+1}w-1)/3,\ b+e+1,\ r+1)$ for the indicated parity and $0\le e<a-b$, provided $r<q$. Every omitted even-only chain is rejected for the same monotone reason. The Boolean witness decision is unchanged; the depth-42 mask matches the separate step-by-step inverse enumerator.
+
+**One first-high-bit branch closes without strict descent at the witness clock.** In the two classes $27$ and $71\bmod2^{42}$, with binary weight eleven, the first higher one must occur at a position $p$ in $42,\ldots,58$ for parent $27$ or $42,\ldots,50$ for parent $71$. This follows from the literal first-descent clocks of the pure residues on the shortcut map (59 and 51) and dyadic lifting. Screen each of these 26 choices only through clock $p+1$, where the still-unspecified suffix is completely free. Exactly one passes: parent $27$ with $p=56$.
+
+In fact, let $y=27+2^{56}=72057594037927963$. Its length-57 shortcut word has 36 odd departures and reaches $x=75047317648499591\equiv2\bmod3$. For every integer $t\ge0$, the start $n=y+2^{57}t$ reaches $x+3^{36}t$ at time 57, and the strictly smaller positive odd start
+$
+ m=50031545098999727+2\cdot3^{35}t
+$
+reaches the same value in one shortcut step. The constant term is smaller than $y$, and $2\cdot3^{35}<2^{57}$, so $m<n$ uniformly. For the word `110111110101101110111101001110110111111001111000101010000` (one means odd), direct integer comparisons of the 57 nonempty prefix slopes give minimum $3^{36}/2^{57}>1$ at the last clock. Thus no start in this class has a strict drop in those 57 steps. The single merger nevertheless excludes the whole class as a least counterexample. The other 25 first-bit alternatives have neither witness in this restricted screen; no claim is made about later stops or other mergers.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight11-first-high-at42 | cmp - results/least-w11-first-bit-over42.tsv
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
