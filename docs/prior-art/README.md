@@ -76,6 +76,8 @@ The [interrupted-pattern comparison](mergers-and-sieves.md#short-interruptions-o
 
 The [synchronized progression comparison](exceptional-paths.md#progressions-of-synchronized-low-landings) distinguishes equal-time landing gains from low doubling of full orbit segments.
 
+The [negative three-cycle reserve comparison](mergers-and-sieves.md#minimum-reserve-clocks-for-the-classical-negative-three-cycle) distinguishes the minimum signed core length from matched forward-suffix visitors.
+
 The [repeated-motif comparison](mergers-and-sieves.md#affine-fixed-points-of-repeated-inverse-motifs) separates long finite repetition from cycle closure.
 
 The [separated run comparison](mergers-and-sieves.md#separated-runs-and-fixed-dimensional-grouping) distinguishes bounded place-product grouping from digit complexity and copied-clock estimates.
