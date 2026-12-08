@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [rising-cut comparison](mergers-and-sieves.md#a-natural-density-bound-for-one-ladder-bypasses-at-all-rising-cuts) separates a single-ladder natural-density bound from fixed-target inverse trees and supplied merger words.
+
 The [forced binary reconstruction comparison](mergers-and-sieves.md#forced-binary-reconstruction-of-reserve-endpoints) distinguishes endpoint parity coding and finite reserve exclusion from local steering and inverse-tree counts.
 
 The [forced ternary renewal comparison](mergers-and-sieves.md#forced-ternary-renewals-and-first-crossing-density) separates exact varying-cofactor witness density from fixed-target inverse trees and weighted Syracuse offsets.
