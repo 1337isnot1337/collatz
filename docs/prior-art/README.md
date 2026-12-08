@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [sparse high-bit comparison](stopping-times.md#sparse-tails-inside-the-weight-eleven-residuals) records the weight-eleven refinement and distinguishes starting weight from parity-prefix restrictions.
+
 The [joint fixed-target class comparison](inverse-orbits-and-sufficient-sets.md#fixed-target-transport-in-joint-binary-and-ternary-classes) separates the injective residue transport from unpaired predecessor counts and paired disagreement.
 
 The [sharp cycle ceiling comparison](blocks-and-cycles.md#integer-cycle-loss-below-the-sharp-reciprocal-ceiling) records the integer-only deficit-window improvement and the published rational controls.
