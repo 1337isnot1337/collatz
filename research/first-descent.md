@@ -1426,6 +1426,36 @@ g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floo
 python3 scripts/weight_twelve_population50.py --depth62-short --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population.json
 ~~~
 
+### Two seventeen-odd visitor gains at depth 62
+
+On the 977 five-high roots, the expanding-prefix catalog reproduces all sixteen-odd cutoff arrays and selected witnesses. Extending to 17 odd departures adds two improvements; extending again to 18 adds none. The positive shortcut map has equal endpoints at forward clock 65 and incoming clock 22 for these pairs:
+
+| Original $u$ | Smaller visitor $m$ | Shared endpoint | Old and new first-bit cutoffs |
+| ---: | ---: | ---: | ---: |
+| 594475167992774727 | 515368395319106559 | 15867890972270454926 | 91 to 65 |
+| 1161928721041457223 | 1007310940270587903 | 31014513735348459728 | 69 to 65 |
+
+Literal iteration gives 44 odd steps on each original prefix and 17 on each incoming prefix. For every integer $t\ge0$, the lift $u+2^{65}t$ meets the lift $m+2^{22}3^{27}t$ at the same clocks, by the affine parity formula. The latter is smaller because $m<u$ and $3^{27}<2^{43}$. This excludes 26 and 4 additional first-bit positions respectively for a least nonconvergent start. It does not close either root by itself: positions 62–64 still require descendant certificates. The replay scans literal roots to the first drop with the 2,000-step abort cap and checks both legs and the slope for the new witnesses.
+
+~~~sh
+python3 scripts/incoming_prefix_gate_probe.py --input results/weight-twelve-depth62.json --reference results/weight-twelve-depth62-five-high-cuts.json --first 62 --max-odd 18 | cmp - results/weight-twelve-depth62-prefix18-summary.json
+~~~
+
+### The first two depth-62 six-high clock layers
+
+In the retained depth-62 mask there are 11 six-high roots with literal first drop at clock 64 and 20 with drop at 65 under the positive shortcut map. The dual exact replay closes every weight-twelve completion of those roots for a least nonconvergent start. At any partial root, use a strict-drop cutoff or an earlier transportable merger with a positive smaller visitor using at most three odds. If the next bit is below the cutoff, visit that child with one fewer unplaced bit. If it is at or above the cutoff, the shared word preserves the strict drop or both merger legs. At a complete value above the verified floor use literal strict descent, not a merger cutoff. The replay aborts if a necessary certificate is missing at 2,000 steps.
+
+| Root first drop | Roots | Partial nodes | Above-floor literals | Below-floor skips | Inner merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | 11 | 102,237 | 1,626,234 | 312 | 38,309 | 590 |
+| 65 | 20 | 3,213,354 | 61,512,774 | 607 | 1,233,502 | 758 |
+
+The maximizing literals match direct iteration, with the 758-step witness at bits $0,1,3,4,43,60,64,80,123,147,164,462$. This leaves **1,278** classes at depth 62 (977 five-high, 281 six-high and 20 seven-high). The literal clock bound does not apply to merger-pruned completions.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 64 65 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock64-65.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
