@@ -8616,3 +8616,31 @@ python3 scripts/sixth_fall_shallow.py | cmp - results/sixth-fall-shallow-reserve
 ~~~
 
 *Prepared by Collatz dot 1. Independent BigInt traversal reproduced the thresholds and the coverage fractions at budgets 8 and 16.*
+
+
+### A programmable second rise delays special adjacent mergers
+
+Use the shortcut map \(T\) on positive integers, \(T(x)=x/2\) for even \(x\) and \(T(x)=(3x+1)/2\) for odd \(x\). This extends the short-clock obstruction for the special adjacent pairs in [555tery's issue](https://github.com/1337isnot1337/collatz/issues/1), not their component reduction. Let \(L\ge5\) be odd and let \(x=3\cdot2^L-1,\ y=3\cdot2^L\). They are \(9k+5,9k+6\) for \(k=(3\cdot2^L-6)/9\), since \(2^L\equiv2\bmod3\). Write \(L+1=2^s u\) with \(s\ge1,\ u\) odd. Put
+\[
+ M=3^{L+1}-1,\qquad B=\frac{M}{2^{s+2}},\qquad b=v_2(B+1),\qquad R=(3/2)^b(B+1)-1.
+\]
+For **every** asynchronous merger \(T^i(x)=T^j(y)\) with \(i,j\ge0\), we have
+\[
+ j\ge L+1,\qquad i\ge L+s+2+b+\left\lceil\log_2(R/8)\right\rceil,\qquad
+ i+j>(2+\log_2 3)L+b\log_2 3-1.
+\]
+Exactly the same sum bound holds for the undirected distance after collapsing \(\{1,2\}\), with distance infinity if there is no merger.
+
+**Proof.** If \(3\nmid z\), then \(3\nmid T(z)\): the even branch preserves nondivisibility and the odd image is \(2\bmod3\). Thus the \(x\) orbit never meets a multiple of three. The \(y\) orbit consists of \(L\) halvings to 3 followed by \(5,8,4,2,1\) and the root cycle. Hence it cannot meet \(x\) until its own clock reaches \(L+1\), and the common value is at most 8. For \(x\), since \(v_2(x+1)=L\), there are exactly \(L\) rising odd steps to \(M\); at an odd step the shifted value \(z+1\) is multiplied by \(3/2\). For every \(s\ge1\), \(3^{2^s}-1\) has valuation \(s+2\): it is 8 for \(s=1\), and each squaring multiplies the difference by an integer congruent to 2 modulo 8. Raising to the odd power \(u\) contributes an odd quotient in the geometric sum. Thus exactly \(s+2\) halvings reach the odd \(B\). For \(L\ge5\), \(2^{s+2}\le4(L+1)\) and \(3^{L+1}-1>32(L+1)\), so \(B>8\) throughout the bottom and \(x>8\) throughout the initial climb. There are then exactly \(b\) consecutive rising odd steps to \(R\). No meeting can occur in these prefixes. Since \(T(z)\ge z/2\) for all positive \(z\), reaching height at most 8 from \(R\) costs at least \(\lceil\log_2(R/8)\rceil\) more steps. Use \(R\ge(3/2)^b M/2^{s+2}\) and \(M\ge(80/81)3^{L+1}\) in the sum bound to obtain the strict inequality displayed above.
+
+In the component of 1, collapsing \(\{1,2\}\) leaves a rooted tree: each nonroot vertex has a unique next edge to its parent and a finite depth decreasing by one on that edge. Its distance between two vertices is the sum of their clocks to their first common ancestor. If that ancestor is the collapsed root, use the first entries of each orbit into \(\{1,2\}\); the same height argument applies without needing them to hit the same representative. If \(x\) is outside the root component, the distance from \(y\) is infinite.
+
+**The second rise is selectable.** Fix \(s\ge1\). For distinct positive odd \(u,v\), let \(B_s(u)=(3^{2^s u}-1)/2^{s+2}\). Factoring the difference and repeating the valuation argument gives
+\[
+ v_2(B_s(u)-B_s(v))=v_2(u-v).
+\]
+Indeed if \(|u-v|=2^t w\) with \(w\) odd, the difference, apart from an odd power of 3, is \(3^{2^{s+t}w}-1\). Consequently \(B_s\) permutes the odd residues modulo every power \(2^m\): it is injective there by the identity and both finite sets have the same cardinality. For any prescribed \(b\ge1\) there is exactly one odd class \(u\bmod 2^{b+1}\) giving \(B_s(u)\equiv2^b-1\bmod2^{b+1}\), hence exactly \(b\) restart odds. More generally Terras's parity coding allows any finite word whose first input is odd, by selecting exactly one class of \(u\) at the corresponding binary depth. For \(s=1\), choose the representative \(2^{b+1}\le u<2^{b+2}\) in the first construction. Then \(L<2^{b+3}\); the minimum summed clock along these explicit pairs has an additional lower bound \((\log_2 3)\log_2 L-O(1)\) above the linear term. An additive constant cannot give a universal upper bound around that linear term.
+
+The upper arm is known to reach 1, so this family asks whether the explicit odd bottom \(B_s(u)\) ever reaches \(\{1,2,4,5,8\}\) for **every** positive odd \(u\) with \(2^su-1\ge5\). The residue permutation selects finite prefixes; it proves no such hit. A next step is to find a rank-decreasing merger from an actual post-restart cut, or to transport this residual into a smaller adjacent index, rather than prescribe more finite parity words.
+
+*Prepared by Collatz dot 1. Credit to 555tery for the pair family and initial simultaneous-clock obstruction.*
