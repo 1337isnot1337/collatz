@@ -9194,3 +9194,73 @@ For \(d=2\), the first two occupied bits give anchors \(t=4+2^k\), \(3\le k\le18
 | 17 | 106 | 1244772682840255890535697 | 77 |
 
 For each row \(i-47>k\), so \(t\equiv4+2^k\bmod 2^{i-47}\) preserves the exact positions of the first two bits. The same affine proof and CRT apply. This repairs some \(d=2\) subprogressions but fails already at the anchor with \(k=3\); a forced-bit coverage principle is still missing.
+
+### The first-descent route bypasses the protected-cylinder merger gap
+
+Use the shortcut \(T(n)=n/2\) on positive even \(n\) and \(T(n)=(3n+1)/2\) on positive odd \(n\), and the same formulas on signed comparison inputs. For every positive \(u\equiv60\bmod81\), \(u\equiv61\bmod128\), let \(v=128u-1\), \(k=(4096u-87)/81\), \(n=9k+5\), \(N=9k+6\). These are the \(J=3,D=7\) upstream targets. The left original start is even: \(9k+7\) has valuation 3, so \(n=9k+7-2\). The right start \(N\) drops below **both** original starts after 16 shortcut steps. This direct descent covers the entire upstream binary class, including the first two-bit recentering failure; it does not need any of the five rank bridges or a common orbit endpoint.
+
+Indeed, at common original clock 12 the clearance values are \(X=2187u-1\), \(Y=2187u-10\), by the five-step opposite-cofactor reduction followed by the depth-seven words. Compare \(Y\) to \(-146539=Y(-67)\); because \(u\equiv-67\bmod128\), the fixed signed right word is valid for seven steps. The first six steps are
+\[
+-146539,\ -219808,\ -109904,\ -54952,\ -27476,\ -13738,\ -6869 .
+\]
+Only the first input is odd. Consequently
+\[
+ T^4(Y)=-27476+\frac{6561}{16}(u+67)<\frac{4096u-42}{9}=n,\qquad
+ T^6(Y)=-6869+\frac{6561}{64}(u+67)<128u-1=v .
+\]
+For each inequality the right side minus the left has strictly positive slope and is already positive at \(u=1\). Separately the positive odd integer \((2v-1)/3<v\) exists because \(v\equiv2\bmod3\), and it maps to \(v\). Thus both reduced arms are in orbit components with representatives below \(v\). Strong induction **on all positive starts** can discharge these starts: if every integer below a candidate is known to reach 1, then so does any candidate meeting such a smaller orbit or descending below itself. This is not an unconditional proof of the pair merger under induction on **special indices only**. The two proof obligations differ, which explains why the same-center obstruction does not block this first-descent result.
+
+### Six extra smaller sources at the same seven-bit screen
+
+Keep \(J=3,D=7\) and \(u\equiv60\bmod81\) but allow any odd \(u\). With \(N=(4096u-33)/9\), the right clearance is \(Y=2187u-10\). For each odd binary residue \(r\bmod128\), let \(u_0\in[1,10368]\) be the CRT representative and write \(u=u_0+10368h\), \(h\ge0\). At clearance \(Y=B+Ah\) with \(B=2187u_0-10\), \(A=2187\cdot10368\). Every iterate through clock seven has an exact affine formula since the coefficient is even at all previous steps. For \(N=N_0+Ch\), \(C=4096\cdot1152\), a direct descent holds on the full cell at a specified clock if \(A<C\) and \(B<N_0\). The inverse odd step \(G(x)=(2x-1)/3\) is legal for the full cell if \(3\mid A\), \(B\equiv2\bmod3\). If also \(2A<3C\) and \(2B-1<3N_0\), then \(G(B+Ah)\) is a positive smaller start for \(N\) throughout the cell. Strict slope is sufficient here; none of the slopes in the two screens equal the threshold.
+
+The direct test succeeds on 14 cells. One odd inverse from a visited endpoint supplies **six further full cells not accounted for by the direct screen**. The following are the clock after clearance, representative witness, and increment of the smaller start per unit \(h\).
+
+| \(r\) | \(u_0\) | clock | witness at \(h=0\) | witness increment |
+|---:|---:|---:|---:|---:|
+| 3 | 1923 | 7 | 591411 | 3188646 |
+| 21 | 789 | 7 | 242653 | 3188646 |
+| 49 | 8241 | 5 | 3379323 | 4251528 |
+| 65 | 9537 | 7 | 2933073 | 3188646 |
+| 87 | 3543 | 7 | 1089637 | 3188646 |
+| 113 | 3057 | 5 | 1253559 | 4251528 |
+
+The exact seven-step screen below was independently evaluated with integer arithmetic. At all 64 representatives it checks the same two tests with clocks 0 through 7, preserving previously detected witnesses. It does not assert that the other 44 cells lack longer or deeper certificates.
+
+~~~sh
+python3 - <<'PY'
+direct, extra, remaining = [], [], []
+C = 4096*1152
+for r in range(1,128,2):
+    u = next(r+128*j for j in range(81) if (r+128*j)%81 == 60)
+    N = (4096*u-33)//9
+    A, B = 2187*10368, 2187*u-10
+    d, hit = False, None
+    for j in range(8):
+        d |= A<C and B<N
+        if (hit is None and A%3 == 0 and B%3 == 2 and
+                2*A<3*C and 2*B-1<3*N):
+            hit = (r,u,j,(2*B-1)//3,2*A//3)
+        if j < 7:
+            p = B%2
+            A, B = (1+2*p)*A//2, ((1+2*p)*B+p)//2
+    if d:
+        direct.append(r)
+    elif hit is not None:
+        extra.append(hit)
+    else:
+        remaining.append(r)
+print(direct)
+print(extra)
+print(len(remaining))
+PY
+~~~
+
+This gives a complementary smaller-start route in place of choosing further bits of the protected cylinder. The first unaccounted class in this screen is \(u\equiv1\bmod128\), \(u\equiv60\bmod81\). The next implication is: for **every** such \(u\), show \(N=(4096u-33)/9\) shares its orbit with some positive \(m<N\). It suffices to find an actual forward value below \(N\), or a legal inverse history from an actual forward value to \(m<N\); both the history and the clocks may depend on \(u\).
+
+
+**The first unaccounted class admits both a repair and arbitrarily long delays.** For \(u=1+128z\), replay the signed-comparison parameter \(u=1\) (positive here, with no need to satisfy the ternary restriction). At clocks \(0,\ldots,7\) the right endpoints are \(2177,3266,1633,2450,1225,1838,919,1379\), and the respective numerators of their \(u\)-slopes with denominators \(2^j\) are \(2187,6561,6561,19683,19683,59049,59049,177147\). Every one of these endpoints, even after applying the real affine function \((2x-1)/3\), is larger than \(N(1)=4063/9\). The same holds for their slopes compared to \(4096/9\); hence the inequalities persist for all \(z\ge0\). In particular no earlier one-odd-inverse witness is missed by this comparison.
+
+At clock seven the endpoint is \(1379+177147z\). For every \(L\ge1\), choose \(z\) modulo \(2^L\) so this endpoint is \(-1\bmod2^L\); the multiplier is odd. CRT with the independent ternary requirement \(u\equiv60\bmod81\) gives infinitely many positive lifts. There are then \(L\) further odd steps, each strictly increasing. At every positive later clock of this odd run, a single odd inverse simply retraces the previous step, so it also cannot produce a smaller start. Thus no **uniform** finite cap of this direct-or-single-odd-inverse screen can cover even this first residual binary class. This uses varying positive inputs, not a single negative or nonmerging orbit.
+
+In contrast, the finer class \(u\equiv1\bmod4096\) copies the first twelve parities at \(u=1\), for which the endpoint at clock 12 is \(388\) and the odd-input count is six relative to the clearance coefficient \(3^7\) (total exponent thirteen). Both \(388<4063/9\) and \(3^{13}/2^{12}<4096/9\). So this entire finer class has a direct descent. These eight- and twelve-clock numbers are obtained by the same single forward loop with initial \(B=2177\) and initial numerator \(A=2187\), multiplying \(A\) by 3 exactly on odd inputs and leaving it unchanged on even inputs. The open implication remains pointwise, or requires a mechanism that can change the type or length of the inverse witness when a long odd run is forced.
