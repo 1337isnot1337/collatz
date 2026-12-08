@@ -9560,4 +9560,6 @@ There are infinitely many contracting blocks under the short-rise assumption. A 
 \[
  v_2(w+1)=3r+2,\qquad w'=3^{2r+1}(w+1)/2^{3r+2}.
 \]
+Conversely, if \(v_2(w+1)=3r+2\), then \(w\equiv3\bmod4\), so the first \((1,1)\) block is legal: its crest has ordinary label \(3w-7\equiv2\bmod4\). Just after that block the translated label has valuation \(3r+1\). At each of the next \(r\) inputs this valuation is at least four, so \(X=U-4\equiv4\bmod8\) and its ordinary crest \(9U/4-10\equiv2\bmod4\). This forces \((2,1)\) and lowers the valuation of \(U\) by three. The final translated label has valuation one, hence exactly one odd step at the next minimum. Thus the displayed valuation is both necessary and sufficient for a return of this type.
+
 In this subcase the remaining count question has an integer return formulation: can a positive trajectory of these legal returns indefinitely avoid a fall below the original threshold while sustaining too many intervening expanding blocks? The calculation supplies the exact digit requirement but does not bound the frequencies, and makes no claim for continuations with arbitrarily late rises of length at least three.
