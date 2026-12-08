@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [second-restart comparison](mergers-and-sieves.md#integer-density-on-the-positive-second-restart-shadow) separates the known positive-shadow branch from its new restricted integer-density bound.
+
 The [signed endpoint comparison](mergers-and-sieves.md#signed-endpoint-counts-and-integer-clock-horizons-at-rising-cuts) credits the signed return path and distinguishes unrestricted Haar coverage from integer density under explicit clock bounds.
 
 The [growing-ladder comparison](mergers-and-sieves.md#natural-density-with-a-growing-number-of-rising-cut-ladders) separates actual integer density on rising cuts from fixed-target counts and formal-climb Haar coverage.
