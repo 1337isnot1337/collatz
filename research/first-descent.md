@@ -889,6 +889,14 @@ python3 scripts/weight_eleven_refinement.py --weight12-depth38 | cmp - results/w
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth38.json --first-high 38 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth38-up-to-four-high.json
 ```
 
+
+**Five-high-one layer at depth 38.** All 556 classes with five further ones strictly descend. The two evaluators agree on 56,469,568 partial nodes, 1,103,174,597 literal above-floor completions and 23,775,826 below-floor literal skips, using the same floor and per-start cap. The sharp clock is 837; the start with bits $0,1,3,4,13,16,34,77,134,381,472,602$ set attains it and was independently checked by literal iteration. The 218 remaining classes require six, seven or eight further ones (191, 25 and 2).
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth38.json --first-high 38 --only-high 5 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth38-five-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth38.json --first-high 38 --only-high 5 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth38-five-high.json
+```
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
