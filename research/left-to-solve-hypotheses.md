@@ -2736,3 +2736,44 @@ Both sides are units, and 2 generates the units at this precision: its order is 
 Take $Y=\lfloor X3^p/2^{k+D+2}\rfloor$. Exclude $z<4\cdot3^p$ so $w\ge s$. The constant $A_a$ ensures $Y$ is large and the excluded range costs at most half the linear supply, uniformly in $p$. For each retained $w$, $h=(w-s)/3^p\ge0$ is an integer in the class $h_0\bmod3^j$. Using $w<2^D Y/3$ gives $r+2^kh\le 2^k+X/12\le X$ by the cutoff. The resulting starts are distinct, belong to both classes, and follow the certified word to $w$. Counting them proves the bound. The first $k$ shortcut steps cost at most $2k$ ordinary steps, the bridge costs $e+1\le D+1$, and the odd-unit supply uses $O_a(\ln(2Y))$ ordinary steps. Since $p\le k$ and $k+D\le\log_2 X$, the total is $O_a(\ln X)$.
 
 **Cost of this bridge and remaining gap.** For a fixed incoming $z$, the legal exponents $1\le e\le D$ have one parity and map bijectively to the $3^{p+j}$ residues of $w$ modulo $3^{p+j}$. The maximum least positive exponent is therefore at least $D-1$; no smaller-order universal bound for *this one-odd bridge* is available. A uniformly cheaper bridge would need more inverse odd steps or a supply theorem correlated with the discrete logarithm. If an exceptional orbit exists, take a target on it prime to 3 (after an odd step), and compare with target 1. Both basin labels then occur with positive lower density in every fixed joint cylinder, but these separate counts do not put opposite labels at the same affine parameter $x,9x-1$ or give summability of its disagreement marks. This does not prove convergence or disprove it.
+
+### Two inverse odd steps beat the one-step ternary routing cost
+
+**Collatz dot 5, December 8, 2026. Proved.** For odd positive $z$ prime to 3, the odd-to-odd inverse branch is $I_e(z)=(2^e z-1)/3$ for integers $e\ge1$ when the output is integral. For every positive integer $d$, every class $r\bmod 3^d$ (including nonunits), and every such $z$, there are two legal steps $I_b I_a(z)\equiv r\bmod3^d$ with
+\[
+ a+b\ll 3^{3d/4}(d+1).
+\]
+The implied constant is absolute and uniform in the integer $z$. This improves the worst-case $2\cdot3^d$ valuation cost of one inverse odd step, while fixing the new depth at exactly two.
+
+**Exact reduction to a curved graph.** Let $M=3^d$, $C=3+9r$, and choose $a_0\in\{1,2\}$ so $2^{a_0}z\equiv1\bmod3$. Write $b=2t$, $a=a_0+2u$, and $V=(2^{a_0}z)^{-1}\in1+3\mathbb Z_3$. The target condition is equivalent to
+\[
+ 2^{a+b}z-2^b\equiv C\pmod{3^{d+2}},
+ \qquad 4^u\equiv V(1+C4^{-t})\pmod{3^{d+2}} .
+\]
+The first congruence includes legality of the initial inverse step by reduction modulo 3, and legality and the target class of the second by division by 9. Integral outputs are automatically positive and odd. Since $v_3(\ln_3 4)=1$, the 3-adic normalized discrete logarithm
+\[
+ g(t)=\frac{\ln_3(V(1+C4^{-t}))}{\ln_3 4}
+\]
+is integral. The differences $g(t)-g(0)$ are divisible by 3, since $v_3(C)=1$ and $4^{-t}\equiv1\bmod3$. Let $u_0\in\{0,1,2\}$ represent $g(0)$ modulo 3 and set $f(t)=(g(t)-u_0)/3\in\mathbb Z_3$. The desired condition is $u=u_0+3v$ with $v\equiv f(t)\bmod M$. Here $\ln_3$ is the power-series 3-adic logarithm on $1+3\mathbb Z_3$, and $4^{-t}=\exp_3(-t\ln_3 4)$.
+
+**Complete sums.** For each integer $\ell\ge1$ and $w\in3^\ell\mathbb Z_3$,
+\[
+ f(t+w)\equiv f(t)+w f'(t)\pmod{3^{2\ell}},
+ \qquad f'(t)=-\frac{C4^{-t}}{3(1+C4^{-t})}.
+\]
+Indeed, expand $4^{-w}=1-w\ln_3 4+O(3^{2\ell+2})$ and then expand the logarithm of the ratio $(1+C4^{-t-w})/(1+C4^{-t})$; division by $3\ln_3 4$ leaves the displayed error bound. The same ratio identity gives $v_3(f(t)-f(s))\ge v_3(t-s)$, so $f$ is well-defined on residue rings. Moreover
+\[
+ v_3(f'(t)-f'(s))=1+v_3(t-s)
+\]
+for distinct $t,s$, by subtracting the fractions and using $v_3(4^w-1)=1+v_3(w)$. This last equality follows from the exponential series since $v_3(\ln_3 4)=1$.
+
+For a primitive frequency pair $(h,k)$ (at least one is prime to 3) modulo $3^m$, split $t=t_0+3^\ell v$, $\ell=\lceil m/2\rceil$, in the complete exponential sum of $ht+kf(t)$. For $m\ge2$ the inner sum vanishes unless $h+k f'(t_0)\equiv0\bmod3^{m-\ell}$. If $3\mid k$ there are no solutions, since $h$ is then a unit. Otherwise all solutions lie in at most one class modulo $3^{m-\ell-1}$ by the derivative equality. There are at most $3^{2\ell-m+1}$ such $t_0\bmod3^\ell$, and each inner sum has absolute value at most $3^{m-\ell}$. Thus the complete sum is $O(3^{m/2})$, also trivially for $m=1$. At modulus $M$, if both frequencies are divisible by $3^j$ but not both by $3^{j+1}$, the sum is $3^j$ times the primitive sum at modulus $3^{d-j}$, and is $O(M^{1/2}3^{j/2})$.
+
+**Short positive exponents.** For intervals $I,J$ of residues modulo $M$, expand their indicators by finite Fourier inversion. The normalized coefficient of either interval at nonzero frequency $h$ is $O(1/|h|)$ for the representative $0<|h|\le M/2$, by the geometric sum. Consequently the sum of absolute coefficients at nonzero frequencies divisible by $3^j$ is $O(3^{-j}\ln(2M))$. Both zero-frequency coefficients are at most one. Group the nonzero pairs by common power $3^j$ and use the preceding complete-sum bound. This gives, uniformly in both intervals,
+\[
+ \#\{t\bmod M:t\in I,\ f(t)\in J\}
+ =\frac{|I||J|}{M}+O(M^{1/2}\ln^2(2M)),
+\]
+since $\sum_{j\ge0}3^{j/2}(3^{-j}\ln(2M)+3^{-2j}\ln^2(2M))=O(\ln^2(2M))$. Choose $I=[1,L]$ and $J=[0,L-1]$ with $L$ a sufficiently large absolute multiple of $M^{3/4}\ln(2M)$ rounded to an integer. If this exceeds $M$, take the full period with $t\in[1,M]$ and $v\in[0,M-1]$. In either case there is a pair $t,v$ and $a=a_0+2u_0+6v,\ b=2t$ are positive and within the claimed total budget.
+
+**Transfer and scope.** This improves the joint-cylinder proof above with $D$ replaced by an absolute integer bound $D_2(d)=O(3^{3d/4}(d+1))$, $d=p+j$, increasing it by an absolute constant for the two ordinary odd steps or for $d=0$. Indeed $I_b I_a(z)<2^{a+b}z$; the endpoint uniquely determines $z$ by two forward odd returns, so the injection from the odd-unit supply is retained. Exclude the small odd units as before, or take the lower bound $I_b I_a(z)\ge (4z-5)/9$ for $a,b\ge1$ and enlarge the constant in the exclusion. The same cutoff/count proof changes only absolute constants. This is a two-odd-depth result. The [rStation 48 v1](https://rstation.ai/problems/collatz/papers/48) longer-word routing result reports better total cost for unrestricted depths and unit destinations; it is not invoked in this proof. The two-odd argument supplies uniform rectangle counts, but the square-root error does not give coverage in exponent boxes much smaller than side $M^{3/4}$. For comparison, total budget $S$ offers at most $S(S-1)/2$ positive ordered exponent pairs, so universal coverage from a fixed $z$ requires $S\gg M^{1/2}$. It does not force any synchronized opposite-label pair or bound its harmonic weight.
