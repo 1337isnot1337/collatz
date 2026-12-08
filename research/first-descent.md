@@ -4558,3 +4558,55 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
   --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
   | cmp - results/weight-twelve-depth70-seven-six-clock72-81.json
 ~~~
+
+### Above the floor, use the least representative in each depth-74 class
+
+Use the positive shortcut map $T(x)=x/2$ on evens and $(3x+1)/2$ on odds. For $F=2^{71}$, any depth $d$ and residue $0<y<2^d$, define $v=F+((y-F)\bmod2^d)$ with the remainder in $[0,2^d)$. This is the unique element of the class in $[F,F+2^d)$. Every $n\ge F$ in the class is $v+2^dt$ with integer $t\ge0$. When $d\le71$, this is the old $F+y$; above 71 that expression is not even in the right residue class. At any witnessed clock $a\le d$, put $s=2^{d-a}t$. The target moves by $3^qs$. A strict descent lifts by $3^q<2^a$. A witnessed merger with incoming clocks and counts $b,r$ and $r\le q$ lifts by moving the smaller seed by $2^b3^{q-r}s\le2^as$, preserving the common target and the strict ordering. This covers every lift above the floor, not just those above a conveniently chosen representative.
+
+Refine the eleven retained depth-70 seven-high roots into all sixteen children each. Scan through clock 74, stopping at the first strict descent or admissible smaller-start merger. The ungated Python search and the GMP search using the earliest opposite-predecessor gate match on all 176 classification labels and first clocks: 10 strict drops, 12 mergers, 154 retained. These have 10, 38, 59, 37 and 10 roots with three through seven further bits at weight twelve, respectively.
+
+The strict short-tail replay closes all 48 roots requiring three or four more ones. Both exact block widths give identical receipts:
+
+| Further bits | Roots | Partial nodes | Literal leaves | Maximal literal clock |
+| --- | ---: | ---: | ---: | ---: |
+| 3 | 10 | 4,066 | 68,961 | 414 |
+| 4 | 38 | 493,582 | 10,484,003 | 661 |
+
+For any positive $n$ in one of these 48 classes with at most twelve ones below bit 661, expose the bits of $n\bmod2^{661}$ above the depth-74 root in increasing order. If a next bit meets the certified first-drop cutoff, or there is no next represented bit at an unfinished node, the unexposed bits of $n$ preserve that word and its drop. At a lower bit the checked child consumes one remaining bit; a complete leaf is above $2^{71}$ because at least one bit is at or above 74. All leaves must drop by the computational cap of 2,000, or the replay aborts. Thus each such $n$ has a strict drop by 661, and any least counterexample in the 48 classes needs thirteen low ones, regardless of higher bits. A separate literal replay confirms sharpness, on the start with bits $0,1,3,4,49,70,71,73,183,206,222,320$.
+
+Separately, the next eleven depth-70 six-high roots close at first-drop clocks 83, 85, 86, 88 and 89 (counts 1, 1, 1, 2 and 6). Two exact internal-merger replays agree root by root on 15,381,036 partial nodes, 301,098,936 literal leaves and 5,922,256 internal merger cuts, with no below-floor leaves. The largest visited literal clock is 783, confirmed on bits $0,1,2,6,39,69,77,121,150,287,319,454$. The same sparse induction with cutoff 783 gives thirteen required low ones for a least counterexample in those eleven classes, allowing either descent or merger. The remaining frontier is 887 classes at depth 66, 19 at depth 70 and 106 at depth 74.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/worker-refinement74
+python3 scripts/weight_twelve_refinement62_shards.py --depth 74 --worker /tmp/worker-refinement74 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth74-seven-high.json
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth74-seven-high.json --first-high 74 --max-high 4 \
+    --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth74-seven-up-to-four-high.json
+done
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth70-seven-high.json \
+  --first-high 70 --high 6 --clock 83 85 86 88 89 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
+  | cmp - results/weight-twelve-depth70-seven-six-clock83-89.json
+~~~
+
+
+### At short nonlower prefixes, every legal strict-slope visitor is smaller
+
+For $n\ge2200$ let $1\le a\le74$ and assume $T^i(n)\ge n$ for $0\le i<a$. Put $x=T^a(n)$ and let the outgoing word have $q$ odds. Each odd factor is at most $(3/2)(1+1/(3n))$, so $x\le n(3^q/2^a)(1+1/(3n))^q$. For any positive legal incoming path of length $b$ with $r\le q$ odds and endpoint $x$, its source $m$ satisfies $m\le (2^b/3^r)x$ by the nonnegative forward offset. If the composite slope $\lambda=2^{b-a}3^{q-r}$ is strictly below one, then
+$$
+\frac mn\le \lambda(1+1/(3n))^q
+\le \frac{\lambda}{1-74/(3n)}<1.
+$$
+The finite geometric bound follows term by term from $\binom qj\le q^j$. For the last inequality, the greatest strict ratio $3^e/2^d<1$ with $0\le e\le74$, $1\le d\le74$ is $3^{41}/2^{65}<1-74/6600$. The exact comparison is
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction
+rho,d,e = max((Fraction(3**e,2**d),d,e) for d in range(1,75) for e in range(75) if 3**e < 2**d)
+assert (d,e)==(65,41) and rho < 1-Fraction(74,6600)
+PY
+~~~
+
+Thus the height comparison for strict-slope visitors through these clocks may be replaced by legality alone, before the first strict drop. This does not produce a legal incoming word. Unit slopes still require the actual integer offset: $T^{19}(2815)=T^{19}(2809)=2855$, with twelve odd departures on each leg and no prior drop from 2815. Their affine numerators' offsets are 835825 and 4024471, differing by $6\cdot3^{12}$. The strict-slope rule cannot justify excluding unit-slope words from a search. Neither claim certifies any previously open residue without an actual witness.

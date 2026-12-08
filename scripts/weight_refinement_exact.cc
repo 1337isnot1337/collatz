@@ -6,7 +6,7 @@
 #include <vector>
 
 using Z=mpz_class;
-std::array<Z,71> P;
+std::array<Z,75> P;
 struct State { Z x; int b,r; };
 
 bool smaller(const Z& x,const Z& n,int a,int q,bool gate,bool last_odd){
@@ -44,13 +44,17 @@ int main(int argc,char**argv){
     bool gate=argc==2;
     if(!gate&&std::string(argv[2])!="--ungated")return 2;
     const int depth=std::stoi(argv[1]);
-    if(depth<1||depth>70)return 2;
-    P[0]=1;for(int i=1;i<=70;++i)P[i]=3*P[i-1];
+    if(depth<1||depth>74)return 2;
+    P[0]=1;for(int i=1;i<=74;++i)P[i]=3*P[i-1];
     Z u;
     const Z modulus=Z(1)<<depth;
+    const Z floor=Z(1)<<71;
     while(std::cin>>u){
         if(u<1||u>=modulus||!mpz_odd_p(u.get_mpz_t()))return 2;
-        Z n=(Z(1)<<71)+u, x=n;
+        Z offset;
+        const Z relative=u-floor;
+        mpz_fdiv_r(offset.get_mpz_t(),relative.get_mpz_t(),modulus.get_mpz_t());
+        Z n=floor+offset,x=n;
         int q=0;
         bool found=false;
         for(int a=1;a<=depth;++a){

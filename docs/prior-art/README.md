@@ -10,6 +10,8 @@ The [candidate density-one paired-crest merger](stopping-times.md#candidate-dens
 
 The [terminal-run clock comparison](mergers-and-sieves.md#bounding-an-incoming-clock-by-the-sizes-of-its-terminal-runs) distinguishes the classical affine identity from a height-dependent bound on the placement of even departures.
 
+The [short strict-slope visitor comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) separates the composite source-height bound from the forward height-floor correction.
+
 The [earliest-clock cancellation comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes a necessary opposite-parity predecessor for arbitrary slope-safe first meetings from source-specific local sufficient gates.
 
 The [canonical two-odd comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes Angeltveit's local gates from exhaustive bounded-odd incoming clocks and earliest-target reduction.
