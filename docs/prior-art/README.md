@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [multiple-ladder comparison](mergers-and-sieves.md#multiple-ladders-at-prescribed-rising-cuts) distinguishes selected integer witnesses and uncapped two-ladder density from ternary Haar noncoverage along the formal climb.
+
 The [rising-cut comparison](mergers-and-sieves.md#a-natural-density-bound-for-one-ladder-bypasses-at-all-rising-cuts) separates a single-ladder natural-density bound from fixed-target inverse trees and supplied merger words.
 
 The [forced binary reconstruction comparison](mergers-and-sieves.md#forced-binary-reconstruction-of-reserve-endpoints) distinguishes endpoint parity coding and finite reserve exclusion from local steering and inverse-tree counts.
