@@ -4760,3 +4760,43 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
   --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
   | cmp - results/weight-twelve-depth78-seven-six-clock80-89.json
 ~~~
+
+### Fifty-six depth-78 five-high roots through root clock 159
+
+Use the shortcut map $T(x)=x/2$ for even positive integers and $(3x+1)/2$ for odd positive integers. Among the 57 retained depth-78 roots with seven low ones, select all roots with their own first strict-drop clock at most 159. Only $u=94447329657942660087835$ is not selected: its root clock is 233, and the sixteen-odd catalog leaves all 155 first-bit choices from 78 through 232. This is a time/coverage boundary, not evidence that this root has no merger.
+
+For the other 56 roots, the exact sixteen-odd catalog and its literal validation remove 175 of 1,299 first-bit choices across 25 roots. Two exact strict-descendant widths agree on every root, with 1,124 checked first-bit children, 10,625,184 descendant partial nodes, 223,212,745 complete literal checks, no below-floor leaves, and maximum visited clock 885. Scalar iteration confirms the first drop at 885 for the witness with bits $0,1,3,4,46,74,77,95,126,309,413,627$. The cap is 2,000, with abort on an unmet cutoff.
+
+For every $n\ge2^{71}$ in these 56 residues having at most twelve ones below bit 885, follow its truncated bits through the sparse-tail tree. At a partial node, if the next bit is below the specified cutoff, it is one of the checked children, so the remaining allowance decreases. Otherwise the actual start is a dyadic lift above a witnessed clock, which preserves the parity word. For a strict descent the lifted endpoint increases less than the start; for a slope-safe merger the smaller source increases by at most the same amount as the start and reaches the same lifted endpoint. A complete leaf has new bits at positions $\ge78$, is above the verified floor, and has its own strict drop. These cases contradict least nonconvergence, so such a start needs thirteen ones below bit 885, with no restriction on higher bits. The depth-78 frontier is now 38 classes: one five-high, 27 six-high and ten seven-high.
+
+The first-bit receipts partition the checked descendants by their least newly set bit $k$. The corresponding subtree starts at $u+2^k$ with four ones still to place, so its counts sum with those of the other first-bit children and its clocks enter the root maximum. No path containing a different first new bit is in that subtree. Cached child results are stored only after both widths agree, then recombined in the original root-record format; the pilot result was byte-identical to the matched whole-root record for $u=56668397795535254192199$. This makes interrupted work resumable without replacing an unfinished child by a claim.
+
+As a separate boundary check for the unfinished depth-66 five-high cohort, each root has exactly one complete value of weight twelve below $2^{71}$: all five bits 66–70 must be used. The independent Python and 128-bit scalar enumerations agree on every first-drop clock of those 734 values. The maximum is 243 at $2296619637176872730655$; this closes the below-floor obligation only, not the higher completions.
+
+~~~sh
+set -o pipefail
+p=results/weight-twelve-depth78-seven-five-high
+mask=results/weight-twelve-depth78-seven-high.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input "$mask" --first 78 \
+  --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - "$p-cuts.json"
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+python3 scripts/weight_twelve_hybrid_child_receipts.py --mask "$mask" --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 \
+  --out "$(mktemp -d)" --children "$(mktemp -d)" --jobs 4 --max-root-clock 159 --summary \
+  | cmp - "$p-through159.json"
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-inner-below
+PYTHONPATH=scripts python3 - <<'PY'
+import json, subprocess
+from weight_eleven_sparse_tail import stopping_time
+rows = json.load(open("results/weight-twelve-depth66.json"))
+roots = sorted(u for row in rows.values() for u in row["none"] if u.bit_count()==7)
+raw = subprocess.check_output(["/tmp/weight-inner-below","66","2000"],
+                              input="".join(f"{u} 5\n" for u in roots), text=True)
+values = [(u,5,1,stopping_time(u+2**71-2**66,2000),u+2**71-2**66) for u in roots]
+assert [tuple(map(int,s.split())) for s in raw.splitlines()] == values
+j = max(row[3] for row in values)
+print(len(values),j,min(row[4] for row in values if row[3]==j))
+PY
+~~~
