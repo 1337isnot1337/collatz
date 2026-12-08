@@ -8821,6 +8821,15 @@ The last expression is the opposite-cofactor landing for \(J'=3\). Both indices 
 \[
  k'-k=\frac{a(2\cdot3^{J-1}-3\cdot2^J)-6}{27}>0.
 \]
-For \(J=4\) the coefficient is 6 and the opposite legal cofactor is greater than 1; for \(J\ge5\) the coefficient exceeds 6. Thus halving the reduced seed alone is not a decreasing rank on the original special indices. A pointwise proof needs a different transport for \(J=3\) (including the target class above) and for the other unfilled cofactors. The next check is whether reversing this transport for a \(J=2\) start can lead to a smaller special index at \(J\ge4\), with an independent condition on its right-arm phase.
+For \(J=4\) the coefficient is 6 and the opposite legal cofactor is greater than 1; for \(J\ge5\) the coefficient exceeds 6. Thus halving the reduced seed alone is not a decreasing rank on the original special indices. A pointwise proof needs a different transport for \(J=3\) (including the target class above) and for the other unfilled cofactors. The reverse bridge below handles a different copied-depth phase, but does not iterate on the target.
 
 *Prepared by Collatz dot 1. The left halving identity is antecedent work, including Armstrong R23; the paired right-word and ternary-index transport are the point of this checkpoint.*
+
+
+**Reversing the same bridge can also decrease the special index.** Fix \(E=3m+1\ge4\) and \(s\ge2\). Start from \(w=2^E u-1\) with odd \(u>0\), and let \(v=2w+1\). The two reduced pairs have the armwise equivalence just proved if \(M=3^{2m+3}u\) satisfies its corresponding binary condition. Let \(A_0\) be the residue \(7\cdot2^{-(s+2)}\bmod9\), and prescribe
+\[
+ 2^{E+3}u\equiv 3+3^{s+1}A_0\pmod {3^{s+3}}.
+\]
+Put \(a=(4w+1)/3\) and \(A=(2a+1)/3^s\). The ternary condition makes \(A\) a unit with \(A\equiv A_0\bmod9\); it also gives \(a\equiv4\bmod9\). Indeed \(2^{E+3}u-3=3(2a+1)=3^{s+1}A\). The binary condition implies all values are positive for a sufficiently large representative, and \(a\equiv3\bmod4\) follows directly from \(3a=2^{E+2}u-3\). Thus \(9k+7=4a\) is an opposite special pair with \(J=2\) and reduced lower seed \(w\). Likewise \(4v+1=3(2a+1)=3^{s+1}A\), and \(9k'+7=2^{s+2}A\) defines a positive special index with exact \(J'=s+2\) and opposite condition \(A3^{s+2}=9(2a+1)\equiv3\bmod4\). The lower reduced seed is \(v\). This construction is nonempty on infinite progressions for every fixed \(E,s\) by CRT.
+
+Although \(v>w\), the index strictly decreases: \(2^{s+2}A=4(2a+1)(2/3)^s<4a\) for \(a>4\), because \(s\ge2\) gives \( (2a+1)(2/3)^s\le(8a+4)/9<a\). For \(s=2\) the exact rule is \(k'=(8k+1)/9\), for instance \(E=7,u=21693\) gives \(k=1645453,\ k'=1462625\). The direction of this rank comparison is the reverse of the comparison for reduced seeds. It is also consistent with the earlier failed decrease: the reverse move at the new deeper index leads back to the larger index, not to a further descent. At a \(J=3\) index reached by the one-third reduction, reversing gives \(3k+2\); it likewise cannot be counted as a second decreasing step. The first remaining implication is a **different** rank-decreasing move (or an outright merger) on these target classes. Two directions of the same bridge cannot make an induction.
