@@ -5311,3 +5311,44 @@ python3 scripts/zero_ternary_shallow.py | cmp - results/zero-ternary-shallow.jso
 ~~~
 
 **Boundary of the claim.** Clock 13 already permits a smaller merger on the dyadic lift $4187\bmod8192$ of root 91. At $n=4187$, the legal outgoing word $\texttt{OOEOOOEOOOOEE}$ reaches 10064, as does $\texttt{OOOEO}$ from $m=3975$. In general let $m=(243n+159)/256$. Increasing $n$ by $8192s$ increases $m$ by $7776s$, divisible by 32, and both displayed endpoints shift by $3^9s$. Therefore the merger holds on the entire progression, including its arbitrarily high zero-phase ternary refinements. It has $r=4<9=q$, so this is **not** a gain due to extra odd budget. It shows why the all-excess exclusion cannot simply be extended to clock 13 for all binary lifts. The next question is whether any still-open binary lift at later clocks admits a genuine extra-odd gain on the zero phase, or remains protected for a pointwise reason.
+
+## Negative zero-phase projections through clock twenty-one are already covered
+
+**Correction to the clock-17 lead.** The four-excess construction on $n\equiv79903\pmod {2^{17}}$, $81\mid n$, is valid, but does not certify a new cell. For the positive shortcut map $T$, the first three negative-projection classes have $T^{17}(n)=(3^{11}n+B)/2^{17}$ with the following values.
+
+| $n\bmod 2^{17}$ | $B$ | $(B-65536)/3$ | Negative projected integer arrivals, counted by word |
+| ---: | ---: | ---: | ---: |
+| 65639 | 300547 | 78337 | 37 |
+| 79903 | 281755 | 72073 | 4 |
+| 104475 | 326791 | 87085 | 30 |
+
+In each row $B\equiv1\bmod3$, so $T^{17}(n)\equiv2\bmod3$ regardless of the ternary phase of $n$. The odd predecessor
+\[
+m=\frac{2T^{17}(n)-1}{3}=\frac{59049n+(B-65536)/3}{65536}
+\]
+is a positive integer and $m<n$ on the whole positive class: the largest displayed offset is 87085, while $(65536-59049)n>87085$ even at the smallest positive representative of any row. This is one incoming odd against eleven outgoing. In contrast, on 79903 the reverse prefix $\texttt{OEOOEEOEOOEEOEOOE}$ sends the projected offset to $-1$ in 17 steps with nine odds. Six more odd inverses at the fixed point give slope $2^6/3^4$ and offset $-1$. For $n_0=8075295$, the smallest positive representative with $81\mid n$, that gives seed 6380479; its clock 23 and the original clock 17 both give 10913960. Increasing $n$ by $2^{17}\cdot81s$ increases this seed by $2^{23}s$, preserving both words and the meeting. The simpler one-step seed on $n_0$ is 7275973. It need not be the smallest seed: it dominates only as a certificate because it needs no ternary condition and uses fewer steps.
+
+**Exact first-certificate scope.** Start with the 33 original depth-12 roots and floor $F=2^{71}$. At each clock $13\le a\le21$, split every retained class into its two binary lifts. Remove a class when the new prefix has outgoing coefficient below one, or when there is a slope-safe smaller merger with $r\le q$. For every $e\ge0$, on the remaining classes with $n\ge F$ and $3^e\mid n$, there is no smaller positive merger with $r\le q+e$ and comparison slope at most one through that clock. Thus raising the odd budget on the zero phase eliminates no additional class in this range. This is not an exclusion of arbitrary mergers without a slope restriction.
+
+Here is the induction and completeness check. Through clock 12 the preceding theorem is the base. The binary lifts retain their parents' earlier words. At the current clock write the outgoing affine expression as $(3^q n+B)/2^a$. The contributions to $B/3^q$ are $2^j/3^{q_j+1}$ over odd inputs, so $B/3^q<2^a$. If $3^q<2^a$, then $(2^a-3^q)n\ge n>2^{2a}>B$ for $13\le a\le21$ in this case, proving strict descent. Otherwise perform the zero-offset projection above. Whenever $r\le q$, every projected inverse word lifts to the physical endpoint, for **every** $n$ in the binary class: at each odd inverse the original and projected labels differ by a multiple of 3 in the dyadic ring, including the final odd step. The physical inverse edges preserve positivity from a positive endpoint. For strict slope $\lambda<1$ and $r\le q$ its gap from one is at least $2^{-a}$, whereas $z\le B/3^q<2^a$. Hence $m=\lambda n+z<n$ because $n\ge F>2^{2a}$. The unit slope case is sufficient exactly when $z<0$.
+
+For the converse on a retained class, check every inverse stop prior to the first integer (denominator clears in $a$ steps) and every first-integer arrival. If no arrival is negative, every continued integer inverse stays nonnegative, so a candidate final seed $z$ belongs to $\{0,\dots,\lfloor B/3^q\rfloor\}$. Replay these finitely many ordinary forward trajectories until the first repeated state to recover every possible integer continuation. On a positive cycle the forward coefficient is less than one, since the fixed state is positive and the cycle adds a positive offset; the inverse slope over a repeat is therefore greater than one. For the fixed state 0 the inverse slope is 2. In both cases a repeat cannot create a new smaller slope or lower the odd count. The replay terminates for the small seeds here: all earlier outgoing coefficients are at least one before a retained node, so $B/3^q\le q/3\le7$, and the trajectories of 0 through 7 are directly checked. A negative fractional node always has a negative integer descendant by taking only even inverses, so checking all first-integer arrivals suffices to establish nonnegativity of the entire fractional part. When a negative arrival exists but the finite part already gives an $r\le q$ certificate, no classification of its negative inverse tail is needed. If a negative arrival survived this check, or a strictly contracting candidate required extra odds, the script would record it and stop before the next layer rather than silently discard it.
+
+| Clock | Direct drops | Already covered by $r\le q$ mergers | With negative arrivals (subset of the mergers) | Retained |
+| ---: | ---: | ---: | ---: | ---: |
+| 13 | 9 | 3 | 0 | 54 |
+| 14 | 0 | 13 | 0 | 95 |
+| 15 | 11 | 4 | 0 | 175 |
+| 16 | 52 | 4 | 0 | 294 |
+| 17 | 0 | 52 | 3 | 536 |
+| 18 | 75 | 15 | 3 | 982 |
+| 19 | 0 | 170 | 14 | 1794 |
+| 20 | 142 | 100 | 14 | 3346 |
+| 21 | 734 | 91 | 14 | 5867 |
+
+The Python replay and an independent integer traversal agree on the layer totals. Every negative class is already covered without a ternary condition. The one-step rule suffices on the three clock-17 rows and eleven clock-19 rows; the other closed rows need the more general finite projection. None of the 5,867 retained classes has such a certificate on its zero phase through clock 21. To reopen this route, find a later surviving class with a genuine positive-excess witness, or one with negative projection not already dominated by a dyadic certificate. Nonzero ternary phases are not addressed by this obstruction.
+
+~~~sh
+set -o pipefail
+python3 scripts/zero_ternary_frontier.py --depth 21 | cmp - results/zero-ternary-frontier21.json
+~~~
