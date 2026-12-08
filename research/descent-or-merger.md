@@ -9563,3 +9563,33 @@ There are infinitely many contracting blocks under the short-rise assumption. A 
 Conversely, if \(v_2(w+1)=3r+2\), then \(w\equiv3\bmod4\), so the first \((1,1)\) block is legal: its crest has ordinary label \(3w-7\equiv2\bmod4\). Just after that block the translated label has valuation \(3r+1\). At each of the next \(r\) inputs this valuation is at least four, so \(X=U-4\equiv4\bmod8\) and its ordinary crest \(9U/4-10\equiv2\bmod4\). This forces \((2,1)\) and lowers the valuation of \(U\) by three. The final translated label has valuation one, hence exactly one odd step at the next minimum. Thus the displayed valuation is both necessary and sufficient for a return of this type.
 
 In this subcase the remaining count question has an integer return formulation: can a positive trajectory of these legal returns indefinitely avoid a fall below the original threshold while sustaining too many intervening expanding blocks? The calculation supplies the exact digit requirement but does not bound the frequencies, and makes no claim for continuations with arbitrarily late rises of length at least three.
+
+#### Finite return itineraries all occur, but expanding periods have a height cost
+
+Keep the positive shortcut \(T(n)=n/2\) for even \(n\) and \(T(n)=(3n+1)/2\) for odd \(n\). At a contracting minimum in the one-halving subcase use \(w=(n+5)/2\), an odd integer at least 3. The exact return branch of grade \(r\ge0\) is
+\[
+ R_r(w)=\frac{a_r(w+1)}{2^{k_r}},\qquad a_r=3^{2r+1},\quad k_r=3r+2,\qquad v_2(w+1)=k_r.
+\]
+It follows one \((1,1)\) block and then \(r\) blocks of type \((2,1)\), through the next minimum of odd-run length one. The halving length of that terminal minimum is not part of the branch.
+
+**Exact cylinder.** For every nonempty finite itinerary \(r_0,\ldots,r_{\ell-1}\), let \(K=\sum_i k_{r_i}\) and write its formal affine composite as \(W(w)=(Aw+B)/2^K\). The coefficient is \(A=\prod_i a_{r_i}\), and \(B\) is a positive odd integer. Among odd positive \(w\ge3\), the itinerary is legal if and only if
+\[
+ Aw+B\equiv2^K\pmod {2^{K+1}}.
+\]
+To see sufficiency, work backwards starting from all odd terminal labels. If a tail is realized on the class \(y\equiv d\bmod 2^{M+1}\) with \(d\) odd, then adjoining branch \(r\) requires \(a_r(w+1)\equiv2^{k_r}d\bmod 2^{k_r+M+1}\). The numerator has valuation exactly \(k_r\); the output is in the tail class. As \(a_r\) is odd this gives one odd class modulo \(2^{k_r+M+1}\). Induction from \(M=0,d=1\) proves that the itinerary has one such class. All its members of size at least 3 have positive odd outputs at least 3, since the output of each branch is a positive odd multiple of \(a_r\ge3\). The affine congruence is necessary (the terminal label is odd) and has exactly one class, so it specifies this same class.
+
+In the original first-rise residual write \(P=2^L a=1380+3^{11}z\), with \(L\ge16\), \(z\equiv34\bmod81\). For either exact first fall \(b=1,2\) the subsequent ordinary minimum is \(2w-5\) precisely when
+\[
+ 3^La=2^{b+1}w+1-5\cdot2^b.
+\]
+If \(w\) lies in the itinerary class just proved, this fixes \(a\) to one odd class modulo \(2^{K+b+2}\); it also forces the exact fall since \(2w-5\) is odd. For any of the 243 fixed ternary phases \(z\equiv z_0\bmod19683\), \(z_0\equiv34\bmod81\), add the independent condition \(2^La\equiv1380+3^{11}z_0\bmod3^{20}\). The Chinese remainder theorem yields infinitely many positive \(a\), and hence positive starts realizing the itinerary in every phase. So no finite prohibition on return grades, derived just from binary legality and a fixed ternary starting phase, can enforce the preceding frequency bound. In particular, every finite all-grade-three word is possible, even though it violates the required count ratio by a linearly growing margin. This constructs fresh starts for each length, not a single start with a bad infinite itinerary.
+
+**Height cost of repeating one motif.** For a fixed itinerary as above, set \(D=2^K\). If the itinerary occurs \(t\ge1\) times consecutively at \(w\), its terminal label is an odd integer \(w_t\). The affine identity
+\[
+ (A-D)w_t+B=(A/D)^t((A-D)w+B)
+\]
+and oddness of \(A-D,B,w_t\) imply \(2D^t\mid (A-D)w+B\). For an expanding motif (\(A>D\)), the last integer is positive, hence
+\[
+ w\ \ge\ \frac{2D^t-B}{A-D}.
+\]
+In particular, grade three alone has \(A=2187,D=2048,B=2187\), and \(139w+2187\ge 2^{11t+1}\). This excludes a positive orbit eventually repeating any fixed expanding motif forever. For an arbitrary motif, infinite repetition forces \((A-D)w+B=0\); this is the periodic-cycle equation and does not rule out a positive cycle for a contracting motif. The remaining frequency gap is an inequality for **aperiodic legal return trajectories**, or an independent smaller-start witness on those trajectories. The repeated-motif bound controls any single fixed motif, not a tail of changing motifs.
