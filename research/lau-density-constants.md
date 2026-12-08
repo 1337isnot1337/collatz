@@ -1025,3 +1025,33 @@ For strict improvement over \(b_*\), its \(k_*\) is larger, \(L_*\ge L+2\), and 
 python3 scripts/lau_density_bootstrap_bridge50.py | cmp - results/lau-density-bootstrap-bridge50.json
 ~~~
 The exact replay stops after the first-knot obstruction check, finite propagation, checked analytic tail bounds, and the four conductor bands. Prepared by Collatz dot 2, with credit to Kenny Lau, Lech Mazur, Lyapunov Weaver, Collatz dot 1's weak endpoint, positive-measure argument and \(+134\) seed inequality, and the repository bootstrap contributors. Next reduce the phase-2 loss; the retained-head \(\sum_j\alpha_j<0.366477\) already uses much of the available amplitude at this period.
+
+### A double-exponential denominator on an explicit positive-density target set
+
+The §26 bound remains the uniform bound over all targets; its pinned byte-for-byte replay was reproduced independently before this splice. A separate regime on a periodic set of targets needs only one reverse odd step, not the long bilinear bridge. Keep the §26 propagation, its relaxed initialization score, \(d=30\cdot2^{63}\), \(Z^{\rm term}>1/160\), \(B_{J_c}<2^{760}\), and both step clocks. In the group \(G_d=\mathbb Z/3^d\mathbb Z\) let \(G\) be the relaxed good-score set of §24 at these parameters, and write \(\mu\) for uniform probability there on the whole group. In particular \(\eta=\mu(G)>2^{-424}\). The score is a fixed function of the residue and does not depend on the target.
+
+Let \(P(y)=4y+1\) on \(G_d\), \(J=2^{425}\), and \(V(y)=\sum_{i=0}^{J-1}1_G(P^i y)\). The map \(P\) is a permutation, so \(\mathbb EV=J\eta\). Put \(H=\{y:V(y)\ge2\}\); since \(V\le1\) off \(H\) and \(V\le J\) everywhere,
+\[
+ \mu(H)\ge\frac{J\eta-1}{J-1}>\eta/2>2^{-425},
+\]
+using \(J\eta>2\). There is no need to fix the same pair of shifts on every target. That would replace the first-moment bound by a pair overlap and lose a factor of order \(\eta\).
+
+For \(3\nmid t\) take \(a_0(t)=66180\) if \(t\equiv1\bmod3\) and \(66181\) if \(t\equiv2\bmod3\). Define the target set \(\mathcal T\) by
+\[
+ t\ge1,\quad 3\nmid t,\quad
+ \left[(2^{a_0(t)}t-1)/3\right]_d\in H.
+\]
+For each of the two unit classes the expression in brackets, as \(t\) ranges over its lifts modulo \(3^{d+1}\), is a bijection onto \(G_d\): after writing \(t=t_0+3z\) the slope in \(z\) is \(2^{a_0(t)}\), a ternary unit. Thus \(\mathcal T\) is periodic modulo \(3^{d+1}\) and has natural density greater than \((2/3)2^{-425}>2^{-426}\). This is a finite membership condition, not a residue enumeration.
+
+For each \(t\in\mathcal T\), choose distinct \(0\le i<j<J\) with \(P^i(y),P^j(y)\in G\), where \(y=[(2^{a_0(t)}t-1)/3]_d\). The integers \((2^{a_0(t)+2i}t-1)/3\) and \((2^{a_0(t)+2j}t-1)/3\) are odd and have exactly these residues by iterating \(P\), hence both are eligible. Both have Syracuse successor \(t_{\rm odd}\), so at most one is periodic (there is only one predecessor on a cycle through \(t_{\rm odd}\)). Keep a nonperiodic seed \(s\). The one-step height bounds are
+\[
+ 2^{66177}t<s<2^{2^{427}}t,
+\]
+because \(a_0(t)\ge66180\) and \(a_0(t)+2j\le66181+2(J-1)<2^{427}\). The lower bound is the \(k=1\) height buffer in §17's clock transport; the bridge uses one accelerated step, or its odd step followed by the \(a_0(t)+2i\) or \(a_0(t)+2j\) halvings to stop at \(t\), including even \(t\).
+
+Let \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds; let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For all positive integers \(N,t\) with \(3\nmid t\), the bound for distinct odd \(n<N\) reaching \(t\) in at most \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) in at most \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps, on the same starts, improves pointwise from \(\lfloor N/(t^2D_{50})\rfloor\) to
+\[
+ \left\lfloor\frac{N}{t^2}\max\left\{\frac{1}{D_{50}},\frac{1_{\mathcal T}(t)}{D_{\rm loc}}\right\}\right\rfloor,\qquad
+ D_{\rm loc}=2^{5+2^{760}+2^{427}}.
+\]
+Indeed, on \(\mathcal T\) use \(X=N/32\) for \(N\ge D_{\rm loc}t\), reachable since \(B_{J_c}<2^{760}\) and \(s<2^{2^{427}}t\). The unchanged §26 census yields \(>2^{-355}X/s^2\), hence \(>N/[t^2\,2^{360+2\cdot2^{427}}]\), which proves the bound since \(360+2\cdot2^{427}<5+2^{760}+2^{427}\). Below \(N=D_{\rm loc}t\), the local quotient is \(<1/t\) and has zero floor. At the smaller exact coefficient \(2^{360+2\cdot2^{427}}\) one can retain the count when \(N\ge D_{\rm loc}t\), but not assert that coefficient for all \(N\) without a better reachability check. Since §26's bridge cap dominates \(2^{761}\), \(D_{\rm loc}<D_{50}\): the coefficient is strictly stronger on a set of targets of explicit positive density, and unchanged on its complement. This does not improve the worst-case uniform denominator, and neither the separate faster-clock bounds nor the preceding global counts are discarded. The next bottleneck in this local regime is reachability \(B_{J_c}\), not seed height.
