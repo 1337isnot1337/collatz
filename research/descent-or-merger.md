@@ -7667,3 +7667,23 @@ A slope above one excludes all sufficiently large lifts, even with the negative 
 The same shadow-size proof works at any \(l\le C\): a nonzero integral shadow numerator has \(|a|<2^{C-s_l}\), so its valuation is below \((C-s_l)\log_3 2\), and the actual cofactor term cannot alter it. For cores of length \(C\), the next question is whether legal nonzero cores can attain the necessary odd majority while retaining enough of that valuation for a strict smaller arrival. The integer recurrence above separates that question from enumeration over cofactors.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding exact-cancellation classification.*
+
+### No core or pure terminal ladder drops on the first three reserve sizes
+
+For the positive shortcut map \(T(x)=x/2\) on evens and \(T(x)=(3x+1)/2\) on odds, write \(Z=x+1\). Use \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\). For each \(C\in\{5,17,53\}\), for **every** positive \(w\) with \(w\equiv3^{-C}\bmod 2^C\) and \(3\nmid w\), put \(Z=1+(3^Cw-1)/2^C\). No legal inverse word of length at most \(C\) ends below \(Z\); nor does any legal word consisting of a length-\(C\) core followed by a pure \(G\) tail. This is an exact finite certificate on the word parameter, with no bound on the positive lifts.
+
+The search uses the signed numerator \(a\) at clock \(l\) from the preceding argument. Start with \(a=2^C-1,\ l=s=0\), where \(s\) counts \(G\)'s. The actual label is \((a+3^{C-s}w)/2^{C-l}\). The two children are \(a-2^{C-l-1}\) unconditionally and \(a/3\) exactly when \(3\mid a\). The recurrence explores every legal core and every nonempty prefix through depth \(C\), then stops. At the final clock the largest possible tail has length \(t=v_3(a)\) if \(a\ne0\), and \(t=C-s\) if \(a=0\). A shorter tail has at least as large a positive output.
+
+For a fixed word of length \(l\) and odd count \(s\), the affine slope is \(2^l/3^s\). A slope below one is flagged (it eventually gives a strict drop); otherwise the difference between output and \(Z\) is nondecreasing in \(w\), since \(Z\) increases in \(w\). The minimum is attained at the least permitted cofactor, found by taking the least positive representative of \(3^{-C}\bmod2^C\) and adding \(2^C\) if it is divisible by 3. Thus comparing exact integers at this one lift is sufficient in the greater-slope case. The same check at the tail uses slope \(2^{C+t}/3^{s+t}\) and integer comparison \(2^t(a+3^{C-s}w)<3^t Z\). This checks physical arrivals, not merely coefficient crossings.
+
+| Reserve \(C\) | Nonempty prefixes | Complete cores | Largest \(s\) with nonzero offset | Largest \(s+t\) with nonzero offset | Physical candidates, prefixes / maximal tails |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 11 | 3 | 1 | 1 | 0 / 0 |
+| 17 | 424 | 109 | 8 | 8 | 0 / 0 |
+| 53 | 13,417,203 | 3,354,287 | 28 | 30 | 0 / 0 |
+
+Replay from the repository root with `python3 scripts/deep_reserve_core_census.py 2 3 4 | cmp - results/deep-reserve-core-census.json`. Direct integer enumeration in JavaScript independently produced the same rows; the committed Python replay reproduced them.
+
+In particular \(C=53\) admits nonzero cores with an odd majority, so lacking such cores is not the obstruction. Even the maximum combined odd count 30 is short of the 34 needed merely for coefficient contraction at length at least 53. The exact physical test also excludes greater-slope exceptions. No conclusion is claimed for larger \(C\) or for a mixed suffix beyond the core. A smaller output at any such other cut would give a positive source below \(Z-1\) and hence suffice under strong induction. The next arithmetic question is how to bound the combined odd count in legal cores plus terminal reserve without enumerating their exponentially many words.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the signed numerator recurrence above.*
