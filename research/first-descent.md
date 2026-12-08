@@ -486,6 +486,21 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --gmp /tmp/weight-eleve
 A least nonconvergent start of weight twelve therefore has at most six ones in the first twelve bits. Its orbit still needs either a strict descent or a merger into the orbit of a smaller positive start. The next reduction is to apply the existing slope-safe merger and descent screen at depth 12 to those low-weight parents before expanding the next sparse layer.
 
 
+
+**Depth-12 screen for the lower-weight parents.** Apply Collatz dot 3's existing slope-safe rule at representatives $n_0=2^{71}+y$ for all odd $0<y<4096$ with at most six set bits. If at time $a\le12$ the slope $3^q/2^a<1$ and $T^a(n_0)<n_0$, every lift $n_0+2^{12}t$ ($t\ge0$) descends by the same $a$. If the target equals $T^b(m)$ for $0<m<n_0$, the screen requires $r\le q$ and $2^b3^{q-r}\le2^a$, where $q,r$ count the odd departures on the two legs. The lifted smaller start is
+$
+ m_t=m+2^{12+b-a}3^{q-r}t<n_0+2^{12}t.
+$
+The difference $m_t-m$ is divisible by $2^b$, so the length-$b$ word is preserved. The affine differences on both legs then equal $3^q2^{12-a}t$, giving an exact merger. The multiplier condition implies $b\le a$; the screen enumerates both legal inverse branches through that clock, with at most $q$ odd departures. A miss asserts no witness of this particular kind was found under the stated clock.
+
+The surviving low weights 1 through 6 have counts $0,0,0,2,10,21$. In particular, any least nonconvergent start of weight twelve would belong to one of these **33** classes. To verify:
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-low | cmp - results/weight-twelve-depth12-low.json
+
+```
+The 21 low-weight-six residues are the next sparse-tail layer, requiring six further ones. The two lightest surviving parents are 27 and 71, each requiring eight further ones at weight twelve.
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.

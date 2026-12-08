@@ -51,8 +51,16 @@ def refine(children, cap):
     return res
 
 ap=argparse.ArgumentParser(description=__doc__)
-ap.add_argument("--depth22",action="store_true")
+sel=ap.add_mutually_exclusive_group()
+sel.add_argument("--depth22",action="store_true")
+sel.add_argument("--weight12-low",action="store_true")
 args=ap.parse_args()
+if args.weight12_low:
+    rows={str(w): {"none":[r for r in range(1,4096,2)
+                         if r.bit_count()==w and classify(r,12)[0]=="none"]}
+          for w in range(1,7)}
+    print(json.dumps(rows,sort_keys=True))
+    raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
 if args.depth22:
     children={r:[y for lower in d18[r]["none"]
