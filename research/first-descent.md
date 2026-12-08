@@ -1505,6 +1505,19 @@ After excluding all 139 certified six-high parents, **1,170** classes remain at 
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 75 77 78 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock75-78.json
 ~~~
 
+### A low-bit bound through the depth-62 clock-78 layer
+
+For the positive shortcut map $T$ (even branch $x/2$, odd branch $(3x+1)/2$), take the 139 six-high residues certified at the listed root clocks through 78 and the 2,394 short-tail residues. For every positive start in their union with at most twelve ones in positions 0 through 943, there is either a strict drop by clock 944 or an orbit merger at a forward clock at most 944 with a strictly smaller positive start. Thus a least nonconvergent start in any of the 2,533 residues needs **at least thirteen ones below bit 944**, with no restriction on higher bits. The earlier 2,483-residue bound at clock 852 remains valid on its original cohort.
+
+Indeed, let $u=n\bmod 2^{944}$ and follow its represented set bits in the relevant tree. Every partial cutoff $a$ is at most 944, so if no represented bits remain at a partial node, or the next bit is at least $a$, the real start preserves the cutoff. One uses the same affine slope for a strict drop, or the transported incoming word for a merger: an increment $2^at$ on the original node adds $2^b3^{q-r}t\le2^at$ to the smaller visitor. If the next bit is below $a$, recurse at the recorded child. A completed twelve-bit leaf already has a clock at most 944 unless it was skipped below the verified floor; the skip alone gives no such bound.
+
+Enumerate all $\binom96$ below-floor completions of each of the 139 six-high roots, covering the 4,200 placements added since the 89-root check. Both exact literal enumerations agree on all 11,676 placements and a largest strict drop clock of 349, attained at 1614099113923718414407. The run aborts on a missing drop by 944. The short-tail portion of the receipt preserves its earlier below-floor counts and witnesses.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_inner_below_floor.cc -o /tmp/weight-below-floor
+python3 scripts/weight_twelve_population50.py --depth62-through-clock78 --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population-through-clock78.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

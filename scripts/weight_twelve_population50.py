@@ -19,8 +19,9 @@ def main():
     mode.add_argument("--depth58-hybrid",action="store_true")
     mode.add_argument("--depth62-short",action="store_true")
     mode.add_argument("--depth62-through-six-clocks",action="store_true")
+    mode.add_argument("--depth62-through-clock78",action="store_true")
     a=p.parse_args()
-    first=62 if (a.depth62_short or a.depth62_through_six_clocks) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
+    first=62 if (a.depth62_short or a.depth62_through_six_clocks or a.depth62_through_clock78) else (58 if (a.depth58_short or a.depth58_hybrid) else 50)
     depth=f"weight-twelve-depth{first}"
     mask=load(depth+".json")
     short=load(depth+"-up-to-four-high.json")
@@ -38,9 +39,12 @@ def main():
             raise ValueError("depth-58 five-high receipt/mask mismatch")
         roots.update((u,5) for u in selected)
         clock=max(clock,five["descendant_clock_bound"],max(row[1] for row in remaining))
-    if a.depth62_through_six_clocks:
+    if a.depth62_through_six_clocks or a.depth62_through_clock78:
         allowed={u for row in mask.values() for u in row["none"] if u.bit_count()==6}
-        for tag in ("64-65","67-69","70-73"):
+        tags=("64-65","67-69","70-73")
+        if a.depth62_through_clock78:
+            tags+=("75-78",)
+        for tag in tags:
             block=load(f"{depth}-six-clock{tag}.json")
             for u,j,prefixes,literal,skipped,bound,m,w,cuts in block["roots"]:
                 if u not in allowed or u in roots:
