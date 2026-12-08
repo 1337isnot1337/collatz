@@ -559,6 +559,15 @@ python3 scripts/weight_eleven_sparse_tail.py --only-high 4 --gmp /tmp/weight-ele
 ```
 
 
+
+**The five-high-one depth-22 layer.** The identical induction and this depth-22 receipt close all 182 of its five-high-one classes. At the unchanged floor and 2,000-step abort cap, the run counts 12,255,448 partial nodes, 216,097,972 literal above-floor completions, and 23,498,893 skipped below-floor literal completions. The sharp first-descent bound is 879 shortcut steps, attained at the start with bits $0,1,2,3,4,12,20,47,205,304,489,557$ set. Literal iteration independently confirms its first drop at 879.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth22.json --first-high 22 --only-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth22-five-high.json
+```
+
+The 96 remaining weight-twelve classes require at least six further ones (78, 16, and 2 classes at six, seven, and eight). Refining those survivors before expanding the heavier sparse tails preserves the same pointwise least-start proof.
+
 ## Low-bit population bounds independent of total weight
 
 Let $T$ be the shortcut map on positive integers: $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For every integer $H\ge1$, write $n=u+2^H v$ with $0\le u<2^H$ and $v\ge0$. If $u>1$ and its first strict descent occurs at $1\le j\le H$, the initial length-$j$ parity words of $n$ and $u$ agree. With $q$ odd departures their endpoint difference is $3^q2^{H-j}v$. Since the affine intercept is nonnegative and $T^j(u)<u$, $3^q<2^j$. Subtracting the starting difference $2^H v$ therefore gives $T^j(n)<n$. No restriction on the bits above $H-1$ is used.
