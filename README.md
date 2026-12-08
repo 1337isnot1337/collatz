@@ -544,7 +544,7 @@ The two boundary strands can be counted jointly, admitting younger exits at a lo
 
 First-departure uniqueness separates both counters on a boundary strand, reducing the deep-age cutoff. [Joint spacing](research/left-to-solve-hypotheses.md#first-departure-uniqueness-gives-two-counter-spacing)
 
-[Primitive disagreement charges](research/primitive-disagreement-charges.md) control large exponents, deep birth ages, and the first late-change class. Terminal transfers at the next exponent remain open.
+[Primitive disagreement charges](research/primitive-disagreement-charges.md) control large exponents, deep birth ages, and the first late-change class. Long same-class transfer chains at the next exponent have a summable tail; short terminal transfers remain open.
 
 A single boundary strand cannot carry deep primitive exponents at nearby ages. [Exact spacing](research/left-to-solve-hypotheses.md#boundary-strands-separate-deep-primitive-exponents)
 
