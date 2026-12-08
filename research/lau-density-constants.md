@@ -588,3 +588,48 @@ python3 scripts/lau_density_bootstrap_bridge61.py | cmp - results/lau-density-bo
 ~~~
 
 The next independent propagation question is whether the local head comparison can be certified below \(2^{80}\), so that a still smaller period can support a shorter bridge. An initial propagation calculation below the cutoff is not evidence of that theorem. A separate downstream direction is checking the §6 hybrid census at these exact terminal parameters.
+
+### Shorter exact denominator at the same period and clocks
+
+Keep the certified §18 propagation period \(d=2^{84}\), the original terminal Fourier estimate, census loss \(2^{-181}\), reachability \(B_{J_c}<2^{759}\), and both step clocks. Only the bridge changes. Take
+\[
+ k'=d+3,\qquad L'=1327519688129702889,\qquad
+ E'=66181+(k'-1)(2\cdot3^{L'}+2),\qquad
+ D'_{61}=2^{186+\lceil25E'/11\rceil}.
+\]
+This is the smallest \(L\) for the **printed sufficient integral-envelope inequality** with coefficient \(6397/10^7\) at this \(d\), allowing any integer \(k\ge2\); it is not a lower bound on the true bridge length. Indeed, writing \(x=k-1\), the factor depending on \(x\) in the required lower bound on \(L^3\) is
+\[
+ \frac{(d+k+1)(d+k+2)}{k-1}
+ =x+2d+5+\frac{(d+2)(d+3)}{x}.
+\]
+Its forward difference is \(1-(d+2)(d+3)/(x(x+1))\), negative for \(x<d+2\), zero at \(x=d+2\), positive thereafter. The smaller minimizer is \(x=d+2\); the integer replay gives the strict comparison at \(L'\) and its failure at \(L'-1\). Crucially, the same replay certifies the primitive conductor envelope at the **new** pair, not just the last scalar inequality.
+
+Fourier inversion and the periodic starting score are unchanged. The bridge only needs to hit the same residue and obey \(s<2^{E'}t,\ \log(s/t)>(k'+66176)\log2\), as in §17. The lower bound on the buffer increases by three units of \(\log2\) as the certified accelerated cost increases by three steps. With \(C\) the ordinary map (halve positive evens, send positive odds to \(3n+1\)) and \(S=(3n+1)/2^{v_2(3n+1)}\) on positive odds, the bound changes from \(\lfloor N/(t^{25/11}D_{61})\rfloor\) to \(\lfloor N/(t^{25/11}D'_{61})\rfloor\) for every pair of positive integers \(N,t\) with \(3\nmid t\), counting odd \(n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps, on the same starts. In fact, at \(N\ge D'_{61}t\), \(X=N/32\) meets the reachability threshold because \(E'>2^{759}\) and \(5+B_{J_c}+E'<186+25E'/11\). The existing count there is \(>2^{-186}s^{-25/11}N>N/(t^{25/11}D'_{61})\). At smaller \(N\) the floor is zero. For strict improvement, \(L'\le 5\cdot2^{58}-2\), and the multiplicative factor \(3^{5\cdot2^{58}-L'}\) more than offsets changing \(d-1\) to \(d+2\) (indeed \(9(d-1)>2(d+2)\)). Thus \(E-E'>1\) and the ceiling comparison is strict. The tower ceiling and separate target/clock results are unchanged.
+
+**Fixed-period obstruction for this inequality.** Its minimum right-hand side requires \(\kappa L^3>4d^2\): \((d+k+1)(d+k+2)>(d+x)^2\ge4dx\). A window fitting the same base-2 tower-60 comparison would need \(L\log_2 3<2^{60}\), hence \(L<(2/3)2^{60}\). At \(d=2^{84}\) this gives \(\kappa L^3/(4d^2)<\kappa(8/27)2^{10}<1\), even with optimal \(k\). This blocks only the printed comparison at this fixed period. A lower propagation period or a stronger conductor/selector argument is needed; numerically shrinking k alone cannot do it.
+
+Replay the new pair from the repository root. The existing §18 combined replay was also independently reproduced byte for byte; it leaves Lau's original terminal bound intact. The following stops after the finite W2 conductor ranges and integer comparisons, not after an orbit search.
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction as F
+from pathlib import Path
+p = Path("scripts/lau_density_vmvt_seed.py")
+src=p.read_text()
+old='"C_cert": float(C_cert),'
+assert src.count(old)==1
+env={"__name__":"bridge_replay"}
+exec(compile(src.replace(old,'"C_cert": C_cert,'),str(p),"exec"),env)
+d=2**84
+k=d+3
+L=1327519688129702889
+def good(l):
+    return 6397*l**3*(k-1)>10**7*(d+2)*(d+k+1)*(d+k+2)
+assert good(L) and not good(L-1)
+q=env["verify_w2_theorem"]("minimum_integral_bridge",d,L,k,61,env["prove_constants"]())
+assert q["C_cert"]>F(6397,10**7)
+assert 200*(8*k).bit_length()+317*L<200*2**61
+print(q["d_lo_crit"],q["d_hi_crit"],q["sub_count"])
+# 27625935 55251871 94
+PY
+~~~
