@@ -8248,3 +8248,47 @@ For a fixed \(j,C\), under the fixed even cap there are only polynomially many w
 The missing implication is control of actual representatives of long suffix classes when both incoming policies are removed. Also, this fresh-branch bound supplies no pointwise smaller visitor and does not show whether the next restart site can improve coverage.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's exact second-restart branch decoding and the signed endpoint counting argument.*
+
+
+### Fresh visitors are sparse across the whole isolated-halving restart
+
+Use \(T(n)=n/2\) on even positive \(n\) and \(T(n)=(3n+1)/2\) on odd positive \(n\). Set \(A=3/2,\ \gamma=\log_2 A,\ \beta=17/10,\ \mu=\log_A 2\). In shifted labels, the inverse letters are \(F(U)=2U-1\) and \(G(U)=2U/3\) at multiples of three. Let \(Z=n+1\ge1000\), \(j\ge1\), \(2^j\mid Z\), and \(P=A^j Z\equiv3\bmod4\). Thus the first rise has exactly \(j\) odds, and exactly one halving follows. Let \(s\ge2\) be any actual depth in the following odd run; this is equivalent to \(P\equiv-1\bmod2^{s+1}\). The shifted cut is \(Q_s=A^s(P+1)/2\). A fresh visitor at this cut starts its inverse word with \(F\) instead of retracing \(G\) to the previous site. Stop at the first label \(H<Z\); this yields a smaller positive start \(H-1\) whose orbit reaches \(T^{j+1+s}(n)\).
+
+Fix a deep reserve \(C=2\cdot3^{h-1}-1,\ h\ge2\), so \(v_3(F^C(Z))=C\). Conditional on this reserve and on \(O^jEO^s\), the relative natural density of fresh visitors at depth \(s\) is
+\[
+ O_C(2^s A^{-\beta j}).
+\]
+Conditional instead on the reserve and just \(O^j E O\), the union over **all actual** \(s\ge2\) has relative natural density \(O_C((j+1)A^{-\beta j})\), with no cap on restart length. Both bounds use either a fixed (in \(Z\)) total even-inverse cap or the policy that the odd count beyond the first \(j+s\) inverse odds is at most \(\lfloor(26/25)\log_3 Z\rfloor\). There is no ladder cap. The constants are uniform in \(j,s\) and in the fixed even cap. The case \(s=1\) is not included.
+
+**Positive clearance on every fresh route.** At the cut use the dyadic shadow \(A^s/2=3^s/2^{s+1}\). When the \(G\) letter is legal on the shadow, its reduced numerator is divisible by \(3\); before denominator clearance each inverse letter decreases its exact denominator by a factor two. Thus the replay becomes integral after exactly \(s+1\) letters. If \(s\ge3\), the initial \(F\) sends the shadow to \(A^s-1>1\). Before clearance there can be at most \(s-1\) further \(G\)'s, so the replay stays at least
+\[
+ (A^s-1) A^{-(s-1)}=A-A^{-(s-1)}>1
+\]
+by induction, since \(F\) is nondecreasing on labels at least one. The clearance step itself keeps the label positive even if it is \(G\); the resulting integer is at least one. For \(s=2\), the fresh shadow goes \(9/8\mapsto5/4\mapsto3/2\), then to 1 or 2. Thereafter every integer shadow value is at least one and its shifted forward successor is unique, including the fixed label 1 (ordinary zero). This proof does not require an enumeration of the clearance seeds or an assumption about positive integer convergence.
+
+**Copy enough odds and count endpoints.** Put \(m=j+s\). The initial physical-minus-shadow label is \(A^m Z/2\). After a prefix containing \(e'\) evens and \(v\) odds it is \(2^{e'-1} A^{m-v} Z\). For each legal physical prefix through its \(m\)-th \(G\), the difference lies in the dyadic rationals and is divisible by 3 just before each copied \(G\). The replay therefore copies that prefix, and if it has \(e\) evens at the \(m\)-th \(G\), its shadow endpoint \(D\) satisfies
+\[
+ 1\le D<2^{e-1} A^{-j},\qquad e>1+\gamma j.
+\]
+Here the upper bound uses the initial \(A^s/2\), the \(2\) upper expansion per \(F\) and \(1/A\) per \(G\), since all the preceding shadow labels are positive. The copied cutoff occurs after clearance because \(m\ge s+1\). The physical label at the cutoff is \(2^{e-1}Z+D\).
+
+For completeness, a first actual smaller arrival **cannot precede or coincide with** that cutoff. If it has at most \(m-1\) odds, then using the fresh \(F\) and the fact that every \(F\) at \(U\ge Z\) has factor \(2-1/U>A^\beta\), its ratio to \(Z\) exceeds \(A^{1+\beta}/2>1\). If it has exactly \(m\) odds, the preceding copied calculation forces at least two evens, and its height ratio exceeds \(A^{2\beta}/2>1\). Therefore extra odd count \(t\ge1\) is necessary, and with \(f\) evens in the suffix the same first-drop product bound gives
+\[
+ t>\beta(e+f)-\mu.
+\]
+
+At fixed \(e,m,s\), each integer \(D\) determines the entire integral portion by the unique shifted forward map for the specified length \(e+m-(s+1)\). There are at most \(2^{s+1}\) possibilities for the clearance word. The number of prefixes is thus at most \(2^s 2^e A^{-j}\) (use the integer range bound for \(D\)); no disjointness of clearance paths is assumed. This is a uniform count even when integer replay paths repeat.
+
+**Transfer to a single cut, then sum over all restart depths.** A prescribed suffix with \(t\) odd inverses selects at most one residue \(Z\bmod3^t\): the terminal numerator has unit coefficient \(2^{e-1+t+f}\). Its weight among exact-reserve classes is at most \((3^{C+1}/2)3^{-t}\), independently of the binary prefix. The number of suffixes is at most \((3/2)^t3^f\), as in the [rising-cut bound](#counting-distinct-signed-endpoints-removes-the-ladder-cap-at-a-logarithmic-odd-horizon). Therefore the cylinder sum is bounded by a constant depending only on \(C\) times
+\[
+ 2^s A^{-j}\sum_{e>1+\gamma j}
+ 2^e\sum_{f\ge0}\sum_{t>\beta(e+f)-\mu}3^f2^{-t}
+ \ll 2^s A^{-\beta j}.
+\]
+The shift \(\mu\) only contributes an absolute factor to the geometric sum. At fixed \(j,s,C\), the counting-error transfer in the rising-cut proof applies verbatim with this constant shift: at a fixed total even cap, \(H\le A^{-t}2^f(2^{e-1}Z+D)\) bounds \(t\) by \(O(\log X)\) for \(Z\le X\); at the logarithmic odd horizon, the number of candidate words is a polynomial in \(\log X\) times \(((3/2)3^{10/17})^{(26/25)\log_3 X}=o(X)\). The shift gives only a constant factor, since \(2^e3^f\le3^{(t+\mu)/\beta}\). Each CRT cylinder contributes at most two units of upper counting error, and a fixed word gives an eventually periodic event after imposing the first-drop affine inequalities and its fixed horizon threshold. The summable weight tail yields existence as well as the stated bound on natural density.
+
+Relative to the binary condition for just one halving, \(P\equiv3\bmod4\), an actual depth \(s\ge2\) has probability \(2^{-(s-1)}\), independently of the reserve. Multiplying by the per-cut bound removes the factor \(2^s\). Moreover all depths \(s>K\) require \(P\equiv-1\bmod2^{K+2}\), an event of relative probability \(2^{-K}\), regardless of the inverse words. This proves existence of the joint natural density by a separate depth truncation. Take \(K=\max(2,\lceil\beta\gamma j\rceil)\) to bound it by \(O_C((j+1)A^{-\beta j})\).
+
+A path that first retraces one or more restart odds may be stripped back to its last common forward step before a mismatch. If the mismatch is at a depth \(s\ge2\), it is counted here, and stripping a shared \(G\) does not change the odd surplus. Paths inherited from depth 1, the crest, or earlier cuts are outside this joint estimate. So are incoming surplus-odd tails beyond the two policies. The estimate is not a selection theorem for the residual starting integers.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's second-restart branch decoding and the prior endpoint count.*
