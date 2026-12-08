@@ -4977,3 +4977,32 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 102 104 105 107 108 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth82-seven-six-clock102-108.json
 ~~~
+
+## Depth-86 five-high tails and six-high clocks 88 through 94
+
+Let $T$ halve even positive integers and send odd $x$ to $(3x+1)/2$. Let $F=2^{71}$. At depth 86, all 38 retained roots with seven low ones and a budget of five further ones are closed. For each such root $u$ and every $n\ge F$ congruent to $u$ modulo $2^{86}$, at most twelve ones in positions 0 through 884 guarantee strict descent or a merger with some positive $m<n$ by clock 885 on the $n$ leg.
+
+The five-high root catalog collects incoming words with at most sixteen odd steps with the established ballot and cross-odd dominance rules. The verified root witnesses shorten the first-bit range on 15 roots, removing 49 of 863 original positions. Their actual outgoing clocks reach at most 147 and the original literal root clocks reach at most 162. The two exact strict-descendant widths agree for each of the 814 remaining first-bit children: 15,462,588 partial nodes, 371,379,044 literal completions, and zero below-floor leaves. The maximal literal stopping time is 885, independently replayed by scalar iteration on the bits $0,1,3,4,39,82,83,88,100,277,465,476$.
+
+The proof splits first on the next bit. If it is below the root cutoff, the corresponding checked child consumes one of the five bits. Otherwise all remaining bits of the actual start are at or above the root certificate clock $a$, so $n=u+2^as$ for some $s\ge0$. Writing $q$ for the outgoing odd count, the endpoint shifts by $3^qs$. A strict drop has $3^q<2^a$. A checked merger word of length $b$, with $r\le q$ odd steps, shifts its smaller source by $2^b3^{q-r}s\le2^as$ with unchanged word and the same endpoint shift, so it still starts strictly below $n$. Induct in the checked strict-descendant trees by consuming the next bit until a witness lifts or a literal leaf is reached. Truncate at bit 885 for this induction; all witness clocks are at most that bound, so higher bits do not affect the lift.
+
+Separately, the six-high depth-86 cohorts at clocks 88, 89, 91, 92 and 94 contain 2, 4, 2, 2 and 2 roots. Both internal-merger widths agree on 2,587,629 partial nodes, 49,917,626 literal completions, 995,038 internal merger cuts and no below-floor leaves. The maximum certificate clock is 793, confirmed by scalar first drop on bits $0,1,3,4,51,83,87,117,135,287,326,423$. The same bit-budget induction, now permitting verified merger cuts inside the tree, gives a drop or smaller-start merger by step 793 whenever $n\ge F$ is in one of these twelve classes and has at most twelve ones in positions 0 through 792. Both sets of replays abort on any required clock beyond 2,000. Neither cohort supplies a literal first-drop bound for its merger-pruned branches.
+
+If any of these starts were the least positive integer failing to reach 1, a smaller positive start would already reach 1, so either certificate is a contradiction. This closes all depth-86 five-high classes and leaves 23 at depth 86: sixteen six-high and seven seven-high. The earlier depths are unchanged. The seven seven-high roots can refine to depth 90 using certified absence through 86; the remaining six-high cohorts are separate. Eventually obtaining a certificate for every individual start, without any fixed binary-weight bound, is still unproved.
+
+~~~sh
+set -o pipefail
+# Compile both strict-descendant widths and both internal-merger widths as above.
+p=results/weight-twelve-depth86-seven-five-high
+python3 scripts/sparse_tail_bounded_odd_cuts.py \
+  --input results/weight-twelve-depth86-seven-high.json --first 86 --retained-weight 7 \
+  --max-odd 16 --cross-dominant --ballot | cmp - "$p-cuts.json"
+python3 scripts/weight_twelve_hybrid_child_receipts.py \
+  --mask results/weight-twelve-depth86-seven-high.json --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 \
+  --out "$(mktemp -d)" --children "$(mktemp -d)" --jobs 3 --summary | cmp - "$p.json"
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth86-seven-high.json --first-high 86 --high 6 \
+  --clock 88 89 91 92 94 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-low.json
+~~~
