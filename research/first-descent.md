@@ -660,6 +660,24 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 
 The 128 remaining classes have six, seven, or eight further ones (109, 17, and 2 classes). This is a least-counterexample restriction using the earlier slope-safe mergers, not a result on every start of weight twelve.
 
+
+## Exact reuse of the inherited parity prefix
+
+For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives
+$
+T^i(v)=T^i(u)+3^{q_i}2^{p-i}.
+$
+If $3^{q_i}\ge2^i$ for **every** $0\le i\le p$, then nonnegativity of the affine intercept gives $T^i(v)\ge v$ throughout that interval. Thus the child's exact first-descent search can start at $(p,T^p(u)+3^{q_p})$ rather than clock zero. If the guard fails anywhere, the evaluator restarts the child at clock zero; it does not infer any descent from a coefficient below one. In particular, this shortcut does not require Terras's first-coefficient-crossing conjecture.
+
+In the sparse-tail tree, a reused prefix ending at clock $p$ carries the exact state, odd count and the certificate that all earlier prefix slopes were at least one. Every allowed next bit has position strictly larger than $p$. The parent can therefore continue a single increasing sweep through its successive child bit positions and pass the correct updated prefix to each child. Inductively, every first-descent clock returned is identical to the basic block evaluator's clock with the same cap. The unchanged outer enumeration still prunes all branches whose next set bit is at or beyond the partial start's first strict descent. All thresholds are exact integers: for each clock $i$ precompute the least $q$ such that $3^q\ge2^i$.
+
+The alternative GMP evaluator independently reproduces the existing four-high-one receipt with the same inputs, floor $2^{71}$, and per-start stop cap 2,000. The basic evaluator remains available. No timing comparison is claimed here.
+
+```sh
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+python3 scripts/weight_eleven_sparse_tail.py --only-high 4 --gmp /tmp/weight-sparse-prefix --jobs 6 | cmp - results/weight-eleven-four-high.json
+```
+
 ## Low-bit population bounds independent of total weight
 
 Let $T$ be the shortcut map on positive integers: $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For every integer $H\ge1$, write $n=u+2^H v$ with $0\le u<2^H$ and $v\ge0$. If $u>1$ and its first strict descent occurs at $1\le j\le H$, the initial length-$j$ parity words of $n$ and $u$ agree. With $q$ odd departures their endpoint difference is $3^q2^{H-j}v$. Since the affine intercept is nonnegative and $T^j(u)<u$, $3^q<2^j$. Subtracting the starting difference $2^H v$ therefore gives $T^j(n)<n$. No restriction on the bits above $H-1$ is used.
