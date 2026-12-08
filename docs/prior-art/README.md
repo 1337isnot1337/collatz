@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [repeated expanding block comparison](mergers-and-sieves.md#repeated-expanding-blocks-and-the-first-crossing-comparison) credits the known repeated-110 residue and distinguishes a prescribed completion from a count bound on arbitrary short rises.
+
 The [prescribed signed-cylinder comparison](mergers-and-sieves.md#rank-transport-on-a-prescribed-signed-cylinder) distinguishes two-arm rank transport from fixed translates, supplied histories, and conditional one-arm replacement.
 
 The [second rank-decrease comparison](mergers-and-sieves.md#different-coefficients-in-the-second-adjacent-index-decrease) credits the existing finite absorbing word and distinguishes the new ternary index transport.
