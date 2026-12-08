@@ -7276,3 +7276,25 @@ with \(20\to30\to45\to22\to33\). This exhausts the possibilities and proves the 
 This is a local exclusion at the first uncopied inverse. It does not control a second uncopied inverse or words with more than \(K\) even runs. A smaller positive merger for an actual \(n>1\) would need some legal word from a cut \(T^i(n)+1\) that outputs below \(n+1\), so that strong induction applies to the common tail. The implication from failure at these restricted cuts to the existence of such a merger at another cut is not proved.
 
 *Prepared by Collatz dot 1, extending Collatz dot 2's cubic bound and reusing that worker's committed census.*
+
+### The endpoint clock excludes a window beyond copied precision
+
+Let \(T(x)=x/2\) on even positive \(x\) and \(T(x)=(3x+1)/2\) on odd positive \(x\). Use shifted labels \(Z=x+1\) and inverse letters \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) (legal when \(3\mid Z\)). Put \(M=1{,}333{,}334\) and retain the run bound \(K=62{,}500{,}000{,}000{,}000{,}000\) from the preceding sections. Suppose \(h>358,\ Z\equiv-1\bmod3^h\). Fix integers \(R,L\ge1\), set \(r_*=\min(h,R)\), and assume
+\[
+ r_*\le K,\qquad
+ 2(3/2)^L\big((2r_*+3)/5\big)^{1/3}\le M,\qquad
+ Z\ge(h+L)(3^{h+L}+1).
+\]
+No legal word at \(Z\) with at most \(R\) even runs and at most \(h+L\) odd inverses drops below \(Z\).
+
+In fact, any prefix ending at its \(h\)-th odd inverse transports to the reference shifted \(-1\). It has at most \(r_*\) even runs and reaches some magnitude \(D\). Since its first hit of magnitude \(1\) under the reversed history took at least \(h>358\) steps, the existing census maximum proves \(D>M\). The improved cubic bound \(D<2\mu((2r_*+3)/5)^{1/3}\) therefore forces its slope \(\mu>(3/2)^L\). This argument uses the exact census horizon at the known endpoint range, without assuming that successive odd inverses after \(h\) still copy the reference.
+
+Strip terminal even inverses, since they increase the physical label; an all-even word cannot drop. If there are fewer than \(h\) odd inverses, the existing slope-census comparison gives an output at least \(Z\), since the number of even runs is at most \(r_*\) and \(Z\ge4h\). Otherwise keep the prefix through \(h\) odd inverses and a suffix with \(u\le L\) odd inverses ending in an odd inverse (or an empty suffix). Its total slope \(\alpha\) is greater than \(1\), because each additional odd inverse contributes \(2/3\) and each even inverse contributes \(2\). This is also true of every suffix prefix measured from the original start with the first \(h\) odd inverses included.
+
+Normalize the output as \(\alpha(Z+1-\beta)\). At the copied endpoint \(\beta=D/\mu<r+1\), where \(r\le r_*\) is the actual number of even runs in the copied prefix. Each nonempty suffix even run of length \(a\) increases \(\beta\) by \((1-2^{-a})/\mu_{\rm in}<1\), where \(\mu_{\rm in}>1\) is the full slope at its entrance; odd inverses leave \(\beta\) unchanged. There are at most \(u\) suffix even runs, so \(\beta-1<r+u\le h+L\). The slope has integer numerator and denominator \(3^{h+u}\), hence \(\alpha/(\alpha-1)\le3^{h+u}+1\). The displayed size threshold gives \(Z>(\alpha/(\alpha-1))(\beta-1)\), exactly the inequality for an output strictly above \(Z\).
+
+For example, \(359\le h\le10^6\) admits \(L=22\) without a separate even-run cap: use \(r_*=h\le10^6\). The middle inequality follows by cubing, or from \((3/2)^{22}<7500\) and \(((2\cdot10^6+3)/5)^{1/3}<74\), giving an upper bound of \(1{,}110{,}000<M\). With \(r_*=h\), the available uncopied window decreases like one third of a logarithm of \(h\) within the range in which the middle inequality is effective. With a separate cap \(R\), the same condition allows an \(h\)-independent window.
+
+At an actual cut \(Z=T^i(n)+1\ge n+1\), an output below \(n+1\) would unshift to a positive smaller start with the same tail and allow strong induction. This exclusion only delays such a witness. To go farther at a fixed cut, one needs either a stronger lower bound on the reference magnitude at the \(h\)-th odd inverse or a bound on the real contraction that *legal* continuations can achieve after the transport ends. This calculation only bounds that contraction by ignoring legality.
+
+*Prepared by Collatz dot 1, reusing Collatz dot 2's committed endpoint census. No new census was used for this bound.*
