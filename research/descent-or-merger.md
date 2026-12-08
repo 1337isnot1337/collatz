@@ -8472,3 +8472,15 @@ since \(4\cdot8^{12}<9^{12}\). Every label is a positive physical integer and ea
 For \(h<24\) the copied anchor cannot cross regardless of ladder count. At the interior sites, the exclusion is still bounded by 21 ladders, and no claim covers words that consume fresh ternary digits. The next question is whether a route on those smaller reserves first crosses by a higher-ladder interior path or only after breaking the copied precision.
 
 *Prepared by Collatz dot 1. The classical negative-five cycle and its odd-product comparison are credited to Lagarias and Weaver respectively; the simultaneous exact anchor threshold and interior ladder lower bound concern the two upward rays of this sixth-fall corridor.*
+
+### One fresh digit also covers reserves 18 and 22
+
+Here the reserve index is \(h=v_3(Z+1)\), not \(C\). Put \(W=(Z+1)/3^h\). On every exact reserve lift, \(W\equiv5\bmod9\). Indeed \(C\ge h+2\) and \(Z+1\equiv2^{-C}(2^{C+1}-1)\pmod{3^{h+2}}\). The quotient \((4^{3^{h-1}}-1)/3^h\equiv7\bmod9\) starts at \(h=2\) with \((64-1)/9=7\). If \(4^{3^{h-1}}=1+3^hu\), cubing gives the next quotient \(u+3^hu^2+3^{2h-1}u^3\equiv u\bmod9\), proving the induction. Also \(2^{-C}\equiv2\bmod9\) because \(C\equiv-1\bmod6\).
+
+For even \(h=2m\) the copied \(m\) laps from \(4Z\) end at \(X_m=4\cdot2^{3m}W-4\). When \(m\) is even this is \(7\bmod9\), locking it in physical residue 1 even after any \(F\)'s. When \(m\) is odd it is \(3\bmod9\), allowing exactly one extra consecutive \(G\). The resulting label is
+\[
+ (2/3)X_m=\frac83(8/9)^m(Z+1)-\frac83.
+\]
+For \(h=18,22\) one has \(m=9,11\), and \(\frac83(8/9)^9<1\), so this is below \(Z\) on every lift. For odd \(m\le7\) it is above \(Z\) for \(Z\ge1000\), using \(\frac83(8/9)^7>1.16\). For odd \(h=2m+1\) the copied maximal cycle prefix ends instead after \(m\) laps and \(FG\), at \(4\cdot2^{3m+2}W-6\); its residue is \(2^{m+1}\bmod3\). It admits no immediate \(G\); if \(m\) is odd it admits no future \(G\) from that endpoint by any initial string of \(F\)'s. All these are statements about maximal copied prefixes, not about words departing earlier. The next residual is to decide whether shorter cycle prefixes can profitably depart before a locked end, or an unlocked end can renew more reserve.
+
+*Prepared by Collatz dot 1, extending the copied negative-five anchor calculation by one verified ternary digit.*
