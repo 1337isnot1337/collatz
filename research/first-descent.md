@@ -4644,3 +4644,33 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
 ~~~
 
 This finite result does not show that the remaining classes have witnesses or that every least nonconvergent start would have weight twelve. The next six-high layers at depths 66, 70 and 74 and unfinished five-high roots are separate obligations.
+
+## The depth-74 five-high cohort and early six-high clocks
+
+For the positive shortcut map $T$ (halve even inputs, send odd inputs to $(3x+1)/2$), select the retained depth-74 residues with seven low ones from the depth-74 mask. These are exactly the 59 five-high roots at weight twelve. The sixteen-odd catalog, using the ballot restriction and cross-odd dominance, gives smaller-source cutoffs on 33 roots. The scalar validation checks each selected pair of legal words, their equality, and the lift inequality. These cutoffs remove 218 of 1,449 first-bit positions. The literal root drop clocks are at most 161. On the other 1,231 positions, both exact strict-descendant block widths agree on every root: 12,997,336 partial nodes, 271,865,016 literal completions, no below-floor leaves, and maximum clock 818.
+
+Separately, select all six-high depth-74 roots with literal first-drop clocks $75,77,78,80,81,83,85,86$. There are respectively $1,1,1,1,3,1,2,2$ roots, twelve in all. Both internal-merger block widths agree on every root: 5,241,769 partial nodes, 102,448,069 literal completions, no below-floor leaves and 2,016,814 cutoffs using at most three incoming odd steps. Their maximum witness clock is 769. A scalar iteration separately confirms both maximum literal clocks: 818 for bits $0,1,3,4,41,71,72,100,120,221,446,512$ and 769 for bits $0,1,3,4,49,73,76,83,223,318,337,505$. The replays abort if a required cutoff or drop exceeds 2,000; they do not classify the orbit as nonconvergent.
+
+For each cohort take $H=818$ or $H=769$, respectively. For every positive $n$ in the listed residue classes with at most twelve ones in bits $0,\ldots,H-1$, follow the checked tree on $n\bmod 2^H$. At an unfinished node $u$, if the next represented bit is below its certified clock $a$, take the corresponding child and use one of the remaining ones. Otherwise all unexposed bits are at or above $a$, including those beyond the truncation, so $n=u+2^as$ with $s\ge0$. With $q$ odd steps in the length-$a$ word, this shifts the target by $3^qs$. A strict drop lifts because $3^q<2^a$. An incoming smaller seed $m$ with $b$ steps and $r$ odds can be shifted by $2^b3^{q-r}s\le 2^as$ by the checked hypotheses, so it remains strictly below $n$ and reaches the same shifted target. At a complete leaf the added bits above position 73 put the leaf above the verification floor, so the leaf carries a literal drop which also lifts. If $n$ were the least nonconvergent start, every smaller positive start would reach 1, contradicting either certificate. Thus these classes need at least thirteen ones below their respective $H$, regardless of higher bits. This is not a strict-descent bound on the merger-pruned branches.
+
+This leaves 35 depth-74 classes at weight twelve: 25 with six further ones and ten with seven. The depth-66 and depth-70 cohorts are disjoint and unaffected. In particular, the result neither excludes all weight-twelve starts nor gives the universal descent implication. The next refinements concern the remaining six-high clocks and the sixteen depth-78 lifts of each of the ten seven-high parents.
+
+~~~sh
+set -o pipefail
+mask=results/weight-twelve-depth74-seven-high.json
+p=results/weight-twelve-depth74-seven-five-high
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input "$mask" --first 74 \
+  --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - "$p-cuts.json"
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+python3 scripts/weight_twelve_hybrid_shards.py --mask "$mask" --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --high 5 \
+  --jobs 3 --out "$(mktemp -d)" | cmp - "$p.json"
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+python3 scripts/weight_twelve_inner_clock_layer.py --mask "$mask" --first-high 74 --high 6 \
+  --clock 75 77 78 80 81 83 85 86 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth74-seven-six-clock75-86.json
+~~~
