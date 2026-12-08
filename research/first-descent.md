@@ -4890,3 +4890,22 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
   --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
   | cmp - results/weight-twelve-depth78-seven-six-clock92-94-100.json
 ~~~
+
+## Depth-82 six-high clocks 85, 86, 88 and 89
+
+Use $T$ on the positive integers, halving even inputs and sending odd $x$ to $(3x+1)/2$. Among the depth-82 survivors with six low ones, the six-high cohorts at clocks 85, 86, 88 and 89 have respectively 1, 3, 4 and 2 roots. For each of these ten residues $u$ and every $n\ge 2^{71}$ with $n\equiv u\pmod{2^{82}}$, if $n$ has at most twelve ones in bit positions 0 through 854, then there is either a strict drop or a merger with some positive $m<n$ by shortcut clock 855 on the $n$ leg. Thus none of these classes can contain a least nonconvergent start with that low-bit weight.
+
+The exact block-width-12 and block-width-16 replays agree on 2,282,950 partial nodes, 43,909,991 literal completions and 876,554 internal merger cuts. No fully placed leaf is below the floor. At a partial node with certificate clock $a$, each possible next bit $e<a$ is represented by the child adding $2^e$, consuming one of the available bits. If no represented bit remains below $a$, the actual start is the partial start plus $2^as$ with $s\ge 0$. A prefix with $q$ odd steps shifts its endpoint by $3^qs$. Strict descent implies $3^q<2^a$ by the nonnegative affine offset. For an incoming merger word of length $b$ with $r$ odd steps, the gate checks $r\le q$ and $2^b3^{q-r}\le 2^a$. The smaller seed shifts by $2^b3^{q-r}s$, an integer multiple of $2^b$ preserving the incoming word, and remains strictly smaller. If six bits have all been placed, the replay instead finds a literal drop. This proves coverage by induction on the remaining bit budget, applied to $n\bmod 2^{855}$ and then lifted to $n$. All orbit searches abort rather than classify if they need more than 2,000 steps. A separate scalar orbit verifies literal first drop at 855 on bits $0,1,3,4,51,78,84,152,216,378,509,566$. This is a maximum certificate clock, not a literal first-drop bound on branches removed by mergers.
+
+There are now 79 depth-82 weight-twelve classes: 48 five-high, 23 six-high and eight seven-high. The earlier depths are unchanged. The next unresolved six-high cohorts begin at clocks 92, 94, 96 and 97. No conclusion follows for unrestricted bit weight or for the later orbits of retained roots.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth82-seven-high.json --first-high 82 --high 6 \
+  --clock 85 86 88 89 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth82-seven-six-clock85-89.json
+~~~
