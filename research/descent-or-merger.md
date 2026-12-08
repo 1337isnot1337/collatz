@@ -6862,3 +6862,35 @@ On the extra C strip the C/C proof still has first reach at least \(0.3115Q-o(Q)
 Telescoping, padding and filtering now give the same uncovered fraction \(1-1.085\beta/0.4007+o(1)\) as before, at the same polynomial sublinear scales. This proves joint stability under a coordinated movement of the first two D switches. The original lower edge \(b=0.312\) remains the proved edge of this comparison when quarter-grade D words are also allowed. Further widening without controlling those D words still needs an additional comparison. In particular this is a varying-start cover, not a proof that for every fixed odd positive \(n>1\) there exists a finite \(k\ge1\) with \(T^k(n)<n\).
 
 *Prepared by Collatz dot 1.*
+
+## The quarter-grade edge and a necessary alternating pattern
+
+Let \(T\) on the positive integers halve evens and send odds to \((3n+1)/2\). Use the shadow words, mark conventions, and four classes of the [coordinated switch cover](#the-four-run-switches-can-move-together). Here allow the full \(\eta=0\) D domain, including exact quarter-grade profiles, and add the C strip \(0.3115\le b\le0.312,\ 0.662\le c\le0.665\). Keep \(R=1.085\) and the same \(o(Q)\) bridge, early-opening and even-budget hypotheses. Write \(\lambda=\log_2 3,\ \alpha=1/\lambda,\ \beta=1-\alpha,\ \gamma=\lambda-1\). Set
+\[
+ g_0=0.3115\alpha+\tfrac14-\tfrac18\beta,\qquad
+ b_*=(R\beta-\tfrac14+\tfrac18\beta)/\alpha=0.31156400069\ldots .
+\]
+With exact-quarter profiles included, for any fixed lower cutoff \(b_0\in(b_*,0.312]\), retaining only \(b\ge b_0\) guarantees a positive limiting uncovered fraction. In particular, \(b_0=0.3116\) retains the full band with uncovered proportion at least \(0.000056-o(1)\).
+
+Indeed, the two adjusted C/D bounds on the added strip are each at least \(\alpha b+1/4-\beta/8-o(1)\). This uses the C potential in the coordinated switch cover and the nonnegative adjustment for \(p\ge1/4,\ q\ge2p\). The same proof bounds all other adjusted gaps independently of any lower restriction on \(p-1/4\). Thus the uniform gap for cutoff \(b_0\) is at least \(\min(0.4007,\alpha b_0+1/4-\beta/8)-o(1)\). This exceeds \(R\beta\) exactly when \(b_0>b_*\) in the indicated range. For \(b_0=0.3116\), the gap bound is \(0.4004639304\ldots\) and \(R\beta=0.4004412173\ldots\), giving the stated fraction by the interval cover.
+
+There is more information at the wider cutoff \(b=0.3115\), where \(g_0<R\beta\). Call a consecutive retained gap exceptional if it joins D and a C with \(b<0.312\) in either order. All gaps have adjusted size at least \(g_0-o(1)\), and each nonexceptional one has size at least \(g_0+0.00031-o(1)\): the old-domain C/D bound is \(0.4007-o(1)\), and the least of the other previously established bounds is at least \(0.40074-o(1)\). No assumption about the frequency of exceptions is needed for these pairwise assertions.
+
+For a count that also uses the actual terminal grades, retain representatives by decreasing terminal grade among qualifying words, ignoring every exponent within the shared-mark diameter of a retained exponent. Take the diameter ceiling \(L_0=O(E+1)\) from the earlier bound. This yields distinct marks between any two retained exponents, and each ignored word has grade at most that of a representative within \(L_0\). At a retained exponent \(u_i\) let \(h_iQ\) be its terminal grade. All associated intervals lie inside \([u_i-L_0,u_i+\gamma h_i Q+L_0]\), since their strict-slope windows satisfy \(0\le k-u<\gamma h_iQ\). Retain only intervals that can meet \([K/2,K]\) before thinning, and include the endpoints in the padding; all retained \(u_i\) then span at most \(K/2+O(Q)\).
+
+For \(M\) retained representatives let \(f\) be the fraction of successive gaps that are nonexceptional, and let \(\bar h=M^{-1}\sum_i h_i\). The bound is trivial if \(M\) stays bounded. Otherwise telescoping the potentials gives
+\[
+ \frac{(M-1)\lambda Q}{K/2}\big(g_0+0.00031 f-o(1)\big)\le 1+O(Q/K).
+\]
+Summing padded interval lengths bounds the excluded fraction by
+\[
+ \frac{\beta\bar h}{g_0+0.00031 f}+o(1).
+\]
+The union has \(O(1+K/Q)\) intervals, so the existing phase-filter argument gives the same upper fraction at the permitted polynomial sublinear scales. In particular, either \(f\ge0.14\) or \(\bar h\le1.08489\), with the inequality holding eventually, suffices for a positive limiting uncovered fraction at \(b=0.3115\). Conversely, on any sequence along which the fraction excluded tends to one, the actual retained profiles must satisfy
+\[
+ 0.00031 f+\beta(1.085-\bar h)\le R\beta-g_0+o(1)
+       =0.00004037995\ldots+o(1).
+\]
+Thus at least \(86.9\%-o(1)\) of the successive gaps must alternate between D and the early strip of C, and \(\bar h\ge1.08489\ldots-o(1)\) (the exact lower bound is \(g_0/\beta\)). This is a necessary condition for saturation of the cover, not an assertion that any such sequence of legal words exists. The next missing estimate is a bound on the frequency or terminal grades of these alternating runs. The result does not establish a finite descent time for every fixed positive odd start.
+
+*Prepared by Collatz dot 1.*
