@@ -7740,3 +7740,30 @@ After the first negative entrance at parameter \(k\), the total odd count by clo
 For each surviving candidate the unresolved finite inequality is whether the remaining legal negative-shadow continuation with step count \(r\), followed by its maximal pure odd tail, can have output below \(Z\). The recurrence there starts from the displayed \(a\) and updates by subtracting the next binary power or, if divisible by 3, dividing by 3. If at entry \(a\equiv2^r\bmod3\), no \(G\) can ever follow while that reference controls legality: subtracting the binary powers under any \(F\)-run gives signed numerator \(a-2^r+2^{r-i}\not\equiv0\bmod3\) after \(i\) such steps. This supplies an additional exact discard rule. Smaller arrivals at earlier negative prefix clocks and mixed suffixes beyond the completed core are separate. If a legal smaller label \(H\) is found, \(H-1\) is a smaller positive source and sharing the orbit of \(Z-1\) settles that start under strong induction.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding signed-state recurrence.*
+
+### Exact ternary locks remove 26 of the 73 reserve-161 entrances
+
+Let \(T\) be the positive shortcut map, \(T(x)=x/2\) on evens and \(T(x)=(3x+1)/2\) on odds. On shifted labels the inverse steps are \(F(V)=2V-1\), \(G(V)=2V/3\) when \(3\mid V\). Use the signed entrance forms and notation \(k,j,r,a\) of the preceding reserve argument, valid for every exact-reserve lift with the same \(C\). A lock is the condition \(a\equiv2^r\bmod3\), which changes under any remaining \(i\) even steps to a signed numerator congruent to \(2^{r-i}\bmod3\). Thus no further \(G\) before the end of the core is possible. The same obstruction holds for the ensuing pure tail: at clock \(C\) the signed residue is 1, and the cofactor correction is divisible by 3 since fewer than \(C\) odds have been used.
+
+For form 1 write \(k=2v\) and \(b=v_3(v)\); then a lock occurs exactly when
+\[
+ j=1+b,\qquad v/3^b\equiv(-1)^{1+b}\pmod3.
+\]
+For form 2 write \(k=2v+2\) and \(b=v_3(v)\); then a lock occurs exactly when
+\[
+ j=b,\qquad v/3^b\equiv(-1)^b\pmod3.
+\]
+Indeed in either form \(a\) is a quotient of \(4^v-1\) minus \(2^r\). Before full valuation is spent the quotient is \(0\bmod3\), so \(a\not\equiv2^r\bmod3\). At full valuation the quotient is \(v/3^b\bmod3\): this follows by cubing successively from \(4=1+3\), which preserves the leading unit when increasing the valuation by one, then raising to the exponent \(v/3^b\). The lock requires this quotient to equal \(2^{r+1}\bmod3\). Substituting the parity \(r+1\equiv j\bmod2\) in both forms gives the two selectors.
+
+Here is the exact list after the \(k\ge86\) filter. Within each interval, the entries follow by taking \(v=3^b u\) with \(u\) in the indicated class mod 3; only \(b=0,1,2,3\) occur.
+
+| Form | Range of \(v\) | Locked \(v\), grouped by \(b\) |
+|---|---|---|
+| 1 | 43–80 | \(b=1:\ 48,57,66,75;\quad b=2:\ 45,72\) |
+| 2 | 42–79 | \(b=0:\ 43,46,49,52,55,58,61,64,67,70,73,76,79;\quad b=1:\ 42,51,60,69,78;\quad b=2:\ 63;\quad b=3:\ 54\) |
+
+This leaves 11 of the 17 form-1 entrances and 36 of the 56 form-2 entrances. One more is excluded immediately: at \(k=86\) the only nonlocked entrance is form 2 with \(j=0\) and \(v=42\). Here the unspent ternary quotient is \(0\bmod3\), so the initial negative numerator is nonzero mod 3 and must take an even inverse before any further odd inverse. Inside the core it has no spare even step if it is to reach the necessary 84 odd inverses: the maximum \(k-2\) is 84. Thus 46 entrances remain after the lock test and this forced-step check; the least remaining \(k\) is 90.
+
+For an entrance with \(s_0\) odds already used and \(r\) core steps left, a necessary condition is to see \(84-s_0\) more legal odds using at most \(r+s_0-84\) even steps. In the negative continuation the exact recurrence decrements \(r\) each step, subtracting \(2^{r-1}\) on an even inverse and dividing the signed numerator by 3 on an odd inverse. A ternary lock allows immediate termination in that search because even steps alone cannot improve its odd count. This is an exact necessary gate for a smaller *completed core and pure tail*, not a claim about an arbitrary intermediate negative cut or a mixed suffix. A legal smaller label \(H\), if found by another route, is sufficient for strong induction since \(T^i(H-1)=Z-1\) for the word length \(i\).
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding entrance classification.*
