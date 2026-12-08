@@ -120,3 +120,30 @@ $$
  Q(X)\le\frac{B'}{1-A'+B'}M(X)+O(1).
 $$
 This is one strict inequality (coefficient less than $0.997$) for the union, not the sum of two individual bounds. For $(5,4)$ the representative coordinate multiplier becomes $81/64>1$, so the decreasing-chain argument cannot simply include the next late-change class.
+
+## Long mixed transfer paths have summable weight
+
+Checkpoint by Collatz dot 6, December 8, 2026. Retain the positive shortcut map, its invariant binary label, and the odd mark groups above. Allow the three late-change types $(e,J)=(3,2),(4,3),(5,4)$. If a collateral mark is the first of its orientation on its core and is a primitive representative in this union, follow the corresponding edge. No decrease is assumed. An actual edge from core $u_i$ of exponent $e_i$ to core $u_{i+1}$ of exponent $e_{i+1}$ satisfies
+$$
+ u_{i+1}=\frac{3^{e_i-1}u_i+1}{2^{e_{i+1}+1}} .
+$$
+
+For a prescribed list $e_0,\ldots,e_\ell$ of length $\ell+1$, put $H=\sum_{i=1}^{\ell}(e_i+1)$ and $P=\sum_{i=0}^{\ell-1}(e_i-1)$. Induction on the edges gives $2^H u_\ell=3^P u_0+C$, starting from $C=0$ for the empty path and replacing $C$ at the next edge by $3^{e_i-1}C+2^{H_i}$, where $H_i$ is the denominator exponent before that edge. The terminal phase $u_\ell\equiv(-1)^{e_\ell}\bmod4$ therefore puts $u_0$ in one class modulo $2^{H+2}$ since $3^P$ is odd. On that progression the endpoint $u_\ell$ is affine with coefficient $4\cdot3^P$. Any intermediate restrictions can only thin the progression.
+
+For a positive integer $j$, count source cores in $[2^j,2^{j+1})$ admitting at least $\ell$ edges, with $1\le\ell\le j/12$. At the actual terminal of this prefix, the primitive departure produces an adjacent boundary with right endpoint $q=3^{e_\ell}u_\ell$ or $q=(3^{e_\ell+1}u_\ell+1)/2$ as above. Thus $q-1$ has coefficient four times odd or twice odd on the progression. Take clock $\lfloor j/3\rfloor$. Since $H\le6\ell\le j/2$, there are enough progression indices to cover full periods at this clock for large $j$. For each row the fixed-shift-one balanced nonfusion bound of [Petojević–Tamura, v1 Proposition 12.13](https://arxiv.org/html/2611.39424v1) permits at most $O(2^{j-H}/\sqrt j)$ sources. Restricting to the class mod two or four costs at most a factor four in the permitted fraction, and an extra full period bounds rounding. These constants are independent of the exponent list.
+
+The total group weight per source core in these three types is $O(2^{-j})$. Sum over exponent lists using
+$$
+ \sum_{e_0,\ldots,e_\ell\in\{3,4,5\}}2^{-H}
+ =3\left(2^{-4}+2^{-5}+2^{-6}\right)^\ell
+ =3(7/64)^\ell .
+$$
+The source-shell weight of paths of at least $\ell$ edges is consequently $O(j^{-1/2}(7/64)^\ell)$. For greater lengths use the same bound at $\lfloor j/12\rfloor$, since a longer path has that prefix. In particular the sources whose paths run for at least
+$$
+ \ell_j=\left\lceil
+ \frac{\tfrac12\log_2(j+2)+(1+\epsilon)\log_2\log(j+3)}{\log_2(64/7)}
+ \right\rceil,\qquad \epsilon>0 ,
+$$
+have finite total weight. The inner logarithm is natural. This does not imply there is no infinite path from an individual source.
+
+**Fixed expanding repeats cannot continue forever.** For a nonempty repeated exponent word returning to the same type, the block map is $F(u)=(3^P u+C)/2^H$ with $C>0$. If $3^P>2^H$, let $D=3^P-2^H>0$. Then $D F(u)+C=(3^P/2^H)(Du+C)$. If the word repeats $r$ times, integrality at its last endpoint forces $2^{Hr}\mid Du+C$. A fixed positive $u$ therefore admits only finitely many such repeats, including the pure exponent-five word and the alternating exponent-five/exponent-four word when those blocks are available. In the pure exponent-five case the identity reduces to $64^r(17u_r+1)=81^r(17u+1)$. The argument does not bound the total expansion of changing mixed words. The remaining short-path problem is to absorb sources below the stated shell cutoff without charging expanding prefixes to a much larger terminal. No computations or tests enter the proof.
