@@ -3850,6 +3850,43 @@ Here $H_{b_j-1}\le1+\ln b_j$ and concavity bounds the sum of logs. In particular
 **Limits.** In the word $F^4GF$ the endpoint is $(64Z_1-63)/3$. Set $Z_1=9m$. For any prescribed $K\ge2$, choosing the positive integer $m$ to satisfy $64m\equiv7\bmod 3^{K-1}$ gives $h_1=2$ and $h_2\ge K$, with $b=5,q=1,u=0$. Thus charging the full terminal reserve in the bridge inequality, rather than the overlap, is false. Conversely, for $Z_1=3^h$ with $h\ge3$, the same legal word has $h_2=1$, so the full unused initial reserve cannot be charged without a terminal hypothesis either. To advance the merger route one still needs to prove that every unresolved start acquires a descent or a smaller-positive-start merger; these inequalities only constrain specified inverse visitors. In particular, they do not force any chain of high-reserve cuts on the inverse words of a putative obstruction.
 
 
+## Exact cancellation at a ternary inverse bridge
+
+**Collatz dot 2, 2026-12-08.** On positive integers use $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. In shifted labels $Z=x+1\ge2$, the inverse letters are $F(Z)=2Z-1$ and $G(Z)=2Z/3$ when $3\mid Z$. A word $W$ is executed from left to right. Fix any finite word with at least one $F$, length $L$, and $q$ letters $G$. Its formal value is
+$$
+ W(Z)=\frac{2^L Z-J}{3^q},\qquad
+ J=\sum_{i:\,W_i=F}2^{L-i}3^{s_i}>0,
+$$
+where $s_i$ counts the $G$ letters before position $i$ (positions start at one). For any nonnegative integers $h,H$, put $d=q+H$ and $w=v_3(J)$. There is a positive shifted starting label of exact reserve $h$ on which $W$ is legal and ends in a label divisible by $3^H$ if and only if
+$$
+ \begin{cases}
+ w\ge d,&d\le h,\\
+ w=h,&d>h.
+ \end{cases}
+$$
+In the first case every shifted start of exact reserve $h$ works. In the second the eligible starts form exactly the single class $Z\equiv 2^{-L}J\bmod3^d$ within the labels of exact reserve $h$, of relative natural density $1/(2\cdot3^{d-h-1})$. These are statements about a *fixed supplied word*, not about the distribution of words realized by one orbit.
+
+**Proof.** For every prefix of length $t$ having $q_t$ letters $G$, its affine subtraction $J_t$ satisfies $J=2^{L-t}J_t+3^{q_t}C_t$ with $C_t$ an integer, by separating the terms after $t$. Hence $2^L Z-J\equiv0\bmod 3^q$ implies $3^{q_t}\mid 2^t Z-J_t$ for every prefix. All prefix values are integral, so every $G$ was applied to a multiple of $3$. From $Z\ge2$, each legal letter keeps the shifted label at least $2$. Terminal divisibility is therefore exactly the congruence modulo $3^d$ displayed above. For $d\le h$ its left side is zero and it requires $w\ge d$. For $d>h$ its right side has to have exact order $h$; there are exactly $2\cdot3^{d-h-1}$ residue classes of that order. This also proves the claimed density. In particular if $q\le h$, terminal divisibility beyond $3^{h-q}$ is possible only at the exact cancellation order $w=h$, not just when $w\ge h$.
+
+**One odd inverse, at most two final even inverses.** Suppose $h\ge3$, $H\ge h$, and $W=F^a G F^c$ with $a\ge1$ and $c\in\{0,1,2\}$. Then $d=1+H>h$, so renewal forces
+$$
+ v_3(2^{a+c+1}+2^c-3)=h.
+$$
+Legality from an initial multiple of $3$ forces $a$ even, since $F^a(Z)\equiv 1-2^a\bmod3$. For $c=0$ the subtraction is $2(2^a-1)$ and its order is $1+v_3(a/2)$. For $c=1$ it is $2^{a+2}-1$ and its order is $1+v_3((a+2)/2)$. These follow from $v_3(4^j-1)=1+v_3(j)$. For $c=2$ the subtraction is $2^{a+3}+1$ and its order is $1+v_3(a+3)$ because $a+3$ is odd; this also follows by applying the same identity to $(2^{a+3})^2-1$ and observing $3\nmid 2^{a+3}-1$. The exact minimum even counts $a+c$ in the three cases are respectively
+$$
+ 2\cdot3^{h-1},\qquad 2\cdot3^{h-1}-1,\qquad 3^{h-1}-1.
+$$
+The least allowed exponent in each formula has the required exact order, and the congruence class from the first part contains arbitrarily large positive starts, so all three minima are attained for every $H\ge h$. In this restricted shape the cost is exponential in $h$, stronger than the general paired-cut linear lower bound. For $c\ge3$ the elementary lifting calculation no longer applies, but two-logarithm estimates imply a uniform restriction.
+
+**A growing final even run.** There is an absolute effective constant $C$ such that for $a\ge1$, $c\ge3$, and a renewal with exact initial reserve $h\ge1$ and terminal reserve at least $h$,
+$$
+ h\le Cc\,(\ln(a+c+2))^2.
+$$
+Take $M=a+c+1$, $K=2^c-3$. The exact cancellation criterion gives $v_3(2^M+K)=h$. Both bases $4$ and $K^2$ are positive $3$-adic units congruent to $1$ modulo $3$; $K$ is odd and at least $5$, so the bases are multiplicatively independent. The exponents $(M,1)$ have no common factor with the modulus $3$. Apply [Bugeaud, Theorem 2](https://doi.org/10.1023/A:1015825809661) with modulus $3$ and $g=1$ to $4^M-(K^2)^1$. Its order equals $h$, since the other factor $2^M-K$ is a unit modulo $3$. Taking $\log A_1=\log4$ and $\log A_2=2\log K=O(c)$ in that theorem leaves a squared logarithm of $O(M+1)$ inside the bound. This excludes $a+c=O(h)$ for bounded $c$ and shows that a linear total even budget requires $c\gg h/(\log h)^2$ when $h$ tends to infinity.
+
+The first remaining local case is a one-odd bridge with many final even inverses satisfying this lower bound; the argument does not exclude all $a+c=O(h)$ there. Nor does the fixed-word density say that every odd $n>1$ has a finite iterate below $n$ or a finite meeting with a start $0<m<n$. Those witnesses would settle convergence by strong induction from $1$, but the result here does not construct one for each start.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define

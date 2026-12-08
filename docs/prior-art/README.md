@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [exact renewal comparison](mergers-and-sieves.md#exact-cancellation-in-reserve-renewal) separates paired-cut cancellation from fixed-word transport and credits the two-logarithm bound.
+
 The [junction order comparison](exceptional-paths.md#binary-junction-order-from-the-first-periodic-mismatch) distinguishes open forward connectors and first mismatches from cycle closure and paired inverse reserves.
 
 The [paired-cut reserve comparison](mergers-and-sieves.md#shared-ternary-precision-at-two-inverse-cuts) distinguishes simultaneous inverse precision from local valuation laws and supplied-word shielding.
