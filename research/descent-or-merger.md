@@ -8586,3 +8586,33 @@ python3 scripts/sixth_fall_interior.py --small-reserves | cmp - results/sixth-fa
 This excludes the time-zero anchor as well as the original and upward odd rises for these nine indices under the even budget. The exact reserves \(h=2,3\) have only \(C=5,17\) fixed trits and are not covered by the \(45\)-trit reduction. Also unresolved are larger budgets and later cuts after the forward odd rise. A different next route is to split the two shallow reserves by the first as-yet unfixed ternary digit, retaining the lift-specific cylinder rather than imposing a single \(45\)-trit class.
 
 *Prepared by Collatz dot 1, extending the signed-prefix replay to the medium exact-reserve residuals.*
+
+
+### The two shallow reserves have distinct first opening budgets
+
+Use the shortcut map on positive integers: \(T(n)=n/2\) for even \(n\), and \(T(n)=(3n+1)/2\) for odd \(n\). Set \(Z=n+1\) and \(A=3/2\). The shifted inverses are \(F(U)=2U-1\) and \(G(U)=2U/3\) if \(3\mid U\). Take \(2^{100}\mid Z\). For \(h\in\{2,3\}\), write \(C=2\cdot3^{h-1}-1\). The exact condition \(v_3(F^C(Z))=C\) splits into \(Z\equiv z_a=1-2^{-C}+a3^C\pmod{3^{C+1}}\), for \(a=1,2\). Consider all actual rising sites \(2^kA^rZ\) on the four rays \(0\le k\le3\), including their anchors \(r=0\); an actual site has \(0\le r\le v_2(2^kZ)\). The upward rays give mergers with the original orbit only when the required forward connections hold, as in the sixth-fall geometry.
+
+The minimum possible number of inverse \(F\)'s reaching a shifted label \(2\le H<Z\), over lifts and sites in each class, is 3 and 5 at \(h=2\), and 11 and 12 at \(h=3\), respectively. These are minima over lifts, not guarantees for every lift.
+
+| \((h,a)\) | \((k,r)\) | Required residue of \(Z\) | Inverse word, left to right |
+|---|---|---|---|
+| \((2,1)\) | \((2,0)\) | \(13571\bmod 3^9\) | FGGGFGFGGGGG |
+| \((2,2)\) | \((2,0)\) | \(81611\bmod 3^{12}\) | FGGGFFFGGFGGGGGGG |
+| \((3,1)\) | \((0,1)\) | \(553617314\bmod 3^{19}\) | FFGFFGGGFGFGFFGFGFGGGGGGGGGGFGG |
+| \((3,2)\) | \((0,1)\) | \(6106644323\bmod 3^{21}\) | FFGFFGGGFGFGFFGFFFGGGGGGGGGGGFGGGG |
+
+Both \(h=3\) witnesses start at \(AZ\), the original first odd cut, and need no sixth-fall itinerary. Their shifted sources are \((1073741824Z-1590294284)/3^{19}\) and \((8589934592Z-10656111664)/3^{21}\); thus \(T^{31}(H-1)=T(n)\) and \(T^{34}(H-1)=T(n)\), respectively. The inverse rules preserve labels at least 2, and each slope is strictly below one. The binary and ternary conditions intersect by CRT.
+
+**Completeness under each even budget.** Trim initial \(G\)'s that just retrace a ray. For a fresh interior word, before or at the \(r\)-th \(G\) the physical slope after \(g\le r\) odd and \(e\ge1\) even inverses is \(2^{k+e}A^{r-g}\ge2^e\); the subtracted correction never exceeds \(2^e-1\). Until that cut, subtracting the replay from signed zero leaves a multiple of three at each legality check. The reflected signed tree starts at 1 after the first \(F\), continues by \(D\mapsto2D+1\) and \(D\mapsto2D/3\) at multiples of three, and emits a cut at each \(G\) arrival. It is finite at any fixed even budget, since between \(F\)'s every \(G\) decreases a positive integer. Every emitted depth is at most 22 by the preceding budget-23 catalogue, so the binary condition realizes all emitted sites. At the cut the physical label is \(2^{k+e}Z-D\).
+
+From a cut (or anchor) the endpoint after \(q\) additional odd inverses has form \(H=(2^{k+e+q}Z-B)/3^q\), with \(e\) counting all even inverses. Initially \(B=D\) at a cut or zero at an anchor. An \(F\) updates \(B\) to \(2B+3^q\); a \(G\) updates \(B\) to \(2B\) and increments \(q\). The multiplier doubles under either. Legality is exactly \(Z\equiv B\,2^{-(k+e+q)}\pmod{3^q}\): \(F\) preserves this condition; for \(G\) the new residue refines it by one trit. Intersect that condition with the exact-reserve class by comparison modulo \(3^{\min(q,C+1)}\). This keeps all legal fresh trits rather than imposing a single extension of \(z_a\).
+
+For each replay pair \((E,Q)\), \(2^{3+E+Q}<3^Q\) and \(2^{100}>2^E3^Q\). A slope above one has homogeneous excess at least \(Z/3^q>2^E\) for \(q\le Q\), whereas the correction is at most \(2^e-1\), by induction under \(F\) and \(G\). Only the empty \(k=0\) anchor has slope one. Every word reaching \(Q\) must have crossed strictly by then, so there is no independent odd cap. Mark the entire legal cylinder at a first strict crossing; continuing its word cannot enlarge it. Drop duplicates and cylinders contained in a shallower marked cylinder. The rest are disjoint, and a cylinder of depth \(\ell\) occupies relative fraction \(3^{C+1-\ell}\) in its exact class, also after imposing the binary condition by CRT.
+
+The replay checks that each class is empty immediately below the first budget in the table. At \(h=2,E=8\) its two exact coverage fractions are \(242366/1594323\) and \(37227/1594323\); at \(h=3,E=16\) they are \(5909310/14348907\) and \(1308240/14348907\). These leave positive-density complements at the stated budgets, not counterexamples to Collatz. A full merger proof needs a smaller source for each remaining lift, possibly from a physical cut outside these rays. If every \(n>1\) had a merger with some positive \(m<n\), strong induction from \(n=1\) would give convergence: the common tail is an iterate of \(m\), whose orbit reaches 1.
+
+~~~sh
+python3 scripts/sixth_fall_shallow.py | cmp - results/sixth-fall-shallow-reserves.json
+~~~
+
+*Prepared by Collatz dot 1. Independent BigInt traversal reproduced the thresholds and the coverage fractions at budgets 8 and 16.*
