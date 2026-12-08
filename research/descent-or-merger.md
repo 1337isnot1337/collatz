@@ -7940,3 +7940,31 @@ Its 83 steps use 51 odd inverses. In the signed numerator recurrence start with 
 Replay the signed core and the least positive unit cofactor with `python3 scripts/reserve_83_cycle_witness.py | cmp - results/reserve-83-cycle-witness.json`. The command traverses exactly the stated 122 letters. It does not test the conjecture or a whole orbit. The uniform result is the affine calculation above. The next question is whether one of the exact signed-cycle labels can be reached at a deep-reserve cut with a large enough odd count and enough unused ternary precision; hitting the signed state by itself is not sufficient.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's reserve parametrization and the preceding forced endpoint reconstruction.*
+
+
+### A minimum core clock tests all padding for the signed three-cycle
+
+Let \(T(x)=x/2\) on even positive integers and \(T(x)=(3x+1)/2\) on odd positive integers, with shifted inverse letters \(F(V)=2V-1\), \(G(V)=2V/3\) where \(3\mid V\). Fix \(C\ge1\) and any positive \(w\) with \(3\nmid w\) and \(w\equiv3^{-C}\pmod{2^C}\). The reserve label is \(Z=1-2^{-C}+3^Cw/2^C\). Consider a length-\(C\) core ending at signed shadow \(d\in\{-4,-6,-9\}\) with \(s\) odd inverses. A continuation may follow any finite prefix of the corresponding periodic inverse word \(FGG\), \(GFG\) or \(GGF\), respectively. For **every** deep reserve \(C=2\cdot3^{h-1}-1\), \(h\ge2\), this route cannot give a smaller label if \(s\le20{,}000\). The statement bounds the core odd count, not \(C\) or the length of the continuation.
+
+**The minimum length belongs to the endpoint and count, not to the reserve.** In the core write \(X\) for the normalized signed numerator and \(r=C-j\) for the clock remaining. The forced backward bits use \(Y=(X+1)/2^r\), so starting from the endpoint gives \((Y,s)=(1+d3^s,s)\). At any step undo \(F\) if \(Y\) is odd, taking \((Y,s)\mapsto((Y+3^s)/2,s)\). Undo \(G\) if \(Y\) is even and \(s>0\), taking \((Y,s)\mapsto(Y/2,s-1)\). These transitions are autonomous. The required clock-zero state is \((1,0)\), which then stays fixed under the undo-\(F\) rule. Thus if it is ever reached, the first hitting clock \(\ell(d,s)\) is the least core length and every \(C\ge\ell(d,s)\) works for the endpoint. If it is not reached no core length works. To see sufficiency, trace the reconstructed states in reverse order: \(2^rY-1\) is divisible by \(3^s\) at the endpoint and keeps the requisite divisibility on both undo branches. This follows from \(2^{r+1}Y'-1=2^rY-1+2^r3^s\) for undo-\(F\) and \(2^{r+1}Y'-1=2^rY-1\) for undo-\(G\). The reconstructed signed divisibilities also make the physical \(G\)'s legal, since the physical cofactor term has a factor of 3 before every odd letter in the core.
+
+The backward procedure stops exactly, without a step cap. If \(s>0\), \(Y=0\) cannot lead to \((1,0)\). Also \(Y/3^s\ge1\) is a trap: undo-\(F\) averages this ratio with 1 and undo-\(G\) multiplies it by \(3/2\); equality with positive \(s\) fixes \(Y=3^s\) under undo-\(F\). Otherwise a run of undo-\(F\)'s from odd \(Y\) has length \(v_2(Y-3^s)\) because the nonzero difference halves at each step, after which \(Y\) is even. A completed run is followed by a decrease in \(s\) or termination. At \(s=0\) only \(Y=1\) can succeed: allowed further \(F\)'s halve \(Y-1\), never turn a nonzero difference into zero. The 60,003 endpoint/count pairs at \(0\le s\le20{,}000\) give only these successes:
+
+| Signed endpoint | \((s,\ell)\) |
+| ---: | --- |
+| \(-4\) | \((2,6),(4,8),(7,12),(51,80)\) |
+| \(-6\) | \((3,8),(7,12)\) |
+| \(-9\) | none |
+
+**Padding cannot rescue the cycle slope.** For a remainder \(a\in\{0,1,2\}\) of a cycle, let \(g\) be the number of \(G\)'s in that remainder. For fixed \(C,s,a\), the longest legal continuation with that remainder has \(R=\lfloor(C-s-g)/2\rfloor\) complete cycles when \(C\ge s+g\); legality is exactly the remaining ternary condition, since each cycle step keeps the physical difference from the signed orbit homogeneous. The coefficient of this continuation composed with its core is \(\alpha=2^{C+3R+a}/3^{s+2R+g}\). For fixed \(C,s,a\), the endpoint is minimized by maximal \(R\), since each extra cycle multiplies the positive difference from the signed phase by \(8/9\). When \(C\) increases by one at fixed \(s,a\), maximal \(R\) increases by zero or one. Hence this best \(\alpha\) increases by a factor of 2 or \(16/9\), respectively.
+
+For the six rows in the table the smallest eligible deep reserve \(C\ge\max(\ell,s+g)\) is 17 except for \((d,s,\ell)=(-4,51,80)\), where it is 161. For all three remainders in all six rows, integer comparison at that first reserve gives \(\alpha>33/32\). This persists for every greater reserve. The terminal signed phase \(d'\) is at least \(-9\), so the physical difference from the original label is
+\[
+H-Z=(\alpha-1)\,(3/2)^C w+d'-(1-2^{-C})>
+\frac{(3/2)^{17}}{32}-10>0 .
+\]
+This rules out every length in this specific periodic continuation family, including incomplete final cycles. It does not exclude different signed cycles, a nonperiodic suffix, a later forward cut, or \(s>20{,}000\).
+
+Replay with `python3 scripts/reserve_three_cycle_matching.py | cmp - results/reserve-three-cycle-matching.json`. The Python run accelerates full undo-\(F\) runs; independent BigInt replay used one step at a time and found the same minimum clocks. The next test is to apply the minimum-core clock to the other known nontrivial negative cycle and compare its eleven-step contraction against the available reserve.
+
+*Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve family and negative-cycle phase constructions, and the preceding binary endpoint reconstruction.*
