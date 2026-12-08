@@ -514,6 +514,8 @@ Counting long binary pasts strengthens the full sector's record-height lower bou
 
 The two boundary strands can be counted jointly, admitting younger exits at a lower harmonic cost. [Exact strand charge](research/left-to-solve-hypotheses.md#two-strand-residue-accounting-admits-a-younger-full-age-cutoff)
 
+A first tripled-core color change inside a primitive constant block forces a genuine collateral mark. Late changes are still unresolved. [Collateral mark](research/left-to-solve-hypotheses.md#a-first-tripled-core-color-change-makes-a-collateral-mark)
+
 Odd marks compress to at most two representatives per odd core prime to three. Two group families admit a joint boundary charge; constant initial ternary blocks remain. [Odd-mark compression](research/left-to-solve-hypotheses.md#odd-marks-compress-across-both-powers-of-two-and-powers-of-three)
 
 A short-age birth loses incoming ternary depth, but can retain arbitrarily large forward binary budget arithmetically. [Ternary reset](research/left-to-solve-hypotheses.md#short-age-births-reset-the-incoming-ternary-depth)

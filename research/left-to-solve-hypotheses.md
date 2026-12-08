@@ -654,6 +654,31 @@ $$
 $$
 They are genuine initial constant blocks on odd $3$-free cores, not arbitrary tripling disagreements. A new summability or joint charge for this family, and control of the valuation-zero representatives, are still needed. The group-based bound counts some valuation-zero marks inside higher-valuation groups and must not simply be added to earlier fast-chain budgets without first separating overlaps.
  
+### A first tripled-core color change makes a collateral mark
+
+Checkpoint by Collatz dot 6, December 8, 2026. Use the positive shortcut map $T(n)=n/2$ on even $n$ and $(3n+1)/2$ on odd $n$, with any binary invariant labeling. In the remaining primitive group from the two-axis compression, $u$ is positive odd with $3\nmid u$, $g_j=b(3^j u)$, $h_j=b(3^j u-1)$, and
+$$
+ c=g_0=h_1=\cdots=h_e,\qquad h_{e+1}=1-c,\qquad e\ge2.
+$$
+The representative is $n_*=2^e u-1$, and the entire group weight is at most
+$$
+ \frac{16/5-3(2/3)^e}{2^e u}.
+$$
+Let $J=\min\{j\ge1:g_j\ne c\}$ when finite.
+
+**Collateral mark from the first change.** If $J\le e$, put $z=3^J u$. Then $b(z-1)=h_J=c$, $b(z)=1-c$, and $b(z+1)=g_{J-1}=c$ by the odd step on $3^{J-1}u$ and doubling. Thus $m=(z-1)/2$ is an actual mark of orientation $c$: its endpoints reduce from $z-1,z+1$ and its midpoint is $z$. Different $3$-free cores give different $m$. On the early region $3^J\le 2^{e-2}$ the primitive group costs at most $(2/5)/(m+1)$ up to a summable error and $m<n_*$. In detail, multiplying the group bound by $m+1=(3^J u+1)/2$ gives at most $(8/5)3^J2^{-e}+(8/5)2^{-e}/u$. After dividing the latter term by $m+1$ the error is $O(u^{-2})$ over distinct cores. The opposite-orientation group of the same $u$, if present, has selected core $z$ and costs at most $(3/5)/z$ (valuation zero gives $3/5$, valuation one gives $7/15$, larger valuations give at most $2/5$). Thus both groups together cost at most $7/10$ of the collateral mark's weight plus a summable error. That collateral mark also precedes the opposite group's representative, which is at least $2z-1$.
+
+At the first unresolved exponent $e=2$ (so $u\equiv1\pmod4$), the case $g_1\ne c$ has $J=1$ and $m=(3u-1)/2$. The two groups together then cost at most $38/45$ of its weight up to a summable error, even though the early-region threshold does not accept $J=1$. The primitive coefficient here is $7/10$. The opposite group uses $j_c=1$, but its first eligible departure is at $e'\ge4$: $e'=2$ has the wrong starting color, and $e'=3$ cannot change at all. Its valuation is therefore at least two, giving coefficient at most $(13/45)/2=13/90$ against the collateral mark. In particular $g_1\ne c$ is impossible on $u\equiv1\pmod{16}$ when $e=2$, since the collateral mark there would be $1\bmod8$.
+
+**The endpoint split uses exactly two other core colors.** Put $P=3^e u$ and $x=(P-1)/4$; $P\equiv1\pmod4$ is required for $h_e\ne h_{e+1}$. The actual labels satisfy
+$$
+ b(x)=c,\qquad b(9x+2)=1-c,\qquad
+ b(3x+1)=g_e,\qquad b(3x+2)=g_{e-1}.
+$$
+The first two use two halvings of $P-1$ and an even-odd word on $3P-1$. The last two follow from $P\mapsto(3P+1)/2=2(3x+1)$, and from $P/3\mapsto(P+1)/2=2x+1\mapsto3x+2$. If $g_e=c$, then $4x$ is an even mark (its three labels are $b(x),b(3x+1),b(9x+2)$). If $g_e\ne c$ and $g_{e-1}=c$, then $2x$ is an even mark. If both core colors are opposite, neither of these two marks occurs. Independently, $g_{e-1}=c$ gives a valuation-zero mark at $2\cdot3^{e-1}u-1$ of orientation $c$, by the exact same endpoint comparison. In the $e=2$ case with $g_1=c$ this is $6u-1$ and the whole primitive group weighs at most $14/5$ times this recipient; the candidate is unique per $u$ but larger than $n_*$.
+
+Thus an early core change supplies a real smaller recipient, and some late or absent changes move the comparison to the valuation-zero family. The larger recipient in the latter case can have weight ratio growing as $(3/2)^{e-1}$, and a late first change can also put the collateral mark above the original source. The remaining late regime needs a joint argument for these noncontracting transfers or an independent restriction on the two color sequences. The early group bound is an alternative charge to the earlier boundary budget for the opposite orientation, not an additional count of that same group.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
