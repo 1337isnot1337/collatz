@@ -1290,6 +1290,35 @@ python3 scripts/weight_twelve_frontier58.py >/tmp/depth58-frontier.json
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input /tmp/depth58-frontier.json --first 58 --retained-weight 7 --max-odd 16 --cross-dominant --ballot | cmp - results/weight-twelve-depth58-five-high-cuts.json
 ~~~
 
+### Four additional depth-54 six-high clock layers
+
+Starting from the depth-54 frontier after all previously certified parents and six-high clocks 56, 58 and 59 have been removed, 27 six-high roots have literal first-descent clocks 61, 62, 64 or 65. For every weight-twelve completion, the root clock excludes all first remaining bit positions at or beyond it by the same strict affine descent; an earlier certified merger can also shorten the cutoff. Both exact inner evaluators cover every retained child by the induction on unplaced bits, requiring a literal descent at complete starts above the checked floor and aborting after 2,000 steps without a required witness.
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Inner merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 61 | 9 | 1,638,505 | 30,002,107 | 36,353 | 625,364 | 742 |
+| 62 | 7 | 2,182,589 | 42,328,083 | 35,266 | 835,791 | 915 |
+| 64 | 6 | 4,344,473 | 84,145,812 | 37,052 | 1,671,485 | 779 |
+| 65 | 5 | 5,277,750 | 103,359,255 | 30,939 | 2,032,435 | 790 |
+
+All record witnesses also match literal iteration. The largest has bits $0,1,3,4,37,53,57,61,111,210,476,675$. Filtering by these parents removes 118 classes from the previously open depth-58 frontier: 93 five-high and 25 six-high. The resulting 968 classes need five, six, seven or eight more ones (688, 251, 28 and 1). The above witness clocks are not bounds on branches closed by a merger.
+
+~~~sh
+python3 - <<'PY'
+import json
+p='results/weight-twelve-depth50-six-clock'
+old={r[0] for t in ('51','53-56','58-59','61-64','65-69','70-73')
+     for r in json.load(open(p+t+'.json'))['roots']}
+direct={r[0] for r in json.load(open('results/weight-twelve-depth54-six-clock56-59.json'))['roots']}
+m=json.load(open('results/weight-twelve-depth54.json'))
+k={s:dict(row,none=[u for u in row['none'] if u%(1<<50) not in old and u not in direct])
+   for s,row in m.items()}
+with open('/tmp/depth54-frontier.json','w') as f:
+    json.dump(k,f,sort_keys=True)
+PY
+python3 scripts/weight_twelve_inner_clock_layer.py --mask /tmp/depth54-frontier.json --first-high 54 --high 6 --clock 61 62 64 65 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth54-six-clock61-65.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
