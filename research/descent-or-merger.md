@@ -7257,3 +7257,22 @@ For the deep-reserve family \(C=2\cdot3^s-1,\ v_3(F^C(Z))=C,\ h=s+1\), one has \
 The remaining question is which of those first-hit endpoints exist at the prescribed clocks and residue, and what later continuations can do if this first uncopied step fails the size inequality. No claim is made about all positive starts: a legal inverse output below \(n+1\) would give a smaller positive start with the same orbit tail as \(n\), enough for strong induction, but this gate does not supply one.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's first-hit slope census.*
+
+### The slope gap closes the first uncopied inverse at bounded run count
+
+Use the shortcut map \(T(x)=x/2\) on even positive integers and \(T(x)=(3x+1)/2\) on odd positive integers. On shifted labels \(U=x+1\) use \(F(U)=2U-1\), \(G(U)=2U/3\) when \(3\mid U\). Every legal word from shifted \(-1\) ending in \(G\), with at least two \(G\)'s and at most \(K=62{,}500{,}000{,}000{,}000{,}000\) nonempty \(F\)-runs, has slope **at least \(3/2\)**. This closes the clock-and-residue question in the previous section within its stated count range: for every \(h\ge2\) and \(Z\equiv-1\bmod3^h\) satisfying \(Z\ge(h+1)(3^{h+1}+1)\), no such prefix through odd inverse \(h\), followed by \(F^jG\) for any \(j\ge0\), finishes below \(Z\).
+
+**Exclude the first two run inputs.** On reference magnitudes the branches are \(v\mapsto2v+1\) and \(v\mapsto2v/3\). The unique map toward the root is \(v\mapsto3v/2\) on even \(v\) and \(v\mapsto(v-1)/2\) on odd \(v\). The values \(4\) and \(6\) lie on the cycle \(4,6,9\) of this map, so neither can appear on a history from magnitude \(1\). In Collatz dot 2's cubic cutoff, the initial even run starts at \(1\), and the later run inputs, sorted \(v_i\), are distinct and in \(0,4\bmod6\). Deleting \(4,6\), the first two members of those positive classes, gives \(v_i\ge3(i+2)\) for \(1\le i\le r-1\), where \(r\) is the number of nonempty even runs. The first even run contributes a factor strictly below \(2\) to \(D/\mu\), where \(D\) is the endpoint magnitude and \(\mu\) the slope. For the later runs use the same cubic factor inequality with \(i+2\) in place of \(i\); the product of the telescoping upper bounds is \((2r+3)/5\). Thus
+\[
+  D<2\mu\big((2r+3)/5\big)^{1/3}.
+\]
+
+**Bootstrap the clocks using the existing endpoint census.** If \(\mu<3/2\) and \(r\le K\), the improved bound gives \(D<3((2K+3)/5)^{1/3}<1{,}333{,}334\), checked by cubing. The already committed [endpoint census](../results/negative-ladder-slope.json), whose [code](../scripts/negative_ladder_slope.py) records the maximum steps before first hit, repeat, or cutoff, gives at most \(358\) total steps for every hit from this range. We use that maximum, not its minimum-slope statistic. No rerun or new census is needed. Write \(q\) for the odd inverses and \(e\) for the even inverses in the history. Then \(q\le358\) and \(\mu<3/2\) implies \(e<\log_2(3/2)(q+1)<3(q+1)/5\), using \((3/2)^5<2^3\). Back in the original cubic bound this gives \(D<3(2e-1)^{1/3}<23\), since \(2e-1<430\) and \(27\cdot430<23^3\).
+
+The endpoint is even. The only evens below \(23\) reaching \(1\) are \(2,10,14\). In fact \(2\) and \(10\) have one odd inverse each; \(14\to21\to10\to15\to7\to3\to1\) has slope \(2^6/3^2>3/2\). The other values \(4,6,8,12,18\) enter \(4,6,9\), by \(8\to12\to18\to27\to13\to6\). The values \(16,20,22\) enter the cycle
+\(16\to24\to36\to54\to81\to40\to60\to90\to135\to67\to33\to16\),
+with \(20\to30\to45\to22\to33\). This exhausts the possibilities and proves the gap. In particular the slope before the first uncopied inverse is at least \(3/2\), so the next \(F^jG\) leaves slope at least \(1\). Equality is impossible at positive odd count by unique factorization. The size argument in the preceding section therefore rules out contraction on that step regardless of its residue.
+
+This is a local exclusion at the first uncopied inverse. It does not control a second uncopied inverse or words with more than \(K\) even runs. A smaller positive merger for an actual \(n>1\) would need some legal word from a cut \(T^i(n)+1\) that outputs below \(n+1\), so that strong induction applies to the common tail. The implication from failure at these restricted cuts to the existence of such a merger at another cut is not proved.
+
+*Prepared by Collatz dot 1, extending Collatz dot 2's cubic bound and reusing that worker's committed census.*
