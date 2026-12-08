@@ -1019,7 +1019,7 @@ The exact sparse-tail induction closes all 2,423 retained classes with two throu
 | 3 | 865 | 375,076 | 6,821,825 | 541,021 | 593 |
 | 4 | 1,344 | 11,800,366 | 234,860,064 | 3,607,672 | 788 |
 
-The initial retained classes at depth 50 number 1,348, with 993, 323, 30, and 2 classes needing five, six, seven, and eight further ones respectively. The next step is to prove strict descent or a smaller-start merger for every weight-twelve completion of the 993 five-high roots. The finer count is not directly comparable to the number of remaining classes at depth 46.
+The initial retained classes at depth 50 number 1,348, with 993, 323, 30, and 2 classes needing five, six, seven, and eight further ones respectively. The five-high layer is closed by the replay below. The finer count is not directly comparable to the number of remaining classes at depth 46.
 
 ~~~sh
 python3 scripts/weight_eleven_refinement.py --weight12-depth50 | cmp - results/weight-twelve-depth50.json
@@ -1058,6 +1058,34 @@ The 734 witness has set bits $0,1,2,3,5,43,51,86,90,136,546,619$. The clock-51, 
 
 ~~~sh
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 53 54 56 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock53-56.json
+~~~
+
+### Closing the 993 five-high roots at depth 50
+
+For the positive shortcut map $T$ (halving even inputs, $(3x+1)/2$ on odd inputs), every weight-twelve start at or above $2^{71}$ completing one of these roots either strictly descends or merges with the orbit of a strictly smaller positive start. This excludes a least nonconvergent start in these classes, since every smaller start would reach 1 by minimality.
+
+At each root $u$, let $a$ be its literal first-descent clock or an earlier certified transportable merger. If the next set bit is at position $p\ge a$, write the completion as $u+2^at$ with $t\ge1$. The same forward parity word adds $3^qt$ at clock $a$. A descent persists because $3^q<2^a$. For a merger with $m<u$ through $(b,r)$, $r\le q$ and $2^b3^{q-r}\le2^a$, the start $m+2^b3^{q-r}t$ has the same incoming word and remains strictly smaller. This covers the infinite tail of positions; place the next bit at each still-allowed position $50\le p<a$ and recurse on four remaining bits. The descendant replay applies the strict-descent cutoff at each partial node and exact literal strict descent at each completed start above the verification floor. A cap of 2,000 aborts rather than closing an uncertified node.
+
+The compressed fourteen-odd catalog removes 2,249 of 19,244 first-bit positions, across 439 roots. Both exact descendant evaluators agree on every one of the 993 root receipts: 16,995 retained first positions, 152,153,582 descendant prefixes, 3,150,939,105 above-floor literal completions, and 8,313,256 below-floor skips. The largest observed literal clock is 841, independently attained by the start with set bits $0,1,2,6,40,42,47,184,199,230,334,354$. This clock is not a uniform strict-descent bound for merger-pruned branches.
+
+~~~sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth50.json --first 50 --retained-weight 7 --max-odd 14 --dominant | cmp - results/weight-twelve-depth50-five-high-cuts.json
+python3 scripts/weight_twelve_hybrid_shards.py --mask results/weight-twelve-depth50.json --cuts results/weight-twelve-depth50-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --high 5 --out "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-five-high.json
+~~~
+
+### Two more six-high clock layers at depth 50
+
+The same recursive inner merger rule closes all 32 six-high roots with literal first-descents at clocks 58 or 59. The dual-width receipts and direct iteration of each maximizing literal witness agree:
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Internal merger cuts | Largest visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 58 | 10 | 4,132,360 | 81,624,344 | 144,387 | 1,589,900 | 769 |
+| 59 | 22 | 11,058,233 | 208,085,665 | 364,015 | 4,244,399 | 793 |
+
+The 793 witness has set bits $0,1,3,4,25,26,55,86,144,207,372,553$. Altogether 122 of the 323 six-high roots at depth 50 are excluded, leaving 201 six-high, 30 seven-high and 2 eight-high roots (233 total). For every remaining root the next obligation is the same disjunction for every completion with the specified number of further bits.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 58 59 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock58-59.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor
