@@ -7545,3 +7545,13 @@ A next branch is \(F^jG^aF^kG^b\) with \(j,k,a,b\ge1\). Its exact joint legality
 Indeed reducing this congruence mod \(3^a\) first gives legality of \(G^a\); multiplying the input to \(G^b\) by \(3^a\) then gives the displayed numerator. Its slope is below one when \(C-\epsilon+j+k<\gamma(C+a+b)\). The new question is whether choosing the split \(a,b\) by cofactor can reach residual classes at useful odd depth; this calculation supplies a selector, not a coverage theorem.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding two prefix constructions.*
+
+**Two renewals genuinely enlarge the set.** In the selector above, fix \(j=k=1\) and set \(q=a+b=\ell_2\). For each \(1\le a<\ell_1\), take \(b=\ell_2-a\ge1\). Legality is the single class
+\[
+ Y\equiv \frac12+\frac14(3/2)^a\pmod{3^{\ell_2}},
+\]
+where the denominators are units. Its slope is strictly below one by the definition of \(\ell_2\), so every such lift has a smaller positive witness. The classes are pairwise disjoint because \(v_3(Y-1/2)=a\) on each class. They are also disjoint from the one-ladder \(j=1\) class, in which \(v_3(Y-1/2)\ge\ell_1\). The remaining single-ladder classes have total relative measure at most \(3^{1-\ell_1}/26\). Thus even after removing **all** single-ladder arrivals, including greater-than-one slope exceptions, the two-renewal construction covers a set of relative natural density at least
+\[
+ (\ell_1-1)3^{1-\ell_2}-\frac{3^{1-\ell_1}}{26}>0 .
+\]
+Here the density exists since the single-ladder sets can be approximated by finite unions with arbitrarily small upper-density tails as proved above. Positivity follows from \(\ell_2-\ell_1\le2\) (since \(\gamma>1/2\)) and \(\ell_1\ge2\). This gain still need not cover an arbitrary cofactor. A next question is how the admissible residues distribute when the number of renewed runs grows; a proof must then control actual witnesses, not just density.
