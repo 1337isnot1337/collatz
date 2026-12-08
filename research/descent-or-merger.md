@@ -8484,3 +8484,32 @@ For even \(h=2m\) the copied \(m\) laps from \(4Z\) end at \(X_m=4\cdot2^{3m}W-4
 For \(h=18,22\) one has \(m=9,11\), and \(\frac83(8/9)^9<1\), so this is below \(Z\) on every lift. For odd \(m\le7\) it is above \(Z\) for \(Z\ge1000\), using \(\frac83(8/9)^7>1.16\). For odd \(h=2m+1\) the copied maximal cycle prefix ends instead after \(m\) laps and \(FG\), at \(4\cdot2^{3m+2}W-6\); its residue is \(2^{m+1}\bmod3\). It admits no immediate \(G\); if \(m\) is odd it admits no future \(G\) from that endpoint by any initial string of \(F\)'s. All these are statements about maximal copied prefixes, not about words departing earlier. The next residual is to decide whether shorter cycle prefixes can profitably depart before a locked end, or an unlocked end can renew more reserve.
 
 *Prepared by Collatz dot 1, extending the copied negative-five anchor calculation by one verified ternary digit.*
+
+### The small-reserve anchor scan finds a mixed witness at six and blocks 23 through 32 evens
+
+Keep the positive shortcut map \(T(n)=n/2\) for even \(n\), \((3n+1)/2\) for odd \(n\). Use the exact reserve \(C=2\cdot3^{h-1}-1,\ v_3(F^C(Z))=C\), and the sixth-fall corridor above with \(j\ge100\). At its \(4Z\) anchor consider every legal inverse word in \(F(U)=2U-1,\ G(U)=2U/3\) at \(3\mid U\). The physical threshold is a shifted endpoint \(H<Z\), which gives a smaller positive source for the sixth cut through \(9P\).
+
+**Finite search and why it covers an unlimited odd clock for a bounded even budget.** For an integer \(Q\le C\) every lift has \(Z\equiv1-2^{-C}\pmod{3^Q}\). Start with \(u\equiv4(1-2^{-C})\pmod{3^Q}\). The least nonnegative residue modulo the remaining modulus \(m\) changes by \(u\mapsto 2u-1\bmod m\) on \(F\); when \(3\mid u\) it changes by \(u\mapsto 2(u/3)\bmod(m/3)\) on \(G\). Induction on word length gives exactly the legal prefixes through \(Q\) odd inverses, regardless of lift. A word with \(e\) even inverses and \(q\) odd inverses has shifted endpoint
+\[
+ H=K Z-B,\qquad K=4\cdot2^{e+q}/3^q,\qquad 0\le B\le 2^e-1 .
+\]
+The bound on \(B\) starts at zero, changes by \(B\mapsto2B+1\) on \(F\), and decreases on \(G\). Thus \(K<1\) suffices for a smaller endpoint. Equality \(K=1\) is impossible. If \(K>1\), then \(K-1\ge3^{-q}\); for \(e\le E,\ q\le Q\) the condition \(Z>2^E3^Q\) therefore forbids a smaller endpoint with \(K>1\). Moreover \(4\cdot2^{E+Q}<3^Q\) for both budgets below, so any legal path with \(e\le E\) that reaches \(q=Q\) already crosses. Removing any suffix after the first crossing then shows that the cap on \(Q\) is not a restriction on *which* paths with \(e\le E\) could find a smaller start.
+
+With \((E,Q)=(25,47)\), the height condition follows from \(Z\ge2^j\ge2^{100}>2^{25}3^{47}\). With \(h=23,\ (E,Q)=(32,59)\) it follows instead from \(F^C(Z)\ge3^C\), which gives \(Z>A^C\), and \(A^{485}>2^{200}>2^{32}3^{59}\) with \(C\ge485\).
+
+**Exact outcome.** Through \(E=25\) the only successful indices in \(4\le h\le23\) are \(6,18,22\). The first crossing ordered by even count, then odd count, then word at \(h=6\) is
+\[
+    \texttt{FGGFGFFGGGFFFFGGGGGGFGGGGFGGGGG},\quad (e,q)=(10,21),\quad
+    H=\frac{8589934592 Z-6995618848}{10460353203}.
+\]
+It proves a smaller start on every lift of that reserve and corridor, with no upper bound on \(Z\). It departs after the shared first \(\texttt{FGGFG}\), before the maximal copied prefix exhausts six trits. The other two first words are the earlier cycle-plus-one constructions. For \(h=23,\ E=32\), the complete search still finds no crossing, accounting for \(4{,}857{,}051\) prefixes. That is a whole-class obstruction at this anchor, not an exclusion of interior sites, of longer even budgets, or of other later mergers. The cases \(h=2,3\) are not in this scan because their reserve \(C\) is below the initial precision \(Q=47\).
+
+The input to the search is the full residue of \(4(1-2^{-C})\) modulo \(3^Q\), not a sampled trajectory. At each node it stops at strict slope crossing, suppresses \(F\) once \(e=E\), and suppresses \(G\) once \(q=Q\) or when the current residue is a unit. The generator was run twice byte-for-byte and the \(h=23,\ E=32\) total was also reproduced independently in JavaScript.
+
+~~~sh
+python3 scripts/sixth_fall_anchor.py | cmp - results/sixth-fall-anchor.json
+~~~
+
+The next pointwise question for \(h=23\) is whether a smaller source uses an interior branch of the \(4Z\) or \(8Z\) rise after copying beyond its \(r+23\) known odd inverses. The anchor scan alone cannot choose one.
+
+*Prepared by Collatz dot 1, extending the sixth-fall copied-window and one-fresh-digit arguments.*
