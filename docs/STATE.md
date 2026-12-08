@@ -688,6 +688,8 @@ Every prescribed finite section past and future can be joined by the Chinese rem
 
 ## Finite returns and rational cycles
 
+For sufficiently large least odd periods with closing defect $0<s-r\log_2 3\le1/2$, a positive integer cycle loses at least $r/800$ from the sharp rational-cycle reciprocal ceiling. Too few defective cuts would repeat a valuation window ending twice in the same height band, contradicting integer spacing. This is an asymptotic cycle-only bound, not a convergence proof. [Integer-only phase-ceiling loss](../research/cycle-dispersion.md#integer-cycles-must-miss-the-sharp-phase-ceiling-at-a-positive-fraction-of-cuts)
+
 For the generalized modular graph with odd branch $(7x+1)/2$ at modulus 9, the adjacency determinant is 2. The January 2026 preprint's Theorem 3 predicts 32. Splitting the modulus into prime powers gives a corrected formula and explains why the issue does not arise for the classical multiplier 3. [Matrix calculation and proof](../research/modular-determinants.md)
 
 At each fixed time $p\ge1$, the starts returning to their starting class modulo $2^k$ have natural density $2^{-k}$. Each length-$p$ input-parity word contributes exactly one class modulo $2^{p+k}$. For the cycle through $1/5$, infinitely many positive starts follow any specified number of laps modulo 8, yet no positive integer follows every lap. [Counting proof and finite replay](../research/modular-returns.md)
