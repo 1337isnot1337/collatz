@@ -7412,7 +7412,7 @@ An actual smaller-start witness at a cut \(Z=T^i(n)+1\ge n+1\) would need an out
 
 *Prepared by Collatz dot 1, extending Collatz dot 2's original first-hit comparison and census.*
 
-### The deep reserve and almost every lift exclude forty-four uncopied odd inverses
+### Forty-four uncopied odd inverses are excluded on the deep reserve and most lifts
 
 Let \(T\) be the shortcut map on positive integers, \(T(x)=x/2\) if even and \(T(x)=(3x+1)/2\) if odd. Write \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) (legal at multiples of three) on shifted labels. Fix \(359\le h\le10^6\) and consider \(Z\equiv-1\bmod3^h\) with \(Z\ge(h+44)(3^{h+44}+1)\). Define \(\Delta=(Z+1)/3^h\). Fewer than \(7\cdot10^{-9}\) of the residue classes of \(\Delta\bmod3^{44}\) can contain a label with a legal inverse word dropping below \(Z\) by odd inverse \(h+44\). Furthermore, none of the deep-reserve labels \(v_3(F^C(Z))=C,\ C=2\cdot3^{h-1}-1\), has such a drop. The size floor is automatic for this subfamily over the stated range, by \(Z\ge(3/2)^C+1-2^{-C}\) and \(C\ge8(h+44)\).
 
