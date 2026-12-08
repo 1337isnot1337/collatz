@@ -466,3 +466,34 @@ print(200*(8*k).bit_length() + 317*L < 200*2**62)
 ~~~
 
 The stronger tower remains conditional: verify (15.1) uniformly on the stated conductor range at this exact \((d,L,k)\), and check that the good Track-B seed class transports all initialization data, not only its mean. Merged bootstrap/census Fourier bounds may reduce \(d\) further, but require their own rerun of the propagation and terminal gates at the smaller scale. Neither the existing §10 seed headline nor the smaller bootstrap constant alone proves that improvement.
+
+## 16. Near-Goldie head packing lowers the certified Track-B period
+
+Keep §13's fixed-depth histogram, middle growth \(28/25\), original Fourier and one-step seed, initial \(q=8\) window, phase-3 estimates and clocks. Replace only the retained-head factor in phase 2 by the following bound. Unlike the residue-wise bridge proposal, this does not change the distribution of the seed or its route to the target.
+
+**Local estimate.** Use the central uniform-subset comparison from §13's Lemma 3.3 with integer local level \(n\ge 2^{80}\), \(6\le X\le 2n^2\), and expose \(q=\lceil2048\log n\rceil\) memberships as in [Lau v2, Lemma 4.6](https://hexagonmath.org/pdf/2610.00249v2#page=12). Write \(O=O_e+3^k2^{-q}O_f\) for the offset after exposing \(k\) occupied positions. Put \(\lambda=9999/10000\). The checked pattern ratio is at most \(1/\lambda\); fair bits in the exposed part give an offset dominated by the offset of \(q\) geometric letters, since the offset sum has nonnegative terms and there are at most \(q\) exposed letters. Thus §9's independently audited \(97/[50(x+3/2)]\) bound gives
+\[
+ \Pr(O_e\ge\lambda x)\le
+ \frac{97/50}{\lambda(\lambda x+3/2)}
+ \le\frac{97/50}{\lambda^2(x+3/2)}.
+\]
+For the residual \(3^k2^{-q}O_f\), the unchanged conditional moment bound \(\mathbb E(\sqrt{O_f}\mid\text{exposed memberships})\le40\) and \(\mathbb E(3^{k/2}2^{-q/2})\le(39/40)^q\le n^{-51.2}\) give a probability at most \(4000 n^{-51.2}/\sqrt{x}\) for exceeding \((1-\lambda)x\). For \(1/4\le x\le 2n^2\), one has \((x+3/2)/\sqrt{x}\le \sqrt2\,n+3\le4n\). The §13 certificate checks \(20000 n^{-50.2}<10^{-100}\) at every local level. Since \((97/50)/\lambda^2+10^{-100}<1941/1000\), the union bound yields
+\[
+ \Pr(O\ge x)\le\min(1,c/(x+b)),\qquad c=1941/1000,\quad b=3/2,\quad 0\le x\le X .
+\]
+For \(0\le x<1/4\) use the trivial bound \(1\). This comparison is for the central subset sizes used in the retained-head sum; no analogous bound at an atypical size is needed.
+
+Integrating the tail up to \(X>c-b\) gives \(E_{\rm tr}\le c-b+c\log((X+b)/c)\). The same dyadic packing inequality (Lemma 3.4) then replaces the phase-2 head factor by \((2E_{\rm tr}+2)^{1/2}\). The script takes \(X=n^{17/20}\) and uses the upper bound \(\log(X+b)\le(17/20)\log n+b/X\), with outward-rounded dyadic intervals. The original \(L^1\) discard bound is retained verbatim, so this does not require a gain in the error called \(\beta_j\). Apply the identical Gaussian degree sum, local Fourier factor, orthogonal Pythagorean chain, and histogram Cauchy–Schwarz. In particular the recurrence inequality stays \(Z_{j+1}\ge Z_j-\alpha_j\sqrt{Z_{j-1}}-\beta_j\) where \(W_j\le Z_{j-1}\), with only the phase-2 contribution to \(\alpha_j\) changed. The pre-phase and infinite tail do not use the replacement.
+
+**Replay and count.** Set \(D_0=244\cdot2^{77}\), down from \(256\cdot2^{77}\), and keep \(\delta_{j_0}=\lfloor1222D_0/10000\rfloor\). The exact replay gives \(j_0=492\), \(J_1=652\), \(J_c=45652\), and
+\[
+ d=D_0+\delta_{j_0}=41378024920531874225585756,\qquad
+ Z_j(t_1)\ge 6.5853\cdot10^{-5}\quad(j\ge J_c)
+\]
+for the selected seed. All phase-2 spacing inequalities, the infinite tail, the terminal comparison, reachability, and both original clock checks pass. The old seed period was \(d_*=43413009752689179515368662\); this reduces it by about \(4.69\%\), but not the integer tower ceiling \(86\).
+
+Let \(A=66180+4\cdot3^d\) and \(D_{\rm NG}=2^{196+\lceil25A/11\rceil}\). On positive integers use the ordinary map \(C\) (halve evens, \(3n+1\) on odds) and use \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every integer \(N\ge1\) and every positive integer \(t\) prime to three, the previous count at these clocks was \(\lfloor N/(t^{25/11}D_*)\rfloor\), with \(D_*=2^{195+\lceil25(66180+4\cdot3^{d_*})/11\rceil}\). It now holds with \(D_{\rm NG}\) in place of \(D_*\). Indeed the checked terminal loss \(<2^{-29}\) gives \(Z^{\rm term}-2^{-32}>2^{-14}\). The same (6.13) and (5.10) give more than \(2^{-191}t_1^{-25/11}X\) distinct odd starts in \([X,32X)\), and the same one-step seed choice gives \(t_1<2^At\). For \(N\ge D_{\rm NG}t\), \(X=N/32\) is reachable because \(B_{J_c}<2^d<3^d\) and \(5+B_{J_c}+A<196+25A/11\). The count is greater than \(N/(t^{25/11}D_{\rm NG})\). Every counted start \(n\) reaches \(t\) in at most \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and its odd part in at most \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps. For \(N<D_{\rm NG}t\) the floor claimed is zero. Since \(d<d_*\), the drop in \(100\cdot3^d/11\) exceeds \(2\), more than compensating for the extra census bit and ceilings. This preserves the separate stronger-target and tighter-clock regimes without composing them. The new splice is replayed; independent mathematical audit of the splice is pending.
+
+~~~sh
+python3 scripts/lau_density_l2_near_goldie.py | cmp - results/lau-density-l2-near-goldie.json
+~~~
