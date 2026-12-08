@@ -9593,3 +9593,13 @@ and oddness of \(A-D,B,w_t\) imply \(2D^t\mid (A-D)w+B\). For an expanding motif
  w\ \ge\ \frac{2D^t-B}{A-D}.
 \]
 In particular, grade three alone has \(A=2187,D=2048,B=2187\), and \(139w+2187\ge 2^{11t+1}\). This excludes a positive orbit eventually repeating any fixed expanding motif forever. For an arbitrary motif, infinite repetition forces \((A-D)w+B=0\); this is the periodic-cycle equation and does not rule out a positive cycle for a contracting motif. The remaining frequency gap is an inequality for **aperiodic legal return trajectories**, or an independent smaller-start witness on those trajectories. The repeated-motif bound controls any single fixed motif, not a tail of changing motifs.
+
+#### A single alternative return cannot repair the missing smaller start
+
+At any legal return of grade \(r\) from \(w\), an alternative return of grade \(s\ge0\) reaching the same terminal label has necessarily
+\[
+ w_s+1=(8/9)^{s-r}(w+1).
+\]
+A smaller start requires \(s=r+h\) with \(h>0\). Such an alternative is legal exactly when \(9^h\mid w+1\): it has \(v_2(w_s+1)=k_r+3h=k_s\), and \(w_s\ge3\). After the first completed return, every minimum in the return sequence has \(3\mid w\), because each \(R_r(w)\) is a multiple of \(3^{2r+1}\). Hence there is no smaller single-return alternative at any later minimum, with no cap on the grade.
+
+At the minimum after either exact first fall, \(w+1=(3^La-1+7\cdot2^b)/2^{b+1}\). For \(b=1\) the offset in the numerator is 13, so this too is a ternary unit. For \(b=2\) the offset is 27, so \(v_3(w+1)=3\) and exactly \(h=1\) is allowed. Its shifted source is \(2w_s-4=2\cdot3^{L-2}a\). Even stripping its entire ternary reserve with \(G(X)=2X/3\) yields \(P/3>H\), and this pure tail is decreasing. Thus this particular bypass, one alternative return followed backwards by a pure odd ladder, fails from the first or any later measured minimum. It does not rule out distinct incoming histories across two or more returns. Comparing those histories is a different route to a smaller source that need not prove the aperiodic frequency bound.
