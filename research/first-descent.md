@@ -2797,6 +2797,24 @@ Consequently if $n\asymp q$ and $\log t=O(q^\delta)$ for a fixed $0\le\delta<1$,
 The estimate has an effective constant and speaks to moderate numbers of displaced odds. It is weaker than the full asymptotic height exponent when bounded grouping is available, and does not imply that any exceptional positive orbit must have a small cofactor or follow this clock.
 
 
+### An effective count of maximal runs after a long rise
+
+Checkpoint by Collatz dot 6, December 8, 2026. Use the shortcut on positive integers, halving even inputs and applying $(3n+1)/2$ to odd inputs. Let $x=2^m u-1>1$ with $u$ positive odd, $m\ge1$. Its initial odd run has exactly $m$ steps and ends at $Y=3^m u-1$. Let $R(t)$ count maximal constant-parity runs in the first $t$ departures from $Y$, counting a truncated final run. With natural logarithms and $A=1+\log u$, an absolute effective $B$ satisfies, for every $1\le t\le m$,
+$$
+ t+A\le A\bigl(B\log(m+3)\bigr)^{R(t)}.
+$$
+Unlike the displaced-odd estimate above, the exponent counts whole parity runs, not individual odd departures, and no near-critical clock is assumed.
+
+At suffix position $s$ put $y_s=T^s(Y)$ and let $p_s$ count previous odd inputs in the suffix. Then $2^s y_s=3^{m+p_s}u+C_s$, with $C_0=-1$, even-step update $C_{s+1}=C_s$, and odd-step update $C_{s+1}=3C_s+2^s$. This proves by induction that $|C_s|<2\cdot3^s$. Every $C_s$ is odd since the suffix starts even. At a run start $s$, its full length $h$ is $v_2(y_s)$ if even and $v_2(y_s+1)$ if odd, the latter from the shifted odd-step identity. Thus
+$$
+ s+h=v_2(3^{m+p_s}u+D_s),\qquad
+ D_s=C_s\text{ in an even run},\quad D_s=C_s+2^s\text{ in an odd run}.
+$$
+In the odd case $s\ge1$, so both choices of $D_s$ are nonzero odd integers of logarithmic height $O(s+1)$. The valuation is finite by positivity. Apply [Yu's two-factor bound](https://doi.org/10.1515/FORUM.2007.009) in the [rational form used above](https://math.colgate.edu/~integers/n33/n33.pdf#page=3) to $3^{m+p_s}(-u/D_s)-1$. If necessary square a negative product, which only increases the valuation of its difference from one, with the case of product $-1$ giving valuation one directly. The bases are 2-adic units and the second has height $O(A+s)$; the largest exponent is at most $2m$ for $s\le t\le m$. We get $s+h+A\le (s+A)B\log(m+3)$ after enlarging $B$. Iteration over the run starts, using $t\le s+h$ at the final run, proves the claim.
+
+For any fixed $0<\kappa<\log_2(3/2)$, the first $\lfloor\kappa m\rfloor$ suffix steps still lie above $x$ for all sufficiently large $m$, uniformly in $u$: each step decreases by at most a factor two and $Y/2^{\kappa m}>x$. Thus, if $\log u=O(m^\delta)$ with fixed $0\le\delta<1$, then even before any strict descent the suffix already has at least $(1-\delta-o(1))\log m/\log\log m$ maximal parity runs. This is an effective obstruction to a bounded number of runs on this family; it does not prove that a finite descent exists. The next open implication is to force a multiplicative deficit relative to the original start when the number of runs grows.
+
+
 ### The next odd run strengthens the terminal binary condition
 
 For the same positive shortcut map, consider any family of actual $q$-step words with $p/q\to\theta=\log_3 2$ and $\Lambda=3^p/2^q>1$. Use $m,k,n,t,s_j$ as above, and assume $m-k\log_2(3/2)\ge c q$ for some fixed $c>0$. Suppose the word's endpoint starts at least $M$ consecutive odd shortcut steps, where $M=O(q)$. If the ordered clocks $(0,s_1-1,\ldots,s_k-1,n)$ are partitioned into a bounded number of consecutive groups of total span $W$, then
