@@ -4610,3 +4610,37 @@ PY
 ~~~
 
 Thus the height comparison for strict-slope visitors through these clocks may be replaced by legality alone, before the first strict drop. This does not produce a legal incoming word. Unit slopes still require the actual integer offset: $T^{19}(2815)=T^{19}(2809)=2855$, with twelve odd departures on each leg and no prior drop from 2815. Their affine numerators' offsets are 835825 and 4024471, differing by $6\cdot3^{12}$. The strict-slope rule cannot justify excluding unit-slope words from a search. Neither claim certifies any previously open residue without an actual witness.
+
+## Six-high clocks 86–88 at depth 66 and 91–96 at depth 70
+
+For $T(x)=x/2$ on positive even integers and $T(x)=(3x+1)/2$ on positive odd integers, take the retained roots of weight six from the depth-66 mask and the depth-70 mask over the original seven-high parents. Select roots by their own first strict-drop clock $j$ (not the clock of a lift). Two exact block evaluators agree on every root receipt with at most three incoming odd steps allowed on partial nodes. An unmet cutoff or literal drop at 2,000 steps aborts; it is not evidence of nonconvergence.
+
+| Depth | Root clock | Roots | Partial nodes | Literal leaves | Internal merger cuts | Maximum witness clock |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 66 | 86 | 14 | 30,213,632 | 620,885,905 | 11,666,840 | 1031 |
+| 66 | 88 | 11 | 23,468,499 | 479,718,821 | 9,070,101 | 899 |
+| 70 | 91 | 1 | 1,964,648 | 40,421,780 | 759,570 | 736 |
+| 70 | 92 | 3 | 2,813,136 | 52,924,790 | 1,079,188 | 761 |
+| 70 | 94 | 2 | 4,067,708 | 78,792,666 | 1,563,762 | 772 |
+| 70 | 96 | 2 | 5,081,205 | 99,195,066 | 1,955,772 | 731 |
+
+Fix one listed class and let $H$ be its row's maximum witness clock. For every $n\ge 2^{71}$ in that class with at most twelve ones in positions $0,\ldots,H-1$, read those bits in increasing order above the root. At a partial node $v$ with certified clock $a\le H$, if there is no next represented bit, or if that bit is $\ge a$, then $n=v+2^as$ for a nonnegative integer $s$. The two starts have the same initial $a$ parities; with $q$ odd steps the endpoint difference is $3^qs$. A strict drop at $v$ has $3^q<2^a$ and lifts to a strict drop at $n$. A smaller positive source $m$ reaching the same endpoint in $b$ steps with $r$ odds lifts by $2^b3^{q-r}s$, which is an integer between $0$ and $2^as$ by the checked $r\le q$ and $2^b3^{q-r}\le2^a$. It therefore remains smaller and reaches the lifted endpoint. Otherwise the next bit is below $a$ and the exact replay visits the corresponding child. This consumes one of six remaining bits. At a complete leaf there are not six positions below the floor available above either root depth, so the leaf was checked for a literal drop and that drop also lifts past bit $H-1$.
+
+If $n$ is the least nonconvergent positive start it lies above the verified floor and all smaller positive starts reach 1. Either witness then contradicts its definition. Hence at least thirteen ones below bit 1031 are necessary on the 25 depth-66 classes (below bit 899 on the clock-88 subset), and at least thirteen ones below bit 772 on the eight depth-70 classes, regardless of higher bits. The largest actual literal clocks at the two depths were separately verified by scalar iteration: 1031 at bit positions $0,1,2,6,48,53,67,123,353,495,552,730$ and 772 at $0,1,3,4,51,67,79,90,146,198,327,385$. These are maxima of the visited literals; a merger-pruned branch is not asserted to have a literal drop by that clock. The remaining weight-twelve frontier comprises 862 depth-66, 11 depth-70 and 106 depth-74 classes.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth66.json \
+  --first-high 66 --high 6 --clock 86 88 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth66-six-clock86-88.json
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth70-seven-high.json \
+  --first-high 70 --high 6 --clock 91 92 94 96 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth70-seven-six-clock91-96.json
+~~~
+
+This finite result does not show that the remaining classes have witnesses or that every least nonconvergent start would have weight twelve. The next six-high layers at depths 66, 70 and 74 and unfinished five-high roots are separate obligations.
