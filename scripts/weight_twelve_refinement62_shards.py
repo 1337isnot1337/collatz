@@ -20,7 +20,7 @@ if not marker:
 exec(compile(prefix, str(src), "exec"))
 
 def run(task):
-    k,u,depth,worker,cache,version=task
+    k,u,depth,worker,cache,version,skip74=task
     path=Path(cache)/f"{u}.json"
     if path.is_file():
         v,key,results=json.loads(path.read_text())
@@ -28,8 +28,11 @@ def run(task):
             return k,u,results
     ys=[u+(i<<(depth-4)) for i in range(16)]
     args="".join(f"{y}\n" for y in ys)
-    raw=check_output([worker,str(depth)],input=args,text=True).splitlines()
-    c=[classify(y,depth) for y in ys]
+    command=[worker,str(depth)]
+    if skip74:
+        command.append("--certified-parent74")
+    raw=check_output(command,input=args,text=True).splitlines()
+    c=[classify(y,depth,74 if skip74 else 0) for y in ys]
     if raw!=[f"{x} {j}" for x,j in c]:
         raise ValueError(f"refinement mismatch at parent {u}")
     tmp=path.with_suffix(".pending")
@@ -43,8 +46,11 @@ def main():
     p.add_argument("--cache",required=True)
     p.add_argument("--jobs",type=int,default=3)
     p.add_argument("--depth",type=int,choices=(62,66,70,74,78),default=62)
+    p.add_argument("--skip-certified-parent",action="store_true")
     p.add_argument("--exclude-parent",action="append",default=[])
     a=p.parse_args()
+    if a.skip_certified_parent and a.depth!=78:
+        p.error("only depth 78 has a certified skipped parent in this driver")
     Path(a.cache).mkdir(parents=True,exist_ok=True)
     h=hashlib.sha256(Path(a.worker).read_bytes()+prefix.encode()+Path(__file__).read_bytes())
     if a.depth==62:
@@ -83,9 +89,10 @@ def main():
             return u.bit_count()==5
     for f in files:
         h.update((D / ("weight-twelve-"+f+".json")).read_bytes())
+    h.update(bytes([a.skip_certified_parent]))
     version=h.hexdigest()
     rows={int(k):dict(descent=0,merger=0,none=[],depth={},weight_exclusions=[]) for k in mask}
-    todo=[(int(k),u,a.depth,a.worker,a.cache,version) for k,row in sorted(mask.items(),key=lambda r:int(r[0]))
+    todo=[(int(k),u,a.depth,a.worker,a.cache,version,a.skip_certified_parent) for k,row in sorted(mask.items(),key=lambda r:int(r[0]))
           for u in row["none"] if u.bit_count()<=6 and keep(u)]
     with ProcessPoolExecutor(max_workers=a.jobs) as pool:
         for k,u,group in pool.map(run,todo):

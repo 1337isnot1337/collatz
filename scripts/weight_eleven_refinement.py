@@ -7,7 +7,7 @@ from itertools import repeat
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(75)]
+P3 = [3**q for q in range(79)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
@@ -30,12 +30,14 @@ def inverse(v, n, a, q):
                 todo.append((((w<<(e+1))-1)//3,b+e+1,r+1))
     return False
 
-def classify(y, cap):
+def classify(y, cap, certified_parent=0):
     n = FLOOR + ((y-FLOOR) % (1 << cap))
     x,q = n,0
     for a in range(1,cap+1):
         q += x&1
         x = step(x)
+        if a<=certified_parent:
+            continue
         if x<n and P3[q] < 1<<a:
             return ("descent",a)
         if inverse(x,n,a,q):

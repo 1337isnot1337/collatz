@@ -4737,3 +4737,26 @@ for width in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
     --gmp "$width" --jobs 3 | cmp - results/weight-twelve-depth78-seven-short-tails.json || exit 1
 done
 ~~~
+
+### Ten early depth-78 six-high roots
+
+From the depth-78 mask take all retained residues with six low ones whose own first strict drop is at shortcut clock $80,81,85,86,88,89$. Their counts are $1,2,1,4,1,1$. For the positive shortcut map $T(x)=x/2$ on evens and $(3x+1)/2$ on odds, the two exact internal-merger block widths agree on all ten roots: 4,305,571 partial nodes, 84,077,435 literal completions, 1,656,151 merger cutoffs using at most three incoming odd steps, and no below-floor leaves. The run aborts if a required cutoff or drop is not witnessed at cap 2,000. A separate scalar iteration verifies the maximum literal clock, 783 at bits $0,1,2,6,40,77,84,132,204,289,395,473$; the maximum clock among all tree witnesses is also 783.
+
+For every positive $n\ge 2^{71}$ in any of these ten classes with at most twelve ones in positions $0,\ldots,782$, follow the sparse induction on $n\bmod 2^{783}$. A next bit below the witness clock consumes one of the six unplaced bits in a checked child. Otherwise the actual start is $u+2^as$ at the partial node $u$ and clock $a$ with $s\ge0$. A descent lifts since $3^q<2^a$, and a slope-safe incoming source shifts by $2^b3^{q-r}s\le2^as$ while its endpoint shifts by the same $3^qs$ as the outgoing one. At complete leaves a literal drop was checked; those leaves are above $2^{71}$ since the new bits start at 78. Both possibilities contradict the defining minimality of a least nonconvergent $n$, since every smaller positive start reaches 1. Thus thirteen ones below bit 783 are necessary for a least counterexample in all ten classes, and 94 depth-78 classes remain at weight twelve.
+
+The depth-78 driver now also exposes the certified-prefix option used in the earlier comparison. The driver restricts it to lifts from the pinned depth-74 mask; arbitrary input to the low-level worker must not use its parent-skip option. With a fresh set of matched root receipts, the option still reproduces the full-search depth-78 JSON byte for byte.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement78
+python3 scripts/weight_twelve_refinement62_shards.py --depth 78 --skip-certified-parent \
+  --worker /tmp/weight-refinement78 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth78-seven-high.json
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth78-seven-high.json \
+  --first-high 78 --high 6 --clock 80 81 85 86 88 89 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
+  | cmp - results/weight-twelve-depth78-seven-six-clock80-89.json
+~~~

@@ -41,10 +41,12 @@ bool smaller(const Z& x,const Z& n,int a,int q,bool gate,bool last_odd){
 
 int main(int argc,char**argv){
     if(argc<2||argc>3)return 2;
-    bool gate=argc==2;
-    if(!gate&&std::string(argv[2])!="--ungated")return 2;
+    const std::string mode=argc==3 ? argv[2] : "";
+    const bool gate=mode!="--ungated";
+    const bool skip74=mode=="--certified-parent74";
+    if(!mode.empty()&&gate&&!skip74)return 2;
     const int depth=std::stoi(argv[1]);
-    if(depth<1||depth>78)return 2;
+    if(depth<1||depth>78||(skip74&&depth!=78))return 2;
     P[0]=1;for(int i=1;i<=78;++i)P[i]=3*P[i-1];
     Z u;
     const Z modulus=Z(1)<<depth;
@@ -61,6 +63,8 @@ int main(int argc,char**argv){
             bool odd=mpz_odd_p(x.get_mpz_t());
             if(odd){++q;x=3*x+1;}
             x>>=1;
+            // Only use this mode for lifts of certified retained depth-74 parents.
+            if(skip74 && a<=74)continue;
             if(x<n && P[q]<(Z(1)<<a)){
                 std::cout<<"descent "<<a<<'\n';found=true;break;
             }
