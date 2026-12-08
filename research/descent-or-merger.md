@@ -9019,3 +9019,13 @@ PY
 ~~~
 
 The result rules out this fourth bridge only for fixed affine words copying both prescribed signed histories at \(W\), with nonnegative ternary exponent and a \(J=2\) target. It does not rule out a different target \(J\), a different rank, certificates beyond the signed-copy window on individual lifts, or a direct merger. In particular, to continue this signed branch try the genuine \(J'\ge3\) residue instead of the \(J'=2\) progression; its index slope is different.
+
+### Changing the target index reopens the chain
+
+The obstruction for a fourth \(J'=2\) bridge does not extend to \(J'=3\). On the same entire positive cylinder, put \(P=w_3+733=3^{23}2^{40}t\) and take
+\[
+w_4=-826+9P/8=-826+3^{25}2^{37}t .
+\]
+This is positive and \(65\bmod81\), giving the genuine \(J'=3\) index \(k_4=(32w_4-55)/81\). Indeed \(a'=(4w_4+1)/9\) is odd, \(9k_4+7=8a'\), and \(27a'\equiv3\bmod4\). Despite increasing the seed slope, the **index** decreases: \(81(k_3-k_4)=48w_3-32w_4+4=12P-8748>0\) for every \(t\ge1\).
+
+The signed seeds \(-826\) and \(9(-826)+2=-7432\) reach \(-1\) in 16 steps with four odd inputs, and \(-61\) in 37 steps with 19 odd inputs, respectively. To replay, use the same finite command above with rows \((-826,16)\) and \((-7432,37)\), giving \((4,-1)\) and \((19,-61)\) in the order printed. The lifted coefficients are \(2^{37-16}3^{25+4}\) and \(2^{37-37}3^{27+19}\), exactly those at the two original endpoints. Thus this gives a fourth strict rank decrease, on the same entire cylinder and without prescribing further digits. No fourth \(J'=2\) bridge was needed. The first remaining implication for this line is either a terminating rank move from the new \(-826\) shadow to a resolved pair, or a rank-move rule for every prescribed outstanding pair (including signed bases outside this branch).
