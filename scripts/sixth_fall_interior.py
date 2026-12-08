@@ -1,9 +1,10 @@
-"""Exact signed-prefix scan for four upward rays at reserve index 23."""
+"""Exact bounded-even scans for four upward Collatz rays."""
 
+import argparse
 import json
 
 
-def scan(h=23, even_cap=32, odd_cap=60):
+def scan(h=23, even_cap=32, odd_cap=60, include_anchors=False):
     reserve = 2 * 3 ** (h - 1) - 1
     if reserve < odd_cap:
         raise ValueError("not enough ternary precision in the reserve")
@@ -63,7 +64,7 @@ def scan(h=23, even_cap=32, odd_cap=60):
 
     path.append("F")
     prefix(1, 1, 0, False)  # Fresh first F from zero is reflected label one.
-    return {
+    result = {
         "h": h, "even_cap": even_cap, "surplus_odd_cap": odd_cap,
         "prefix_nodes": prefix_count, "cuts": cut_count, "maximum_cut_depth": max_r,
         "cuts_by_depth": dict(sorted(by_depth.items())),
@@ -72,7 +73,26 @@ def scan(h=23, even_cap=32, odd_cap=60):
             for i, k in enumerate(ks)
         ],
     }
+    if include_anchors:
+        path.clear()
+        anchors = []
+        for ray, k in enumerate(ks):
+            suffix_counts[ray] = 0
+            crossings[ray] = []
+            suffix((z << k) % root_mod, 0, 0, ray, 0, 0)
+            anchors.append({"k": k, "nodes": suffix_counts[ray],
+                            "crossings": crossings[ray]})
+        result["anchors"] = anchors
+    return result
 
 
 if __name__ == "__main__":
-    print(json.dumps(scan(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--small-reserves", action="store_true")
+    args = parser.parse_args()
+    if args.small_reserves:
+        residuals = (4, 7, 8, 10, 11, 12, 14, 15, 16)
+        report = [scan(h, 23, 45, include_anchors=True) for h in residuals]
+    else:
+        report = scan()
+    print(json.dumps(report, indent=2))
