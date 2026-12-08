@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [first-odd direct entrance comparison](mergers-and-sieves.md#a-negative-five-entrance-at-the-original-first-odd-cut) distinguishes a fixed ternary progression from later extension cylinders and conditional cofactor coverage.
+
 The [exact sixth-fall anchor scan comparison](mergers-and-sieves.md#bounded-even-search-at-the-exact-sixth-fall-anchor) distinguishes a proved stopping rule from accelerated relative-defect audits and conditional first-meeting density.
 
 The [sixth-fall negative-cycle comparison](mergers-and-sieves.md#the-negative-five-cycle-at-the-sixth-fall-upward-anchor) separates Weaver's conditional density from the exact incoming threshold on these two rays.
