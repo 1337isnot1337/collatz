@@ -745,6 +745,31 @@ python3 scripts/weight_eleven_refinement.py --weight12-depth30 | cmp - results/w
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth30.json --first-high 30 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-twelve-depth30-up-to-four-high.json
 ```
 
+
+**Five-high-one layer at depth 30.** The 364 classes with five further ones all strictly descend, with the same floor and cap. The two exact evaluators agree on 35,375,365 partial nodes, 679,106,169 literal above-floor completions, and 31,902,401 below-floor literal skips. The sharp bound is 880 shortcut steps, attained at the start with bits $0,1,3,4,17,20,26,46,201,208,393,751$ set; literal iteration verifies its clock. The 157 remaining classes have at least six further ones (135, 20, and 2).
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth30.json --first-high 30 --only-high 5 --gmp /tmp/weight-sparse-prefix --jobs 4 | cmp - results/weight-twelve-depth30-five-high.json
+```
+
+
+## Depth-34 short tails at weight twelve
+
+Lift the 157 remaining parents modulo $2^{30}$ to depth 34. Of the 2,512 lifts, the pointwise screen excludes 430 by descent and 259 by merger. The sparse-tail proof closes 1,135 of the 1,823 misses, using the same floor and stop cap. The basic and inherited-prefix computations give byte-identical receipts.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 98 | 1,912 | 16,994 | 17,742 | 343 |
+| 3 | 400 | 145,680 | 2,058,444 | 670,493 | 555 |
+| 4 | 637 | 3,769,335 | 65,191,572 | 7,579,781 | 685 |
+
+The 685-step bound is attained by the start with bits $0,1,3,4,24,26,30,33,66,186,420,438$ set, also confirmed by literal iteration. The remaining 688 classes have five, six, seven or eight further ones (493, 170, 23 and 2).
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth34 | cmp - results/weight-twelve-depth34.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth34.json --first-high 34 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-twelve-depth34-up-to-four-high.json
+```
+
 ## Exact reuse of the inherited parity prefix
 
 For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives
