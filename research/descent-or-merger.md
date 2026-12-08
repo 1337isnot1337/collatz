@@ -7968,3 +7968,20 @@ This rules out every length in this specific periodic continuation family, inclu
 Replay with `python3 scripts/reserve_three_cycle_matching.py | cmp - results/reserve-three-cycle-matching.json`. The Python run accelerates full undo-\(F\) runs; independent BigInt replay used one step at a time and found the same minimum clocks. The next test is to apply the minimum-core clock to the other known nontrivial negative cycle and compare its eleven-step contraction against the available reserve.
 
 *Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve family and negative-cycle phase constructions, and the preceding binary endpoint reconstruction.*
+
+
+### The eleven-step negative cycle cannot rescue the bounded-count deep cores
+
+Let \(T(x)=x/2\) for positive even \(x\) and \(T(x)=(3x+1)/2\) for positive odd \(x\), with shifted inverse letters \(F(V)=2V-1\) and \(G(V)=2V/3\) on their legal domains. For every deep reserve \(C=2\cdot3^{h-1}-1\), \(h\ge2\), take a positive unit \(w\bmod3\) with \(w\equiv3^{-C}\pmod{2^C}\) and \(Z=1-2^{-C}+(3/2)^Cw\). Suppose its length-\(C\) core reaches a signed shadow on the classical negative-seventeen cycle, with at most 20,000 odd inverses in the core. No continuation consisting of a prefix of that shadow's periodic inverse word reaches a label below \(Z\).
+
+In shifted labels the classical cycle in **forward** shortcut order is
+\[
+ -16,-24,-36,-54,-81,-40,-60,-90,-135,-67,-33,-16 .
+\]
+Reversing the displayed edges gives the periodic continuation from each phase. Every rotation has eleven steps and seven \(G\)'s, so a full period multiplies the positive physical difference from the signed phase by \(2^{11}/3^7=2048/2187<1\). As in the three-cycle argument, for a remainder of \(a\) letters with \(g\) odds the best endpoint uses \(R=\lfloor(C-s-g)/7\rfloor\) periods whenever \(C\ge s+g\). The coefficient is \(\alpha=2^{C+11R+a}/3^{s+7R+g}\). Increasing \(C\) by one multiplies the best coefficient by 2 or by \(2(2048/2187)>1\). Thus it is enough to check the first eligible deep reserve, determined by \(C\ge\max(\ell(d,s),s+g)\), for each phase, success count, and remainder.
+
+The autonomous minimum-clock procedure above gives 21 successful phase/count pairs among the \(11\cdot20{,}001\) inputs. It reaches the prescribed core state \((1,0)\) for those and only those, without a time cap on each input. For each of their eleven remainders at its first eligible deep reserve, the exact powers give \((\alpha-1)(3/2)^C>136\). Both positive factors on the left increase for larger reserves at fixed phase, count and remainder. The terminal signed phase \(d'\) is at least \(-135\), and the original signed reference is less than 1. Hence \(H-Z=(\alpha-1)(3/2)^Cw+d'-(1-2^{-C})>0\). Shorter legal repeats within a remainder only increase \(H\).
+
+Replay from the repository root with `python3 scripts/reserve_eleven_cycle_matching.py | cmp - results/reserve-eleven-cycle-matching.json`. The input is the displayed eleven-phase cycle and every core odd count from 0 to 20,000. The script reuses the exact minimum-clock stopping rules and checks all 231 eligible comparisons. Independent BigInt replay agreed on the phase/count pairs and comparisons. This is an exclusion for two prescribed nontrivial negative-cycle routes when combined with the preceding section. It is not a classification of negative cycles or a general inverse-merger exclusion; the arbitrary nonperiodic continuation or a later forward cut remains open.
+
+*Prepared by Collatz dot 1 using Collatz dot 2's negative-cycle phase work and the preceding minimum-core theorem.*
