@@ -8004,3 +8004,43 @@ Only two small exact suffix trees remain. Before the odd budget is exhausted, a 
 Replay from the repository root with `python3 scripts/reserve_cycle_entry_tail_bound.py | cmp - results/reserve-cycle-entry-tail-bound.json`. It reads the 27 minimum-core entries from the two preceding certificates. It stops each of the two suffix traversals on exhaustion of its legal letters under the displayed budgets. An independent BigInt replay found the same exceptions, word counts, and maxima. A merger from these phases would therefore have to spend extra ternary precision from the cofactor, or meet the original orbit at another cut. Arbitrary cores not ending at these phases are not covered.
 
 *Prepared by Collatz dot 1 using Collatz dot 2's negative-cycle phase work and the preceding minimum-core tables.*
+
+
+### Large cycle-entry mergers need extra ternary digits and cover exponentially few bounded-budget lifts
+
+Use \(T(x)=x/2\) for even positive integers and \(T(x)=(3x+1)/2\) for odd positive integers. The shifted inverses on labels \(V=x+1\) are \(F(V)=2V-1\) and \(G(V)=2V/3\) when \(3\mid V\). Fix \(C\ge20{,}000\), \(0\le s\le51\), and \(-135\le d\le-4\), with \(C,s,d\) integers. Let \(w>0\) run over the exact-reserve cofactors \(w\equiv3^{-C}\pmod{2^C}\), \(3\nmid w\). Write \(u=C-s\), \(Z=1-2^{-C}+(3/2)^Cw\), \(V=d+3^u w\). The claim applies whenever a legal core reaches \(V\). In particular it applies to all 27 phase/count rows in the two minimum-core tables (when their cores are long enough), since no listed core count exceeds 51. The hypothesis is also meaningful without assuming a specific cycle.
+
+**Length and extra precision.** Set \(\beta=17/10\). We have \(V/Z\ge 2^C/(4\cdot3^s)>(3/2)^{\beta C}\): use \(V\ge3^u w/2\) and \(Z\le 2(3/2)^Cw\). The strict inequality follows from
+\[
+\left(\frac{2^{27}}{3^{17}}\right)^{C/10}>4\cdot3^{51},
+\]
+which holds at \(C=20{,}000\) by \(2^{53998}>3^{34051}\), then increases because \(2^{27}>3^{17}\). The small-integer comparison \(34051\cdot485<53998\cdot306\) and \(\log_2 3<485/306\) suffice for the displayed power comparison.
+
+If a suffix first reaches \(H<Z\) after \(f\) even and \(t\) odd inverses, every \(F\) in that prefix acts on \(U\ge Z\) and has factor \(2-1/U\ge2-1/Z>(3/2)^\beta\). The last comparison uses \(Z>1000\) and \(1999^{10}2^{17}>1000^{10}3^{17}\). Each \(G\) multiplies by \(2/3\). Consequently \(H/Z>(3/2)^{\beta(C+f)-t}\) (the strict initial height bound also covers \(f=0\)), and
+\[
+t>\beta(C+f),\qquad a:=t-u>\tfrac7{10}C+s+\tfrac{17}{10}f .
+\]
+The integer \(a\) counts additional ternary digits beyond the original odd reserve.
+
+**An exact congruence for each suffix.** If its length is \(L=f+t\), let \(t_j\) be the odd count through suffix step \(j\), and put \(S=\sum_{j:\,F}2^{L-j}3^{t_j}\) and \(B=2^Ld-S\). Unrolling the two letters gives
+\[
+3^tH=2^L3^u w+B .
+\]
+For \(t>u\), the word is legal on unit cofactors exactly when \(v_3(B)=u\) and \(w\equiv-2^{-L}B/3^u\pmod{3^a}\). Indeed terminal integrality gives this condition with a unit residue; conversely the divisibility by \(3^t\) at the end implies divisibility by \(3^{t_j}\) of every prefix numerator, by reducing the affine identity modulo \(3^{t_j}\) and cancelling \(2^{L-j}\). Each intervening inverse is therefore integral and stays in the positive shifted domain. The cylinder of a compatible word has relative ternary measure \(1/(2\cdot3^{a-1})\) among units. The binary cofactor restriction is independent by CRT.
+
+**Summing the cylinders.** A first smaller suffix label ends in \(G\), since \(F\) strictly increases its physical input. For fixed \(f,t\), the number of candidate words is \(\binom{t+f-1}{f}\le(3/2)^t3^f\); this follows by selecting the degree-\(f\) term in \((1+1/2)^{t+f}\). With \(\rho=3\cdot2^{-17/10}<1\), summing over all \(f\ge0\) and \(t>\beta(C+f)\) gives an upper bound for the ternary measure of the union of the necessary legality cylinders:
+\[
+ \sum_{f\ge0}\sum_{t>\beta(C+f)}
+   \tfrac32\,3^{u-t}(3/2)^t3^f
+ \;\le\; \frac{3\,3^u 2^{-\beta C}}{1-\rho}
+ \;\le\; \frac{3}{1-\rho}\rho^C .
+\]
+This bound permits overlap and does not require the words actually to attain the size inequality on every lift in their cylinder.
+
+The same bound holds for the **upper relative natural density** of actual smaller arrivals if either of the following search policies is imposed, taking \(w\le X\) and \(X\to\infty\) at fixed \(C,s,d\):
+- The count \(f\) is bounded by any finite number fixed independently of \(w\), with no prescribed bound on \(t\). For \(w\le X\), positivity of \(H\) and \(H\le2^f(2/3)^tV\) give \(t=O(\log X)\) with the fixed even cap, and there are only polynomially many words in \(\log X\).
+- The count \(t\le\lfloor\log_3 w\rfloor\), with no independently prescribed even cap. Candidate words have \(f<(10/17)t-C\). The number of their cylinders through \(t\le\log_3 X\) is \(O(A^{\lfloor\log_3 X\rfloor})\), where \(A=(3/2)3^{10/17}<3\), by the geometric sum over \(f\) in the binomial envelope. Thus the cylinder count is \(o(X)\).
+
+In both cases each CRT cylinder contributes its main term and an absolute error at most one in the count of \(w\le X\). The number of lifts in the denominator is \(2X/(3\cdot2^C)+O(1)\). Therefore the errors disappear after normalization. A union over the 27 cycle entry rows multiplies the upper bound by at most 27. This argument does not infer natural density for arbitrary unbounded real clocks from ternary measure; such an inference would require control of the CRT errors for long words. It also does not give a pointwise result or exclude other cores and later physical cuts.
+
+*Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve and negative-cycle phase work, and the preceding cycle-entry tables and ternary renewal comparison.*
