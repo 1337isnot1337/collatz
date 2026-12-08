@@ -6744,3 +6744,33 @@ The resulting mean spacing is at least $0.4007-o(1)$ by telescoping. The exclude
 
 *Prepared by Collatz dot 1.*
 
+## A moving three-run range inside the four-class cover
+
+For positive integers use the shortcut map $T(n)=n/2$ on evens and $(3n+1)/2$ on odds. Use the dyadic inverse shadows and legal inverse words of the [four-class cover](#a-joint-cover-with-three-and-four-substantial-runs), with the same asymptotic hypotheses, T, D and L classes, and final-grade band $[Q,1.085Q]$. Replace the fixed C rectangle by
+$$
+ 0.312\le b\le0.345,\qquad
+ \max\{0.655,\ 0.662-0.875(b-0.312)\}\le c\le0.665.
+$$
+The enlarged range retains the original rectangle and permits the first C switch as early as $0.312Q$. More than $0.0006-o(1)$ of lengths still evade the whole union after the usual phase filtering at polynomial sublinear scales.
+
+Normalize the spacing and thin the witnesses as before. Set $\alpha=1/\log_2 3$, $\beta=1-\alpha$, and $j=\min(2b,c)$. The preceding late-mark comparison for C to D gives the raw bound $g_{CD}=j-\beta(1/4+b)$ up to $o(1)$: the ternary precision $jQ-o(Q)$ is uniformly above the binary denominator cutoff $(1/4+b)Q+o(Q)$, and the same strict real dominance holds since $b>1/4$. In D to C the earlier reverse comparison still gives $g_{DC}=1/2-\beta b$. Keep the other three potentials, but set
+$$
+ P_C(b,c)=\max\{-0.030,\ (g_{DC}-g_{CD})/2\}
+          =\max\{-0.030,\ 1/4+\beta/8-b,\ 1/4+\beta/8-c/2\}.
+$$
+When the clipping floor is inactive, both adjusted gaps are the raw mean $(1/2+j-\beta(1/4+2b))/2$. For $j=2b$ its minimum is at $b=0.312$ and exceeds $0.400716$. For $j=c$, the bounds $c\ge0.655$ and $b\le0.345$ give a mean greater than $0.4040$. If clipping is active, C to D can only improve, whereas D to C is still at least $1/2-0.345\beta+0.030>0.40267$. For C/C the ordinary reverse proof can use $L/Q=0.312-o(1)$, $J/Q=0.623-o(1)$, $H/Q=0.345+o(1)$. Its gap exceeds $0.495$ before the potential variation, which is less than $0.015$.
+
+For C to T the previous ordinary comparison still applies: the range $[0.36,0.64]$ has uniform overlap with the middle mark and gives the maximum of $x-\alpha b$ and $1-\alpha c-\beta x$; the two exterior regions have stronger bounds. Its normalized gap after adjustment is at least $0.365281-0.030-P_T-o(1)>0.40074-o(1)$ because $P_C\ge-0.030$ and the T potential $P_T=-(\alpha-\beta)/4$ stays fixed.
+
+For T to C use the reverse comparison across terminal T versus middle C for $0.46\le x\le0.62$. Here $b+x>c>x$ uniformly, and the ordinary early-T/middle-C comparison rules out a zero reverse numerator just as before. It gives $c-\beta x-o(1)$; the early comparison also gives $x-\beta b-o(1)$. Their maximum is at least the intersection value $(c+\beta b)/(1+\beta)-\beta b$. Subtracting the potential change gives the bound
+$$
+ (c+\beta b)/(1+\beta)-\beta b+P_T-P_C .
+$$
+This is the minimum of three affine functions of $(b,c)$. Each achieves its minimum on the admissible polygon at a vertex. The vertices are $(0.312,0.662),(0.312,0.665),(0.32,0.655),(0.345,0.655),(0.345,0.665)$; substitution gives the lower bound $0.40289$. Below $x=0.46$ the terminal comparison with common grade $1$, and above $x=0.62$ the early comparison through $0.62-o(1)$, give adjusted bounds above $0.4147$ and $0.443$ respectively, using $P_C\le-0.01586$.
+
+The previous C/L mean comparison remains larger in both directions: $(d+c-p(b+c))/2$ with $d=0.77$ and $p\in\{\alpha,\beta\}$, together with the directional constant changes and $-0.030\le P_C\le-0.01586$, exceeds $0.44-o(1)$. The comparisons not involving C do not change. Thus the uniform adjusted spacing is still at least $0.4007-o(1)$, yielding exclusion fraction at most $1.085\beta/0.4007+o(1)$ with the same padding and filtering argument.
+
+The C/D bound for $j=2b$ is now almost tight within this particular comparison: its mean is $\alpha b+1/4-\beta/8$. Moving $b$ near one quarter cannot be achieved just by changing this potential, since those two numerical constraints alone allow an abstract two-profile sequence at their two lower bounds. To reopen that range, a stronger D to C comparison or extra C to D precision would be needed. The abstract spacing model does not assert the existence of legal words. No fixed-start descent follows.
+
+*Prepared by Collatz dot 1.*
+
