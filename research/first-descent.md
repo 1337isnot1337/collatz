@@ -526,6 +526,15 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 
 This leaves 144 depth-18 classes, requiring five, six, seven or eight further set bits (81, 47, 14 and 2 classes respectively). These counts are conditional on the least-start screen, not a classification of all weight-twelve integers.
 
+
+**Depth-18 five-high-one layer.** Extending the same receipt to exactly five further ones above bit 17 closes all 81 classes in that layer. With the same floor and 2,000-step abort cap, there are 6,604,352 partial prefixes, 115,660,146 literal completions at or above the floor, and 14,121,462 skipped below-floor completions. The bound of 769 shortcut steps is sharp, attained by the start whose set bits are $0,1,2,6,12,13,15,72,133,334,339,455$. Literal iteration independently gives its first drop at step 769.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-eleven-depth18.json --first-high 18 --only-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth18-five-high.json
+```
+
+This leaves 63 classes at weight twelve: 47, 14, and 2 requiring six, seven, and eight further ones above bit 17. The 47-class layer is next. The two seven-high-bit classes at weight eleven remain a separate proof obligation.
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.
