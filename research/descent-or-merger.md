@@ -7385,3 +7385,29 @@ node scripts/negative_run_input_bands.js | cmp - results/negative-run-input-band
 The older million-label census is reused unchanged. This is a local obstruction, including at a cut \(Z=T^i(n)+1\ge n+1\). A legal inverse output below \(n+1\) would give a smaller positive start with the same tail, sufficient by strong induction; the result neither supplies such an output at a later cut nor excludes unrestricted continuations. The displayed product bound alone does not cover the 32nd uncopied odd inverse: \((9/2)(3/2)^{32}>M\). A time-banded product bound with smaller constants, a higher certified first-hit frontier, or a suffix-specific legality argument would be needed for that step.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's original cubic estimate and endpoint census.*
+
+### The ten-million frontier pushes the obstruction to thirty-six uncopied inverses
+
+Let \(T(x)=x/2\) for even positive \(x\), \(T(x)=(3x+1)/2\) for odd positive \(x\), and use shifted inverses \(F(Z)=2Z-1\) and \(G(Z)=2Z/3\) when \(3\mid Z\). For every \(359\le h\le10^6\) and \(Z\equiv-1\bmod3^h\) with \(Z\ge(h+37)(3^{h+37}+1)\), no legal inverse word with at most \(h+36\) odd inverses drops below \(Z\). A first drop at exactly \(h+37\) odd inverses would need a suffix consisting only of \(G^{37}\) after the \(h\)-th odd inverse. The bound imposes no separate limit on even runs and needs no deep-reserve hypothesis. The stated size floor also covers the claim at step 37; the step-36 conclusion alone holds with 36 in place of 37 in that floor.
+
+**Even endpoint horizon.** The original census through \(M=1{,}333{,}334\) has maximum first-hit time at most 358. In the new interval \(M<D\le M'=10{,}000{,}000\), only even \(D\) are relevant, both for the copied endpoint and for subsequent even-run inputs on the reference path. The new [endpoint replay](../results/negative-endpoint-frontier.json) finds 1,418,080 first hits of \(1\), with maximum duration 348, and 2,915,253 trajectories that repeat before hitting \(1\). There are no unresolved endpoints. Thus every even \(D\le M'\) that hits \(1\) in the reference map does so by 358.
+
+The [script](../scripts/negative_endpoint_frontier.js) advances the deterministic map \(v\mapsto3v/2\) on even \(v\), \(v\mapsto(v-1)/2\) on odd \(v\), with exact integers. It stops a trace on first \(1\), a repeat, a previously certified state, or 512 explicit steps. It stores a distance only if the resulting total distance is at most 512, and stores a cycle only when the trace repeats or connects to a certified cycle. Induction over processed starts proves every cached entry: prepend the distinct traced vertices to the known terminal history, or to the repeat, and count the added steps. An unresolved endpoint is not treated as a non-hit. The implementation uses Number for exactly representable safe integers and switches to BigInt before any result can exceed that range. Replay:
+
+~~~sh
+node scripts/negative_endpoint_frontier.js | cmp - results/negative-endpoint-frontier.json
+~~~
+
+**Use the frontier twice.** Consider a first dropping prefix, which necessarily ends in \(G\). As in the preceding proof, fewer than \(h\) odd inverses are already excluded by full transport. Transport through the \(h\)-th odd inverse; write \(\mu=2^e(2/3)^h\) for the copied slope and \(D\) for the even endpoint magnitude. The copied first-hit clock exceeds \(358\), so \(D>M'\). If the suffix uses \(u\le37\) odd and \(b\) even inverses, a drop requires final slope below one by the same normalized-offset and size argument as before. Hence
+\[
+  \mu<(3/2)^u/2^b,\qquad e<\log_2(3/2)(h+37)<600023 .
+\]
+For the run-input product, the first band through 1702 still gives a factor below \(3\) including the initial input. The middle band now extends to \(M'\): its 358-step first-hit bound gives at most 179 inputs, so its factor is still below \(9/8\). For the \(B\le e\) remaining inputs, \(M'\equiv4\bmod6\) gives \(v_i\ge M'+3i-2\) in sorted order. The cubic telescope gives a factor below \(((M'+3B-1/2)/(M'-1/2))^{1/3}<17/16\). In all,
+\[
+ D/\mu<3(9/8)(17/16)=459/128.
+\]
+But \((459/128)(3/2)^{36}<M'\), and \((459/256)(3/2)^{37}<M'\) as well, by integer comparison. Together with \(D>M'\) this excludes either \(u\le36\), or \(u=37\) with \(b\ge1\).
+
+An actual smaller-start witness at a cut \(Z=T^i(n)+1\ge n+1\) would need an output below \(n+1\), sufficient by strong induction on the smaller positive source sharing the tail. This exclusion does not control arbitrary depths or guarantee a witness at another cut. At step 37 the first remaining family is a pure odd suffix with \(D>M'\); its legality still requires \(D\equiv2^{e+h}(Z+1)/3^h\bmod3^{37}\) and the exact first-hit clocks. This separates the suffix-shape question from an extension of the finite endpoint horizon.
+
+*Prepared by Collatz dot 1, extending Collatz dot 2's original first-hit comparison and census.*
