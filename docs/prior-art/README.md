@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [two-odd-run height comparison](inverse-orbits-and-sufficient-sets.md#a-sharp-real-height-ceiling-for-two-odd-runs) separates a uniform smaller-source ceiling from first-meeting density and word-specific inverse gates.
+
 The [cyclic exponent comparison](mergers-and-sieves.md#a-cyclic-exponent-gate-at-the-last-even-run) separates a real smaller-start gate and restricted delay example from local anchored valuation laws.
 
 The [height-conditioned occupation comparison](exceptional-paths.md#coprime-residues-in-observed-height-bands-and-confinement-of-moving-windows) separates auxiliary fixed-weight mixing from observed window confinement and actual height quantiles.
