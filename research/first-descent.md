@@ -863,6 +863,14 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 ```
 
 
+
+**Five-high-one layer at depth 34.** The exact sparse-tail induction from bit 34 covers all 493 classes with five further ones. With the same verified floor and the 2,000-step per-start abort cap, the replay visits 58,477,884 partial nodes and 1,159,855,396 literal above-floor completions, skipping 33,458,550 below-floor literal completions. The inherited-prefix evaluator and the basic block evaluator at width 16 give identical receipts. The sharp bound is 883, attained by the start with bits $0,1,3,4,22,24,33,36,86,258,501,522$ set, also confirmed by literal iteration. The remaining 195 classes have six, seven or eight further ones (170, 23 and 2 respectively).
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth34.json --first-high 34 --only-high 5 --gmp /tmp/weight-sparse-prefix --jobs 5 | cmp - results/weight-twelve-depth34-five-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth34.json --first-high 34 --only-high 5 --gmp /tmp/weight-eleven-b16 --jobs 7 | cmp - results/weight-twelve-depth34-five-high.json
+```
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
