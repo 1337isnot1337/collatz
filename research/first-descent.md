@@ -4544,3 +4544,17 @@ python3 scripts/weight_twelve_hybrid_shards.py --mask results/weight-twelve-dept
   --worker /tmp/weight-eleven-b16 --high 5 --jobs 3 --out "$(mktemp -d)" \
   | cmp - results/weight-twelve-depth70-seven-five-high.json
 ~~~
+
+### Eighteen early depth-70 six-high roots
+
+In the depth-70 mask over the original seven-high parents, select the six-high roots with first strict-drop clocks 72, 73, 75, 77, 78, 80 or 81. Their counts at those clocks are respectively 1, 5, 1, 1, 5, 1 and 4. Two exact internal-merger block workers agree at all 18 roots: 5,039,290 partial nodes, 97,642,375 above-floor literal leaves, no below-floor leaves, and 1,935,749 internal merger cutoffs. A required witness must appear by 2,000 shortcut steps or the replay aborts. The maximum visited literal clock is 798, confirmed by separate literal iteration for the witness with bits $0,1,3,4,45,66,71,76,103,160,303,561$.
+
+For every positive start $n$ in these classes with at most twelve ones below bit 798, apply the [sparse-tail induction](#depth-66-clocks-83-and-85-and-all-depth-70-five-high-roots) to $n\bmod2^{798}$. An added bit above a certified cutoff lifts that witness; a bit below it reduces the unplaced weight. Six entirely placed future bits force the low-bit leaf above the verified floor, since only one position (bit 70) is available below it. Thus there is a descent or smaller-start merger for the actual $n$, so a least nonconvergent start in these 18 classes needs at least thirteen ones below bit 798. The bound is on witness clocks, not a strict-drop guarantee for merger-pruned starts. This leaves 887 classes at depth 66 and 41 at depth 70 (30 six-high, 11 seven-high) in the weight-twelve frontier.
+
+~~~sh
+set -o pipefail
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth70-seven-high.json \
+  --first-high 70 --high 6 --clock 72 73 75 77 78 80 81 --worker /tmp/weight-inner-three \
+  --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
+  | cmp - results/weight-twelve-depth70-seven-six-clock72-81.json
+~~~
