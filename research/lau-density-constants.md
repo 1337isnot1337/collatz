@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
-| Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{360+2b}<2^{2^{2^{50}}}$, shorter exact seed in §28, quadratic target at both original clocks; independent review pending | Near-boundary spacing, short exposure, B5-R2, positive-measure selector, and the weak endpoint |
+| Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$99.3212$** (`-226.47` bits, audited, §12); **$107.3351$** (§11) | 3-stage triangle exclusion + nested-union packing (§12); $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
@@ -1152,3 +1152,31 @@ for track in tracks:
 # 15617 329 -53.4829
 PY
 ~~~
+
+## 30. Near-Goldie head with the wider initial window
+
+**Retained-head splice.** Keep §26's \(q=\lceil64\log n\rceil\), \(n\ge2^{64}\) and ratio bound \(\le1/\lambda\), \(\lambda=9999/10000\), for the first \(q\) exposed memberships of a central rank. Using §9's independently audited near-Goldie tail for the exposed head as in §16, for \(x\ge1/5\) the union bound is
+\[
+ \Pr(O\ge x)\le
+ \frac{97/50}{\lambda(\lambda x+3/2)}
+ +\frac{4000n^{-8/5}}{\sqrt x}
+ \le\frac{(97/50)\lambda^{-2}+10^{-6}}{x+3/2}
+ <\frac{1941/1000}{x+3/2}\qquad(x\le2n^2).
+\]
+In the second inequality use \((x+3/2)/\sqrt x\le\sqrt2\,n+(3/2)\sqrt5<5n\) and the checked \(20000n^{-3/5}<10^{-6}\). Use probability at most 1 everywhere, which itself gives the stated envelope for \(x<1/5\). The new head bound is \((2E_{\rm tr}+2)^{1/2}\), with \(E_{\rm tr}\le c-b+c\log((X+b)/c)\), \(c=1941/1000,\ b=3/2,\ X=n^{.85}\). The replay uses \(\log(X+b)\le.85\log n+b/X\) and outward rounding. As in §16 this changes only the retained head of the finite Pythagorean chain; the unconditional \(L^1\) discard, bootstrap Fourier, phase-3 and terminal estimates are unchanged. This combines [Lau v2's conditional exposure](https://hexagonmath.org/pdf/2610.00249v2#page=12) with the two already separate changes, rather than applying the old \(n^{-51.2}\) residual at the new scale.
+
+**Exact starting window.** At the same ternary residue \(4412\bmod 3^8\), use \((152/256,161/256]\), width \(9/256\), instead of \((152/256,160/256]\), width \(8/256\). Apply the §13 two-sided integer DP at the same initial depth: subtract the upper CDF at \(152/256\) from the lower CDF at \(161/256\), then normalize by \(3^8\). This gives raw mass at least \(7057651086714753/2^{56}\), with mass per unit width at least \(784183454079417/2^{48}\) (versus \(3069738410647239/2^{50}\) for the old raw window lower estimate). These are certified lower endpoints, not exact probabilities. The entire larger width enters the histogram \(H_j\); the actual pre-phase and boundary losses are charged in the new replay. No monotonicity of effective mass per unit width is presumed.
+
+**Period and count.** Use \(D_0=693\cdot2^{58}\), \(\delta_{j_0}=21\cdot2^{60}\), \(d=777\cdot2^{58}\), and 252 middle steps at \(g=1123/1000\). The ratio \(4/33\) is unchanged, so §28's spacing proof and exact degree-slack checks apply. Charge the §24 selector relaxation \(2^{-30}\) and use \(L=615000000000000\), \(k=\lfloor7071d/10000\rfloor\). The four-range replay again checks the coefficient \(>6395/10^7\) and \(2\cdot6395L^3(k-1)>10^7(d+2)(d+k+1)(d+2k+268)\). Put \(E=66181+(k-1)(2\cdot3^L+2)\) and \(b_{\rm seed}=E-\lfloor k\log_2 3\rfloor\). The relaxed good-set bridge supplies the nonperiodic odd \(s<2^{b_{\rm seed}}t\) with the same lower buffer and both clock transports.
+
+For every integer \(N,t\ge1\), \(3\nmid t\), let \(C\) halve positive evens and take positive odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. Count distinct odd \(0<n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps simultaneously. The previous uniform count \(\lfloor N/(t^2D_{\rm fast})\rfloor\) of §28 increases to
+\[
+ \left\lfloor \frac{N}{t^2D_{\rm G}}\right\rfloor,\qquad
+ D_{\rm G}=2^{361+2b_{\rm seed}}<D_{\rm fast}<2^{2^{2^{50}}}.
+\]
+The replay checks \(Z_j(s)\ge0.0049043\) at all terminal generations and terminal loss \(<2^{-29}\), hence \(Z^{\rm term}>1/205\). The unchanged fixed-length rule and terminal size line give \(3^{k_j}/X<2^{-60000}\) and \(T_0<7/4\), as in §26; the same overshoot mask and weighted endpoint give \(Z^{\rm term}/s<2^{170}\sqrt U\), \(U\le\#\mathrm{Src}/X\). Since \(205^2<2^{16}\), the source count is \(>2^{-356}X/s^2\), costing one bit relative to §28. For \(N\ge D_{\rm G}t\), \(X=N/32\) is reachable by \(B_{J_c}<2^{760}<b_{\rm seed}\) and \(5+B_{J_c}+b_{\rm seed}<361+2b_{\rm seed}\). This yields the stated count with \(n<N\). For \(N<D_{\rm G}t\), the quotient is \(<1/t\le1\), including \(N=t=1\). Both \(L,k\) decrease versus §28, with its \(E\) more than twice the new \(E\); each discount is \(<2^{760}\), so the saving dominates the one extra bit. The two stronger local counts of §29 survive on their original target sets and can still be maximized with this new global factor; no shortening of their reachability is inferred from this rerun. The separate faster-clock regimes remain unchanged.
+
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge50_goldie.py | cmp - results/lau-density-bootstrap-bridge50-goldie.json
+~~~
+The exact replay stops after the two DP endpoints, finite propagation, checked analytic envelopes, and the four bridge conductor ranges. Prepared by Collatz dot 2; credit Kenny Lau, Lech Mazur, Lyapunov Weaver, the §9 and §13 teams, and Collatz dot 1's weak endpoint and bridge. Independent review of the joint splice is pending. Next, a full extra tower step requires a larger reduction of the finite mixing loss than the nearby window and head tweaks alone.
