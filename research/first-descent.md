@@ -5105,3 +5105,27 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
   --first-high 86 --high 6 --clock 119 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-clock119.json
 ~~~
+
+## Depth-90 refinement and short tails at weight twelve
+
+Use the shortcut map $T$ on positive integers, with even step $x/2$ and odd step $(3x+1)/2$. Let $F=2^{71}$. For each of the seven retained depth-86 roots $u$ with five low ones, take all sixteen lifts $y=u+i2^{86}$ with $0\le i<16$ and use the least representative $F+((y-F)\bmod2^{90})$. Certified absence transfers through clock 86: the sufficient integer floor 2,516 in the [backward transfer bound](#depth-82-six-high-clocks-92-94-96-and-97-and-backward-transfer-to-depth-86) is below $F$. So compute the forward states through 86, and check the four possible new certificate clocks 87–90. The exact ungated Python and first-certificate-gated GMP searches agree for all 112 lifts: 14 strict drops, 13 slope-safe smaller-source mergers, and 85 retained. The retained roots at weight twelve have respectively 6, 20, 33, 21 and 5 tails of lengths three through seven.
+
+For every $n\ge F$ in any of the 27 excluded classes, its difference from this representative is $2^as$ with $s\ge0$ at the witness clock $a\le90$. The outgoing word with $q$ odd steps shifts its target by $3^qs$. Because the Collatz affine offset is nonnegative, a descent witness has $3^q<2^a$. A meeting with a smaller source using $b$ steps and $r$ odd inputs in the incoming word is slope-safe if $r\le q$ and $2^b3^{q-r}\le2^a$. In that case the smaller seed moves by $2^b3^{q-r}s$, preserving its parities, positivity and strict ordering while matching the target shift. Either outcome therefore rules out a least nonconvergent start, with no weight restriction for these 27 excluded classes.
+
+Both strict-descendant block widths settle all 26 short tails. The six three-high roots visit 2,175 partial nodes and 36,428 literal completions, with maximum clock 452. The 20 four-high roots visit 155,877 partial nodes and 3,064,880 literal completions, with maximum clock 636. No fully placed leaf is below $F$. A scalar orbit independently confirms the literal first drop at 636 on bits $0,1,3,4,39,87,88,89,128,171,293,360$. The replays abort on a needed clock beyond 2,000. For every $n\ge F$ with at most twelve ones in positions 0 through 635 in one of these short-tail classes, follow the finite checked tree on $n\bmod2^{636}$. Consume one bit below the current node's witness clock in a checked child, or, when there is no such bit, lift the node's strict drop as above. A fully placed leaf has a strict drop as well. Induction on the remaining bit budget proves that every such $n$ descends by 636, regardless of its bits at positions 636 and higher.
+
+This replaces seven depth-86 classes with 59 classes at depth 90 (33 five-high, 21 six-high, five seven-high), leaving eight at depth 86. Other depths are unchanged. The next question is whether one of the recorded residual words has a later certificate on every admissible sparse tail; retaining a word through clock 90 does not assert a later witness or its absence.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement90
+python3 scripts/weight_twelve_refinement62_shards.py --depth 90 --skip-certified-parent \
+  --worker /tmp/weight-refinement90 --cache "$(mktemp -d)" --jobs 4 \
+  | cmp - results/weight-twelve-depth90-seven-high.json
+# Compile both strict-descendant block widths as in the depth-86 section.
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth90-seven-high.json --first-high 90 --max-high 4 \
+    --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth90-seven-short-tails.json || exit 1
+done
+~~~
