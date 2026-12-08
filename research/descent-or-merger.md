@@ -9537,3 +9537,27 @@ for b in (1,2):
 ~~~
 
 These earliest examples do not cover all possible third falls. In particular the first two exact one-halving falls require nine third-fall halvings on their earliest successful word, not the five sufficient for each of the other three profiles.
+
+### A block-count descent test for continuations with short rises
+
+Use the same positive shortcut \(T\), the same original start \(N\), and the shifted threshold \(H=N+1>P/6>1000\) of the seven-bit residual. Start counting at any later local minimum \(X_0\), in shifted coordinates. If no forward iterate has already gone below \(N\), then \(X_0\ge H\). A complete block consists of \(a\ge1\) odd inputs followed by \(b\ge1\) even inputs, through the next odd state. Every block finishes: an odd run from shifted \(X>0\) has length \(v_2(X)\), and the subsequent ordinary even run has finite valuation because its input is positive.
+
+Assume every block from \(X_0\) has \(a\le2\). Call a block of type \((a,b)=(2,1)\) expanding; all others are contracting for the comparison below. Write \(D_j,C_j\) for their respective counts in the first \(j\) complete blocks. Then
+\[
+ X'=(3^a/2^{a+b})X+1-2^{-b}.
+\]
+At fixed \(a\) this output decreases with \(b\), since it equals \(1+2^{-b}((3/2)^aX-1)\). The largest output for a contracting block is at most \(3X/4+1/2\) for \(X\ge2\): type \((1,1)\) attains this, and type \((2,2)\), the largest remaining case for \(a=2\), gives \(9X/16+3/4\le3X/4+1/2\). Translate by \(U=X+4\). The expanding block sends \(U\) exactly to \(9U/8\), and a contracting block sends \(U\) to at most \(3(U+2)/4\).
+
+If all the measured block minima stay at least \(H\), each contracting multiplier is at most \(c_H=(3/4)(1+2/(H+4))\). Multiply the one-block bounds by induction to obtain
+\[
+ H+4\le U_j\le U_0(9/8)^{D_j}c_H^{C_j}.
+\]
+Thus any prefix for which the right side is less than \(H+4\) certifies direct descent. In particular, if \(D_j\le(12/5)C_j+K\) for some fixed real \(K\) along a subsequence with \(C_j\to\infty\), then a positive iterate drops below the **original** \(N\). Indeed \(c_H\le 1503/2000\) and \(9^{12}1503^5<8^{12}2000^5\); the upper bound then tends to zero along that subsequence. The choice of the prefix depends on the orbit. Comparison with a smaller positive iterate suffices by strong induction on all starting integers; it does not require the two adjacent arms to meet each other.
+
+There are infinitely many contracting blocks under the short-rise assumption. A run of \(r\) expanding blocks sends \(U\) to \(9^rU/8^r\), so integrality forces \(8^r\mid U\). No fixed positive \(U\) permits an infinite such run. However, the congruence allows arbitrarily long *finite* runs: the word \((OOE)^r\) is realized by the ordinary residue \(-5\bmod 8^r\), since the signed integer \(-5\) repeats this word and the first \(3r\) parities are determined modulo \(2^{3r}\). These words can follow either short first fall by selecting parity bits independently of the fixed ternary phase, as in the projection argument. This does not give a bound on the ratio of expanding to contracting blocks on one fixed orbit.
+
+**Exact return on the one-halving subcase.** If every block from a contracting minimum has \(b=1\) and \(a\le2\), each contracting block is \((1,1)\). At its input write \(X+4=2w\), with \(w\) positive odd since \(v_2(X)=1\). After that block \(U=3(w+1)/2\). If \(r\) expanding blocks intervene before the next contracting one, its input is \(2w'=3^{2r+1}(w+1)/2^{3r+1}\), so necessarily
+\[
+ v_2(w+1)=3r+2,\qquad w'=3^{2r+1}(w+1)/2^{3r+2}.
+\]
+In this subcase the remaining count question has an integer return formulation: can a positive trajectory of these legal returns indefinitely avoid a fall below the original threshold while sustaining too many intervening expanding blocks? The calculation supplies the exact digit requirement but does not bound the frequencies, and makes no claim for continuations with arbitrarily late rises of length at least three.
