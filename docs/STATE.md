@@ -1,5 +1,7 @@
 # Research state
 
+Using the actual second-switch cap and a stronger mixed predecessor comparison admits first switches down to $0.252Q$ and retains a positive uncovered fraction through $1.0846Q$. [Mixed predecessor charge](../research/descent-or-merger.md#mixed-predecessors-permit-first-switches-at-one-quarter-scale)
+
 Two inverse cuts with shared unused ternary precision cost extra even steps without any switch bound. For an immediate even inverse and endpoints of reserve at least $h$, a bridge with $q\le h$ odd inverses costs at least $(\log_2 3)h-q-O(\log b)$ even steps. [Overlap bound](../research/descent-or-merger.md#overlapping-ternary-reserves-charge-extra-even-inverses)
 
 Distinct positive segments covered by boundedly many repeated patterns, with sublinear total pattern and connector lengths, have $\log_2(x+1)\ge N-o(N)$. Positive fixed points of motifs are allowed, provided the actual segment never repeats a state. Many phase changes remain open. [Repeated-pattern duration](../research/first-descent.md#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost)
