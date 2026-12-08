@@ -5156,3 +5156,47 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 91 92 94 96 97 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth90-seven-six-low.json
 ~~~
+
+## One ternary lift per depth-12 root and seven depth-90 tail exclusions
+
+**A four-extra-odd gate that the dyadic sieve misses.** Let $T$ act on positive integers, halving evens and sending odd $x$ to $(3x+1)/2$. For every positive odd $n\equiv60\bmod81$, put $m=(64n-33)/81$. Then $m$ is positive, odd and strictly less than $n$. In fact $m+1=16(4n+3)/81$ has exactly four factors of 2, because $(4n+3)/81$ is an odd integer. Four consecutive odd steps take $m$ to $4n+2$, and the next even step takes it to $2n+1$.
+
+Suppose additionally that $n$ has exactly $\ell\ge1$ initial odd steps, then an even step followed by an odd step. While the left state $x$ is odd, $T(2x+1)=2T(x)+1$. At the first even state, write $x=2z$ with $z$ odd. The left state reaches $(3z+1)/2$ by the steps even, odd; the companion $2x+1=4z+1$ reaches it by odd, even, even. Thus $T^{\ell+2}(n)=T^{\ell+8}(m)$, with $\ell+1$ and $\ell+5$ odd inputs respectively. The initial binary word matters: for instance $627\equiv60\bmod81$ is odd with two odd inputs leading to 1412, which is $0\bmod4$ and does not permit that final comparison. This is not an obstruction to a later meeting. The witness generalizes the specific arithmetic gate of [Weaver v1, Proposition 5](https://rstation.ai/problems/collatz/papers/1/v1) by using the $2x+1$ identity through the whole actual initial odd run.
+
+In the 33 depth-12 residues retained by the original low-weight dyadic screen, the first even is followed by an odd in every case. The odd-run lengths 2, 3, 4 and 5 occur 11, 13, 5 and 4 times. Consequently each of these residues has a certified subprogression modulo $81\cdot2^{12}$, namely the unique lift with $n\equiv60\bmod81$, by shortcut clock at most 7. No fixed binary-weight hypothesis is needed on those subprogressions. The dyadic screen alone cannot apply this incoming word because its odd count exceeds the outgoing count by four; this is the exact gain from the independent ternary information. This observation does not eliminate the other 80 ternary lifts of any given dyadic root, or prove four excess odds is necessary on the broader word class.
+
+**Depth-90 six-high replays.** The groups with literal root clocks 102, 105, 110, 111 and 127 contain respectively 2, 1, 1, 2 and 1 roots. Both internal-merger widths agree on 10,728,024 partial nodes, 211,114,164 literal completions, 4,134,952 merger cuts and no below-floor leaves. The cap is 2,000 (abort on an unresolved node). Scalar iteration verifies the maximum certificate clock 845 on the witness with bits $0,1,2,6,35,87,90,119,132,140,314,538$.
+
+For every $n\ge 2^{71}$ in one of these seven six-high classes with at most twelve ones below bit 845, the checked tree on $n\bmod2^{845}$ gives a strict drop or a meeting with a positive smaller start by step 845. The induction consumes the next bit if it lies below the node's clock $a$. Otherwise $n=u+2^as$ at the partial node $u$, and the shared word with $q$ odd steps shifts its target by $3^qs$. A literal drop has slope $3^q/2^a<1$. A checked incoming word of length $b$ and odd count $r\le q$ shifts the smaller seed by $2^b3^{q-r}s\le2^as$ so still gives a strictly smaller start and the common target. A complete leaf was checked for literal drop. Either certificate rules out a least nonconvergent start. These are certificate clocks, not literal first-drop bounds for the merger-pruned branches. Ten depth-90 classes remain: five six-high and five seven-high. The other depths are unchanged.
+
+~~~sh
+set -o pipefail
+# Compile both internal-merger widths as above.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth90-seven-high.json --first-high 90 --high 6 \
+  --clock 102 105 110 111 127 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth90-seven-six-next.json
+python3 - <<'PY'
+from collections import Counter
+def step(x): return (3*x+1)//2 if x&1 else x//2
+def smaller(x,n,a,q,b=0,r=0):
+    if x<n and (1<<b)*3**(q-r)<=1<<a: return True
+    if b==a: return False
+    return (r<q and x%3==2 and smaller((2*x-1)//3,n,a,q,b+1,r+1)
+            or smaller(2*x,n,a,q,b+1,r))
+c=Counter()
+for u in range(1,1<<12,2):
+    if u.bit_count()>6: continue
+    n=(1<<71)+u
+    x,q=n,0
+    for a in range(1,13):
+        q+=x&1; x=step(x)
+        if x<n or smaller(x,n,a,q): break
+    else:
+        x,j=n,0
+        while x&1: x=step(x); j+=1
+        assert x%4==2
+        c[j]+=1
+print(sorted(c.items()))  # [(2, 11), (3, 13), (4, 5), (5, 4)]
+PY
+~~~
