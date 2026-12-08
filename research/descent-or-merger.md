@@ -8176,3 +8176,45 @@ For fixed \(j\) the summed word weights are finite. Finite unions of the eventua
 The remaining local question is whether the sparse-ladder restriction can be removed for actual smaller arrivals on the integers. The dyadic tail controls arbitrarily large **cut depths**, but for a fixed cut it does not bound the number of ladders or the counting error as the incoming word grows. Neither density assertion supplies a smaller source on a prescribed residual lift, and neither addresses cuts beyond the first rise.
 
 *Prepared by Collatz dot 1, using the earlier signed replay and uncapped two-ladder count.*
+
+
+### Counting distinct signed endpoints removes the ladder cap at a logarithmic odd horizon
+
+Take \(T(n)=n/2\) for positive even \(n\) and \(T(n)=(3n+1)/2\) for positive odd \(n\). Shift by one: the inverse letters are \(F(U)=2U-1\) and \(G(U)=2U/3\) legal when \(3\mid U\). Let \(Z=n+1\ge1000\), \(3\nmid Z\), and \(j\ge1\) with \(2^j\mid Z\). The initial odd cut is \(P_j=(3/2)^j Z\). Consider any legal word from \(P_j\) starting with \(F\), stopped at its **first** output \(H<Z\). It ends in \(G\), and \(H-1\) is a smaller positive start reaching \(T^j(n)\). There is no bound on the number of switches.
+
+Write \(\gamma=\log_2(3/2)\), \(\beta=17/10\). For any fixed exact deep reserve \(C=2\cdot3^{h-1}-1\), \(h\ge2\), restrict \(v_3(F^C(Z))=C\). The following holds at each fixed \(j\), in relative natural density among these \(Z\) with \(2^j\mid Z\): the share that has such a smaller bypass is
+\[
+ O_C\big((j+1)(2/3)^{\beta j}\big)
+\]
+if either (i) its total even count is at most any fixed finite limit independent of \(Z\), or (ii) its count of odd inverses **beyond the first \(j\)** is at most \(\lfloor(26/25)\log_3 Z\rfloor\). The constant is independent of the finite limit in (i). An uncapped union of ternary legality cylinders associated with actual witnesses has relative ternary Haar measure bounded by the same expression, but the uncapped integer density does not follow.
+
+**Copy and count the prefix.** Every \(F\) before the first drop, including the step immediately preceding an arrival if applicable, acts at \(U\ge Z\); its factor \(2-1/U\) is at least \(1999/1000>(3/2)^\beta\). The strict inequality follows by taking tenth powers. The cut-to-start factor is \((3/2)^j\). An initial word ending below \(Z\) therefore needs more than \(j\) odd inverses. Stop its prefix at the \(j\)-th \(G\), and let \(e\ge1\) count the prefix evens, \(f\ge0\) the remaining evens, and \(t\ge1\) the remaining odds. Multiplying the factors gives
+\[
+ t>\beta(e+f).
+\]
+
+Replay the prefix from shifted zero, keeping the difference from its physical label \(2^{a-j}3^{j-v}Z\) after \(a\) letters and \(v\le j\) odds. This shares every necessary ternary divisibility through the cutoff. After the first \(F\) the replay is negative. Its reflected magnitudes have unique forward image \((d-1)/2\) at odd \(d\) and \(3d/2\) at even \(d\), so the ending magnitude \(D\) determines the full path to the first zero and hence the entire inverse prefix. The physical label at the cutoff is \(2^e Z-D\). The positive reflected magnitudes along the path are distinct: a repetition would give a cycle before the first visit to zero. With \(\mathcal H_s=\sum_{i=1}^s1/i\) and \(\mathcal H_0=0\), it follows that
+\[
+ 1\le D\le 2^{e-1}(2/3)^j\exp(\mathcal H_{e-1}/2)
+ \ll \sqrt{e}\,2^e(2/3)^j.
+\]
+Indeed each reflected \(F\) after the first contributes \(2(1+1/(2d))\), and its inputs are distinct positive integers. This bounds the number of possible prefixes at that \(e,j\) by the same expression, rather than by the number of placements of even letters. It also gives \(e\ge\gamma j-\tfrac12\log_2(j+1)-O(1)\): if \(e\ge\gamma j\) there is nothing to show, and otherwise use \(\mathcal H_{e-1}\le1+\ln(\max(1,\gamma j))\).
+
+**Sum the cylinders.** Each remaining word with \(t\) odds and \(f\) evens, ending in \(G\), supplies at most one ternary class of \(Z\bmod3^t\). In fact its terminal numerator is \(3^t H=2^{t+f}(2^e Z-D)-B\) with \(B=\sum_{i:F}2^{t+f-i}3^{t_i}\), where \(t_i\) counts odd inverses through suffix step \(i\). The coefficient of \(Z\) is a ternary unit; endpoint integrality implies each prefix divisibility by reduction modulo \(3^{t_i}\). The exact reserve fixes two classes modulo \(3^{C+1}\); conditional measure of the suffix class is at most \((3^{C+1}/2)3^{-t}\). The binary restriction is independent. The number of suffix words is \(\binom{t+f-1}{f}\le(3/2)^t3^f\), obtained by bounding the \(f\)-th term of \((1+1/2)^{t+f}\). Consequently the total weight is bounded, up to a constant depending only on \(C\), by
+\[
+ (2/3)^j\sum_{e\ge\gamma j-\frac12\log_2(j+1)-O(1)}
+ \sqrt e\, 2^e\sum_{f\ge0}\sum_{t>\beta(e+f)}3^f2^{-t}
+ \ll (2/3)^j\sum_e \sqrt e\,2^{-(\beta-1)e}
+ \ll (j+1)(2/3)^{\beta j}.
+\]
+The middle sum in \(f\) is geometric because \(3\cdot2^{-\beta}<1\); the last estimate uses the lower endpoint for \(e\) and \(\beta/2<1\). This gives a bound on the union of necessary cylinders, ignoring their additional real-height constraints.
+
+**Transfer at the two stated integer horizons.** For any fixed word, the event of a first actual drop at that step imposes finitely many affine inequalities on \(Z\), plus the CRT progression and the chosen horizon. It is eventually periodic (the inequalities each become constant, and a fixed logarithmic-horizon constraint becomes vacuous for sufficiently large \(Z\)). The contribution of its progression in \(Z\le X\) is bounded by its main term and absolute error at most two, because the reserve contributes at most two CRT classes. For (i), \(e+f\) is bounded and \(2\le H\le2^{e+f}(2/3)^t Z\) implies \(t=O(\log X)\) with that bound fixed. At fixed \(j\), only a polynomial in \(\log X\) many words can contribute an error, by the finite prefix choices and the bounded-placement suffix count.
+
+For (ii), put \(L_X=\lfloor(26/25)\log_3 X\rfloor\). For each \(t\le L_X\) there are at most \(O((t+1)^3)\) choices and polynomial factors in \(e,f\). The product of prefix and suffix counts is bounded by a polynomial in \(t+1\) times \((3/2)^t 2^e3^f\), which is at most the same polynomial times \(A^t\) for \(A=(3/2)3^{10/17}\), since \(e+f<t/\beta\). The total number of contributing cylinders is thus \(O((L_X+1)^4 A^{L_X})=o(X)\). The exponent comparison \(A^{26/25}<3\) is equivalent to \(3^{277}<2^{442}\). Divide the errors by the number of conditioned starts, asymptotic to \(X2^{-j}2/3^{C+1}\) at fixed \(j,C\). In either policy the error vanishes. The summable cylinder weights then bound the upper relative density of the complement of any finite word truncation by its weight tail. Finite unions of eventually periodic events have densities, so this proves existence as well as the upper bound.
+
+For the union of events at all \(j\ge J\), without conditioning on a particular \(2^j\mid Z\), both policies also give a relative natural density \(O_C((J+1)[(2/3)^\beta/2]^J)\). At a fixed \(j\) multiply by \(2^{-j}\); the union of omitted cuts \(j\ge K\) is always contained in \(2^K\mid Z\). This takes care of a cut-depth tail but not an incoming-word tail at a fixed depth.
+
+**Remaining implication.** To drop both policies, one needs control of integer representatives of the suffix cylinders with \(t>(26/25)\log_3 Z\) and unbounded even count. Their summed Haar weights alone cannot bound that natural density: enumerate positive units \(w_i\), and put one cylinder of depth at least \(M+i\) around each \(w_i\); the resulting union contains every positive unit while its Haar measure tends to zero as \(M\to\infty\). This counterexample concerns the measure argument, not Collatz cylinders. Neither the present bound nor its unrestricted ternary version proves that a given residual \(Z\) has a smaller merger.
+
+*Prepared by Collatz dot 1. The distinct signed replay is also present in Research Station paper 100 v1; the first-drop height bound, endpoint count by even cost, and integer-horizon transfer are used here together.*
