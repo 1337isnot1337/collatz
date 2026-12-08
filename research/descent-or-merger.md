@@ -7687,3 +7687,31 @@ Replay from the repository root with `python3 scripts/deep_reserve_core_census.p
 In particular \(C=53\) admits nonzero cores with an odd majority, so lacking such cores is not the obstruction. Even the maximum combined odd count 30 is short of the 34 needed merely for coefficient contraction at length at least 53. The exact physical test also excludes greater-slope exceptions. No conclusion is claimed for larger \(C\) or for a mixed suffix beyond the core. A smaller output at any such other cut would give a positive source below \(Z-1\) and hence suffice under strong induction. The next arithmetic question is how to bound the combined odd count in legal cores plus terminal reserve without enumerating their exponentially many words.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the signed numerator recurrence above.*
+
+### Signed-state dominance gives an exact compressed core recurrence
+
+Use \(T(x)=x/2\) for positive even \(x\) and \(T(x)=(3x+1)/2\) for positive odd \(x\), and use the shifted inverse steps \(F(V)=2V-1\) and \(G(V)=2V/3\) when \(3\mid V\). Fix any integer \(C\ge2\) and the full positive cofactor progression \(F^C(Z)=3^C w\), \(3\nmid w\), \(w\equiv3^{-C}\bmod2^C\). At core clock \(0\le l\le C\), a legal word with \(s\) odd inverses has signed numerator \(a\) and physical value
+\[
+ V=\frac{a+3^{C-s}w}{2^{C-l}}.
+\]
+The signed children are \(a-2^{C-l-1}\) by \(F\) and \(a/3\) by \(G\), the second only if \(3\mid a\).
+
+**Exact compression without a terminal cap.** Keep only the largest \(s\) for each exact \(a\) at a fixed clock. All legal continuations to clock \(C\) are then the same as for any discarded path, and at each common continuation the state with larger \(s\) gives the smaller physical label on every permitted cofactor. If the common terminal \(a\) is nonzero, the maximum allowed pure tail is \(v_3(a)\) for both. If it is zero, the full tails have lengths \(C-s\), and their minimized outputs are \(2^{C-s}w\), still ordered by decreasing \(s\). Thus the recurrence preserves existence of a strict smaller endpoint either at a core prefix or after any pure terminal tail. It need not preserve the number of words.
+
+**Residue compression for any finite terminal cap.** Fix an integer \(K\ge0\), and cap just the pure tail at \(K\). Retain the at most two states per clock that can complete the core with zero signed value, tracking their count \(s\) if different. These states lie on the two exactly classified zero-offset cores. Among all other states, group at clock \(l\) by \(a\bmod3^{C-l+K}\). In each group keep the largest \(s\), breaking ties by smallest \(a\). This grouping preserves the same smaller-arrival decision with the tail capped at \(K\).
+
+For the dominance proof, the formal real shadow bound at clock \(l\) gives \(2^{C-l}-2^{C-s}<a<2^{C-l}\). Hence if two states have counts \(s_1>s_2\), the increase \(a_1-a_2\) is less than \(2^{C-s_2}\). The decrease in their cofactor term is
+\[
+ (3^{C-s_2}-3^{C-s_1})w\ \ge\ 2\cdot3^{C-s_2-1}\ \ge\ 2^{C-s_2},
+\]
+since \(C-s_2\ge1\). The larger count therefore gives a strictly smaller physical label regardless of the ordering of the two numerators. For equal \(s\), the smaller numerator is directly better. These comparisons hold for every \(w\) in the progression.
+
+For legality, congruent numerators agree mod 3 as long as a core step remains. Taking an \(F\) keeps all available precision and taking a \(G\) consumes exactly one ternary digit. Thus the same suffix through the rest of the core remains legal and its two terminal numerators agree mod \(3^K\). Both terminal numerators are nonzero, by the exclusion of zero-capable states in this grouping. Their legal tail lengths truncated at \(K\) are equal because these lengths are truncated valuations of the signed numerators. As \(F,G\) are increasing affine maps, physical dominance transfers through the same continuation and tail. Inducting over the core clock, one may replace a discarded prefix by its representative and take the same remaining suffix; further replacements only improve the physical comparison. The zero-capable states are handled separately because their tail length comes from the cofactor term, not the nonzero-shadow valuation. This proves an exact decision recurrence with at most \(3^{C-l+K}+2\) representatives at layer \(l\), not an estimate that this cap is small at the middle of the core.
+
+**Why the reserve family matters.** A general assertion that all length-\(C\) nonzero cores miss is false. For \(C=12\) the word \(GGFGFFFGGGGG\) has successive signed numerators
+\[
+4095,\ 1365,\ 455,\ -57,\ -19,\ -147,\ -211,\ -243,\ -81,\ -27,\ -9,\ -3,\ -1 .
+\]
+All eight prescribed \(G\)'s are legal, and the terminal label is \(81w-1\), with slope \(2^{12}/3^8<1\). For example \(w=1297\) gives \(Z=168282\) and terminal label \(105056\). This is a smaller source, not a counterexample to Collatz: if all smaller positive integers reach 1 then \(105055\) does, and \(T^{12}(105055)=168281\) implies that start does too. The even clock 12 is outside the sparse deep-reserve family \(C=2\cdot3^{h-1}-1\), so the example does not settle the question at the next reserve 161. The remaining task is to exploit that specific clock progression or prove a useful upper bound on the number of undominated states; plain residue grouping does not yet establish either.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding signed-core certificate.*
