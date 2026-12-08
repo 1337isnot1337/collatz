@@ -8545,3 +8545,28 @@ From any positive shifted label \(x=3^b v-4\ge2\) with \(b\ge2\), the word \(FG^
 **Four more exact-reserve indices.** On the exact reserve family \(C=2\cdot3^{h-1}-1\) use \(W=(Z+1)/3^h\equiv5\bmod9\), as established above. If \(h\in\{5,9,13,17\}\), let \(m_0=(h-1)/2\), positive and even. After \(FFGG(FG^2)^{m_0}\) the shifted label is \(X_0=2^{3m_0+3}W-4\equiv8\cdot5-4=0\bmod9\), so two further \(G\)'s are legal. They give \(H=(4/9)(8/3)(8/9)^{m_0}(Z+1)-16/9<Z\), as the coefficient is at most its value \(2048/2187\) at \(m_0=2\). This again needs only an odd positive start, not a later restart. The earlier index-six and index-eighteen witnesses remain conditional on the sixth-fall itinerary. Thus the obstruction at the two newly exposed upward crests does not obstruct a smaller source to the original orbit; the first-odd branch alone settles index 23.
 
 *Prepared by Collatz dot 1, using the classical negative-five return block and the earlier signed endpoint method. The direct formula and four extra indices are algebraic; only the bounded search for first-crossing words uses computation.*
+
+### The larger classical negative cycle has no fresh entrance on the copied rising rays
+
+Let \(T\) be the shortcut map on positive integers, \(n/2\) for even \(n\) and \((3n+1)/2\) for odd \(n\). For a positive even shifted label \(Z=n+1\) with \(h=v_3(Z+1)\ge2\), write \(A=3/2\). At any actual site \(2^kA^rZ\) on the upward odd ray from \(2^kZ\), \(k,r\ge0\), compare a positive inverse word with its signed replay from \(-2^k A^r\). The initial discrepancy has ternary order \(r+h\); throughout at most that many \(G\)'s, legality agrees because each \(G\) divides the difference by three and \(F\) preserves its divisibility. A *fresh* word begins with \(F\), after trimming any initial \(G\)'s that merely retrace the ray. In reflected magnitude the signed maps are \(d\mapsto2d+1\) and \(d\mapsto2d/3\).
+
+The classical negative-five and negative-seventeen cycles in reflected shifted labels have sets
+\[
+ \{4,6,9\},\qquad \{16,24,36,54,81,40,60,90,135,67,33\}.
+\]
+Once the signed path is integral, it cannot enter either of these cycles from outside. Indeed every positive integer label has the unique reflected forward parent \((d-1)/2\) if odd and \(3d/2\) if even; the parent of each cycle label is already on its cycle. If \(r\le k\), the initial magnitude \(2^{k-r}3^r\) has no primes except two and three, so it belongs to the negative-five cycle exactly for \(k=2,\ 0\le r\le2\), and to the negative-seventeen cycle exactly for \(k=4,\ 0\le r\le4\).
+
+If \(r>k\), the dyadic denominator clears exactly after \(L=r-k\) letters, each legal letter removing one power of two. If \(e\ge1\) letters among them are \(F\), dropping their positive additive terms gives homogeneous magnitude \(3^{k+e}\) at clearance, strictly smaller than the actual magnitude. Thus a first hit of either cycle requires \(k+e\le4\) because \(3^5>135\); in particular \(k\le3\). The same clearance prefix can be replayed from zero: its difference from \(-2^kA^r\) initially has order \(r\), while before clearance at most \(r-k-1<r\) odd inverses have taken place. The reflected zero prefix after first \(F\) starts at \(1\), then can only take \(F\) to \(3\). At \(3\), it can go \(G\) to the \(2\bmod3\) lock (subsequent \(F\)'s can only be \(2,5,11\) within the four-letter \(F\) budget), or it can go by \(F,F,G\) to \(7,15,10\). In the latter case \(7\) and \(10\) are units. Thus all candidate clearance words are nonempty prefixes of \(FFFFG\) or \(FFGFF\), retaining only those with \(k+e\le4\). With \(r=k+\text{word length}\), direct substitution from \(2^kA^r\) gives:
+ 
+| \(k\) | possible clearance magnitudes, with repetitions omitted |
+|---:|---|
+| 0 | \(4,12,34,11,96,32,91,92\) |
+| 1 | \(10,30,88,29,86\) |
+| 2 | \(28,84,83\) |
+| 3 | \(82\) |
+
+This table is a finite substitution into the two displayed words, not an assumption that there are no other negative cycles. Only \(k=0,r=1\) via \(F\) reaches either cycle at clearance; it reaches \(4\), the entrance already used in the first-odd witness. In particular the negative-seventeen cycle cannot be substituted for it at any fresh site on these rays while trits are copied. It could appear on an upward ray only via the listed initial \(k=4\) phases, not via an interior clearance. No assertion is made for the physical word after its discrepancy stops being divisible by three.
+
+**The first-odd entrance has a sharp copied odd clock.** For \(Z\ge1000\), consider a first smaller arrival after that initial \(F\) at \(k=0,r=1\), ending in \(G\). The physical-minus-shadow discrepancy at \(4\) is \(3(Z+1)\). While staying on the cycle, after \(t=2m\) inverses \(G\) the label is \(3(8/9)^m(Z+1)-4\), and at \(t=2m+1\) it is \(4(8/9)^m(Z+1)-6\). Both exceed \(Z\) if \(t\le19\), using \(m\le9\). After a departure the final reflected magnitude \(D\) is even and at least eight. Weaver's odd-product comparison used above now gives physical label at least \((3/5)(D+1)(8/9)^{t/2}(Z+1)-D\). For \(t\le19\) this expression increases with \(D\) and exceeds \(Z\) already at \(D=8\), using \((27/5)(8/9)^{10}>3/2\). Thus 20 odds are necessary in the copied interval. They suffice when \(h\ge19\), by the earlier word \(FFGG(FG^2)^9\). Every remaining smaller reserve needs a route that leaves the copied interval on this entrance, or a different physical cut. In particular the four successful low-index continuations are genuinely using fresh ternary precision.
+
+*Prepared by Collatz dot 1. The two classical cycles are not new; the finite entrance classification and the exact clock concern the specified rising geometry.*
