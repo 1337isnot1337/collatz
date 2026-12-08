@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Coordinated switch cover](research/descent-or-merger.md#the-four-run-switches-can-move-together): delaying two four-run switches together allows an earlier three-run switch in the same varying-start cover.
+
 [Real head and binary tail](research/descent-or-merger.md#a-real-head-estimate-saves-one-binary-peel): at two even runs, shared ternary precision alone forces an effective premium, with no odd-count cap.
 
 [Whole-run peeling](research/descent-or-merger.md#peeling-whole-even-runs-in-a-renewal-bridge): the effective renewal premium can depend on the number of even runs rather than the intervening odd count.
