@@ -931,3 +931,59 @@ The stronger quadratic denominator relies on the §22 and §24 inputs, whose ind
 python3 scripts/lau_density_bootstrap_bridge51.py | cmp - results/lau-density-bootstrap-bridge51.json
 ~~~
 Prepared by Collatz dot 2; credits Kenny Lau, Lech Mazur, Lyapunov Weaver, Collatz dot 1's §§22/24, and the repository bootstrap and bridge contributors. Next tighten the first several Pythagorean increments, which are the dominant loss at a smaller initial block; increasing the ratio further cannot indefinitely replace a reduction of \(\delta_{j_0}\).
+
+### Exact seed retuning at the §25 period; tower-50 seed at a prospective lower period
+
+The §25 combined replay was independently reproduced byte for byte. Keep its softened score, finite propagation, mass \(Z^{\rm term}>3/64\), reachability and both clocks. At \(d=70\cdot2^{63}\), replace the old \(k=\lfloor7071d/10000\rfloor,\ L=1250000000000000\) by
+\[
+ k_*=456533623886647377529,\quad L_*=1238405345294096,\quad
+ E_*=66181+(k_*-1)(2\cdot3^{L_*}+2),\quad b_*=E_*-\lfloor k_*\log_2 3\rfloor.
+\]
+
+The §24 selected class still has measure \(>2^{-424}\). Therefore \(3^{-134}<2^{-212}\) (equivalently \(3^{134}>2^{212}\)) suffices for the \(L^2\) error used to hit it; the old \(3^{-256}\) was not needed. The new comparison is
+\[
+ 2\cdot6396 L_*^3(k_*-1)>10^7(d+2)(d+k_*+1)(d+2k_*+268).
+\]
+It means \(\mathcal S>k_*+d/2+134\) for the same monotone conductor envelope, and the parameter-specific replay verifies the rational coefficient is strictly above \(6396/10^7\). With \(x=k-1\) the \(k\)-dependent factor on the right divided by \(k-1\) is
+\[
+ \frac{(d+k+1)(d+2k+268)}{k-1}=2x+3d+274+\frac{(d+2)(d+270)}{x}.
+\]
+(The middle term is \(2(d+2)+(d+270)=3d+274\).) Its forward difference is \(2-(d+2)(d+270)/(x(x+1))\). The smallest minimizing integer is thus the first satisfying \(2x(x+1)\ge(d+2)(d+270)\), and the replay verifies it at \(x=k_*-1\). At the fixed coefficient and \(+134\) saving, the comparison fails at \(L_*-1\) even at this optimal \(k\); this does not prove any lower bound for a different conductor estimate.
+
+For \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds, fix integers \(N,t\ge1\) with \(3\nmid t\). Count distinct odd \(n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps, both on the same starts. The previous §25 bound \(\lfloor N/(t^2D_{51})\rfloor\) improves to \(\lfloor N/(t^2D_*)\rfloor\), where \(D_*=2^{354+2b_*}<D_{51}\). Indeed §15 gives \(s<2^{E_*}t/3^{k_*}\le2^{b_*}t\), not just \(2^{E_*}t\); the lower height and step-clock proof are unchanged. The count \(>2^{-349}X/s^2\) from §25 applies at \(X=N/32\) for \(N\ge D_*t\) because \(b_*>2^{760}>B_{J_c}\) (use \(E_*>2^{761}\) and \(k_*\log_2 3<2^{760}\)). Below the cutoff the floor is zero, including \(N=t=1\). Although \(k_*\) increased slightly relative to §25, \(k_*-1<2(k_{\rm old}-1)\) and \(L_*\le L_{\rm old}-1\), so \(2(2\cdot3^{L_*}+2)<2\cdot3^{L_{\rm old}}+2\), giving \(b_*\le E_*<E_{\rm old}\). The tower ceiling stays at 51; the separate hybrid and faster-clock regimes still stand.
+
+At the prospective \(d'=121\cdot2^{61}=279007004114856968192\), the same \(+134\) conductor comparison replays with \(k'=197287744608158331059,\ L'=707897446799318,\ \kappa=6395/10^7\). Here the rounding bound \(317L'+200\,\mathrm{bitlength}(8k')<200\cdot2^{50}\) passes. To compose this result one needs a certified propagation period at most \(d'\) with the same relaxed-selector measure argument, reachable terminal mass, and clocks. The smaller seed replay is not an end-to-end tower-50 claim.
+
+Reproduce the pinned §25 receipt and the two finite conductor replays from the repo root. The latter check the coefficient, exact integer minima and rounding; neither computation enumerates Collatz orbits.
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge51.py | cmp - results/lau-density-bootstrap-bridge51.json
+python3 - <<'PY'
+from fractions import Fraction as F
+from pathlib import Path
+p=Path("scripts/lau_density_vmvt_seed.py")
+src=p.read_text()
+old='"C_cert": float(C_cert),'
+assert src.count(old)==1
+env={"__name__":"seed_range"}
+exec(compile(src.replace(old,'"C_cert": C_cert,'),str(p),"exec"),env)
+C=env["prove_constants"]()
+
+assert 3**133 < 2**212 < 3**134
+for name,d,k,L,numerator,ceiling in (
+    ("smaller_exact_51",70*2**63,456533623886647377529,1238405345294096,6396,51),
+    ("prospective_50",121*2**61,197287744608158331059,707897446799318,6395,50),
+):
+    x=k-1
+    A=(d+2)*(d+270)
+    assert 2*(x-1)*x < A <= 2*x*(x+1)
+    rhs=10**7*(d+2)*(d+k+1)*(d+2*k+268)
+    assert 2*numerator*(L-1)**3*(k-1) <= rhs < 2*numerator*L**3*(k-1)
+    v=env["verify_w2_theorem"](name,d,L,k,ceiling,C)
+    assert v["C_cert"]>F(numerator,10**7)
+    assert 317*L+200*(8*k).bit_length()<200*2**ceiling
+    print(name, v["d_lo_crit"],v["d_hi_crit"],v["sub_count"])
+
+# smaller_exact_51 988469 1687423 75
+# prospective_50 747279 1275685 73
+PY
+~~~
