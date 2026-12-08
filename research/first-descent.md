@@ -651,6 +651,15 @@ python3 scripts/weight_eleven_refinement.py --weight12-depth26 | cmp - results/w
 python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth26.json --first-high 26 --max-high 4 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth26-up-to-four-high.json
 ```
 
+
+**Five-high-one layer at depth 26.** All 285 depth-26 residual classes with five further ones descend within 774 shortcut steps. At the same floor and cap the exact replay evaluates 24,678,360 partial nodes and 468,916,098 literal above-floor completions; it skips 28,514,363 below-floor literal completions. The bound is attained by the start with bits $0,1,3,4,20,23,24,94,113,179,196,295$ set; direct iteration also confirms its clock.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth26.json --first-high 26 --only-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth26-five-high.json
+```
+
+The 128 remaining classes have six, seven, or eight further ones (109, 17, and 2 classes). This is a least-counterexample restriction using the earlier slope-safe mergers, not a result on every start of weight twelve.
+
 ## Low-bit population bounds independent of total weight
 
 Let $T$ be the shortcut map on positive integers: $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. For every integer $H\ge1$, write $n=u+2^H v$ with $0\le u<2^H$ and $v\ge0$. If $u>1$ and its first strict descent occurs at $1\le j\le H$, the initial length-$j$ parity words of $n$ and $u$ agree. With $q$ odd departures their endpoint difference is $3^q2^{H-j}v$. Since the affine intercept is nonnegative and $T^j(u)<u$, $3^q<2^j$. Subtracting the starting difference $2^H v$ therefore gives $T^j(n)<n$. No restriction on the bits above $H-1$ is used.
