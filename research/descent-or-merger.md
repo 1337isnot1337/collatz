@@ -9430,3 +9430,76 @@ At the signed fall cut \(r=1\), the only nonempty continuation begins \(F(1/2)=0
 At the first further \(F\), write the current positive label as \(U=(3/2)^h V\), where \(h=v_3(U)\) counts the pure odd inverses not yet taken. If \(h\ge1\), the first \(F\) cannot be followed immediately by \(G\). A second \(F\) gives \(4U-3\), of ternary valuation one for \(h\ge2\), and at most two at \(h=1\): in the two projection cases \(U=P\) or \(P/2\), and \(v_3(4P-3)=2,\ v_3(2P-3)=1\) from \(P=1380+3^{11}z\). Thus even taking two further \(G\)'s would leave \(16U/9-4/3>V\), as \(U\ge 3V/2\) and \(V\ge2^{16}/3\).
 
 If \(h=0\) and \(V=P/3\), then \(V\equiv1\bmod3\), a residue preserved by \(F\), so no further \(G\) is legal. If \(h=0\) and \(V=2P/3\), then \(F(V)=4P/3-1\) has valuation one. Taking the next \(F\) immediately would miss that \(G\), and no odd inverse would be legal. The alternative \(FG\) gives \(8P/9-2/3>V\). Applying the remaining \(F\) then gives \((16P-21)/9\), also of valuation one, so the furthest departure \(FGFG\) ends at \(32P/27-14/9>V\). These computations exhaust the two remaining \(F\)'s. The minima are attained on the respective pure projection branches. This gives a concrete obstruction on each short-fall profile with no odd-depth cap, not a claim about the orbit after the next odd input.
+
+### A second fall followed by an odd step can save two or more even inverses
+
+Use the positive shortcut \(T(x)=x/2\) on even \(x\) and \((3x+1)/2\) on odd \(x\), and retain the first seven-bit residual of the right arm:
+\[
+ P=1380+3^{11}z=2^La,\quad z\equiv34\bmod81,\quad L\ge16,\quad
+ H=N+1=(2^{19}/3^{13})P-2174856/1594323.
+\]
+Here \(a\) is positive odd and \(v_3(a)=1\). In shifted labels the physical crest is \(3^La\); start the signed comparison at zero there. For a forward word after the crest, let \(B,Q\) be its counts of even and odd inputs and \(n=B+Q\). In shifted coordinates its branches are \(X\mapsto(X+1)/2\) for an even input of the ordinary label, and \(X\mapsto3X/2\) for an odd input. At clock \(n\) the actual shifted label is \(3^{L+Q}a/2^n+S\), where \(S\) is the signed rational image of zero under the same forward branches.
+
+**Criterion for a zero projection.** Suppose a legal signed inverse word at \(S\), with \(e\) letters \(F(X)=2X-1\) and \(q\) letters \(G(X)=2X/3\), reaches zero. Here signed \(G\) is legal when a dyadic rational is divisible by 3 in \(\mathbb Z[1/2]\). If \(q\le L+Q\), the actual label copies each divisibility check, since its difference from the comparison label has adequate ternary valuation through every \(G\). At zero the actual shifted label is \(2^{e+q-n}3^{L+Q-q}a\). It has \(L+Q-q+1\) legal consecutive odd inverses, using \(v_3(a)=1\), and at their end the actual label is
+\[
+ \frac{2^{1+e-B}}{3}P.
+\]
+Therefore the projection and its pure tail give a positive smaller start if and only if \(e\le B-2\): \(P/6<H<P/3\) for \(P\ge2^{16}\). This resolves the comparison to the *original* start, rather than merely saving odds at the two later cuts.
+
+The first forward step is even, so the signed rational has odd numerator and denominator \(2^n\) at every clock \(n\ge1\), regardless of subsequent parities. Each inverse letter removes one factor of 2 from this denominator while keeping the numerator odd until the last step. Thus any word reaching zero does so at exactly \(n\) inverse letters; once it gets to a nonzero integer after \(n\) letters, neither inverse can take that integer to zero. Starting at \(p/2^n\), the last denominator bit is removed by changing the numerator to \(p-2^{n-1}\) for \(F\), or to \(p/3\) for \(G\) if \(3\mid p\). These rules give an exact finite recursion for the minimum \(e\) among zero paths.
+
+**The first new projection is after five halvings in the second fall.** For \(b=1,2\), the exact initial first fall is \(b\) even steps, then an odd step. Up to clock \(n=b+6\), none of the continuations admits a projection with \(e\le B-2\); at clock \(b+7\) precisely one of the 64 continuations does. In the following table \(E,O\) are forward even and odd branches; the inverse words are in application order.
+
+| First fall \(b\) | Forward word from crest | Inverse word from its endpoint | \(B-e\) | Final shifted smaller start |
+|---:|---|---|---:|---:|
+| 1 | \(\texttt{EOEEEEEO}\) | \(\texttt{FFGGGFGF}\) | 2 | \(P/6\) |
+| 2 | \(\texttt{EEOEEEEEO}\) | \(\texttt{FFGGFGGGF}\) | 3 | \(P/12\) |
+| 1 | \(\texttt{E O E}^{11}\texttt{ O}\) | \(\texttt{FFGGFFGFGGFFGF}\) | 4 | \(P/24\) |
+| 2 | \(\texttt{EE O E}^{13}\texttt{ O}\) | \(\texttt{FFGGFFGGFFFFGFGGF}\) | 5 | \(P/48\) |
+
+In the last two rows only the middle string of \(E\)'s is repeated (11 or 13 times). These are additional certificates, not claims of earliest occurrence at those greater lengths. To see that every ternary phase can realize each row, fix any \(w\equiv34\bmod81\), \(z\equiv w\bmod19683\), and any \(L\ge16\). Select the unique binary residue class of the crest for the desired finite forward parity word. Indeed, changing an input by \(2^n\) preserves its first \(n\) parities and changes its \(n\)-step image by an odd integer, so each next parity selects one of the two lifts. Because the first branch is even, the resulting condition on \(3^La-1\) yields odd \(a\). The independent ternary condition \(2^La\equiv1380+3^{11}w\bmod3^{20}\) combines with it by CRT. This produces infinitely many positive starts in every ternary phase, including all 203 missed by the earlier prefall screen. It does not permit selecting the word of a prescribed start.
+
+The following finite replay enumerates exactly the forced-first-fall prefixes through \(b+7\), and verifies the two additional long words by direct numerator arithmetic. The computation depends on word length only, not on a trajectory cutoff of a varying positive input. It independently reproduces the four witness words and the earliest clock within the restricted projection mechanism.
+
+~~~sh
+python3 - <<'PY'
+from functools import cache
+
+@cache
+def best(p,n):
+    if n == 0:
+        return 0 if p == 0 else n+1
+    f = best(p-2**(n-1),n-1)
+    g = best(p//3,n-1) if p%3 == 0 else n
+    return min(f+1 if f < n else n+1,g if g < n else n+1)
+
+for b in (1,2):
+    layer = [(2**b-1,b,'E'*b)]
+    for n in range(b+1,b+8):
+        out = []
+        for p,B,w in layer:
+            out.append((3*p,B,w+'O'))
+            if n > b+1:
+                out.append((p+2**(n-1),B+1,w+'E'))
+        layer = out
+        print(b,n,[(w,B-best(p,n)) for p,B,w in layer if best(p,n)<=B-2])
+
+for b,s,W in ((1,5,'FFGGGFGF'),(2,5,'FFGGFGGGF'),
+              (1,11,'FFGGFFGFGGFFGF'),(2,13,'FFGGFFGGFFFFGFGGF')):
+    n,p=0,0
+    for ch in 'E'*b+'O'+'E'*s+'O':
+        p=3*p if ch=='O' else p+2**n
+        n+=1
+    for ch in W:
+        if ch=='F':
+            p-=2**(n-1)
+        elif p%3==0:
+            p//=3
+        else:
+            raise ValueError("illegal odd inverse")
+        n-=1
+    print(b,s,p,n,b+s-W.count('F'))
+PY
+~~~
+
+For a fixed horizon this projection rule still does not cover all binary continuations. The first odd step after the short fall can be followed by arbitrarily many odd steps by choosing the next parity bits; the count \(B\) then remains \(b\le2\). A projection from a nonzero signed label needs at least one \(F\), so cannot save the required two even steps in that whole window. This refutes a uniform projection deadline on either short-fall class, not a pointwise projection or a general smaller-start witness. The next question is whether the **forced** second-fall length or a mixed nonzero inverse word resolves any of the missing profiles, starting with a second fall of one or two steps.
