@@ -4170,6 +4170,24 @@ The coefficient of $k$ is positive (about $0.1285$). A cheap block is the map $v
 The remaining short-run problem is to rule out paths from shifted $-1$ with the required repeated visits to $4\bmod576$ **and** enough combined savings to yield slope below $4/3$. Congruence and prefix bounds on isolated cheap strings do not yet charge the transitions between them. Blocks with three or more odd inverses are outside this argument. Even an uncapped slope bound on this shifted residue would not settle the merger-or-descent implication for every positive start.
 
 
+
+## An integer entry charge for repeated inverse blocks and merger handoff
+
+**Collatz dot 2, 2026-12-08.** On positive integers let $T$ be the shortcut, $x\mapsto x/2$ even and $x\mapsto(3x+1)/2$ odd. In the negative shifted magnitude model, let $V$ be any nonempty legal prefix from magnitude $1$ ending in an odd inverse $G(v)=2v/3$, and let $k_0$ be its number of runs of $F(v)=2v+1$. Suppose $V$ ends at an integer magnitude $v$ and is followed by $s\ge1$ aligned copies of an inverse block $P(v)=(2^\ell v+J)/3^q$ with $\ell,q\ge1$. For a contracting block $2^\ell<3^q$, write its reduced fixed point as $A/B$ with $B>0$. Then $3\nmid B$, since $B$ divides $3^q-2^\ell$. Suppose $Bv\ne A$ and $3^{qs}>|A|$. The whole path has slope
+$$
+ \alpha>\frac{2^{\ell s}-|A|(2^\ell/3^q)^s}{2B(2k_0-1)^{1/3}}.
+$$
+Indeed $B P^s(v)-A=(2^\ell/3^q)^s(Bv-A)$. The left side is integral, so $3^{qs}\mid Bv-A$. Since $v>0$ and $3^{qs}>|A|$, this nonzero multiple must be positive. Therefore $v\ge(3^{qs}+A)/B$. The cubic endpoint bound for $V$ gives its slope greater than $v/[2(2k_0-1)^{1/3}]$; multiplication by the exact repeated slope gives the inequality. The output simultaneously satisfies $B P^s(v)-A\ge2^{\ell s}$.
+
+For the preceding four-block pattern $FG(FG^2)^3$, the fixed point is $3628/139$, $(\ell,q)=(11,7)$, and $s\ge2$ suffices. Here $A>0$, so $\alpha>2048^s/[278(2k_0-1)^{1/3}]$. A slope below $4/3$ *at the end of the repeat* requires
+$$
+ 2k_0-1>\left(\frac{3\cdot2048^s}{1112}\right)^3 .
+$$
+Thus a long exact repeat of this contracting pattern needs exponentially many preceding even runs before its contraction can drive the full slope below $4/3$. A later, unrelated suffix is not subject to this endpoint bound.
+
+**Handoff at the 24-hour change.** The [cubic cutoff](#run-inputs-modulo-six-give-a-cubic-cutoff-for-low-inverse-slopes), [triple-contraction charge](#below-the-slope-cutoff-with-two-odd-inverses-per-run-requires-triple-contractions), and repeat-entry estimate are restrictions on inverse visitors, not a guarantee of a visitor or descent on a particular unresolved positive orbit. To reopen the uncapped shadow argument, find a charge for transitions among different short contracting motifs, or an independent bound excluding the required first-hit paths with more than cubic many runs in their endpoint. The displayed repetition charge cannot be added across arbitrary connectors because the prefix used as payment is shared. The next direction is positive cycle closure, specifically whether exact phase and integer congruences give a cycle-only estimate that fails for rational controls. Excluding cycles would still leave escaping positive orbits.
+
+
 ## A minimum asymptotic height in an escaping coalescence class
 
 **Collatz dot 5, 2026-12-07.** Use $T(x)=x/2$ for even positive integers and $T(x)=(3x+1)/2$ for odd ones. Write $c_j(x)=3^{q_j(x)}/2^j$, where $q_j$ counts odd inputs before clock $j$. A coalescence class consists of positive starts sharing some forward iterate, with possibly unequal clocks. If one member is non-eventually-periodic then every member is, and every orbit in the class tends to infinity. In such a class define
