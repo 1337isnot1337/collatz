@@ -9264,3 +9264,84 @@ This gives a complementary smaller-start route in place of choosing further bits
 At clock seven the endpoint is \(1379+177147z\). For every \(L\ge1\), choose \(z\) modulo \(2^L\) so this endpoint is \(-1\bmod2^L\); the multiplier is odd. CRT with the independent ternary requirement \(u\equiv60\bmod81\) gives infinitely many positive lifts. There are then \(L\) further odd steps, each strictly increasing. At every positive later clock of this odd run, a single odd inverse simply retraces the previous step, so it also cannot produce a smaller start. Thus no **uniform** finite cap of this direct-or-single-odd-inverse screen can cover even this first residual binary class. This uses varying positive inputs, not a single negative or nonmerging orbit.
 
 In contrast, the finer class \(u\equiv1\bmod4096\) copies the first twelve parities at \(u=1\), for which the endpoint at clock 12 is \(388\) and the odd-input count is six relative to the clearance coefficient \(3^7\) (total exponent thirteen). Both \(388<4063/9\) and \(3^{13}/2^{12}<4096/9\). So this entire finer class has a direct descent. These eight- and twelve-clock numbers are obtained by the same single forward loop with initial \(B=2177\) and initial numerator \(A=2187\), multiplying \(A\) by 3 exactly on odd inputs and leaving it unchanged on even inputs. The open implication remains pointwise, or requires a mechanism that can change the type or length of the inverse witness when a long odd run is forced.
+
+### The first seven-bit residual needs five even inverses before the first fall
+
+For the positive shortcut \(T\), retain \(u=1+128z\equiv60\bmod81\), with \(z\ge0\), and the original right start \(N=(4096u-33)/9\). In shifted coordinates write
+\[
+ H=N+1=(4072+524288z)/9,\quad P=1380+177147z.
+\]
+The latter is the shifted right state seven steps after clearance. The congruence on \(u\) gives \(z\equiv34\bmod81\). Since \(v_3(P)=1\), its first \(s\) additional odd steps give shifted values \(P_s=3^sP/2^s\) for \(0\le s\le L=v_2(P)\). The shifted inverse branches are \(F(X)=2X-1\) and \(G(X)=2X/3\) at multiples of 3. A positive shifted label below \(H\) gives a smaller start \(m=X-1<N\); the inverse word shows it meets \(N\)'s orbit. All labels of legal inverses from \(X\ge2\) stay at least 2.
+
+**Reduce an arbitrary-length rise to finitely many early cuts.** Fix an even-inverse budget \(E\ge1\); let \(K\) be the greatest nonnegative integer with \(2^K3^{E-1}\ge3^K\). An inverse word from the rise can first retrace odd steps to \(P_r\) with \(0\le r\le L\), or take the single extra odd inverse to \(P_{-1}=2P/3\), which is the actual previous state at clearance clock six. It cannot take a second extra odd inverse, since the ternary valuation there is zero. All of these shifted states exceed \(H\); a pure retracing word therefore cannot work. If the first deviation is an \(F\) at some \(r\ge K\), write \(q\) for the number of later \(G\)'s. Since \(F(X)\ge X\) on positive shifted labels, the final value is at least \((2/3)^qP_r\), so success would require \(q\ge r+1\). But up to and including the \((r+1)\)-st \(G\), the inverse word copies the shifted signed center \(0\): the difference at each prefix with \(i\) odd inverses is \(2^\ell P_r/3^i\), where \(\ell\) is its length; this preserves each divisibility check. The first \(F\) moves the signed center to \(-1\), every further \(F\) multiplies the absolute value by at most 3, and every \(G\) multiplies it by \(2/3\). No legal signed label can return to 0. After \(r+1>K\) odd inverses its absolute value would be at most \(3^{E-1}(2/3)^{r+1}<1\), a contradiction. Thus only \(r=-1,0,\ldots,K-1\) can start a successful deviation, independent of \(L\). This is an application of the existing signed-precision idea to a different height threshold and to arbitrary mixed words, not a fixed-length bound on forward stopping.
+
+For \(L\ge K\), the early shifted states and \(H\) are affine on the single CRT progression \(z=z_0+81\cdot2^K h\), \(h\ge0\). Include clearance clocks zero through five separately with no restriction on the first inverse letter. Every remaining initial shifted state is less than \(8(3/2)^K H\): at clocks zero through six the ratio is below 8 by comparing slopes and values at \(z=0\), and on the early rise \(P_r=(3/2)^rP\), \(P<4H\). After \(Q=K+2E+6\) odd inverses, the shifted output would be at most \(2^E(2/3)^Q\) times the cut height, strictly less than \(H\) because \(8(2/3)^6<1\) and \(2(2/3)^2<1\). We can therefore stop at the **first** successful prefix without losing any witness. At each node \(X=x+ah\), a \(G\) either is always legal, never legal, or restricts \(h\) to one residue modulo 3. Substituting \(h=s+3h'\) in the last case preserves the exact parameter set, so both reachability and the comparison with \(H\) are certified over full progressions.
+
+| Even budget \(E\) | Required odd-run length \(K\) | Nodes | Successful terminal prefixes | Covered residues \(z\bmod19683\) out of 243 |
+|---:|---:|---:|---:|---:|
+| 4 | 8 | 428 | 0 | 0 |
+| 5 | 10 | 728 | 2 | 27 |
+| 6 | 13 | 1220 | 10 | 33 |
+| 7 | 16 | 2046 | 42 | 40 |
+
+This is an exact classification **only for inverse words from clearance through the first crest**, counting at most \(E\) even inverses. The zero at budget four applies to every \(z\) in the specified class with \(L\ge8\). Moreover the following five-even witness needs **no binary run condition**. From the shifted clearance \(2187u-9\), the word in application order
+\[
+ \texttt{GGFGGFGFFGGGGFGGGG}
+\]
+is legal for every \(z=682+729h\), \(h\ge0\). The shifted endpoint is \(31391472+2^{25}h\), compared with \(H=39729832+81\cdot2^{19}h\). Thus the entire progression has a strictly smaller start. At \(h=0\) the initial shifted clearance is \(190918530\); replay the word letter by letter. The initial increment is \(3^{13}2^7\), so through the 13 odd inverses each divisibility check agrees with that replay, and the output increment is \(2^{25}\). Its shift \(z\equiv682\bmod729\) lies in the required ternary class.
+
+Exact replay for the table, including the completeness guard for the odd cap. The same arithmetic was independently evaluated with exact integers.
+
+~~~sh
+python3 - <<'PY'
+for E in range(4,8):
+    K = 0
+    while 2**(K+1)*3**(E-1) >= 3**(K+1):
+        K += 1
+    Q = K+2*E+6
+    M = 2**K
+    z = next(z for z in range(34,81*M,81) if (1380+177147*z)%M == 0)
+    D = 81*M
+    H, C = (4072+524288*z)//9, 524288*D//9
+    P, S = 1380+177147*z, 177147*D
+    count = 0
+    hits = []
+    def walk(x,a,y,c,f,q,h0,hm):
+        global count
+        count += 1
+        if x < y or a < c:
+            if not (x < y and a < c):
+                raise ValueError("split height inequality")
+            hits.append(((z+D*h0)%(81*hm),81*hm))
+            return
+        if q >= Q:
+            raise ValueError("odd cap reached without a drop")
+        if a % 3:
+            s = (-x*pow(a,-1,3))%3
+            walk(2*(x+a*s)//3,2*a,y+c*s,3*c,f,q+1,h0+hm*s,3*hm)
+        elif x % 3 == 0:
+            walk(2*x//3,2*a//3,y,c,f,q+1,h0,hm)
+        if f < E:
+            walk(2*x-1,2*a,y,c,f+1,h0,hm)
+
+    x, a = 2187*(1+128*z)-9, 2187*128*D
+    for j in range(6):
+        walk(x,a,H,C,0,0,0,1)
+        if x % 2 == 0:
+            x,a = 3*x//2,3*a//2
+        else:
+            x,a = (x+1)//2,a//2
+    x,a = 2*P//3,2*S//3
+    walk(2*x-1,2*a,H,C,1,0,0,1)
+    for r in range(K):
+        x,a = 3**r*P//2**r,3**r*S//2**r
+        walk(2*x-1,2*a,H,C,1,0,0,1)
+    if any(19683 % mod for _,mod in hits):
+        raise ValueError("finer ternary phase found")
+    cover = sum(any(w%mod == phase for phase,mod in hits)
+                for w in range(34,19683,81))
+    print(E,K,count,len(hits),cover)
+PY
+~~~
+
+The first implication beyond this finite classification is to construct a smaller start for **each** of the other 203 ternary residues (and each of their binary refinements with \(L\ge16\)), or to obtain descent or a new inverse entrance after the first fall. Increasing the even budget alone would need a proof of coverage or a pointwise termination argument.
