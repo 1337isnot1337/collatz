@@ -593,6 +593,25 @@ The joined replay evaluates 10,484,621 partial nodes and 201,270,815 literal abo
 python3 scripts/weight_eleven_first_bit_workers.py --worker /tmp/weight-sparse-prefix --jobs 5 --max-room 20 | cmp - results/weight-eleven-first-bit-room20.json
 ```
 
+
+**First-bit groups 42 and 44 of parent 27.** Fix $u=27+2^p$ for $p=42,44$ and add exactly six further ones, all above $p$. The same sparse-tail induction gives the following independently matched rows.
+
+| First higher bit | Partial nodes | Literal completions at or above floor | Skipped below floor | Sharp clock |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 471,641 | 8,540,150 | 95,318 | 647 |
+| 44 | 2,449,619 | 48,482,599 | 118,490 | 845 |
+
+The 845-step witness has bits $0,1,3,4,44,64,88,176,179,339,425$ set, verified by literal iteration. The seven-high-one families now leave first bits $45,46,49,51$ for parent $27$ and $44$ for parent $71$. The eight six-high-one classes at depth 42 are separate.
+
+```sh
+for p in 42 44; do
+  /tmp/weight-sparse-prefix "$((27+(1<<p)))" 6 2000 "$((p+1))"
+done | cmp - results/weight-eleven-first-bit-27-42-44.txt
+for p in 42 44; do
+  /tmp/weight-eleven-gmp "$((27+(1<<p)))" 6 2000 "$((p+1))"
+done | cmp - results/weight-eleven-first-bit-27-42-44.txt
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
