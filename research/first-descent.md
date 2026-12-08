@@ -5472,3 +5472,35 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 113 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-clock113.json
 ~~~
+
+
+### Four more depth-94 six-high classes and a finite-tree criterion
+
+Use the shortcut map $T$ on positive integers, halving evens and sending odd $x$ to $(3x+1)/2$. In each row, for **every** positive $n\ge 2^{71}$ in the stated residue modulo $2^{94}$ with at most twelve ones below bit $H$, there is an outgoing time $a\le H$ with $T^a(n)<n$ or $T^a(n)=T^b(m)$ for some $b\ge0$ and $0<m<n$. The literal clock is the first drop of the residue itself, not the clock bound for its lifts.
+
+| Residue | Literal clock | $H$ |
+| --- | ---: | ---: |
+| 1237940039285380824654938139 | 116 | 807 |
+| 2475880078570760558388183111 | 118 | 872 |
+| 2475880078570830918542426139 | 121 | 688 |
+| 1237940039285380309258862663 | 123 | 944 |
+
+Both exact block widths agree on 22,955,764 partial nodes, 495,988,031 literal completions, and 8,913,404 merger cuts, with zero below-floor leaves. Scalar iteration confirms the representative clocks and the literal clock of each maximum witness. The replay only takes these four representative clocks from the pinned depth-94 mask; it lifts the recorded partial certificates by the preceding bit-budget induction and aborts at a required clock beyond 2,000. These four are excluded for a least nonconvergent start under their respective bit bounds, since all smaller positive starts would already reach 1. That leaves 34 depth-94 classes (24 five-high, six six-high, four seven-high) and five depth-90 classes in this branch. The next six-high clocks are 126, 127, 129, 153 and 180 (two representatives at 127).
+
+~~~sh
+set -o pipefail
+# Build the two inner workers as in the preceding depth-94 section.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth94-seven-high.json --first-high 94 --high 6 \
+  --clock 116 118 121 123 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth94-seven-six-clock116-123.json
+~~~
+
+**What would suffice for the entire sparse tree.** Fix $d\ge 1$, $1<u<2^d$ and $k\ge0$. Let $S$ consist of all $u+\sum_{p\in P}2^p$ with finite $P\subseteq\{d,d+1,\ldots\}$ and $|P|\le k$. Call a witness at $a$ admissible if it is a strict descent, or is a smaller-source meeting with outgoing odd count $q$, incoming length $b$ and odd count $r\le q$, and $2^b3^{q-r}\le 2^a$. Then the following are equivalent:
+
+1. Each $v\in S$ has an admissible witness at some finite time (which may depend on $v$).
+2. There is an $H\ge d$ such that **every** positive integer congruent to $u$ modulo $2^d$ with at most $k$ ones in positions $d,\ldots,H-1$ has an admissible witness by $H$.
+
+For (1) implies (2), at a partial seed $v$ whose next allowed bit starts at index $\ell$, choose an admissible witness at $a$. Any completion with no next one below $a$ is $v+2^as$ for $s\ge0$. The common outgoing parity word sends the lift to the old target plus $3^qs$; a strict descent remains strict by its slope below one, and a meeting stays smaller by increasing its incoming seed by $2^b3^{q-r}s\le2^as$. Otherwise the first new one is at one of the finitely many indices $\ell\le p<a$. Recurse at $v+2^p$ with next allowed index $p+1$ and one fewer available bit. At zero remaining bits there are no children. All partial seeds belong to $S$, so every requested witness exists by (1). Induction on the number of remaining bits gives a finite tree. Take $H$ to be the maximum of $d$ and its witness clocks. Follow the low $H$ bits of any integer in (2); every followed child consumes one of the at most $k$ ones, and every witness lifts when the next one is past its clock. This gives (2). The reverse implication is immediate from the global bit bound in $S$. The same proof gives the equivalence with strict descent alone if admissible is replaced by strict descent in both clauses.
+
+The argument requires a witness at each partial seed, not a density result on the set of all integers. A matched ternary merger alone is not a substitute: $3$ is a smaller predecessor of $5$, but this single inverse-odd word at clock zero fails for the arbitrarily close dyadic lifts $5+2^Hs$ with $3\nmid s$. This is a counterexample to transport of that word, not to coverage by other words. A finite clock cap neither proves that an unclosed seed lacks every witness nor establishes (1) for the remaining roots. The next pointwise step is to find an admissible certificate for each still-uncovered sparse completion, or a separate descent argument that covers them.
