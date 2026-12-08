@@ -9180,3 +9180,17 @@ PY
 ~~~
 
 The table and repeat classification were independently evaluated using exact integer arithmetic. Replacing the center by the first occupied binary digit sometimes closes a subprogression but is not a cover of the prescribed cofactors, even among valuations below 17. Next: choose a second occupied digit without taking it freely, or find a complementary certificate for the first failed valuation \(d=2\).
+
+For \(d=2\), the first two occupied bits give anchors \(t=4+2^k\), \(3\le k\le18\). The same replay with those inputs (replace \(2^{47+d}\) by \(2^{47}(4+2^k)\), looping and printing \(k\)) gives the following seven matches. The other nine comparisons stop on a repetition of the augmented state before a match.
+
+| \(k\) | \(i\) | Endpoint | Common exponent |
+|---:|---:|---:|---:|
+| 6 | 135 | 17259361630319833814 | 92 |
+| 8 | 269 | 280927213193 | 159 |
+| 10 | 80 | 410925942387048019355660 | 64 |
+| 11 | 139 | 292964972967598061438 | 94 |
+| 14 | 222 | 108933405877775 | 131 |
+| 15 | 98 | 983614136656036862171639 | 73 |
+| 17 | 106 | 1244772682840255890535697 | 77 |
+
+For each row \(i-47>k\), so \(t\equiv4+2^k\bmod 2^{i-47}\) preserves the exact positions of the first two bits. The same affine proof and CRT apply. This repairs some \(d=2\) subprogressions but fails already at the anchor with \(k=3\); a forced-bit coverage principle is still missing.
