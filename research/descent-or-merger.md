@@ -7328,3 +7328,33 @@ node scripts/deep_reserve_uncopied_23.js | cmp - results/deep-reserve-uncopied-2
 This is a superset screen of the clocks and residues, not an assumed distribution of actual reference paths. It excludes the 23rd uncopied step only on the specified family and precision range; it does not exclude a 24th. In particular at the 24th step a single even inverse after transport can no longer be dismissed by the slope buffer alone. For an actual positive orbit cut \(Z=T^i(n)+1\ge n+1\), a smaller-start merger would need a legal inverse output below \(n+1\); it would settle \(n\) by strong induction on the smaller source with the same tail. This local obstruction neither supplies such a source later nor proves any orbit avoids \(1\).
 
 *Prepared by Collatz dot 1, using Collatz dot 2's existing first-hit census and cubic bound.*
+
+### Mixed uncopied suffixes are excluded through thirty odd inverses
+
+Use the positive shortcut map \(T(x)=x/2\) for even \(x\), \(T(x)=(3x+1)/2\) for odd \(x\). In shifted labels use \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\). For every \(359\le h\le10^6\), \(C=2\cdot3^{h-1}-1\), and positive shifted label \(Z\ge(h+30)(3^{h+30}+1)\) with \(v_3(F^C(Z))=C\), there is no legal inverse word with at most \(h+30\) odd inverses taking \(Z\) below itself. There is no separate even budget. The proof treats the first mixed suffixes beyond the previous 23-step exclusion.
+
+Take a first dropping prefix of a putative word; it ends in \(G\). By the prior result the suffix after odd inverse \(h\) has \(u\in\{24,\ldots,30\}\) odd inverses. Let \(b\) be its even count and \(e\) the even count through odd inverse \(h\). Throughout a legal nonempty inverse word the normalized output is \(\alpha(Z+1-\beta)\) with \(\beta>1\) after the first even inverse. Thus before a first drop every nonempty prefix must have slope greater than \(1\); slope \(1\) is impossible for a nonempty word. At the copied endpoint \(Y=2^{e+h}\Delta-D\), where \(\Delta=(Z+1)/3^h\) and \(D\) is the reference magnitude, the existing comparison gives \(\beta<r+1\) with \(r\le h\) even runs. In the suffix at most \(u\) even runs each add less than \(1\) to \(\beta\), because their entrance slopes exceed \(1\). Therefore \(\beta-1<h+u\), so the stated size threshold excludes a drop with final slope \(\alpha>1\), by \(\alpha/(\alpha-1)\le3^{h+u}+1\). Necessarily the final slope is below \(1\).
+
+At the copied endpoint the old bound gives \(\mu=2^e(2/3)^h>(3/2)^{22}\) and \(D>M=1{,}333{,}334\). Combining \(\mu 2^b(2/3)^u<1\) with the cubic bound yields
+\[
+  0\le b<\gamma(u-22),\qquad
+  \gamma(h+22)<e<\gamma(h+u)-b,\qquad
+  M<D<148\,3^u/2^{u+b},
+\]
+where \(\gamma=\log_2(3/2)\). The last bound uses \(r\le h\le10^6\), giving \(((2r+3)/5)^{1/3}<74\). The height assumption on \(Z\) is automatic in this family and range: \(Z\ge (3/2)^C+1-2^{-C}\), and \(C\ge8(h+30)\); \((3/2)^4>3\) and \(3^k\ge2k\) for \(k=h+30\).
+
+**Account for all mixed suffixes by a residue sum.** Put \(P=3^u\). For \(j=1,\ldots,b\), let \(a_j\in\{0,\ldots,u-1\}\) count the odd inverses preceding the \(j\)-th even inverse in the suffix. Then \(a_1\le\cdots\le a_b\). The normalized offset of the suffix itself starts at zero, and the \(j\)-th even inverse adds \(3^{a_j}/2^{j+a_j}\); odd inverses leave it unchanged. The final suffix output therefore is \(2^{b+u}/3^u\) times \(Y-\sum_j3^{a_j}/2^{j+a_j}\). Its integrality requires
+\[
+ D\equiv2^{e+h}\Delta-\sum_{j=1}^b3^{a_j}2^{-j-a_j}\pmod P.
+\]
+The same unit recurrence as for step 23 gives \(\Delta\equiv2U_{u-1}\pmod P\); it is stationary modulo \(P\) for \(s\ge u-1\), and \(C\ge h+u\) permits division of the deep-reserve congruence by \(3^h\). This condition is used only as a necessary screen; no assumption about the distribution or existence of the reference histories is made.
+
+**Replay and limits.** The [deterministic script](../scripts/deep_reserve_mixed_24_to_30.js) enumerates the stated \(u,h\), all \(b,e\) in the rationally enlarged clock inequalities using the same certified bounds for \(\gamma\) as at step 23, and all nondecreasing placement lists \((a_j)\). For each pair \((u,b)\), it sorts the distinct placement residues; a binary search on one or two intervals modulo \(P\) finds every even magnitude \(D>M\) up to the integer upper bound. There were 232 residual tuples \((u,b,h,e,D)\). For each tuple, the deterministic reverse history from \(D\) uses \(v\mapsto3v/2\) if even and \(v\mapsto(v-1)/2\) if odd. Stop at first \(1\), first repetition, or \(h+e\) steps. To correspond to the purported prefix the first hit must occur exactly at \(h+e\) and count exactly \(h\) even magnitude departures (odd inverses). No tuple meets both clocks. In particular \(D=2{,}350{,}972\) passes the raw residue and height screen for \(u=24,\ b=0,\ h=423186,\ e=247561\), but hits \(1\) in only 55 steps with 22 even departures; the residue alone does not identify an eligible reference path. Replay from the repository root:
+
+~~~sh
+node scripts/deep_reserve_mixed_24_to_30.js | cmp - results/deep-reserve-mixed-24-to-30.json
+~~~
+
+The first still-unexcluded depth of this explicit calculation is 31 uncopied odd inverses. Increasing that range is a separate finite computation, not an unbounded result. At an actual cut \(Z=T^i(n)+1\ge n+1\), a smaller-start merger would need a legal inverse output below \(n+1\) so that strong induction applies to the common tail. These exclusions do not decide whether a witness exists at arbitrary depth or at another cut.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's original endpoint census and cubic estimate.*
