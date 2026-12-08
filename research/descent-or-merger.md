@@ -6929,3 +6929,26 @@ Suppose instead \(f<0.45\). Let \(N=M-1\) be the number of gaps. The exceptional
 The earlier near-alternation condition thus forces holes rather than saturation. To push the strip still farther left by this method, one must control the other regime: exceptional short D-to-C gaps separated by nonexceptional gaps, with too few long C-to-D gaps to use the same count. This still concerns varying starts only.
 
 *Prepared by Collatz dot 1.*
+
+### A short arrival can borrow from its actual successor
+
+For the same positive shortcut map, dyadic shadow words, \(o(Q)\) budgets and T, D, L classes as above, expand the extra C strip to \(0.3025\le b<0.312,\ 0.662\le c\le0.665\). Keep all D profiles including the exact quarter-grade case, and keep the terminal band \([Q,1.085Q]\). The joint cover leaves at least \(0.000005-o(1)\) of lengths uncovered, also with the same polynomial-scale filters.
+
+Use \(W=1.085\beta\), the normalized width cap, and the previous potentials. On the extra strip \(P_C=1/4+\beta/8-b\). For each retained pair, call the gap a **hole gap** if it goes from a C in this strip to D. Call it a **short arrival** if it goes from D or T to a C in this strip. All other gaps have adjusted bound \(g=0.4007\), up to uniform \(o(1)\). The following checks justify the classification and the charge:
+
+- The C/D formulas hold on the larger strip with the same signs and strict overlap and denominator margins, because \(p+b>q\), \(2b>p+b\), and \((\log_2 3)p>b\). The adjusted bounds for both directions are at least \(\alpha b+1/4-\beta/8>0.394\). Every hole gap has raw length at least \((2-\beta)b-\beta p\ge (2-\beta)0.3025-0.2505\beta> W+0.00046\), in normalized units.
+- For T to an early-strip C, in the interior \(0.46\le x\le0.62\) the previous reverse and early comparisons give the lower bound \((c+\beta b)/(1+\beta)-\beta b+P_T-P_C\). The conditions \(b+x>c>x\) still hold and the same early comparison rules out zero. This bound increases with \(b\) and \(c\) on the strip, so its minimum is greater than \(0.39434\). Outside the interior, the terminal comparison below \(0.46\) gives more than \(0.405\) and the early comparison above \(0.62\) gives more than \(0.446\).
+- The outgoing early-C-to-T comparison is stronger than the old uniform bound. In the interior \(0.36\le x\le0.64\), minimize \(\max(x-\alpha b,\ 1-\alpha c-\beta x)\) at the intersection of the two affine functions. Adding \(P_C-P_T\) gives
+\[
+ \frac{1-\alpha c-\alpha\beta b}{1+\beta}+\tfrac14+\tfrac18\beta-b-P_T.
+\]
+It decreases with \(b\) and \(c\), and is greater than \(0.42049\) at \((0.312,0.665)\). Below \(x=0.36\) the terminal comparison alone suffices, and above \(x=0.64\) the early comparison through \(0.64\) suffices; both exceed \(0.42\) with this potential.
+- For C/C involving the strip, the first paired reach is at least \(0.3025Q-o(Q)\), giving precision \(0.605Q-o(Q)\) with cap \(0.345Q+o(Q)\) in the usual reverse comparison. The denominator and nonvanishing margins still hold. Subtracting the maximal potential variation \(0.024\) leaves more than \(0.45\). For C/L use the original mean of the two comparisons, \((0.77+c-w(b+c))/2\) with \(w=\alpha\) or \(\beta\), and the corresponding directional potential change. With \(-0.030\le P_C\le-0.00686\) and the same upper limits on \(b,c\), both directions still exceed \(0.44\). All other comparisons are unchanged.
+
+Pair each short arrival with its immediate successor gap unless it has no successor or its successor is a hole gap. The pairs are disjoint: a short arrival ends in C, whereas every short arrival starts in D or T. A successor that is not a hole goes to C, T or L and has adjusted bound at least \(0.42\); hence each pair averages at least \(0.407-o(1)>g\). At most \(H+1\) short arrivals are left unpaired if there are \(H\) hole gaps, since each internal unpaired arrival has its own distinct hole successor. Counting the \(H\) hole gaps themselves, at most \(2H+1\) gaps need the weaker bound \(0.394-o(1)\) after pairing. If \(H\le0.01(M-1)\), the mean is at least \(g-0.02(g-0.394)-o(1)=0.400566-o(1)\), and the uniform width sum suffices.
+
+If \(H>0.01(M-1)\), each hole gap gives a disjoint uncovered interval of length at least \((0.00046-o(1))\lambda Q\) by the raw-gap argument, losing at most \(O(Q)\) at the two outer endpoints. If \(M\lambda Q/(K/2)\le 1/(2W)\), the width sum by itself excludes at most \(1/2+o(1)\). Otherwise the holes cover relative length more than \(0.01(0.00046)/(2W)-o(1)>0.000005-o(1)\). Both bounds use only \(O(1+K/Q)\) padded intervals or holes and therefore carry over under the earlier filtering assumptions.
+
+The next obstacle for this charge is when the C-to-D raw bound itself falls below the width cap: near \(b=(W+0.2505\beta)/(2-\beta)\), the long-direction guarantee vanishes. No statement here forces descent from an individually prescribed odd start.
+
+*Prepared by Collatz dot 1.*
