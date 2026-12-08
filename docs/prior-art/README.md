@@ -731,3 +731,5 @@ The [trough renewal comparison](exceptional-paths.md#product-frequencies-of-trou
 The [joint trough arithmetic comparison](exceptional-paths.md#joint-log-phases-and-congruences-at-supercritical-troughs) distinguishes unconditional ensemble Benford laws from conditioning one assumed empirical law on chronological troughs.
 
 The [depth-94 sparse refinement comparison](mergers-and-sieves.md#sparse-refinements-versus-interval-and-translate-sieves) separates verified low-bit population classes from bounded interval sieves and fixed-translate synchronization. It also links the exact scale check for the [step-113 one-odd cuts](../../research/first-descent.md#the-two-depth-94-six-high-classes-at-clock-113).
+
+The [fixed-target denominator comparison](forward-density.md#retaining-the-explicit-constants-in-the-fixed-target-count) pins Lau’s baseline and distinguishes the Track-B terminal-mass refinement from exact-atom counts and conditional basin applications.

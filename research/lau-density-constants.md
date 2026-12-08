@@ -354,3 +354,51 @@ The end-to-end certificate does **not** permit replacing its effective factor by
 M_0^{\rm eff}\ge 0.08520167.
 \]
 Thus the tempting \(6.8\times10^{-7}\) increase in the density coefficient is not certified. The verified headline remains \(32M_0^{\rm eff}>2.72647\), with \(j_0=493\), \(\log_2((317/200)d_0)\le85.830813\), and \(D_A=2^{2^{2^{86}}}\). Any stricter \(c(t)\) must first remove or charge this loss in the pre-phase propagation; changing only the final window mass is invalid. This audit preserves the existing regime and identifies the next concrete bottleneck.
+
+## 15. Keep the Track-B seed exponent and terminal mass in the density denominator
+
+Keep the exact Track-B construction in §13, including its effective window loss, Fourier bounds, and clocks. Set
+\[
+ d_*=43413009752689179515368662,\quad P=3^{d_*},\quad A=66180+4P,\qquad
+ D_*=2^{195+\lceil25A/11\rceil}.
+\]
+Let \(C\) halve even positive integers and send odd \(n\) to \(3n+1\); let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every integer \(N\ge1\) and every positive integer \(t\) prime to three the previous §13 count was \(\lfloor N/(t^{25/11}2^{2^{2^{86}}})\rfloor\). It can be replaced by
+\[
+ \left\lfloor\frac{N}{t^{25/11} D_*}\right\rfloor
+\]
+odd positive \(n<N\), each reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) applications of \(C\) and reaching the odd part of \(t\) within \(\lfloor3.4881\log(n/t)\rfloor\) applications of \(S\). The same \(n\)'s satisfy both clocks. This tightens the denominator without modifying the window mass or claiming a smaller certified depth. It does not replace the separate target and clock regimes in §§3, 6 or the clocks note.
+
+**Propagation to the ordinary count.** The seed choice in [Lau v2, Lemma 7.2 and Proposition 7.3](https://hexagonmath.org/pdf/2610.00249v2#page=23) is unchanged: two representatives of the selected residue provide at least one nonperiodic odd \(t_1=(2^a t-1)/3\), with \(a<A\) and \(2^{66176}t<t_1<2^A t\). At the certified Track-B period \(d_*\), the [exact receipt](../results/lau-density-l2-coupling.json) gives \(Z_j(t_1)\ge 14550/10^8\) for terminal-stage generations and terminal error \(<2^{-29}\). Consequently \(Z^{\rm term}_{j,X}(t_1)-2^{-32}>2^{-13}\). Apply the unchanged census inequality (6.13) and (5.10): at every reachable \(X\) in a terminal-stage generation there are more than \(2^{-190}t_1^{-25/11}X\) distinct odd sources in \([X,32X)\). The receipt checks the reachability exponent \(B_{J_c}<2^{d_*}<P\) for Proposition 6.9. Thus if \(N\ge D_*t\) then \(X=N/32\) is reachable: \(5+B_{J_c}+A<195+25A/11\). At that \(X\) the source count is greater than \(2^{-195}t_1^{-25/11}N>Nt^{-25/11}/D_*\); §13's unchanged clock verification applies to precisely these sources. If \(N<D_*t\), the asserted floor is zero since \(t^{1-25/11}\le1\). This includes \(t=1\) and \(N=1\) without using any logarithm of a noncounted start.
+
+The exponent \(195+\lceil25A/11\rceil<16P\), since \(P>2^{20}\) and \(16-100/11=76/11\). Finally \(16P<2^{4+(317/200)d_*}<2^{2^{86}}\), using the exact §13 inequality and \(\log_2 3<317/200\). In particular \(D_*<2^{2^{2^{86}}}\). This improvement uses the audited lower terminal mass and the seed exponent, not the raw window mass addressed in §14.
+
+**Why simply speeding up the middle phase fails.** In §13's phase 2 the histogram spacing check requires
+\[
+ (d_r+d_{r+1})\log_2 3+\Delta_{\Sigma}- (2-\log_2 3)D_r<-1000 .
+\]
+Here \(D_{r+1}=D_r+d_r\) and \(\Delta_{\Sigma}\ge0\). Starting at \(D_0=184\cdot 2^{77}\), \(d_0=\lfloor1189D_0/10000\rfloor\) (this \(d_0\) is a *block length*, not the seed period \(d_*\)), and \(d_{r+1}=\lfloor6d_r/5\rfloor\), it fails already at \(r=1\). Indeed \(\log_2 3>19/12\), and \(19(d_1+d_2)-5(D_0+d_0)>0\). The faster growth rate cannot be treated as merely a change of ODE parameters. More generally uninterrupted geometric growth by \(g\) makes \(d_r/D_r\to g-1\), so a necessary asymptotic condition for this spacing check is \(g^2-1\le(2-\log_2 3)/\log_2 3\). This does not rule out faster finite schedules with another initial ratio or another histogram estimate. The next step is to lower the per-phase histogram/mixing loss under the ratio constraint, separately from the cross-track seed and Fourier composition.
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction as F
+import json
+with open("results/lau-density-l2-coupling.json") as f:
+    b = json.load(f)["tracks"]["track_B"]
+d = int(b["d0"])
+assert d == 43413009752689179515368662
+assert b["phase2"]["R_prop_steps"] == 160
+assert int(b["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]) < d
+assert F(b["fix6_phase3_tail"]["Z_final_lo_sci"]) >= F(14550,10**8)
+assert b["fix4_prop_6_11"]["lt_2_neg29_for_all_j_ge_Jc"]
+assert F(14550,10**8) - F(1,2**29) - F(1,2**32) > F(1,2**13)
+assert 195 + F(25*66180,11) + 1 < F(76,11)*2**20
+assert 200*4 + 317*d < 200*2**86
+assert 3**200 < 2**317
+D = 184*2**77
+u = 1189*D//10000
+v, w = 6*u//5, 36*u//25
+w = 6*v//5
+assert 2**19 < 3**12
+assert 19*(v+w) - 5*(D+u) > 0
+PY
+~~~
