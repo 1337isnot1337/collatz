@@ -7767,3 +7767,23 @@ This leaves 11 of the 17 form-1 entrances and 36 of the 56 form-2 entrances. One
 For an entrance with \(s_0\) odds already used and \(r\) core steps left, a necessary condition is to see \(84-s_0\) more legal odds using at most \(r+s_0-84\) even steps. In the negative continuation the exact recurrence decrements \(r\) each step, subtracting \(2^{r-1}\) on an even inverse and dividing the signed numerator by 3 on an odd inverse. A ternary lock allows immediate termination in that search because even steps alone cannot improve its odd count. This is an exact necessary gate for a smaller *completed core and pure tail*, not a claim about an arbitrary intermediate negative cut or a mixed suffix. A legal smaller label \(H\), if found by another route, is sufficient for strong induction since \(T^i(H-1)=Z-1\) for the word length \(i\).
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding entrance classification.*
+
+### The reserve-161 even budget closes 19 further negative entrances
+
+Use the positive shortcut map \(T(x)=x/2\) for even \(x\), \(T(x)=(3x+1)/2\) for odd \(x\), with inverses \(F(V)=2V-1\) and \(G(V)=2V/3\) when \(3\mid V\) on shifted labels. For \(C=161\) and every positive exact-reserve cofactor as above, a nonzero completed core and subsequent pure tail need at least 84 odd inverses in the core to finish below \(Z\). The 46 entrances not ruled out algebraically leave distinct negative signed numerators, clocks and even budgets. An exact bounded traversal rules out 19 of these entrances, leaving 27 open. The least \(k\) still open is 116; all cases with \(k\le114\) are excluded.
+
+At any entrance with \(r\) core decisions remaining and \(s\) odds used, take \(b=r+s-84\) as the remaining even budget. The signed recursion from \((r,a,s,b)\) allows \((r-1,a/3,s+1,b)\) when \(3\mid a\), and \((r-1,a-2^{r-1},s,b-1)\) when \(b>0\) and the residue is not locked. The initial value and both transitions are independent of the cofactor. The identity \(b=r+s-84\) persists by induction on each branch. Excluding an even step at \(b=0\) is exact for the necessary count, and discarding an even-only suffix from a locked state cannot miss the threshold. Terminal states at \(r=0\) do not branch. The traversal stops for each entrance on an empty stack, attainment of 84, or a cap of one million visited states. Only an empty stack below 84 certifies an exclusion; a capped entry remains open regardless of the running maximum.
+
+| Outcome | Entrances |
+|---|---:|
+| Algebraic locks | 26 |
+| Forced even step without budget | 1 |
+| Traversal exhausted below 84 | 19 |
+| Necessary count attained | 0 |
+| Traversal capped with live states | 27 |
+
+The 19 exhaustive traversals visit 1,140,395 states in total; the largest odd count any of them attains is 43. The cutoff applies only to the remaining core before a pure terminal tail. It does not rule out first arrivals at earlier negative sites, mixed suffixes, longer cores, or later cuts of a forward orbit. If any of those routes yields \(H<Z\), the orbit of \(H-1\) meets \(Z-1\), which suffices under strong induction. The open step is to complete or further prune the 27 live cases rather than extrapolate their sampled maxima.
+
+Run from the repository root: `python3 scripts/reserve_161_even_budget.py 1000000 | cmp - results/reserve-161-even-budget.json`. A separate integer traversal in JavaScript agreed on every row, including the stopping status and visited nodes.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding exact entrance and lock classifications.*
