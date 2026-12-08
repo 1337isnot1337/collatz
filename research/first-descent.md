@@ -4297,3 +4297,28 @@ Thus for instance the floor holds if every possible earlier nonzero connector ha
 Set $s=\min(\nu,L_{i+1})$. Since $b_j\ge b_{i+1}$, $s=L_{i+1}-O(1)$. Follow both rational phases for these $s$ common parity steps. If their shared word has $R_s$ odds, the magnitude of their difference, multiplied by $D$, is at least $2^{\nu-s}3^{R_s}$ by exact multiplication by $3^{R_s}/2^s$ and the binary valuation of the initial nonzero difference. The first rational phase is still on the cycle of $c_i$, whose real magnitude is at most $2^{\mu p_i+o(N)}$. The second is only $L_{i+1}-s=O(1)$ steps before its return to $c_{i+1}$, so its size is subexponential by the bounded affine inverse stretch. As $R_s=R_{i+1}-O(1)$ this proves $(b_j-b_{i+1})+(\log_2 3)R_{i+1}\le\mu p_i+o(N)$. The analogous length bound follows directly from $\nu\le\mu p_i+o(N)$ and the tied orders.
 
 The two real-arc estimate was supplied by the project background review; the further bound at the next motif's return combines it with the conserved difference across the common parity word. The remaining case needs a particular short next stretch, a large preceding period, and rational matching across a whole connector. These are pointwise barriers, not evidence that the forbidden configurations recur on any positive orbit.
+
+### Depth-66 refinement of the 193 long-tail depth-62 roots
+
+From the depth-62 mask take the 312 six-high roots and 20 seven-high roots, and remove the 139 six-high roots in the four nonoverlapping receipts for clocks 64–65, 67–69, 70–73 and 75–78. This leaves 193 parents. The 977 depth-62 five-high roots are a separate computation, not covered here.
+
+For each retained parent $u$, classify all sixteen children $y=u+i2^{62}$, $0\le i<16$, on the positive shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Start at $v=2^{71}+y$ and stop at the first clock $1\le a\le66$ with either a strict descent or a slope-safe smaller-start merger, preferring descent when both are available. If neither appears by 66, retain the child.
+
+Every $n\ge 2^{71}$ in this child class is $v+2^{66}t$ for some integer $t\ge0$. Put $s=2^{66-a}t$. On the common $a$-step word with $q$ odd departures the endpoint increases by $3^q s$, so a strict drop lifts since its nonnegative affine offset implies $3^q<2^a$. If $T^a(v)=T^b(m)$ with $0<m<v$, $r\le q$ odd departures on the incoming word and $2^b3^{q-r}\le2^a$, use the incoming start $m+2^b3^{q-r}s$. Its parity word is unchanged, its endpoint also increases by $3^q s$, and it remains smaller than $n$. A least nonconvergent start cannot descend or merge with a smaller positive start, because every smaller start reaches 1. Thus either certificate excludes the entire class for a least counterexample.
+
+For each clock the independent Python and GMP searches classify the same residue. A legal inverse path has $b\le a$. After $b$ backward steps, including $r$ odd inverses, at most $k=\min(a-b,q-r)$ further odd inverses remain. At current endpoint $w$, all possible positive continuation endpoints $m$ obey $m+1\ge (2/3)^k(w+1)$, since an odd inverse multiplies the shifted value by $2/3$ and an even inverse cannot reduce it. Also the scaled inverse slope is at least $2^{b+k}3^{q-r-k}$. Prune only if even these bounds rule out the witness. Beyond a tested endpoint, even-only continuation increases both the value and slope, so it suffices to enumerate legal runs of even inverses ending in another odd inverse.
+
+The replay agrees on **all 3,088 child classifications and first certificate clocks**: 130 strict drops, 223 slope-safe mergers and 2,735 retained children. The retained counts by further ones at weight twelve are 150, 616, 983, 734, 237 and 15 for two through seven, respectively. This does not settle the retained classes. The immediate next step is strict descent on the 1,749 children with at most four further ones, alongside the separate depth-62 five-high replay.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/worker-refinement66
+cache="$(mktemp -d)"
+set -o pipefail
+python3 scripts/weight_twelve_refinement62_shards.py --depth 66 \
+  --worker /tmp/worker-refinement66 --cache "$cache" --jobs 5 \
+  --exclude-parent depth62-six-clock64-65 \
+  --exclude-parent depth62-six-clock67-69 \
+  --exclude-parent depth62-six-clock70-73 \
+  --exclude-parent depth62-six-clock75-78 \
+  | cmp - results/weight-twelve-depth66.json
+~~~

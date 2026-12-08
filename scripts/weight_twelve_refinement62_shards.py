@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Match Python and GMP depth-62 classifications, persisting each completed parent."""
+"""Match Python and GMP classifications, persisting each completed parent."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 import hashlib
@@ -20,16 +20,16 @@ if not marker:
 exec(compile(prefix, str(src), "exec"))
 
 def run(task):
-    k,u,worker,cache,version=task
+    k,u,depth,worker,cache,version=task
     path=Path(cache)/f"{u}.json"
     if path.is_file():
         v,key,results=json.loads(path.read_text())
         if v==version and key==u and len(results)==16:
             return k,u,results
-    ys=[u+(i<<58) for i in range(16)]
+    ys=[u+(i<<(depth-4)) for i in range(16)]
     args="".join(f"{y}\n" for y in ys)
-    raw=check_output([worker,"62"],input=args,text=True).splitlines()
-    c=[classify(y,62) for y in ys]
+    raw=check_output([worker,str(depth)],input=args,text=True).splitlines()
+    c=[classify(y,depth) for y in ys]
     if raw!=[f"{x} {j}" for x,j in c]:
         raise ValueError(f"refinement mismatch at parent {u}")
     tmp=path.with_suffix(".pending")
@@ -42,25 +42,50 @@ def main():
     p.add_argument("--worker",required=True)
     p.add_argument("--cache",required=True)
     p.add_argument("--jobs",type=int,default=3)
+    p.add_argument("--depth",type=int,choices=(62,66),default=62)
+    p.add_argument("--exclude-parent",action="append",default=[])
     a=p.parse_args()
     Path(a.cache).mkdir(parents=True,exist_ok=True)
-    files=("depth58","depth50-six-clock70-73","depth54-six-clock56-59","depth54-six-clock61-65")
-    mask,old,direct,more=map(load,files)
-    c50={r[0] for r in old["roots"]}
-    c54={r[0] for d in (direct,more) for r in d["roots"]}
     h=hashlib.sha256(Path(a.worker).read_bytes()+prefix.encode()+Path(__file__).read_bytes())
+    if a.depth==62:
+        if a.exclude_parent:
+            p.error("depth 62 uses the fixed depth-58 parent list")
+        files=("depth58","depth50-six-clock70-73","depth54-six-clock56-59","depth54-six-clock61-65")
+        mask,old,direct,more=map(load,files)
+        c50={r[0] for r in old["roots"]}
+        c54={r[0] for d in (direct,more) for r in d["roots"]}
+        def keep(u):
+            return u%(1<<50) not in c50 and u%(1<<54) not in c54
+    else:
+        if not a.exclude_parent:
+            p.error("give the pinned depth-62 exclusion receipts")
+        files=("depth62",*a.exclude_parent)
+        mask=load(files[0])
+        closed=set()
+        parents={u for row in mask.values() for u in row["none"] if u.bit_count()==6}
+        for tag in a.exclude_parent:
+            rec=load(tag)
+            if rec["first_high"]!=62 or rec["high"]!=6:
+                raise ValueError("wrong depth or weight in parent exclusions")
+            for row in rec["roots"]:
+                u=row[0]
+                if u not in parents or u in closed:
+                    raise ValueError("overlapping or unknown depth-62 exclusion")
+                closed.add(u)
+        def keep(u):
+            return u not in closed
     for f in files:
         h.update((D / ("weight-twelve-"+f+".json")).read_bytes())
     version=h.hexdigest()
     rows={int(k):dict(descent=0,merger=0,none=[],depth={},weight_exclusions=[]) for k in mask}
-    todo=[(int(k),u,a.worker,a.cache,version) for k,row in sorted(mask.items(),key=lambda r:int(r[0]))
-          for u in row["none"] if u.bit_count()<=6 and u%(1<<50) not in c50 and u%(1<<54) not in c54]
+    todo=[(int(k),u,a.depth,a.worker,a.cache,version) for k,row in sorted(mask.items(),key=lambda r:int(r[0]))
+          for u in row["none"] if u.bit_count()<=6 and keep(u)]
     with ProcessPoolExecutor(max_workers=a.jobs) as pool:
         for k,u,group in pool.map(run,todo):
             rec=rows[k]
             for i,(status,j) in enumerate(group):
                 if status=="none":
-                    y=u+(i<<58)
+                    y=u+(i<<(a.depth-4))
                     rec["none"].append(y)
                     if y.bit_count()>=11:rec["weight_exclusions"].append(y)
                 else:
