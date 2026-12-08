@@ -6715,3 +6715,32 @@ All adjusted adjacent gaps are at least $g-o(1)$. Telescoping and padding at $1.
 
 *Prepared by Collatz dot 1.*
 
+## A joint cover with three and four substantial runs
+
+Use the positive shortcut map $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. Keep the legal dyadic fall shadows, grading by $G$, and early and even-budget assumptions of the [four-run cover](#four-near-equal-runs-share-a-cover-with-two-run-paths). Keep its T, D and L classes (short-bridge two runs, four near-equal runs, and a movable $0.77Q$ run). Add a restricted three-run class C: its first opening is by $a$, its actual middle and last opening grades are $bQ,cQ$, the two preceding runs reach those openings up to uniform $o(Q)$ bridges, and the last run reaches $Q$. Allow
+$$
+ 0.33\le b\le0.345,\qquad 0.655\le c\le0.665.
+$$
+For all four classes use final grade in $[Q,1.085Q]$. More than $0.0006-o(1)$ of lengths evade their union in $[K/2,K]$, including after the usual filtering for polynomial sublinear $Q$.
+
+Select and thin witnesses as before. Normalize gaps by $\lambda Q$, $\lambda=\log_2 3$, and put $\alpha=1/\lambda$, $\beta=1-\alpha$, $\gamma=\lambda-1$. Keep the D, T and L potentials in the four-run cover, and give C constant potential $-0.030$.
+
+**C to D uses an already late first mark.** Use the early C mark (grade $o(Q)$) and D's second mark (grade $Q/4+o(Q)$) as the first pair. Both continue to $bQ-o(Q)$. For the later pair use C's middle and D's third marks, which continue to $cQ-o(Q)$. Let their centers be $C_1,C_2$ and $C_1-D_1,C_2-D_2$, respectively, and set $Z'=2^{-r}C_1-C_2$ for exponent gap $r>0$. In the reverse numerator
+$$
+ X=2^{-r}C_1^2-C_1C_2-C_2D_1+C_1D_2
+   =C_1Z'_{\rm late}+Z'D_1
+$$
+the first comparison gives $\nu_3(Z')\ge bQ-o(Q)$ and the earliest decrement in $D_1$ is at grade at least $bQ-o(Q)$. Hence $X$ is divisible by $3^J$ with $J/Q=\min(2b,c)-o(1)\ge0.655-o(1)$.
+
+The term $C_2D_1$ dominates in real absolute value. At D's second $F$ opening, $|C_2|\ge(3/2)^{Q/4-o(Q)}$ by the last decrement bound and $E=o(Q)$. The last decrement in $D_1$ gives $D_1\ge(3/2)^{bQ-o(Q)}$, whereas $C_1$ has magnitude at most $(3/2)^{o(Q)}$ and $D_2$ at most $(3/2)^{Q/2+o(Q)}$. Since $1/4+b>1/2$, all the other terms have strictly smaller real order; in particular $X\ne0$. Set $S=1/4+b$. Clearing binary denominators needs at most $2^{\max(r,SQ)+o(Q)}$: the mixed product denominators have normalized exponents at most $1/4+b$ and $1/2$, while the small-center square costs $r+o(Q)$. Also $|X|\le(3/2)^{SQ+o(Q)}$. The cleared numerator is a nonzero multiple of $3^J$. The branch using $SQ$ in the maximum cannot reach $3^J$ since $J/Q>S$ with positive margin. Thus the normalized gap is at least $J/Q-\beta S-o(1)>0.43540-o(1)$, giving an adjusted gap greater than $0.40540-o(1)$.
+
+**D to C and C to C.** For D to C instead compare the two early marks and then D's second mark with C's middle one. The standard reverse proof has $L/Q=1/4-o(1)$, $H/Q=b+o(1)$, $J/Q=1/2-o(1)$ and $2L\ge J$. Its margins hold since $\lambda/4>0.345$ and $1/2>0.345$. Thus the raw lower bound is $1/2-0.345\beta>0.37267$, giving adjusted gap above $0.40267-o(1)$. For C/C, use the first and middle marks in both words. Reverse elimination can take $L/Q=0.33-o(1)$, $J/Q=0.655-o(1)$ and $H/Q=0.345+o(1)$; both margins and $2L\ge J$ hold, so the raw and adjusted spacing is more than $0.5276-o(1)$.
+
+**C with the other types.** For T to C, use T's terminal and C's middle marks after the two early marks. For $0.50\le x\le0.58$, where $x$ is the T split, the ternary precision in reverse elimination is $cQ-o(Q)$ since $b+x>c$. The later opening cap is $xQ+o(Q)$ and the early T/middle C comparison gives normalized gap $x-\beta b-o(1)>\alpha x$; this contradicts the zero numerator's denominator bound. Hence the raw gap is at least $c-\beta x-o(1)>0.4409-o(1)$. Below $x=0.50$ the ordinary terminal comparison gives at least $1-0.50\alpha-0.665\beta-o(1)>0.4391-o(1)$; above $0.58$ the early T mark compares with middle C through $0.58-o(1)$ and gives more than $0.4526-o(1)$. After potential adjustment all three regions exceed $0.4036-o(1)$. For C to T use the maximum of $x-\alpha b$ and $1-\alpha c-\beta x$ when $0.36\le x\le0.64$; outside use the terminal comparison below and the early comparison through $0.64-o(1)$ above. In the middle region the minimum of the maximum with worst endpoints $b=0.345,c=0.665$ is at their intersection and exceeds $0.36528$. With the potential change this exceeds $0.40074-o(1)$; the outer regions give larger bounds.
+
+For C/L compare C's middle and last marks with the movable run, exactly as in the sloping-switch cover, since $d=0.77>\max c$. After removing the directional $kz$ contribution the bound is at least $(d+c-p(b+c))/2$ where $p$ is the C opening weight. Adding the constant potential adjustment $\Phi_C-\ell$ for C to L and $\ell-\Phi_C$ for L to C gives more than $0.44-o(1)$ in either direction. All pairs not using C are unchanged from the four-run proof.
+
+The resulting mean spacing is at least $0.4007-o(1)$ by telescoping. The excluded fraction is at most $1.085\beta/0.4007+o(1)$ using the same $O(1+K/Q)$ padded intervals. This gives the claimed margin and is one simultaneous bound, not the sum of separate coverings. The middle-C/second-D comparison here uses a genuinely late mark, but the result does not cover the wider moving C class. Widening its first switch back towards one quarter is open, as is fixed-start first descent.
+
+*Prepared by Collatz dot 1.*
+
