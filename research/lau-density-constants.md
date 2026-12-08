@@ -669,3 +669,50 @@ python3 scripts/lau_density_bootstrap_bridge60.py | cmp - results/lau-density-bo
 ~~~
 
 Next: compress the propagation period further by lowering the initial scale and increasing the middle phase just enough to reach \(\delta_{J_1}\ge2^{105}\). Recheck the pre-phase loss and integer spacing before pricing the corresponding bridge. Do not infer a smaller tower from a shorter bridge at fixed period alone.
+
+## 20. Hybrid census at the tower-60 bridge: a uniform target-factor gain
+
+Use the §19 period \(d=k=2^{82}\), \(L=9\cdot2^{56}\) and
+\[
+ E=66181+(k-1)(2\cdot3^L+2),\qquad H=84+\lceil317L/200\rceil,\qquad
+ D_{\rm hyb}=E\,2^{46+2E}.
+\]
+Let \(C\) halve positive even integers and take positive odd \(n\) to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) for positive odd \(n\). For all integers \(N,t\ge1\), \(3\nmid t\), the previous §19 lower bound was
+\(\lfloor N/(t^{25/11}D_{60})\rfloor\). For precisely the same ordinary and accelerated clocks the stronger bound is
+\[
+ \left\lfloor\frac{N}{t^2(1+E^{-1}\log t)\,D_{\rm hyb}}\right\rfloor .
+\]
+The count is of distinct odd \(n<N\) that reach \(t\) and \(t_{\rm odd}\) in at most \(\lfloor10.46\log(n/t)\rfloor\) \(C\)-steps and \(\lfloor3.4881\log(n/t)\rfloor\) \(S\)-steps respectively, simultaneously. This uses the same §19 terminal sources, replaces only the census, and does not combine the separate tighter clocks. Independent review of the splice is pending.
+
+**Check the census boundary at \(k_j=\delta_j\).** The §6 proof of Proposition 7.1' has a uniform quadratic estimate for every \(q=k_j\ge1\); the use of the original shorter regime \(k_j\le\delta_j/4\) was only to establish \(3^q/X<2^{-60000}\) in its §D normalization. That bound must be rechecked, not imported by name. Here positive terminal mass guarantees a nonempty initial word set. Write \(s\) for the chosen seed and \(u\) for the source of a selected initial word. The §19 schedule inherits \(u\ge4^{\delta_j}\) from §13's growth proof; its terminal line and reachability give
+\[
+ X>\tfrac14(4/3)^{\delta_j}u\,2^{-r_{\delta_j}}
+ \ge \tfrac14(16/(3\cdot2^{3/10}))^{\delta_j},
+\]
+using \(r_{\delta_j}\le3\delta_j/10\). Since \(3^{20}<2^{35}\) implies \(9\cdot2^{3/10}/16<2^{-1/2}\), the ratio is \(3^{k_j}/X<2^{2-\delta_j/2}<2^{-60000}\) for \(\delta_j\ge2^{105}\). The §19 tail has that floor already at \(J_1\le J_c\). Thus the harmonic class bound in §6 again has \(T_0=3^{k_j}/X+(5/2)\log2<1.733\).
+
+The terminal mask, cap at overshoot \(1\) for counted sources, and master weighted quantity \(Z^{\rm term}\) are unchanged. In [Lau v2, Section 6.5](https://hexagonmath.org/pdf/2610.00249v2#page=22) each terminal word of overshoot \(o\), written uniquely as a word of overshoot \(0\) or \(1\) with \(2\lfloor o/2\rfloor\) added to its last letter, gives the very same affine lifts and weights in the census. For the nonperiodic seed the capped words have distinct odd sources in \([X,32X)\). The weights divided by \(s\) are at most the reciprocals of those sources, so the harmonic class bound and lift estimate of §6 apply directly. The remaining hypotheses of the uniform quadratic check are \(s\ge2^{66176}\) and \(Z^{\rm term}_{j,X}(s)\ge29/1000\), both true by §19 (indeed \(Z^{\rm term}_{j,X}(s)-2^{-32}>2^{-4}\)). The census uses the original bootstrap profile from §6, not a better constant inferred from the §19 propagation. Its estimate therefore gives
+\[
+ \#\mathrm{Src}_{j,X}(s)>2^{-41}\frac{X}{s^2\log s}.
+\]
+This step neither changes the set \(\mathrm{Src}_{j,X}(s)\) nor adds a terminal step, so both clock proofs still apply to every counted start.
+
+**Reachability, normalization, floors.** The §19 bridge gives \(s<2^Et\). Thus \(\log s<E+\log t\). The factor \(E+\log t\) is retained exactly instead of rounding it up to a power of two. For the comparison below, \(E<3k3^L<2^H\) by \(3^{200}<2^{317}\). If \(N\ge D_{\rm hyb}t\), use \(X=N/32\): \(5+B_{J_c}+E<46+2E<\log_2D_{\rm hyb}\) because \(B_{J_c}<2^{760}<E\), so \(X\) is reachable. The preceding source count now exceeds \(N/[D_{\rm hyb}t^2(1+E^{-1}\log t)]\), and the half-open interval gives \(n<N\). If \(N<D_{\rm hyb}t\), the floor is zero, since the quotient is less than \(t^{-1}/(1+E^{-1}\log t)\le1\). This includes \(N=t=1\).
+
+Compare at all \(t\ge1\): \(1+E^{-1}\log t\le t^{3/11}\) by \(1+z\le e^z\) and \(E^{-1}<3/11\). Also \(\log_2 E<H\le 2L+85<E/4\), because \(E>2^L\) and \(2^L>8L+340\) for \(L\ge16\) by induction. Thus \(46+2E+H<186+25E/11\le\log_2D_{60}\). The entire new density factor is strictly larger even at \(t=1\); its integer floor is never worse. In particular \(D_{\rm hyb}<D_{60}<2^{2^{2^{60}}}\). This comparison keeps the separate §6 regime as well as faster-clock variants; it does not claim \(t^{-2}\) without the logarithmic term at arbitrarily large \(t\).
+
+The two unchanged input replays, with the new boundary checked in the short integer block, are:
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge60.py | cmp - results/lau-density-bootstrap-bridge60.json
+python3 scripts/lau_density_census_t2logt.py | cmp - results/lau-density-census-t2logt.json
+python3 - <<'PY'
+k, L = 2**82, 9*2**56
+H = 84 + (317*L + 199)//200
+assert 3**20 < 2**35 and 3**200 < 2**317
+assert 2**105//2 - 2 > 60000
+assert 3*k < 2**84 and H <= 2*L + 85
+assert L >= 16 and 2**16 > 8*16 + 340
+assert 66181*3 > 11
+PY
+~~~
+The integer checks do not materialize the astronomical seed bound. The next census question is whether an adapted source-weight tail estimate can improve the remaining logarithm without contradicting the pure-census barrier in §6.
