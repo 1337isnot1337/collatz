@@ -1248,6 +1248,22 @@ f=results/weight-twelve-depth50-six-clock
 python3 scripts/weight_twelve_hybrid_subset.py --mask results/weight-twelve-depth54.json --cuts results/weight-twelve-depth54-five-high-cuts.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --high 5 --out "$(mktemp -d)" --jobs 8 --parent-depth 50 --exclude-parent "${f}51.json" --exclude-parent "${f}53-56.json" --exclude-parent "${f}58-59.json" --exclude-parent "${f}61-64.json" --exclude-parent "${f}65-69.json" | cmp - results/weight-twelve-depth54-five-high-subset.json
 ~~~
 
+### Depth-50 clocks 70, 72 and 73 remove thirty finer classes
+
+At depth 50 there are 31 six-high roots with literal first descent at clocks 70, 72 and 73. The exact inner one- through three-odd merger recursion excludes all weight-twelve completions of these roots for a least nonconvergent start. Both block widths gave identical receipts and all recorded longest literal witnesses were checked step by step.
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Inner merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 70 | 16 | 31,069,101 | 627,437,465 | 400,771 | 11,990,822 | 855 |
+| 72 | 6 | 17,037,314 | 352,442,103 | 166,207 | 6,585,182 | 780 |
+| 73 | 9 | 20,724,772 | 418,891,801 | 197,715 | 8,001,270 | 839 |
+
+The 855 witness has set bits $0,1,2,6,40,47,50,73,164,251,421,621$. The 31 parents cover 30 distinct residue classes in the **remaining** depth-54 frontier after all five-high and the first 19 six-high depth-54 closures. Removing parent overlap leaves 206 classes, of which 175, 30 and 1 have six, seven and eight unplaced ones respectively. Compute these counts by reducing modulo $2^{50}$ and adding tag 70-73 to the parent exclusions, also excluding the direct clock-56, 58 and 59 roots at depth 54. The proof still needs a certificate for every weight-twelve completion of these 206 classes.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 70 72 73 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock70-73.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
