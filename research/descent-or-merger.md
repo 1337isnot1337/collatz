@@ -9620,3 +9620,67 @@ Whenever a history has at least two remaining returns, the input of its last ret
 If the original list reaches its first return and the competitor still has at least two, the exact first-fall phase decides the comparison. For \(b=2\), \(v_3(w_0+1)=3\), so the first measured terminal valuation \(2r_0+4\) is even. An interior return of the competing word has odd terminal valuation, which is impossible. For \(b=1\), \(w_0+1\) is a ternary unit and the first grades must still agree. Peel once more, leaving a competing history that ends at \(w_0\). This last comparison also covers \(j=0\) directly.
 
 For \(b=2\), \(w_0=(3^La+19)/8\) is a ternary unit, so it is not a return output. For \(b=1\), \(w_0=(3^La+9)/4\) has valuation exactly two. This forbids a history of length at least two, and only grade zero can be the final grade of a one-return history dividing a value with valuation two. The unique source in that branch is \(w_-=4w_0/3-1=3^{L-1}a+2\). Its shifted label is \(2\cdot3^{L-1}a\), and stripping its full ternary reserve ends at \(2P/3>H\). Therefore **no competing incoming history confined to this grammar, of any length, followed backwards by a pure odd ladder, beats \(H\)** without prior direct descent. A smaller-source argument on this tail must use a different incoming block somewhere, or a mixed inverse suffix; no frequency assertion is used in this exclusion.
+
+#### A single even-length fall cannot improve the late return through length 128
+
+Use \(T(n)=n/2\) on positive even \(n\) and \(T(n)=(3n+1)/2\) on positive odd \(n\), and measure shifted sources against \(H=N+1>1000\) in the original residual. Let \(w=w_j\) be the source of an observed return \(R_r\), with \(j\ge4\) completed one-halving returns since the first-fall minimum, and write \(X=2w-4\ge H\). Consider incoming histories reaching \(R_r(w)\) via exactly one complete block of odd inputs followed by an even number \(b\ge2\) of halving inputs, then a competing return \(R_s\). We allow any number of initial odd inputs, and any pure odd inverse ladder continuing beyond the source of that complete block. Common later returns can also be appended.
+
+A complete block ending at shifted label \(X_s\), with \(b\) even, has \(X_s\equiv0\bmod3\): the odd part gives a multiple of 3, and the halving part adds \(1-2^{-b}\). Hence its terminal return parameter has \(w_s+1=(X_s+6)/2\equiv0\bmod3\). On the observed orbit \(3\mid w\), so the equation \(w_s+1=(8/9)^{s-r}(w+1)\) forces \(s<r\). Put \(d=r-s\ge1\). Reversing the \(b\) even steps from the competing return source yields the shifted crest
+\[
+ M=2^b(X_s-1)+1=2^b(9/8)^d(X+6)-(7\cdot2^b-1).
+\]
+Any such history requires this to be a positive integer. Its smallest possible pure odd inverse output is \(Y=(2/3)^q M\), where \(q=v_3(M)\). Thus it suffices to show \(Y\ge X\).
+
+Put \(C=7\cdot2^b-1\) and \(v=v_3(C)\). The two terms in \(M\) have valuations \(2d\) and \(v\). If \(2d\ne v\) then \(q=\min(2d,v)\). Since \(X\ge1000\),
+\[
+ \frac{Y}{X}>\frac{993}{1000}\,2^b(9/8)^d(2/3)^q.
+\]
+For \(b\ge4\) in this unequal-valuation case, \(3^q\le C<7\cdot2^b\) and \((2/3)^q\ge 3^{-q/2}\), so this is greater than \((993/1000)(9/8)2^{b/2}/\sqrt7>1\). For \(b=2\), \(v=3\); \(d=1\) gives \(q=2\), and \(d\ge2\) gives \(q=3\). The factor \(2^b(9/8)^d(2/3)^q\) is then at least 2 or \(3/2\), respectively. Thus only matching valuations \(v=2d>0\) can improve for any even \(b\).
+
+For each matching \(b,d\), let \(q_0\) be the least nonnegative \(q\) for which
+\(993\cdot 2^{b+q}3^{2d}<1000\cdot2^{3d}3^q\).
+Improvement requires \(q\ge q_0\). Multiplying \(M\) by \(8^d/3^{2d}\) gives the necessary center
+\[
+ w\equiv (C/3^{2d})\,2^{3d}(2^{b+1})^{-1}-1\pmod{3^{q_0-2d}}
+\]
+whenever \(q_0>2d\). If a required center \(c\bmod3^m\) has valuation \(s<m\), a measured interior output satisfies this center only when \(s\) is positive and odd. Indeed \(v_3(w_i)=2r_{i-1}+1\) for \(i\ge2\). In that case the preceding parameter must equal
+\(2^{3(s-1)/2+2}(c/3^s)-1\bmod3^{m-s}\). If the center is zero, this test stops without excluding it; otherwise iterate on the preceding center.
+
+The following finite calculation checks every even \(b\le128\) in the matching case and prints the forced grades and the first conflicting valuation. Its longest backward chain has two grades; the conflict is at \(w_{j-2}\) or later, which is still an interior output for \(j\ge4\). For example \(b=8,d=1,q_0=14\) first forces grades \(1,0\) in backward order, then requires a ternary unit. That transcript is impossible at an interior output. The calculation does not enumerate orbit starts and imposes no cap on the number of odd steps in the incoming block.
+
+~~~sh
+python3 - <<'PY'
+def v3(x):
+    s = 0
+    while x % 3 == 0:
+        x //= 3
+        s += 1
+    return s
+
+for b in range(2, 129, 2):
+    C = 7*2**b - 1
+    v = v3(C)
+    if v == 0 or v % 2:
+        continue
+    d = v//2
+    q = 0
+    while 993*2**(b+q)*3**(2*d) >= 1000*2**(3*d)*3**q:
+        q += 1
+    m = q-v
+    c = ((C//3**v)*2**(3*d)*pow(2**(b+1), -1, 3**m)-1) % 3**m if m>0 else 0
+    grades = []
+    failure = None
+    while m > 0 and c:
+        s = v3(c)
+        if s == 0 or s % 2 == 0:
+            failure = s
+            break
+        r = (s-1)//2
+        grades.append(r)
+        m -= s
+        c = (2**(3*r+2)*(c//3**s)-1) % 3**m
+    print(b,d,q,grades,failure)
+PY
+~~~
+
+There are 16 matching lengths. The failures are at valuation 2 for \(b=26,62,80,92,116\) and at valuation 0 in the other 11 rows. Since \(Y\ge X\) in all cases, none of these incoming histories beats the original threshold. To extend the route, one must either handle the matching centers for unbounded \(b\), or allow a differently shaped incoming history. Odd exceptional falls, multiple exceptional blocks and mixed inverse ladders are not excluded here.
