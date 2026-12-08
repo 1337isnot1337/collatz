@@ -1198,6 +1198,40 @@ At $R=16$, take the prefix floor $F=2{,}007$, which also covers the trimmed floo
 python3 scripts/incoming_prefix_gate_probe.py --input results/weight-twelve-depth54.json --reference results/weight-twelve-depth54-ballot16.json | cmp - results/weight-twelve-depth54-prefix-gate-summary.json
 ~~~
 
+### First six-high clock layers at depth 54
+
+Filter the depth-54 mask by the 196 certified six-high parents at depth 50. Of the remaining 224 six-high depth-54 roots, the ones with literal first-descent clocks 56, 58 and 59 number 3, 7 and 9. For the shortcut map $T$ on positive integers, the literal root clock $j$ gives a strict drop for every completion whose first new bit is at $p\ge j$: their first $j$ parities agree, and the coefficient below one makes the difference from the larger start even more negative. For $54\le p<j$ recurse on a child with one fewer bit, unless a smaller-source certificate already closes it and all later positions. This is the same induction with inner one-, two- and three-odd mergers, not an assertion that a merge-pruned branch itself descends at the merger time.
+
+| Root clock | Roots closed | Partial nodes | Above-floor literals | Below-floor skips | Internal merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 56 | 3 | 96,443 | 1,786,551 | 4,415 | 36,912 | 592 |
+| 58 | 7 | 650,506 | 13,043,521 | 16,598 | 250,138 | 764 |
+| 59 | 9 | 2,531,770 | 55,231,261 | 37,190 | 976,772 | 964 |
+
+Both block widths gave identical receipts. The exact literal 964 witness has bits $0,1,3,4,48,51,58,100,234,318,566,659$, and all 19 record witnesses were rerun by direct shortcut steps. The 19 classes are excluded for the least weight-twelve counterexample; 205 six-high classes at depth 54 remain after this screen. In particular this does not extend the earlier 841 population rule to these classes.
+
+~~~sh
+python3 - <<'PY'
+import json
+f='results/weight-twelve-depth50-six-clock'
+closed={r[0] for tag in ('51','53-56','58-59','61-64','65-69')
+        for r in json.load(open(f+tag+'.json'))['roots']}
+m=json.load(open('results/weight-twelve-depth54.json'))
+z={k:dict(v,none=[u for u in v['none'] if u%(1<<50) not in closed]) for k,v in m.items()}
+with open('/tmp/depth54-parent-filtered.json','w') as f:
+    json.dump(z,f,sort_keys=True)
+PY
+python3 scripts/weight_twelve_inner_clock_layer.py --mask /tmp/depth54-parent-filtered.json --first-high 54 --high 6 --clock 56 58 59 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth54-six-clock56-59.json
+~~~
+
+### Two improvements at seventeen incoming odds
+
+The prefix-pruned catalog through 18 incoming odds examines 1,655,224 words and retains 1,469,756. Its target floor 25,598,565 is below the minimum of the 1,119 broad depth-54 five-high roots. The complete cutoff arrays and chosen witnesses through cap 16 are unchanged. Two further gains use exactly 17 odd departures: the roots $1266654575067207$ and $1688884220002375$ have cutoffs reduced respectively from 65 to 57 and from 77 to 55. The two new witnesses were checked by literal iteration of both legs, strict smaller-source comparison and the exact lift inequality. Both roots are among the 604 unexcluded by the parent filter. No additional first-bit position closes at 18 odds. The 30 excluded positions save part of the recursion only; these two root classes still require certificates on any retained descendants.
+
+~~~sh
+python3 scripts/incoming_prefix_gate_probe.py --input results/weight-twelve-depth54.json --reference results/weight-twelve-depth54-ballot16.json --max-odd 18 | cmp - results/weight-twelve-depth54-prefix18-summary.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

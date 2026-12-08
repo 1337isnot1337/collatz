@@ -60,11 +60,37 @@ def main():
     gates,e,p=catalog(R,common)
     rows=[cut(u,54,2000,gates,R) for u in roots]
     reference=Path(a.reference).read_bytes()
-    if json.loads(json.dumps(rows))!=json.loads(reference)["rows"]:
-        raise ValueError("cutoffs or witnesses differ from the reference catalog")
-    print(json.dumps(dict(roots=len(rows),gates=sum(len(d) for _,d in gates[1:]),
+    prior=json.loads(reference)
+    r0=prior["max_odd"]
+    if not 1<=r0<=R:
+        raise ValueError("reference must have no larger odd budget")
+    normalized=json.loads(json.dumps(rows))
+    prefix=[[u,j,p[:r0+1],[w for w in ws if w[2]<=r0]] for u,j,p,ws in normalized]
+    if prefix!=prior["rows"]:
+        raise ValueError("cutoffs or witnesses differ at the reference budget")
+    result=dict(roots=len(rows),gates=sum(len(d) for _,d in gates[1:]),
         examined=e,pruned=p,prefix_target_floor=common,final_target_floor=floor,
-        reference_sha256=hashlib.sha256(reference).hexdigest()),sort_keys=True))
+        reference_sha256=hashlib.sha256(reference).hexdigest())
+    if r0<R:
+        extra=[]
+        for u,j,pos,ws in normalized:
+            if pos[-1]<pos[r0]:
+                a0,b,r,q,m,x=ws[-1]
+                def leg(n,t):
+                    count=0
+                    for _ in range(t):
+                        odd=n&1
+                        count+=odd
+                        n=(3*n+1)//2 if odd else n//2
+                    return n,count
+                if not (0<m<u and r<=q and pos[-1]==max(54,a0)
+                        and 2**b*3**(q-r)<=2**a0
+                        and leg(u,a0)==(x,q) and leg(m,b)==(x,r)):
+                    raise RuntimeError("invalid additional witness")
+                extra.append([u,j,pos[r0:],ws[-1]])
+        result.update(max_odd=R,additional=extra,
+                      extra_slots=sum(pos[0]-pos[-1] for _,_,pos,_ in extra))
+    print(json.dumps(result,sort_keys=True))
 
 
 
