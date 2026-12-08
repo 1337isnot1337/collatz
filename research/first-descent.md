@@ -1478,6 +1478,21 @@ python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-
 python3 scripts/weight_twelve_population50.py --depth62-through-six-clocks --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth62-population-through-six-clocks.json
 ~~~
 
+### Depth-62 six-high clocks 75 and 77
+
+For the positive shortcut map (halve even inputs, send odd inputs to $(3x+1)/2$), the exact three-odd inner recursion closes all 16 retained six-high roots with literal first drop at clock 75 and all eight at clock 77. At any partial node with further bits to place, a strict drop or smaller-source merger at clock $a$ covers every next position at least $a$: high-bit lifts preserve the length-$a$ parity word, and in the merger case the lifted incoming source grows by at most the same increment as the original. The other positions each recurse once with one fewer bit. At zero remaining bits the replay requires strict descent above the verified floor, aborting after 2,000 shortcut steps without a necessary certificate. The two exact evaluators agree:
+
+| Root first drop | Roots | Partial nodes | Above-floor literals | Below-floor skips | Inner merger cuts | Max visited literal clock |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 75 | 16 | 17,932,163 | 359,386,738 | 908 | 6,919,112 | 807 |
+| 77 | 8 | 10,641,874 | 215,989,275 | 559 | 4,103,788 | 864 |
+
+Literal iteration also verifies each recorded maximizing start. The 864-step witness has bits $0,1,2,6,38,50,63,80,107,162,255,352$. The receipt excludes a least nonconvergent start of weight twelve; the 864 clock is not a strict-descent bound on merger-pruned alternatives. These certificates leave **1,196** classes at this modulus (977 five-high, 199 six-high and 20 seven-high). The 26 six-high roots with clock 78 are outside this receipt.
+
+~~~sh
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth62.json --first-high 62 --high 6 --clock 75 77 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62-six-clock75-77.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
