@@ -558,3 +558,33 @@ PY
 The merged bootstrap and terminal Fourier constants are not used here. Next, reduce the Track-B period using those constants while rechecking the coupling and terminal inequalities, then retune \(L,k\) against the monotone conductor envelope.
 
 A complementary seed replay already passes for period \(d'=2^{84}\), \(k=d'\), \(L=5\cdot2^{58}\), and tower exponent \(61\). In the exact replay above replace the line assigning \(d,L\), set \(k=d\) and \(61\) as the verifier's final exponent and the right-hand power in the rounding inequality, and omit the §16 comparison. The output is \((25447681,50895362,94)\). A propagation period \(d_{\rm prop}\le d'\) would suffice, since each class modulo \(3^{d_{\rm prop}}\) lifts to one modulo \(3^{d'}\). At the original Track-B reachability scale \(B_{J_c}<2^{761}\) the count arithmetic has ample room; at the new propagation parameters both reachability and the clocks must be rechecked. This is a parameter target for the Fourier rerun, not an end-to-end tower-61 result.
+
+## 18. B5-R2 bootstrap propagation reaches the checked tower-61 bridge
+
+This combines the independently audited bootstrap Fourier bound of §12, the fixed-depth propagation of §13, and the full-support seed and clock transport of §17. It does not depend on the near-Goldie change in §16, a new density bound on the initial window, or an improvement to the terminal Fourier estimate. The combined replay matches byte for byte; independent review of the composition is pending.
+
+**Propagation at period \(2^{84}\).** Keep the original \(q=8\) window, \(y_*=4412\), \((19/32,20/32]\), with its effective loss charged. Set \(D_0=15\cdot2^{80}\) and \(\delta_{j_0}=\lfloor D_0/15\rfloor=2^{80}\). Thus the joint period exponent is \(d=D_0+\delta_{j_0}=2^{84}\), and every local mixing level in phase 2 is above the \(2^{80}\) cutoff. Keep \(Q_j=\delta_j+\delta_{j+1}\), phase-2 growth \(28/25\) for 160 steps, both degree filters, the old head/rest estimates and phase-3 growth. For a local pair \((m,n)\), the primitive conductor after taking away the head is at least \(s_d=m+2-k_+\) in the certificate's notation. The only Fourier change is 
+\[
+ |\widehat{\mu_h}(\xi)|\le(102405306002/h)^{17/10}\quad(3\nmid\xi,\ h\ge1),
+\]
+which is B5-R2 (not the smaller R1 number). Hence \(\Lambda\le (102405306002/s_d)^{17/10}\) in both the finite Pythagorean chain and the infinite-tail bound. No step of the \(L^1\) discard estimate or histogram changes, and the terminal portion still uses Lau's original \(M_o\).
+
+The exact replay checks the pre-phase and global boundary, the histogram-spacing and positivity inequalities at every finite phase-2 step, and the phase-3 recurrence and infinite tail. Its outputs include \(j_0=485,\ J_1=645,\ J_c=45645\), \(Z_j(s)\ge 8.5178\cdot10^{-2}\) for the selected seed and all \(j\ge J_c\), terminal loss \(<2^{-29}\), and reachability with \(B_{J_c}<2^{759}\). In particular the weighted terminal mass obeys \(Z^{\rm term}_{j,X}(s)-2^{-32}>2^{-4}\) at every eligible \(X\). The same replay checks §8's block bounds. The \(\iota=o\) terminal Fourier constants, size conditions and terminal overshoot cap are not inferred from the bootstrap change.
+
+**Seed and count.** Use \(k=d\), \(L=5\cdot2^{58}\), and \(E=66181+(k-1)(2\cdot3^L+2)\). The exact all-conductor replay of §17 at these parameters checks \(C_{\rm cert}>6397/10^7\) and
+\[
+ \frac{(6397/10^7)L^3(k-1)}{(d+2)(d+k+1)}>d+k+2.
+\]
+This gives the same Fourier-inversion full support for both endpoint windows, via the exact Ramanujan zeros and the initial \(3/2\) term. The selector uses the same score \(Z-a_0\sqrt W-b_0-a_0^2W/(4p^2)\) as §17: the word sets are fixed by the window and filters, validity is fixed modulo \(3^{D_0}\), and the source lift is unchanged modulo \(3^{\delta_{j_0}}\) when the target is shifted by \(3^d\). Thus the score of the effective starting residue (not just an average of \(Z\)) is transported, and one of the two nonidentical seeds is nonperiodic. The bridge gives \(s<2^Et\) and \(\log(s/t)>(k+66176)\log2\) with all odd bridge states above 4096. The latter buffer absorbs the \(k\)-letter term in the same clock proof of §17, including the ordinary path stopping at \(t\) even when \(t\) is even.
+
+Define \(C(n)=n/2\) for positive even \(n\) and \(3n+1\) on positive odds; define \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For all integers \(N,t\ge1\) with \(3\nmid t\), the previous §17 count was \(\lfloor N/(t^{25/11}D_{\rm bridge})\rfloor\) odd \(n<N\). It can be replaced by \(\lfloor N/(t^{25/11}D_{61})\rfloor\), with
+\[
+ D_{61}=2^{186+\lceil25E/11\rceil}<2^{2^{2^{61}}}.
+\]
+Each counted start reaches \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) accelerated steps. In fact (6.13) and (5.10) at the new terminal mass give more than \(2^{-181}s^{-25/11}X\) distinct odd sources in \([X,32X)\). If \(N\ge D_{61}t\), put \(X=N/32\); it is reachable because \(5+B_{J_c}+E<186+25E/11\), using \(E>2^{759}\). The bound transfers to more than \(N/(t^{25/11}D_{61})\) sources. If \(N<D_{61}t\), the floor is zero since \(t^{1-25/11}\le1\). As in §17, \(E<3k3^L\), so \(186+\lceil25E/11\rceil<8k3^L\). Exact arithmetic bounds the base-2 log of \(8k3^L\) strictly below \(2^{61}\), and \(8k3^L<3^{2^{61}}<\log_2 D_{\rm bridge}\), since \(2^{61}-L>(8k).\mathrm{bit\_length}()\). This proves strict improvement over the actual §17 denominator, not just over its rounded tower. The separate faster-clock and stronger-target regimes are retained without an unverified splice.
+
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge61.py | cmp - results/lau-density-bootstrap-bridge61.json
+~~~
+
+The next independent propagation question is whether the local head comparison can be certified below \(2^{80}\), so that a still smaller period can support a shorter bridge. An initial propagation calculation below the cutoff is not evidence of that theorem. A separate downstream direction is checking the §6 hybrid census at these exact terminal parameters.
