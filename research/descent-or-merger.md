@@ -8044,3 +8044,34 @@ The same bound holds for the **upper relative natural density** of actual smalle
 In both cases each CRT cylinder contributes its main term and an absolute error at most one in the count of \(w\le X\). The number of lifts in the denominator is \(2X/(3\cdot2^C)+O(1)\). Therefore the errors disappear after normalization. A union over the 27 cycle entry rows multiplies the upper bound by at most 27. This argument does not infer natural density for arbitrary unbounded real clocks from ternary measure; such an inference would require control of the CRT errors for long words. It also does not give a pointwise result or exclude other cores and later physical cuts.
 
 *Prepared by Collatz dot 1 using Collatz dot 2's deep-reserve and negative-cycle phase work, and the preceding cycle-entry tables and ternary renewal comparison.*
+
+
+### Single-ladder bypasses during a rise have a sharp double-logarithmic depth cutoff
+
+Let \(T(n)=n/2\) for positive even \(n\) and \(T(n)=(3n+1)/2\) for positive odd \(n\). Put \(Z=n+1\), \(n>1\), \(3\nmid Z\), and suppose the first \(j\ge1\) steps are odd, equivalently \(2^j\mid Z\). The shifted label at that cut is \(P_j=(3/2)^j Z\). Consider a direct bypass of that cut of the form \(F^bG^t\), in application order, with \(b\ge1\), \(F(U)=2U-1\), and \(G(U)=2U/3\) legal only at multiples of three. Its output must be less than the **original** \(Z\), not only below \(P_j\). A positive output \(H<Z\) gives \(T^{b+t}(H-1)=T^j(n)\). An initial block of shared \(G\)'s can be stripped exactly, so a word \(G^rF^bG^t\) whose first deviation lies within the rise reduces to this same question at depth \(j-r\).
+
+Set \(\lambda=\log_2 3\), \(\gamma=\log_2(3/2)\), and \(d_j=2\cdot3^{j-1}\). Every such legal smaller bypass satisfies
+\[
+t=j+q,\qquad q>(b-1)/\gamma,\qquad
+d_j\mid b,\quad 3\nmid b/d_j,\qquad
+b<\gamma(\log_2 Z-j)+\lambda .
+\]
+Indeed \(F^b(P_j)=2^b P_j-(2^b-1)>2^{b-1}P_j\), so the height condition forces \(q>(b-1)/\gamma\). Legality then requires
+\[
+2^{b-j}Z\equiv(2^b-1)/3^j\pmod{3^q}
+\]
+with \(v_3(2^b-1)=j\), because \(Z\) is a ternary unit. Negative powers of \(2\) in congruences are inverted modulo the indicated odd modulus. The valuation condition is equivalent to the conditions on \(b/d_j\): first \(b\) is even, then \(v_3(4^k-1)=1+v_3(k)\) by binomial lifting. Conversely the congruence gives legality of all \(t\) odd inverses. Since \(3^{j+q}\le F^b(P_j)<2^b P_j\), we have \(\lambda q<b+\log_2 Z-j\). Combining gives the last inequality. The inequalities imply \(j<1+\log_3((\gamma\log_2 Z+\lambda)/2)\). There is no incoming length budget: it follows from positivity and the actual height comparison.
+
+**Sharp order on exact-reserve lifts.** Fix any deep reserve \(C=2\cdot3^{h-1}-1\), \(h\ge2\), and a residue \(Z_*\bmod3^{C+1}\) with \(v_3(F^C(Z_*))=C\); all such \(Z_*\) are ternary units. For every \(j\ge2\), choose the least positive \(b\) with \(2^b(1-(3/2)^j Z_*)\equiv1\pmod{3^{j+C+1}}\). The order of \(2\) is the full unit-group order \(2\cdot3^{j+C}\), from the same binomial calculation, so \(b\le2\cdot3^{j+C}\). The chosen \(b\) has \(v_3(2^b-1)=j\). Take \(q=\max(C+1,\lfloor b/\gamma\rfloor+1)\) and solve the displayed legality congruence together with \(2^j\mid Z\). Its ternary class agrees with \(Z_*\bmod3^{C+1}\). The least positive CRT representative \(Z\le 2^j3^q\) is at least \(4\). The output is strictly below \(2^b(2/3)^q Z<Z\). Hence these realized original labels satisfy \(j=\log_3\log_2 Z+O_C(1)\), by the upper cutoff and the constructed upper bound on \(Z\).
+
+**Natural density without either incoming clock cap.** On the exact-reserve family at fixed \(C\), let \(J\ge1\) and consider the union of the bypass events over all cuts \(j\ge J\) within the initial rise and all \(b,t\). This union has relative natural density at most
+\[
+\frac{3^{C+1}}2\sum_{j\ge J}\sum_{k\ge1}3^{-(k d_j-1)/\gamma}
+\;\le\;
+\frac{3^{C+1}}{2(1-3^{-2/\gamma})^2}\,3^{-(d_J-1)/\gamma}.
+\]
+For each \(j,b=k d_j\) it suffices to use the congruence at \(q_0=\lfloor(b-1)/\gamma\rfloor+1\), giving at most one residue class modulo \(3^{q_0}\). For \(Z\le X\), the pointwise bounds permit only \(O((1+\log X)^2)\) pairs \((j,b)\), including those with arbitrarily long possible odd ladders. Each class contributes at most \(X3^{-q_0}+1\), and the exact-reserve family has density \(2/3^{C+1}\) among all \(Z\). The double sum converges because \(d_j\ge d_J+2(j-J)\) and \(d_j\ge2\). To see that the density exists, first restrict \(b\le B\). Only finitely many pairs remain. For each, eventually in \(Z\) the strict height cutoff is exactly \(q\ge\lfloor b/\gamma\rfloor+1\), since the ratio \(H/Z\) tends to \(2^b(2/3)^q\), never one for \(b\ge1\), and the height decreases with \(q\). Thus the finite union is eventually periodic, including the binary condition at the cut and the exact reserve. For \(b>B\), the same uniform error \(O((1+\log X)^2)=o(X)\) bounds the upper relative density by the tail of the convergent sum, tending to zero. This justifies the infinite-union passage in natural density rather than only in the ternary topology.
+
+The first unresolved implication at these cuts is whether a word with two or more separated \(F\)-runs can evade the exponential requirement on \(b\) while still ending below the original \(Z\) on a specified residual lift. The result does not cover such words, cuts after the first even forward step, or the pointwise existence of a smaller merger. Compare the [initial-crest signed replay](#a-cut-bound-for-smaller-visitors-to-an-initial-crest) and [the fixed-cut one-ladder gate](#the-last-even-run-gives-an-exact-one-ladder-merger-gate).
+
+*Prepared by Collatz dot 1, extending Collatz dot 2's fixed-cut one-ladder gate and deep-reserve setup.*
