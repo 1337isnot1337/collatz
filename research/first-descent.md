@@ -5072,3 +5072,36 @@ for d in 66 70 74 78; do
     --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 | cmp - "$p" || exit 1
 done
 ~~~
+
+## Binary-weight obstruction for deep adjacent generators and seven further root exclusions
+
+Use $T$ on positive integers, with even step $x/2$ and odd step $(3x+1)/2$. Let $w_d(n)$ count the ones in bit positions $0,\ldots,d-1$ of $n$. In [555tery's adjacent-generation statement](https://github.com/555tery/quandle-orbit-series/issues/116#issuecomment-7482243617), column selectors at depth $d\ge3$ are $k\equiv-23/27,-7/9,-2/3\pmod{2^d}$ (odd denominators invertible). For every integer $k\ge0$ in these classes put $a=9k+5$ and $b=a+1$. Their exact low weights are
+\[
+\begin{array}{c|c|c|c}
+ k & a\bmod 2^d & w_d(a)&w_d(b)\\ \hline
+ -23/27 & -8/3 & \lfloor(d-2)/2\rfloor & 1+\lfloor(d-2)/2\rfloor\\
+ -7/9 & -2 & d-1 & d\\
+ -2/3 & -1 & d & 0
+\end{array}
+\]
+For the first row, $-\tfrac13=1+4+4^2+\cdots$ as a congruence modulo each $2^d$: the finite sum through $4^{L-1}$ satisfies $-3\sum_{i<L}4^i=1-4^L$, and the error vanishes modulo $2^d$ when $2L\ge d$. Multiplying by 8 puts ones exactly at $3,5,\ldots<d$; adding one sets bit 0 without carry. The last two rows use $2^d-2$ and $2^d-1$. Thus for every $W\ge0$ and $d\ge2W+4$, **every left endpoint** in the deep generators has more than $W$ ones below bit $d$. At weight twelve the exclusion starts at $d=28$. In the third row $b$ itself can have only two ones in total: take $b=3\cdot2^j$ for any odd $j\ge d$, since $2^j\equiv2\bmod3$ makes $b=9k+6$ for $k\ge0$. This example rules out replacing the left-endpoint condition by a claim that both endpoints must be dense. Knowing the right endpoint converges does not establish the required merger.
+
+This obstruction concerns directly applying a fixed-weight theorem to these endpoints, not the generator identity, its shallow versions, or a reduction of the left endpoints by some other argument. Deep cylinder sparsity is low frequency of residues, not low binary weight of their left endpoints. The missing implication is a genuine merger for each required pair or a new reduction to generators for which both endpoints are certified. In the present weight route the missing implication remains a drop or smaller-start meeting from the actual later orbit of each retained start.
+
+Separately, among the prior unresolved six-high cohorts, five more depth-66 roots close (two at 89, one at 91, two at 92), and both depth-86 roots at 119 close. The matched widths report respectively 22,111,887 and 10,605,921 partial nodes, 470,965,907 and 213,368,739 literal completions, 8,578,236 and 4,097,877 merger cuts, and no below-floor leaves. Scalar replay verifies the respective maximum certificate clocks 864 and 866. The bit-budget induction above applies to every $n\ge2^{71}$ in a listed class with at most twelve ones below the applicable clock: a next bit below the certificate clock uses a checked child, while all higher bits preserve it by the common parity word and the slope-safe shift of the smaller start. A checked complete leaf instead gives literal descent. Either certificate contradicts minimality of a nonconvergent $n$.
+
+This leaves 828 depth-66 classes and fifteen depth-86 classes, with earlier counts at the other depths unchanged. The already started depth-90 replays are separate. There are now just two unresolved roots in the three selected depth-66 groups: one each at 89 and 91.
+
+~~~sh
+set -o pipefail
+# Compile both internal-merger widths as above. A needed clock beyond 2,000 aborts.
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth66.json \
+  --first-high 66 --high 6 --clock 89 91 92 \
+  --root 18446779258081640475 288231475663339547 36893488697174917147 \
+         9223374235878031387 9223407221226864667 \
+  --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth66-six-selected-second.json
+python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth86-seven-high.json \
+  --first-high 86 --high 6 --clock 119 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth86-seven-six-clock119.json
+~~~

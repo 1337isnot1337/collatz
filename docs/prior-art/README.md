@@ -2,6 +2,8 @@
 
 The [special adjacent-pair comparison](mergers-and-sieves.md#special-adjacent-pairs-with-a-prescribed-second-rise) credits 555tery's pair family and separates its strengthened clock obstruction from smaller-source density estimates.
 
+The [binary-weight comparison](mergers-and-sieves.md#the-sparse-adjacent-index-cylinders-force-dense-left-endpoints) separates rare index cylinders from low Hamming weight of the adjacent starts.
+
 The [shallow-reserve selection comparison](mergers-and-sieves.md#exact-shallow-reserve-cylinder-selection) distinguishes exact bounded-budget coverage from supplied histories and conditional first-meeting bounds.
 
 The [classical-cycle clearance comparison](mergers-and-sieves.md#dyadic-clearance-before-a-classical-negative-cycle) distinguishes known phase lists and extension words from dyadic entrance selection.
