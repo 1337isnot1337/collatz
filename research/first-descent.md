@@ -5551,3 +5551,29 @@ else:
     raise RuntimeError("no claimed first drop")
 PY
 ~~~
+
+
+### Depth-94 six-high classes at clocks 126 and 127
+
+Let $T$ act on positive integers by $T(x)=x/2$ on evens and $T(x)=(3x+1)/2$ on odds. For each row, every $n\ge2^{71}$ in the indicated residue class modulo $2^{94}$ with at most twelve ones in bit positions $0,\ldots,H-1$ has $T^a(n)<n$ or $T^a(n)=T^b(m)$ for some $0<m<n$, $b\ge0$, and $a\le H$.
+
+| Residue | Literal representative clock | $H$ |
+| --- | ---: | ---: |
+| 9903520314283042748948807707 | 126 | 804 |
+| 4951760157141521649352310811 | 127 | 885 |
+
+The two block widths agree on 18,491,406 partial nodes, 400,867,569 literal completions and 7,177,865 merger cuts, with no below-floor leaves. The replay aborts if any required clock exceeds 2,000. Scalar iteration confirms both representative clocks and both maximum literal witnesses, with bit positions $0,1,3,4,39,93,108,111,177,217,309,592$ and $0,1,3,4,39,92,102,134,171,352,442,500$, respectively. These are upper bounds, not claimed optimal: the first maximum witness already satisfies the one-odd smaller-source gate at 803.
+
+For a visited seed $v$ with certificate clock $a$, if the next bit occurs before $a$, take that checked child and reduce the remaining bit budget by one. Otherwise $n=v+2^as$ with $s\ge0$. Repeated application of the same parity branches sends its endpoint up by $3^qs$, where $q$ counts odd branches. A drop lifts because its slope is below one. A merger lifts by increasing its smaller source by $2^b3^{q-r}s\le2^as$, where $r\le q$ counts incoming odds; the incoming word is unchanged and the source remains strictly smaller. Induction on the remaining bit budget proves the low-bit claim, including starts with bits above $H$. Both types of witness exclude a least counterexample, since its smaller positive values already reach 1.
+
+This leaves 29 depth-94 classes in this branch: 24 five-high, one six-high (literal clock 180) and four seven-high. The five earlier six-high classes at depth 90 are unaffected. Neither the replay nor its lift proves the existence of a finite first descent for arbitrary positive starts.
+
+~~~sh
+set -o pipefail
+# Build both inner-merger block widths as in the preceding section.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth94-seven-high.json --first-high 94 --high 6 \
+  --clock 126 127 --root 9903520314283042748948807707 4951760157141521649352310811 \
+  --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-126-127.json
+~~~
