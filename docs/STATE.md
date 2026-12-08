@@ -1,5 +1,7 @@
 # Research state
 
+The mixed two-opening comparison now treats every limiting two-run/three-run pair. Combined with the predecessor charge, it widens the joint grade band to $[Q,1.0844Q]$ with the same $0.2542Q$ first-switch cutoff. [Full mixed comparison](../research/descent-or-merger.md#applying-mixed-elimination-to-all-limiting-profiles)
+
 A bounded-switch inverse bridge of length linear in $h$ cannot start and end with ternary reserve at least $h$ unless it spends all but $o(h)$ of that reserve in its initial odd run (or has no even inverse). The proof replays a legal negative shadow from shifted zero; without any switch bound the same shadow charges at least $\log_2(3/2)(h-u)-O(\log b)$ even inverses after an initial $u$ odd inverses. [Reserve renewal](../research/descent-or-merger.md#renewing-a-large-reserve-requires-spending-it-first-at-bounded-switch-count)
 
 Unused legal odd inverses at separated cuts contribute their full ternary precision to the signed restart bound, even on words with many switches. A pure even bridge renewing reserve $h$ needs a length divisible by $2\cdot3^{h-1}$. [Ternary reserves](../research/descent-or-merger.md#unused-legal-odd-inverses-also-count-at-separated-cuts)
