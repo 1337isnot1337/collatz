@@ -7483,3 +7483,23 @@ node scripts/uncopied_suffix_mass.js | cmp - results/uncopied-suffix-mass.json
 The estimate is not density one, does not classify the remaining residue classes, and does not give an infinite protected horizon for one fixed \(\Delta\). At an actual cut \(Z=T^i(n)+1\ge n+1\), a legal output below \(n+1\) would supply a smaller positive start that reaches \(1\) by strong induction and shares the same tail as \(n\). This result does not produce such a witness. A remaining transfer question is whether the exceptional lift classes can be hit by the deep-reserve digit sequence at arbitrarily long finite depths; the counting argument alone has no pointwise implication for that sequence.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's original reference first-hit comparison.*
+
+### Two ladders give explicit smaller starts on deep-reserve subprogressions
+
+Let \(T(x)=x/2\) for even positive \(x\) and \(T(x)=(3x+1)/2\) for odd positive \(x\). On shifted labels use \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\), with words written in order of application. For each integer \(h\ge2\), put \(C=2\cdot3^{h-1}-1\), \(\gamma=\log_2(3/2)\), and
+\[
+ \ell=\left\lfloor (C+1)/\gamma\right\rfloor-C+1 .
+\]
+There is one residue class of positive shifted labels \(Z\bmod 3^{C+\ell}\) in the exact deep-reserve family \(v_3(F^C(Z))=C\) on which the word \(F^CG^CFG^\ell\) takes every \(Z\ge2\) to a smaller positive shifted label. This class has relative natural density \(1/(2\cdot3^{\ell-1})\) within that family, for each fixed \(h\). The result shows that a finite local obstruction cannot become an all-depth exclusion on the whole deep-reserve family.
+
+Indeed write \(F^C(Z)=1+2^C(Z-1)=3^C w\). This is equivalent to \(w\equiv3^{-C}\bmod2^C\) and \(Z=1+(3^Cw-1)/2^C\). Exact reserve means \(3\nmid w\). The first ladder \(G^C\) is legal and gives \(Y=2^Cw\). The next \(F\) gives \(2^{C+1}w-1\), so the last ladder is legal exactly when
+\[
+ w\equiv2^{-(C+1)}\pmod{3^\ell}.
+\]
+The two conditions on \(w\) form one nonempty class modulo \(2^C3^\ell\) by coprimality. Its corresponding \(Z\)'s form one class modulo \(3^{C+\ell}\), because adding \(2^C3^\ell\) to \(w\) adds \(3^{C+\ell}\) to \(Z\). These \(w\)'s are all prime to \(3\). Without the renewal congruence the progression of \(w\)'s modulo \(2^C\) admits every class modulo \(3^\ell\); exactly \(2\cdot3^{\ell-1}\) of those have \(3\nmid w\). This proves the relative density of the selected class. It is a statement about the starts in these progressions, not about frequencies of orbit visits.
+
+The full slope is \(2^{C+1}(2/3)^{C+\ell}<1\), by the definition of \(\ell\). Each \(G\) is linear and each \(F\) has negative constant term and positive slope. Induction along the nonempty word therefore gives a final value strictly less than its slope times \(Z\). Every intermediate label is an integer at least \(2\): a legal \(G\) takes a multiple of three at least \(3\) to at least \(2\), and \(F\) increases every label at least \(2\). Thus the result unshifts to an actual smaller positive start. Explicitly, for each \(n=Z-1>1\) in the selected progression there is a positive integer \(m<n\) with \(T^{2C+1+\ell}(m)=n\). Since strong induction assumes \(m\) reaches \(1\), \(n\) reaches \(1\) as well (whether the meeting is before or after the first \(1\) of \(m\)). At a later cut of another start \(n\), one would still need the output below that original \(n+1\).
+
+There is an opposite exact-reserve class with \(w\equiv2\bmod3\): since \(C\) is odd, it gives \(Y\equiv1\bmod3\). Every further \(F\) fixes residue \(1\bmod3\), so no further \(G\) can occur after this prefix, regardless of the even budget. The prefix itself never drops below \(Z\): the first even run is increasing, and the decreasing \(G\)-run ends at \((4/3)^C(Z-1)+(2/3)^C>Z\) since \(C\ge5\) and \(Z\ge2\). Thus renewing this particular fully spent reserve cannot decide the locked half of the exact-reserve values; they require a different prefix or a different orbit cut. Even on the nonlocked half, the single renewal construction covers only the fraction stated above. Its total odd count is of order \(C/\gamma\), so it does not settle the much shorter intervals between the earlier lower bounds and this construction.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the earlier terminal-reserve filter.*
