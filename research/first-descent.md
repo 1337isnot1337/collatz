@@ -656,6 +656,13 @@ g++ -std=c++17 -O3 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven
 /tmp/weight-eleven-b16 "$((71+(1<<44)))" 6 2000 45 | cmp - results/weight-eleven-first-bit-71-44.txt
 ```
 
+
+**Closing first bit 49 of parent 27.** The exact replay from $27+2^{49}$ with six higher ones visits 10,306,641 partial nodes and 220,839,213 literal above-floor completions, with 35,202 below-floor skips. The inherited-prefix worker and the basic 16-step block worker agree exactly. The sharp bound 809 is attained at the start with bits $0,1,3,4,49,59,76,87,178,221,432$, checked by literal iteration. This leaves first bits 45 and 46 of parent 27 in the seven-high layer, with 97 second-bit choices after the short merger screen.
+
+```sh
+/tmp/weight-eleven-b16 "$((27+(1<<49)))" 6 2000 50 | cmp - results/weight-eleven-first-bit-27-49.txt
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
@@ -842,6 +849,36 @@ For the 493 remaining depth-34 weight-twelve roots with exactly five higher ones
 
 ```sh
 python3 scripts/sparse_tail_one_odd_cut.py | cmp - results/weight-twelve-depth34-one-odd-tail-cuts.json
+```
+
+
+## Canonical smaller visitors with at most two odd departures
+
+Use the shortcut map $T$ on positive integers. Let $n\ge2$ and $x\ge n$. A smaller visitor means a positive $m<n$ with $T^b(m)=x$ for some clock $b$. If its incoming word has $r$ odd and $e$ even departures, then
+$
+\frac{x+1}{m+1}\le (3/2)^r(2/3)^e.
+$
+Indeed an odd step multiplies the shifted value by exactly $3/2$, and an even step on $w\ge2$ multiplies it by $(w+2)/(2w+2)\le2/3$. The left side is strictly greater than one, so $e<r$ and **$b\le2r-1$**. This holds for every such visitor, not just a fastest one.
+
+For at most two odd departures, strip leading even steps: the odd core is still smaller. There are only the words $1,11,110,101$ (one means an odd departure). Equating endpoints gives the following exact statewise criteria:
+$
+\begin{array}{c|c|c}
+\text{word}&\text{condition on }x&\text{smaller visitor}\\
+1&x\equiv2\pmod3&(2x-1)/3<n\\
+11&x\equiv8\pmod9&(4x-5)/9<n\\
+110&x\equiv4\pmod9&(8x-5)/9<n .
+\end{array}
+$
+The listed congruences make the displayed seeds positive odd integers when $x\ge n\ge2$ and give the stated forward word. Word $101$ would give $(8x-7)/9<n$ and $x\equiv2\bmod9$. Then $(2x-1)/3<n$, since $8x-7<9n$ implies $8x-4<9n+3\le12n$. Thus $101$ adds no statewise case.
+
+For the **earliest meeting on the original orbit**, word $110$ cannot improve the time: its $x\equiv1\bmod3$ cannot have come from an odd departure of the original orbit. If $x$ is at a positive original time, both paths were at $2x$ one step earlier, where the smaller word is $11$. This does not erase the $110$ case as a statement about a prescribed target. For example, $T^{11}(879)=940$ without an earlier strict descent, while $835$ reaches $940$ by $835\to1253\to1880\to940$. At target $940$ neither $1$ nor $11$ is legal, but the meeting also occurs at the earlier $1880$.
+
+The fixed-clock comparisons in Section 2.3 of [Angeltveit's v1 preprint](https://arxiv.org/html/2602.10466v1#S2.SS3) already give these local residue forms; what is used here is the exclusion of **all** other incoming clocks with at most two odds and the earlier-target reduction. Moreover, in each remaining word $2^b x=3^r m+C$ with $C<3^r$. If $x=T^a(u)$ and $m<u$, the affine forward coefficient satisfies $2^b3^q<2^a3^r$: use $2^b x<3^r u$ and the nonnegative forward intercept. Whenever $q\ge r$, the exact dyadic lift with seed $m+2^b3^{q-r}t<u+2^at$ therefore removes every completion whose next set bit is at least $a$.
+
+In the 493 depth-34 weight-twelve roots with five higher ones, permitting two odd departures in this lift adds eight root cuts and removes 29 further next-bit positions beyond the one-odd cuts, using the same literal strict-descent cap of 2,000. Each gain uses word $11$. For example, $u=4294973467$ reaches $8946350279$ at clock 56 with 36 odd departures; the smaller start $3976155679$ meets it by two odds. The strict descent of $u$ is at 65, so nine next positions 56–64 are saved. The witnesses and slopes were checked separately by literal iteration. This does not exhaust those roots or prove that every non-descending prefix has a smaller visitor.
+
+```sh
+python3 scripts/sparse_tail_two_odd_cut.py | cmp - results/weight-twelve-depth34-two-odd-tail-cuts.json
 ```
 
 ## Exact reuse of the inherited parity prefix
