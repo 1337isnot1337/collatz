@@ -663,6 +663,28 @@ g++ -std=c++17 -O3 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven
 /tmp/weight-eleven-b16 "$((27+(1<<49)))" 6 2000 50 | cmp - results/weight-eleven-first-bit-27-49.txt
 ```
 
+
+## No least counterexample has weight eleven
+
+**Final exact rows.** The eight depth-42 six-high classes are all covered by the sparse-tail induction. At parent $27$, 67,546,042 partial nodes and 1,483,124,623 literal above-floor completions yield the sharp clock 902, with 971,377 below-floor skips. At parent $71$, the corresponding counts are 17,585,107, 371,060,336 and 1,000,062, with sharp clock 1010. The least maximizing starts have bits $0,1,3,4,39,91,143,161,344,468,687$ and $0,1,2,6,39,47,98,339,501,509,518$ set respectively. Both were checked by literal iteration.
+
+The two outstanding seven-high groups had first higher bits 45 and 46 of parent $27$. The exact recursion closes both groups without needing the extra second-bit filters. The 45-group uses 14,020,021 partial nodes and 304,349,602 literal above-floor completions with 140,430 below-floor skips; the 46-group uses 18,830,348, 407,680,855 and 103,468 respectively. The sharp clocks are 826 and 823, verified by literal iteration of the maximizing starts with bits $0,1,3,4,45,76,107,167,282,320,551$ and $0,1,3,4,46,84,153,176,294,366,560$ set. All counts use the floor $2^{71}$ and per-start abort cap 2,000. The inherited-prefix evaluator and the basic evaluator with block width 16 independently reproduce both final artifacts byte for byte.
+
+```sh
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc > /tmp/weight-eleven-b16.cc
+g++ -std=c++17 -O3 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth42.json --first-high 42 --only-high 6 --gmp /tmp/weight-eleven-b16 --jobs 8 --split-first | cmp - results/weight-eleven-depth42-six-high.json
+for p in 45 46; do
+  /tmp/weight-eleven-b16 "$((27+(1<<p)))" 6 2000 "$((p+1))"
+done | cmp - results/weight-eleven-first-bit-27-45-46.txt
+```
+
+**Exhaustion and exact scope.** Suppose a positive integer avoiding 1 exists, and let $n$ be the smallest. Work with the shortcut map on positive integers, $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. This map and the ordinary map reach 1 for exactly the same positive starts. A strict drop or a merger into the orbit of a smaller positive start forces $n$ to reach 1 by minimality. The established verification floor gives $n\ge2^{71}$; the [weight-ten descent theorem](#first-descent-for-starts-with-ten-ones-in-binary) excludes every weight at most ten. At weight eleven, Dot 3's [five-low-one theorem and finite slope-safe screen](#five-low-ones-at-weight-eleven-and-the-two-parent-refinement) reduce a least start to the 504 recorded depth-22 classes. The proven sparse-tail layers remove 369, 83, 38 and 12 of them, leaving the two seven-high classes.
+
+For each four-bit refinement from depth 22 to 42, every lift of the two remaining pure parents is considered. The slope-safe certificates and the exact sparse-tail layers cover every lift except the two pure parents $27$ and $71$ at the new modulus; the last six-high-one layer is supplied above. In those two remaining classes modulo $2^{42}$, the literal parent clocks 59 and 51 cut all first added positions at or beyond those clocks. Of the 26 possible smaller positions, one is removed by the uniform merger at $(27,56)$, 18 by the short first-bit replay, and the other seven by the independently reproduced individual rows, including 45 and 46 above. At each replay node the literal first descent covers all next bits at or above its clock; the recursive children cover every other possible next bit. Thus there is no bit-length restriction and no extrapolation from density or sampled trajectories.
+
+This contradicts weight eleven for $n$. Hence **any least nonconvergent positive start has at least twelve binary ones**. Some excluded classes use mergers, not strict descent; this proof does not assert that *every* weight-eleven start converges independently of a least-start assumption. Weight twelve and unrestricted starts remain open.
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
