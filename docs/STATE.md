@@ -1,5 +1,7 @@
 # Research state
 
+Charging both neighbors of each weak gap admits a first switch at $Q/4$ without shrinking the $[Q,1.0846Q]$ band. A separated pair of later openings makes the mixed reverse numerator nonzero by real size. [Two-neighbor charge](../research/descent-or-merger.md#charging-both-neighboring-gaps-reaches-a-quarter-grade-switch)
+
 A fixed inverse bridge renews beyond its initial reserve minus its odd count only at exact cancellation order. For one odd inverse, the shortest renewals with at most two final even inverses have exponential cost; an effective bound forces each even run to take at least order $h/(\log h)^2$ under a proposed linear total budget. [Exact renewal criterion](../research/descent-or-merger.md#exact-cancellation-at-a-ternary-inverse-bridge)
 
 The first mismatch against a rational motif's parity gives the exact binary order of its connector. For small rational phase heights, all nonzero connector orders separate, and exact center transports merge. The resulting weighted duration bound holds for any bounded number of marked stretches with arbitrary connectors. [Rational mismatch order](../research/first-descent.md#the-first-rational-parity-mismatch-orders-all-nonzero-connectors)
