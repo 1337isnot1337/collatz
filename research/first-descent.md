@@ -5447,3 +5447,28 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 96 99 105 108 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-clock96-108.json
 ~~~
+
+
+### The two depth-94 six-high classes at clock 113
+
+Use $T(x)=x/2$ on positive even $x$ and $T(x)=(3x+1)/2$ on positive odd $x$. Let $n\ge2^{71}$, and suppose its residue modulo $2^{94}$ is one of the following. For the given $H$, if the low $H$ bits of $n$ contain at most twelve ones, some $a\le H$ satisfies $T^a(n)<n$ or $T^a(n)=T^b(m)$ for a positive $m<n$ and a finite $b\ge0$. Both roots have six low ones and their literal first-drop clock is 113.
+
+| Residue | $H$ | Partial nodes | Complete leaves | Merger cuts |
+| --- | ---: | ---: | ---: | ---: |
+| 1237940039285450643643301915 | 706 | 784655 | 14961325 | 301151 |
+| 9903520314283042207782928455 | 753 | 2147131 | 45271605 | 831916 |
+
+At a partial odd start $u$, a one-odd gate requires $x=T^a(u)\equiv2\pmod3$ and $x<(3u+1)/2$, with $a,q\ge1$ and $q$ the outgoing odd count. The predecessor $(2x-1)/3$ is positive, odd, and smaller than $u$. The scale condition is automatic for this gate: since $u$ and $x$ are integers and $u$ is odd, $x\le(3u-1)/2$, and the nonnegative forward offset gives $3^q/2^a\le x/u<3/2$. The inverse slope is therefore strictly below one. The two- and three-odd gates instead check the scale and smaller-seed inequality directly. For all these gates, increasing the start by $2^as$ transports the endpoint by $3^qs$ and the incoming seed by $2^b3^{q-r}s\le2^as$, preserving parity, positivity, and strict order, where $r\le q$ is the incoming odd count. A strict drop transports by the same affine prefix calculation because its slope is below one.
+
+For a partial node with further bits to place, choose the next one below its certificate clock and recurse, or lift the certificate if no such one occurs. Complete leaves have literal first descent; if the truncated low word has fewer than twelve ones, the no-next-bit case applies as soon as its supply is exhausted. Induction on the number of bits left to place proves the quantified statement, since no clock exceeds the recorded $H$ on its tree. The 12- and 16-step block implementations give identical receipts and do not encounter below-floor complete leaves; either aborts at a required clock beyond 2,000. Scalar iteration separately verifies the maximum literal clocks from bits $0,1,3,4,46,90,99,115,145,236,350,469$ and $0,1,2,6,33,93,101,135,152,155,236,433$, respectively.
+
+No least nonconvergent positive start can lie in either specified low-population class. The remaining depth-94 list has 38 entries: 24 five-high, ten six-high, and four seven-high, with five earlier six-high entries at depth 90. The next six-high representative clock is 116. This is a pointwise result within the stated bit bounds, not a bound on unconstrained stopping times.
+
+~~~sh
+set -o pipefail
+# Compile the same two inner-merger block widths as in the preceding section.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth94-seven-high.json --first-high 94 --high 6 \
+  --clock 113 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 2 | cmp - results/weight-twelve-depth94-seven-six-clock113.json
+~~~
