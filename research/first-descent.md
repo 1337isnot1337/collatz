@@ -4942,3 +4942,38 @@ PY
 # 82 65 41 2399
 # 86 65 41 2516
 ~~~
+
+## Depth-86 refinement and six-high clocks 102 through 108 at depth 82
+
+Let $T$ be the positive shortcut map, halving even inputs and sending odd $x$ to $(3x+1)/2$. Set the verification floor $F=2^{71}$. For each of the eight depth-82 roots $u$ with five low ones, take all $y=u+i2^{82}$ with $0\le i<16$ and represent each class by $F+((y-F)\bmod 2^{86})$. The preceding backward transfer proves absence of strict descents and slope-safe smaller-source mergers through clock 82 for every such representative. Compute the forward states through 82, then check clocks 83–86, with strict drop taking priority. The ungated Python and opposite-predecessor GMP searches agree for all 128 classes: 17 drops, six mergers and 105 retained. Of the retained roots, 7, 25, 38, 28 and 7 need respectively three, four, five, six and seven additional ones at weight twelve. This partition replaces the eight depth-82 seven-high roots; it is not a bound on the remaining classes' stopping times.
+
+For each excluded class, for every $n\ge F$ in it, use the same certified parity words: if the outgoing clock is $a\le86$ and its odd count is $q$, the shift to $n$ is $2^as$ for $s\ge0$ and the endpoint shift is $3^qs$. A strict drop has $3^q<2^a$ by its nonnegative offset. For an incoming word of length $b$ with $r\le q$ odd steps the seed shifts by $2^b3^{q-r}s\le2^as$, so stays positive and strictly below the lifted start, and its endpoint shifts by the same amount.
+
+Both exact strict-descendant block widths close all 32 short tails at depth 86. The seven three-high roots use 2,229 partial nodes and 39,126 literal completions, with maximum clock 394. The 25 four-high roots use 378,864 partial nodes and 9,332,930 literal completions, with maximum clock 634. No complete leaf is below the floor. A scalar first-drop replay confirms clock 634 on bits $0,1,3,4,39,82,84,85,112,123,222,425$. Thus for every $n\ge F$ in a short-tail residue with at most twelve ones in positions 0 through 633, a strict drop occurs by clock 634.
+
+Separately, both internal-merger block widths close nine six-high depth-82 roots at clocks 102, 104, 105, 107 and 108, with respective counts 2, 1, 2, 2 and 2. They agree on 24,384,004 partial nodes, 513,585,132 literal completions, 9,443,963 merger cuts and no below-floor leaves. Scalar iteration verifies the maximal witness clock 877 on bits $0,1,3,4,49,78,85,91,136,170,282,289$. Every $n\ge F$ in one of these nine classes with at most twelve ones in positions 0 through 876 has a strict drop or smaller-start merger by clock 877 on the $n$ leg. That is not a literal first-drop claim on merger-cut branches.
+
+For each tail claim, induction on the remaining bits of $n\bmod 2^H$ ($H=634$ or 877) suffices: if the next represented bit is below the certificate clock of the current partial node, pass to its checked child and use one bit. Otherwise $n$ differs from that node only above its certificate clock and the preceding lift preserves its certificate. A complete leaf has a literal drop and can lift it to $n$ since its clock is at most $H$. The replays abort instead of classifying a node if a required clock exceeds 2,000. Either certificate contradicts minimality if $n$ is the least nonconvergent start.
+
+The new weight-twelve frontier is 856 depth-66, 10 depth-70, 15 depth-74, 14 depth-78, 57 depth-82 and 73 depth-86 classes. At depth 82 there are 48 five-high and nine six-high; at depth 86 there are 38 five-high, 28 six-high and seven seven-high. The first unproved step for any retained start is whether its **actual** later orbit supplies a strict drop or a smaller-start meeting.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement86
+python3 scripts/weight_twelve_refinement62_shards.py --depth 86 --skip-certified-parent \
+  --worker /tmp/weight-refinement86 --cache "$(mktemp -d)" --jobs 3 \
+  | cmp - results/weight-twelve-depth86-seven-high.json
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+for worker in /tmp/weight-sparse-prefix /tmp/weight-eleven-b16; do
+  python3 scripts/weight_eleven_sparse_tail.py --all-low12 \
+    --low12-mask results/weight-twelve-depth86-seven-high.json --first-high 86 --max-high 4 \
+    --gmp "$worker" --jobs 3 | cmp - results/weight-twelve-depth86-seven-short-tails.json || exit 1
+done
+# Compile the two internal-merger workers as in the depth-82 clock 85–89 section.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth82-seven-high.json --first-high 82 --high 6 \
+  --clock 102 104 105 107 108 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth82-seven-six-clock102-108.json
+~~~

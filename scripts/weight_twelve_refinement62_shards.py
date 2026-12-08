@@ -45,12 +45,12 @@ def main():
     p.add_argument("--worker",required=True)
     p.add_argument("--cache",required=True)
     p.add_argument("--jobs",type=int,default=3)
-    p.add_argument("--depth",type=int,choices=(62,66,70,74,78,82),default=62)
+    p.add_argument("--depth",type=int,choices=(62,66,70,74,78,82,86),default=62)
     p.add_argument("--skip-certified-parent",action="store_true")
     p.add_argument("--exclude-parent",action="append",default=[])
     a=p.parse_args()
-    if a.skip_certified_parent and a.depth not in (78,82):
-        p.error("only depths 78 and 82 have a certified skipped parent in this driver")
+    if a.skip_certified_parent and a.depth not in (78,82,86):
+        p.error("only depths 78, 82 and 86 have a certified skipped parent in this driver")
     Path(a.cache).mkdir(parents=True,exist_ok=True)
     h=hashlib.sha256(Path(a.worker).read_bytes()+prefix.encode()+Path(__file__).read_bytes())
     if a.depth==62:
@@ -83,7 +83,7 @@ def main():
     else:
         if a.exclude_parent:
             p.error("depth 70, 74 and 78 use the weight-five parents from their pinned masks")
-        files=({70:"depth66",74:"depth70-seven-high",78:"depth74-seven-high",82:"depth78-seven-high"}[a.depth],)
+        files=({70:"depth66",74:"depth70-seven-high",78:"depth74-seven-high",82:"depth78-seven-high",86:"depth82-seven-high"}[a.depth],)
         mask=load(files[0])
         def keep(u):
             return u.bit_count()==5

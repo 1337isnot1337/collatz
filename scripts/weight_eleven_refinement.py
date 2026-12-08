@@ -7,7 +7,7 @@ from itertools import repeat
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(83)]
+P3 = [3**q for q in range(87)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
