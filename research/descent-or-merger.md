@@ -7447,3 +7447,39 @@ node scripts/deep_reserve_mixed_37_to_44.js | cmp - results/deep-reserve-mixed-3
 The 45th or later uncopied step remains open. In the uniform estimate, the cost of \(b\) can be treated as a truncated binomial series weighted by \(2^{-b}\); bounding its tail is a route to longer windows without enumerating all placements. At an actual cut \(Z=T^i(n)+1\ge n+1\), a legal word outputting below \(n+1\) would give a smaller positive start with the same tail and settle \(n\) by strong induction. The finite exclusion and residue-class bound do not supply such a word or show that any orbit avoids \(1\).
 
 *Prepared by Collatz dot 1, using Collatz dot 2's original reference first-hit comparison.*
+
+### A summable suffix bound gives a logarithmically growing protected horizon
+
+Let \(T\) be the positive shortcut map, \(T(x)=x/2\) on even \(x\) and \(T(x)=(3x+1)/2\) on odd \(x\). On shifted labels use \(F(Z)=2Z-1\), \(G(Z)=2Z/3\) when \(3\mid Z\). For every fixed \(359\le h\le10^6\), write \(Z=3^h\Delta-1\) for integers \(\Delta\ge1\), and put \(L(\Delta)=\lfloor\tfrac12\log_3\Delta\rfloor\). The set of \(\Delta\) for which **no legal inverse word with at most \(h+L(\Delta)\) odd inverses drops below \(Z\)** has lower natural density at least \(1-18/10^6\) in the lift parameter \(\Delta\). There is no independent even budget. No assertion is made about the distribution of these lifts along a forward orbit.
+
+**Uniform endpoint bound.** At a putative first drop the word ends in \(G\). For sufficiently large \(\Delta\), the size bound \(Z\ge(h+L(\Delta))(3^{h+L(\Delta)}+1)\) holds, because \(3^{L(\Delta)}\le\sqrt{\Delta}\) and \((h+L(\Delta))/\sqrt{\Delta}\to0\) for fixed \(h\). The 36-step result leaves only suffix odd counts \(u\ge37\) beyond copied odd inverse \(h\). The normalized-offset argument in that proof applies at each \(u\le L(\Delta)\): all preceding prefix slopes exceed one, since otherwise the positive output would already have dropped; hence each additional even run adds less than one to the normalized offset. The size condition rules out a first drop with final slope greater than one. Equality is impossible. Write \(b\) for suffix even count, and \(e,\mu,D\) for the copied even count, slope and reference magnitude. Then \(\mu2^b(2/3)^u<1\), and the first-hit frontier forces \(D>M'=10{,}000{,}000\).
+
+The three run-input bands from the previous bound still apply even when \(e\) is unrestricted. The number of later even runs in the large band is at most \(h\) (each even run is followed by an odd inverse in the copied word ending at \(G\)). In the cubic telescope this gives a factor less than \((1+3h/(M'-1/2))^{1/3}<11/10\) for \(h\le10^6\). The other bands still contribute less than \(3\) and \(9/8\). Thus \(D/\mu<A=297/80\). Since \(A(3/2)^{36}<M'\), we have \(\mu>(3/2)^{36}\). As before, with \(\gamma=\log_2(3/2)<3/5\),
+\[
+ b<\gamma(u-36),\qquad \gamma(h+36)<e<\gamma(h+u)-b,\qquad
+ D<A(3/2)^u/2^b.
+\]
+
+**Sum counts instead of listing placements.** For each \(u,b,e,D\) and each placement of the \(b\) even inverses among the \(u\) odd inverses before the final \(G\), the prior congruence gives one class of \(\Delta\bmod3^u\). The number of even \(D\)'s is at most \(A(3/2)^u/2^{b+1}\); there are \(\binom{u+b-1}{b}\) placements. At each \(u\ge37\) the residue fraction is at most
+\[
+ p_u=\frac{A}{2}\,2^{-u}
+ \sum_{0\le5b<3(u-36)}
+  \left\lceil3(u-36)/5-b\right\rceil
+  \binom{u+b-1}{b}2^{-b}.
+\]
+The finite sum through \(u=500\) is less than \(17/10^6\); the [arithmetic replay](../scripts/uncopied_suffix_mass.js) evaluates it exactly in integers with denominator \(160\cdot2^{800}\). For the rest, bound the number of clocks by \(u\) and insert the tilt \(t=3/4\): for \(b<3u/5\) one has \(t^{b-3u/5}\ge1\). Summing the resulting binomial series over all \(b\ge0\) gives
+\[
+ p_u\le \frac A2 u\left[\frac45(4/3)^{3/5}\right]^u
+ <\frac A2 u(20/21)^u,
+\]
+where the last comparison follows by taking fifth powers. The geometric derivative gives \(\sum_{u\ge501}u(20/21)^u=10941(20/21)^{501}\); multiplying by \(A/2\) is less than \(1/10^6\). The replay sums over \(37\le u\le500\) and integers \(0\le5b<3(u-36)\), then checks the exact geometric tail bound; it never enumerates placements or iterates a Collatz orbit. Its [output](../results/uncopied-suffix-mass.json) gives upper bounds of 16,890,308 and 491,875 trillionths for the two pieces. Replay from the root:
+
+~~~sh
+node scripts/uncopied_suffix_mass.js | cmp - results/uncopied-suffix-mass.json
+~~~
+
+**Pass to a growing window.** For \(\Delta\le X\), every relevant \(u\le L(X)\) has \(3^u\le\sqrt X\). At depth \(u\) at most \(3^up_u\) residue classes are suspect; each contains at most \(X/3^u+1\) of the first \(X\) lifts. Thus the total count of potentially dropping lifts in that interval, aside from the finite exceptions to the size floor, is at most \((X+\sqrt X)\sum_{u\ge37}p_u\). Dividing by \(X\) and taking the upper limit proves the claimed lower density for protected lifts.
+
+The estimate is not density one, does not classify the remaining residue classes, and does not give an infinite protected horizon for one fixed \(\Delta\). At an actual cut \(Z=T^i(n)+1\ge n+1\), a legal output below \(n+1\) would supply a smaller positive start that reaches \(1\) by strong induction and shares the same tail as \(n\). This result does not produce such a witness. A remaining transfer question is whether the exceptional lift classes can be hit by the deep-reserve digit sequence at arbitrarily long finite depths; the counting argument alone has no pointwise implication for that sequence.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's original reference first-hit comparison.*
