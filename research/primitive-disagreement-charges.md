@@ -169,3 +169,25 @@ $$
 This discards all cycle vertices and all cores in components longer than this threshold on their own shell, at finite total harmonic mass. In particular the non-discarded cores lie in finite paths. The statement does not rule out even one infinite component.
 
 **Fixed-height cutoff accounting.** At a vertex write $N=2^e u$. On every internal edge of these types, $9/16\le N'/N<4/3$ from the exact edge formula and $N\ge8$; in either direction the representative coordinates differ by a factor at most $16/9$ per edge. Thus the remaining core of shell $j$ has all coordinates in its component within factor $(16/9)^{L_j}$ of its own. A collateral recipient of any component vertex is also at most $4/3$ times that vertex's coordinate (using one plus its index). If the original mark is at most $X$ but that recipient exceeds $X$, the original core lies between $(X+1)/(C(\log(X+2))^{C'})$ and $X+1$ for absolute constants $C,C'$ at fixed $\epsilon$. Indeed $N\le X+1$, $e\le5$ and $L_j=O(\log(j+2))$. These cores occupy $O(\log\log(X+3))$ shells with $j\asymp\log(X+2)$. The zero-edge version of the boundary count bounds the joint group mass of each such shell by $O(j^{-1/2})$. Hence the spill past the cutoff costs $O(1)$ uniformly in $X$, and tends to zero as $X$ grows. This permits short components to be charged outside the raw cutoff at a bounded cost, but not to much larger recipients with a uniform contraction coefficient. The remaining implication is a strict joint charge on these short finite paths that controls the loss from actual expansion.
+
+## Components of at most three vertices have a strict joint charge
+
+Keep the mixed union and let $Q_3(X)$ sum marks at most $X$ in both groups of the cores belonging to finite path components with at most three vertices. Components that are cycles are not included. For a core with primitive coordinate $N=2^eu$, the joint group mass is at most $L/N$, where
+$$
+ L=32[G(5)+G(3)/81]=\frac{16}{5}-\frac{32}{81}+\frac{416}{3645}.
+$$
+Indeed the opposite group has first departure at least $e+2$ and least tripled-core index $J=e-1$, so its mass is at most $G(3)/(3^Ju)$. The bound $L$ dominates the analogous coefficients at types $(3,2),(4,3)$.
+
+Put $R=81/64$. For any edge $N'\le RN+1/2$. If $N_t$ is the terminal coordinate and $N_{t-i}$ is $i\le2$ steps earlier, iteration gives $N_t\le R^i N_{t-i}+\frac12\sum_{j=0}^{i-1}R^j$. Thus $1/N_{t-i}\le R^i/N_t+O(N_t^{-2})$ with an absolute constant (the finitely many small coordinates can be included in the constant). The terminal collateral mark satisfies $m+1\le R N_t+1/2$. The whole component therefore costs at most
+$$
+ K_3 w(m)+O(N_t^{-2}),\qquad K_3=LR(1+R+R^2).
+$$
+The errors sum over distinct terminals. Also if $m>X$ for a component contributing at the cutoff, the counted cores lie in an interval $[c(X+1),X+1]$ for a fixed $c>0$, by the bounded path length and the edge inequalities. Since the group weights are $O(1/u)$ and the components are disjoint, ignoring these charges costs $O(1)$. All receivers below $m$ cause no additional cutoff loss.
+
+As before, if $m$ is first of its orientation on its odd core, it must be outside the union of source groups, or there would be another edge from the terminal. Otherwise charge to the first mark $p=2^{a'}v-1$ of that orientation on the odd core $v$. All three terminal types satisfy $2^{a+1}v=3^Ju+1\equiv1\bmod9$ with $m+1=2^a v$. Thus at fixed $p$, the $a$ are one class modulo six and $a-a'\ge4$. Each exponent determines at most one terminal: the valuation of $2^{a+1}v-1$ recovers $J$, and hence $u$. This gives inside capacity $A_3=K_3 2^{-4}/(1-2^{-6})$. If an outside recipient is itself a direct collateral first mark, the additional $a$ are at least six steps above $a'$, and at most one direct charge exists by the same ternary valuation. Thus outside capacity is at most $B_3=K_3/(1-2^{-6})$, also covering outside recipients with only discounted shares. It follows that
+$$
+ Q_3(X)\le A_3Q_3(X)+B_3(M(X)-Q_3(X))+O(1)
+ \quad\Longrightarrow\quad
+ Q_3(X)\le\frac{B_3}{1-A_3+B_3}M(X)+O(1).
+$$
+Here $A_3<0.908$ and the last coefficient is below $0.994$. This is a single charge even when both edges expand. The crude four-vertex estimate $LR(1+R+R^2+R^3)$ already exceeds $16(1-2^{-6})$, so that estimate cannot give internal capacity below one. Four-vertex and longer short components need a more selective charge; this is not a counterexample to such a charge.
