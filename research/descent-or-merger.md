@@ -8841,3 +8841,40 @@ Although \(v>w\), the index strictly decreases: \(2^{s+2}A=4(2a+1)(2/3)^s<4a\) f
  b_j=2\lfloor j/3\rfloor+\mathbf1_{j\bmod3\ne0}.
 \]
 Taking ternary valuations forces \(b_D=b_{D'}\), and then \(u=u'\). The only repeats of this staircase are at consecutive depths \(3m+1,3m+2\). Therefore the paired halving and its reverse exhaust all nontrivial exact matches of the homogeneous right term at clearance between opposite special indices. In particular an attempt to skip an additional copied cycle by multiplying the cofactor by three cannot preserve admissibility. This does not rule out mergers of right arms with **different** homogeneous terms. That is the next precise case: find such a bridge simultaneously with a left-arm merger and a strict inequality of genuine adjacent indices, especially at the \(J=3\) targets above.
+
+
+### Different clearance coefficients permit a second rank decrease at index three
+
+Use the positive shortcut map \(T\) and the preceding opposite-cofactor pair. Here \(J=3\) means \(a\equiv29\bmod36\) in \(9k+7=8a\), and hence \(v=(9a-1)/4\equiv65\bmod81\). Write \(v=2^D u-1\) with \(u\) odd. For any \(D\ge5\), choose the largest \(r\le D\) with \(r\equiv5\bmod6\), and set \(D'=D-r\), \(v'=2^{D'}u-1\). The proposed target is now a genuine opposite pair with \(J'=2\), even though its right clearance coefficient differs. In every binary cylinder of odd \(u\), there is a finite refinement on which the two left arms merge and the two right arms merge, at common times measured from their respective clearances. The refinement still contains infinitely many actual \(J=3\) indices. Thus \(F(v)\) and \(F(v')\) agree there. Moreover, the refined cylinder can be extended finitely to make all four arms meet. These are selectable subprogressions, not a claim on each prescribed \(u\).
+
+**Rank and admissibility.** Since \(v+1\equiv12\bmod27\) and \(2^{-r}\equiv2\bmod9\), \(v'+1\equiv24\bmod27\). This is exactly \(v'\equiv23\bmod27\), the opposite \(J'=2\) residual. Let \(a'=(4v'+1)/3=(3a+1)/2^r-1\). It is odd, congruent to 4 modulo 9 and to 3 modulo 4. Therefore \(9k'+7=4a'\) defines a genuine smaller index:
+\[
+ 9k'+11=(27k+29)/2^{r+1},\qquad 0\le k'<3k/2^{r+1}.
+\]
+Here \(v'\equiv23\bmod27\) also ensures positivity. For \(1\le r\le4\), the residues of \(2^{-r}(v+1)\) modulo 81 are \(33,57,69,75\). The first and third fail the \(J'=2\) class, the second fails the \(J'=3\) class, and the fourth has \(J'=4\) but \(a'\equiv2\bmod3\), whereas \(a'2^4\equiv7\bmod9\) requires \(a'\equiv1\bmod3\). Thus a smaller power-of-two rescaling cannot reach a genuine opposite index at \(D=4\), the shallowest prior target of copied-depth phase 1.
+
+**Constructive finite refinement.** At clearance the four affine functions of \(u\) are
+\[
+ 3^D u-1,\quad 3^{D'}u-1,\quad
+ 3^{2+b_D}u+s_D,\quad 3^{2+b_{D'}}u+s_{D'}.
+\]
+After any prescribed binary prefix, replay its bits. The four current values are affine functions of the remaining free integer parameter with odd coefficients that are powers of 3. Choosing one more bit can impose either parity on any chosen arm: substitute the parameter \(2t+\varepsilon\), take one shortcut step simultaneously on all arms, and the new coefficients multiply by \(1\) or \(3\). Thus any finite sequence of parity choices on a pivot arm can be realized, without assuming independent bits on different arms.
+
+For completeness, use the constructive state descent of [Petojević and Tamura, Lemma 11.9, arXiv:2611.39424v1](https://arxiv.org/html/2611.39424v1#S11.SS3). For a pair orient the relation as \(Y=3^h X+c\), \(h\ge0\), swapping the arms if necessary; \(c\) is an integer. If \(h>0\) and \(c=0\), choose \(X\) odd to replace \(c\) by the nonzero \((1-3^h)/2\). If \(c\) is nonzero even, choose \(X\) even until \(c\) has been halved to odd. With odd \(c\), choosing \(X\) odd lowers \(h\) by one. Hence finitely many choices reach \(h=0\). There, halve even \(c\) by choosing \(X\) even. For odd \(c\ne-1\), choose \(v_2(3c+1)\) even parities on \(X\) and one odd. The new offset at level zero is \(((3c+1)/2^{v_2(3c+1)}-1)/2\), of strictly smaller absolute value. For \(c=-1\), the word odd-even-even on \(X\) gives equality directly. The zero offset at level zero is absorbing. Apply this routine first to the left pair and then the right pair; the first identity persists while choosing new digits for the second. A third run, on the two surviving values, can make all four equal. Restricting \(u\) to its required class modulo 81 is independent of the binary choices by CRT. The all-state absorption result in their Proposition 11.10 also implies these three successive refinements succeed on a set of relative natural density one for each fixed \(D\); only existence of a cylinder was needed for the constructive claim.
+
+**One explicit closure inside a previous target cylinder.** At \(D=7,r=5,D'=2\), choose \(u\equiv130810365757\bmod2^{38}\) and \(u\equiv60\bmod81\). In particular \(u\equiv61\bmod128\), so this is inside the former \(D=8\) source's paired-halving target. At parameter \(u=130810365757\), the four clearance values in the displayed order reach the same value \(553103192\) after 38 more synchronized shortcut steps. Their odd counts are \(12,17,12,16\); when added to the four initial coefficient exponents \(7,2,7,3\), all give 19. Thus replacing \(u\) by \(u+2^{38}t\) adds \(3^{19}t\) to each endpoint, and this includes the required ternary lifts. The right terms at clearance are \(3^7u\) and \(3^3u\), not equal. The following direct finite replay checks only the stated four words:
+ 
+~~~sh
+python3 - <<'PY'
+u = 130810365757
+for a, c in ((7,-1), (2,-1), (7,-10), (3,-5)):
+    x, q = 3**a*u+c, 0
+    for _ in range(38):
+        bit = x % 2
+        q += bit
+        x = ((1+2*bit)*x+bit)//2
+    print(x, q)
+PY
+~~~
+
+The above endpoints and counts were independently checked in exact BigInt. The remaining implication is for **each** prescribed admissible \(u\), not whether one can choose its unused binary digits. The shallow \(D=4\) target also needs a different rank map, as the residue obstruction shows. No full Collatz conclusion follows.
