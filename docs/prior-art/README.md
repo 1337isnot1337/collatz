@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [mixed-clock power-gap comparison](mergers-and-sieves.md#a-power-gap-for-a-mixed-clock-signed-shadow) credits the explicit logarithmic-form bound and distinguishes forward mismatch from inverse clearance.
+
 The [opposite-cofactor absorption comparison](mergers-and-sieves.md#absorption-and-a-signed-obstruction-for-the-opposite-adjacent-cofactor) pins the all-state input and separates it from the explicit two-clock obstruction.
 
 The [special adjacent-pair comparison](mergers-and-sieves.md#special-adjacent-pairs-with-a-prescribed-second-rise) credits 555tery's pair family and separates its strengthened clock obstruction from smaller-source density estimates.
