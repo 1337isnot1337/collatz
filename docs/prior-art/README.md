@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [sixth-fall comparison](mergers-and-sieves.md#the-sixth-fall-and-reflected-powers-at-a-later-crest) separates the reflected-power clock and actual new crests from the classical two-halving and fixed-word results.
+
 The [half-start companion comparison](mergers-and-sieves.md#signed-clearance-on-the-half-start-companion-after-a-restart) distinguishes classical coalescence from the signed clearance count and its integer-density scope.
 
 The [whole-restart comparison](mergers-and-sieves.md#fresh-visitors-at-every-depth-of-an-isolated-halving-restart) distinguishes fresh-branch integer density and dyadic depth weighting from inherited crest constructions.
