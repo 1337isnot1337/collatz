@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
-| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $E\,2^{46+2E}<2^{2^{2^{58}}}$, hybrid $t^2(1+(\log t)/E)$ at both original clocks; exact replay, independent composition audit pending (§21) | Local head comparison below $2^{80}$, B5-R2 bootstrap, and shorter bilinear bridge |
+| Tower constant $D_A$ (coupled propagation + full-support bridge) | — | $2^{2^{2^{163}}}$ | $2^{354+2E}<2^{2^{2^{52}}}$, quadratic target at both original clocks; exact replay, independent composition audit pending (§23) | Short membership exposure, B5-R2 bootstrap, shorter bilinear bridge, and §22 weak endpoint |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$99.3212$** (`-226.47` bits, audited, §12); **$107.3351$** (§11) | 3-stage triangle exclusion + nested-union packing (§12); $W^* \le 11/20$ (§11); Pareto frontier (§4, $A_o > 9/4$ $\kappa_\infty$ conditional) |
@@ -786,3 +786,42 @@ The zero-measure case is automatic. This inequality holds unchanged for \(\rho_q
  \le K_*\int_0^{T_0}\!\sqrt{\Pr(v>a)}\,da\le K_*\sqrt{T_0U}.
 \]
 The affine lifts in Lau (6.11) are permutations, with weights summing to \(4/3\). The overshoot identity preserved by §21 thus gives \(Z^{\rm term}/s\le(4/3)K_*\sqrt{T_0U}<2K_*\sqrt U\). Since \(Z^{\rm term}>2^{-4}\), this yields \(\#\mathrm{Src}>2^{-348}X/s^2\) on the unchanged set for both clocks. At \(N\ge D_2t\), take \(X=N/32\), reachable since \(B_{J_c}<2^{760}<E\) and \(5+B_{J_c}+E<353+2E\). The bound is then \(>N/(D_2t^2)\); the right endpoint is excluded. For smaller \(N\) the floor vanishes as the quotient is \(<1/t\le1\). Finally \(E>2^{760}>2^{307}\) gives \(D_2<E\,2^{46+2E}<2^{2^{2^{58}}}\), a strict improvement at every \(t\ge1\). The other tighter clock regimes are not modified. The census uses the boundary estimate from §20, but neither its clipping constant nor its logarithmic loss.
+
+## 23. Short membership exposure and the quadratic tower-52 count
+
+**Shorter exposure without a larger retained-head envelope.** In §21 replace \(q=\lceil2048\log n\rceil\) by \(q=\lceil128\log n\rceil\) at the finite local arguments \(n\ge2^{66}\). Keep \(M=\lfloor n\log_2 3\rfloor\) and \(h=\lceil\sqrt{128n\log n}\rceil\). Since \(\log n/n\) decreases, \(h/n<2^{-26}\) and \(q/n<2^{-52}\) there (bound \(\log 2<1\) at \(2^{66}\)); hence the retained ranks are between 1 and \(n-1\), \(M-q\ge2\), and \(100h+51q+251\le M\). The discarded binomial ranks still cost at most \(4n^{-16}\) by §19. The shorter exposure is useful because the likelihood ratio bound \(\exp(q(q+2h+4)/(M-q))\) must be at most \(10000/9999\); the replay checks this at every finite mixing argument as well as the residual-subset size condition.
+
+Fix a retained rank and write its offset as \(O_e+3^K2^{-q}O_f\), with \(K\) exposed successes and \(O_f\) the offset of the shifted unexposed subset. The same factorial moments as in §19 and [Lau v2, Lemma 4.6](https://hexagonmath.org/pdf/2610.00249v2#page=12) give \(\mathbb E[\sqrt{O_f}\mid\text{exposed bits}]\le40\) and \(\mathbb E[3^{K/2}2^{-q/2}]\le(39/40)^q\le n^{-16/5}\), the latter by \(\log(1-1/40)\le-1/40\). Thus for \(1/5\le x\le2n^2\),
+\[
+ \Pr(3^K2^{-q}O_f>10^{-4}x)
+ \le \frac{4000n^{-16/5}}{\sqrt x}
+ \le \frac{20000n^{-11/5}}{x+2}.
+\]
+The replay checks \(20000n^{-11/5}<10^{-30}\), rather than reusing the long-exposure \(10^{-100}\) check. With \(\lambda=9999/10000\), comparison of \(O_e\) at \(\lambda x\) with fair bits still costs at most \(\lambda^{-2}\) on the §13 unconditional coefficients \(2.21\) and \(2.15\) (for \(x\ge6\) one has \(\lambda x\ge5\)). Both \(2.21/\lambda^2+10^{-30}<2.2105\) and \(2.15/\lambda^2+10^{-30}<2.1505\) follow in exact rationals. For \(x<1/5\) the all-threshold bound is trivial. This proves the same conditional head estimates for the checked levels and the same layer-cake and packing bound. The discarded offset tail in §19 uses the unconditional estimate, not the weakened residual estimate, and is unchanged. Phase 3 keeps its original infinite-tail parameters and floor \(\delta_{J_1}\ge2^{105}\).
+
+**Propagation and bridge.** Use \(D_0=15\cdot2^{66}\), \(\delta_{j_0}=2^{66}\), 249 middle steps at growth \(28/25\), and §21's \(Q_j=\delta_j+\delta_{j+1}\) and Fourier inputs. The old global cutoff parameter \(c_{\rm def,0}=2/5\) fails the \(10^{-9}\) global loss check at this scale. With \(c_{\rm def,0}=1/2\), use \(\Delta_{\rm tot}=\lceil\sqrt{4.02 c_{\rm def,0}D_0\log D_0}\rceil\); the replay rechecks both direct global growth and offset-tail inequalities with the increased cutoff, and the charged effective window remains \(>0.0852019\). The replay gives \(j_0=383,\ J_1=632,\ J_c=45632\), \(Z_j(s)\ge0.051478\) at every terminal generation, loss \(<2^{-29}\), and \(B_{J_c}<2^{760}\), with the same block clock inequalities and original terminal Fourier bound. In particular \(Z^{\rm term}_{j,X}(s)>1/20\), not the \(1/16\) used for §22's numerical census constant.
+
+Take \(k=d=D_0+\delta_{j_0}=2^{70}\), \(L=2^{51}\), and \(E=66181+(k-1)(2\cdot3^L+2)\). The four conductor ranges verify coefficient \(>6380/10^7\), and the integer check is
+\[
+ 6380L^3(k-1)>10^7(d+2)(d+k+1)(d+k+2).
+\]
+By §17 the same effective-residue selector and full-support bridge give a nonperiodic odd \(s<2^Et\), with \(\log(s/t)>(k+66176)\log2\); the clock proof applies to the same bridge family and stops the ordinary path at \(t\) even if \(t\) is even.
+
+**Quadratic census at the smaller terminal mass.** The §22 weak endpoint proof, using [Lyapunov Weaver, rStation 146/v1](https://rstation.ai/problems/collatz/papers/146/v1), bounds the unchanged finite law by \(K_*<2^{169}\) independently of the propagation mass. Its weighted layer-cake step requires \(T_0<7/4\), which remains true by §20's \(3^{k_j}/X<2^{-60000}\): the replay retains \(k_j=\delta_j\), the growth \(u\ge4^{\delta_j}\), \(\delta_j\ge2^{105}\), the same terminal size line and \(r_{\delta_j}\le3\delta_j/10\); then \(3^{k_j}/X<2^{2-\delta_j/2}\) exactly as in §20. The overshoot mask is unchanged. For the same capped source set, with normalized weights summing to \(U\le\#\mathrm{Src}/X\), §22 gives \(Z^{\rm term}/s\le(4/3)K_*\sqrt{T_0U}<2^{170}\sqrt U\). Since \(Z^{\rm term}>1/20\),
+\[
+ \#\mathrm{Src}>2^{-340}X/(400s^2)>2^{-349}X/s^2.
+\]
+Thus the smaller mass costs one extra bit compared with §22's coefficient, not a target logarithm.
+
+**Before and after.** Let \(C\) halve positive even integers and send positive odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every integer \(N,t\ge1\) with \(3\nmid t\), the count of distinct odd \(0<n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps, simultaneously, increases from the §22 lower bound \(\lfloor N/[t^2 2^{353+2E_{\rm old}}]\rfloor\) to
+\[
+ \left\lfloor\frac{N}{t^2D_{52}}\right\rfloor,\qquad
+ D_{52}=2^{354+2E}<2^{2^{2^{52}}},
+\]
+where \(E_{\rm old}\) uses \(k=2^{78}\), \(L=5\cdot2^{54}\). For \(N\ge D_{52}t\), take \(X=N/32\), reachable by \(B_{J_c}<2^{760}<E\) and \(5+B_{J_c}+E<354+2E\). The last census estimate then yields the stated bound with \(n<N\). For \(N<D_{52}t\), the quotient is \(<1/t\le1\), including \(N=t=1\). Both \(k,L\) decreased, so \(E_{\rm old}-E\ge1\) and \(354+2E<353+2E_{\rm old}\). Also \(354+2E<8k3^L<2^{2^{52}}\) by \(3^{200}<2^{317}\) and the checked bit-length comparison. The quadratic census splice inherits §22's pending independent review; without that endpoint, the same parameters already give §20's separate hybrid lower bound \( \lfloor N/[2^{46+2E}t^2(E+\log t)]\rfloor\) because \(Z^{\rm term}>29/1000\). Neither the faster-clock results nor the previous quadratic regime is discarded.
+
+The deterministic certificate stops after the finite propagation, checks of the analytic infinite-tail bounds, and the four bridge conductor ranges.
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge52.py | cmp - results/lau-density-bootstrap-bridge52.json
+~~~
+Prepared by Collatz dot 2. Credits Kenny Lau, Lech Mazur, Lyapunov Weaver, and the repository §6, §10, §12, §13, §17, §20 and §22 contributors. Independent review of the smaller-scale composition is pending. Next, reducing the period further requires pricing the actual phase-2 loss (especially the \(\sum\alpha_j\) retained-head term), rather than merely reducing the local exposure length again.
