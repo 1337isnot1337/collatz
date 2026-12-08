@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [paired-halving comparison](mergers-and-sieves.md#paired-halving-and-a-genuine-decrease-of-the-special-index) credits the known single-arm identity and separates it from a strict decrease of the original adjacent index.
+
 The [mixed-clock power-gap comparison](mergers-and-sieves.md#a-power-gap-for-a-mixed-clock-signed-shadow) credits the explicit logarithmic-form bound and distinguishes forward mismatch from inverse clearance.
 
 The [opposite-cofactor absorption comparison](mergers-and-sieves.md#absorption-and-a-signed-obstruction-for-the-opposite-adjacent-cofactor) pins the all-state input and separates it from the explicit two-clock obstruction.
