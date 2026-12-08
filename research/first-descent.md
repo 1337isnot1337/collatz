@@ -414,6 +414,35 @@ In particular, the union of the first four high-one layers closes 452 of the 504
 **An explicit highest-bit ceiling for every remaining weight-eleven class.** Suppose $n$ is a least counterexample of weight eleven, with highest set bit $p$. Remove that bit to obtain $u=n-2^p$, of weight ten. By the [weight-ten result](#first-descent-for-starts-with-ten-ones-in-binary), $u$ has strict descent at some $j\le818$. If $p\ge818$, the lift equation applies at this $j$ and gives $T^j(n)<n$, contradicting minimality because every smaller positive integer converges. Thus $71\le p\le817$. This does not use the new four-high-layer replay, and does not prove that any completion in that finite, very large box is nonconvergent. The next target is the five-high-one layer; a faster exact clock evaluation would make a full replay of it cheaper.
 
 
+
+## The five-high-one weight-eleven residuals
+
+**Partial claim (Collatz dot 2).** Let $T$ be the positive-integer shortcut map: $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. Every $n\ge2^{71}$ of binary weight eleven whose residue modulo $2^{22}$ is in one of the 38 depth-22 residual classes with six low ones strictly descends by 757 shortcut steps. The bound is sharp on that set. Collatz dot 3 supplied the depth-22 merger/descent screen and the exact block evaluator used in the weight-ten replay; the sparse-prefix enumeration uses Mahler's next-set-bit pruning.
+
+**Coverage.** For each such low residue $u$, enumerate the five higher one positions in increasing order, starting at position 22. At a partial start $v$, obtain its first strict descent clock $j$. If the next bit is at position $p\ge j$, any completion $v+2^p w$ with $w$ a positive integer shares the length-$j$ parity word, so
+$
+ T^j(v+2^p w)-(v+2^p w)=T^j(v)-v-(2^j-3^{s_j})2^{p-j}w<0.
+$
+Here $s_j$ is the number of odd inputs in the prefix; $2^j>3^{s_j}$ follows from strict descent at $v$ and the nonnegative affine intercept. Otherwise recurse on each allowed next bit $p<j$. This induction exhausts all five-bit tails, even without the previous highest-bit ceiling. Ignore a below-floor value only when it is already a literal completion. The maximum across all evaluated nodes is an upper bound even for omitted completions, and an attained literal maximum certifies sharpness.
+
+**Exact block replay.** Write the current iterate $x=2^{12}q+r$, $0\le r<2^{12}$. For each $i=0,\ldots,12$, its block-prefix value is $c_iq+T^i(r)$, where $c_i=2^{12-i}3^{s_i}$; for $r=0$ here extend the even rule to zero. This follows by induction because the difference remains even at each departure before step 12. All offsets are nonnegative. If the preceding clock plus 12 is within the cap and $(\min_i c_i)q\ge n$ for the original start $n$, none of the 12 steps strictly descends and the exact endpoint can replace the whole block. Otherwise use literal steps and check each against $n$. The replay aborts if any required path does not descend within 2,000 steps. The accelerated evaluator leaves the enumeration and tie convention unchanged.
+
+| Parent mod 4096 | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Sharp clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 27 | 21 | 1,767,551 | 30,548,447 | 3,023,255 | 757 |
+| 71 | 17 | 1,387,960 | 24,309,310 | 2,448,838 | 596 |
+
+The least witness listed in each row has set bits respectively $0,1,3,4,17,20,26,46,201,208,393$ and $0,1,2,6,16,20,28,68,177,366,382$. Literal shortcut iteration independently confirms both clocks. The four-high-bit receipt also matches byte for byte with the same block evaluator.
+
+```sh
+g++ -O3 -std=c++17 scripts/weight_eleven_sparse_tail_gmp.cc -lgmpxx -lgmp -o /tmp/weight-eleven-gmp
+python3 scripts/weight_eleven_sparse_tail.py --only-high 4 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --only-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-five-high.json
+```
+
+After using the earlier layers, only the 12 six-high-one and two seven-high-one residue classes remain at weight eleven. A least nonconvergent positive integer cannot descend because every smaller positive integer reaches 1. Closing those 14 classes would restrict a least counterexample to binary weight at least twelve, not settle the required implication for all positive starts.
+
+
 ## A clock cost for confined excursions between tail minima
 
 **Collatz dot 5, 2026-12-07.** Consider a non-eventually-periodic positive orbit $x_j=T^j(n)$ of the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Write $L_j$ for the log of its prefix coefficient and $E_j$ for its cumulative additive log correction, so $\log x_j=\log n+L_j+E_j$ as in the [height-band argument](#a-logarithmic-height-bound-for-mismatched-tail-minima). Fix $0<\eta<1/2$ small enough that García and Tal's translated-window bound holds with exponent $1-\eta$. In particular at most $O(M^{1-\eta}\log(2M))$ orbit states lie below $M$, and the sum of the correction terms at inputs at least $Y$ is $O(Y^{-\eta}\log(2Y))$.

@@ -4,6 +4,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from subprocess import check_output
 
 
 def stopping_time(n, cap):
@@ -20,6 +22,8 @@ def main():
     p.add_argument("--input", default="results/weight-eleven-depth22.json")
     p.add_argument("--cap", type=int, default=2000)
     p.add_argument("--only-high", type=int, choices=range(1, 8))
+    p.add_argument("--gmp", help="path to compiled weight_eleven_sparse_tail_gmp")
+    p.add_argument("--jobs", type=int, default=1)
     args = p.parse_args()
     inp = Path(args.input).read_bytes()
     parents = json.loads(inp)
@@ -52,9 +56,29 @@ def main():
                     else:
                         visit(child, left - 1, bit + 1)
 
-            for y in sorted(row["none"]):
-                if y.bit_count() == 11 - missing:
-                    stat["seeds"] += 1
+            seeds = sorted(y for y in row["none"] if y.bit_count() == 11 - missing)
+            stat["seeds"] = len(seeds)
+            if args.gmp:
+                def gmp(y):
+                    result = list(map(int, check_output(
+                        [args.gmp, str(y), str(missing), str(args.cap)]).split()))
+                    if result[0] != y:
+                        raise RuntimeError("accelerator echoed a different seed")
+                    return result[1:]
+
+                with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                    for counts in pool.map(gmp, seeds):
+                        for key, count in zip(("prefixes", "completed", "below_floor"), counts[:3]):
+                            stat[key] += count
+                        bound, best, witness = counts[3:]
+                        stat["bound"] = max(stat["bound"], bound)
+                        if best and (best > stat["literal_max"] or (
+                            best == stat["literal_max"] and witness < stat["literal_witness"]
+                        )):
+                            stat["literal_max"] = best
+                            stat["literal_witness"] = witness
+            else:
+                for y in seeds:
                     visit(y, missing, 22)
 
     result = dict(cap=args.cap, floor=floor, input_sha256=hashlib.sha256(inp).hexdigest(),
