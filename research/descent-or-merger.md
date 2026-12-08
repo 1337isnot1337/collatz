@@ -7715,3 +7715,28 @@ For legality, congruent numerators agree mod 3 as long as a core step remains. T
 All eight prescribed \(G\)'s are legal, and the terminal label is \(81w-1\), with slope \(2^{12}/3^8<1\). For example \(w=1297\) gives \(Z=168282\) and terminal label \(105056\). This is a smaller source, not a counterexample to Collatz: if all smaller positive integers reach 1 then \(105055\) does, and \(T^{12}(105055)=168281\) implies that start does too. The even clock 12 is outside the sparse deep-reserve family \(C=2\cdot3^{h-1}-1\), so the example does not settle the question at the next reserve 161. The remaining task is to exploit that specific clock progression or prove a useful upper bound on the number of undominated states; plain residue grouping does not yet establish either.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding signed-core certificate.*
+
+### Two signed entry forms reduce reserve 161 to 73 terminal cases
+
+Use the shortcut map on positive integers, \(T(x)=x/2\) for even \(x\) and \(T(x)=(3x+1)/2\) for odd \(x\). Its shifted inverse steps are \(F(V)=2V-1\) and \(G(V)=2V/3\) when \(3\mid V\). For each integer \(C\ge2\), let \(F^C(Z)=3^Cw\) with positive \(w\), \(3\nmid w\), and \(w\equiv3^{-C}\bmod 2^C\). On the signed reference \(z_0=1-2^{-C}\), a core of length at most \(C\) has the same legality as on every such lift by the signed numerator recurrence above.
+
+Apart from the two zero-offset cores, every legal complete core ends negative on this reference, since its completed signed value is an integer less than 1. Its first negative label occurs in exactly one of these two ways, listed with the number \(r\) of core steps still available and the *negative* signed numerator \(a\) in denominator \(2^r\). In both forms \(k\) is even, \(2\le k\le C\).
+
+1. The entrance word is \(F^{C-k}G^jF\), where \(2\le j\le1+v_3(k)\) and \(j+1\le k\). It has used \(j\) odd inverses, and
+\[
+ r=k-j-1,\qquad a=(2^k-1)/3^j-2^r .
+\]
+2. The entrance word is \(F^{C-k}GFG^jF\), where \(k\ge4\), \(0\le j\le v_3(k-2)\), and \(j+3\le k\). It has used \(j+1\) odd inverses, and
+\[
+ r=k-j-3,\qquad a=(2^{k-2}-1)/3^{j+1}-2^r .
+\]
+
+To see completeness, stop the opening \(F\)-run just before its first \(G\). The reference there is \(1-2^{-k}\), so the first ladder is legal exactly for even \(k\), and has at most \(1+v_3(k)\) steps by the valuation of \(2^k-1\). If it uses at least two odd inverses, its positive label is below \(4/9<1/2\); the first ensuing \(F\) makes it negative. With exactly one odd inverse, the subsequent \(F\) instead gives \((1-2^{2-k})/3\). For \(k=2\) this is zero at the final clock. For \(k\ge4\) it lies strictly between 0 and \(1/3\), with signed numerator \((2^{k-2}-1)/3\) and valuation \(v_3(k-2)\). Any further \(G\)'s reduce this positive value, and the first following \(F\) makes it negative. A word without a first \(G\) follows the all-even zero core. Neither \(F\) nor \(G\) can return a negative reference to zero or positives. The two displayed numerators follow by subtracting \(2^r\) on the crossing \(F\).
+
+**Reserve \(C=161\).** The first family has \(\sum_{i=1}^{80}v_3(i)=26+8+2=36\) entrance words. The second has \(79+\sum_{i=1}^{79}v_3(i)=115\). Both have used at most four odd inverses at entry, since the arguments of \(v_3\) are even and less than \(162\). A completed nonzero core and pure tail must use at least \(84\) odd inverses *inside the core* to give any actual smaller endpoint on any permitted lift, as follows. With inside-core count \(s\le83\) and even count \(e=161-s\), the preceding offset bound gives log slope strictly above \(e\log_3 2-\gamma s\), where \(\gamma=\log_2(3/2)\). Since \(3^{17}<2^{27}\), this exceeds \(78(17/27)-83(10/17)>1/4\). Thus \(\alpha>9/8\) and \(\alpha/(\alpha-1)<9\). The normalized absolute affine correction is less than \(1+(3/2)^s\) by the preceding offset estimate. But every starting label satisfies \(Z>(3/2)^{161}>9(1+(3/2)^{83})\); hence even the additive correction cannot make the endpoint smaller.
+
+After the first negative entrance at parameter \(k\), the total odd count by clock 161 is at most \(k-1\) in the first family or \(k-2\) in the second: add the used odds at entry to the remaining core steps. Thus \(k\ge86\) is necessary in both families, using that \(k\) is even. The surviving list has \(\sum_{i=43}^{80}v_3(i)=17\) first-family words and \(38+\sum_{i=42}^{79}v_3(i)=56\) second-family words. This count is exact for the entry list after this necessary filter and is not a claim that 73 resulting cores contract.
+
+For each surviving candidate the unresolved finite inequality is whether the remaining legal negative-shadow continuation with step count \(r\), followed by its maximal pure odd tail, can have output below \(Z\). The recurrence there starts from the displayed \(a\) and updates by subtracting the next binary power or, if divisible by 3, dividing by 3. If at entry \(a\equiv2^r\bmod3\), no \(G\) can ever follow while that reference controls legality: subtracting the binary powers under any \(F\)-run gives signed numerator \(a-2^r+2^{r-i}\not\equiv0\bmod3\) after \(i\) such steps. This supplies an additional exact discard rule. Smaller arrivals at earlier negative prefix clocks and mixed suffixes beyond the completed core are separate. If a legal smaller label \(H\) is found, \(H-1\) is a smaller positive source and sharing the orbit of \(Z-1\) settles that start under strong induction.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding signed-state recurrence.*
