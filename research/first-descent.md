@@ -953,6 +953,26 @@ python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-de
 
 The residue transport uses the Terras parity-word identity; exact block guards are credited to Collatz dot 3 and next-bit pruning to Mahler. The first open weight-twelve step at this modulus is to close all 796 five-high classes by a certified merger or strict descent for every completion with five further bits.
 
+### Fourteen odd departures in the depth-46 root screen
+
+For the same shortcut map on positive integers, let $u$ be one of the listed depth-46 roots and $x=T^a(u)$ be a target before the literal first descent of $u$. Suppose a positive visitor $m<u$ reaches $x$ in a word with $r\le14$ odd departures. Remove any leading even departures: below-descent targets satisfy $x\ge u$, so this does not leave an empty word and only makes the source smaller and the incoming transport coefficient lower. For these roots $u\ge4{,}263$. The trimmed [incoming-clock comparison](#incoming-clock-bounds-from-the-terminal-odd-runs) gives the floor 535 for $1\le r\le14$; therefore the trimmed clock $b$ must satisfy $r\le b<\log_2(3^r)$.
+
+For a length-$b$ word starting odd and with odd positions $i_0=0<i_1<\cdots<i_{r-1}$, set $C=\sum_{k=0}^{r-1}3^{r-1-k}2^{i_k}$. Its unique candidate source at target $x$ is $m=(2^b x-C)/3^r$. This is integral exactly when $x\equiv C(2^b)^{-1}\pmod{3^r}$. Indexing the words by this residue and $r$ omits no possible integral source. At a forward site with $q$ odd departures, retain only $r\le q$ and $2^b3^{q-r}\le2^a$, and require $0<m<u$. For every integer $t\ge0$ the two legs then lift from $u+2^at$ and $m+2^b3^{q-r}t$ to $x+3^qt$, with the second start still smaller. This is a least-counterexample exclusion for every completion whose next bit is at least $a$; it is not a strict-descent certificate for those completions.
+
+The indexed generator agrees byte for byte with the six- and nine-odd replays on the five-high inputs. The 466,012 word gates through 14 odd departures give these root results:
+
+| Further ones | Roots | Slots before screen | Slots excluded | Distinct roots improved |
+| --- | ---: | ---: | ---: | ---: |
+| 5 | 796 | 16,420 | 2,145 | 401 |
+| 6 | 256 | 5,314 | 747 | 113 |
+
+For five-high roots, extending six odds to fourteen removes 59 more positions: 9 at seven odds, 27 at eight, 9 at eleven, and 14 at thirteen. The other four newly admitted odd counts do not improve the cutoff. For example $u=26390426550299$ first descends at 70. The six-odd cutoff is 68; the 13-odd visitor $24102615095963$ reaches $73294360366142$ at shortcut clock 19, the same target reached from $u$ at clock 54 with 35 odd departures. Since $2^{19}3^{22}\le2^{54}$, all next-bit positions at least 54 are covered. Literal forward evaluation independently checked every selected merger and all root first-descent clocks. This still leaves 14,275 first-bit positions at the five-high roots and 4,567 at the six-high roots for descendant certificates.
+
+~~~sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 --max-odd 14 | cmp - results/weight-twelve-depth46-fourteen-odd.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 6 --max-odd 14 | cmp - results/weight-twelve-depth46-six-high-cuts.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
