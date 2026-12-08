@@ -8860,7 +8860,7 @@ Here \(v'\equiv23\bmod27\) also ensures positivity. For \(1\le r\le4\), the resi
 \]
 After any prescribed binary prefix, replay its bits. The four current values are affine functions of the remaining free integer parameter with odd coefficients that are powers of 3. Choosing one more bit can impose either parity on any chosen arm: substitute the parameter \(2t+\varepsilon\), take one shortcut step simultaneously on all arms, and the new coefficients multiply by \(1\) or \(3\). Thus any finite sequence of parity choices on a pivot arm can be realized, without assuming independent bits on different arms.
 
-For completeness, use the constructive state descent of [Petojević and Tamura, Lemma 11.9, arXiv:2611.39424v1](https://arxiv.org/html/2611.39424v1#S11.SS3). For a pair orient the relation as \(Y=3^h X+c\), \(h\ge0\), swapping the arms if necessary; \(c\) is an integer. If \(h>0\) and \(c=0\), choose \(X\) odd to replace \(c\) by the nonzero \((1-3^h)/2\). If \(c\) is nonzero even, choose \(X\) even until \(c\) has been halved to odd. With odd \(c\), choosing \(X\) odd lowers \(h\) by one. Hence finitely many choices reach \(h=0\). There, halve even \(c\) by choosing \(X\) even. For odd \(c\ne-1\), choose \(v_2(3c+1)\) even parities on \(X\) and one odd. The new offset at level zero is \(((3c+1)/2^{v_2(3c+1)}-1)/2\), of strictly smaller absolute value. For \(c=-1\), the word odd-even-even on \(X\) gives equality directly. The zero offset at level zero is absorbing. Apply this routine first to the left pair and then the right pair; the first identity persists while choosing new digits for the second. A third run, on the two surviving values, can make all four equal. Restricting \(u\) to its required class modulo 81 is independent of the binary choices by CRT. The all-state absorption result in their Proposition 11.10 also implies these three successive refinements succeed on a set of relative natural density one for each fixed \(D\); only existence of a cylinder was needed for the constructive claim.
+For completeness, use the constructive state descent of [Petojević and Tamura, Lemma 11.9, arXiv:2611.39424v1](https://arxiv.org/html/2611.39424v1#S11.SS3). For a pair orient the relation as \(Y=3^h X+c\), \(h\ge0\), swapping the arms if necessary; \(c\) is an integer. If \(h>0\) and \(c=0\), choose \(X\) odd to replace \(c\) by the nonzero \((1-3^h)/2\). If \(c\) is nonzero even, choose \(X\) even until \(c\) has been halved to odd. With odd \(c\), choosing \(X\) odd lowers \(h\) by one. Hence finitely many choices reach \(h=0\). There, halve even \(c\) by choosing \(X\) even. For odd \(c\ne-1\), choose \(v_2(3c+1)\) even parities on \(X\) and one odd. The new offset at level zero is \(((3c+1)/2^{v_2(3c+1)}-1)/2\), of strictly smaller absolute value. For \(c=-1\), the word odd-even-even on \(X\) gives equality directly. The zero offset at level zero is absorbing. Apply this routine first to the left pair and then the right pair; the first identity persists while choosing new digits for the second. A third run, on the two surviving values, can make all four equal. Restricting \(u\) to its required class modulo 81 is independent of the binary choices by CRT. The all-state absorption result in their Proposition 11.10 also implies relative natural density one for the set where all three comparisons eventually reach affine equality, by intersecting the three full-measure sets and transferring finite cylinder unions by CRT. The deterministic routine above only constructs a cylinder; it does not choose the bits of a prescribed input.
 
 **One explicit closure inside a previous target cylinder.** At \(D=7,r=5,D'=2\), choose \(u\equiv130810365757\bmod2^{38}\) and \(u\equiv60\bmod81\). In particular \(u\equiv61\bmod128\), so this is inside the former \(D=8\) source's paired-halving target. At parameter \(u=130810365757\), the four clearance values in the displayed order reach the same value \(553103192\) after 38 more synchronized shortcut steps. Their odd counts are \(12,17,12,16\); when added to the four initial coefficient exponents \(7,2,7,3\), all give 19. Thus replacing \(u\) by \(u+2^{38}t\) adds \(3^{19}t\) to each endpoint, and this includes the required ternary lifts. The right terms at clearance are \(3^7u\) and \(3^3u\), not equal. The following direct finite replay checks only the stated four words:
  
@@ -8878,3 +8878,25 @@ PY
 ~~~
 
 The above endpoints and counts were independently checked in exact BigInt. The remaining implication is for **each** prescribed admissible \(u\), not whether one can choose its unused binary digits. The shallow \(D=4\) target also needs a different rank map, as the residue obstruction shows. No full Collatz conclusion follows.
+
+
+**One fixed-depth target still has unbounded clocks.** Keep \(D=7,J=3\) and the former upstream condition \(u\equiv61\bmod128\), but choose a different binary refinement. At the signed comparison value \(u=-67\), the two original reduced arms at clearance are \(-146530,-146539\). The first enters the fixed point \(-1\) after 52 steps; the second enters the classical negative-seventeen cycle at \(-61\) after 73 steps. Their trajectories are disjoint, since an intersection would force a single common future. In the complete finite lists up to first repetition, the largest binary valuation of a difference between the two lists is 11. These facts are certified by the two signed forward replays, with a cap of 100 states per arm:
+ 
+~~~sh
+python3 - <<'PY'
+def record(x):
+    seen, out = {}, []
+    while x not in seen and len(out) < 100:
+        seen[x] = len(out)
+        out.append(x)
+        x = (3*x+1)//2 if x % 2 else x//2
+    return out, seen.get(x), x
+a, i, x = record(-146530)
+b, j, y = record(-146539)
+print(len(a), i, x, len(b), j, y)
+delta = [abs(p-q) for p in a for q in b]
+print(min(delta) > 0, max((d & -d).bit_length()-1 for d in delta))
+PY
+~~~
+
+The two lines give \(\texttt{53 52 -1 84 73 -61}\) and \(\texttt{True 11}\), independently reproduced with BigInt. For every \(N\ge12\) the simultaneous residue conditions \(u\equiv-67\bmod2^N\) and \(u\equiv60\bmod81\) have infinitely many positive lifts. At each step up to clock \(N\), the positive cleared arm and its signed comparison agree modulo \(2^{N-i}\) at time \(i\), since the difference loses at most one binary digit per step of common parity. An actual merger of the two cleared arms at \(i,j\le N-12\) would give a signed difference divisible by \(2^{12}\), impossible. Equalities at these absolute clocks in the reduced pair, or in the original adjacent pair, would also give equality after clearance by applying the same common prefix length to both sides. Thus no uniform finite deadline covers even this single fixed-\(D\) target progression. This is not a positive nonmerging example: as \(N\) grows the positive lifts change. It explains why selecting one more finite cylinder does not settle the pointwise claim.
