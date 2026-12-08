@@ -464,6 +464,26 @@ Only the two residual classes with exactly four low ones remain at weight eleven
 
 
 
+
+## Depth-26 refinement of the final two weight-eleven parents
+
+Each of $27$ and $71\bmod2^{22}$ gives sixteen lifts to depth 26. For each lift use the same slope-safe pointwise screen with forward clock $a\le26$ on the representative $2^{71}+y$. A transportable smaller-start witness still rules out the whole lift above the floor: the transported seed is $m+3^{q-r}2^{26+b-a}t$, its length-$b$ parity prefix is preserved, and it stays smaller when $r\le q$ and $3^{q-r}2^b\le2^a$. The $27$ parent retains all sixteen lifts. The $71$ parent has five descent certificates and three merger certificates, and retains eight lifts.
+
+The seven original higher ones at positions at least 22 include the set bits in positions 22–25 of each lift. Sparse-tail induction from position 26 closes the lifts with only three, four, or five remaining ones. At the existing floor and per-start cap, the exact counts are:
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | 5,155 | 123,508 | 5,290 | 508 |
+| 4 | 4 | 60,444 | 971,972 | 164,228 | 520 |
+| 5 | 10 | 872,648 | 15,055,158 | 1,508,657 | 712 |
+
+The 712-step bound is attained at the start with set bits $0,1,3,4,22,24,33,36,86,258,535$, also checked by literal iteration. This leaves nine possible weight-eleven classes modulo $2^{26}$: seven with six remaining ones and two with seven.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight11-seven-depth26 | cmp - results/weight-eleven-seven-high-depth26.json
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-seven-high-depth26.json --first-high 26 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth26-up-to-five-high.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
@@ -567,6 +587,24 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 ```
 
 The 96 remaining weight-twelve classes require at least six further ones (78, 16, and 2 classes at six, seven, and eight). Refining those survivors before expanding the heavier sparse tails preserves the same pointwise least-start proof.
+
+
+## Depth-26 short tails at weight twelve
+
+The 96 residual classes modulo $2^{22}$ give 1,536 lifts. The same slope-safe screen at depth 26 eliminates 382 by descent and 131 by merger, leaving 1,023. With first higher position 26, the exact sparse-tail replay closes 610 classes, with the same floor and 2,000-step per-start abort cap.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 56 | 877 | 5,045 | 8,846 | 319 |
+| 3 | 203 | 57,850 | 723,640 | 370,196 | 649 |
+| 4 | 351 | 1,458,459 | 21,405,747 | 5,176,958 | 604 |
+
+The combined 649-step bound is attained at the start with bits $0,1,3,4,17,20,22,24,25,118,174,348$ set; literal iteration confirms the clock. The remaining 413 classes require five, six, seven or eight higher ones, respectively 285, 109, 17 and 2.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth26 | cmp - results/weight-twelve-depth26.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth26.json --first-high 26 --max-high 4 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-twelve-depth26-up-to-four-high.json
+```
 
 ## Low-bit population bounds independent of total weight
 

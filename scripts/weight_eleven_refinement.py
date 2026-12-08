@@ -5,7 +5,7 @@ import json
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(23)]
+P3 = [3**q for q in range(27)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
@@ -55,6 +55,8 @@ sel=ap.add_mutually_exclusive_group()
 sel.add_argument("--depth22",action="store_true")
 sel.add_argument("--weight12-low",action="store_true")
 sel.add_argument("--weight12-depth22",action="store_true")
+sel.add_argument("--weight12-depth26",action="store_true")
+sel.add_argument("--weight11-seven-depth26",action="store_true")
 args=ap.parse_args()
 if args.weight12_low:
     rows={str(w): {"none":[r for r in range(1,4096,2)
@@ -62,11 +64,20 @@ if args.weight12_low:
           for w in range(1,7)}
     print(json.dumps(rows,sort_keys=True))
     raise SystemExit
+if args.weight11_seven_depth26:
+    print(json.dumps(refine({r:range(r,1<<26,1<<22) for r in (27,71)},26),sort_keys=True))
+    raise SystemExit
 d18=refine({r:range(r,1<<18,4096) for r in PARENTS},18)
-if args.weight12_depth22:
+if args.weight12_depth22 or args.weight12_depth26:
     children={r:[y for lower in d18[r]["none"] if lower.bit_count()<=6
                  for y in range(lower,1<<22,1<<18)] for r in PARENTS}
-    print(json.dumps(refine(children,22),sort_keys=True))
+    d22=refine(children,22)
+    if args.weight12_depth26:
+        children={r:[y for lower in d22[r]["none"] if lower.bit_count()<=6
+                     for y in range(lower,1<<26,1<<22)] for r in PARENTS}
+        print(json.dumps(refine(children,26),sort_keys=True))
+    else:
+        print(json.dumps(d22,sort_keys=True))
 elif args.depth22:
     children={r:[y for lower in d18[r]["none"]
                  for y in range(lower,1<<22,1<<18)] for r in (27,71)}
