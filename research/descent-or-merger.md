@@ -8687,3 +8687,37 @@ Write \(d=D-2-b_D\). If \(d\ge0\), then for **every** \(D\le i,j\le D+d\),
  Y_j+1 < (3/2)^d3^{2+b_D}u=2^{-d}3^D u .
 \]
 For any positive integer \(z\), \((T(z)+1)/(z+1)\) lies in \([1/2,3/2]\); apply this to the two values at \(D\), using \(s_D+1<0\). Thus the first equal-clock merger, if any, occurs strictly after \(D+d\), where \(d=D/3+O(1)\). If \(d\ge2\), the same inequality for the left clock excludes \(D\le i\le D+d,\ j\le D\): in the copied prefix the maximum right multiplier is at most twice its multiplier at \(D\), by the three phase coefficients above, and \(3^d/2^d>2\). The only remaining clock rectangle up to \(D+d\) has the left arm before clearance and the right arm after it. Settling that mixed rectangle would sharpen the asynchronous bound; even excluding it would still leave later clocks and would not prove that a merger exists.
+
+
+### A nonzero signed offset constrains the remaining mixed clocks
+
+Let \(T\) be the shortcut map on positive integers (halve even inputs and send odd \(x\) to \((3x+1)/2\)). Take \(v=2^D u-1\), \(D\ge15\), \(u>0\) odd, and \(X_i=T^i(v),\ Y_j=T^j(9v+2)\). Use \(b_D=2\lfloor D/3\rfloor+\mathbf1_{D\bmod3\ne0}\), the signed phase \(s_D\in\{-7,-10,-5\}\) of the \(-7\) orbit, and \(d=D-2-b_D\). Then \(d\ge2\). A meeting with both clocks at most \(D+d\) can only be \(X_i=Y_{D+b}\) with \(i<D\), \(1\le b\le d\), by the preceding rectangle exclusions. For such a meeting, let \(q\) count the odd inputs in the first \(b\) right-arm steps after \(D\), and set \(\lambda=\log_2 3,\ \alpha=1/\lambda\). Necessarily
+\[
+ u\le9\cdot3^b,\qquad
+ i\le q+\log_3\max(9,2^b-1).
+\]
+If \(b\ge4\), it must also satisfy
+\[
+ (2-\alpha)b\ \ge\ (b_D+2)\lambda+q-1-D .
+\]
+For \(1\le b\le3\) the formula in the proof instead uses \(c_b=2\); these clocks are excluded for all sufficiently large \(D\). The bound for \(b\ge4\) gives the uniform asymptotic exclusion up to \(D+(c-o(1))D\), where \(c=((2/3)\lambda-1)/(2-\alpha)>0.041\). For \(u>9\cdot3^d\) the full horizon \(D+d\) is excluded even with unequal clocks.
+
+**Proof.** Choose the actual post-clearance word of the right arm, but evaluate the same affine branches on the signed initial value \(s_D\), irrespective of parity. Write \(S_b\) for that rational evaluation and \(\Delta_b=2^b(S_b+1)\). The difference between physical and signed values initially equals \(3^{b_D+2}u\), which is odd. The signed evaluation therefore takes the wrong branch at its first step and acquires an odd numerator over two. In reduced form, either affine branch sends an odd numerator over \(2^\ell\), \(\ell\ge1\), to an odd numerator over \(2^{\ell+1}\). Thus \(S_b\) has reduced denominator \(2^b\), so \(\Delta_b\) is a nonzero odd integer. No sign assumption on \(S_b\) is needed: for example, the legal physical suffix \(EEEEO\) can send the signed value \(-5\) to \(1/32\), by choosing \(3^{b_D+2}u-5\equiv16\bmod32\) at phase \(s_D=-5\).
+
+In shifted coordinates \(S+1\), an odd branch multiplies by \(3/2\), while an even branch takes \((S+1)\mapsto((S+1)+1)/2\). Thus the normalized numerator \(\Delta_t=2^t(S_t+1)\) is tripled at an odd step and has \(2^t\) added at an even step. Starting at \(s_D+1\in[-9,-4]\) gives \(|\Delta_b|\le9\cdot3^b\) by induction (an even addition satisfies \(2^t\le 18\cdot3^t\)). It also gives the sharper asymmetric bounds
+\[
+ -9\cdot3^q\le\Delta_b\le(2^b-1)3^q
+\]
+by summing the positive even additions, each amplified by at most \(3^q\). Equality of the physical endpoints requires
+\[
+ u\left(3^i2^{D-i+b}-3^{b_D+2+q}\right)=\Delta_b.
+\]
+In particular \(u\mid\Delta_b\) and \(3^{\min(i,b_D+2+q)}\mid\Delta_b\). By the asymmetric bound, \(v_3(\Delta_b)\le q+c_b\), where \(c_b=\log_3\max(9,2^b-1)\). Here \(b_D\ge2b+3\), because \(b\le D-2-b_D\) and \(3b_D\ge2D-1\). Hence \(b_D+2>c_b\), and the divisibility forces \(i\le q+c_b\).
+
+The shifted right height, multiplied by \(2^b\), is at least \(3^q(3^{b_D+2}u-9)\ge \tfrac12 3^{b_D+2+q}u\). The left shifted height is at most \(2^D u(3/2)^{q+c_b}\). Combining these inequalities and taking binary logarithms gives the necessary bound
+\[
+ b+(\lambda-1)c_b\ \ge\ (b_D+2)\lambda+q-1-D .
+\]
+For \(b\ge4\), \(c_b\le \alpha b\), proving the announced inequality. The finitely many smaller \(b\) are covered by the formula with \(c_b=2\) and cannot occur once \(D\) is sufficiently large. For \(u>9\cdot3^d\), no \(b\le d\) can meet the cofactor bound, completing that case.
+
+The original opposite cofactor also imposes \(3^{J-1}\mid 2^{D+2}u-3\), since \(4v+1=a3^{J-1}\). If \(3^{J-1}\ge2^{D+2}\,9\cdot3^d\), the small \(u\) required by a meeting would instead give \(0<2^{D+2}u-3<3^{J-1}\). Thus the full unequal-clock horizon is excluded at those deep \(J\) as well. The exact open rectangle consists of later \(b\le d\) satisfying the clock inequality and small divisors \(u\mid\Delta_b\) for the **actual** right word. Even excluding that rectangle would not prove eventual merger or disprove Collatz. The next case to examine is low odd count \(q\) after clearance, where the necessary time bound is weakest.
