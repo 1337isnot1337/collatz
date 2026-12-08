@@ -941,7 +941,7 @@ The exact sparse-tail replay closes every retained residue with two, three or fo
 | 3 | 668 | 4,534,023 | 590,078 | 585 |
 | 4 | 1,066 | 147,057,999 | 4,796,449 | 728 |
 
-That leaves 1,085 classes at depth 46: 796, 256, 31 and 2 with respectively five, six, seven and eight further ones. The bounded-odd screen on the 796 five-high roots removes 2,086 first-bit positions across 422 roots with transportable smaller visitors, before exhaustive descent of the retained descendants. This root count does not close the 796 classes. It also makes no assertion about bounded stopping time for arbitrary positive starts.
+That leaves 1,085 classes at depth 46: 796, 256, 31 and 2 with respectively five, six, seven and eight further ones. The bounded-odd screen on the 796 five-high roots removes 2,086 of the original 16,420 first-bit positions across 398 distinct roots with transportable smaller visitors, before exhaustive descent of the retained descendants. This root count does not close the 796 classes. It also makes no assertion about bounded stopping time for arbitrary positive starts.
 
 Reproduce the mask, short-tail receipt (repeat with the width-16 evaluator), and root certificates from the repository root:
 
