@@ -926,12 +926,13 @@ def propose_cfg(A: Fraction, mode: str, stage_specs: list,
 
 def compute_downstream_metrics(A_rat: Fraction, log2_BF_hi: Fraction):
     """
-    Compute exact/rigorous downstream census & reachability metrics from (A_o, log2 B_F(o)):
+    Compute exploratory floating-point downstream census & reachability estimates from
+    the exact rational Fourier certificate (A_o, log2 B_F(o)):
       - a_o = A_o - 1/4
       - kappa_inf = 2 + 1/(2*a_o)
-      - Lemma 4.7 shell exponent K_mix = max(2, ceil(a_o))
+      - Lemma 4.7 shell exponent K_mix = max(2, ceil(a_o)) (and h scaled once a_o > 16)
       - Lemma 6.13 clipping exponent C_cl = max(8, ceil(a_o))
-      - Mixing prefactor C_mix = 9 * K_mix * c_o (with c_ch = 1079/1000 if a_o <= 9 else 2^{1/a_o})
+      - Mixing prefactor C_mix = 9 * K_mix * c_o (with c_ch = 1079/1000 if a_o <= 9.12 else 2^{1/a_o})
       - Minimum generation J_c >= j_0 = 9853 (and hypothetical j_min >= 1000) where tau_1(j) < 2^{-30}
         (matching Lau's Proposition 6.11: tau_1(j) = 10 * C_mix * j^{9/2} * g^{j/2} * B_F(o) * (2^{12} g^j)^{-a_o} * log(2^{12} g^j))
       - Reachability double-exponent E_reach (Proposition 6.9): X >= 2^{2^{E_reach}} t
@@ -941,7 +942,7 @@ def compute_downstream_metrics(A_rat: Fraction, log2_BF_hi: Fraction):
     kap_inf = 2.0 + 1.0 / (2.0 * a_f)
     K_mix = max(2, math.ceil(a_f))
     C_cl = max(8, math.ceil(a_f))
-    if a_f <= 9.0:
+    if a_f <= 9.12:
         c_ch = 1.079
         z_o = c_ch ** a_f
         c_o = 1.0 / (z_o - 1.0)
@@ -952,7 +953,7 @@ def compute_downstream_metrics(A_rat: Fraction, log2_BF_hi: Fraction):
         if K_mix == 2 and a_f <= 1.87:
             C_mix = max(C_mix, 126.0)
     else:
-        # Choose c_ch = 2^{1/a_o} <= 1.079 -> z_o = 2, c_o = 1, d_o = 2*log(2)/a_o
+        # Choose c_ch = 2^{1/a_o} <= 1.079 (holds for all a_o >= 9.12) -> z_o = 2, c_o = 1, d_o = 2*log(2)/a_o
         c_o = 1.0
         d_o = 2.0 * math.log(2) / a_f
         C_mix = 9.0 * K_mix * (c_o + d_o * 3.0 / 160.0)

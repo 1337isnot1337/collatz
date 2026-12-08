@@ -296,6 +296,9 @@ def verify_area2():
     C_err_harm4_hi = Fraction(4, 3) * (Fraction(1, 2) * LN403_HI + Fraction(1, 10**12))
     assert C_err_harm4_hi < Fraction(93, 100)  # < 0.93 (vs 44: > 47.3x reduction!)
     assert Fraction(44) / C_err_harm4_hi > Fraction(473, 10)
+    # Mesh M=100 multiplies Prop. 6.11 terminal shift count by 100; Lau proved T_{23000} < 2^{-65.3},
+    # so 100 * T_{23000} < 2^{7 - 65.3} < 2^{-58} << 2^{-29}:
+    assert 100 < (1 << 7) and 7 - 65 < -29
     print(f"  POSITIVE GRAFT 2A (Shaik Harmonic Capacity):")
     print(f"    On [X, 32X): error coeff 44 -> < 2.3105 (>{float(ratio_harm32):.2f}x smaller). [VERIFIED]")
     print(f"    On [X, 4.03X) (mesh M=100): error coeff 44 -> < 0.93 (>47.3x smaller). [VERIFIED]")
@@ -321,10 +324,13 @@ def verify_area2():
     print(f"    Clipping numerator 2^13 = 8192 -> < 317 (>{float(clip_gain):.2f}x = >4.69 bits smaller) for all n >= 2^80. [VERIFIED]")
 
     # 2.5 Positive Graft 2C: Shaik Exact Fan Identity (F.fanidentity)
-    # sum_{i>=0} 4^{-i} rho_m(lift_i(s)) = (2/3) rho_{m+1}(phi_m(s)).
+    # sum_{i>=0} 4^{-i} rho_m(lift_i(s)) = (2/3) rho_{m+1}(phi_m(s)) at q = k_j.
+    # Clipping level m := min(k_j + 1, n) ensures 1 <= m <= n always holds in Lemma 6.13:
+    #   rho_{k_j+1} <= rho_bar_m o pr + (rho_m - rho_bar_m) o pr + |rho_{k_j+1} - rho_m o pr|
+    # (mixing term vanishes if k_j+1 <= n, and equals M_o(n) if k_j+1 > n since m = n >= n_0).
     # Main term: (2/3)*(B/2)*beta = (1/3) B beta (vs Lau's (2/3) B beta).
-    # Mixing error on 2-coset: (2/3)*3*(2/3)*M_o(m+1) = (4/3)*M_o(m+1) (unchanged).
-    # Clipping error on 2-coset: (2/3)*3*<rho_{m+1} - rho_bar_{m+1}> = 2 * clip_{m+1} (vs (4/3) * clip_m).
+    # Mixing error on 2-coset: (2/3)*3*(2/3)*M_o(n) = (4/3)*M_o(n) (unchanged).
+    # Clipping error on 2-coset: (2/3)*3*<rho_m - rho_bar_m> = 2 * clip_m (vs (4/3) * clip_m).
     # Effective product (main coeff * clip coeff): (1/3)*2 = 2/3 vs (2/3)*(4/3) = 8/9 => exact 4/3x gain!
     # Check exact identity numerically at m = 1, 2, 3 using exact rho_m:
     # f_1 = (0, 1, 2), f_2 = (0, 8/7, 16/7, 0, 11/7, 4/7, 0, 2/7, 22/7).
@@ -533,6 +539,11 @@ def verify_area3(delta, fd_M_pref=None, fd_Jc=None):
         ord_fd_hi = ((LN2_HI + LN3_HI) / LN43_LO) * (E_deg_fd_hi / (c_src_lo * d_sum_fd))
         assert acc_fd_hi < Fraction(1, 1 << 238)
         assert ord_fd_hi < Fraction(1, 1 << 237)
+        # Verify fixed-depth Lemma 8.3 slack: extra loss (M_j + j + 2)/delta_Sigma < 2^{-235} for j >= 33950
+        # (since 101^209 > 8 * 100^209 => g^{33950/2} > 2^{243}, and 12000*185 + 33952 < 2^22 while 16544 > 2^14):
+        assert (101 ** 209) > 8 * (100 ** 209)
+        assert 3 * ((33950 // 2) // 209) == 243
+        assert 12000 * 185 + 33952 < (1 << 22) and 16544 > (1 << 14)
         print(f"  3E. With Fixed-Depth Graft 4A at Jc={fd_Jc}:")
         print(f"      Accelerated excess < 2^{{-238}}, Ordinary excess < 2^{{-237}}. [VERIFIED]")
     print()
@@ -665,11 +676,18 @@ def verify_area4():
             b = delta[i]
             eb = (b + 99) // 100
             assert 4 * eb + m_seq[i] + 1 < (2 - LOG2_3_HI) * b
-        # Also check at i = 500, 1000, 8000, 35000
+        # Also check at i = 500, 1000, 8000, 35000 plus inductive closure for ALL i >= 500:
         for i in [500, 1000, 8000, 35000]:
             b = delta[i]
             eb = (b + 99) // 100
             assert 4 * eb + m_seq[i] + 1 < (2 - LOG2_3_HI) * b
+        # Inductive Lemma 5.2(3) for ALL i >= 500: ln(b)/b decreases for b >= 3, b_500 in (2.3e6, 2^23),
+        # so z_i / b_i <= max(64, 1.5*ln(b_500)) / b_500 <= 64 / b_500 < 3/100000 for both simple & tuned:
+        b500 = delta[500]
+        assert 2_300_000 < b500 < (1 << 23)
+        assert 64 * 100000 < 3 * b500
+        assert Fraction(3, 100000) < Fraction(2, 100) ** 2
+        assert Fraction(4, 100) + Fraction(5, b500) + Fraction(5, 100) < (2 - LOG2_3_HI)
 
         # Side Condition 3: Lemma 16.3 at j >= j0_target: 3^q wt(w) < 2^{-8} for q <= 2*b_j
         # Since wt(w) < 16^{b_0 - b_j} and 3^{2 b_j} = 9^{b_j}, need 2^{66176} * (9/16)^{b_{j0}} < 2^{-8}.
@@ -769,10 +787,11 @@ def verify_area4():
         kj_m_ab_Jcut = inv_pow_29_20_hi(kj_Jcut)
         mb_Jcut_hi = 18 * BF_b_hi * kj_m_ab_Jcut * (cb_hi * ln_kj_Jcut_hi + db_hi) + s_hi / (kj_Jcut * kj_Jcut)
         G_Jcut = hist_tail_Jcut * (2 * mb_Jcut_hi + def_hi_seq[J_cut])
-        # Ratio of G_{j+1}/G_j for j >= J_cut >= 8700:
-        #   <= (1 + 1/8700)^{3/2} * (100/101)^{19/20} < 991/1000.
-        # Verify exact integer comparison: (8701/8700)^3 * (100/101)^{19/10} < (991/1000)^2 => raise to 10th power!
-        assert ((Fraction(8701, 8700) ** 30) * (Fraction(100, 101) ** 19)) < (Fraction(991, 1000) ** 20)
+        # Ratio of G_{j+1}/G_j for j >= J_cut >= 8700, using exact k_{j+1} >= (101/100)*k_j - 1:
+        # Since k_{J_cut} > 2^{138}, k_{j+1}/k_j >= 101/100 - 2^{-138} > 1009999/1000000,
+        # giving ratio <= (8701/8700)^{3/2} * (1000000/1009999)^{19/20} < 991/1000:
+        assert kj_Jcut > (1 << 138)
+        assert ((Fraction(8701, 8700) ** 30) * (Fraction(1000000, 1009999) ** 19)) < (Fraction(991, 1000) ** 20)
         tail_bound = G_Jcut / (1 - Fraction(991, 1000))
         total_prop_hi = sum_head + tail_bound
         assert total_prop_hi < Fraction(6, 7), f"Prop sum {float(total_prop_hi)} >= 6/7!"
@@ -791,6 +810,10 @@ def verify_area4():
         lhs_68 = 2 * M_pref[Jc_target] + m_seq[Jc_target] + 10
         rhs_68 = Fraction(37, 1000) * delta[Jc_target]
         assert lhs_68 < rhs_68
+        # Inductive Lemma 6.8 for ALL j >= Jc_target: LHS <= (2*12000 + 34)*sqrt(j)*g^{j/2} + 10
+        # while RHS >= (37/1000)*16544*g^j, and ratio decreases since sqrt((j+1)/j) < g^{1/2}:
+        assert (2 * 12000 + 34) * 185 + 10 < Fraction(37, 1000) * 16544 * (1 << 243)
+        assert Fraction(Jc_target + 1, Jc_target) < Fraction(101, 100)
 
         # Side Condition 6: Proposition 6.11 (Terminal error T_j < 2^{-29} for all j >= Jc_target)
         # Using Lau's literal 2^{365} * k_j^{-ao} * log(k_j) (and R_j = 29 + j//56):

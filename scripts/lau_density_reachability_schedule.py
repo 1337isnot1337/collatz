@@ -593,9 +593,12 @@ def run_exact_checks() -> None:
     # For j >= 1: y_j / delta_j = sqrt((1650 + 6j)/delta_j) <= sqrt(1656 / 2^{132}) < 2^{-60} (and decreases in j since (1650+6j)/1.13^j decreases!).
     y0_int = math.isqrt(C0_Y_M1 * C0_Y_M1 * DELTA0) + 1
     assert Fraction(1, 1) - Fraction(2, 1) / (LOG2_43_LO * y0_int) - Fraction(y0_int, DELTA0) > Fraction(999999, 1000000)
-    # Check |t| <= 2^{-12} for all j >= 0:
-    # t <= LOG2_43_HI * y / (2 * C_QUAD_HI * delta) < y / delta < 2^{-50} << 2^{-12}!
+    # Check |t| <= 2^{-12} at j = 0 AND j = 1 (where y_1/DELTA1 is 4.54x larger than y_0/DELTA0):
     assert Fraction(y0_int, DELTA0) < Fraction(1, 1 << 50)
+    y1_int = math.isqrt((C_LEN_M1 + C_SLOPE_M1) * DELTA1) + 1
+    assert Fraction(1, 1) - Fraction(2, 1) / (LOG2_43_LO * y1_int) - Fraction(y1_int, DELTA1) > Fraction(999999, 1000000)
+    assert Fraction(y1_int, DELTA1) < Fraction(1, 1 << 50)
+    assert Fraction(C_LEN_M1 + 2 * C_SLOPE_M1, C_LEN_M1 + C_SLOPE_M1) < Fraction(113, 100)
     print(f"  [PASS] Sharp sub-Gaussian constant C_W_LO = {float(C_W_LO):.8f} (verified via exact Lemma 4.2 tilt on |t| <= 2^-12)")
 
     # 2.3 Exact verification of Z_1 lower bound (Lemma 6.5 & 6.6 & Prop 6.7)
@@ -640,8 +643,9 @@ def run_exact_checks() -> None:
     # Lemma 15.7 (asymmetric alpha_- = 999/1000, alpha_+ = 1/200, m_delta = M_delta = floor(sqrt(100*delta*ceil(log2(delta))))):
     # Check 4*m_delta/(9*d^lo_delta) <= 1/32 for delta >= DELTA1 (d^lo >= delta/1000, m_delta/delta < 2^{-58} << 9/128000):
     assert 100 * 200 < (1 << 50)  # (m_delta/delta)^2 <= 100*log2(delta)/delta << 2^{-100}
-    # Check exponent 2*m_delta^2 / (9 * d^hi_delta) >= 2 * 100 * log2(delta) / (9 * 1.005) = (200 / (9.045 * ln2)) * ln(delta) > 31 * ln(delta)!
-    assert Fraction(200, 1) / (Fraction(9045, 1000) * LN2_HI) > 31
+    # Check exponent 2*m_delta^2 / (9 * d^hi_delta) >= 2 * 100 * (1 - 2^{-60}) * log2(delta) / (9 * 1.005) > 31 * ln(delta)
+    # (the (1 - 2^{-60}) factor accounts rigorously for floor(sqrt(...)) since delta >= DELTA1 > 2^{132}):
+    assert Fraction(200, 1) * (1 - Fraction(1, 1 << 60)) / (Fraction(9045, 1000) * LN2_HI) > 31
     print("  [PASS] Lemmas 5.3 (beta=2), 15.7 (3*delta_j^-31), 16.2, 16.3 & Shifted Histogram: PROVED for ALL j >= 1")
 
     # 2.5 Exact Finite Sum E_1 + ... + E_{J_TAIL-1} AND Exact Check of T_j < E_j + E_{j+1} for j = 1..J_TAIL-1
@@ -766,8 +770,10 @@ def run_exact_checks() -> None:
     # Majorant 1 (mixing): 2 * C_hist_ub * 18 * BF_B_HI * (C_B_HI * ln_k + D_B_HI) / k^{29/20}
     tau1_200 = C_hist_200_ub * 36 * BF_B_HI * (C_B_HI * ln_k200_ub + D_B_HI) / k200_a_lb
     # Ratio for j >= 200: (201/200)^{7/2} * (100/113)^{19/20} <= 91/100 (raise to 20th power):
-    # Note: ln(k_{j+1}) / ln(k_j) <= (ln(k_200) + ln(g)) / ln(k_200) <= 1 + 1/200 (since ln(k_200) > 100 > 200*ln(1.13) ~ 24.5!)
-    assert ln_k200_ub > 200 * LN_G113_HI
+    # Note: ln(k_{j+1}) / ln(k_j) <= (ln(k_200) + ln(g)) / ln(k_200) <= 1 + 1/200 (certified using lower bound ln_k200_lo!):
+    k200_lb_int = k200_lb.numerator // k200_lb.denominator
+    ln_k200_lo = (k200_lb_int.bit_length() - 1) * LN2_LO
+    assert ln_k200_lo > 200 * LN_G113_HI
     assert (Fraction(201, 200) ** 70) * (Fraction(100, 113) ** 19) < Fraction(91, 100) ** 20
 
     # Majorant 2 (s * k^{-2}): 2 * C_hist_ub * S_CH / k^2
@@ -862,11 +868,12 @@ def run_exact_checks() -> None:
     # Proposition 8.4 (Step bounds):
     # In Lemma 8.2(3), mask is M_{delta_j} = floor(sqrt(100 * delta_j * ceil(log2(delta_j)))).
     # Extra term per delta_Sigma: (LN_43_HI * ell^c_Sigma + (j + M_{delta_j}) * LN2_HI) / delta_Sigma
-    # Check: ell^c_{delta_i} / delta_i <= 2^{-50} for ALL i >= 0!
-    #   At i=0: y0_int / DELTA0 < 2^{-60}.
-    #   At i>=1: (1650 + 6*i) / delta_i <= 1656 / DELTA1 < 2^{-120}, so ell^c_i / delta_i < 2^{-59}!
-    # Check: (j + M_{delta_j}) / delta_Sigma <= (j + M_{delta_j}) / delta_j < 2^{-55}!
-    # Total extra / delta_Sigma < 2^{-50}!
+    # Explicit assertions certifying extra / delta_Sigma < 2^{-50}:
+    #   i = 0: y0_int/DELTA0 < 2^{-58}; i >= 1: y1_int/DELTA1 < 2^{-58} and decreases in i;
+    #   (j + M_{delta_j})/delta_j <= (1 + sqrt(100*134*DELTA1))/DELTA1 < 2^{-56}:
+    assert (y1_int ** 2) * (1 << 116) < DELTA1 ** 2
+    assert 100 * 134 * (1 << 114) < DELTA1
+    assert LN_43_HI * Fraction(1, 1 << 58) + LN2_HI * Fraction(1, 1 << 56) < Fraction(1, 1 << 50)
     extra_ratio_hi = Fraction(1, 1 << 50)
     # Check BOTH Lau's (c_acc = 34881/10000, c_ord = 523/50 = 10.46) AND our tightened (c_acc = 34761/10000, c_ord = 104283/10000 = 10.4283)!
     # With y_min >= 2^{10000} (we actually have y_min >= 2^{0.995*DELTA1} >> 2^{10000}), c_step - ln(3) = ln(1 + 1/(3*y_min)) < 2^{-10000} < 2^{-50}:
@@ -1013,25 +1020,27 @@ def run_exact_checks() -> None:
     TOTAL_E_M3 = sum_E_m3 + tail_m3_ub
     assert TOTAL_E_M3 < Z_j0_m3_lb - Fraction(1, 20)
 
-    # Overlap (Lemma 6.8) and Section 8 check for D3-M3 for all j >= J0_M3 = 720:
-    # Overlap margin >= delta_j / 700 > 2^{129} >> R_j + R_Sigma(j)
+    # Overlap (Lemma 6.8) and Section 8 check for D3-M3 for all j >= J0_M3 = 707:
+    # Overlap margin >= delta_j / 700 > 2^{128} >> R_j + R_Sigma(j)
     assert deltas_m3[J0_M3] // 700 > (1 << 128)
-    # Section 8 for D3-M3: S_j / delta_j >= 7.6 for all j >= J0_M3 => delta_j / delta_Sigma <= 1/8.6 < 1/8
+    # Section 8 for D3-M3: S_j / delta_j >= 7.6 for all j >= J0_M3 (and increases monotonically) => delta_j / delta_Sigma < 1/8:
     assert S_m3[J0_M3] * 10 > 76 * deltas_m3[J0_M3]
+    assert Fraction(S_m3[J0_M3], deltas_m3[J0_M3]) < Fraction(S_m3[J0_M3 + 1], deltas_m3[J0_M3 + 1])
     C_SRC_M3 = Fraction(7, 8) * LN_43_LO - Fraction(1, 10**6)
-    # Early widths (delta_i < 2^40) sum to < 10 * 2^40 << 2^{-90} * delta_Sigma; late widths <= delta_i / 20000
+    # Early widths (delta_i < 2^40) sum to < 10 * 2^40 << 2^{-80} * delta_Sigma; late widths <= delta_i / 20000
     assert (10 * (1 << 40)) * (1 << 80) < deltas_m3[J0_M3]
+    assert LN_43_HI * (Fraction(1, 20000) + Fraction(1, 1 << 80)) + LN2_HI * Fraction(1, 1 << 58) < LN_43_HI * Fraction(1, 19000)
     # With mask M_{delta_j} = floor(sqrt(100 * delta_j * ceil(log2(delta_j)))), extra/delta_Sigma <= 1/19000:
     c_step_m3_hi = LN3_HI + Fraction(1, 12288)
     c_gain_m3_lo = 2 * LN2_LO - c_step_m3_hi
     assert 1 + (LN_43_HI * Fraction(1, 19000)) / C_SRC_M3 <= Fraction(34881, 10000) * c_gain_m3_lo
     assert Fraction(34881, 10000) * (LN2_HI + c_step_m3_hi) + 1 <= Fraction(523, 50) * LN2_LO
 
-    # Period d_0 and Reachability B at J_c = J0_M3 = 720:
+    # Period d_0 and Reachability B at J_c = J0_M3 = 707:
     d0_m3 = sum(deltas_m3[i] + ell_c_lau(deltas_m3[i]) for i in range(J0_M3)) + ks_m3[J0_M3]
     B_m3_frac = J0_M3 * 30 + (deltas_m3[J0_M3] // 200) * LOG2_43_HI - 2 + (S_m3[J0_M3] + deltas_m3[J0_M3]) * LOG2_43_HI
     B_m3_int = (B_m3_frac.numerator + B_m3_frac.denominator - 1) // B_m3_frac.denominator
-    assert B_m3_int < (1 << 141) and d0_m3 < (1 << 142)
+    assert B_m3_int < (1 << 141) and d0_m3 < (1 << 142) and 4 + d0_m3 * LOG2_3_HI < (1 << 143)
     bm3_lo, bm3_hi = log2_int_bounds(B_m3_int, LN2_LO, LN2_HI)
     d0m3_lo, d0m3_hi = log2_int_bounds(d0_m3, LN2_LO, LN2_HI)
     print(f"  [PASS] D3-M3 (j_0 = J_c = {J0_M3}): Z_j0 >= {float(Z_j0_m3_lb):.6f}, sum_E <= {float(TOTAL_E_M3):.6f} (tail <= {float(tail_m3_ub):.2e}), margin = {float(Z_j0_m3_lb - TOTAL_E_M3):.6f}")
