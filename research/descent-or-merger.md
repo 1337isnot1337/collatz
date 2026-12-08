@@ -7521,3 +7521,27 @@ since its input is \(2^Cw-1\). The congruence selects \(w\equiv2\bmod3\) as requ
 Between the two constructions, one prefix can now renew on each of the two units, but the **long** renewed ladder still needs a stronger residue. The remaining implication is to get enough contraction for arbitrary \(w\) outside both long-ladder progressions, by choosing other words or a later physical cut; opening just one \(G\) cannot settle it. No result about all positive starts or arbitrary merger depths is claimed.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding cofactor construction.*
+
+### A single renewed ladder covers only a sparse set of cofactors
+
+Use the two prefixes in the previous section, with the same positive shortcut map and shifted inverse maps. Fix any integer \(h\ge2\), set \(C=2\cdot3^{h-1}-1\), and choose \(\epsilon\in\{0,1\}\). Within \(F^C(Z)=3^Cw\) take \(w\equiv1\bmod3\) when \(\epsilon=0\) and \(w\equiv2\bmod3\) when \(\epsilon=1\). The selected prefix ends at \(Y=2^{C-\epsilon}w\equiv2\bmod3\). Allow **all** integer choices \(j,q\ge1\) for an additional \(F^jG^q\). Let \(S\) be the set of these cofactors for which some such legal suffix ends below the original \(Z\).
+
+Put \(\gamma=\log_2(3/2)\) and \(\ell_j=\lfloor(C-\epsilon+j)/\gamma\rfloor-C+1\). The relative natural density of \(S\), in the cofactor progression just specified, exists and equals the measure of the union of the classes
+\[
+ Y-1\equiv-2^{-j}\pmod{3^{\ell_j}}\qquad(j\ge1\text{ odd}),
+\]
+where each class modulo \(3^v\) contained in the chosen ternary unit has relative measure \(3^{1-v}\). In particular this density is between \(3^{1-\ell_1}\) and \((27/26)3^{1-\ell_1}\). The same conclusion holds after imposing any fixed initial odd-rise length, since that adds only a binary condition on the cofactor.
+
+To see this, the endpoint is \(H=2^q(2^j(Y-1)+1)/3^q\). Legality is exactly \(3^q\mid 2^j(Y-1)+1\); mod 3 this requires \(j\) odd. As a function of \(Z\), the endpoint has slope \(2^{C-\epsilon+j}(2/3)^{C+q}\), never exactly one by prime factorization. The affine constant is negative: the initial inverse maps all have positive slope and nonpositive constants, and at least one \(F\) has constant \(-1\). Thus every legal pair with \(q\ge\ell_j\) gives a strict smaller start (all intermediate integer labels stay at least 2). For fixed \(j,q\) with \(q<\ell_j\), the slope is greater than one, so \(H<Z\) can occur only for finitely many \(Z\). For a fixed \(j\), there are only finitely many such \(q\). Accordingly the density with any fixed cap on \(j\) equals the measure of the corresponding finite union.
+
+For the uncapped limit, set \(\mu=2^{C-\epsilon}(2/3)^C>1\). The identity \(Y=\mu(Z-1)+2^{-\epsilon}\) gives \(Y-1\ge \mu Z/2\) for \(Z\ge4\). If a pair gives \(H<Z\), then \(2^q\le H<Z\) by integrality and \(C-\epsilon+j<1+\gamma(C+q)\) by the lower bound on \(Y-1\). For cofactors at most \(X\) we have \(Z=O_C(X)\), so \(q=O_C(\log X)\). For each \(q\) there are \(O_C(q+1)\) possible \(j\), each specifying one residue in the cofactor progression modulo \(3^q\). If the progression has \(N_X\) cofactors at most \(X\), that class contains at most \(N_X3^{1-q}+1\) of them by coprimality with the fixed binary modulus. In the tail \(j>J\), the inequality on \(j\) forces \(q>(C-\epsilon+J-1)/\gamma-C\). The resulting upper fraction is bounded by the corresponding tail of \(\sum_q O_C(q+1)3^{1-q}\), plus \(O_C((\log X)^2/N_X)\). First let \(X\) tend to infinity, then \(J\) tend to infinity. This proves the density claim for actual strict smaller arrivals, including pairs with slope greater than one.
+
+The class for \(j=1\) provides the lower bound. For odd \(j\), \(\ell_{j+2}-\ell_j\ge3\) since \(2/\gamma>3\) (equivalently \(27/8<4\)). Summing the class measures gives the factor \(1/(1-3^{-3})=27/26\). If a strictly smaller shifted label \(H\) occurs, \(H-1\) is a smaller positive start whose forward orbit meets \(Z-1\), so it can be used in strong induction. The density ceiling does not exclude smaller arrivals by other words or on later cuts. In particular, increasing the last even count without adding another odd run cannot supply the missing witnesses.
+
+A next branch is \(F^jG^aF^kG^b\) with \(j,k,a,b\ge1\). Its exact joint legality condition is
+\[
+ 2^{a+j+k}Y\equiv 2^{a+k}(2^j-1)+3^a\pmod{3^{a+b}}.
+\]
+Indeed reducing this congruence mod \(3^a\) first gives legality of \(G^a\); multiplying the input to \(G^b\) by \(3^a\) then gives the displayed numerator. Its slope is below one when \(C-\epsilon+j+k<\gamma(C+a+b)\). The new question is whether choosing the split \(a,b\) by cofactor can reach residual classes at useful odd depth; this calculation supplies a selector, not a coverage theorem.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and the preceding two prefix constructions.*
