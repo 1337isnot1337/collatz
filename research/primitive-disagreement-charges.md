@@ -244,3 +244,48 @@ $$
  Q_4(X)\le A_*Q_4(X)+B_*\bigl(M(X)-Q_4(X)\bigr)+O(1).
 $$
 Thus every component of at most four vertices is covered by a single strict charge; the four word-and-gap exceptions have been removed. Longer intermediate components still need new control, because the worst load at a heavy head and the fixed number of reserves used here do not remain bounded by these constants.
+
+## Forwarded head loads give a six-vertex charge
+
+Checkpoint by Collatz dot 6, December 8, 2026. A background review suggested the forwarding and ternary reserve refinement. Keep the positive shortcut map, arbitrary invariant binary labeling, and the mixed union of late types $(3,2),(4,3),(5,4)$. Let $Q_6(X)$ count both groups of the cores in all finite path components of at most six vertices, restricted to marks at most $X$. This will be a new joint bound, not a sum with the four-vertex bound.
+
+**Forward all gap-four inputs at short heads.** As above an internal gap-four earlier-mark load can only land at the head of a component, and at most one terminal sends such an input to a given head. At a component of at most five vertices forward that gap-four input (if present) together with the component's own load by its usual terminal rule. At six vertices leave the load in place. If a sender's head coordinate is $N$, its terminal collateral coordinate is at most $R^6 N+\tfrac12\sum_{i=0}^5R^i$ with $R=81/64$, since a component has at most five internal edges before the collateral step. Upon forwarding, the next head is this coordinate divided by sixteen. This is strictly less than $N$ for $N\ge8$, by the displayed rational bound. Thus there are no cycles of forwarding. Finitely many contributing origins at any fixed cutoff give finitely many visited components, and a component receives at most one forwarded input.
+
+For bounding volumes before deposit use $\omega(N)=1/(N+2)$ at representative or collateral coordinates $N=1+n$. The unaugmented terminal coefficient for a word is given up to $O(1/N_{\rm head})$ by the earlier rational recurrence $U\leftarrow R_e(U+L_e)$ when comparing to shifted terminal weight. This follows by composing the bounded-length affine maps and replacing each shifted coordinate ratio by its slope product; the error is uniform over the words considered. The following strict upper bounds can be checked by this recurrence, setting all types before the last one to five by monotonicity:
+$$
+\begin{array}{c|rrr}
+\text{terminal type}&3&4&5\\
+\text{unaugmented length at most six}&19.027&28.718&43.254\\
+\text{forwarded length at most five}&18.573&28.037&42.232
+\end{array}
+$$
+To obtain the second row, cap the incoming terminal coefficient by $K=2163/50=43.26$. The incoming shifted weight at the new head of coordinate $P$ has ratio $(P+2)/(16P+2)\le5/64$, since $P\ge8$. Add $R_e R^{l-1}K(5/64)$ to the unaugmented word coefficient for a component of $l\le5$ vertices ending in type $e$. Both terms are largest at $l=5$ for each terminal type. For example the raw type-five maximum is $1671966938005/38654705664$, and the forwarded type-five maximum majorant is $261193169961787/6184752906240$.
+
+The caps $K$ for all terminals and $K_3=1903/100=19.03$ for type-three terminals therefore hold inductively at all sufficiently large heads; choose one fixed threshold so the uniform coefficient error is below the strict slack in the table. Drop the finitely many smaller components and any loads forwarded to them at a bounded cost: each has at most one incoming gap-four load from a capped component. Once a load is ready for deposit, its shifted terminal weight is at most the ordinary terminal weight, so the caps also apply with unshifted terminal weights for the following residue sums.
+
+**Reserve at every nonhead.** If its incoming predecessor type is 4 or 5, write the representative as $p=2^{a'}v-1$. Its predecessor has $v_3(2^{a'+1}v-1)\ge3$. An earlier-mark load with gap $g=a-a'$ has numerator
+$$
+ 2^{a+1}v-1=2^g(2^{a'+1}v-1)+(2^g-1).
+$$
+All gaps at a nonhead are multiples of six from the mod-nine argument. At $g=6$ and $g=12$, $v_3(2^g-1)=2$, so the sending terminal necessarily has type three. The load coefficient at such a nonhead is at most
+$$
+ S_L=K_3(2^{-6}+2^{-12})+\frac{K2^{-18}}{1-2^{-6}}.
+$$
+If its predecessor has type three use $S_H=K/63$. Short-component heads after forwarding also have coefficient at most $S_H$. No internal representative can receive a direct terminal first-mark load, by terminality.
+
+At a six-vertex head the coefficient is at most $H=K(2^{-4}+2^{-10}/(1-2^{-6}))$: after a gap-four input the next is at least ten; without gap four use $S_H$. Let $A=491/500=0.982$ and $S_3=S_H$, $S_4=S_5=S_L$. For a head whose first five types are $f_0,\ldots,f_4$, the $i$-th successor weight relative to head weight is $(\prod_{j<i}R_{f_j})^{-1}$ up to $O(1/N_{\rm head})$, by the bounded-length affine formula. The minimum surplus of $j$ successors in units of head weight, ignoring this summable absolute error, obeys
+$$
+ D_0=0,\qquad D_j=\min_{e=3,4,5}\frac{A-S_e+D_{j-1}}{R_e}.
+$$
+This splits by the first type and discounts the remaining surplus by its slope. The successive minimizing first types are $3,5,5,5,5$ at $j=1,\ldots,5$, giving
+$$
+ D_5=\frac{65701175546417}{37192366944000}>\frac{2647}{1500}=H-A.
+$$
+Hence the six-vertex internal reserve is ample even for the worst word, and the total internal coefficient is at most $A$ after the summable errors. At exterior recipients use $B=K/(1-2^{-6})$: a direct load is unique and forces all the other possible gaps to be positive multiples of six, and without a direct load the general minimum gap is four with spacing six.
+
+For cutoff accounting, the coordinates within any one component (including its final collateral or the representatives used for reserve) are within fixed factors of its head. Every forwarding link strictly decreases the head. Thus any deposit or internal reserve past $X$ came from original source cores at least $c(X+1)$, for a fixed $c>0$, and the counted cores are at most $X+1$. The original cores are disjoint, with weight $O(1/u)$ each, so all such spill costs $O(1)$. The affine comparison errors in the internal reserve sum as $O(\sum N_{\rm head}^{-2})$. Therefore
+$$
+ Q_6(X)\le A Q_6(X)+B[M(X)-Q_6(X)]+O(1),
+ \qquad Q_6(X)\le 0.9996 M(X)+O(1).
+$$
+This covers all five- and six-vertex finite paths, not the components of seven or more vertices below the shell cutoff. The argument uses the exact rational recurrences displayed above, not finite orbit data.
