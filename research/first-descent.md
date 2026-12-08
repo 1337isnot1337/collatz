@@ -529,6 +529,25 @@ python3 scripts/weight_eleven_refinement.py --weight11-two-depth34 | cmp - resul
 python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth34.json --first-high 34 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth34-up-to-five-high.json
 ```
 
+
+**Closing the six-high-one depth-34 layer.** The eight classes each have exactly six ones at or above bit 34. The exact replay has 3,382,784 partial nodes, 60,893,643 literal above-floor completions and 1,520,096 skipped below-floor completions for parent $27$, and 17,946,215, 369,994,156 and 1,381,985 respectively for parent $71$. The sharp clocks are 714 and 777, attained by the starts with bits $0,1,3,4,32,39,43,116,175,219,405$ and $0,1,2,6,33,55,57,67,207,285,445$ set; literal iteration also confirms both. This leaves $27$ and $71\bmod 2^{34}$ with seven further ones.
+
+**Depth-38 short tails.** Of the 32 lifts of those two classes, the slope-safe sieve finds one merger and no direct descents. The sparse-tail replay closes 22 additional classes with the same floor and cap. The basic and inherited-prefix evaluators give byte-identical receipts.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3 | 2 | 706 | 8,904 | 4,150 | 337 |
+| 4 | 8 | 66,777 | 1,250,976 | 77,689 | 552 |
+| 5 | 12 | 1,949,931 | 38,986,111 | 774,437 | 707 |
+
+The 707-step bound is attained at the start with bits $0,1,3,4,35,37,54,120,242,252,337$ set, also confirmed by literal iteration. Nine classes remain at depth 38: seven with six further ones and two with seven.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth34.json --first-high 34 --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 9 --split-first | cmp - results/weight-eleven-depth34-six-high.json
+python3 scripts/weight_eleven_refinement.py --weight11-two-depth38 | cmp - results/weight-eleven-two-depth38.json
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth38.json --first-high 38 --max-high 5 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-eleven-depth38-up-to-five-high.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
@@ -660,6 +679,26 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 
 The 128 remaining classes have six, seven, or eight further ones (109, 17, and 2 classes). This is a least-counterexample restriction using the earlier slope-safe mergers, not a result on every start of weight twelve.
 
+
+
+## Depth-30 refinement and inverse pruning at weight twelve
+
+The 128 remaining depth-26 classes have 2,048 lifts to depth 30. The same slope-safe forward/inverse screen excludes 384 by direct descent and 323 by smaller-start merger and leaves 1,341. The short sparse-tail induction from bit 30 closes 820 of these; it uses the same floor and exact 2,000-step per-start stop cap. The inherited-prefix evaluator and the basic block evaluator give byte-identical receipts.
+
+| Further ones | Seeds | Partial nodes | Literal completions at or above floor | Skipped below floor | Descent upper bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 70 | 1,344 | 8,443 | 13,865 | 335 |
+| 3 | 278 | 64,757 | 619,854 | 436,821 | 517 |
+| 4 | 472 | 2,726,886 | 45,152,794 | 6,777,889 | 652 |
+
+The upper bound 652 is attained by the start with bits $0,1,2,6,15,19,27,28,57,58,266,337$ set, independently checked by literal iteration. The 521 remaining depth-30 classes have five, six, seven or eight further ones, in counts 364, 135, 20, and 2.
+
+**Exact inverse pruning.** For one forward target at time $a$ with $q$ odd departures, let $w>0$ be a backwards state after $b\le a$ inverse steps including $r\le q$ odd inverses. Put $k=\min(a-b,q-r)$. Every admissible continuation has at most $k$ more odd inverses. Each even inverse doubles the width expression $2^b3^{q-r}$, and each odd inverse multiplies it by $2/3$. Hence no descendant satisfies the slope gate if $2^{b+k}3^{q-r-k}>2^a$. Also the shifted height $w+1$ is multiplied by exactly $2/3$ under an odd inverse, and cannot decrease under an even inverse. The endpoint $m$ thus has $m+1\ge(2/3)^k(w+1)$. Since a smaller integer seed has $m+1\le n_0$ at the representative, the subtree is impossible if $2^k(w+1)>3^k n_0$. Both inequalities retain equality. Neither prune asserts that a remaining continuation is legal. The pruned implementation reproduces the unpruned depth-30 mask (and the weight-eleven depth-34 and depth-38 masks) byte for byte.
+
+```sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth30 | cmp - results/weight-twelve-depth30.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth30.json --first-high 30 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 3 | cmp - results/weight-twelve-depth30-up-to-four-high.json
+```
 
 ## Exact reuse of the inherited parity prefix
 
