@@ -2865,3 +2865,38 @@ At infinity and 3 use coordinate forms on $(X,G_i)$; at 2 replace the $X$ coordi
 There is no fixed nonzero relation along a subsequence. Up to every connector the actual odd logarithmic correction is $o(1)$ by the exponential floor just proved. The forward logarithmic update gives $A_u/3^P=(x/x_u)\exp(o(1))$ at all relevant connector times. Thus each $G_i/X$ tends to zero exponentially, using the subexponential sizes of the fixed points. A fixed relation must omit $X$; among the remaining terms their separated binary valuations prevent cancellation. This proves the claimed duration bound.
 
 **Limits.** Without distinctness, the positive cycle $1,2$ realizes $(OE)^r$ for every $r$ and refutes the bound. With distinctness the exponential rate is sharp for prescribed finite words: parity coding gives one residue class modulo $2^N$, and each pair of orbit times forbids at most one start in the class because their two affine multipliers are distinct. Choosing among $O(N^2)$ positive lifts gives a distinct realization with binary height $N+O(\log N)$. This varies the start with the word. The pointwise gap is now to force this bounded-stretch structure, or replace it with a class that allows many substantial phase changes; neither follows from drift alone.
+
+### Long connectors leave an exact repeated-pattern precision alternative
+
+Let $T$ be the shortcut map on the positive integers and consider actual distinct states $x_0,\ldots,x_N$ with minimum $Y\to\infty$. Mark a bounded number $J\ge2$ of consecutive repeated-motif stretches $[a_i,b_i]$, with $a_1=0$, $b_J=N$, lengths $L_i=b_i-a_i\gg N$, and arbitrary connectors between them. Put $P_u=\#\{\text{odd departures before }u\}$ and $\mathcal L_u=\log(3^{P_u}/2^u)$. Let $c_i$ be the rational affine fixed point of motif $i$, let $D$ be the product of their odd denominators, and assume $D$ and the numerators have subexponential size in $N$ and $\max_i |c_i|=o(Y)$. In particular these conditions hold for any fixed finite palette of motifs. For $1\le i<J$ put
+$$
+ \Delta_i=\mathcal L_{a_{i+1}}-\min_{b_i\le u\le a_{i+1}}\mathcal L_u.
+$$
+When $\log_2(x_0+1)=O(N)$, define $e_i=v_2(D(x_{b_i}-c_i))$ and $f_i=v_3(D(x_{a_i}-c_i))$. Set
+$$
+ \mathcal B=\sum_{i=1}^J (L_i+e_i+(\log_2 3)f_i)-\frac{\sum_{i<J}\Delta_i}{\log2}.
+$$
+Then either
+$$
+ \log_2(x_0+1)\ \ge\ \mathcal B-o(N),
+$$
+or, along every subsequence violating this bound by a fixed multiple of $N$, some earlier and later motif exits have matching binary precision after a further subsequence:
+$$
+ b_i+e_i=b_j+e_j+O(1)
+ \quad (i<j).
+$$
+There is also a ternary tie $P_N-P_{a_k}+f_k=P_N-P_{a_l}+f_l+O(1)$ for another pair $k<l$ (not necessarily the same pair). For exactly two motifs the bound with $\mathcal B$ holds unless the connector transports $c_1$ to $c_2$ exactly; in that exception the full-duration bound $\log_2(x_0+1)\ge N-o(N)$ holds without counting multiple copies of the same precision. Thus the bound with all $e_i,f_i$ omitted always holds for two motifs, without the upper-height condition (a violation of the uncharged bound already has $\log_2(x_0+1)=O(N)$). The same precision-tie disjunction, with the uncharged expression as height floor, also holds for any fixed $J$ without that condition. For three or more, the ties are an explicit obstruction, and for instance the binary tie is impossible if all the exit-centered precision depths are $o(N)$.
+
+Use the [centered junction identity](#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost) with
+$$
+ S_i=A_{a_i} D(x_{a_i}-c_i)=A_{b_i} D(x_{b_i}-c_i),\qquad A_u=2^u3^{P_N-P_u}.
+$$
+Set $X=S_1$ and $G_i=S_{i+1}-S_i$. All $S_i$ are nonzero by distinctness. The same connector formula for $G_i$ holds even across a long connector. After factoring $2^{b_i}3^{P_N-P_{a_{i+1}}}$, its real size is bounded by
+$$
+ 2^{a_{i+1}-b_i}\exp(\Delta_i+o(N)).
+$$
+Indeed each normalized unit term at time $u$ has size $2^{a_{i+1}-b_i}\exp(\mathcal L_{a_{i+1}}-\mathcal L_u)$ before its coefficient is multiplied in; the coefficients are subexponential, there are at most $N+2$ terms, and the odd-step contribution has an additional factor $1/3$. At infinity use coordinates on $(X,G_1,\ldots,G_{J-1})$, and at both finite places use the independent triangular forms $S_1,\ldots,S_J$. Their exact valuations are $b_i+e_i$ at 2 and $P_N-P_{a_i}+f_i$ at 3. The real ternary factors of the coordinates are $3^{P_N}$ for $X$ and $3^{P_N-P_{a_{i+1}}}$ for $G_i$; these cancel precisely against the base ternary orders of the $S_i$. Thus the product is at most $(x_0+1)2^{-\mathcal B+o(N)}$. The same estimate holds after removing the integer gcd. A fixed exponential violation gives a primitive vector of height $\exp(O(N))$ in finitely many rational subspaces by the rational $p$-adic Subspace Theorem.
+
+On any resulting fixed relation in the $S_i$ coordinates, at least two coefficients are nonzero. For cancellation the minimal order among the terms in that relation must occur at least twice at each finite place. The valuation formulas for $S_i$ give the two ties with only the fixed coefficient valuations in the $O(1)$. More precisely the distinct-state reciprocal budget gives total logarithmic correction $o(1)$ above $Y$. Hence $S_i/(3^{P_N} D x_0)=1+o(1)$, using the actual forward log update and $c_i=o(Y)$. In particular the coefficients in every such fixed relation must sum to zero. For $J=2$ this forces $S_1=S_2$ exactly. Then $2^N$ divides $X$ itself, implying $\log_2(x_0+1)\ge N-o(N)$. More exactly the nonzero integer $D(x_0-c_1)$ is divisible by $2^{N+e_2}3^{f_1}$, but the same divisibility of a common centered term cannot be charged twice. This proves the asserted two-motif alternatives. The equation $G_1=0$ simply says that the affine connector transports $c_1$ to $c_2$ exactly. In fact the connector then follows the rational parity orbit of $c_1$: a prescribed shortcut word sends an odd-denominator rational to an odd-denominator rational if and only if each departure parity is correct. To see sufficiency of the terminal denominator, successively reduce the unshifted affine numerator modulo two to recover the first parity, divide through, and repeat; the remaining suffix has odd linear numerator at every stage. The motif centers themselves satisfy this test by their fixed-point equations. So the two centers in the zero-connector case belong to the same rational cycle, and the whole concatenation is one segment of that periodic parity word.
+
+This extends the duration bound across an arbitrary connector between two stretches without assuming a flat drift on the connector: only its draw-up is charged. For more stretches a proof would have to rule out exact relations between several connector corrections, or show that the binary ties already force an adequate height on the same trajectory.

@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Long connectors](research/first-descent.md#long-connectors-leave-an-exact-repeated-pattern-precision-alternative): charge two repeated stretches even across a long gap, and identify exact binary and ternary ties for more stretches.
+
 [Overlapping ternary reserves](research/descent-or-merger.md#overlapping-ternary-reserves-charge-extra-even-inverses): a mixed inverse bridge pays for the precision shared by its two endpoint labels, even with arbitrarily many switches.
 
 [Repeated-pattern duration](research/first-descent.md#a-bounded-number-of-repeated-patterns-has-the-full-duration-cost): boundedly many repetitive stretches with short connectors force the full least-start height rate on distinct positive paths.
