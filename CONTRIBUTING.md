@@ -32,4 +32,6 @@ python3 scripts/merger_sieve.py | cmp - results/merger-depth-12.json
 
 `main` is the sole long-lived branch. Maintainers can commit verified checkpoints directly to `main`. All other branches are temporary. Delete an experiment branch when the work ends. GitHub automatically deletes merged pull request branches in this repository.
 
-When a claim changes, update its proof or computation, the README, and the research state together. Preserve attribution to earlier work and record the scope of the result, including any remaining proof obligation. [Project overview](README.md) · [Research state](docs/STATE.md)
+When a claim changes, update its proof or computation and revise the corresponding entry in the [research state](docs/STATE.md). Keep the attribution, scope, and remaining proof obligation with the argument. Record literature findings in the [prior-art index](docs/prior-art/README.md).
+
+Keep the [root README](README.md) within 4 KiB. Edit its existing text when the overall status changes, a featured result needs correction, or readers need a new entry point. Put individual lemmas, benchmark runs, and handoffs in their topic notes.
