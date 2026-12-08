@@ -1385,6 +1385,23 @@ python3 scripts/weight_twelve_hybrid_subset.py --mask /tmp/depth58-frontier.json
 python3 scripts/weight_twelve_population50.py --depth58-hybrid --worker /tmp/weight-below-floor | cmp - results/weight-twelve-depth58-population-through-five.json
 ~~~
 
+## Depth-62 refinement at weight twelve
+
+For each of the 280 remaining depth-58 roots $u$, refine to all sixteen residues $v=u+i2^{58}$ with $0\le i<16$. These are exactly the roots with at most six low ones in the depth-58 retained mask after the recorded depth-50 clock 70–73 and depth-54 clock 56–59 and 61–65 parent exclusions. Use the same positive shortcut map $T$ and representative $n_0=2^{71}+v$. Every hypothetical least start in that class has the form $n=n_0+2^{62}t$ with $t\ge0$, since all positive starts below $2^{71}$ are verified.
+
+Scan original clocks $1\le a\le62$. A strict drop at $n_0$ persists under all lifts, because the slope $3^q/2^a$ is then below one. For a meeting $T^a(n_0)=T^b(m)$ with $0<m<n_0$, incoming odd count $r\le q$ and $2^b3^{q-r}\le2^a$, put
+$
+m_t=m+2^{b+62-a}3^{q-r}t.
+$
+This is positive and strictly less than $n$, and its incoming parity word is preserved because $m_t-m$ is a multiple of $2^b$. Hence it meets the lifted original orbit at the same clocks and would force a least nonconvergent $n$ to converge. The reverse search bounds its clock by $b\le a$ and uses the shifted-height and slope bounds in the depth-58 argument. The classifier stops at the first qualifying clock or records no certificate by clock 62; a nonqualifying residue is not evidence of a nonconvergent orbit.
+
+The Python and independent GMP implementations matched every clock and outcome on the 4,480 residues. There are 454 direct drops, 323 mergers, and 3,703 retained classes. By the number of further ones needed to reach twelve, the retained counts are 210, 848, 1,336, 977, 312 and 20 (two through seven further ones respectively). The next step is strict sparse-tail recursion on the 2,394 classes with up to four further ones, then the longer tails. No depth-62 retained class is excluded by the present receipt alone.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/weight-refinement-exact
+python3 scripts/weight_twelve_refinement62_shards.py --worker /tmp/weight-refinement-exact --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth62.json
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

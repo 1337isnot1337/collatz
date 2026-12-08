@@ -7,7 +7,7 @@ from itertools import repeat
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
-P3 = [3**q for q in range(60)]
+P3 = [3**q for q in range(64)]
 
 def step(n):
     return (3*n+1)//2 if n&1 else n//2
@@ -78,6 +78,7 @@ sel.add_argument("--weight12-depth46",action="store_true")
 sel.add_argument("--weight12-depth50",action="store_true")
 sel.add_argument("--weight12-depth54",action="store_true")
 sel.add_argument("--weight12-depth58",action="store_true")
+sel.add_argument("--weight12-depth62",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
@@ -92,6 +93,21 @@ ap.add_argument("--jobs",type=int,default=1)
 ap.add_argument("--depth54-mask",default="results/weight-twelve-depth54.json")
 ap.add_argument("--depth58-exclude",action="append")
 args=ap.parse_args()
+if args.weight12_depth62:
+    root = "results/weight-twelve-"
+    with open(root+"depth58.json") as f:
+        parents={int(r):row for r,row in json.load(f).items()}
+    closed={}
+    for h,tags in ((50,("70-73",)),(54,("56-59","61-65"))):
+        closed[h]=set()
+        for tag in tags:
+            with open(root+f"depth{h}-six-clock{tag}.json") as f:
+                closed[h].update(row[0] for row in json.load(f)["roots"])
+    children={r:[y for u in parents[r]["none"]
+                 if u.bit_count()<=6 and all(u%(1<<h) not in rs for h,rs in closed.items())
+                 for y in range(u,1<<62,1<<58)] for r in sorted(parents)}
+    print(json.dumps(refine(children,62,args.jobs),sort_keys=True))
+    raise SystemExit
 if args.weight12_depth58:
     with open(args.depth54_mask) as f:
         parents={int(r):row for r,row in json.load(f).items()}
