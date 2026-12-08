@@ -734,6 +734,42 @@ Use the shifted source weight as in the previous lemma, with global bounded erro
 
 The dispersion of $k$ on a strand does not by itself allow a second logarithmic saving simultaneously with varying $e$: the first spacing proof used a fixed $k$. The unresolved case is to bound genuine young births when $d$ lies below both growth charges, or to control the two counters jointly without double counting their underlying marks.
  
+### First-departure uniqueness gives two-counter spacing
+
+Checkpoint by Collatz dot 6, December 8, 2026. Keep the positive shortcut map ($n/2$ for even $n$, $(3n+1)/2$ for odd $n$) and a binary invariant label. In each transported primitive group use only its unique first departure exponent $e$ as the representative exponent, with odd $3$-free core $u$. Keep the five exit rows $q=(A9^k y+B)/D$, chain length $k$ and full age $d$ of the chosen boundary. Write $\beta=\log_2(9/8)$, $\gamma=\log_2(3/2)$ and $\ell=\log_3 2$. The age restriction
+$$
+ d\ge\beta k+\gamma(e-1)+\phi(k+1)+\psi(e)+C,\qquad C\ge3,
+$$
+costs at most
+$$
+ 332\,2^{-C} M(X)
+ \left(\sum_{i\ge0}2^{-\phi(2^i)}\right)
+ \left(\sum_{j\ge1}2^{-\psi(2^j)}\right)+O(1),
+$$
+provided the nonnegative nondecreasing functions $\phi,\psi$ have the displayed finite sums. In particular both margins can be $(1+\epsilon)\log_2\log_2(t+1)$. This estimate covers full ages above the threshold, not their complement.
+
+**The varying-length congruence.** For a fixed row define
+$$
+ H_k(q)=Dq-B-\frac{2A9^k}{8^{k+1}}
+       =\frac{A9^k(s+1)}{8^{k+1}}
+       =\frac{A\,3^{2k+e-1}u}{4\cdot8^k}.
+$$
+In addition $Dq-B=A9^k y$ has exact valuation $v_3(A)+2k$, since $y=(s+3)/8^{k+1}$ is prime to three (here $e\ge2$). Thus a fixed row and $q$ determine both counters $k,e$. For two visits $q,q'=2^\Delta q-h$ on one strand at ages differing by $\Delta\ge1$, let $k,k'$ and $e,e'$ be their counters. The dyadic number $H_{k'}(q')-2^\Delta H_k(q)$ cannot vanish. If it did, comparison of the binary valuations of the last displayed expression would give $\Delta=3(k-k')$. The ternary valuations then give $e'=e+2(k-k')$, and canceling those powers leaves $u'=u$. Since $\Delta>0$, this contradicts first-departure uniqueness for the same core. This nonzero argument uses the actual representative rule; it is not true just because the counters are separately arithmetically admissible.
+
+Clear the difference's denominator by $8^{1+\max(k,k')}$. Its absolute value is at most $184\cdot9^{\max(k,k')}2^\Delta$: the three terms are bounded using the constants $8(|B|+D)+4A\le184$ and $0\le h\le 2^\Delta-1$. Its ternary valuation is at least $v_3(A)+2\min(k,k')+\min(e,e')-1$. Therefore
+$$
+ \min(e,e')\le 2|k-k'|+\ell\Delta+5.
+$$
+Combine this with $2\min(k,k')+2\le\log_3 7+\ell\Delta$ from the earlier length-spacing inequality.
+
+**Bound each dyadic rectangle.** Write $K\le k+1<2K$ and $E\le e<2E$ for powers of two $K\ge1,E\ge2$. Fix a birth, one strand and one row. The lower reference age is
+$$
+ a=\beta(K-1)+\gamma(E-1)+\phi(K)+\psi(E)+C,
+$$
+and the upper reference is $a+\beta K+\gamma E$. Eligible ages cannot precede $a$. Between the two references there are at most six visits. For $E<8K$, the width is less than $5K$ and the length spacing gives $\Delta\ge K$ for $K\ge2$ (for $K=1$ use the width directly). For $E\ge8K$, the exponent spacing gives $\Delta\ge(E-2K-5)/\ell\ge E/(8\ell)$, greater than one fourth of the interval width. At each such age the geometric ratio is at most $2^{-C-\phi(K)-\psi(E)}$ before the group and row factors. Above the upper reference all ages together cost at most twice that bound, by the geometric discount $2^{a+\beta K+\gamma E-d}$.
+
+Use the shifted weight $1/(s+3)$ at a summable error as above, the group factor $16/5$, the sum of row factors $207/32$, and the two strands per birth. The cutoff is preserved because $m/(n_*+1)\le3\cdot2^{-C}$. Summing the two dyadic series gives the claimed bound (the prefactor before rounding is $1656/5$). The missing input remains a charge for genuinely short full ages or for primitive groups that do not transfer. The argument only replaces the separate logarithmic margins of the deep-age estimate.
+
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.

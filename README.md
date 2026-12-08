@@ -520,6 +520,8 @@ Counting long binary pasts strengthens the full sector's record-height lower bou
 
 The two boundary strands can be counted jointly, admitting younger exits at a lower harmonic cost. [Exact strand charge](research/left-to-solve-hypotheses.md#two-strand-residue-accounting-admits-a-younger-full-age-cutoff)
 
+First-departure uniqueness separates both counters on a boundary strand, reducing the deep-age cutoff. [Joint spacing](research/left-to-solve-hypotheses.md#first-departure-uniqueness-gives-two-counter-spacing)
+
 A single boundary strand cannot carry deep primitive exponents at nearby ages. [Exact spacing](research/left-to-solve-hypotheses.md#boundary-strands-separate-deep-primitive-exponents)
 
 Transferred primitive groups now have a joint exponent and fast-clock tail estimate. Short transported groups and young births remain open. [Joint primitive tail](research/left-to-solve-hypotheses.md#transported-primitive-groups-have-a-joint-exponent-and-fast-clock-tail)
