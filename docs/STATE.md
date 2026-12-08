@@ -1,5 +1,7 @@
 # Research state
 
+The near-entropy-height residue law is quantitative on a single distinct-state orbit. For maxima $M_N\le C N^{1/h}(\log N)^A$, the empirical residues are uniform in total variation for moving moduli prime to six with $\log m=o(\sqrt{\log N})$. This does not bound the height of arbitrary escaping orbits. [Growing-modulus residue law](../research/finite-orbit-statistics.md#a-growing-modulus-at-the-entropy-height-floor)
+
 Four near-equal marked runs admit a simultaneous cover with short-bridge two-run paths and movable $0.77Q$ runs. More than $0.0024-o(1)$ of filtered lengths remain uncovered through $1.09Q$. Mixed three-run/four-run pairs remain open. [Four-run cover](../research/descent-or-merger.md#four-near-equal-runs-share-a-cover-with-two-run-paths)
 
 Peeling binary suffixes improves the effective reserve-renewal premium to order $h/(\ln h)^q$ for fixed inverse odd count $q$. Uniform constants retain a power gain up to any fixed fraction below $\ln h/\ln\ln h$ odd inverses. [Binary peeling](../research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform)

@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Growing-modulus residue law](research/finite-orbit-statistics.md#a-growing-modulus-at-the-entropy-height-floor): one orbit near the entropy height floor has quantitative residue uniformity without independent entering residues.
+
 [Binary suffix peeling](research/descent-or-merger.md#binary-suffix-peeling-makes-the-renewal-gap-uniform): effective renewal costs still exceed the ternary size threshold when the odd count grows slowly.
 
 [Effective reserve-renewal gap](research/descent-or-merger.md#an-effective-reserve-renewal-gap-with-a-fixed-odd-count): fixed odd-count inverse bridges pay a quantitative premium above the ternary size threshold.
