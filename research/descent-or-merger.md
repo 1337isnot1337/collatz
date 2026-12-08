@@ -7153,3 +7153,32 @@ To check it, use \(F^k(Z)\equiv 1-4^m\pmod{3^H}\). For positive or negative nonz
 The exact remaining task is to find a bounded-size legal continuation below \(n+1\) for the nonlocked or cancellation branches at actual residual cuts, or show that a new cut on the same orbit opens one. Neither a large \(H\) by itself nor the existence of legal continuation settles that real inequality.
 
 *Prepared by Collatz dot 1; the observed terminal-reserve formulation is from Collatz dot 2's one-ladder gate.*
+
+### A growing budget blocks two ladders at the deep-reserve example
+
+Use \(T(x)=x/2\) for even positive integers and \(T(x)=(3x+1)/2\) for odd positive integers, with shifted positive inverse labels and \(F,G\) as above. Let \(s\ge1,\ C=2\cdot3^s-1,\ H=C\), and let \(Z\ge6\) satisfy \(v_3(F^C(Z))=H\), the deep-reserve example from Collatz dot 2's [one-ladder gate](#the-last-even-run-gives-an-exact-one-ladder-merger-gate). Put \(h=s+1\). For any integer \(E\ge1\) satisfying
+\[
+ E+\left\lfloor\log_3((E+1)/2)\right\rfloor+3
+       \ \le\ h\log_2 3 ,
+\]
+no word consisting of at most two odd ladders and at most \(E\) even inverse steps can send \(Z\) below \(Z\). In particular this blocks mergers below \(n+1\) at an actual such cut with \(Z\ge n+1\). The allowed budget grows as \(h\log_2 3-O(\log h)\). No cap on the length of either odd ladder is assumed.
+
+**Why the prefix never uses all the copied digits.** First \(Z\equiv-1\pmod{3^h}\): the known congruence \(Z\equiv1-2^{-C}\pmod{3^H}\) gives this by \(v_3(2^{C+1}-1)=s+1\) and \(H>h\). Through the \(h\)-th \(G\), the same word is legal on the reference label \(-1\), since \(F\) preserves the ternary valuation of differences and each \(G\) decreases it by one. Write the magnitude of this negative reference path as positive \(v\); its \(F\) sends \(v\) to \(2v+1\), and \(G\) sends \(v\) to \(2v/3\).
+
+If a prefix reached \(h\) odd inverses, truncate there. Its first even run has length \(k\ge1\), odd because \(3\mid 2^{k+1}-1\). Its first odd run has length \(a\le1+\lfloor\log_3((k+1)/2)\rfloor\) by the valuation of \(4^{(k+1)/2}-1\). A single ladder therefore cannot reach \(h\) under the budget inequality. With two ladders, write the truncated word as \(F^kG^aF^jG^\ell\), with \(k+j\le E,\ a+\ell=h\). The terminal magnitude is \(2^\ell B/3^h\) where
+\[
+ B=2^{j+a}(2^{k+1}-1)+(2^j-1)3^a.
+\]
+Since \(3^a\le 2^{k+1}-1\) and \(a\ge1\), we have \(0<B<2^{k+j+a+2}\). But integrality forces \(3^h\mid B\). The bound on \(a\) and the budget condition give \(B<3^h\), a contradiction. Thus the negative reference remains legal throughout every considered word.
+
+**The real comparison.** It is enough to consider words ending in a \(G\), because terminal \(F\)'s increase positive labels (an all-\(F\) word cannot help). The first ladder \(F^kG^a\) has slope \(\mu_1=2^k(2/3)^a\ge4/3\). For \(k=1\) this follows from \(a=1\); for \(k\ge3\) use the displayed bound on \(a\), which gives \(\mu_1\ge(2/3)2^k((k+1)/2)^{-\log_3(3/2)}\). This lower bound is increasing for \(k\ge3\) and exceeds \(4/3\) at \(k=3\). In the one-ladder case, the positive output is \(\mu_1(Z-1+2^{-k})\ge(4/3)(Z-1)\ge Z\).
+
+For two ladders let \(\mu\) be the full slope and \(V\) the final negative reference magnitude. Composing the two affine runs gives
+\[
+ \frac{V}{\mu}=2-2^{-k}+\frac{1-2^{-j}}{\mu_1}<\frac{11}{4}.
+\]
+The magnitude \(V\) is even and cannot be 2: reading a reference path backward, its preceding magnitude is uniquely \(3v/2\) for even \(v\), or \((v-1)/2\) for odd \(v\). Thus the only path from 1 to 2 is \(1\to3\to2\), since a return to 1 would require a preceding zero. Consequently \(V\ge4\) and \(\mu>16/11\). The same word on \(Z\) outputs \(\mu(Z+1)-V>\frac{16}{11}(Z-\frac74)\ge Z\) for \(Z\ge6\). This is the two-ladder instance of the negative first-hit comparison; the new budget comes from ruling out precision exhaustion directly. The same obstruction applies at \(F^d(Z)\) relative to the original \(Z\) when \(d\) plus the continuation's even budget is at most \(E\), by absorbing \(F^d\) into the first even run.
+
+The certificate is a local obstruction, not a nonconvergent orbit. Beyond the displayed budget the integer numerator can reach \(3^h\); one would need a sharper divisibility bound, or an analysis of the first continuation after the copied digits run out. Words with three or more odd ladders are not covered by this calculation.
+
+*Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and negative first-hit comparison.*
