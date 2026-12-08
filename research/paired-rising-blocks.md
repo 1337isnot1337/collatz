@@ -88,3 +88,24 @@ $$
 2^b A_s-3^p=2^d A_t-3^r.
 $$
 The next unresolved step is to produce this equality from genuine positive histories for each unresolved fixed start, or to give a smaller-source meeting outside this same-core, high-floor regime. A necessary grade and floor condition proves neither existence nor general descent.
+
+
+## Candidate density-one pre-descent merger, with verification boundary
+
+A background derivation proposes the following strengthening of the high-meeting criterion. Fix odd \(u>0\), let \(C_j=3^ju-1\), and take any interval of \(N\ge8\) consecutive exponents \(f\). Put \(h=\lfloor\log_2N\rfloor\). For each fixed \(k\ge1\), all but \(O(N\min(1,k/\sqrt h))\) exponents \(f\) are claimed to satisfy
+\[
+ T^r(C_f)=T^r(C_{f+k})
+\]
+for some common clock \(r\le h\), with the lower-exponent arm having \(k\) more odd departures. If
+\[
+ f>(h+k+2)/\log_2(3/2),
+\]
+every state through clock \(h\) is above both original starts: each is at least \(C_f/2^h\), and this exceeds \(2^{f+k}u-1\). The resulting equality is then a genuine smaller-source merger before either crest has descended.
+
+The proposed estimate transports the affine relation
+\[
+ C_{f+k}=3^k C_f+(3^k-1)
+\]
+through a binary level walk whose normalized fixed point is \(-1\). A square-root non-absorption tail \(O(k/\sqrt h)\) is obtained by stopping the grade walk at \(0\) or \(L\asymp\sqrt h\); expected holding time is \(O(kL)\), using \(v_2(3^i-1)\). At grade zero, fusion depends only on \(C_f\bmod2^h\). Since \(3^f\bmod2^h\) has period \(2^{h-2}\) for \(h\ge3\), this converts the Haar bad fraction into an exponent count up to a constant factor. The endpoint sign recurrence from the high-meeting criterion supplies a pointwise necessary halving count.
+
+This is recorded as a **candidate derived lemma**, not a proved Collatz result. The remaining checks are: verify that the cited Petojević–Tamura v1 Lemmas 11.5, 11.8 and Proposition 12.13 apply to this affine relation and conditioning; justify the grade-walk holding-time estimate uniformly in \(k\); and handle partial periods and crest halving depths without silently changing the clock. Even if verified, the exceptional exponents need not be finite, so this only reduces the first-descent problem to exceptional exponents and exact offset equality. The pinned source is [Petojević–Tamura, arXiv:2611.39424v1, §12](https://arxiv.org/html/2611.39424v1), reviewed 2026-12-08.
