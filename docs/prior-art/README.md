@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [sixth-fall negative-cycle comparison](mergers-and-sieves.md#the-negative-five-cycle-at-the-sixth-fall-upward-anchor) separates Weaver's conditional density from the exact incoming threshold on these two rays.
+
 The [upward-crest one-ladder comparison](mergers-and-sieves.md#one-ladder-selection-on-sixth-fall-upward-rays) separates fixed-target ternary steering from an obstruction and an actual smaller-source construction on selected sixth-fall lifts.
 
 The [sixth-fall comparison](mergers-and-sieves.md#the-sixth-fall-and-reflected-powers-at-a-later-crest) separates the reflected-power clock and actual new crests from the classical two-halving and fixed-word results.
