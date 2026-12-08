@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [second rank-decrease comparison](mergers-and-sieves.md#different-coefficients-in-the-second-adjacent-index-decrease) credits the existing finite absorbing word and distinguishes the new ternary index transport.
+
 The [paired-halving comparison](mergers-and-sieves.md#paired-halving-and-a-genuine-decrease-of-the-special-index) credits the known single-arm identity and separates it from a strict decrease of the original adjacent index.
 
 The [mixed-clock power-gap comparison](mergers-and-sieves.md#a-power-gap-for-a-mixed-clock-signed-shadow) credits the explicit logarithmic-form bound and distinguishes forward mismatch from inverse clearance.
