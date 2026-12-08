@@ -9603,3 +9603,10 @@ At any legal return of grade \(r\) from \(w\), an alternative return of grade \(
 A smaller start requires \(s=r+h\) with \(h>0\). Such an alternative is legal exactly when \(9^h\mid w+1\): it has \(v_2(w_s+1)=k_r+3h=k_s\), and \(w_s\ge3\). After the first completed return, every minimum in the return sequence has \(3\mid w\), because each \(R_r(w)\) is a multiple of \(3^{2r+1}\). Hence there is no smaller single-return alternative at any later minimum, with no cap on the grade.
 
 At the minimum after either exact first fall, \(w+1=(3^La-1+7\cdot2^b)/2^{b+1}\). For \(b=1\) the offset in the numerator is 13, so this too is a ternary unit. For \(b=2\) the offset is 27, so \(v_3(w+1)=3\) and exactly \(h=1\) is allowed. Its shifted source is \(2w_s-4=2\cdot3^{L-2}a\). Even stripping its entire ternary reserve with \(G(X)=2X/3\) yields \(P/3>H\), and this pure tail is decreasing. Thus this particular bypass, one alternative return followed backwards by a pure odd ladder, fails from the first or any later measured minimum. It does not rule out distinct incoming histories across two or more returns. Comparing those histories is a different route to a smaller source that need not prove the aperiodic frequency bound.
+
+
+The alternatives with \(s<r\) start larger but could in principle gain from the pure tail. Put \(h=r-s\ge1\), and let \(X=2w-4\) at the measured minimum. Their shifted sources are \(X_s=(9/8)^h(X+6)-6\), with ternary valuation exactly one (the first term is divisible by 9 and the subtracted 6 is not). After the one legal \(G\), the smallest output is at least
+\[
+ (2/3)(9/8)(X+6)-4=3X/4+1/2,
+\]
+which is already on the original trajectory after its \((1,1)\) block. The unchanged grade \(s=r\) has no pure odd inverse on later minima or after \(b=1\), as \(3\nmid X\); after \(b=2\) its single \(G\) gives \((3^La+3)/6>H\). Thus including the larger alternatives does not improve the conclusion unless direct descent has already occurred.
