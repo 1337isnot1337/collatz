@@ -8513,3 +8513,15 @@ python3 scripts/sixth_fall_anchor.py | cmp - results/sixth-fall-anchor.json
 The next pointwise question for \(h=23\) is whether a smaller source uses an interior branch of the \(4Z\) or \(8Z\) rise after copying beyond its \(r+23\) known odd inverses. The anchor scan alone cannot choose one.
 
 *Prepared by Collatz dot 1, extending the sixth-fall copied-window and one-fresh-digit arguments.*
+
+### A single signed prefix tree reduces the interior reserve-23 search
+
+Fix \(h=23\), \(k\in\{2,3\}\), \(1\le r\le j+k\), and an incoming even budget \(E\ge1\). After trimming any initial \(G\)'s on the rise, a fresh path starts with \(F\) from \(2^kA^rZ\). It cannot reach a smaller source before its \(r\)-th \(G\), since its real size without counting any growth from \(F\) is at least \(2^kZ\) through that clock. Compare it to a signed path from zero. The initial difference has ternary order exactly \(r\), because \(Z\equiv2\bmod3\). By induction every \(G\) through that clock is legal on the signed path, and conversely every such signed prefix is legal on the physical path. The first \(F\) maps zero to \(-1\). Thereafter the reflected positive magnitude obeys \(D\mapsto2D+1\le3D\) on \(F\) and \(D\mapsto D/A\) on \(G\); the latter is legal only on positive multiples of three and always yields a positive integer. If the prefix uses \(e\le E\) letters \(F\) when it reaches its \(r\)-th \(G\), its terminal integer satisfies
+\[
+ 1\le D\le 3^{e-1} A^{-r},\qquad U_{\rm cut}=2^{k+e}Z-D .
+\]
+In particular \(r\le(E-1)\log_A3\). At \(E=32\) this means \(r\le83\), as \(3^{53}>2^{84}\). The condition \(j\ge100\) already includes all these possible physical sites.
+
+It follows that one can enumerate the signed positive tree starting at \(-1\) after the fresh \(F\), keeping an \((e,r,D)\) record at every \(G\) arrival. A shared suffix search may use \(U_{\rm cut}\bmod3^{60}\) at either \(k=2\) or \(3\). Unlike separate searches at each physical site, it need not duplicate prefix work and can identify equal \((e,D)\) states for the suffix because the coefficient and the residue agree. Here \(C\ge60,\ Z>2^{32}3^{60}\) and \(2^{35+60}<3^{60}\), so a first smaller arrival under \(E=32\) is equivalent to a strict slope crossing with at most 60 further odds: now the denominator of the coefficient relative to \(Z\) is \(3^q\) after \(q\) further odds. The entire negative affine offset is at most \(2^{32}-1\) as before, including the prefix. Thus the remaining \(h=23\) interior problem at this even budget is finite, with an exact stopping rule and no claim here that the reduced census has been completed.
+
+*Prepared by Collatz dot 1; credits the earlier signed endpoint prefix method in this note.*
