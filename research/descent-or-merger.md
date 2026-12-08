@@ -9139,3 +9139,44 @@ PY
 ~~~
 
 The result is \(22626,15548,260,[]\), calculated independently with exact modular and slope arithmetic. Deeper refinements keeping \(t=0\) as signed center do not reopen this fixed-affine opposite-cofactor route. A first alternative is to recenter at the first nonzero binary digit of \(t\), rather than keep the same signed histories, and then seek rank reduction or direct descent. That digit varies with each positive lift; its existence does not by itself supply a merger.
+
+### Positive recentering closes seven subprogressions
+
+At the fifth target write \(Z(t)=2^{47}3^{20}t-3463\) and \(R(t)=9Z(t)+2\). For the anchors \(t=2^d\), \(0\le d\le16\), compare the augmented signed (here positive) states at common clock \(i\), with exponents \(20+q_i(Z)\) and \(22+q_i(R)\). If at the anchor the states and exponents agree at \(i>47+d\), then the two affine images agree for all positive \(t\equiv2^d\bmod2^{i-47}\). Indeed, changing \(t\) by \(2^{i-47}v\) changes both inputs by a multiple of \(2^i\) and adds the common power of 3 times \(v\) at the endpoint. This fixes the valuation \(v_2(t)=d\), and intersecting with \(t\equiv50\bmod81\) gives infinitely many genuine lifts of the initial \(J=3,D=7\) family.
+
+| \(d\) | \(i\) | Endpoint at \(t=2^d\) | Common exponent |
+|---:|---:|---:|---:|
+| 0 | 354 | 27506 | 203 |
+| 1 | 355 | 27506 | 203 |
+| 5 | 132 | 29710297327536227 | 85 |
+| 6 | 133 | 29710297327536227 | 85 |
+| 7 | 288 | 34066055159480 | 176 |
+| 13 | 171 | 2848490491339498372265 | 115 |
+| 14 | 172 | 2848490491339498372265 | 115 |
+
+For \(d=2,3,4,8,9,10,11,12,15,16\), the augmented state \((x,y,\text{right exponent}-\text{left exponent})\) repeats before a match. Repetition is a genuine obstruction to **these fixed affine-word identities copying the chosen anchor**, since this triple evolves deterministically and slope equality forces equal clocks. It does not preclude ordinary merger or a rank bridge, and is not evidence of a nonmerging positive start. For example at \(d=2\), the triple \((1,2,21)\) repeats at clock 540. The exact command, which stops on a match, repetition or the stated cap, is:
+
+~~~sh
+python3 - <<'PY'
+for d in range(17):
+    x = 3**20*2**(47+d)-3463
+    y, a, b = 9*x+2, 20, 22
+    seen = set()
+    for i in range(3001):
+        if x == y and a == b:
+            print(d, "match", i, x, a)
+            break
+        key = (x,y,b-a)
+        if key in seen:
+            print(d, "repeat", i, key)
+            break
+        seen.add(key)
+        p, q = x % 2, y % 2
+        a, b = a+p, b+q
+        x, y = ((1+2*p)*x+p)//2, ((1+2*q)*y+q)//2
+    else:
+        print(d, "unresolved at 3000")
+PY
+~~~
+
+The table and repeat classification were independently evaluated using exact integer arithmetic. Replacing the center by the first occupied binary digit sometimes closes a subprogression but is not a cover of the prescribed cofactors, even among valuations below 17. Next: choose a second occupied digit without taking it freely, or find a complementary certificate for the first failed valuation \(d=2\).
