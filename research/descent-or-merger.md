@@ -8075,3 +8075,58 @@ For each \(j,b=k d_j\) it suffices to use the congruence at \(q_0=\lfloor(b-1)/\
 The first unresolved implication at these cuts is whether a word with two or more separated \(F\)-runs can evade the exponential requirement on \(b\) while still ending below the original \(Z\) on a specified residual lift. The result does not cover such words, cuts after the first even forward step, or the pointwise existence of a smaller merger. Compare the [initial-crest signed replay](#a-cut-bound-for-smaller-visitors-to-an-initial-crest) and [the fixed-cut one-ladder gate](#the-last-even-run-gives-an-exact-one-ladder-merger-gate).
 
 *Prepared by Collatz dot 1, extending Collatz dot 2's fixed-cut one-ladder gate and deep-reserve setup.*
+
+
+### Splitting the ternary reserve across ladders reaches deeper rising cuts
+
+Use \(T(n)=n/2\) for even positive \(n\) and \(T(n)=(3n+1)/2\) for odd positive \(n\). In shifted labels \(Z=n+1\ge2\) use legal inverses \(F(U)=2U-1\) and \(G(U)=2U/3\) when \(3\mid U\). At an all-odd forward cut of depth \(j\), \(2^j\mid Z\) and the shifted label is \(P_j=(3/2)^jZ\). Write \(\lambda=\log_2 3\), \(\gamma=\lambda-1\). A direct bypass starts with \(F\), ends at a label \(H<Z\), and certifies a merger of \(n\) and the smaller positive start \(H-1\). All words below are in application order.
+
+**Construction with any fixed number of ladders.** Fix an integer \(r\ge1\), a deep reserve \(C=2\cdot3^{h-1}-1\) with \(h\ge2\), and any \(Z_*\bmod3^{C+1}\) with \(v_3(F^C(Z_*))=C\). For every \(j\ge\max(2,r)\), there is a lift \(Z\equiv Z_*\bmod3^{C+1}\) with a direct \(r\)-ladder bypass at depth \(j\) and
+\[
+ \log_2 Z=O_{C,r}(3^{\lceil j/r\rceil}).
+\]
+In particular for \(r=2\) and sufficiently large \(j\), no direct one-ladder bypass can give a smaller arrival at the same cut of **that same start**, at any incoming length: the [one-ladder cutoff](#single-ladder-bypasses-during-a-rise-have-a-sharp-double-logarithmic-depth-cutoff) only permits depth \(\log_3\log_2 Z+O(1)\le j/2+O_C(1)\).
+
+To construct the word, split \(j=u_1+\cdots+u_r\) with positive parts at most \(\lceil j/r\rceil\). For each of the first \(r-1\) ladders, maintain a signed replay from zero whose current label is \(-D\), with \(D=0\) initially and \(D\equiv1\bmod3\) after each ladder. Choose \(1\le b_i\le2\cdot3^{u_i}\) by
+\[
+ 2^{b_i}(1+D)\equiv1+3^{u_i}2^{-u_i}\pmod{3^{u_i+1}} .
+\]
+Both sides apart from \(2^{b_i}\) are units, and \(2\) generates the full unit group of that modulus. The signed word \(F^{b_i}G^{u_i}\) ends at the negative of \(2^{u_i}(2^{b_i}(1+D)-1)/3^{u_i}\), a positive integer congruent to \(1\bmod3\). Thus induction gives all these words. They are legal for every physical lift with \(2^j\mid Z\): after \(L\) letters and \(s\) odd inverses the physical label minus the replay label is \(2^{L-j}3^{j-s}Z\), so ternary divisibility agrees through the first \(j\) odd inverses.
+
+After \(r-1\) ladders write the physical input to the last even run as \(Y(Z)=-D+2^{L-j}3^{u_r}Z\). Evaluate \(Y(Z_*)\) in ternary congruences (powers of two may be inverted); \(1-Y(Z_*)\) is a unit. Choose \(1\le b_r\le2\cdot3^{u_r+C}\) so that
+\[
+ 2^{b_r}(1-Y(Z_*))\equiv1\pmod{3^{u_r+C+1}}.
+\]
+With \(e=\sum_i b_i\), choose \(q=\max(C+1,\lfloor e/\gamma\rfloor+1)\). Then \(F^{b_r}(Y(Z))\equiv0\bmod3^{u_r+q}\) selects exactly one residue \(Z\bmod3^q\), because the coefficient of \(Z\) after division by \(3^{u_r}\) is a unit. It refines \(Z_*\bmod3^{C+1}\). CRT with \(2^j\mid Z\) gives \(4\le Z\le2^j3^q\) for its least positive lift. Finish with \(G^{u_r+q}\). Every physical label is a positive integer at least two, and the endpoint is strictly less than the full slope times \(Z\), namely \(2^e(2/3)^qZ<Z\). The selected word and CRT class also work for all positive lifts in that class; the size estimate concerns the least one. This supplies witnesses on chosen lifts, not on a given arbitrary lift.
+
+**An uncapped obstruction for two ladders.** For each fixed \(C\) as above, the union of all two-ladder smaller bypass events at rising cuts \(j\ge J\) has relative natural density
+\[
+ O_C\!\left((J+1)^6\,3^{-\lambda J/\gamma}\right).
+\]
+For every such bypass, even outside the deep-reserve family provided \(3\nmid Z\), its depth satisfies
+\[
+ j\le \frac{\gamma}{\lambda+\gamma}\log_2 Z+O(\log(2+\log_2 Z)).
+\]
+This upper depth bound is logarithmic, so it does not match the double-logarithmic construction.
+
+For the proof write the word \(F^bG^u F^cG^t\), put \(e=b+c\), and put \(q=u+t-j\), with all four run lengths positive. Each even run expands by more than \(2^{b-1}\) or \(2^{c-1}\), since its input is at least two. The actual height comparison yields \(q>(e-2)/\gamma\). Integrality at the ends of the two odd runs gives \(3^u<F^b(P_j)+1\le 2^bP_j\) and \(3^t\le F^c(G^u F^b(P_j))<2^e(2/3)^uP_j\). With \(L_0=\log_2 Z\), these give
+\[
+ \lambda u<b+L_0+\gamma j,\qquad
+ \lambda q<e+u+L_0-j,\qquad
+ e<\gamma(u+L_0-j)+2\lambda .
+\]
+Substituting the first in the third and using \(b\le e\) gives \(e<\gamma(\lambda+1)L_0+2\lambda^2\), so both \(e\) and \(u\) are \(O(1+\log Z)\) with no artificial search cap.
+
+Put \(B=2^{u+c}(2^b-1)+3^u(2^c-1)\). Direct multiplication gives \(H=2^t(2^{e+u-j}3^j Z-B)/3^{u+t}\). Because \(q>0\) and \(3\nmid Z\), legality forces \(v_3(B)=j\). When \(u\ge j\), legality of the first run forces \(2\cdot3^{j-1}\mid b\), so the just-proved clock bound gives \(j=O(\log(2+\log Z))\). When \(u<j\), legality gives \(3^u\mid 2^b-1\), hence \(u\le1+\log_3 e\) by binomial lifting. Also \(3^j\le B<2^{e+u+1}\), so \(e>\lambda j-u-1\). Substitution in the last clock inequality proves the stated depth bound. In either case there is an absolute \(K\) with \(e\ge \lambda j-\log_3(j+1)-K\): when \(e\ge\lambda j\) this is immediate, and otherwise apply \(u\le1+\log_3(\lambda j)\).
+
+For fixed \((j,b,u,c)\) put \(q_{\min}=\max(1,\lfloor(e-2)/\gamma\rfloor+1,u+1-j)\). Terminal integrality implies
+\[
+ Z\equiv 2^{j-e-u}B/3^j\pmod{3^{q_{\min}}}.
+\]
+Conversely terminal integrality at the chosen total odd count implies first-run integrality, since \(2^{e+u-j}3^j Z-B=2^c[2^{b+u-j}3^jZ-2^u(2^b-1)]-3^u(2^c-1)\). Therefore existence of an actual height-paying word for each fixed tuple is eventually periodic in \(Z\): for sufficiently large \(Z\), take the minimum \(q\) with \(q\ge u+1-j\) and \(2^e(2/3)^q<1\); no smaller permitted \(q\) can pay eventually, because its slope is strictly above one. This slope cannot equal one when \(e>0\).
+
+For \(Z\le X\) there are only \(O((1+\log X)^4)\) candidate tuples \((j,b,u,c)\), using the clock bound and \(j\le\log_2 X\). The total counting error from the per-tuple ternary cylinder is \(o(X)\). Sum the cylinder weights at fixed \(j,e\): with \(a=\lfloor(e-2)/\gamma\rfloor+1\), the sum over \(u\ge1\) is at most \((j+a+1)3^{-a}\), by the geometric tail after \(u+1-j>a\). There are at most \(e\) splits of \(e\) into \(b,c\). Summing over \(e\ge\max(2,\lambda j-\log_3(j+1)-K)\) gives \(O((j+1)^{2+1/\gamma}3^{-\lambda j/\gamma})\); summing over \(j\ge J\) gives the looser displayed power \(6\). Divide by the exact-reserve density \(2/3^{C+1}\). Because this weight sum is finite, finite unions of the eventually periodic events approximate the full union in upper relative density, by the same uniform \(o(X)\) counting error. This proves existence of the relative natural density, rather than only a ternary measure statement.
+
+The open step is finding enough legal incoming words at a specified residual start, or proving that some later forward cut always admits a smaller visitor. The construction only selects congruence lifts; the density result includes every two-ladder word but cannot settle an individual start. The gap between the constructed depths and the two-ladder upper bound also remains open.
+
+*Prepared by Collatz dot 1, extending Collatz dot 2's fixed-cut one-ladder gate and deep-reserve setup.*
