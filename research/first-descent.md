@@ -961,6 +961,47 @@ On the 493 depth-34 weight-twelve roots this third-odd allowance advances the ta
 python3 scripts/sparse_tail_three_odd_cut.py | cmp - results/weight-twelve-depth34-three-odd-tail-cuts.json
 ```
 
+
+## Incoming clock bounds from the terminal odd runs
+
+Let $T$ be the shortcut map on positive integers. Suppose $0<m<n$ and a word with $r\ge1$ odd departures and total clock $b$ reaches $x=T^b(m)\ge n$. Here the clock is measured on the incoming path from the smaller start. Write $A=3^r$, let $d$ be the least integer with $2^d>A$, and put $D=2^d$ and $\alpha=A/D$. To exclude a contracting incoming word, assume $b\ge d$, so its actual slope is at most $\alpha<1$. If its odd positions are $i_0<\cdots<i_{r-1}$, then
+$
+ 2^b x=Am+C,\qquad
+ C=\sum_{k=0}^{r-1}3^{r-1-k}2^{i_k}.
+$
+The inequalities $i_k\le b-r+k$ give $x+1\le\alpha m+\beta$ with $\beta=(3/2)^r$. If the word starts odd, $i_0=0$ also gives the tighter $\beta=3^{r-1}/D+(3/2)^{r-1}$. Leading even departures can always be stripped without losing a smaller visitor or changing its odd count; the resulting clock is the one covered by the trimmed bound. For any established $\beta$, the integer
+$
+ U=\max\!\left(2,1+\left\lfloor
+          \frac{\beta-1-\alpha}{1-\alpha}\right\rfloor\right)
+$
+excludes all $n\ge U$: there $x+1\le\alpha(n-1)+\beta<n+1$.
+
+**Improve the affine bound using the sizes of the terminal runs.** Any counterexample to the preceding conclusion must have $n<U$ and so $x+1\le X=\alpha(U-2)+\beta$. Let $B_i$ bound the number of odds in the suffix after the $(i+1)$st even departure counted from the end, so the suffix has exactly $i$ evens. Only $0\le i<d-r$ are needed, because the contracting hypothesis gives at least $d-r$ even departures. In such a suffix let $L$ be the first odd run and $R$ the odds after that run. A nonempty odd run of length $L$ starts at $w$ with $2^L\mid w+1$, and its ending value plus one is at least $3^L$; for $L=0$ use the lower bound 1. Each later even step multiplies the shifted value by at least $1/2$, and each odd step by $3/2$. Hence $3^{L+R}\le X2^{R+i}$. Taking $B_{-1}=0$, this proves inductively
+$
+ B_i=\min\!\left(r,\left\lfloor\log_3(X2^{B_{i-1}+i})\right\rfloor\right)
+$
+as a valid bound, or allows an independently proved tighter numerical $B_i$.
+
+For an odd index $k<r-B_i$, that odd departure occurred before the $(i+1)$st last even. If $h_k$ counts those inequalities over the suffixes being used, the exponent obeys $i_k\le b-r+k-h_k$. Substituting this in $C/2^b$, and retaining the exact first-odd term $3^{r-1}/D$ in the trimmed calculation, yields a new upper bound on $x+1-\alpha m$. Whenever it lowers $\beta$, repeat the calculation with the new $U$. The bounds are rational and all floor comparisons are exact. Each strict improvement comes from a finite vector of integer suffix caps; no limiting assumption is used.
+
+**Exact short suffixes.** For suffixes with $i\le3$ evens, enumerate the $i+1$ odd-run lengths, allowing zero lengths. For a proposed suffix word with total clock $\ell$, odd count $s$ and intercept $C_0$, the least positive realizing seed is the least positive integer in the residue $-3^{-s}C_0\bmod2^\ell$, by the parity-word bijection. Its endpoint is the smallest positive endpoint for that word. Thus the exact residue check discards an entire word if that endpoint plus one exceeds $X$. The recurrence remains valid when these word checks improve selected $B_i$.
+
+**Bound at the verified floor.** With $n\ge2^{71}$, every smaller visitor with $1\le r\le134$ has $2^b<3^r$; in particular $b\le\lfloor r\log_2 3\rfloor$. No stripping hypothesis is required for this stated range. Raw intercept floors first miss at $r=116$ and $119$ (plain and trimmed respectively). Terminal-run caps first miss at 123 and 128; exact suffixes with up to two evens move the first misses to 133 and 135; checking three evens at 133 closes the sole remaining hole through 134. At $r=135$ these particular checks still do not certify either mode at $2^{71}$; this is a failure of the upper estimate, not a counterexample or a claim about all larger odd counts.
+
+```sh
+python3 scripts/incoming_clock_tail_runs.py | cmp - results/incoming-clock-tail-runs-71-compact.json
+python3 scripts/incoming_clock_tail_runs.py --exact-tail-evens 2 --only-odd 123 128 133 135 136 138 139 140 141 142 143 144 145 146 147 148 149 150 | cmp - results/incoming-clock-exact-tail-two-71-compact.json
+python3 scripts/incoming_clock_tail_runs.py --exact-tail-evens 3 --only-odd 133 135 --trace | cmp - results/incoming-clock-exact-tail-three-focus.json
+```
+
+**Sparse-tail application.** At the 556 depth-38 five-high roots, the smallest literal root exceeds the coarse trimmed height floor 68 for every budget $1\le r\le6$. Strip leading even steps from a smaller visitor. They can only make its remaining seed smaller and improve the affine lifting inequality. The contracted-clock exclusion then leaves just 128 legal incoming word shapes, generated with initial odd bit and $2^b<3^r$. To obtain a gate for a word's target, use $x\equiv C(2^b)^{-1}\bmod3^r$. An integer seed obtained by this division has residue $-C(3^r)^{-1}\bmod2^b$ and hence follows the stated parity word. At a root state $x=T^a(u)$ with forward odd count $q$, only $r\le q$ and $2^b3^{q-r}\le2^a$ are used so that smaller seeds lift over all dyadic completions with next bit at least $a$.
+
+The exact root replay checked literal prefixes strictly before descent, with per-start abort cap 2,000. The cumulative enlargements of the odd budget from zero to six save 625, 71, 70, 129, 90 and 61 further next-bit positions respectively (1,046 in total); the improvement counts by budget are 176, 13, 17, 24, 13 and 9 roots. All retained witness clocks, endpoints and smaller seeds were separately verified by literal arithmetic. These are root-level cuts, not a direct-descent bound for branches pruned by merger.
+
+```sh
+python3 scripts/sparse_tail_bounded_odd_cuts.py | cmp - results/weight-twelve-depth38-bounded-odd-cuts.json
+```
+
 ## Exact reuse of the inherited parity prefix
 
 For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives

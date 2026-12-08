@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [terminal-run clock comparison](mergers-and-sieves.md#bounding-an-incoming-clock-by-the-sizes-of-its-terminal-runs) distinguishes the classical affine identity from a height-dependent bound on the placement of even departures.
+
 The [canonical two-odd comparison](mergers-and-sieves.md#exact-target-gates-versus-the-earliest-two-odd-meeting) distinguishes Angeltveit's local gates from exhaustive bounded-odd incoming clocks and earliest-target reduction.
 
 The [paired rising-block comparison](stopping-times.md#exact-parity-words-after-paired-rising-blocks) separates the known Mersenne pairing and repunit formulas from exact exponent classes with a fixed odd cofactor and fixed halving count. It also distinguishes direct hits on the lower first odd landing from later orbit meetings. The high-floor comparison gives necessary binary and ternary clock matches for two actual paths.
