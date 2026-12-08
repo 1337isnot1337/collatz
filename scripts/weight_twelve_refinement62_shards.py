@@ -42,7 +42,7 @@ def main():
     p.add_argument("--worker",required=True)
     p.add_argument("--cache",required=True)
     p.add_argument("--jobs",type=int,default=3)
-    p.add_argument("--depth",type=int,choices=(62,66),default=62)
+    p.add_argument("--depth",type=int,choices=(62,66,70),default=62)
     p.add_argument("--exclude-parent",action="append",default=[])
     a=p.parse_args()
     Path(a.cache).mkdir(parents=True,exist_ok=True)
@@ -56,7 +56,7 @@ def main():
         c54={r[0] for d in (direct,more) for r in d["roots"]}
         def keep(u):
             return u%(1<<50) not in c50 and u%(1<<54) not in c54
-    else:
+    elif a.depth==66:
         if not a.exclude_parent:
             p.error("give the pinned depth-62 exclusion receipts")
         files=("depth62",*a.exclude_parent)
@@ -74,6 +74,13 @@ def main():
                 closed.add(u)
         def keep(u):
             return u not in closed
+    else:
+        if a.exclude_parent:
+            p.error("depth 70 uses the fifteen weight-five depth-66 parents")
+        files=("depth66",)
+        mask=load(files[0])
+        def keep(u):
+            return u.bit_count()==5
     for f in files:
         h.update((D / ("weight-twelve-"+f+".json")).read_bytes())
     version=h.hexdigest()

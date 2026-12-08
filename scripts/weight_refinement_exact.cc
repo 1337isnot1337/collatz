@@ -9,9 +9,19 @@ using Z=mpz_class;
 std::array<Z,71> P;
 struct State { Z x; int b,r; };
 
-bool smaller(const Z& x,const Z& n,int a,int q){
+bool smaller(const Z& x,const Z& n,int a,int q,bool gate,bool last_odd){
     const Z limit=Z(1)<<a;
-    std::vector<State> stack{{x,0,0}};
+    std::vector<State> stack;
+    if(!gate) stack.push_back({x,0,0});
+    else {
+        // This is an earliest-clock screen, not a prescribed-target search.
+        if(x%3!=2)return false;
+        if(last_odd) stack.push_back({x<<1,1,0});
+        else {
+            if(q==0)return false;
+            stack.push_back({((x<<1)-1)/3,1,1});
+        }
+    }
     while(!stack.empty()){
         auto [w,b,r]=stack.back(); stack.pop_back();
         if(w<n && (P[q-r]<<b)<=limit)return true;
@@ -30,7 +40,9 @@ bool smaller(const Z& x,const Z& n,int a,int q){
 }
 
 int main(int argc,char**argv){
-    if(argc!=2)return 2;
+    if(argc<2||argc>3)return 2;
+    bool gate=argc==2;
+    if(!gate&&std::string(argv[2])!="--ungated")return 2;
     const int depth=std::stoi(argv[1]);
     if(depth<1||depth>70)return 2;
     P[0]=1;for(int i=1;i<=70;++i)P[i]=3*P[i-1];
@@ -42,12 +54,13 @@ int main(int argc,char**argv){
         int q=0;
         bool found=false;
         for(int a=1;a<=depth;++a){
-            if(mpz_odd_p(x.get_mpz_t())){++q;x=3*x+1;}
+            bool odd=mpz_odd_p(x.get_mpz_t());
+            if(odd){++q;x=3*x+1;}
             x>>=1;
             if(x<n && P[q]<(Z(1)<<a)){
                 std::cout<<"descent "<<a<<'\n';found=true;break;
             }
-            if(smaller(x,n,a,q)){
+            if(smaller(x,n,a,q,gate,odd)){
                 std::cout<<"merger "<<a<<'\n';found=true;break;
             }
         }

@@ -4450,3 +4450,27 @@ for r in (17, 18):
     print(r, got['enumerated'], got['gates'], sum(got['extra_slots'][16:]))
 PY
 ~~~
+
+### An earliest slope-safe merger enters by opposite parities
+
+For the positive shortcut map $T$, with even branch $x/2$ and odd branch $(3x+1)/2$, let $a\ge1$ be the first forward clock of a strict drop of $n>1$ or a merger $T^a(n)=T^b(m)$ with $0<m<n$, $r\le q$ odd departures on the incoming and outgoing words respectively, and $2^b3^{q-r}\le2^a$. At a merger without a drop, $b>0$ because the endpoint is not smaller than $n$.
+
+If the two last inputs have the same parity, that affine branch of $T$ is injective. Removing both last steps leaves the same meeting one clock earlier. Both clocks decrease by one and both odd counts decrease by the same amount, preserving the two inequalities. The reduction cannot end at $a=0$: then $r\le q=0$ and the clock bound forces $b=0$, requiring $m=n$. So at the earliest merger the last inputs have opposite parity. A target $x$ has an even predecessor $2x$ and an odd predecessor $(2x-1)/3$ exactly when $x\equiv2\pmod3$. The exact earliest-clock search therefore needs inverse checks only on that residue and can force the first inverse to use the opposite branch. The rule is not valid for all mergers at a prescribed clock: $T^9(63)=T^8(31)=91\equiv1\pmod3$, via even predecessors on both paths. The earlier meeting at 182 is at clocks 8 and 7; both paths have six odds. In both meetings the slope inequality holds.
+
+**An odd arrival needs extra incoming odds.** Suppose the outgoing leg ends in a run of $L\ge1$ odd steps. Its run begins at a value at least $n$, since no earlier strict drop occurred. Hence $x+1\ge(3/2)^L(n+1)$. The incoming inverse starts with an even step, and it must eventually use an odd inverse to get below $n$. The number of initial even inverses must be even, since starting from $x\equiv2\pmod3$ each doubling flips the nonzero ternary unit and an odd inverse requires unit 2. Thus there are at least two doublings before the first odd inverse. In shifted coordinates an odd inverse multiplies height by $2/3$ and all further even inverses only increase it. For total incoming odd count $r$ this yields
+$$
+m+1\ge(2/3)^r(4x+1)
+\ge(2/3)^r\{4(3/2)^L(n+1)-3\}.
+$$
+If $r\le L+3$, the right side is at least $(32/27)(n+1)-3(2/3)^{L+3}>n$ for $n>1$, contrary to $m+1\le n$. Therefore $r\ge L+4$. In particular an earliest budget-three or budget-four merger, with no previous strict descent, can occur only on an even departure. This additional bound is not used in the depth-70 receipt; it is available to prune the more expensive descendant replay.
+
+### Depth-70 refinement of the fifteen seven-high roots
+
+For each of the fifteen weight-five low residues $u$ in the depth-66 retained mask, check all sixteen children $y=u+i2^{66}$, $0\le i<16$. Apply the [depth-66 representative and lifting proof](#depth-66-refinement-of-the-193-long-tail-depth-62-roots) with depth 70 in place of 66. Scan the actual orbit of $2^{71}+y$ through clock 70, stopping at the first drop or slope-safe merger. Python uses the unrestricted backward search within the slope bound and GMP checks only the forced predecessor branch at the earliest clock. Both agree on all 240 classifications and their first clocks: 28 strict descents, six mergers and 206 retained children. The remaining counts by unplaced bits are 13, 54, 80, 48 and 11 for three through seven, respectively. The 67 short-tail children are the next direct check; the five- and six-high populations left at depth 66 are separate.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_refinement_exact.cc -lgmpxx -lgmp -o /tmp/worker-refinement70
+set -o pipefail
+python3 scripts/weight_twelve_refinement62_shards.py --depth 70 --worker /tmp/worker-refinement70 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth70-seven-high.json
+~~~
