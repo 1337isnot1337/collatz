@@ -4800,3 +4800,58 @@ j = max(row[3] for row in values)
 print(len(values),j,min(row[4] for row in values if row[3]==j))
 PY
 ~~~
+
+### Four completed six-high clock cohorts at depths 66–78
+
+For the shortcut map $T$ on positive integers, halve an even input and send an odd input to $(3x+1)/2$. Select the retained residues with six low ones in each listed mask whose own first strict-drop clocks lie in the indicated set. The two exact internal-merger block widths agree root by root, allowing at most three incoming odds at partial nodes and aborting at cap 2,000 if a required certificate is missing. These finished cohorts are disjoint from the previously excluded cohorts.
+
+| Depth | Root clocks | Roots | Partial nodes | Literal completions | Merger cuts | Max clock |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: |
+| 66 | 94 | 6 | 29,135,114 | 613,624,311 | 11,289,217 | 894 |
+| 70 | 111 | 1 | 3,161,479 | 61,458,229 | 1,219,156 | 757 |
+| 74 | 110 | 1 | 3,789,433 | 73,033,425 | 1,458,252 | 783 |
+| 78 | 96, 97, 102 | 5 | 10,424,883 | 205,273,950 | 4,018,767 | 826 |
+
+At depth 78 the respective counts are 1, 3 and 1. There are no below-floor complete leaves. Separate scalar iteration confirms the four maximizing literal clocks, respectively on bit sets $(0,1,3,4,41,60,76,103,115,165,202,540)$, $(0,1,3,4,46,66,80,114,126,160,281,388)$, $(0,1,2,6,40,71,89,120,192,197,237,486)$ and $(0,1,3,4,46,74,92,153,219,323,351,659)$. In each row the maximum over all witnesses equals the maximum over visited literals; this does not bound the actual stopping time on merger-pruned branches.
+
+Fix a listed residue and its row bound $H$. For every start $n\ge2^{71}$ in that class with at most twelve ones below bit $H$, trace its truncated bits through the checked tree. At a partial node with witness clock $a$, an unplaced bit below $a$ chooses a visited child and reduces the remaining allowance by one. Otherwise the full start is $u+2^as$ with $s\ge0$, and the common parity word shifts its endpoint by $3^qs$. A strict drop has $3^q<2^a$, so it lifts. A slope-safe merger with incoming length $b$ and $r$ odds lifts by $2^b3^{q-r}s\le2^as$ on the smaller source, preserving its smaller height and reaching the same endpoint. Complete leaves use six positions at or above the depth; even at depth 66 there are only five such positions available below $2^{71}$. So each complete leaf had an above-floor strict-drop check, which also lifts. If $n$ were the least nonconvergent start, all smaller positive starts would converge, contradicting either witness.
+
+Thus thirteen ones below the row bound are necessary in each of these thirteen classes, independently of higher bits. This leaves 856 depth-66, 10 depth-70, 15 depth-74 and 33 depth-78 classes in the weight-twelve frontier. Subsequent overlapping clock-range receipts must not count these roots a second time.
+
+~~~sh
+set -o pipefail
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner-three
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/weight-inner-three16.cc
+g++ -O3 -std=c++17 /tmp/weight-inner-three16.cc -lgmpxx -lgmp -o /tmp/weight-inner-three16
+layer() {
+  depth=$1; mask=$2; out=$3; shift 3
+  python3 scripts/weight_twelve_inner_clock_layer.py --mask "results/weight-twelve-$mask.json" \
+    --first-high "$depth" --high 6 --clock "$@" --worker /tmp/weight-inner-three \
+    --worker /tmp/weight-inner-three16 --cache "$(mktemp -d)" --jobs 3 \
+    | cmp - "results/weight-twelve-$out.json"
+}
+layer 66 depth66 depth66-six-clock94 94
+layer 70 depth70-seven-high depth70-seven-six-clock111 111
+layer 74 depth74-seven-high depth74-seven-six-clock110 110
+layer 78 depth78-seven-high depth78-seven-six-clock96-97-102 96 97 102
+~~~
+
+### The depth-78 clock-233 root closes by strict descent
+
+The remaining five-high root at depth 78 is $u=94447329657942660087835$. Running the same root catalog up to eighteen incoming odd steps instead of sixteen removes no first-bit choices: all eighteen cutoff entries are 233. This is a negative result for that bounded word screen only.
+
+Independently, split by each possible first new bit from 78 to 232. The two exact strict-descent workers agree on all 155 first-bit subtree receipts, totaling 6,208,694 partial nodes and 156,877,554 literal completions, zero below-floor leaves and maximum witness clock 901. Literal iteration verifies that clock for the start with bits $0,1,3,4,39,74,76,191,219,291,351,636$. For every positive $n\equiv u\pmod {2^{78}}$ with at most twelve ones below bit 901, apply the same bit recursion to $n\bmod2^{901}$. At the root and all descendant nodes the only witness used is a literal strict drop, which lifts to $n$ if its next bit is absent or at/above the drop clock. Otherwise that bit enters the checked child, reducing the bit allowance. At complete leaves all checked drops lift as before. Thus this class forces strict descent by 901 for all such $n$, independently of higher bits. All five-high depth-78 classes are now closed, leaving 32 at depth 78 (22 six-high and ten seven-high), with the other three depths unchanged by this root.
+
+~~~sh
+set -o pipefail
+p=results/weight-twelve-depth78-seven-five-high
+python3 scripts/weight_twelve_hybrid_child_receipts.py \
+  --mask results/weight-twelve-depth78-seven-high.json --cuts "$p-cuts.json" \
+  --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 \
+  --out "$(mktemp -d)" --children "$(mktemp -d)" --root 94447329657942660087835 --jobs 4 --summary \
+  | cmp - "$p-clock233.json"
+mask=$(mktemp)
+printf '%s\n' '{"clock233": {"none": [94447329657942660087835]}}' >"$mask"
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input "$mask" --first 78 --retained-weight 7 \
+  --max-odd 18 --cross-dominant --ballot | cmp - results/weight-twelve-depth78-clock233-odd18.json
+~~~
