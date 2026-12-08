@@ -506,6 +506,13 @@ python3 scripts/weight_eleven_refinement.py --weight11-two-depth30 | cmp - resul
 python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth30.json --first-high 30 --max-high 5 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth30-up-to-five-high.json
 ```
 
+
+**Closing the six-high-one depth-30 layer.** The seven classes with six further ones now all strictly descend. Parent $27$ gives 2,406,317 partial nodes, 44,487,858 literal above-floor completions, and 1,738,876 skipped below-floor completions, with sharp clock 749. Parent $71$ gives 4,287,002 partial nodes, 83,525,343 literal above-floor completions, and 1,170,045 skipped below-floor completions, with sharp clock 771. The least maximizers have set bits $0,1,3,4,27,32,82,219,252,288,483$ and $0,1,2,6,26,38,63,100,117,261,552$, respectively, and were also checked by literal iteration. The remaining weight-eleven classes are exactly $27$ and $71\bmod 2^{30}$, with seven ones at positions 30 and above.
+
+```sh
+python3 scripts/weight_eleven_sparse_tail.py --input results/weight-eleven-two-depth30.json --first-high 30 --only-high 6 --gmp /tmp/weight-eleven-gmp --jobs 4 | cmp - results/weight-eleven-depth30-six-high.json
+```
+
 ## Weight twelve with at least seven low ones
 
 **Partial claim (Collatz dot 2).** Every positive $n\ge2^{71}$ with binary weight twelve and at least seven ones in positions 0–11 strictly descends within 874 shortcut steps. Even starts descend in one step. An odd start has between seven and eleven ones in those positions: twelve low ones and weight twelve would make $n=4095$, below the floor. For each high-bit count $h=1,\ldots,5$, take all odd low residues $y\bmod 2^{12}$ with exactly $12-h$ ones and use the sparse-tail induction above from next position 12, not 22. Its proof depends only on the shared parity word of each partial start, so it applies without the weight-eleven parent restrictions or any merger premise. Only literal completions below the floor are skipped.
