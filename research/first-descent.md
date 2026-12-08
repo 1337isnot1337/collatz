@@ -973,6 +973,22 @@ python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-de
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 6 --max-odd 14 | cmp - results/weight-twelve-depth46-six-high-cuts.json
 ~~~
 
+### One dominant incoming gate per odd count and target residue
+
+Use the same shortcut map on positive integers. Fix an odd count $r\ge1$, put $A=3^r$, and group incoming words by the single residue $s=C(2^b)^{-1}\pmod A$ at which their source $m(x)=(2^bx-C)/A$ is integral. Within a group choose the shortest clock $b_0$, and among those words choose the largest $C_0$. This choice also minimizes the transported slope $2^b3^{q-r}/2^a$ for every fixed forward leg $(a,q)$ with $q\ge r$.
+
+For all positive targets $x>2((3/2)^r-1)$ in the residue, the chosen word has a positive source no larger than any competing source. In fact, each odd departure contributes $1/2$ to the affine constant before its remaining steps. Dropping all even multipliers in that contribution gives $0\le C/2^b\le(3/2)^r-1=\beta$. The chosen numerator is positive because $x>\beta$. If $b=b_0$, the comparison follows from $C_0\ge C$. If $b>b_0$, the competing numerator is at least $2^b(x-\beta)>2^bx/2\ge2^{b_0}x\ge2^{b_0}x-C_0$. Thus if any competing word gives a suitable smaller visitor, the chosen word does also.
+
+For the catalog with $1\le r\le14$, initial odd departure, and $r\le b<\log_2(3^r)$, the same dominance holds for **every positive target** in its own residue, even without the preceding height bound. To certify this, compare the affine source values at the least positive target $x_0=s$ (or $A$ when $s=0$) in each colliding group. Both the chosen source and the difference between a competing and chosen source have nonnegative increments as $x_0$ is increased by $A$; specifically the increments are $2^{b_0}$ and $2^b-2^{b_0}$. The exact comparisons show positivity and the required weak ordering in every colliding group. The certificate reduces 466,012 words to 254,646 representatives. This statement is about the listed words: it does not rule out a smaller visitor outside the clock window at a low target.
+
+At the depth-46 roots the general height bound suffices: its maximum integer floor through fourteen odds is 582, below the smallest root 4,263. The optional dominant-catalog screen reproduces the entire cutoff arrays and chosen witnesses for all 796 five-high and 256 six-high roots; only the reported floor and catalog size change. Thus this is a reduction in the word catalog, not a new exclusion of roots or an elapsed-time claim.
+
+~~~sh
+python3 scripts/incoming_gate_dominance.py | cmp - results/incoming-gate-dominance-14.json
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 --max-odd 14 --dominant
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 6 --max-odd 14 --dominant
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.

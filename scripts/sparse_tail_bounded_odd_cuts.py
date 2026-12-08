@@ -8,7 +8,7 @@ from pathlib import Path
 from incoming_clock_floor import row as clock_row
 
 
-def word_gates(max_odd):
+def word_gates(max_odd,dominant=False):
     by_odd=[None]
     count=0
     for r in range(1,max_odd+1):
@@ -21,7 +21,11 @@ def word_gates(max_odd):
                 C=1
                 for i in tail:
                     C=3*C+(1<<i)
-                by_residue.setdefault(C*inv%A,[]).append((b,D,C))
+                bucket=by_residue.setdefault(C*inv%A,[])
+                if not dominant or not bucket:
+                    bucket.append((b,D,C))
+                elif b==bucket[0][0] and C>bucket[0][2]:
+                    bucket[0]=(b,D,C)
                 count+=1
         by_odd.append((A,by_residue))
     return by_odd,count
@@ -64,14 +68,20 @@ def main():
     p.add_argument("--retained-weight",type=int,default=7)
     p.add_argument("--max-odd",type=int,default=6)
     p.add_argument("--cap",type=int,default=2000)
+    p.add_argument("--dominant",action="store_true")
     args=p.parse_args()
     roots=sorted(u for row in json.loads(Path(args.input).read_text()).values()
                  for u in row["none"] if u.bit_count()==args.retained_weight)
     floor=max(clock_row(r,0)["trimmed_floor"] for r in range(1,args.max_odd+1))
+    if args.dominant:
+        r=args.max_odd
+        floor=max(floor,2*(3**r-2**r)//2**r+1)
     if not roots or len(set(roots))!=len(roots) or any(
             not (floor<=u<1<<args.first and u&1) for u in roots):
         raise RuntimeError("input below the proved incoming slope floor")
-    gates,count=word_gates(args.max_odd)
+    gates,count=word_gates(args.max_odd,args.dominant)
+    if args.dominant:
+        count=sum(len(d) for A,d in gates[1:])
     rows=[cut(u,args.first,args.cap,gates,args.max_odd) for u in roots]
     savings=[sum(row[2][r-1]-row[2][r] for row in rows)
              for r in range(1,args.max_odd+1)]
