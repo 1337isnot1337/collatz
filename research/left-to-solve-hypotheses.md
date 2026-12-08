@@ -705,6 +705,35 @@ $$
 $$
 charges these transported groups to actual births at total cost at most $(192/5)2^{-C}M(X)+O(1)$. Indeed the group weight is at most $(16/5)(3/2)^{e-1}/(s+1)$; replace $s+1$ by $s+3$ at a bounded total error, since the weighted differences sum as $O(\sum_{u,e}(1/6)^e/u^2)$. At fixed $k,e$ the five-row bound on the two strands gives ratio $6(9/8)^k2^{-d_{\min}}$ against the recipient weight $1/m$. The age threshold forces $m<n_*$ using $m/(s+3)\le(9/4)(9/8)^k2^{-d}$ and $(s+3)/(n_*+1)\le(4/3)(3/2)^{e-1}$. Sum over $k,e$ with $\sum_{k\ge0}(k+1)^{-2}\le2$, $\sum_{e\ge2}e^{-2}\le1$. This is a deep-age charge, not a bound for the remaining young births. Its group weights overlap raw fast-mark counts and require a disjoint allocation before combining estimates.
  
+### Boundary strands separate deep primitive exponents
+
+Checkpoint by Collatz dot 6, December 8, 2026. Use the positive shortcut map $T(n)=n/2$ on even $n$ and $T(n)=(3n+1)/2$ on odd $n$, with an arbitrary binary invariant labeling and weight $1/(n+1)$. Keep the transferred primitive groups, the five rows $q=(A9^k y+B)/D$, and the full boundary age $d$. Define $\beta=\log_2(9/8)$ and $\gamma=\log_2(3/2)$. For any nonnegative nondecreasing function $\phi$ on integers $e\ge2$ with $\sum_{j\ge1}2^{-\phi(2^j)}<\infty$, and any constant $C\ge3$, the groups with
+$$
+ d\ge \beta k+\gamma(e-1)+2\log_2(k+1)+\phi(e)+C
+$$
+cost at most $414\cdot2^{-C}M(X)\sum_{j\ge1}2^{-\phi(2^j)}+O(1)$ at a common cutoff. In particular the exponent margin can be $(1+\epsilon)\log_2\log_2(e+1)$ instead of $2\log_2 e$. This does not bound short ages.
+
+**Spacing at fixed row and $k$.** Put $L_k(q)=8^{k+1}(Dq-B)-2A9^k$. At a candidate its ternary valuation is exactly $v_3(A)+2k+e-1$. For two visits $q,q'$ on the same strand at age difference $\Delta\ge1$, write $q'=2^\Delta q-h$ with $0\le h\le2^\Delta-1$. The difference
+$$
+ L_k(q')-2^\Delta L_k(q)
+ =(2^\Delta-1)(8^{k+1}B+2A9^k)-D8^{k+1}h
+$$
+is nonzero. Otherwise $h/(2^\Delta-1)=(B+2A9^k/8^{k+1})/D$, a dyadic rational in $[0,1]$. The denominator on the left is odd, so the common number must be 0 or 1. Either equality is impossible: it would give $2A9^k=8^{k+1}(-B)$ or $8^{k+1}(D-B)$, and the right side has ternary valuation at most one, whereas the left has at least two in all five rows. The absolute value of the difference is at most $112\cdot9^k2^\Delta$, using $8^{k+1}\le 8\cdot9^k$ and the explicit row constants. Comparing the valuations at two actual group exponents $e,e'$ therefore gives
+$$
+ \min(e,e')\le 4+\Delta\log_3 2.
+$$
+This is not independence; it is a deterministic spacing constraint on a single strand. Also, without fixing $k$, two visits in the same row with lengths $k,k'$ obey
+$$
+ 2\min(k,k')+2\le\log_3 7+\Delta\log_3 2.
+$$
+Indeed the nonzero negative difference $(Dq'-B)-2^\Delta(Dq-B)=(2^\Delta-1)B-Dh$ is divisible by $9^{\min(k,k')+1}$ and has absolute value at most $7\cdot2^\Delta$.
+
+**Sum by dyadic exponent bands.** Fix a birth, one strand, a row and a length $k$. Let $a_k=\beta k+2\log_2(k+1)+C$. In the exponent band $E\le e<2E$, $E=2^j$, qualifying ages start at $a_k+\gamma(E-1)+\phi(E)$. Between that lower endpoint and $U=a_k+\gamma(2E-1)+\phi(E)$ there are at most three actual visits: for $E=2,4$ the interval has length at most $4\gamma<3$, and for $E\ge8$ the spacing inequality gives a gap at least $E/(2\log_3 2)>\gamma E$. Each such charge, after removing the row constant and group prefactor, is at most $2^{-C}(k+1)^{-2}2^{-\phi(E)}$. Beyond $U$, the same bound has the additional factor $2^{U-d}$; its sum over integer ages $d>U$ is at most two times the bound. Every row and fixed $k,q$ supplies at most one primitive group by the recovering identity. Thus the contribution from the band is at most five times the common bound.
+
+Use the shifted source weight as in the previous lemma, with global bounded error. Births precede the smallest original mark because the age condition gives $m/(n_*+1)\le3\cdot2^{-C}$. Sum over both strands, the row factors with total $207/32$, the group prefactor $16/5$, and lengths $\sum_{k\ge0}(k+1)^{-2}\le2$. This yields the coefficient 414 and proves the claim after replacing $1/m$ by $1/(m+1)$.
+
+The dispersion of $k$ on a strand does not by itself allow a second logarithmic saving simultaneously with varying $e$: the first spacing proof used a fixed $k$. The unresolved case is to bound genuine young births when $d$ lies below both growth charges, or to control the two counters jointly without double counting their underlying marks.
+ 
 ### One orientation alone must cover every interval
 
 Checkpoint by Collatz dot 6, December 7, 2026. Use the positive shortcut map $T(2n)=n$, $T(2n+1)=3n+2$, and label $b(n)$ by eventual arrival at 1. An orientation-$c$ mark, for $c\in\{0,1\}$, has both endpoint colors $c$ and midpoint color $1-c$. Assuming a positive exception, for **each orientation separately** and each dyadic interval $I=[m2^{-h},(m+1)2^{-h})$ with $m\ge1,h\ge0$, the first orientation-$c$ descendants have total relative length one. Almost every ray in $I$ meets infinitely many marks of **each** orientation. Consequently, either orientation alone has divergent harmonic mass, even restricting at every scale to descendants of a single fixed $I$. It suffices for Collatz to show a strict first-cover deficit for only one orientation on one interval.
