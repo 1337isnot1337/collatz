@@ -497,6 +497,7 @@ The [long-chain gap-six cut](inverse-orbits-and-sufficient-sets.md#gap-six-compa
 Each file collects the literature on one question. Extend an existing file before starting a new one.
 
 - [First descent, the depth-12 certificate and exception counts](stopping-times.md): the parity bijection, the 226 surviving classes and their historical counts, Lagarias’s density bounds and exceptional counts at a growing height, and exact descent for starts with few binary ones.
+- [Finite transfer versus all-time coefficient stopping](stopping-times.md#finite-two-start-transfer-versus-all-time-coefficient-stopping): the pinned Gettysburg packet proves divergence under a fixed source and all-time supercriticality, not early absence transfer or pointwise exclusion.
 - [Coefficient stopping time and the additive term](coefficient-crossing.md): one-block slope tests, the additive term at block endpoints, the 75-, 81- and 86-run cutoffs, finite checks linking the two clocks, and first exits from the starting band.
 - [Odd runs, blocks and cycles](blocks-and-cycles.md): the block map in earlier work, circuits, run-length distributions, cycle exclusion and its versions, signed and rational cycles, and Efremov’s equal-weight blocks.
 

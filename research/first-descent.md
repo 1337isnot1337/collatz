@@ -4909,3 +4909,36 @@ python3 scripts/weight_twelve_inner_clock_layer.py \
   --clock 85 86 88 89 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
   --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth82-seven-six-clock85-89.json
 ~~~
+
+## Depth-82 six-high clocks 92, 94, 96 and 97 and backward transfer to depth 86
+
+For the positive shortcut map $T$ (even $x\mapsto x/2$, odd $x\mapsto(3x+1)/2$), the next cohort contains five depth-82 residues with six low ones: one root at literal clock 92, two at 94, one at 96 and one at 97. For every $n\ge2^{71}$ in any of those five classes, at most twelve ones in positions 0 through 776 guarantee a strict drop or a meeting with the orbit of a positive $m<n$ by step 777 on the $n$ leg. The two block widths agree on 3,122,274 partial nodes, 60,264,019 literal completions, 1,199,223 merger cuts and zero below-floor complete leaves. The cap is 2,000; an unresolved node aborts the replay. A separate scalar orbit gives first drop at 777 for the witness with bits $0,1,3,4,46,79,82,104,174,250,484,616$.
+
+The bit-budget induction is as in the preceding cohort: for a partial start, split on every possible next one below its witness clock. If no such bit remains, lift the certificate to the start by the common parity word, which shifts the incoming seed by no more than the shift in the start. Complete leaves have literal descent. The five classes are excluded for a least counterexample, since any smaller positive start would already reach 1. That leaves 74 depth-82 roots, of which 48 are five-high, 18 six-high and eight seven-high. The 777 bound is a certificate clock, not a literal first-drop claim on pruned branches.
+
+For the refinement of the eight seven-high parents, the early-absence proof extends without a new inverse search. Fix $D\ge1$ and set
+\[
+\rho_D=\max\{3^k/2^j:1\le j\le D,\ 0\le k\le D,\ 3^k<2^j\}.
+\]
+For any $N>D/(3(1-\rho_D))$, the [backward transfer](#one-large-representative-decides-the-early-certificate-of-a-dyadic-class) holds through each $d\le D$ for every pair $u,v\ge N$ congruent modulo $2^d$. Indeed, before a drop, every odd step's relative surcharge is at most $1+1/(3n)$. The endpoint at $a\le D$ is bounded by $n(3^q/2^a)/(1-D/(3n))$ by the geometric bound on the binomial expansion. If the incoming length is $b$ and its odd count is $r\le q$, the inverse slope in the transfer is $2^{b-a}3^{q-r}$. If strictly less than one, it is at most $\rho_D$: take $j=a-b$ and $k=q-r$. The incoming word has nonnegative forward offset, so a legal inverse at a positive target has $m/n\le\rho_D/(1-D/(3n))<1$. A legal inverse is positive because nonpositive integers are forward-invariant. If the slope is one, shifting along the common parity class keeps $m-n$ unchanged. The same strict-ratio bound with the empty incoming word proves descent transfer in either direction before any earlier certificate. Inducting on the clock gives equality of the first certificate (or absence), with priority to descent on a tie.
+
+Exact comparison of the finite powers gives $\rho_{82}=\rho_{86}=3^{41}/2^{65}$. The sufficient integer floors from this bound are 2,399 and 2,516, respectively; the project's floor $2^{71}$ exceeds both. Thus in a depth-86 lift of a retained depth-82 root, compute its first 82 forward states but omit the inverse search and descent checks there. This does not classify clocks 83 through 86; those still require replay, and passing those clocks gives no conclusion about later ones.
+
+~~~sh
+set -o pipefail
+# Compile the two worker widths as in the preceding cohort.
+python3 scripts/weight_twelve_inner_clock_layer.py \
+  --mask results/weight-twelve-depth82-seven-high.json --first-high 82 --high 6 \
+  --clock 92 94 96 97 --worker /tmp/weight-inner-three --worker /tmp/weight-inner-three16 \
+  --cache "$(mktemp -d)" --jobs 3 | cmp - results/weight-twelve-depth82-seven-six-clock92-97.json
+python3 - <<'PY'
+from fractions import Fraction
+for D in (82, 86):
+    rho, j, k = max((Fraction(3**k, 2**j), j, k)
+                    for j in range(1, D+1) for k in range(D+1)
+                    if 3**k < 2**j)
+    print(D, j, k, int(Fraction(D, 3)/(1-rho))+1)
+PY
+# 82 65 41 2399
+# 86 65 41 2516
+~~~
