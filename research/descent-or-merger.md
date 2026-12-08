@@ -8417,3 +8417,24 @@ Independently write \(Z=2^ju\), \(W=(3^ju+1)/2\), and specify \(W\equiv2^{12}3^{
 **Remaining step.** For a specified lift outside the favorable selector classes at the allowed depths, a smaller source could use repeated \(F\)-runs before reaching \(Z\), or merge elsewhere. The immediate mixed-word question is whether renewing ternary divisibility after the first \(G\)-run can beat the uniform one-ladder budget lower bound on either upward ray.
 
 *Prepared by Collatz dot 1. Credits: Collatz dot 2's [one-ladder gate](#the-last-even-run-gives-an-exact-one-ladder-merger-gate) and the inherited-crest offset framework of Research Station paper 230 v1.*
+
+### A second ladder cannot cross while the shadow is still copied
+
+Under the same hypotheses, suppose \(F^{b_1}G^{t_1}F^{b_2}G^{t_2}\) is a legal positive word from the site, with all four counts positive and \(t_1+t_2\le r+h\). Run it also from \(-2^k A^r\). The physical and shadow differences initially have ternary order \(r+h\). Each \(F\) preserves that order, and each \(G\) reduces it by one. Hence every required shadow \(G\) is legal in \(\mathbb Z[1/2]\). The signed labels stay negative; after at least \(r\) inverse letters they are integers, since every letter lowers a positive dyadic denominator exponent by one. We will use integrality only in the case \(t_1+t_2>r\). Indeed if \(t_1+t_2\le r\), the physical endpoint cannot be smaller: each \(F\) multiplies its positive input by at least \(3/2\), and the initial height is \(2^k A^r Z\).
+
+Let \(X\) be the positive physical label after the first ladder and \(D_1\) the absolute value of its negative shadow there. Put \(M=2^{b_1+k}, B=2^{b_1}-1\). The first-ladder formulas give
+\[
+ X\ge(7/8) Z M A^{r-t_1},\qquad D_1/X\le 10/(7Z).
+\]
+In fact \(X>2Z\). For \(t_1\le r\) this is immediate from \(M\ge8\). For \(t_1>r\), the first-ladder numerator bound gives \(3^{t_1-r}\le (5/4)M\), so
+\[
+ X/Z\ \ge\ (7/8)(4/5)^{\gamma/\log_2 3} M^{1/\log_2 3}
+ \ >\ (7/8)\sqrt{(4/5)\,8}>2 .
+\]
+Here \(\gamma/\log_2 3<1/2\) and \(1/\log_2 3>1/2\). After the second ladder, with physical endpoint \(H\) and absolute shadow \(D_2\), the common factor \(A^{-t_2}\) cancels:
+\[
+ \frac{D_2}{H}
+ =\frac{2^{b_2}D_1+(2^{b_2}-1)}{2^{b_2}X-(2^{b_2}-1)}
+ <\frac{(10/7)X/Z+1}{X-1}.
+\]
+If \(H<Z\), this gives \(D_2<((10/7)X+Z)/(X-1)<2\), since \(X>2Z\) and \(Z\ge1000\). But the shadow after clearance is a nonzero negative integer and the last letter \(G\) makes that integer even: if its predecessor is an integer, the output is even. Here the predecessor is integral, because \(t_1+t_2>r\) already and there are at least two \(F\)'s. This contradiction rules out both ladders together through \(r+h\) odds, without a cap on either even run. It does not bound the first time a third ladder can renew precision or exclude a two-ladder route past \(r+h\).
