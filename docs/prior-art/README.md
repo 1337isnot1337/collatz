@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [half-start companion comparison](mergers-and-sieves.md#signed-clearance-on-the-half-start-companion-after-a-restart) distinguishes classical coalescence from the signed clearance count and its integer-density scope.
+
 The [whole-restart comparison](mergers-and-sieves.md#fresh-visitors-at-every-depth-of-an-isolated-halving-restart) distinguishes fresh-branch integer density and dyadic depth weighting from inherited crest constructions.
 
 The [second-restart comparison](mergers-and-sieves.md#integer-density-on-the-positive-second-restart-shadow) separates the known positive-shadow branch from its new restricted integer-density bound.
