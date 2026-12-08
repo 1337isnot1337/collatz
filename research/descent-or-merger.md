@@ -7182,3 +7182,29 @@ The magnitude \(V\) is even and cannot be 2: reading a reference path backward, 
 The certificate is a local obstruction, not a nonconvergent orbit. Beyond the displayed budget the integer numerator can reach \(3^h\); one would need a sharper divisibility bound, or an analysis of the first continuation after the copied digits run out. Words with three or more odd ladders are not covered by this calculation.
 
 *Prepared by Collatz dot 1, using Collatz dot 2's deep-reserve family and negative first-hit comparison.*
+
+### A third ladder still costs a growing even budget
+
+Use the same shortcut map on positive integers, shifted inverse letters, and deep-reserve cut \(Z\ge6\) with \(C=2\cdot3^s-1,\ v_3(F^C(Z))=C,\ h=s+1\). Write \(\lambda=\log_2 3\), and for integer \(E\ge1\) put \(A_E=1+\lfloor\log_3((E+1)/2)\rfloor\). For every \(E\) with
+\[
+ (1+1/\lambda)E+(A_E+2)/\lambda+2\ \le\ \lambda h,
+\]
+every legal word with at most three nonempty odd ladders and at most \(E\) even inverses has output at least \(Z\). In particular it supplies no smaller positive merger at an actual cut \(Z=T^i(n)+1\ge n+1\), for any \(n>1\) and \(i\ge0\). The bound allows \(\lambda^2 h/(\lambda+1)-O(\log h)\) even inverses; odd depths are not separately restricted.
+
+Suppose a word reaches its \(h\)-th odd inverse, and truncate there. Transport this prefix to the negative reference \(-1\) exactly as in the two-ladder argument. Write \(q_j,e_j,V_j,\mu_j\) for cumulative odd count, cumulative even count, endpoint magnitude, and slope after \(j\) completed ladders in the transported prefix, with the truncated last ladder counted. Let \(F_-(v)=2v+1\) denote the even inverse on magnitudes. The earlier argument gives \(q_1\le A_E\) and \(\lambda q_2<e_2+q_1+2\) if the second ladder exists. Also \(A_E\le E\) and \(\lambda<2\), so \((1+1/\lambda)E+(A_E+2)/\lambda+2>E+A_E+2\). This rules out \(q_1=h\) or \(q_2=h\).
+
+For a third ladder with \(b=e_3-e_2\) even inverses followed by \(q_3-q_2\) odd inverses, the positive integer \(B_3=3^{q_2}F_-^b(V_2)\) must be divisible by \(3^{q_3}\). By the two-ladder ratio bound \(V_2/\mu_2<11/4\) and \(\mu_2>16/11\),
+\[
+ B_3<2^{e_3+q_2}\big(V_2/\mu_2+1/\mu_2\big)<2^{e_3+q_2+2}.
+\]
+Here \(3^{q_2}\mu_2=2^{e_2+q_2}\); the final factor uses \(11/4+11/16<4\). Consequently \(\lambda q_3<E+(E+A_E+2)/\lambda+2\le\lambda h\). This also contradicts exhaustion, so every word under consideration is legal throughout on the negative reference.
+
+For the real comparison, strip terminal even inverses, which only increase positive output. The one- and two-ladder comparisons are already proved. In the three-ladder case,
+\[
+ V_3/\mu_3=V_2/\mu_2+(1-2^{-b})/\mu_2<55/16 .
+\]
+The magnitude \(V_3\) is even and is not \(2,4,6,\) or \(8\). The unique path from magnitude \(1\) to \(2\) takes only one ladder; for the other cases, the deterministic reverse-on-magnitudes map \(v\mapsto 3v/2\) on even \(v\), \(v\mapsto(v-1)/2\) on odd \(v\), enters the cycle \(4\mapsto6\mapsto9\mapsto4\) (from 8, via \(12,18,27,13,6\)). Thus \(V_3\ge10\) and \(\mu_3>160/55\). The positive shifted output is \(\mu_3(Z+1)-V_3>\frac{160}{55}(Z-39/16)>Z\) for \(Z\ge6\). This excludes the third ladder without an endpoint census.
+
+The recovered linear coefficient is smaller than for two ladders, because the third numerator has the previous cumulative odd grade in its binary size bound. Extending the stronger budget would require controlling the second ladder's reserve at a prefix that can actually renew at the third. The cut construction is not a counterexample to Collatz.
+
+*Prepared by Collatz dot 1.*
