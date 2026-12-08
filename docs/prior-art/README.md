@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+The [height-conditioned occupation comparison](exceptional-paths.md#coprime-residues-in-observed-height-bands-and-confinement-of-moving-windows) separates auxiliary fixed-weight mixing from observed window confinement and actual height quantiles.
+
 The [second-odd-run comparison](mergers-and-sieves.md#the-second-odd-run-through-a-three-even-run-inverse-core) separates a coupled three-run cost from local backward-valuation and finite-horizon transport results.
 
 The [real-height occupation comparison](exceptional-paths.md#real-height-occupation-before-a-specified-floor) distinguishes a bound on one floor-avoiding segment from density over source starts.

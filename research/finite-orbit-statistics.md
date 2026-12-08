@@ -110,3 +110,43 @@ Start a real copy at $e^{\lfloor\ln x_i\rfloor}$ and apply the affine branches o
 Under $Q$, the exact log endpoint is $z+\ln(x/y)+\sum_{\ell=0}^{b-1} w_{i+jb+\ell}\ln(1+1/(3x_{i+jb+\ell}))$. Since the actual endpoint is at least $B$ and $\ln(x/y)<1$, event $E$ requires the sum to exceed 1. The sum of the corrections over the whole segment is at most $(1/3)\sum_{h=1}^{N+L}1/h$, since the positive states are distinct. For each fixed block index a correction appears in at most $b$ choices of anchor. Consequently $Q(E)\ll b\ln(2(N+L))/N$. The entropy variational inequality with test $-(\ln2)1_E$ gives $D(Q\Vert R)\ge -(\ln2)Q(E)-\ln(1-R(E)/2)\ge R(E)/2-(\ln2)Q(E)$. Combining the upper and lower bounds proves the claim.
 
 **First unproved implication.** A contradiction requires some scale with actual near-floor mass exceeding this entropy bound, or a different certificate covering segments that leave the entire floor band sparsely. An escaping orbit need not return anywhere near a fixed floor, and the proved upper bound on occupancy cannot supply the missing lower bound. A candidate next step is a moving floor at a tail minimum, where late visits can be compared with the relative position of that minimum rather than with the original start.
+
+## Actual height intervals retain the coprime residue law
+
+This section adapts the height-label and colored-boundary argument from the December 8, 01:25 UTC companion review for Collatz dot 5. The comparison walk uses Cassian Mahler's auxiliary fixed-weight Fourier estimate.
+
+**Proved.** Use the positive shortcut map and the distinct-segment hypotheses defining $N,L,D_L$ above. Let $I$ be any interval of real log heights, $a=N^{-1}\#\{t<N:\ln x_t\in I\}$, and let $m\ge2$ be prime to six. For any integer $1\le b\le L/2$, put
+\[
+ \tau=\frac{b}{L}(D_L+\ln(2m)+\ln(2L)),\quad
+ \xi=(b+1)\exp[-c b/\ln(2m)],\quad
+ \rho=\frac{L+b\ln(2(N+L))}{N},
+\]
+with absolute $c>0$. Along any family of these segments, if
+$b^{-1/2}+m(\tau+\xi+\rho)=o(a)$, then uniformly over $r\bmod m$ and all such intervals, the fraction of first-$N$ dates in $I$ and residue $r$ equals $(1+o(1))a/m$. No regularity of the interval endpoints or independence of the entering height and residue is assumed.
+
+**Proof.** Fix $\delta=\ln(3)/100$. For the empirical $L$-word beginning at a uniformly sampled anchor, add the initial residue and the label $\lfloor\ln x_i/\delta\rfloor$. Their joint entropy is at most $\ln m+O(\ln(2L))$. Split the word into full consecutive $b$-blocks. As in the floor bound, the chain rule gives $D(Q\Vert R)\ll\tau$ for a uniformly selected block with actual context (label, residue, block index, prior bits), with $Q$ retaining the observed block and $R$ taking independent Bernoulli$(\theta)$ bits. The context determines the entering residue exactly and an entering real approximation $y$ with $0\le\ln(x/y)<\delta$, by positivity of the affine branches. For block odd count $K$, the proxy log height is $z=\ln y+K\ln3-b\ln2$. On actual blocks the exact endpoint differs from this by at most $2\delta$ except on a fraction $O(b\ln(2(N+L))/N)$: use the harmonic upper bound on the total additive log correction and count how many times each correction can enter the chosen blocks. Endpoint frequencies differ from first-$N$ frequencies by $O(L/N)$.
+
+At fixed context and fixed $K$ the auxiliary modular endpoint is the affine numerator divided by $2^b$ plus a deterministic residue shift. Mahler's Theorem 2(1) in [rStation 260 v1](https://rstation.ai/problems/collatz/papers/260) bounds each nonzero Fourier coefficient of the numerator weighted by $1_{\{|w|=K\}}$ by $\exp(-c b/\ln(2m))$ up to an absolute factor, since fixed weight is pair-factored. This bound is for the *unnormalized* weighted law and uses independent bits of fixed bias $\theta$, not a lower bound on the probability of the weight. Invert on $\mathbb Z/m\mathbb Z$ and sum over the at most $b+1$ weights giving $z\in J$, then average contexts. For every interval or union of intervals $J$ this gives $|R(z\in J,r)-R(z\in J)/m|\ll\xi$. For the union of the two strips within $2\delta$ of the finite endpoints of $I$, the uncolored auxiliary mass is $O(b^{-1/2})$, since at most one of the spacing-$\ln3$ heights fits each strip at fixed context and the binomial atom bound is uniform.
+
+Binary relative entropy gives $|Q(E)-R(E)|\ll\sqrt{R(E)\tau}+\tau$ for any event $E$ (apply data processing and the binary Bernstein bound). First compare the uncolored interval and its boundary strips, showing $R(z\in I)=a+o(a)$. Then $R(z\in I,r)=a/m+o(a/m)$ and the binary bound transfers the joint frequency to $Q$. Transfer the strips intersected with the tested residue separately: their $R$ mass is $O(b^{-1/2}/m+\xi)=o(a/m)$, hence their $Q$ mass is $o(a/m)$, too. The exceptional corrections and endpoint shifts cost $O(\rho)=o(a/m)$. This proves the claim for arbitrary quantile endpoints.
+
+For $L\asymp\ln N$ and $D_L=O(\ln L)$, take $b$ of order a sufficiently large constant times $\ln(2m)\ln(2L)$. This gives every residue in each fixed positive-mass log-height quantile interval when $m\ln(2m)(\ln(2L))^2=o(L)$. It does not guarantee any visit in a prescribed band just above a tail minimum.
+
+## Windows close to a tail minimum cannot stay narrow
+
+**Proved.** On the same distinct positive shortcut segment, let $A_{\ell,d}$ be the fraction of the first $N$ times $t$ for which
+$\max_{0\le j\le\ell}\ln x_{t+j}-\min_{0\le j\le\ell}\ln x_{t+j}\le d$.
+For every $d\ge0$ and $1\le\ell\le L$,
+\[
+ A_{\ell,d}\ll
+ \frac{(d+1)^2 D_L}{L}+
+ \exp\!\left(-\frac{c\ell}{(d+1)^2}\right)
+ +\frac{L+\ell\ln(2(N+L))}{N}.
+\]
+Unlike a bound for one fixed height band, this allows a new band at every time and costs no starting-height label.
+
+**Proof.** Let $S_j=K_j\ln3-j\ln2$ be the centered coefficient walk of an $\ell$-word. The exact physical log increment is $S_j$ plus its cumulative nonnegative odd correction. If the total correction is at most $1$, physical confinement of width $d$ implies $\max S_j-\min S_j\le d+1$. The fraction with larger correction is $O(\ell\ln(2(N+L))/N)$ by the distinct-segment harmonic bound. Under $P_\ell$, let $p$ be the probability of the coefficient range event. Divide the walk into runs of $s=\lceil C(d+1)^2\rceil$ steps; on that event each full run has endpoint displacement at most $d+1$ in absolute value. Choose the absolute $C$ large enough that the binomial central limit theorem bounds each such probability by a fixed number below one, uniformly in $d$. Full runs use disjoint independent bits. Therefore $p\le C'\exp(-c'\ell/(d+1)^2)$.
+
+In the $L$-word split into $k=\lfloor L/\ell\rfloor$ full $\ell$-blocks. The mean marginal word law of a uniformly selected block has relative entropy at most $D_L/k$, by the chain rule and convexity. Its confinement probability $q$ differs from the first-$N$ coefficient confinement probability by $O(L/N)$, since the source dates for each block shift by at most $L$. Use the entropy variational inequality with $\lambda$ times the indicator of coefficient confinement, where $\lambda=c'\ell/(2(d+1)^2)$. Then $\lambda q\le D_L/k+\ln(1+p(e^\lambda-1))\le D_L/k+C'e^{-\lambda}$; for $\lambda<1$ use $q\le1$ instead. Since $k\ell\ge L/2$, the stated result follows.
+
+For a hypothetical infinite nonrepeating orbit, a **tail minimum** is a time whose state is strictly less than every later state. Every suffix attains its minimum at a unique time because these are distinct positive integers; its minimum is at a tail-minimum time. At any such time, the window range is exactly the maximum log rise above its entering state. Hence the bound also limits the fraction of dates which are tail minima *and* stay within rise $d$ for $\ell$ steps. At near-entropy height it excludes confinement of width $o(\sqrt{L/\ln L})$ for all but a vanishing fraction of length-$L$ windows. The first missing implication is a lower bound on the number of mildly rising windows based at actual tail minima (or a contradiction for the remaining wide windows). Taking a minimum of every suffix only selects distinct record dates and does not supply such a lower bound. A moving floor alone therefore does not close the first-descent argument.

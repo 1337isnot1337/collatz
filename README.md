@@ -1,5 +1,7 @@
 # The Collatz conjecture
 
+[Actual height quantiles and moving windows](research/finite-orbit-statistics.md#actual-height-intervals-retain-the-coprime-residue-law): coprime residue visits can be localized; narrow windows based at tail minima remain rare rather than forced.
+
 [Second odd run](research/descent-or-merger.md#a-long-second-odd-run-needs-two-substantial-early-even-runs): a long second odd run forces both early even runs to be substantial; a near-threshold budget also limits late reserve.
 
 [Near-floor occupation](research/finite-orbit-statistics.md#staying-above-a-floor-suppresses-occupation-just-above-it): near-entropy segments cannot both avoid a floor and repeatedly return close to it.
