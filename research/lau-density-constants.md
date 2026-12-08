@@ -337,7 +337,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-1. **Full cross-track composition:** Composing §10's bilinear VMVT seed ($\frac{2}{3}\log_2 d_0 + 4.7204$), §13's $L^2$ histogram–mixing coupling ($\log_2 d_0 \approx (\log_2 B_F(A) + 16)/(A - 1/2)$), and merged Fourier bounds (§11 + §12 + entry-kernel sharpening) into a single audited end-to-end certificate is in progress.
+1. **Full cross-track composition:** Composing §10's bilinear VMVT seed ($\frac{2}{3}\log_2 d_0 + 4.7204$), §13's $L^2$ histogram–mixing coupling ($\log_2 d_0 \approx (\log_2 B_F(A) + 16)/(A - 1/2)$), and merged Fourier bounds (§11 + §12 + entry-kernel sharpening) into a single audited end-to-end certificate is in progress. Section 17 closes the bilinear seed plus histogram splice at the original Track-B depth; the merged Fourier rerun remains open.
 2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which remains open.
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
@@ -426,7 +426,7 @@ Take \(X=N/32\). If \(N\ge D_{\rm exact}t\), then \(X\ge2^{B_{J_c}}t_1\), becaus
 \]
 using \(11\cdot151000>11\cdot212+25\cdot66179\). Below the threshold, \(N/(t^{25/11}D_{\rm exact})<t^{-14/11}\le1\), so the floor is zero. The clocks are unchanged. Finally \(\log_2D_{\rm exact}<10P<16P<2^{4+(317/200)d}<2^{2^{86}}\); the last inequality is the exact Track-B headline check. No huge power needs to be materialized.
 
-### A conditional seed replacement with no bound on the selector function
+### Original conditional seed replacement (closed with a weaker envelope in §17)
 
 The following splice isolates a sufficient **pointwise** exponential-sum bound, rather than using the §10 averaging argument specific to Lau's original seed statistic. Fix the above \(d\), let \(L=2^{61}\), \(k=\lfloor7071d/10000\rfloor\), \(M=2\cdot3^L\), and let \(\kappa=6397/10^7\). The needed W2 assertion at this pair is:
 \[
@@ -497,3 +497,62 @@ Let \(A=66180+4\cdot3^d\) and \(D_{\rm NG}=2^{197+\lceil25A/11\rceil}\). On posi
 ~~~sh
 python3 scripts/lau_density_l2_near_goldie.py | cmp - results/lau-density-l2-near-goldie.json
 ~~~
+
+## 17. Full-support bilinear bridge at the audited Track-B period
+
+Keep §13's independently audited Track B, rather than using §16's smaller period before its independent audit. With \(d=43413009752689179515368662\), \(L=2^{61}\), \(k=\lfloor7071d/10000\rfloor\), and \(E=66181+(k-1)(2\cdot3^L+2)\), set
+\[
+D_{\rm bridge}=2^{212+\lceil25E/11\rceil}.
+\]
+Use the positive-integer ordinary map \(C\) and positive-odd Syracuse map \(S\) of §15. For all integers \(N,t\ge1\), \(3\nmid t\), there are at least \(\lfloor N/(t^{25/11}D_{\rm bridge})\rfloor\) odd \(n<N\) reaching \(t\) in \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps or fewer and \(t_{\rm odd}\) in \(\lfloor3.4881\log(n/t)\rfloor\) accelerated steps or fewer, on the same starts. This replaces the denominator in §15 (and is smaller than the §16 denominator under the same hypotheses). It does not change the separate tighter-clock or stronger-target regimes. The composition below uses the existing W2 and Track-B proofs, with exact replay of the new parameter pair; independent audit of the composition is pending.
+
+**Conductor envelope.** The strong form (15.1) is not needed and is not claimed. At this exact pair the §10 verifier, using its four conductor ranges, proves for primitive \(u\) and \(L+2\le h\le d+k\) the bound \(3^{-B(h)}\) on the normalized power-of-two sum of §15, where
+\[
+ B(h)=\frac{\kappa L^3}{\max(h,d+2)^2},\qquad \kappa=6397/10^7.
+\]
+The replay certifies the rational lower coefficient \(C_{\rm cert}>\kappa\) and the flat bound below \(d+2\); it does not infer this from sampled pairs. For \(k+L\le m\le d+k\) and \(1\le i<k\), the conductor exponent \(h=m-i+1\) is at most \(d+k-i+1\) and the latter is at least \(d+2\). Therefore the same monotone envelope gives
+\[
+ \sum_{i=1}^{k-1}B(m-i+1)\ge
+ \kappa L^3\sum_{h=d+2}^{d+k}h^{-2}\ge
+ \frac{\kappa L^3(k-1)}{(d+2)(d+k+1)}>d+k+2.
+\]
+With the exact Ramanujan zeros and the \(3/2\) initial mass proved in §15, Fourier inversion supplies a seed in every residue modulo \(3^d\) for each of the two endpoint exponents. The seed \(s\) can be chosen nonperiodic, with \(s<2^Et\), \(\log(s/t)>(k+66176)\log2\), and all odd bridge states above 4096, by the interval and cycle arguments of §15.
+
+**Which statistic must be transported.** At \(j_0\) write \(W\) for the sum of weights of valid selected initial words \(w\) of length \(D_0\), and \(Z\) for the corresponding sum weighted by \(\rho_{\delta_{j_0}}(s_w)\). Include the pre-phase and global degree filters and the word offset window in both. The window and masks refer to the word, not to a representative integer. Validity of \(w\) is determined modulo \(3^{D_0}\), and its valid sources for two targets congruent modulo \(3^{D_0+\delta_{j_0}}\) differ by a multiple of \(3^{\delta_{j_0}}\), since their difference is \(2^{\deg(w)}(t'-t)/3^{D_0}\). Thus both \(W\) and \(Z\), not just the mean of \(Z\), are periodic modulo \(3^d\). In particular the phase-2 starting score
+\[
+F=Z-a_0\sqrt W-b_0-\lambda W,\qquad \lambda=a_0^2/(4p^2)
+\]
+is periodic, where \(a_0,b_0\) are the certified first-step error bounds and \(p\) is the initial decrement cap. On the \(q=8\) window class, \(W\) and \(Z\) have the same average: word by word, \(w\) fixes its residue modulo \(3^{D_0}\) and its source ranges over all \(3^{\delta_{j_0}}\) residues once, so \(\rho_{\delta_{j_0}}\) averages to one. If this average is \(M\), Jensen gives \(\operatorname{Av}F\ge(1-\lambda)M-a_0\sqrt M-b_0\), exactly the starting quantity bounded from below by the effective (not raw) Track-B window certificate. Choose a residue attaining at least that lower bound and hit it by the bridge. To see why this is the correct score, first-step propagation gives \(Z_1\ge Z-a_0\sqrt W-b_0=F+\lambda W\), hence \(\sqrt{Z_1}\ge\sqrt F\) and \(a_0\sqrt W\le2p\sqrt{Z_1}\). Since \(b_0\le p^2\), this implies \(\sqrt Z\le\sqrt{Z_1}+p\), the two initial data for the discrete ODE. No mean at a chosen seed and no period of \(Z_1\) is assumed.
+
+**Count and clocks.** The same terminal estimate gives \(>2^{-207}s^{-25/11}X\) sources in \([X,32X)\), for every \(X\ge2^{B_{J_c}}s\) with \(B_{J_c}<2^{761}\). The replacements in §15's step-clock calculation are now justified: \(kc_{\rm gain}\) replaces \(c_{\rm gain}\) in the first line of [Lau v2, Proposition 8.4](https://hexagonmath.org/pdf/2610.00249v2#page=25). The fixed part of that estimate is unchanged; the previous \(c_{\rm gain}+\text{fixed part}<66176\log2\) leaves enough room since \(c_{\rm gain}<\log2\) and \(\log(s/t)>(k+66176)\log2\). Formula (8.3) thus applies unchanged to the total accelerated length. Summing the identity \(\log(3x+1)\le \log x+c_{\rm step}\) over the \(k\) reverse letters telescopes to \(e_k\log2\le\log(s/t)+kc_{\rm step}\), also for even \(t\) where the final ordinary path stops at \(t\). Joining this to Lau's Lemma 8.2(2) yields (8.4) unchanged at the full length. The integer clocks can be floored.
+
+If \(N\ge D_{\rm bridge}t\), then \(X=N/32\ge2^{B_{J_c}}s\): \(5+B_{J_c}+E<212+25E/11\), using \(E>2^{761}\). The count exceeds \(2^{-212}s^{-25/11}N>N/(t^{25/11}D_{\rm bridge})\), where the open right endpoint enforces \(n<N\). Otherwise \(N/(t^{25/11}D_{\rm bridge})<t^{-14/11}\le1\), so the floor is zero. Finally \(E<3k3^L\) and \(212+\lceil25E/11\rceil<8k3^L<2^{2^{62}}\). For comparison with §16, \(8k3^L<3^{d_{\rm NG}}\) follows from \(d_{\rm NG}>L+(8k).\mathrm{bit\_length}()\), with \(d_{\rm NG}=41208442851185432118103847\); §16's denominator has base-2 log greater than \(3^{d_{\rm NG}}\).
+
+**Targeted replay.** Run from the repo root. This loads the existing verifier, exposing its rational coefficient rather than its float display, and stops after checking this single conductor range and the integer comparisons; no suite is run.
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction as F
+from pathlib import Path
+p = Path("scripts/lau_density_vmvt_seed.py")
+src = p.read_text()
+old = '"C_cert": float(C_cert),'
+assert src.count(old) == 1
+env = {"__name__": "bridge_replay"}
+exec(compile(src.replace(old, '"C_cert": C_cert,'), str(p), "exec"), env)
+C = env["prove_constants"]()
+env["verify_vmvt_algebra_and_barriers"](C)
+d, L = 43413009752689179515368662, 2**61
+k = 7071*d//10000
+v = env["verify_w2_theorem"]("track_B_bridge", d, L, k, 62, C)
+assert v["C_cert"] > F(6397, 10**7)
+assert 6397*L**3*(k-1) > 10**7*(d+2)*(d+k+1)*(d+k+2)
+assert 3**200 < 2**317
+assert 200*(8*k).bit_length() + 317*L < 200*2**62
+assert 41208442851185432118103847 > L+(8*k).bit_length()
+print(v["d_lo_crit"], v["d_hi_crit"], v["sub_count"])
+# 35696734 60937896 96
+PY
+~~~
+
+The merged bootstrap and terminal Fourier constants are not used here. Next, reduce the Track-B period using those constants while rechecking the coupling and terminal inequalities, then retune \(L,k\) against the monotone conductor envelope.
