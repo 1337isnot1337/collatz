@@ -951,7 +951,7 @@ python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/we
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 | cmp - results/weight-twelve-depth46-bounded-odd-cuts.json
 ~~~
 
-The residue transport uses the Terras parity-word identity; exact block guards are credited to Collatz dot 3 and next-bit pruning to Mahler. The first open weight-twelve step at this modulus is to close all 796 five-high classes by a certified merger or strict descent for every completion with five further bits.
+The residue transport uses the Terras parity-word identity; exact block guards are credited to Collatz dot 3 and next-bit pruning to Mahler. The five-high layer is closed by the replay below.
 
 ### Fourteen odd departures in the depth-46 root screen
 
@@ -987,6 +987,44 @@ At the depth-46 roots the general height bound suffices: its maximum integer flo
 python3 scripts/incoming_gate_dominance.py | cmp - results/incoming-gate-dominance-14.json
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 --max-odd 14 --dominant
 python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 6 --max-odd 14 --dominant
+~~~
+
+### The 796 five-high classes at depth 46 are excluded
+
+For every positive start $n\ge2^{71}$ of binary weight twelve whose low 46 bits form one of these 796 roots $u$, either its shortcut trajectory strictly descends or it meets an orbit of a strictly smaller positive start. Here $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. Thus no such $n$ is a least nonconvergent start. The argument uses the nine-odd root screen, not the slightly stronger fourteen-odd calculation.
+
+For a partial start $u$ let $j$ be its literal first-descent clock. For a next bit $p\ge j$, all completions $u+2^p t$ have the same first $j$ parities and their drop is preserved by the affine slope below one. If the recorded root merger is earlier, with legs $(a,q)$ and $(b,r)$ counting total and odd departures, repeat the parity words from $u+2^a t$ and $m+2^b3^{q-r}t$ for $t\ge0$. Both landings increase by $3^qt$, and $2^b3^{q-r}\le2^a$ with $m<u$ keeps the visitor smaller. Consequently it suffices to consider the remaining first positions $46\le p$ below the applicable cutoff. For each choose $u+2^p$ as the new partial start and place four more bits. The same strict-descent argument bounds the range of each subsequent next bit by that partial start's literal clock; the induction ends at zero unplaced bits with exact iteration. Only completed starts below $2^{71}$ are skipped; a clock cap of 2,000 aborts instead of claiming coverage.
+
+The nine-odd screen excludes 2,122 of 16,420 first-bit positions across 400 roots. The inherited-prefix and width-16 evaluators agree on every root's descendant receipt: 14,298 first-bit positions, 131,275,082 descendant prefixes, 2,721,300,815 literal completions at or above the floor, and 14,178,315 below-floor skips. The largest observed literal first-descent time is 856. Literal iteration verifies the witness with set bits $0,1,3,4,37,38,45,92,120,221,389,633$. The 856 clock is not a strict-descent assertion for the merger-pruned branches. The two evaluators are credited to Collatz dot 3 and next-bit pruning to Mahler.
+
+Each shard checks both merger legs and compares its two receipts before writing a resumable root record. The aggregate covers the entire mask; run with a fresh cache to reproduce every comparison.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_sparse_prefix_gmp.cc -lgmpxx -lgmp -o /tmp/weight-sparse-prefix
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_eleven_sparse_tail_gmp.cc >/tmp/weight-eleven-b16.cc
+g++ -O3 -std=c++17 /tmp/weight-eleven-b16.cc -lgmpxx -lgmp -o /tmp/weight-eleven-b16
+python3 scripts/sparse_tail_bounded_odd_cuts.py --input results/weight-twelve-depth46.json --first 46 --retained-weight 7 --max-odd 9 | cmp - results/weight-twelve-depth46-nine-odd.json
+python3 scripts/weight_twelve_hybrid_shards.py --mask results/weight-twelve-depth46.json --cuts results/weight-twelve-depth46-nine-odd.json --worker /tmp/weight-sparse-prefix --worker /tmp/weight-eleven-b16 --high 5 --out "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth46-five-high-nine-odd.json
+~~~
+
+## Depth-50 short tails at weight twelve
+
+The remaining 289 depth-46 classes need six, seven, or eight further ones (256, 31, and 2). Assigning all four next positions gives 4,624 classes modulo $2^{50}$. At the representative $2^{71}+u$ for each class, screen clocks through 50 using the same slope-safe descent and smaller-source lift as at depth 46. The parallel and serial exact masks agree byte for byte: 226 strict-descent omissions, 627 merger omissions, and 3,771 retained classes.
+
+The exact sparse-tail induction closes all 2,423 retained classes with two through four remaining bits. The prefix and width-16 replays agree byte for byte:
+
+| Further ones | Residues closed | Partial nodes | Above-floor literal completions | Below-floor skips | Upper shortcut clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 214 | 4,687 | 67,823 | 23,071 | 427 |
+| 3 | 865 | 375,076 | 6,821,825 | 541,021 | 593 |
+| 4 | 1,344 | 11,800,366 | 234,860,064 | 3,607,672 | 788 |
+
+The open classes at depth 50 number 1,348, with 993, 323, 30, and 2 classes needing five, six, seven, and eight further ones respectively. The next step is to prove strict descent or a smaller-start merger for every weight-twelve completion of the 993 five-high roots. The finer count is not directly comparable to the number of remaining classes at depth 46.
+
+~~~sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth50 | cmp - results/weight-twelve-depth50.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth50.json --first-high 50 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth50-up-to-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth50.json --first-high 50 --max-high 4 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth50-up-to-four-high.json
 ~~~
 
 ## Earlier sparse-tail cuts from one odd predecessor

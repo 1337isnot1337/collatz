@@ -66,6 +66,7 @@ sel.add_argument("--weight12-depth34",action="store_true")
 sel.add_argument("--weight12-depth38",action="store_true")
 sel.add_argument("--weight12-depth42",action="store_true")
 sel.add_argument("--weight12-depth46",action="store_true")
+sel.add_argument("--weight12-depth50",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
@@ -73,7 +74,15 @@ sel.add_argument("--weight11-two-depth38",action="store_true")
 sel.add_argument("--weight11-two-depth42",action="store_true")
 sel.add_argument("--weight11-first-high-at42",action="store_true")
 ap.add_argument("--depth42-mask",default="results/weight-twelve-depth42.json")
+ap.add_argument("--depth46-mask",default="results/weight-twelve-depth46.json")
 args=ap.parse_args()
+if args.weight12_depth50:
+    with open(args.depth46_mask) as f:
+        parents={int(r):row for r,row in json.load(f).items()}
+    children={r:[y for lower in parents[r]["none"] if lower.bit_count()<=6
+                 for y in range(lower,1<<50,1<<46)] for r in sorted(parents)}
+    print(json.dumps(refine(children,50),sort_keys=True))
+    raise SystemExit
 if args.weight12_depth46:
     with open(args.depth42_mask) as f:
         parents={int(r):row for r,row in json.load(f).items()}
