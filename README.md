@@ -8,6 +8,8 @@
 
 [Rare residue and parity events](research/finite-orbit-statistics.md#relative-frequencies-for-rare-residue-and-parity-events): a variance-sensitive entropy transfer gives relative visits at the near-minimum height scale.
 
+[Quarter-grade edge](research/descent-or-merger.md#the-quarter-grade-edge-and-a-necessary-alternating-pattern): the joint cover reaches a three-run cutoff of $0.3116Q$ even with the exact quarter-grade profiles included.
+
 [Coordinated switch cover](research/descent-or-merger.md#the-four-run-switches-can-move-together): delaying two four-run switches together allows an earlier three-run switch in the same varying-start cover.
 
 [Real head and binary tail](research/descent-or-merger.md#a-real-head-estimate-saves-one-binary-peel): at two even runs, shared ternary precision alone forces an effective premium, with no odd-count cap.
