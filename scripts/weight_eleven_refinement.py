@@ -2,6 +2,8 @@
 """Refine the twelve weight-eleven least-counterexample parents at depth 18."""
 import argparse
 import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 
 FLOOR = 1 << 71
 PARENTS = (27,31,47,71,91,103,167,327,1051,1095,2075,2119)
@@ -40,20 +42,27 @@ def classify(y, cap):
             return ("merger",a)
     return ("none",0)
 
-def refine(children, cap):
-    res={}
-    for r, ys in children.items():
-        row=dict(descent=0,merger=0,none=[],depth={},weight_exclusions=[])
-        for y in ys:
-            k,a=classify(y,cap)
-            if k=="none":
-                row[k].append(y)
-                if y.bit_count()>=11: row["weight_exclusions"].append(y)
-            else:
-                row[k]+=1
-                row["depth"][a]=row["depth"].get(a,0)+1
-        res[r]=row
-    return res
+def refine(children, cap, jobs=1):
+    def pack(results):
+        res={}
+        for r, ys in children.items():
+            row=dict(descent=0,merger=0,none=[],depth={},weight_exclusions=[])
+            for y in ys:
+                k,a=next(results)
+                if k=="none":
+                    row[k].append(y)
+                    if y.bit_count()>=11: row["weight_exclusions"].append(y)
+                else:
+                    row[k]+=1
+                    row["depth"][a]=row["depth"].get(a,0)+1
+            res[r]=row
+        return res
+    items=(y for ys in children.values() for y in ys)
+    if jobs==1:
+        return pack(classify(y,cap) for y in items)
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        return pack(pool.map(classify,items,repeat(cap),chunksize=3))
+
 
 ap=argparse.ArgumentParser(description=__doc__)
 sel=ap.add_mutually_exclusive_group()
@@ -67,6 +76,7 @@ sel.add_argument("--weight12-depth38",action="store_true")
 sel.add_argument("--weight12-depth42",action="store_true")
 sel.add_argument("--weight12-depth46",action="store_true")
 sel.add_argument("--weight12-depth50",action="store_true")
+sel.add_argument("--weight12-depth54",action="store_true")
 sel.add_argument("--weight11-seven-depth26",action="store_true")
 sel.add_argument("--weight11-two-depth30",action="store_true")
 sel.add_argument("--weight11-two-depth34",action="store_true")
@@ -75,7 +85,19 @@ sel.add_argument("--weight11-two-depth42",action="store_true")
 sel.add_argument("--weight11-first-high-at42",action="store_true")
 ap.add_argument("--depth42-mask",default="results/weight-twelve-depth42.json")
 ap.add_argument("--depth46-mask",default="results/weight-twelve-depth46.json")
+ap.add_argument("--depth50-mask",default="results/weight-twelve-depth50.json")
+ap.add_argument("--depth50-exclude",default="results/weight-twelve-depth50-six-clock51.json")
+ap.add_argument("--jobs",type=int,default=1)
 args=ap.parse_args()
+if args.weight12_depth54:
+    with open(args.depth50_mask) as f:
+        parents={int(r):row for r,row in json.load(f).items()}
+    with open(args.depth50_exclude) as f:
+        excluded={row[0] for row in json.load(f)["roots"]}
+    children={r:[y for lower in parents[r]["none"] if lower.bit_count()<=6 and lower not in excluded
+                 for y in range(lower,1<<54,1<<50)] for r in sorted(parents)}
+    print(json.dumps(refine(children,54,args.jobs),sort_keys=True))
+    raise SystemExit
 if args.weight12_depth50:
     with open(args.depth46_mask) as f:
         parents={int(r):row for r,row in json.load(f).items()}

@@ -1120,6 +1120,36 @@ The 850 witness has bits $0,1,3,4,37,42,54,108,133,136,236,262$. There are now 1
 python3 scripts/weight_twelve_inner_clock_layer.py --mask results/weight-twelve-depth50.json --first-high 50 --high 6 --clock 61 62 64 --worker /tmp/inner-three --worker /tmp/inner-three-b16 --cache "$(mktemp -d)" --jobs 8 | cmp - results/weight-twelve-depth50-six-clock61-64.json
 ~~~
 
+## Depth-54 short tails at weight twelve
+
+The positive shortcut map is $T(x)=x/2$ at even $x$ and $T(x)=(3x+1)/2$ at odd $x$. After the five-high closure and clock-51 exclusion at depth 50 there were 333 retained roots, a conservative parent set containing classes since ruled out by the other depth-50 clock layers. Refine by all 16 assignments of positions 50 through 53, with representative $2^{71}+u$ in each refined residue. At clocks through 54, a direct strict drop with its positive-intercept affine slope below one persists through every upward lift by $2^{54}$; a smaller positive merger with $r\le q$ and $2^b3^{q-r}\le2^a$ transports by shifting its smaller source by $2^b3^{q-r}2^{54-a}$ per lift. Either condition excludes a least nonconvergent start. The two parallel traversals of the exact classifier agree byte for byte: among 5,328 lifts, 644 have a direct descent witness, 439 have a smaller-start merger witness, and 4,245 are retained.
+
+The sparse-tail proof then removes all 2,758 retained residues with at most four further set bits. At each partial value $v$ with strict descent at $j$, the common affine formula supplies descent for every completion whose next bit is at least $j$. Each still-allowed lower position produces a child; induction on the number of unplaced bits stops at a literal first descent, or below the verified floor $2^{71}$. A per-start cap of 2,000 aborts rather than closing any unfinished branch. The inherited-prefix and width-16 evaluators agree byte for byte:
+
+| Further ones | Residues closed | Partial nodes | Above-floor literals | Below-floor skips | Upper shortcut clock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2 | 230 | 5,021 | 72,531 | 19,524 | 471 |
+| 3 | 981 | 450,773 | 8,429,957 | 385,661 | 661 |
+| 4 | 1,547 | 14,394,086 | 290,146,693 | 1,998,630 | 799 |
+
+The sharp 799 start has bits $0,1,2,6,33,46,51,52,96,303,305,469$, verified by literal iteration. The broad mask then has 1,487 residues with five or more unplaced bits. To remove overlap with the already certified 159 six-high depth-50 roots, reduce each remaining residue modulo $2^{50}$ and drop those with certified parent. This leaves **1,017** (727 five-high, 259 six-high, 30 seven-high, and one eight-high). The 470 redundant residues do not represent a new gap. The next obligation is to prove a strict descent or smaller-start merger for every weight-twelve completion of the 727 five-high residues not already excluded at depth 50.
+
+~~~sh
+python3 scripts/weight_eleven_refinement.py --weight12-depth54 --jobs 4 | cmp - results/weight-twelve-depth54.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth54.json --first-high 54 --max-high 4 --gmp /tmp/weight-sparse-prefix --jobs 8 | cmp - results/weight-twelve-depth54-up-to-four-high.json
+python3 scripts/weight_eleven_sparse_tail.py --all-low12 --low12-mask results/weight-twelve-depth54.json --first-high 54 --max-high 4 --gmp /tmp/weight-eleven-b16 --jobs 8 | cmp - results/weight-twelve-depth54-up-to-four-high.json
+python3 - <<'PY'
+import collections,json
+f='results/weight-twelve-depth50-six-clock'
+closed={r[0] for tag in ('51','53-56','58-59','61-64')
+        for r in json.load(open(f+tag+'.json'))['roots']}
+m=json.load(open('results/weight-twelve-depth54.json'))
+print(sorted(collections.Counter(12-u.bit_count() for row in m.values()
+    for u in row['none'] if u.bit_count()<=7 and u%(1<<50) not in closed).items()))
+PY
+# [(5, 727), (6, 259), (7, 30), (8, 1)]
+~~~
+
 ## Earlier sparse-tail cuts from one odd predecessor
 
 The sparse-tail induction can cut a node without finding a strict drop in its own orbit. Let $T$ be the positive shortcut map and $u>1$ an odd partial start. Suppose at clock $a$ its value $x=T^a(u)$ has $q\ge1$ odd departures, $x\equiv2\bmod3$, and $m_0=(2x-1)/3$ satisfies $0<m_0<u$ and $2\cdot3^{q-1}\le2^a$. For every integer $t\ge0$, the start $n=u+2^at$ has $T^a(n)=x+3^qt$. The odd start $m=m_0+2\cdot3^{q-1}t$ is smaller than $n$ and reaches that value in one step. Thus if $n$ is a least nonconvergent start, its next set bit above the partial root must be at a position less than $a$. If the root also has a literal strict-descent clock $j$, the recursion need only consider next positions below $\min(a,j)$. In particular, this proof does not assume that the merger-pruned branches themselves descend at $a$.
