@@ -1148,6 +1148,20 @@ g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weig
 /tmp/weight-eleven-b16 274877911207 5 2000 42 | cmp - results/weight-twelve-inner-hybrid-direct-pilot.txt
 ```
 
+### Two- and three-odd visits inside the sparse-tail tree
+
+Use the shortcut map on positive integers and the same sparse-tail induction. At each scanned forward site $x=T^a(u)$ of a partial root $u$, with $q$ odd departures, try the expanding two- and three-odd words $11,110,101,111,1110,1101,1011$, in addition to the one-odd rule. For any such word let $(b,r,C)$ be its shortcut length, odd count and affine numerator offset. Require $2^b x\equiv C\pmod{3^r}$, $0<2^b x-C<3^r u$, $r\le q$, and $2^b3^{q-r}\le2^a$. The first two conditions give the positive smaller visitor $m=(2^b x-C)/3^r$ realizing the word by the parity-residue identity. The other two give the lift $m+2^b3^{q-r}t$ for every start $u+2^a t$, $t\ge0$. It meets the lifted orbit and is still smaller. Consequently the same induction forbids next-bit positions at or above $a$ for a least nonconvergent start. A prefix that is inherited from a parent's literal trajectory may skip some earlier merger opportunities at the child; this does not omit an unproved branch, because a branch is cut only on a verified current closure.
+
+On the same depth-42 pilot $u=274877911207$, place five further bits at positions at least 42. The three-odd mode visits 683,406 partial nodes and 12,722,056 above-floor literals, with 43,159 below-floor skips and 262,408 merger cuts. This is 330,672 fewer literal visits than the one-odd mode (2,195,826 fewer than direct-only), with a largest observed literal clock of 658. Widths 12 and 16 give identical receipts. This compares tree sizes, not runtime, and the literal clock does not apply to merger-pruned starts.
+
+~~~sh
+g++ -O3 -std=c++17 scripts/weight_inner_hybrid_gmp.cc -lgmpxx -lgmp -o /tmp/weight-inner
+/tmp/weight-inner 274877911207 5 2000 42 3 | cmp - results/weight-twelve-inner-three-pilot.txt
+sed 's/unsigned B = 12/unsigned B = 16/' scripts/weight_inner_hybrid_gmp.cc >/tmp/inner-three-b16.cc
+g++ -O3 -std=c++17 /tmp/inner-three-b16.cc -lgmpxx -lgmp -o /tmp/inner-three-b16
+/tmp/inner-three-b16 274877911207 5 2000 42 3 | cmp - results/weight-twelve-inner-three-pilot.txt
+~~~
+
 ## Exact reuse of the inherited parity prefix
 
 For the shortcut map $T$ on positive integers, let $u$ be an odd partial start greater than one. A child adds exactly one bit and is $v=u+2^p$. For $0\le i\le p$, the shared parity prefix with $q_i$ odd departures gives

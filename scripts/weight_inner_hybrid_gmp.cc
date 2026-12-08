@@ -3,12 +3,14 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <string>
 #include <vector>
 #include <gmpxx.h>
 
 using Z = mpz_class;
 constexpr unsigned B = 12, N = 1u << B, DEFAULT_CAP = 2000;
 unsigned LIMIT = DEFAULT_CAP;
+bool MULTI = false;
 struct Rule { unsigned long mult, off, minmult; };
 std::array<Rule, N> rule;
 void make_rules() {
@@ -81,6 +83,26 @@ bool closure(const Z& n,const Z& top,const Z& x,unsigned q,unsigned t,Row& row) 
         row.bound=std::max(row.bound,(int)t);
         return true;
     }
+    // All two- and three-odd words starting odd with expanding slope.
+    struct Gate { unsigned r,b,D,A,C,residue; };
+    static const Gate multi[] = {
+        {2,2,4,9,5,8}, {2,3,8,9,5,4}, {2,3,8,9,7,2},
+        {3,3,8,27,19,26}, {3,4,16,27,19,13},
+        {3,4,16,27,23,20}, {3,4,16,27,29,17}
+    };
+    if(MULTI && q>=2)
+        for(const auto& g: multi) {
+            if(t<g.b || q<g.r) continue;
+            unsigned diff=t-g.b, excess=q-g.r;
+            if(diff ? excess>=min_odd[diff] : excess!=0) continue;
+            if(mpz_fdiv_ui(x.get_mpz_t(),g.A)!=g.residue) continue;
+            Z nom=g.D*x-g.C;
+            if(nom>0 && nom<g.A*n) {
+                ++row.merge_cuts;
+                row.bound=std::max(row.bound,(int)t);
+                return true;
+            }
+        }
     return false;
 }
 void visit(const Z& n,int left,int lo,Row& row,
@@ -128,13 +150,14 @@ void visit(const Z& n,int left,int lo,Row& row,
     }
 }
 int main(int argc,char**argv) {
-    if(argc!=4&&argc!=5)return 2;
+    if(argc<4||argc>6||(argc==6&&std::string(argv[5])!="3"))return 2;
+    MULTI=argc==6;
     LIMIT=std::stoul(argv[3]);
     Row row;
     make_rules();
     make_thresholds();
     const Z seed(argv[1]);
-    visit(seed,std::stoi(argv[2]),argc==5?std::stoi(argv[4]):22,row,seed,0,0);
+    visit(seed,std::stoi(argv[2]),argc>=5?std::stoi(argv[4]):22,row,seed,0,0);
     std::cout<<argv[1]<<" "<<row.prefixes<<" "<<row.completed<<" "
              <<row.below_floor<<" "<<row.bound<<" "<<row.literal_max<<" "
              <<row.witness<<" "<<row.merge_cuts<<"\n";
