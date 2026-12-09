@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{230+2b-R'})$ at `170 / 439` (§337), with $L=617500000$ | tiered quarter-reserve lattice, centered histogram and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(123/100)W(H)/(t^2 2^{230+2b^\#-R'})$ at `170 / 439` (§338), with $L=617500000$ | tiered quarter-reserve lattice, centered histogram and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§338 compresses the tiered 201.1-billion profile at width 617500000. Next: finish the same-profile fixed suffix or transfer to a verified 13-link witness.
 
 §337 closes the count at width 617500000. Next: check the smaller compatible propagation and seed frontier.
 
@@ -11152,3 +11154,31 @@ python3 scripts/lau_density_fclosing_tier_signed_nested.py 617500000 20110000000
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, the finite mixing and clock contributors, and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 338. Compress the 617500000 tiered-envelope window
+
+Use [§337 at 3f7b3869](https://github.com/1337isnot1337/collatz/commit/3f7b38696269d7ca05188513f21a315b351f738b)'s tiered eleven-envelope finite minimum, signed centered histogram, infinite phase and depth-36 selector. The compatible parameters are \(D_0=201100000000,\ d=225899652000,\ B<2^{141},\ \kappa=103,\ L=617500000,\ k=155708135840,\ J=493999953,\ G=412453147,\ \Delta>101/10000\). No 13-link propagation input is used.
+
+Set \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor2900M/2^{47}\rfloor-1\), and shorten only the interior spacings \(2\le i\le k-3\). Put \(r=3^{67}/(4900000000\,2^{74})\), \(x=(101/10000)(109861228/10^8)\), \(v=1/[r(1+x+x^2/2+x^3/6)]\) and \(A=2900^2m/2^{95}\). The positive Taylor coefficients bound \(3^{-\Delta}/\rho<v\). Keeping the end windows outside each compressed pair invokes §257's high-side debit at most 18 and preserves the complete-period zeros. The selector mass is \(>(1-v)q\) for \(q>3^{-206}\); the fixed-pair upper bound is \(q(1+3^{18}v)\). Arithmetic acceptance alone leaves the pair marginal uniform, so each triangle of probability \(U(U+1)/(2M^2)\) contributes to a union debit strictly below \(qA(1+3^{18}v)\). Using exactly the same \(v\) in both terms gives
+\[
+1-v-A(1+3^{18}v)>13/10^7 .
+\]
+The quadratic Taylor comparison (omitting \(x^3/6\)) does not certify this reserve at the same overlap.
+
+Put \(H=\lfloor Y/500000\rfloor-1,\ H_o=\lfloor(99/5000)Y\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b=E-246791556363,\ b^\#=b-mU\). At \(E-mU-j,\ 0\le j\le H+3\), separately charge the arithmetic-only last-coordinate debit \(\max(0,j-3)/M\) (§215). Since \(q/10^6>Y/(500000M)\), what remains exceeds \(s_j/M\), \(s_j=H+1-\max(0,j-3)\). Here \(H\ge0,\ H<M/4,\ U<M/16,\ k\ge6\), so the earliest terminal exceeds \(4D_0+3k+1\), earlier gaps are at least three and the final gap at least one. Arithmetic acceptance \((3/2)3^{-k}\) and multiplicity \(M^{k-1}\) give at least \((3/2)s_j2^{R'}\) seeds with \(R'=152393785961479609565\), from the same directed log floor as §337. After joint deletion of at most one periodic seed, there are at least \(s_j2^{R'}\) first-hit seeds of height at most \(t2^{b^\#-j}\) per terminal, with disjoint predecessor families by §215.
+
+Use the unchanged mass bounds \(Z\ge3.78553\cdot10^{-12},\ T\le4.093\cdot10^{-26}\) to get \(\mathfrak m=378552/10^{17}<Z-T\). The §223 three-annulus factor at addend \(230=141+89\) is \((1057/1024)2^{89}900\mathfrak m^2/(28\cdot489^2)>123/100\). With \(W(h)=(4^{h+5}-256-3(h+1))/9\), the counts for every positive integer \(N,t\) with \(3\nmid t\) go from
+\[
+\left\lfloor\frac{W(H_o)N}{t^2 2^{230+2b-R'}}\right\rfloor
+\quad\longrightarrow\quad
+\left\lfloor\frac{123W(H)N}{100t^2 2^{230+2b^\#-R'}}\right\rfloor .
+\]
+At \(N\ge100t2^{230+2b^\#-R'}/(123W(H))\), the first of the disjoint half-open annuli begins at \(N/32768>t2^{b^\#+B}\) because \(b^\#>(k-1)M/2,\ R'<2^{71},\ M>2^{145}\), and \(W(H)<2^{2H+7}\). The other two begin at \(N/1024,N/32\). Below onset the quotient is \(<1/t\) and its floor is zero. Count positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), retain the ordinary and accelerated floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
+
+The effective denominator's base-two exponent falls by more than \(641M/100\), since \(2mU>6416M/1000\) and \(2H_o+7<6M/1000\). Tower 30 and all stronger clock and local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_fclosing_tier_201100_relative_overlap.py | cmp - results/lau-density-fclosing-tier-201100-relative-overlap.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §337's compatible profile, and earlier histogram, selector, Fourier, overlap, census and clock contributors. The exact rational replay matched byte for byte; independent review of the splice is pending.
