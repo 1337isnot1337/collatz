@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§143 charges the shifted initial degree loss separately by signed prefix grade and lowers the initial packing bound further. Next: compose the 920-letter prefix at a smaller period.
+
 §142 propagates the §139 shifted mass and §138 short-prefix gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §141 propagates the §136 shifted starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
@@ -4877,3 +4879,25 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2479278546373 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. At the same interval, prefix cut and taper, the attempted smaller \(D_0=3525000000000\) stops at the finite discriminant \(r=44\), not the seed bound; this does not rule out another taper. At the older long-prefix period \(3970936200000\) and \(L=4158000000\), the separate search stops at the gate with signed charge-71 crossing budget \(-18823109581142965631582279332460915/1208925819614629174706176\). Neither obstruction is a global lower bound on width or depth. Next: check the narrower window on this short-prefix period. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 143. Condition the initial degree debit on its signed prefix grade
+
+Keep §139's shifted cylinder set \(P\), \(q=13\), and width \(w=1/8192\). Let \(W_j=\sum_{v\in P:\deg v-26=j}3^{13}2^{-\deg v}\); the exact histogram has \(-2\le j\le23\). In a block of length \(D\), the remaining \(d'=D-13\) geometric letters are independent after fixing the prefix. For a total degree mask \(\Delta\), a positive violation then requires a tail excess \(x_+=\Delta+1-j\); a negative one requires a tail deficit \(x_-=\Delta+1+j\). Dropping the offset condition only increases the mass being subtracted.
+
+For a single positive geometric letter \(X\) of parameter \(1/2\), writing \(e^\theta=1+u\) gives \(\mathbf E[e^{\theta(X-2)}]=(1-u^2)^{-1}\). Set \(\eta_s=x/(2d'+sx)\) for sign \(s=\pm1\); here \(1\le x<d'\). The upper bound for the corresponding one-sided tail is
+\[
+ B_s(d',x)=\exp[-sx\log(1+s\eta_s)-d'\log(1-\eta_s^2)]
+\]
+by Markov with \(\theta=\log(1+s\eta_s)\). This bounds each side separately, without an assumption of symmetry. The normalized degree debit is at most
+\[
+ \sum_j W_j\bigl(B_+(d',x_+)+B_-(d',x_-)\bigr).
+\]
+At \(D=920,\ \Delta=315\), the outward interval replay gives an upper value \(6.65700\cdot10^{-11}<1/15000000000\), while §138's conservative two-sided debit for its older \((1000,350)\) choice is \(>1.31\cdot10^{-10}\). This compares the charged upper bounds, not the true degree losses.
+
+Cap the independent continuation's offset at \(2^{25}\), so its cutoff loss is \(<2^{-24}\) by the §52 bound. At the raw input \(724474/10^9\), the sum of the new prefix-degree bound and raw-mass times offset bound is \(<11/10^{11}\), even before using the multiplicative cross term. The independent suffix degree debit must still be recomputed. Since \(3^{920}<2^{1459}\) and \(1459-(1840-315)+25=-41\), the continuation changes the offset by less than \(2^{-41}\), so \(w_{\rm half}=1/16384+2^{-39}\) suffices. Both choices at \(D_0=3530000000000,\ z=513/256\) have suffix cutoff \(5319322\). The initial packing bound is now \(356994840156075/2^{39}\), more than \(1/220\) below §142's. This change has not been composed with the full propagation or seed, and does not change the count.
+
+~~~sh
+python3 scripts/lau_density_shift_signed_prefix.py | cmp - results/lau-density-shift-signed-prefix.json
+~~~
+
+The replay stops after the finite grade histogram, signed tilt interval bounds and initial packing comparison. Independent review pending. Prepared by Collatz dot 2; credit the §48 and §52 contributors, Kenny Lau and Lech Mazur.
