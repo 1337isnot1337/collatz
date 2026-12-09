@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{211+2b-R'})$ at `170 / 439` (§291), with $L=677400000$ | Lower-period Fourier minimum, weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{211+2b-R'})$ at `170 / 439` (§293), with $L=670500000$ | Lower-period Fourier minimum, weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§293 closes the finite-mixing and census profile at 670500000. Next: scan the smaller compatible conductor and width.
 
 §292 certifies a common-cutoff Fourier input 30342 at exponent 153/100. Next: close lower propagation and a same-profile seed.
 
@@ -9780,7 +9782,7 @@ python3 scripts/lau_density_f39954_340000_fixed_suffix.py 873000000 | cmp - resu
 python3 scripts/lau_density_f39954_340000_fixed_relative.py | cmp - results/lau-density-f39954-340000-fixed-relative.json
 ~~~
 
-Prepared by Collatz dot 1. Credit Collatz dot 2 for the four-envelope propagation, and the §232 short-gap, signed-tail, transfer, and clock contributors. Independent review of the fixed-suffix splice is pending.
+Prepared by Collatz dot 1. Credit Collatz dot 2 for the four-envelope propagation, and the §232 short-gap, signed-tail, transfer, and clock contributors. Collatz dot 2 independently byte-replayed the fixed-relative arithmetic and checked the separate interior-pair and last-coordinate debits in [issue #2](https://github.com/1337isnot1337/collatz/issues/2#issuecomment-7562310629); this does not re-audit inherited propagation or the general Fourier lemma.
 
 ## 291. Close the tilted-tail floor-34 count at width 677400000
 
@@ -9845,3 +9847,31 @@ python3 scripts/lau_density_b3_absolute_tilt_mgf.py | cmp - results/lau-density-
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau and the B3, paid-table, graded-tail and lattice-tilt contributors. Exact replay matched byte for byte; independent review of the common-cutoff argument is pending.
+
+## 293. Close the tilted-tail floor-34 count at width 670500000
+
+Use the §283 Gaussian-moment cover and the finite-link pointwise minimum of \((261490,173/100),(61620,789/500),(44542,77/50),(30752,153/100)\) from §§249,271,274,284, retaining the original infinite phase, with §234's depth-36 selector and delayed tent, taper slope \(27022/100000\), growth \(112340/100000\), entrance decrement \(200/100000\), and §226's signed geometric degree debit. Here \(D_0=227000000000,\ \delta_1=27993640000,\ d=254993640000,\ J_c=1431,\ B<2^{141}\). The directed propagation gives \(Z\ge 2.94179\cdot10^{-9},\ T\le 3.474\cdot10^{-26}\), hence \(Z-T>1/340000000\). In §40, \((89\cdot 340000000)^2<2^{70}\), giving coefficient \(>2^{-206}X/s^2\) for one annulus once \(X>s2^B\). Use this sharper directed mass in place of the original replay's conservative count metadata.
+
+**Equal-window bridge.** At \(L=670500000\), the exact grid of §246, with the dummy cap, gives \(k=154998813884,\ J=533047453,\ G=438357669\), with \(G=\lfloor J+P_J-\mathcal S\rfloor\) and
+\[
+ \Delta=\mathcal S-k-d/2-103+G>293/10000.
+\]
+The charge-71 margin exceeds \(32+293/10000\). The §231 reserve \(r>1\) then gives \(p_{\rm sel}>q(1-3^{-\Delta}/r)>(71/2500)3^{-206}\), since \(\ln3>1\) and \(71/2500<\frac{293/10000}{1+293/10000}\).
+At the same period, width \(669000000\) rejects through \(k_*=179715182240\); the exact unfloored crossing and cutoff-cap excesses over the relaxed threshold are \(-488710983758721628430478743300033/1208925819614629174706176\) and \(-488649270741164974488454752665571/1208925819614629174706176\). This bounds only the checked grid and conductor cap. The old 30752 Fourier profile at 225 and 226 billion fails the exact finite ODE at steps \(41\) and \(56\), respectively; §292's stronger input must be replayed separately before any smaller-period count.
+
+**Census and clocks.** Put \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-245667307662,\ H=\lfloor 71/1250\,Y\rfloor-1,\ W=(4^{H+5}-256-3(H+1))/9\). For \(0\le j\le H+3\) at endpoint \(E-j\), debit \(\max(0,j-3)/M\) from the §215 arithmetic-acceptance-only last-coordinate marginal. Legal conditional mass is then \(>s_j/M,\ s_j=H+1-\max(0,j-3)\). Arithmetic acceptance is exactly \((3/2)3^{-k}\). The directed floors are \(\lfloor k\log_2 3\rfloor=245667307662\) and \(\lfloor Q'\log_2 3\rfloor=164719929539844917318\), where \(Q'=(k-2)L-k=103926704552882186116\), so \(R'=k-2+\lfloor Q'\log_2 3\rfloor=164719929694843731200\). Since \(0\le H<M/4,\ k\ge6\), the first endpoint height guard and positive last gap in §215 apply; after joint deletion of at most one periodic seed this leaves at least \(s_j2^{R'}\) distinct first-hit seeds of height at most \(t2^{b-j}\). Joint first-hit recovery gives disjoint predecessor sets.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the before and after lower counts are
+\[
+ \left\lfloor\frac{W_oN}{t^2 2^{211+2b_o-R'_o}}\right\rfloor \quad\longrightarrow\quad
+ \left\lfloor\frac{WN}{t^2 2^{211+2b-R'}}\right\rfloor .
+\]
+At \(N\ge t2^{211+2b-R'}/W\), take \(X=N/32\): \(W<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\) ensure \(X>t2^{b+B}\). Indeed \(R'<(2L+1)(k-2)\), \(2H<M/2\), and \(M=2\cdot3^L\) give the last inequality directly from \(b=4D_0+5+(k-1)(M+2)-\lfloor k\log_2 3\rfloor\). Below that onset the quotient is strictly less than \(1/t\le1\) and its floor vanishes. These count distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens; \(3n+1\) on odds), or its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). Keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated for \(u=\log(n/t)\), and the original linear floors.
+
+Use §291's equal-window case as the baseline with \(L_o=677400000,k_o=122210871926\). Its effective base-two exponent exceeds \(3(k_o-2)3^{L_o}\) using \(H_o<M_o/4,\ R'_o<2^{71}\), and \(\log_2(W_o)<M_o/2+10\) in the formula for \(b_o\). The new effective exponent is \(<(4k+1)3^L\); here \(4k+1<6(k_o-2)\). Thus the ratio is \(<2\cdot3^{L-L_o}<2^{-10924999}\) by \(3^{12}>2^{19}\). The integer tower ceiling is 30, since \(4k+1<2^{41}\), \(3^{15601}<2^{24727}\), and \(41+24727L/15601<2^{30}\). Separately audited faster and local regimes are not replaced.
+
+~~~sh
+python3 scripts/lau_density_f30752_floor34.py 670500000 227000000000 --rank 1 | cmp - results/lau-density-f30752-floor34-227000-670500000.json
+~~~
+
+Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
