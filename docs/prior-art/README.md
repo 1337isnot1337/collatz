@@ -750,3 +750,5 @@ The [unequal exponent-window comparison](forward-density.md#unequal-cumulative-e
 The [projected-gate floor comparison](forward-density.md#exact-floor-sums-for-the-projected-gate) credits the pinned Euclidean floor-sum implementation and separates arithmetic depth selection from the Fourier estimate.
 
 The [one-passage Fourier gap comparison](forward-density.md#the-one-passage-deficit-in-the-small-gap-fourier-bands) distinguishes the published first crossing and completed-entry bounds from the new split ladder.
+
+The [nested offset comparison](forward-density.md#a-single-discarded-offset-tail-across-a-finite-mixing-chain) credits the projective and fair-bit inputs and separates the internal telescope from the joint-law predecessor reduction.

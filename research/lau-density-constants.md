@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§299 telescopes nested offset remainders and propagates at 211 billion. Next: close a same-profile seed.
+
 §298 compresses the §297 relaxed-gate window using the exact reserve even when the seed margin can be negative. Next: check reduced physical widths on the 222-billion fixed suffix or transfer to a compatible shorter witness.
 
 §297 closes the finite-mixing and census profile at 660000000. Next: scan the smaller compatible conductor and width.
@@ -10051,3 +10053,30 @@ python3 scripts/lau_density_f30342_222000_relative_overlap.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1. Credit Collatz dot 2 for the compatible 660M propagation and relaxed seed, and the prior overlap, transfer, and clock contributors. Independent review of this splice is pending.
+
+## 299. Telescope nested offset tails inside each finite mixing chain
+
+Use a single infinite fair-bit realization of the geometric word for a finite projection chain \(m_0<\dots<m_l=Q\). Let \(P_i\) be conditional averaging to \(G_{m_i}\), acting on densities on \(G_Q=\mathbb Z/3^Q\), and let \(\nu_E\) denote the subprobability law of \([\operatorname{off}(W_{\le Q})]_Q\) restricted to an event \(E\) in that realization. Events need not be measurable on \(G_Q\). For a link ending at \(n_i=m_{i+1}\), use the increasing padded bit depth \(N_i=\lceil n_i\log_2 3\rceil+40\) from the finite rank estimate. If \(s_1<s_2<\cdots\) are successive success positions, set \(O_i=\sum_{s_j\le N_i}3^{j-1}2^{-s_j}\). Keep **one common** \(20\le X\le 2\min_i n_i^2\) and discard the offset event \(B_i=\{O_i>X\}\). This is a prefix event, so on the retained portion the fresh tail in Lau v2 (4.11) is still independent of the exposed bits. One must not impose a cutoff on the full offset inside each local Fourier estimate.
+
+The \(O_i\) are nondecreasing pathwise, so \(B_i\subseteq B_{i+1}\) and \(\nu_{B_i}\le \nu_{B_{i+1}}\) as measures on the *same* group. The exact identity
+\[
+ \sum_{i=0}^{l-1}(P_{i+1}-P_i)\nu_{B_i}
+ =P_l\nu_{B_{l-1}}-P_0\nu_{B_0}
+ -\sum_{i=1}^{l-1}P_i(\nu_{B_i}-\nu_{B_{i-1}})
+\]
+and positivity of each difference show that the sum has \(L^1\) norm at most \(2\Pr(B_{l-1})\). This payment does not accumulate by the number of knots. The last head is a sum of at most \(N_{l-1}\) positive terms and thus bounded by \(\operatorname{off}(W_{\le N_{l-1}})\). The existing §34 uniform bound gives \(\Pr(B_{l-1})\le C_0/(X+c_0)\) with \(C_0=193/100,c_0=31/20\). The separately clipped ranks on \(B_i^c\) still cost at most \(8n_i^{-2}\) per link under the unchanged \(\gamma=1\) guard.
+
+For each retained term use its **own** head, bit rank, Fourier conductor and histogram coefficient from §283. Projectivity of the residue of each fixed word gives the correct \(G_{n_i}\) restriction; the application of \(P_{i+1}-P_i\) remains in its orthogonal Fourier band. Thus the §13 Pythagorean retained sum and \(L^1\) remainder can be bounded by
+\[
+ A(X)^2=\sum_i K_i\bigl[2(C_i-c_0)+2C_i\log((X+c_0)/C_i)+2^{-40}\bigr],\qquad
+ R(X)=8\sum_i n_i^{-2}+\frac{2C_0}{X+c_0},
+\]
+where \(K_i=(\Lambda_i B_{{\rm bin},i})^2\) is the retained Fourier and binomial coefficient and \(C_i\) is the directed conditional cap for the rank sum. The old offset charge at a common \(X\) was \(2lC_0/(X+c_0)\). For a block histogram cap \(H\) use the same \(\alpha=\sqrt H\,A(X)\), \(\beta=H R(X)+\text{degree debit}\) in the exact ODE. A candidate improvement minimizes a directed evaluation of \(h\alpha^2+w\alpha+\beta\) by trying the scalar update \(X+c_0=C_0/[(h+w/(2\alpha))\sum_i K_iC_i]\), clipped to the legal interval. Any evaluated point is valid; convergence or optimality is not required. The infinite-phase argument is unchanged. The telescope is internal to one chain and makes no identification of histograms or cutoffs across different propagation blocks.
+
+**Compatible propagation only.** On §292's \(30342\) profile and the unchanged §296 masks and clocks, the finite nested-offset chain passes at \(D_0=211000000000,\delta_1=26020520000,d=237020520000\). It gives \(Z\ge3.12973\cdot10^{-9},\ T\le3.835\cdot10^{-26}\), \(J_c=1431,\ B<2^{139}\), and 170/439. The same profile at 190 and 200 billion fails the finite ODE at \(r=19,24\), respectively. No smaller predecessor count is asserted from this input until a compatible seed and census pass.
+
+~~~sh
+python3 scripts/lau_density_f30342_nested_offset.py 630000000 211000000000 --propagation | cmp - results/lau-density-f30342-nested-offset-211000-propagation.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's fair-bit head decomposition and projectivity and the §13 and §283 histogram and rank contributors. Exact propagation replay matched byte for byte. Independent review of the common-sample telescope is pending.
