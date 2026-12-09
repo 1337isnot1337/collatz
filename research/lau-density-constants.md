@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§277 uses a split raw/closing tail and gives 39954 at exponent 153/100. Next: check the compatible propagation range.
+
 §276 closes the 350-billion floor-35 count at width 893000000. Next: close a narrower compatible period.
 
 §275 compresses the §272 two-envelope witness by more than $29M$ in the base-two denominator exponent. Next: check the fixed-suffix bridge on the verified lower-floor propagation of §273 and compare with any complete smaller-period seed.
@@ -9303,3 +9305,30 @@ python3 scripts/lau_density_f61620_floor35.py 893000000 350000000000 --rank 1 | 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 277. Separate the raw crossing and closing delay in the Fourier ladder
+
+For the horizontal advance of the paid first passage over \(\ell=\omega+\Delta\), use the representation by raw letters in [Lau v2, Definitions 10.1 and 10.5, Lemma 10.6](https://hexagonmath.org/pdf/2610.00249v2#page=30). Write \(K\) for the first raw index with cumulative degree \(>\ell\), and \(R\) for the first closing index \(i\ge K\). A raw letter is the sum of two independent geometric \(1/2\) variables on the positive integers. Consequently, for \(k\ge1\),
+\[
+ \Pr(K>k)=\Pr(\operatorname{Bin}(\ell,1/2)\ge2k).
+\]
+At the stopping index \(K\), the later raw letters are independent of the prefix; each closes with probability \(q(4)+q(5)=5/16\). Thus \(\Pr(R-K>r)\le(11/16)^r\) for integer \(r\ge0\), including the case that the crossing letter already closes. The paid measure is bounded by this raw probability measure for the tail estimates; this does not assume independence of the reward and the delay.
+
+In a band with \(\ell\le wm+\Delta\), fix separate parameters \(\alpha,\beta>0\) at threshold \(m_c\), with \(\alpha m_c>1\). Put \(k=\lfloor\ell/4+\alpha m\rfloor\), \(r=\lfloor\beta m\rfloor\). The bad raw event has probability at most \(\exp(-8(\alpha m-1)^2/\ell)\) by one-sided binomial Hoeffding, since \(2k-\ell/2\ge2\alpha m-2\); for \(\ell=0\) the event is empty. The bad closing event has probability at most \((16/11)\exp(-\beta m\log(16/11))\). Outside their union, \(R\le\ell/4+(\alpha+\beta)m\). The §194 boundary reduction and the same paid mass \(q_i\) give the good factor \(q_i\mathrm{rem}^{-A}\) with
+\[
+ \mathrm{rem}=1-w/4-\alpha-\beta-(\Delta+14)/(4m_c).
+\]
+For the bad factors use \(m^A e^{-c_1m}\) and \((16/11)m^A e^{-c_2m}\), with \(c_1=8(\alpha-1/m_c)^2/(w+\Delta/m_c)\), \(c_2=\beta\log(16/11)\). Both decrease beyond \(m_c\) if \(c_jm_c\ge A\). The directed checks put each below \(\epsilon_i/2\) and the good factor below \(1-\epsilon_i\). No stronger bound on the paid mass or additional assumption about the terminal projector is used.
+
+At \(A=153/100\), the exact six-band ladder uses \(L_B=199729/10,\ m_1=19972,\ J_{\min}=19977\), heights \(24,24,24,22,19,0\), and cutpoints \(320975,313432,266341,92233,1411,0\) from high to low. The §249 paid-base test, the white test, and the final \(D_F^{\rm eff}=2L_B+8=39953.8\) step are unchanged. Hence
+\[
+ |\widehat\mu_x(\xi)|\le(39954/x)^{153/100}
+ \qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+Its ratio to §274's power increases as \(x^{1/100}\) and is below \(24/25\) through \(2^{33}\), as checked by integer powers. Preserve all the older Fourier bounds where they are smaller. This is an intermediate Fourier result: no new predecessor count until a corresponding period and seed pass.
+
+~~~sh
+python3 scripts/lau_density_b3_raw_closing_ladder.py | cmp - results/lau-density-b3-raw-closing-ladder.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's raw/hold law and the preceding B3 auditors and table contributors. The exact ladder replay matched byte for byte; independent review of the new horizontal-tail split is pending.
