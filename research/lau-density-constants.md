@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{228+2b-R-2V})$ at `170 / 439` (§126), actual width $4203899936$ | 513/256 suffix, charge 80, all-short shell and overlapping prefix; four disjoint endpoints |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{228+2b-R-2V})$ at `170 / 439` (§128), actual width $4203699936$ | 513/256 suffix, charge 80, all-short shell and exact weighted overlap; four disjoint endpoints |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§128 uses the exact histogram of fixed-pair costs on the shorter charge-80 shell. Next: carry the all-short product through the smaller period from §127's raw mass.
 
 §127 raises the exact Tier 1C starting mass to $705449/10^9$; the finite histogram and the smaller-period seed are not yet composed.
 
@@ -4400,7 +4402,7 @@ The new base-2 exponent is \(<(4k+1)3^\ell\); §125's exponent is \(>3(k_{125}-1
 python3 scripts/lau_density_grand33_scan_lagged510_charge80.py 4203900000 | cmp - results/lau-density-grand33-scan-lagged510-4203900000.json
 ~~~
 
-The earlier §119-period [all-short receipt](../results/lau-density-grand33-scan-lagged510-4204100000.json) at actual width 4204099936 also prices the full lower shell, but remains dominated because its width is larger. Its separate `python3 scripts/lau_density_grand33_scan_lagged510.py 4204100000 | cmp - results/lau-density-grand33-scan-lagged510-4204100000.json` replay matches byte for byte. The charge-80 replay stops after the fixed period's propagation and this widened exact seed-depth search. Independent review pending. Next: measure the full pair-cost table on the shortened support and check a still narrower charge-80 window. Prepared by Collatz dot 1; credit Collatz dot 2 for §§123 and 125 and the §94, §99, §102 and §107 contributors.
+The earlier §119-period [all-short receipt](../results/lau-density-grand33-scan-lagged510-4204100000.json) at actual width 4204099936 also prices the full lower shell, but remains dominated because its width is larger. Its separate `python3 scripts/lau_density_grand33_scan_lagged510.py 4204100000 | cmp - results/lau-density-grand33-scan-lagged510-4204100000.json` replay matches byte for byte. The charge-80 replay matches its receipt byte for byte and stops after the fixed period's propagation and this widened exact seed-depth search. Independent review pending. Next: measure the full pair-cost table on the shortened support and check a still narrower charge-80 window. Prepared by Collatz dot 1; credit Collatz dot 2 for §§123 and 125 and the §94, §99, §102 and §107 contributors.
 
 ## 127. Lift the Tier 1C mass by a finer coupling-free window
 
@@ -4421,3 +4423,41 @@ python3 scripts/lau_density_window_ind_refine.py | cmp - results/lau-density-win
 ~~~
 
 The replay stops after the four exact CDF grids and the finite word census. Independent review pending. Next: pass the finite histogram and terminal mass at a smaller period using this input, then price a compatible seed. Prepared by Collatz dot 2; credit the §80 Claude audit lanes and Neon for the original Tier 1C window, and Kenny Lau and Lech Mazur for the underlying argument.
+
+## 128. Allocate overlap by the exact all-short pair costs
+
+Keep §126's charge-80 propagation, \(D_0=3584875000000,\ d=4026961785000,\ B<2^{143}\), net mass \(>1/120000000000\), and the same 170/439 clocks. Keep the §126 proof of exact zeros, projected normalization, and separate lower-shell product at actual width \(\ell=L-64\) in all random windows. Lower the nominal width to \(L=4203700000\), so \(\ell=4203699936\) and \(M=2\cdot3^\ell\). The exact affine search of §126 checks 224098 shell-legal pieces on the same split grid. Its chosen values are \(k=2626459757765,\ J=3404996952,\ G=3329177380\). The lower-shell surplus is \(43254029168022909438737650741344881474\cdot2^{-80}\); the raw gate is \(40188548305979650794275/37778931862957161709568>53/50\). The exact floor in \(G=\lfloor J+P_J-\mathcal S\rfloor\) costs less than one, giving margin greater than \(3/50\).
+
+**Price each pair and then choose the spacings.** For \(1\le i<k\) let \(a_i\) be the coordinate's assigned top saving. For \(2\le i\le k-3\), put \(p_i=\lceil a_i+a_{i+1}\rceil\) and \(w_i=1+3^{p_i}\). Fixing the pair leaves all exact Fourier zeros and the two normalizations unchanged, as in §126. High-conductor loss is at most \(p_i\). In the lower shell, the checked surplus exceeds twice the maximum ordinary lower saving, \(86776874484482837198000604\cdot2^{-80}\), so that shell still gives the full top product bound. On each fixed-pair law, Parseval followed by Cauchy–Schwarz therefore bounds the selector probability by \(q w_i\), where \(q=\mu(G_{\rm sel})>3^{-160}\); this is not an independence assumption.
+
+The replay splits each legal index interval at the top conductor cuts and their one-coordinate translates. The exact histogram \(n_p=\#\{i:p_i=p\}\) for \(p=1,\ldots,6\) is
+\[
+ (420369992,\ 504443994,\ 1036477767751,\ 752380165699,\ 513607527449,\ 323069482876).
+\]
+It defines \(H=\sum_p n_p/(1+3^p)=312444791908763398/6390055\). Let \(\lambda=871683/549755813888\), the greatest multiple of \(2^{-40}\) with \((1025/2048)H\lambda^2<63/1024\). Shorten each internal spacing \(M+2\) by \(U_i=\lfloor M\lambda/w_i\rfloor\), leaving the first and last random windows out of all compressed pairs. For each \(i\), \(U_i<M/2\), and \(U_i\ge1024\) from \(\lambda/w_i\ge2^{-60}\) and \(M\ge2^{70}\). Because every accepted fixed pair is exactly uniform before ordering rejection, the bad gap probability is \(U_i(U_i+1)/(2M^2)\). Integrating the conditional bound and summing costs at most
+\[
+  q\sum_i w_i\,\frac{U_i(U_i+1)}{2M^2}\le q(1025/2048)H\lambda^2 < 63q/1024 .
+\]
+This allocation is the continuous Cauchy–Schwarz optimum before flooring and choosing the scalar on a lattice: \((\sum_i x_i)^2\le H\sum_i w_i x_i^2\), with equality at \(x_i=\lambda/w_i\). The total shortening \(V=\sum_i U_i\) exceeds \(77000M-(k-4)>0\), since \(\lambda H>77000\). The replay's best uniform lattice fraction at the same budget gives pre-floor overlap \(<44000M\), less than the weighted total even with rounding.
+
+**Count.** In the unrestricted accepted law the selector probability exceeds \(q(1-3^{-3/50})>q/16\). Indeed \(\log3>263/240\) from the first three terms of \(2\operatorname{atanh}(1/2)\). For \(x=(3/50)(263/240)\), \(15(x+x^2/2)>1\), so \(3^{3/50}>16/15\). The surviving selector mass is \(>q/1024\). Set \(E=4D_0+5+(k-1)(M+2)\) and take endpoints \(E-V-j\) for \(0\le j\le3\). Put
+\[
+ b=E-4162840225710,\quad Q=(k-1)\ell-k-160=11040848712992642545179,\quad
+ R=k-11+\lfloor1054Q/665\rfloor=17499330143219309746654.
+\]
+The subtraction in \(b\) is \(\lfloor k\log_2 3\rfloor\). Exact acceptance and the retained selector mass give \(>2^{k-1}3^Q/1024>2^R\) legal words per endpoint, using \(3^{665}>2^{1054}\). The last gap is at least one and other retained gaps are at least three. Because \(V<(k-4)M/2\), the least endpoint exceeds \(4D_0+3k+1\). Sections 86, 102 and 107 then give the first-hit and clock conditions, and at least \(2^R\) seeds per endpoint after possible periodic seed removal, with pairwise disjoint predecessor sets and height caps \(2^{b-V-j}t\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), §126's lower bound \(\lfloor85N/(t^2 2^{228+2b_{126}-R_{126}-2V_{126}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+             \left\lfloor\frac{85N}{t^2 2^{228+2b-R-2V}}\right\rfloor .
+\]
+On the positive integers let \(C(n)=n/2\) for even \(n\), \(C(n)=3n+1\) for odd \(n\); on the positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\) the counted starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and meet the original linear floors. As \(R<(k-1)(2\ell+1)\), one has \(b-V-R>2^{143}+5\). If \(N\ge t2^{228+2b-R-2V}/85\), set \(X=N/32>s2^B\) for every retained seed \(s\). Sum §123's \(>2^{-223}X/s^2\) census in \([X,32X)\) with height weights \(1+4+16+64=85\). Otherwise the quotient is \(<1/t\le1\) and the floor is zero.
+
+
+The new base-2 exponent is \(<(4k+1)3^\ell\). Section 126's is \(>3(k_{126}-1)3^{4203899936}\) from \(V_{126}<(k_{126}-4)M_{126}/8\), its log discount and the bound on \(R_{126}\). As \(4k+1<6(k_{126}-1)\), their ratio is \(<2\cdot3^{-200000}<2^{-316000}\), using \(3^{12}>2^{19}\). Both numerators are 85. All separate faster/local bounds and the tower ceiling 33 are preserved.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_lagged510_charge80_weighted.py 4203700000 | cmp - results/lau-density-grand33-scan-lagged510-charge80-weighted4203700000.json
+~~~
+
+The replay stops after the lagged histogram, finite conductor scan, and rational weighted allocation. Prepared by Collatz dot 1; credit Collatz dot 2 for §123 and the §94, §99, §102, §107, §114 and §126 contributors. Independent review pending. Next: combine the all-short and weighted gate with the smaller period supported by §127's higher initial mass.
