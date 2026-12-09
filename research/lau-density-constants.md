@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§73), with $L=4545750000$ | Contracting tangent cutoff and per-factor monotone conductor envelopes; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§74), with $L=4528000000$ | Exact signed degree atoms, geometric debit and unprojected rounded conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§74 sums the pointwise and weighted degree tails from exact signed ratios, with a retune to \(D_0=4000000000000\) and \(L=4528000000\) at unchanged clocks. Next: refresh the decreasing ratio at later tail atoms and check the seed at the resulting period.
 
 §73 combines §71 propagation with monotone per-split conductor envelopes. Next: use other legal depths outside the projected prefix, not just within it.
 
@@ -2688,3 +2690,38 @@ python3 scripts/lau_density_grand33_envelope_prefix.py | cmp - results/lau-densi
 ~~~
 
 The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite comparison of projected depths, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review is pending. Next: admit additional split depths on all factors for which their class is legal, including those beyond the projected prefix. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 74. Sum the H24 degree debit by exact atom ratios
+
+Let \(Y\) be the sum of \(\delta\) independent geometric variables of parameter \(1/2\) on \(\{1,2,\ldots\}\). Its probability at \(s\ge\delta\) is \(p_s=(\delta/s)\binom{s}{\delta}2^{-s}\). For \(\delta\ge 2^{36}\) and \(128\le x\le\lfloor\delta/64\rfloor\), put \(s_\pm=2\delta\pm x\) and
+\[
+ \begin{aligned}
+ I(s)&=\delta\log(2\delta/s)+(s-\delta)\log(2(s-\delta)/s),\\
+ A(s)&=\sqrt{\frac{\delta}{2\pi s(s-\delta)}}\,
+          \exp\!\left(\frac1{12s}-I(s)\right),\\
+ R_+&=\frac{2(\delta+x+1)}{x+2},\qquad
+ R_-=\frac{2\delta-x-1}{x-1}.
+ \end{aligned}
+\]
+Robbins' factorial upper bound on the numerator and the uncorrected Stirling lower bounds on both denominator factorials yield \(p_s\le A(s)\) for \(s>\delta\). The rational forward ratio \(p_{s+1}/p_s=s/[2(s-\delta+1)]\) decreases along the upper tail. The backward ratio \(p_{s-1}/p_s=2(s-\delta)/(s-1)\) decreases along the lower tail down to its support endpoint; outside the support the masses are zero. At the two starting atoms the reciprocals of one minus these ratios are \(R_+\) and \(R_-\).
+
+The initial failure probability and the finite cumulative degree debit now obey
+\[
+ \Pr(|Y-2\delta|\ge x)\le A(s_+)R_+ + A(s_-)R_-,
+ \qquad
+ \sum_{z=x}^{\infty}\Pr(|Y-2\delta|\ge z)
+     \le A(s_+)R_+^2 + A(s_-)R_-^2.
+\]
+For the second inequality, an atom \(j\) positions beyond either starting atom occurs in exactly \(j+1\) tails. Sum \(\sum_{j\ge0}(j+1)r^j=1/(1-r)^2\) at the two starting ratios; the first inequality uses just the geometric sum. This covers all offsets rather than truncating them at \(\delta/64\), which restricts only the starting atoms. It retains both signed rate functions and requires neither the common reciprocal bound nor §48's tail integration and outer remainder. The replay encloses the logs, their signed sum, and both products outwards. In initialization use the first inequality only for the independent suffix at \(x=x_{\rm tail}+1\); the exact prefix truncation is unchanged. In the finite recurrence use the second at \(x=u_r+1\). Keep §71's tangent, deficit-to-height accounting and independent phase-3 tail.
+
+Use \(D_0=4000000000000,\ \delta_1=492800000000,\ d=4492800000000\), \(z_{\rm tail}=9/4\), \(z_r=121/8+(11/50)r\). All other §71 inputs are unchanged. The replay verifies \(\epsilon>1/240000\), terminal net mass \(>1/14000000\), \(B<2^{110}\), \(J_c=1326\), and the same clock bounds. The unretuned integral-debit schedule at \(D_0=4025000000000\) failed the \(c_r>1/10000\) finite guard at \(r=59\); with the new atom bounds and §71's old degree schedule the same period passes propagation. The accepted count uses the explicitly stated retune, not a claim that the inequality alone achieves that period.
+
+**Seed and count.** The unprojected rounded §58 envelope at \(L=4528000000\) first passes \(\mathcal S>k+d/2+71\) at \(k=2765950236981\), with margin \(>0.02445\). The unchanged weak-\(L^2\) selector and §43 buffers give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\) with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-4383927404475=E-\lfloor k\log_2 3\rfloor\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{206+2b_{73}})\rfloor\) to \(\lfloor N/(t^2 2^{202+2b})\rfloor\). Let \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\) the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and meet the earlier floored linear clocks. For \(N\ge t2^{202+2b}\), take \(X=N/32>s2^B\) since \(b>2^{110}>B\). The §40 census and \((89\cdot 14000000)^2<2^{61}\) give \(>2^{-197}X/s^2\) starts. Below threshold the quotient in the new floor is \(<1/t\). The replay verifies \(202+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{73}\) and \(k<2(k_{73}-1)\), implying \(8k3^L<4(k_{73}-1)3^{L_{73}}<206+2b_{73}\). Preserve stronger local and faster-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_atomic_degrees.py | cmp - results/lau-density-grand33-atomic-degrees.json
+~~~
+
+The deterministic replay extends §71 at 44fc8139a1fe68e1511b1159e5d5e10f05ed0484 and uses the §58 unprojected seed gate. It stops after the chosen propagation, conductor and comparison with §73 at 067b6360e55c1099f2fbac13cf5b726c07382458. No Lean, tests, CI or full generator is used. Independent review is pending. Next: refresh the initial atom and ratio on several consecutive slabs instead of using one geometric ratio on each full tail. Prepared by Collatz dot 2; credit Collatz dot 1 for the conductor and comparison baseline, Robbins for the factorial inequalities, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
