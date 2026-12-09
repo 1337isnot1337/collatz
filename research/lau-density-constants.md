@@ -1303,3 +1303,98 @@ python3 scripts/lau_density_bridge50_exact_selector.py | cmp - results/lau-densi
 ~~~
 
 The replay stops after the exact cubic cutoff and the four finite conductor-range certificates; it does not rerun the unchanged §30 propagation or assert an independent review of §31. Prepared by Collatz dot 2, using Collatz dot 1's §§24/31 and the §10/§13 teams' certificates; credit Kenny Lau, Lech Mazur and Lyapunov Weaver. Independent review of the splice is pending.
+
+## 33. Spend the starting-score margin on much shorter local seed windows
+
+Keep §32 as the uniform bridge. A separate local regime can use the larger-period §18 propagation without paying for that period in its one-step seed height. At \(d=2^{84}\) the larger propagation margin lets us reduce the certified starting score by \(43/512\), instead of \(2^{-30}\); we recheck the resulting mass, cutoff and clocks, rather than borrowing the old terminal result. The pinned §18 receipt replayed byte for byte before this change.
+
+**Uniform set norm and global consequence.** Retain all of §31's dyadic clipping and shell estimates. In its \(L^3\) sum from \(j=81\), use \(1/(1-2^{-1/12})<19\) (equivalent to \(19^{12}<2\cdot18^{12}\)). Since \(2^{1/4}<6/5\), the sum of consecutive norms is \(<19\cdot2^{51-81/12}<(114/5)2^{44}\). The separate first norm is \(<2^{47}\), so the total is \(<(154/5)2^{44}<2^{49}\), improving §31's \(2^{51}\). Thus \(M<2^{147}\), and the same shell proof gives \(K=1+(2^{74}M)^{1/3}<2^{74}\), by the integer check \((2^{74}-1)^3>2^{221}\). The weighted terminal inequality becomes \(Z^{\rm term}/s<2^{75}\sqrt U\) at the same \(T_0<7/4\). In §32, mass \(>1/205\) and \(205^2<2^{16}\) now give \(\#\mathrm{Src}>2^{-166}X/s^2\), with the very same words and clocks.
+
+For every integer \(N,t\ge1\), \(3\nmid t\), use \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The prior §32 bound for distinct odd \(n<N\) at the simultaneous step limits \(\lfloor10.46\log(n/t)\rfloor\) to \(t\) and \(\lfloor3.4881\log(n/t)\rfloor\) to \(t_{\rm odd}\) is \(\lfloor N/(t^2 2^{177+2b})\rfloor\). It improves uniformly to \(\lfloor N/(t^2 2^{171+2b})\rfloor\), with exactly §32's \(d=777\cdot2^{58}\), \(k=\lfloor7071d/10000\rfloor\), \(L=611412228118192\) and \(b=66181+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Indeed, for \(N\ge t2^{171+2b}\), take \(X=N/32\), which is reachable since \(B_{J_c}<2^{760}<b\) and hence \(5+B_{J_c}+b<171+2b\). Substitute \(s<2^bt\) in the improved count; below the threshold the claimed floor is zero. No change to the global period, seed slack or integer tower ceiling is asserted.
+
+**Larger relaxation on the local track.** In §18 keep \(D_0=15\cdot2^{80}\), \(\delta_{j_0}=2^{80}\), the same \(q=8\) window \(Q\), and the same 160 finite steps. In the §17 notation let \(a\) be the original certified lower endpoint of \(\mathbb E(F\mid Q)\), and lower the starting squared amplitude to \(a-\epsilon\) with \(\epsilon=43/512\). The targeted replay charges this subtraction before the square root and checks the original discrete ODE and analytic tail. For the terminal stage use the §29 shifted cells, §31's \(2M_o(\delta_j)\) bound, and \(J_c'=J_1+4500=5145\). The replay gives \(Z_j\ge0.0011945\), error \(<2^{-16}\) (envelope log below \(-22.51\)), \(B_{J_c'}<2^{178}\), and the unchanged clock margins of §29. In particular \(Z^{\rm term}>1/900\). The terminal density and cap are rechecked only on the new local track, not substituted into §32's census. The \(k_j=\delta_j\) boundary remains the §20 estimate since \(\delta_{J_c'}>2^{105}\) and source growth and the terminal size line are unchanged.
+
+For \(G=Q\cap\{F\ge a-\epsilon\}\) on \(G_{2^{84}}\), \(F\le\rho_d\) and the mean comparison imply \(\int_G\rho_d\,d\mu\ge3^{-8}\epsilon\). Hence
+\[
+ 2^{181}\mu(G)> \frac{43^2\,2^{15}}{3^{16}} > \frac{64}{63}+\frac38 .
+\]
+With \(J=63\cdot2^{175}\) and \(P(y)=4y+1\), the first moment argument of the §26 local subsection gives
+\[
+ \Pr\big(\#\{0\le i<J:P^i(y)\in G\}\ge2\big)
+ \ \ge\ \frac{J\mu(G)-1}{J-1}\ >\ \mu(G)-1/J.
+\]
+The periodic target set \(\mathcal T_{33}\) consists of \(3\nmid t\) for which \(y=[(2^{a_0(t)}t-1)/3]_d\) satisfies this condition, with \(a_0(t)=66180\) on \(t\equiv1\bmod3\) and \(66181\) on \(t\equiv2\bmod3\). Each unit class pushes forward uniformly, so the target density is greater than \((2/3)(3/8)2^{-181}=2^{-183}\). For each such target the two good exponents \(a_0+2i\) supply distinct eligible seeds with the same odd successor \(t_{\rm odd}\); at most one is periodic. With \(A=66181+2(J-1)\), the retained seed has \(2^{66177}t<s<2^At\) and one reverse odd step, so the same clock transport applies.
+
+Mass \(>1/900\), \(900^2<2^{20}\) and the refined endpoint give \(>2^{-170}X/s^2\) sources. Since \(B_{J_c'}<2^{178}<A\), \(N\ge t2^{175+2A}\) makes \(X=N/32\) reachable. The floor on \(\mathcal T_{33}\) is \(\lfloor N/(t^2 2^{175+2A})\rfloor\), with \(175+2A<2^{183}\), and below the onset this floor is zero. This is a different periodic target set from §31's: the guaranteed density is larger, but no inclusion is asserted. For all \(N,t\) under the same hypotheses use the maximum of the new uniform and new local coefficients, and retain all previously applicable local and faster-clock bounds. No double-exponential **uniform all-target** normalization is claimed.
+
+**Targeted replay.** The unaltered source certificate matches its committed receipt. The altered script below stops after the finite cutoffs and checked analytic tail, with the exact new mass threshold. No orbit census or Lean is run. Independent mathematical review of the composition is pending.
+~~~sh
+python3 scripts/lau_density_bootstrap_bridge61.py | cmp - results/lau-density-bootstrap-bridge61.json
+PYTHONPATH=scripts python3 - <<'PY'
+from fractions import Fraction as F
+from inspect import getsource
+import lau_density_bootstrap_bridge61 as base
+fast=base
+
+def edited_source(obj):
+    src=getsource(obj)
+    if obj is not fast.a6.verify_full_track:
+        return src
+    marker="    P3_STEPS = 45000"
+    assert src.count(marker)==1
+    p, q=src.split(marker)
+    old="    c_cur = avail.lo_iv().sqrt().lo_iv()"
+    assert p.count(old)==1
+    p=p.replace(old,"    avail = avail - Iv.from_frac(Fraction(43,512))\n    assert avail.gt(Iv.from_int(0))\n"+old)
+    for old,new in [
+        ("pref_Jc = (H_Jc * shifts_Jc).hi_iv()",
+         "pref_Jc = (Iv.from_int(2) * Delta_S_p611 + one).hi_iv()"),
+        ("Iv.pow2(366)", "Iv.pow2(108)"),
+        ("T_Jc_total.lt(Iv.pow2(-29))", "T_Jc_total.lt(Iv.pow2(-16))"),
+        ("T_Jc_smooth.lt(Iv.pow2(-29))", "T_Jc_smooth.lt(Iv.pow2(-16))"),
+        ("lt_2_neg29_for_all_j_ge_Jc","lt_2_neg16_for_all_j_ge_Jc"),
+        ("1 << 480", "1 << 40"),
+        ("1 << 500", "1 << 70"),
+        ("1 << 250", "1 << 70"),
+        ("1 << 400", "1 << 39"),
+        ("assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(D_Jc,",
+         "assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(d_Jc,"),
+    ]:
+        assert old in q
+        q=q.replace(old,new)
+    return p+"    P3_STEPS = 4500"+q
+
+eps = F(3,10*2**40)+F(2,2**70)
+assert eps < F(26,10*2**22)
+assert F(287682,10**6)-F(347,500)*(F(3,1000)+eps)>F(28559,100000)
+assert F(7,10*2**70)<F(287682,10**6*9000)
+assert (F(1,800)+F(1,2**43)+F(9,8*2**70))*F(7,10)<F(219,250000)
+
+a=base.a6
+original=a.verify_full_track
+exec(compile(edited_source(original),"relaxed_local_selector","exec"),vars(a),globals())
+a.verify_full_track=verify_full_track
+src=getsource(base.certificate)
+old="F(row[\"fix6_phase3_tail\"][\"Z_final_lo\"]) - F(1, 2**29) - F(1, 2**32) > F(1, 2**4)"
+assert src.count(old)==1
+new="F(row[\"fix6_phase3_tail\"][\"Z_final_lo\"]) - F(1, 2**16) > F(1, 900)"
+scope={}
+try:
+    exec(compile(src.replace(old,new),"local_mass","exec"),vars(base),scope)
+    row=scope["certificate"]()["propagation"]
+finally:
+    a.verify_full_track=original
+b=row["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]
+term=row["fix4_prop_6_11"]
+assert b<=178 and term["lt_2_neg16_for_all_j_ge_Jc"]
+print(term["Jc"],b,term["log2_total_T_Jc_smooth_ub"],row["fix6_phase3_tail"]["Z_final_lo"])
+
+assert 19**12 < 2*18**12 and 6**4 > 2*5**4
+assert (2**74-1)**3 > 2**221
+assert F(43**2 * 2**15, 3**16) > F(64,63)+F(3,8)
+A=66181+2*(63*2**175-1)
+assert 2**178<A and 175+2*A<2**183
+assert 900**2<2**20
+# 5145 178 -22.5147 1.1945e-3
+PY
+~~~
