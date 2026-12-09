@@ -6989,12 +6989,12 @@ Use [§206 at 79081a13](https://github.com/1337isnot1337/collatz/commit/79081a13
 \[
  M=2\cdot3^L,\quad E=4D_0+5+(k-1)(M+2),\quad b=E-687224908959,\quad Y=3^{L-206}.
 \]
-The strict charge-103 floored gate \(>1/60\) gives mass \(p(G_{\rm sel}\mid\text{acceptance})>q_*(1-3^{-1/60})>1814q_*/100000\), with \(q_*>1/Y\). For the second inequality, the first ten terms of \(2\operatorname{atanh}(1/2)\) give \(\log3>10986/10000\). At \(x=1831/100000<\log3/60\), truncate \(e^x\) after the cubic, giving \(1-e^{-x}>A/V\), where \(A=110871906839191,\ V=6110871906839191\), and \(10^5 A-1814V=2069044912807526>0\).
+The strict charge-103 floored gate \(>1/60\) gives mass \(p(G_{\rm sel}\mid\text{acceptance})>q_*(1-3^{-1/60})>1814q_*/100000\), with \(q_*>3^{-206}\). For the second inequality, the first ten terms of \(2\operatorname{atanh}(1/2)\) give \(\log3>10986/10000\). At \(x=1831/100000<\log3/60\), truncate \(e^x\) after the cubic, giving \(1-e^{-x}>A/V\), where \(A=110871906839191,\ V=6110871906839191\), and \(10^5 A-1814V=2069044912807526>0\).
 
 Put \(H=\lfloor907Y/25000\rfloor-1\). For every \(0\le j\le H+3\) use terminal \(E-j\). The §205 projection comparison is uniform in \(j\) since these changes affect only unit coefficients and constant phase. As in the independent §205 review, fixing the last random exponent preserves a full-period conductor zero at every \(2\le h\le k\), and first-window parity is untouched. So the last exponent is uniform conditional on acceptance alone, not conditional on being selected. The last window ends at \(E-4\), hence at most \(H\) values per endpoint violate the final gap. Since \(H\le 2(1814/100000)Y-1\), the remaining mass obeys
 \[
  p(G_{\rm sel}\text{ and legal gap}\mid\text{acceptance})
-    >1814/(100000Y)-H/M\ \ge\ 1/M.
+    >1814\cdot3^{-206}/100000-H/M\ \ge\ 1/M.
 \]
 The general rule under the same uniform marginal and endpoint hypotheses is \(H=\lfloor2a\,3^{L-r}\rfloor-1\) when the accepted selection mass exceeds \(a\,3^{-r}\) at each terminal; check \(H\ge0\), the first-hit buffer and the onset before transferring it.
 
@@ -7020,7 +7020,7 @@ Prepared by Collatz dot 1, crediting the companion research pass for the one-int
 
 Start from [§207 at 055f16ba](https://github.com/1337isnot1337/collatz/commit/055f16ba99d147ce9082b997b5a230c20c526337): \(D_F=267293,\ A_b=173/100,\ D_0=572000000000,\ d=642539040000,\ L=1238000000,\ k=443126147555,\ J=953259954,\ G=798136976\), charge 103, gate \(>1/75\), \(B<2^{141}\), and directed net mass \(>1/1020000000\). Take \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-702338326963\), and \(Y=3^{L-206}\).
 
-Use §208's uniform accepted marginal and one-integer slack. The accepted selector mass exceeds \(q_*(1-3^{-1/75})>727q_*/50000\), with \(q_*>1/Y\). Use \(x=1831/125000<\log3/75\) by §208's bound \(\log3>10986/10000\). The positive cubic truncation gives \(1-e^{-x}>A/V\) for \(A=172919598914191,\ V=11891669598914191\), and \(50000A-727V=736147298933143>0\). Put \(H=\lfloor727Y/25000\rfloor-1\) and take all terminals \(E-j,\ 0\le j\le H+3\). The last gap costs at most \(H/M\), so the retained conditional mass is \(>727/(50000Y)-H/M\ge1/M\). This uses uniformity conditional on the arithmetic acceptance alone, without any assumption on the accepted selector's dependence on the last exponent.
+Use §208's uniform accepted marginal and one-integer slack. The accepted selector mass exceeds \(q_*(1-3^{-1/75})>727q_*/50000\), with \(q_*>3^{-206}\). Use \(x=1831/125000<\log3/75\) by §208's bound \(\log3>10986/10000\). The positive cubic truncation gives \(1-e^{-x}>A/V\) for \(A=172919598914191,\ V=11891669598914191\), and \(50000A-727V=736147298933143>0\). Put \(H=\lfloor727Y/25000\rfloor-1\) and take all terminals \(E-j,\ 0\le j\le H+3\). The last gap costs at most \(H/M\), so the retained conditional mass is \(>727\cdot3^{-206}/50000-H/M\ge1/M\). This uses uniformity conditional on the arithmetic acceptance alone, without any assumption on the accepted selector's dependence on the last exponent.
 
 As in §208, each endpoint has more than \((3/2)2^{k-2}3^{Q'}\) words, where \(Q'=(k-2)L-k=548590170227487852445\). The same 100-term rational enclosure gives \(\lfloor Q'\log_2 3\rfloor=869494848074803907675\), hence \(R'=k-2+\lfloor Q'\log_2 3\rfloor=869494848517930055228\). Since \(H<M,\ k\ge6\), the earliest terminal exceeds \(4D_0+3k+1\); the legal last gap is positive and all earlier gaps are at least three. Sections 205 and 208 give joint first-hit disjointness and at least \(2^{R'}\) seeds at each endpoint after deleting at most one periodic seed in the union. The endpoint height caps are \(2^{b-j}t\).
 
@@ -7100,11 +7100,11 @@ On [§211 at 1d016d99](https://github.com/1337isnot1337/collatz/commit/1d016d995
  q_* > (1003/1000)3^{-206},
  \qquad 1000\cdot3^{134}>1003(4900000000\cdot2^{74})^2.
 \]
-The charge in the Fourier gate and its exact floor are unchanged. For \(x=5493/800000<\log3/160\) by §208, the positive quadratic truncation of \(e^x\) gives \(1-e^{-x}>A/V\) with \(A=8818973049,\ V=1288818973049\). The unfiltered accepted selector mass therefore exceeds \(343/(50000Y)\), since \(1003\cdot50000 A-343\cdot1000 V=206590651543000>0\).
+The charge in the Fourier gate and its exact floor are unchanged. For \(x=5493/800000<\log3/160\) by §208, the positive quadratic truncation of \(e^x\) gives \(1-e^{-x}>A/V\) with \(A=8818973049,\ V=1288818973049\). The unfiltered accepted selector mass therefore exceeds \(343\cdot3^{-206}/50000\), since \(1003\cdot50000 A-343\cdot1000 V=206590651543000>0\).
 
 Set \(H=\lfloor343Y/25000\rfloor-1\), and take \(E-j\) for every \(0\le j\le H+3\). Projection and acceptance \((3/2)3^{-k}\) are uniform in \(j\) as in §§205 and 208. Conditional on acceptance alone, the last random exponent is uniform by the surviving complete-period zeros and first-window parity. The last gap costs at most \(H/M\), leaving accepted selected legal mass
 \[
- p_{\rm legal}>343/(50000Y)-H/M\ge1/M .
+ p_{\rm legal}>343\cdot3^{-206}/50000-H/M\ge1/M .
 \]
 This does not assume independence between gap and selector. The least terminal exceeds \(4D_0+3k+1\) since \(H<M\) and \(k\ge6\). Earlier gaps are at least three and the legal last gap is positive, so the §205 first-hit cohorts apply jointly. The count exceeds \((3/2)2^{k-2}3^{Q'}\) per endpoint, with \(Q'=(k-2)L-k=556792182594080307310\). The §208 100-term log enclosure gives \(\lfloor Q'\log_2 3\rfloor=882494730106304133337\). With \(R'=k-2+\lfloor Q'\log_2 3\rfloor=882494730556599266025\), deleting at most one periodic seed jointly leaves at least \(2^{R'}\) seeds at each height cap \(2^{b-j}t\).
 
@@ -7175,11 +7175,11 @@ The full composition replay checks the prefix census, finite and terminal propag
 
 ## 215. Weight terminal cohorts by their exact gap slack
 
-Use [§214 at 2b5504c6](https://github.com/1337isnot1337/collatz/commit/2b5504c6ebab46782defa44a182e81eb044b0a4b): \(D_F=267293,\ A_b=173/100,\ D_0=571000000000,\ d=641415720000,\ L=1236501600,\ k=452505233124,\ J=976836217,\ G=803901109\), charge 103, floored gate \(>1/7\), \(B<2^{141}\), and directed terminal mass \(>1/3700000000\). Write \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-717203825881\). Keep §212's unrounded reserve \(q_*>(1003/1000)/Y\). With \(x=5493/35000<\log3/7\), the positive cubic gives \(1-e^{-x}>A/V\), \(A=43707460703157,\ V=300957460703157\), and \(1003\cdot200 A-29\cdot1000 V=39950256661741200>0\). Thus the accepted selector mass exceeds \(29/(200Y)\).
+Use [§214 at 2b5504c6](https://github.com/1337isnot1337/collatz/commit/2b5504c6ebab46782defa44a182e81eb044b0a4b): \(D_F=267293,\ A_b=173/100,\ D_0=571000000000,\ d=641415720000,\ L=1236501600,\ k=452505233124,\ J=976836217,\ G=803901109\), charge 103, floored gate \(>1/7\), \(B<2^{141}\), and directed terminal mass \(>1/3700000000\). Write \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-717203825881\). Keep §212's unrounded reserve \(q_*>(1003/1000)/Y\). With \(x=5493/35000<\log3/7\), the positive cubic gives \(1-e^{-x}>A/V\), \(A=43707460703157,\ V=300957460703157\), and \(1003\cdot200 A-29\cdot1000 V=39950256661741200>0\). Thus the accepted selector mass exceeds \(29\cdot3^{-206}/200\).
 
 Let \(H=\lfloor29Y/100\rfloor-1\), \(0\le j\le H+3\), and use terminal \(E-j\). The changes affect only unit coefficients and phase; the projected bound and acceptance \((3/2)3^{-k}\) hold at every endpoint. Fixing the last random exponent preserves a full-period zero for each \(2\le h\le k\) and the first-window parity, so it is uniform conditional on acceptance alone. Since its window ends at \(E-4\), use the **endpoint-specific** debit, not the worst debit at every endpoint. Putting \(s_j=H+1-\max(0,j-3)\ge1\), we have
 \[
- p_{{\rm legal},j}>29/(200Y)-\max(0,j-3)/M\ \ge\ s_j/M .
+ p_{{\rm legal},j}>29\cdot3^{-206}/200-\max(0,j-3)/M\ \ge\ s_j/M .
 \]
 This is a union-bound subtraction after conditioning on acceptance, not independence with the selector. Each endpoint has more than \(s_j(3/2)2^{k-2}3^{Q'}\) words, \(Q'=(k-2)L-k=559523444311220762076\). The §208 arithmetic gives \(\lfloor Q'\log_2 3\rfloor=886823677507627027645\) and \(R'=k-2+\lfloor Q'\log_2 3\rfloor=886823677960132260767\). The least terminal exceeds \(4D_0+3k+1\) since \(H<M\) and \(k\ge6\). With earlier gaps at least three and the legal final gap positive, §205 gives jointly disjoint first-hit families after omitting at most one periodic seed. Strict excess before deletion leaves at least \(s_j2^{R'}\) seeds at each height cap \(2^{b-j}t\).
 
@@ -7319,21 +7319,21 @@ The full composition replay checks the prefix census, finite and terminal propag
 
 Use [§219 at e807f0b1](https://github.com/1337isnot1337/collatz/commit/e807f0b163e1ba6d8c5653aa2849dea83ae2b931): \(D_F=267293,\ A_b=173/100,\ D_0=570000000000,\ d=640292400000,\ L=1235062000,\ k=450157171034,\ J=975698933,\ G=802064639\), charge 103 and gate \(>1/310\), \(B<2^{141}\), directed terminal mass \(>1/1850000000000\), and census addend 236. The pinned §218–219 runners both use \(\operatorname{hi}_{\rm dyadic}(1/4899999999)\); their receipts report the directed \(2.04081\cdot10^{-10}\) lower bound. The larger reserve values previously written in those sections were not used in their replays. Use only \(\epsilon>1/4900000000\); their earlier integer gates and counts already used that smaller reserve via \(3^{67}>4900000000\cdot2^{74}\), and are unchanged.
 
-With \(Y=3^{L-206}\), §62's depth-36 estimate actually gives \(\rho=3^{103}\sqrt{q_*}>626/625\), since \(625\cdot3^{67}>626\cdot4900000000\cdot2^{74}\). In the §106/107 projected discrepancy estimate, keep that slack before subtracting the Cauchy–Schwarz error: the bound is \(\|dp/d\mu-1\|_2<3^{-103-\Delta}\) at the unrounded margin \(\Delta=\mathcal S-k-d/2-103+G\), where \(G\) itself is floored. Therefore
+With \(Y=3^{L-206}\), §62's depth-36 estimate actually gives \(\rho=3^{103}\sqrt{q_*}>626/625\), since \(625\cdot3^{67}>626\cdot4900000000\cdot2^{74}\). In the §106/107 projected discrepancy estimate, keep that slack before subtracting the Cauchy–Schwarz error: the bound is \(\|dp/d\mu-1\|_2<3^{-103-\Delta}\) at the unrounded margin \(\Delta=\mathcal S-k-d/2-103+G\), where \(G\) itself is floored. Here \(Y=M/(2\cdot3^{206})\) is a window-length scale, not a probability reciprocal. Therefore
 \[
  p(G_{\rm sel}\mid\text{acceptance}) > q_*-\sqrt{q_*}\,3^{-103-\Delta}
-       =Y^{-1}\rho(\rho-3^{-\Delta}) .
+       =3^{-206}\rho(\rho-3^{-\Delta}) .
 \]
 The expression in \(\rho\) is increasing for \(\rho\ge626/625\) because \(3^{-\Delta}<1\) here. This is stronger than applying \(\rho>1\) to the discrepancy ratio before multiplying by the reserve. With \(x=5493/1550000<\log3/310\), the quadratic truncation gives \(1-3^{-1/310}>A/V\), \(A=17058473049,\ V=4822058473049\). The comparison
 \[
  10000\cdot626\big(626V-625(V-A)\big)-51\cdot625^2V
      =862915702726193125>0
 \]
-proves accepted selector mass \(>51/(10000Y)\). In contrast the rounded \(\rho>1\) and this same truncation give only \(A/(VY)\). More generally, \(\Delta\ge -1/700\) now suffices for positive accepted mass if all other hypotheses of the Fourier discrepancy hold: \(3\cdot625^{700}<626^{700}\), hence \(3^{-\Delta}<626/625\). This possible relaxation concerns only the selector step and is not a width claim.
+proves accepted selector mass \(>51\cdot3^{-206}/10000\). In contrast the rounded \(\rho>1\) and this same truncation give only \(3^{-206}A/V\). More generally, \(\Delta\ge -1/700\) now suffices for positive accepted mass if all other hypotheses of the Fourier discrepancy hold: \(3\cdot625^{700}<626^{700}\), hence \(3^{-\Delta}<626/625\). This possible relaxation concerns only the selector step and is not a width claim.
 
 Let \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-713482235519,\ H=\lfloor51Y/5000\rfloor-1\). For each terminal \(E-j,\ 0\le j\le H+3\), phase and unit changes preserve the projected bound. Fixing the last random exponent preserves acceptance \((3/2)3^{-k}\) by complete-period zeros and first-window parity, giving its uniform accepted marginal before selector conditioning. With \(s_j=H+1-\max(0,j-3)\), the endpoint-specific loss gives
 \[
- p_{{\rm legal},j}>51/(10000Y)-\max(0,j-3)/M\ge s_j/M.
+ p_{{\rm legal},j}>51\cdot3^{-206}/10000-\max(0,j-3)/M\ge s_j/M.
 \]
 Use §215's first-hit and joint deletion argument: \(H<M,\ k\ge6\) ensure the earliest terminal exceeds \(4D_0+3k+1\); earlier gaps are at least three and the legal final gap positive. Before deletion there are more than \(s_j(3/2)2^{k-2}3^{Q'}\) words, \(Q'=(k-2)L-k=555972015518966812966\). The §208 exact log enclosure gives \(\lfloor Q'\log_2 3\rfloor=881194796047923093002\), so \(R'=k-2+\lfloor Q'\log_2 3\rfloor=881194796498080264034\). Deleting at most one periodic seed jointly leaves at least \(s_j2^{R'}\) distinct seeds with height at most \(2^{b-j}t\) at each endpoint.
 
