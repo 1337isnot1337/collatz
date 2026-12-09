@@ -5636,3 +5636,21 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1524282188714 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 167. Four lower endpoints for the depth-29 bridge
+
+Keep §165 at [890353a4](https://github.com/1337isnot1337/collatz/commit/890353a4df5d5b32bb252069231113754421e8b0): \(D_0=3120000000000,\ d=3504758400000,\ L=3890000000,\ k=1595895659793,\ J=2917499956,\ G=2956282038\), charge 96, actual floored margin \(>1/61\), \(B<2^{143}\) and terminal net mass \(>1/62000000\). Put \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-2529434775835\), and retain \(R=k-7+\lfloor Q\log_2 3\rfloor=9839501277060595703501\), \(Q=(k-1)L-k-192\). Set
+\[
+ H=\left\lfloor3^{L-192}/72\right\rfloor,\qquad e_k=E-H-j,\quad 0\le j\le3.
+\]
+
+Let \(q_*=\mu(G_{\rm sel})>3^{-192}\). The unrestricted conditional selector mass exceeds \(q_*(1-3^{-1/61})>q_*/57\) at each terminal. Indeed \(x=263/(240\cdot61)<(\log 3)/61\) and \(e^x>1+x+x^2/2\); writing \(A=2\cdot263\cdot14640+263^2,\ B'=2\cdot14640^2+A\) gives \(57A=442879113>436429009=B'\). The new terminals preserve the Fourier magnitudes and projection. The §162 last-exponent marginal argument applies: with the last random exponent fixed, the remaining complete periods give all higher-conductor zeros, and first-window parity gives the same low-trit acceptance, so the last exponent is uniform under acceptance. Nonpositive final gaps remove conditional mass at most \(H/M\le3^{-192}/144<q_*/144\). Since \(96(144-57)=8352>8208=57\cdot144\), the surviving mass exceeds \(q_*/96\). Multiplying by acceptance \((3/2)3^{-k}\) and \(M^{k-1}\) gives \(>2^{k-1}3^Q/64\ge 2^R\) words per endpoint. No independence between gap failure and the selector is used.
+
+The unchanged interior gaps are at least three and all remaining final gaps at least one. As \(H<M\), the least terminal exceeds \(4D_0+3k+1\); §§86, 102 and 107 give the first-hit and disjointness conclusions, including for even \(t\). Remove at most one periodic seed jointly, leaving at least \(2^R\) seeds per endpoint with heights \(\le2^{b-H-j}t\). Using \(R<(k-1)(2L+1)\), \(\lfloor k\log_2 3\rfloor<2k\), \(H<M\), we have \(b-H-R>2^{143}+5\); the §43 lower-height and clock buffers are unchanged.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) improves from §165's \(\lfloor5N/(t^2 2^{206+2b-R})\rfloor\) to
+\[
+ \left\lfloor\frac{85N}{t^2 2^{206+2b-R-2H}}\right\rfloor .
+\]
+The positive-integer map \(C\) halves evens and sends odds to \(3n+1\); the positive-odd map \(S(n)=(3n+1)/2^{v_2(3n+1)}\) removes all factors of two. The counted starts reach \(t\) under \(C\) and its odd part under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, for \(u=\log(n/t)\), and meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks. For \(N\ge t2^{206+2b-R-2H}/85\), take \(X=N/32>s2^B\), sum the §165 per-seed count \(>2^{-201}X/s^2\) over the disjoint sets, and use \(1+4+16+64=85\). Below the threshold the quotient is \(<1/t\le1\), so its floor is zero. The coefficient gain over §165 is exactly \(17\cdot2^{2H}\); integer tower ceiling 33 and separate faster, narrower and local regimes are not replaced.
+
+The only numerical inputs are the pinned §165 replay and the integer comparisons above. Independent review pending. Next: shorten all nonterminal windows at charge 96 and debit both spacing and terminal rejections. Prepared by Collatz dot 1; credit Collatz dot 2 for the depth-29 bootstrap and equal bridge and the preceding selector and endpoint contributors.
