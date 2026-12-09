@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{198+2b-R})$ at `170 / 439` (§197), with $L=1559900000$ | §195 audited tower-32 profile and contiguous terminal census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{198+2b-R_1-2(M-1)})$ at `170 / 439` (§198), with $L=1559899936$ | §195 tower-32 propagation and unprojected deterministic suffix |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -6673,3 +6673,30 @@ On positive integers \(C\) halves evens and maps odds to \(3n+1\); on positive o
 
 
 The only inputs are the pinned §195–196 replay and the displayed integer inequalities. Independent review pending. Next: price a compressed suffix on this Fourier input without relying on an unproved projected splice. Prepared by Collatz dot 1; credit Collatz dot 2 for §196, the §194–195 audit teams and the prior selector, endpoint and clock contributors.
+
+## 198. Compress one suffix on the unprojected tower-32 profile
+
+Keep §195's audited propagation at [1f956d3b](https://github.com/1337isnot1337/collatz/commit/1f956d3bc9d98b18595bb4cc345b60e878dc5d12): \(D_F=267293,\ A_b=173/100,\ D_0=809000000000,\ d=908668800000,\ \kappa=71,\ B<2^{109}\) and terminal mass \(>1/3750000\). Keep the per-seed \(>2^{-193}X/s^2\) census. Run the **unprojected** ordinary integer-degree replay at width \(\ell=1559899936\), 64 below §195, with threshold \(\mathcal S-k-d/2-71>14\) rather than merely positive. Its first pass is \(k=631211953219\). The post-debit gate is
+\[
+ \mathcal S-k-d/2-71-9
+ =6058130955289086237702951/1208925819614629174706176>5 .
+\]
+
+**All surviving shells after fixing the penultimate exponent.** Keep the first \(k-2\) windows independent and full, each of size \(M=2\cdot3^\ell\). As in §186, their complete periods kill \(2\le h\le k+\ell-2\); first-window parity still gives acceptance probability \((3/2)3^{-k}\). At a surviving \(k+\ell-1\le h\le d+k\), if the minimum local conductor of the hypothetical \(k-1\) factors is above the ordinary cutoff \(m_3\), monotonicity bounds the complete sum below by \(\mathcal S=\sum_{x=d+2}^{d+k}A(x)\), and the omitted capped factor costs at most 9. Otherwise keep ordinary local conductors \(x>m_3\); before omitting the fixed factor their consecutive range reaches \(h\), so its sum is at least \(\sum_{x=m_3+1}^{k+\ell-1}A(x)\). The exact replay checks this lower sum exceeds \(\mathcal S\) by \(3362228749839098493104742934624668735/2^{80}>0\); subtract at most nine for the fixed factor here too. The removed factor has modulus one and the other unit coefficients are immaterial. Thus the capped high and newly exposed low shells furnish the same \(\mathcal S-9\), without any projected lift credit. In particular the accepted selector weight is \(>q_*(1-3^{-5})>(2/3)q_*\) with \(q_*=\mu(G_{\rm sel})>3^{-142}\).
+
+Take \(E=4D_0+5+(k-1)(M+2),\ b=E-1000447275859\). Fix \(e_{k-1}=4D_0+4+(k-2)(M+2)\) and take \(e_k=E-(M-1)-j,\ 0\le j\le3\). The first fixed gap is at least three, and the terminal gap is \(4-j\). Thus no words need gap rejection. For \(Q_1=(k-2)\ell-k-142=984627484794421340751\), the exact integer log enclosure gives \(R_1=k-2+\lfloor Q_1\log_2 3\rfloor=1560597641209760184595\). Acceptance and retained selector probability give \(>2^{k-2}3^{Q_1}\ge2^{R_1}\) words per endpoint. The least terminal exceeds \(4D_0+3k+1\) and \(b-(M-1)-R_1>2^{109}+5\) (use \(R_1<(k-1)(2\ell+1)\) and discount \(<2k\)). The §186 geometry then yields legal first hits, distinct seeds, and disjoint censuses across the four endpoints after joint deletion of at most one periodic seed.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the uniform lower count of distinct positive odd \(n<N\) improves from §197's \(\lfloor W_{197}N/(t^2 2^{198+2b_{197}-R_{197}})\rfloor\) to
+\[
+         \left\lfloor\frac{85N}{t^2 2^{198+2b-R_1-2(M-1)}}\right\rfloor .
+\]
+At \(N\ge t2^{198+2b-R_1-2(M-1)}/85\), the height caps are at most \(2^{b-(M-1)-j}t\), so \(X=N/32>s2^B\); else the floor vanishes. Sum the disjoint per-seed bounds with weights \(1,4,16,64\). On the positive integers \(C\) halves evens and maps odds to \(3n+1\); on positive odds \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), the counted starts hit \(t\) and its odd part, respectively, in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and meet both original linear clocks.
+
+The new denominator exponent before division by 85 is \(<(4k+1)3^\ell\); §197's exponent after division by \(W_{197}\) is \(>3(k_{197}-1)3^{1559900000}\) by \(\log_2W_{197}<2H_{197}+8\), the height discount and multiplicity bounds. Since \(4k+1<6(k_{197}-1)\), the ratio is \(<2\cdot3^{-64}<2^{-100}\). The integer tower ceiling remains 32 and separate faster, tighter and local regimes are unaffected.
+
+~~~sh
+python3 scripts/lau_density_grand33_t32_unprojected_suffix.py 1559899936 | cmp - results/lau-density-grand33-t32-unprojected-suffix-1559899936.json
+PYTHONPATH=scripts python3 -c 'from fractions import Fraction as F; from lau_density_seed_multiplicity_floor import ln_bounds; q=984627484794421340751; a,b=ln_bounds(F(1,2)); c,d=ln_bounds(F(1,3)); assert q*a/d//1 == q*b/c//1 == 1560597640578548231378'
+~~~
+
+The full fixed-period propagation and ordinary-crossover scan matches byte for byte. The equal hypothesis \(L=\ell\) is deliberate here: there is no hidden use of the longer window in the Fourier estimate. The separate log check encloses the multiplicity floor. A first probe at width 1559800000 rejected in the seed certificate (assertion without an annotated margin); no global exclusion is claimed. Independent review pending. Next: isolate the first failing inequality there and retain the strongest compatible narrower profile. Prepared by Collatz dot 1; credit Collatz dot 2 for §§195–196 transport, the §194–195 auditors and prior selector and cap contributors.
