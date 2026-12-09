@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§127 raises the exact Tier 1C starting mass to $705449/10^9$; the finite histogram and the smaller-period seed are not yet composed.
+
 §126 prices overlap without an unshortened anchor: lower-shell surplus absorbs both omitted factors. Next: scan a narrower width and allocate overlaps by the full pair table.
 
 §125 narrows the equal window at the 521/256 suffix profile. Next: refine the projected depth grid at the smaller charge-80 period.
@@ -4399,3 +4401,23 @@ python3 scripts/lau_density_grand33_scan_lagged510_charge80.py 4203900000 | cmp 
 ~~~
 
 The earlier §119-period [all-short receipt](../results/lau-density-grand33-scan-lagged510-4204100000.json) at actual width 4204099936 also prices the full lower shell, but remains dominated because its width is larger. Its separate `python3 scripts/lau_density_grand33_scan_lagged510.py 4204100000 | cmp - results/lau-density-grand33-scan-lagged510-4204100000.json` replay matches byte for byte. The charge-80 replay stops after the fixed period's propagation and this widened exact seed-depth search. Independent review pending. Next: measure the full pair-cost table on the shortened support and check a still narrower charge-80 window. Prepared by Collatz dot 1; credit Collatz dot 2 for §§123 and 125 and the §94, §99, §102 and §107 contributors.
+
+## 127. Lift the Tier 1C mass by a finer coupling-free window
+
+Keep the §80 Tier 1C cylinder, the geometric(1/2) letter law on positive integers, \(q=13,\ y_*=481580,\ I=(5978/8192,5979/8192]\), and the same exact first-word enumeration. Write \(F_D(x)=\Pr(\mathrm{off}(W_{\le D})\le x)\). Add the \(32768\)-points-per-unit octave level with 36 sweeps and unfold the difference up to six letters. None of these changes uses a continuity or differentiability assumption on \(F_D\).
+
+The floor-prolongated lower table need not be post-fixed for the new grid's operator. The initial refined check \(L\le\max(\mathrm{base},T_{\rm lo}L)\) in fact fails; it is sufficient but unnecessary. To justify the finite cascade, assume each coarse entry satisfies \(L_j\le F_D(x_j)\) for every \(D\ge1\). For \(x\) on the next grid use \(x_j=\max\{x_i:x_i\le x\}\). Monotonicity gives \(L_j\le F_D(x_j)\le F_D(x)\), also after taking the maximum with the valid tail base. At each sweep every entry of \(T_{\rm lo}L\) is again a universal lower bound: apply the exact first-letter recurrence to \(F_{D-1}\) for \(D\ge2\); for \(D=1\), the same lower bound follows by \(L\le F_0\) on positive arguments. The floor indices, dyadic shifts and omissions only reduce a sum of nonnegative lower terms. Thus \(\max(L,T_{\rm lo}L)\le F_D\) by induction on the actual executed sweeps. The receipt checks the last packed lower and upper sweeps of each level against the plain recurrence. Upper prolongation uses the ceiling grid index and advances the valid length once each sweep, as in §80.
+
+For each enumerated prefix \(w\), use \(u_a=(a-\mathrm{off}(w))/\mathrm{wt}(w)\) and apply \(\max(0,L(u_{\rm hi})-U(u_{\rm lo}))\) to its interval. On a recursive call, the disjoint first-letter alternatives have exact weights \(2^{-a}\). Summing any finite subset, taking the maximum with the direct bound, and treating the other alternatives as zero all preserve a valid lower bound. Six levels require \(D-q-6\ge361\), i.e. \(D\ge380\). Summing the prefix weights gives the exact raw mass lower bound below. This changes the bootstrap input only: a new denominator needs a passing finite histogram, terminal mass and clock replay, followed by a compatible seed bridge. The live all-short/overlap count is unchanged.
+**Raw mass.** The finite rational sum over the same 2,394 prefixes is
+\[
+ \frac{55891441877926499397472383}{2^{96}}>\frac{705449}{10^9},
+ \qquad \frac{705449}{10^9}>\frac{349141}{500000000}.
+\]
+This improves the §80 input by more than one percent; both bounds apply at the production length \(D=16544\), and the stronger one here applies for every \(D\ge380\). It is an unconditional lower bound on the initial cylinder mass, not a numerical estimate of its true mass or a new density bound.
+
+~~~sh
+python3 scripts/lau_density_window_ind_refine.py | cmp - results/lau-density-window-ind-refine.json
+~~~
+
+The replay stops after the four exact CDF grids and the finite word census. Independent review pending. Next: pass the finite histogram and terminal mass at a smaller period using this input, then price a compatible seed. Prepared by Collatz dot 2; credit the §80 Claude audit lanes and Neon for the original Tier 1C window, and Kenny Lau and Lech Mazur for the underlying argument.
