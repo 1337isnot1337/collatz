@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+A fixed-period B3 bridge now reaches the tower-35 ceiling at 170/439; see §49.
+
 §47 takes the §46 uniform count and the periodic count to 170/439. §48 further reduces the uniform bridge to 21.88 billion at those same clocks. The integer tower ceiling is still 36; the finite propagation and conductor comparison must both pass below the tower-35 threshold.
 
 The latest B3 refinements preserve the tower-36 all-target and double-exponential local counts while reducing both clock coefficients to 172/443; see §45.
@@ -1910,3 +1912,38 @@ python3 scripts/lau_density_b3_square_mass.py | cmp - results/lau-density-b3-squ
 ~~~
 
 The inputs are the §42 propagation and §47 segmented clock-width code, one initialization and terminal point, and one 12-phase conductor pair; the exact replay stops at the integer denominator inequalities and does not invoke Lean, the full composition generator, or a test suite. Next: determine whether the finite phase-2 loss can be reduced enough to get below the tower-35 bridge threshold. Prepared by Collatz dot 2; credit Collatz dot 1 for §§43, 45 and 47, Robbins, the B3 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver. Independent review of this splice is pending.
+
+## 49. Exact triangular summation reaches tower 35 at fixed B3 period
+
+Keep §48's \(D_0=38\cdot2^{40}\), \(d=46928915492084\), \(k=33183436144452\), capped \(q=3^{13}\) selector, Fourier bounds, terminal cutoff, and segmented clocks. Only sharpen the arithmetic sum in the 12-phase Weyl envelope and shorten its seed window.
+
+For a conductor interval let \(R=r_{\rm main}+1\) and \(\alpha=a_{\rm main}/R\) as in the verifier. At auxiliary Weyl degree \(v\), normalize each nonnegative summand by \(Rv\). Its value at \(x=j/v\), \(1\le j\le v\), is
+\[
+ \max(0,\min(\alpha x,1-x,(1+2\alpha)x-1-q_v)),\qquad
+ q_v=1/v+1/(2R).
+\]
+Let \(f\) be this function with \(q_v=0\). Its positive support is \(x>1/(1+2\alpha)\) and \(x<1\). It has a triangular graph with apex \(x=1/(1+\alpha)\), height \(\alpha/(1+\alpha)\), and integral \(\alpha^2/((1+\alpha)(1+2\alpha))\). In fact
+\[
+ f(x)=(1+2\alpha)(x-1/(1+2\alpha))_+
+          -(2+2\alpha)(x-1/(1+\alpha))_+
+ \quad (0\le x\le1).
+\]
+On an interval \([a,b]\) containing the kink \(u\), the trapezoid excess over the integral of \((x-u)_+\) is \((u-a)(b-u)/2\le(b-a)^2/8\); off that cell the rule is exact. The positive kink cannot decrease the trapezoid sum. The other kink therefore loses at most \((1+\alpha)/(4v^2)\). This trapezoid sum equals the right-endpoint sum divided by \(v\) because \(f(0)=f(1)=0\). Restoring \(q_v\) decreases each positive grid value by at most \(q_v\), on at most \(2v\alpha/(1+2\alpha)+1\) grid points. Thus throughout \(v\ge v_{\rm lo}\), the loss from the integral is at most
+\[
+ \frac{1+\alpha}{4v_{\rm lo}^2}
+ +\left(\frac1{v_{\rm lo}}+\frac1{2R}\right)
+   \left(\frac{2\alpha}{1+2\alpha}+\frac1{v_{\rm lo}}\right),
+\]
+replacing \(4/v_{\rm lo}+1/R\) in the uniform coefficient. The phase count, Weyl mean-value and arithmetic checks at smaller conductors are unchanged. The replay checks all the intermediate interval comparisons again before using the single monotone envelope, then checks \(\mathcal S>k+d/2+36\) at \(L=21678000000\). The outward lower bounds are \(C_{\rm cert}\ge0.0006305\) and slack \(>5.17\cdot10^{10}\), with 43 intermediate intervals. For comparison, retaining only the unimodal right-sum bound (loss \(\alpha/((1+\alpha)v_{\rm lo})\) in place of the trapezoid loss) gave a negative margin below \(-5.79\cdot10^{10}\) even at the larger \(L=21678500000\); that was a failed sufficient comparison, not a failure of seed selection.
+
+**Uniform count.** Let \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. Set \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-52594501934031\). The unchanged §43 seed geometry gives a nonperiodic odd \(16^{D_0}t<s<2^bt\) for every positive integer \(t\) with \(3\nmid t\). The unchanged §48 terminal mass \(>1/5500\) and \((89\cdot5500)^2<2^{38}\) in the §40 weighted census give \(>2^{-174}X/s^2\) distinct odd starts in \([X,32X)\), saving one more bit over §48's rounded census. For every positive integer \(N,t\) with \(3\nmid t\) the old lower count \(\lfloor N/(t^2 2^{180+2b_{\rm old}})\rfloor\) improves to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{179+2b}}\right\rfloor .
+\]
+The same odd \(0<n<N\) reach \(t_{\rm odd}\) under \(S\) within \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and \(t\) under \(C\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), with \(u=\log(n/t)\) and the original linear clocks also valid. If \(N\ge t2^{179+2b}\) then \(X=N/32>s2^B\) since \(B<2^{109}<b\); otherwise the floor is zero. For the tower comparison \(179+2b<8k3^L<2^{2^{35}}\), by \(3^{200}<2^{317}\), the integer replay \(200\,\mathrm{bitlength}(8k)+317L<200\cdot2^{35}\), and the stated formula for \(E\). Since \(L<21880000000\) and \(k\) is unchanged, \(b<b_{\rm old}\) exactly. Preserve all earlier regimes, including the separate §47 periodic target set and count.
+
+~~~sh
+python3 scripts/lau_density_b3_triangle_sum.py | cmp - results/lau-density-b3-triangle-sum.json
+~~~
+
+The inputs are the §48 schedule pinned at e7ea5fccf914ce0abe66f4ea6d4ae68be9f0eef3 and one sharpened 12-phase conductor pair. The replay stops after its integer density checks; it uses no Lean, test suite, or full generator. Independent review is pending. Next: reprice the Weyl coefficient in separate conductor intervals so that the widest interval does not set the loss at every conductor. Prepared by Collatz dot 1; credit Collatz dot 2 for §48, the §42 bilinear/VMVT and audit teams, Kenny Lau and Lech Mazur.
