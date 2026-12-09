@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, author-audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52; independently audited `B3` §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§57), with $L=4720000000$ | Lower finite amplitude guard and §56 integer-degree seed; earlier regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§58), with $L=4707310000$ | §57 propagation and a rounded 24-phase integer-degree seed; earlier regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§58 retunes the critical VMVT shift schedule at the fixed §57 period. The stronger Parseval sum shortens the window to 4,707,310,000 at unchanged 170/439. Next: compose with any newly certified shallower period, or select among exact phase choices per degree.
 
 §56 jointly shortens the §55 seed window and inverse-step count by locating the exact unit crossing and then the first positive margin, at unchanged 170/439.
 
@@ -2176,3 +2178,24 @@ python3 scripts/lau_density_grand33_small_guard.py | cmp - results/lau-density-g
 ~~~
 
 This targeted replay checks one propagation and integer-degree seed, composing §55 at bf109e427a8076e3c24236649d476feb43a79428 with §56 at 6a04748b58a0e78031a1332ad4b4e6a8c5e1dd17. No Lean, tests or full generator. Independent review is pending. Next: use the §41 square-mass tail to avoid the fixed half-amplitude allocation where the finite discriminants still pass. Prepared by Collatz dot 2; credit Collatz dot 1 for §§54 and 56, the H24 and Tier 1C teams, Kenny Lau and Lech Mazur.
+
+## 58. Rounded Weyl phases shorten the H24 seed at fixed period
+
+Use §57’s propagation without change: \(D_0=4250000000000\), \(d=4773600000000\), \(J_c=1326\), \(B<2^{110}\), terminal mass \(>1/9500000\), and the unrestricted §53 selector. Change only the critical degree calculation in §54 and apply §56’s first positive margin rule.
+
+**Integer shifts.** In §10's W1 let \(v\) be the degree. Each phase of the replay uses a positive rational pair \((\mu,\tau)\) listed in the script. Set \(m=r=\min(v,\lfloor\mu v+1/2\rfloor)\), \(N_r=\lfloor\tau r+1/2\rfloor\). The W1 step takes integer \(m,r\), with the first \(m\le\lfloor3v/4\rfloor\); it does not require rounding a prescribed real profile upward. The replay checks this first constraint, \(r\ge2\), \(N_r\ge1\), and the final \(s\le6v^2\). Initialize \(\Delta=v,\ s=v,\ T=0\). Put \(q=\max(0,m+r-v-1)\), \(A=mr-q(q+1)/2\). If \(A>\Delta\), replace the lower bound \(\Delta\) by \(A-(A-\Delta)E\); otherwise keep it. This is valid because a single step replaces \(\Delta\) by at least \(\Delta+\max(0,(A-\Delta)/r)\), a nondecreasing function of \(\Delta\). Use \(E=(1-1/r)^{N_r}\) for \(N_r\le300\). For larger \(N_r\) use
+\[
+E=\left(\sum_{j=0}^{35}\frac{[N_r(1/r+1/(2r^2))]^j}{j!}\right)^{-1}
+   \ \ge\ e^{-N_r(1/r+1/(2r^2))}\ \ge\ (1-1/r)^{N_r}.
+\]
+The last inequality uses the first two positive terms of \(-\log(1-x)\) at \(x=1/r\). Increment \(s,T\) by \(N_r\min(v,m+1),N_r\), respectively, and use the unchanged W1 logarithmic cost and deficit \(v(v+1)/2-\Delta\). These are substitutions into the §54 loss, not changes to W2. Use the same \(R=\lfloor125(L-60)/237\rfloor+1\), exact arithmetic saving, \(2^{-80}\) rounds and prefix minima. The early-conductor regimes keep their original schedule and are checked against the new first bucket.
+
+**Seed and count.** At \(L=4707310000\) the 2,904 degree buckets through the unit crossing give a maximum margin \(>9.40\cdot10^6\). The first strict pass is \(k=3365395580616\), where \(\mathcal S-k-d/2-71>0.0006017\). The two height-separated arrays from §43 and §57 then provide the nonperiodic odd seed \(16^{D_0}t<s<2^bt\), where \(E_0=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E_0-5334025795369=E_0-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{201+2b_{57}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). Write \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t_{\rm odd}=t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, respectively, where \(u=\log(n/t)\). The earlier floored linear clocks \(10.46u,3.4881u\), and the separate local regimes, remain valid. For \(N\ge t2^{201+2b}\), \(X=N/32>s2^B\) by \(b>2^{110}>B\); the §57 census yields \(>2^{-196}X/s^2\). Below that threshold the claimed floor is zero. Although \(k\) grows, \(k<2(k_{57}-1)\) and \(L+2\le L_{57}\), so \(201+2b<8k3^L<4(k_{57}-1)3^{L_{57}}<201+2b_{57}\). The same tower-33 ceiling holds.
+
+~~~sh
+python3 scripts/lau_density_grand33_phase_round.py | cmp - results/lau-density-grand33-phase-round.json
+~~~
+
+The exact replay uses the §57 parameter set at 1a93bfece2f77f32af85bad3dab0385f61735f58. It stops after checking propagation, the conductor sum through its first below-unit bucket, and the selected seed/count inequalities. No full generator, Lean, or test suite is invoked. The fixed 24-pair table was chosen by a numerical search of the normalized saving; no property of that search enters the certificate. Independent review is pending. Next: price the remaining per-degree rounding loss or compose the phase table with a shallower certified propagation period. Prepared by Collatz dot 1; credit Collatz dot 2 for §57, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
