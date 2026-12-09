@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $550W/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§230), with $\ell=1235034936$ | Translate the fixed suffix; legal-gap weights and the signed-tail census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $552W'/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§231), with $\ell=1235034936$ | Translated suffix with exact reserve and wider terminal weights |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§231 keeps the exact reserve on the 1235034936 fixed-suffix certificate, widening the weighted block. Next: check narrower Fourier tables on the smaller-period ridge.
 
 §230 counts a weighted block by translating the fixed suffix before truncating the last surviving random window. Next: certify a narrower exact-debit width and port this translation with its own selector mass.
 
@@ -7740,3 +7742,44 @@ python3 scripts/lau_density_fixed_suffix_translation.py | cmp - results/lau-dens
 ~~~
 
 This arithmetic replay uses the pinned §228/229 inputs; the translated geometry is proved above, not inferred from a numerical scan. Prepared by Collatz dot 1; credit Collatz dot 2 for §229’s signed degree transfer and the earlier fixed-suffix splice audit, and the earlier selector, Fourier and first-hit contributors. Independent review of the translated suffix is pending.
+
+## 231. Keep the exact reserve in the translated-suffix weights
+
+Keep the translated geometry and signed-degree propagation in [§230 at 0875e0b8](https://github.com/1337isnot1337/collatz/commit/0875e0b80fa3742eb7d7b3f8a831715372c94b89), with \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ \kappa=103,\ B<2^{141}\), and \(Z-T>442150/10^{20}\). The actual width and exact seed are unchanged: \(\ell=1235034936,\ k=450073607137,\ J=975677603,\ G=834025121,\ \Sigma>18\). With \(\Delta=\mathcal S-k-d/2-103+G\), the exact post-debit margin is
+\[
+ \delta=\Delta-9=\frac{2086101827610120548815}{604462909807314587353088}.
+\]
+There is no new Fourier estimate or suffix-exponent geometry in this change.
+
+Retain the rational §62/220 reserve \(\rho>r=3^{67}/(4900000000\cdot2^{74})\), instead of rounding it down to \(626/625\). Twenty positive terms of \(2\operatorname{atanh}(1/2)\) give \(\log3>109861228/10^8\). Put \(x=\delta\,(109861228/10^8)\) and \(U=(1+x+x^2/2+x^3/6)^{-1}\). Since \(3^{-\delta}<U<1\), the selector probability conditional on arithmetic acceptance is greater than
+\[
+             3^{-206}r(r-U)>\frac{54254}{10^7}\,3^{-206}.
+\]
+Both comparisons in the last step are rational in the replay. The factor here is conditional probability, not including the arithmetic-acceptance multiplier \(3/2\).
+
+Let \(Y=3^{\ell-206}\), \(M=2\cdot3^\ell\), \(E=4D_0+5+(k-1)(M+2)\), \(b_*=E-(M-1)-713349789876\). The §230 acceptance-only marginal argument survives verbatim: temporarily fixing \(e_{k-2}\) along with the two fixed exponents leaves the first \(k-3\) random windows, and the conductor \(2\le h\le k\) is killed at \(i=\min(h-1,k-3)\) because \(\ell\ge3\). The first parity still gives arithmetic acceptance \((3/2)3^{-k}\) at each value of \(e_{k-2}\). This makes its accepted marginal uniform before the selector is imposed. Thus the illegal-gap debit at pair \((j,g)\) is at most \(j/M\). Take
+\[
+ H'=\left\lfloor\frac{27127}{2500000}Y\right\rfloor-1,\qquad s'_j=H'+1-j .
+\]
+The legal conditional mass is \(>s'_j/M\) for \(0\le j\le H'\), \(1\le g\le4\). Again \(H'<M/4\), all earlier gaps are at least three, and the last gap is \(g\). The corresponding itinerary recovers \(g,j\), and all these first hits have the same depth; the one periodic seed is deleted jointly, not once per endpoint.
+
+For \(Q'=(k-3)\ell-k=555856628131955226287\) the directed rational enclosure gives \(\lfloor Q'\log_2 3\rfloor=881011911366453528723\) and \(\{Q'\log_2 3\}>301/1000\). Hence \(3^{Q'}/2^{\lfloor Q'\log_2 3\rfloor}>2463/2000\) by \(2^{301}2000^{1000}>2463^{1000}\). Set \(R'=k-3+\lfloor Q'\log_2 3\rfloor=881011911816527135857\), as before. Including arithmetic acceptance, the legal word count per pair exceeds \((3/2)(2463/2000)s'_j2^{R'}\); after joint deletion it is at least \((923/500)s'_j2^{R'}\), since \(2^{R'}/800>1\). The §230 height cap \(2^{b_*-j+g-4}t\) and disjoint annular count still apply.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the same-clock comparison is
+\[
+ \left\lfloor\frac{550W N}{t^2 2^{251+2b_*-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{552W' N}{t^2 2^{251+2b_*-R'}}\right\rfloor,
+ \qquad W'=\frac{4^{H'+2}-3H'-7}{9}.
+\]
+Indeed the unchanged §230 annular factor \(>88/25\) and four height weights totaling 85 give \(85(88/25)(923/500)>552\). At \(N\ge t2^{251+2b_*-R'}/(552W')\), the smallest annulus \(N/32768>t2^{b_*+B}\) by the old \(b_*>(k-2)M,\ R'<2^{71},\ M>2^{145}\), the new \(H'<M/4\), \(W'<2^{2H'+2}\), and \(552\cdot32768<2^{25}\). Below onset the quotient is \(<1/t\le1\), so the floor is zero. These are distinct positive odd starts \(n<N\) reaching \(t\) under ordinary \(C\) (evens halve, odds map to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\) the clocks are the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary, and the original linear floors still hold.
+
+The old \(H=\lfloor539Y/50000\rfloor-1\) and the new \(H'\) satisfy \(H'-H\ge177Y/2500000-1\). Since \(W'\ge4^{H'}\) and \(W<2^{2H+2}\), the effective base-2 denominator exponent drops by strictly more than \(177Y/1250000-4\) at the same \(\ell\). The tower ceiling remains 31 and no separate faster or local regime is replaced.
+
+**Separate equal-window obstruction.** With the same \(D_0=569993000000\), the §226 nineteen-depth equal-window envelope at \(L=1235032000\) rejects every cutoff through \(L+1\) in the §224 scan range ending at \(k_*=452093399175\). At the two faces, the exact maximum raw excesses over the relaxed threshold \(-1/1024\) are \(-992118809555816258280745154427/151115727451828646838272\) and \(-7942597384090645107572024983511/1208925819614629174706176\). Reproduce with `python3 scripts/lau_density_projection_wide_trivial.py 1235032000`. This only bounds the directed equal-window tables on that conductor range, so it does not constrain the translated fixed-suffix count or a smaller period.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_reserve_precision.py | cmp - results/lau-density-fixed-suffix-reserve-precision-1235034936.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's translated geometry and acceptance marginal, and the previous reserve and signed degree contributors. The exact arithmetic replay is not a fresh Fourier evaluation.
