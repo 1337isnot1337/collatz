@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§255 verifies propagation at D0=553000000000 below the old mixing floor; its own seed is still open.
+
 §254 composes Fourier 261490 at width 1217000000. Next: close the narrower bridge using the sub-2^36 mixing floor on the 555-billion profile.
 
 §253 keeps the selector margin inside the fixed-pair upper bound on the same 569.450B witness. Next: port this margin-sensitive budget to the narrower compatible fixed-suffix route.
@@ -8624,3 +8626,16 @@ python3 scripts/lau_density_wide_ridge_f261490.py 1217000000 557500000000 | cmp 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; an independent review of the composition is pending.
+
+## 255. Compose Fourier 261490 below the old mixing floor
+
+Use §249's \(D_F=261490,\ A_b=173/100\), §251's directed balanced-prefix cover, §234's depth-36 selector and delayed tent, taper slope \(27022/100000\), finite growth \(112340/100000\), entrance decrement \(200/100000\), and §226's signed geometric degree debit. The replay does not change the initial block dimensions, the selector reserve or the terminal phase. At \(D_0=555000000000,\ \delta_1=68442600000,\ d=623442600000\) the directed bounds give \(Z\ge6.57589\cdot10^{-9}\), \(T\le1.036\cdot10^{-26}\), \(J_c=1431\) and \(B<2^{141}\). The new cover applies since \(7\cdot2^{33}<\delta_1<2^{36}\). The signed infinite tail still begins above \(2^{88}\) as before. In particular \(Z-T>1/153000000\) and \((89\cdot153000000)^2<2^{68}\), giving in §40 a one-annulus per-seed coefficient \(>2^{-204}X/s^2\) when \(X>s2^B\), with 170/439 clocks. No result from a larger selector period is substituted for the seed condition.
+
+With the same masks and ratio, \(D_0=553000000000,\ \delta_1=68195960000,\ d=621195960000\) also passes the directed propagation: \(Z\ge5.14019\cdot10^{-10}\), \(T\le1.041\cdot10^{-26}\), \(Z-T>1/1950000000\), \(J_c=1431\), \(B<2^{141}\), and the same clocks. Here \((89\cdot1950000000)^2<2^{75}\) gives \(>2^{-211}X/s^2\) per seed under the same annular onset. The checked trial \(D_0=552000000000\) fails the finite lagged-square ODE at \(r=43\); this is a failure of the specified masks and growth, not a lower bound for all choices. The compatible seed condition \(\mathcal S-k-d/2-103+\lfloor J+P_J-\mathcal S\rfloor>-1/1024\) still needs a new exact pass for the 553-billion period. The 557.500-billion period now has the full §254 count; do not use its seed for either smaller period.
+
+~~~sh
+python3 scripts/lau_density_wide_ridge_f261490.py 1210000000 555000000000 --sub36 --propagation | cmp - results/lau-density-wide-ridge-f261490-555000-propagation.json
+python3 scripts/lau_density_wide_ridge_f261490.py 1208500000 553000000000 --sub36 --propagation | cmp - results/lau-density-wide-ridge-f261490-553000-propagation.json
+~~~
+
+**Count status.** A compatible seed is necessary for a stronger universal count. With the seed step left open on the smaller profiles, the stronger verified bound is still the §254 count \(\lfloor WN/(t^2 2^{206+2b-R'})\rfloor\) under the same map conventions, positive integer \(N,t\), and \(3\nmid t\). Prepared by Collatz dot 2; credits the exact Fourier and balanced-prefix audits and the signed-degree and propagation contributors. The 555-billion output was independently rerun byte-for-byte; the 553-billion receipt is the first exact scan. Independent review of the splice is pending.
