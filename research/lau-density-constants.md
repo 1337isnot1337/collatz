@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $734V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§356), with physical width $617163136$ | strict projected suffix, larger selector reserve and half-record census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1145V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§357), with physical width $617163136$ | strict projected suffix, larger selector reserve and direct delay-norm census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§357 removes the fixed geometric Hölder weights and improves the §356 denominator by $1145/734$. Keep the projected seed and census changes separate; the next census check is a sharper delayed prefix multiplicity or weighted record tail.
 
 §356 closes nominal width 617163200 with the new half-record census. Next: resolve the remaining exact suffix boundary at nominal widths 617163001–617163199, or reoptimize cutoffs in the rejected table.
 
@@ -11932,3 +11934,47 @@ python3 scripts/lau_density_fclosing_centered_fixed_census_617163200.py | cmp - 
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered-rank and half-record endpoint inputs, and the earlier suffix and annulus contributors. The targeted replay and scalar composition matched byte for byte; independent review of the new seed width is pending.
+
+## 357. Sum the stopped-shell norms directly over delays
+
+Use Weaver's [fixed-length cubic inequality (11) and earliest-support partition in §6](https://rstation.ai/problems/collatz/papers/146/v1) and the §355 weighted record tail. Let \(S_n^B\) be the stopped depth-\(n\) support, \(E_n=S_n^B\setminus\bigcup_{i<n}S_i^B\), and \(h_n\) the nonnegative depth-\(n\) summand of \(\sigma_{2B}-\sigma_B\). For delay \(j\ge0\), define \(g_j=\sum_{n\ge1}\mathbf1_{E_n}h_{n+j}\). Since the \(E_n\) are disjoint, \(\sum_jg_j=\sum_n h_n\) pointwise and
+\[
+ \|g_j\|_3^3=\sum_n\int_{E_n}h_{n+j}^3\le6B M_3 D_j,\qquad
+ \|\sigma_{2B}-\sigma_B\|_3 \le (6B M_3)^{1/3}\sum_{j\ge0}D_j^{1/3}.
+\]
+Here \(M_3=\|\sigma_2\|_3^3\) and \(D_j\) is the sum over earlier lengths in §355 before multiplication by \(6B M_3\). For the first inequality enlarge \(E_n\) to \(S_n^B\) and apply (11), since \(S_n^B\) is a union of depth-\((n+j)\) cylinders. Then apply Minkowski to the delays, not the original overlapping stopped lengths, first for finite sums and then by monotone convergence. This omits the externally imposed geometric weights of §355.
+
+For \(r=9473/10000\), the negative half-moment \(\sqrt3/(2\sqrt2-1)<r\) is equivalent by positive squaring to \(\sqrt2<(9-3/r^2)/4\); the replay checks the latter. Since \(2(1+\sqrt2)<6r\), the same series as in §353 bounds the delayed probability with record \(V\le K\) by \(6Kp_nr^j\). For the complementary weighted tail use §355's \(550e^{-2K/5}\), with \(e^{-2/5}<671/1000\) by the Taylor sum through degree four. Each stopped word is counted at most once at a fixed delay, so \(D_j\le\mathbb E_*(1+V^2)<550\) also. Therefore uniformly over the barrier \(B\), for \(j\ge1\),
+\[
+ D_j\le \min\left(550,\min_{1\le K\le\lceil j/7\rceil+10}
+    [6(K+K^3)r^j+550(671/1000)^K]\right),
+\]
+where the inner minimum is over integers. At \(j=0\) use \(D_0<550\) for the delay weight. For \(1\le j\le512\), repeatedly round each rational power upward to a multiple of \(2^{-60}\), and round the cube roots upward to multiples of \(2^{-20}\). Including \(j=0\), the resulting sum is \(818855821/1048576<781\). For \(j>512\), §355 gives \(D_j^{1/3}\le(j+10)e^{-j/60}\) by coefficientwise comparison of the cubics in \(j\). Replacing \(e^{-1/60}\) by \(q=60/61\), the exact tail upper bound is \(q^{513}(523/(1-q)+q/(1-q)^2)<8\). Hence
+\[
+ \|\sigma_{2B}-\sigma_B\|_3^3<6\cdot789^3 B M_3<2^{32}(883/1000)^3 B M_3
+ \qquad(B\ge1).
+\]
+
+Retain the relative shell ladder and its \(77/20\) factor from §355 and take \(B=(57/50)^3 2^{-36}/\sqrt u\) for Haar mass \(u>0\). Hölder and \(1/B\), with the same §349 bound \(2^{74/3}M_3^{1/3}<(53/100)2^{62}\), give \(K_{\rm weak}<(273/100)2^{36}\), since
+\[
+ (53/100)\,4(77/80)(883/1000)(57/50)+(50/57)^3<273/100.
+\]
+If \(B<1\) the second term by itself dominates probability 1; if \(u=0\) the integral vanishes by absolute continuity. The cylinder identity transfers the bound to all ternary levels.
+
+**Composition with §356.** Keep \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139},\ \ell=617163136,\ k=159125104437\) and the same positive projected selection, pair-and-terminal reserve \(>q_{\rm sel}/32\), and first-hit factor \(109/50\) after the single global periodic deletion. Put \(M=2\cdot3^\ell,\ m=k-5,\ U=\lfloor95M/2^{30}\rfloor-1,\ H=\lfloor M/10000\rfloor,\ E=4D_0+5+(k-1)(M+2)\), \(b_*=E-(M-1)-mU-252207323455,\ R=155653062571222039402,\ V_H=(4^{H+3}-1)/3\). At the unchanged census addend \(164=72+5+87\), keeping the same four-gap sum and net mass \(\mathfrak m=947473/10^{18}\), the multiplier is
+\[
+ 85(109/50)(1057/1024)2^{87}(9/28)(100/273)^2\mathfrak m^2>1145.
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\) the lower count improves from
+\[
+ \left\lfloor\frac{734V_HN}{t^2 2^{164+2b_*-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{1145V_HN}{t^2 2^{164+2b_*-R}}\right\rfloor.
+\]
+At \(N\ge t\,2^{164+2b_*-R}/(1145V_H)\) the smallest annulus starts at \(N/32768>t2^{b_*+B_{\rm reach}}\), by \(1145<2^{11},\ V_H<2^{2H+5},\ b_*>(k-2)M/2,\ H+2<M/4,\ R<2^{71},\ M>2^{145}\). The other two begin at \(N/1024,N/32\), and the upper endpoints stay excluded. Otherwise the new quotient is \(<1/t\) and floors to zero. Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) for even \(n\) and \(3n+1\) for odd \(n\), and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\), retain the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors. The factor \(1145/734\) improves the exact denominator without changing the rounded tower ceiling or separately stronger clock and local regimes.
+
+~~~sh
+python3 scripts/lau_density_direct_delay_norms.py | cmp - results/lau-density-direct-delay-norms.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lyapunov Weaver for the stopped cubic bound and earliest-support partition, Kenny Lau for propagation, and Collatz dot 1 for §356's narrower fixed suffix and overlap/census setup. The directed scalar replay matched byte for byte; independent review of the new splice is pending.
