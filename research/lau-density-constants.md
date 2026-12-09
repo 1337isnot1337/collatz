@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{215+2b-R'})$ at `170 / 439` (§334), with $L=618320000$ | steep quarter-reserve lattice, centered histogram and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(198/100)W(H)/(t^2 2^{215+2b^\#-R'})$ at `170 / 439` (§335), with $L=618320000$ | steep quarter-reserve lattice, centered histogram and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§335 compresses the steep 201.5-billion profile and brackets the older 202-billion fixed suffix. Next: close a fixed suffix on the 201.5- or 201.25-billion profile.
 
 §334 closes the steep quarter-reserve lattice density proof at width 618320000. Next: check a smaller compatible period.
 
@@ -11067,3 +11069,38 @@ python3 scripts/lau_density_fclosing_steep_signed_nested.py 618320000 2015000000
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, the finite mixing and clock contributors, and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 335. Compress the 618320000 steep-envelope window
+
+Use [§334 at abb3db72](https://github.com/1337isnot1337/collatz/commit/abb3db72cf6c3f709b27dfd46c4928b467eb1c77)'s eleven-envelope finite minimum and unchanged infinite phase, signed centered histogram, and depth-36 selector. The compatible parameters are \(D_0=201500000000,\ d=226348980000,\ B<2^{141},\ \kappa=103,\ L=618320000,\ k=155818466373,\ J=494655953,\ G=412893115,\ \Delta>7/1000\). In particular the two §333 Fourier replacements are not used.
+
+Set \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor154M/2^{43}\rfloor-1\), and shorten only spacings \(2\le i\le k-3\). Let \(r=3^{67}/(4900000000\,2^{74})\), \(x=(7/1000)(109861228/10^8)\), \(v=1/[r(1+x+x^2/2)]\), \(A=154^2m/2^{87}\). As in §331, the selector mass is \(>(1-v)q\) for \(q>3^{-206}\), and the §257 fixed-pair bound is \(q(1+3^{18}v)\) (both end windows are outside the pair). The pair marginal under arithmetic acceptance alone is uniform. The triangle debit for all compressed pairs is less than \(qA(1+3^{18}v)\). The directed comparison gives
+\[
+1-v-A(1+3^{18}v)>1/9000.
+\]
+This leaves a strict reserve after the pair debits without an independence assumption.
+
+Put \(H=\lfloor Y/4500\rfloor-1,\ H_o=\lfloor(69/5000)Y\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b=E-246966426121,\ b^\#=b-mU\). At \(E-mU-j,\ 0\le j\le H+3\), separately debit the \( \max(0,j-3)/M\) marginal (§215). Since \(q/9000>Y/(4500M)\), the resulting legal mass exceeds \(s_j/M\), \(s_j=H+1-\max(0,j-3)\). The inequalities \(H\ge0,\ H<M/4,\ U<M/16,\ k\ge6\) keep the earliest terminal above \(4D_0+3k+1\); retained earlier gaps are at least three and the final gap at least one. Multiply by the arithmetic acceptance \((3/2)3^{-k}\) and \(M^{k-1}\); the directed log floor gives \(R'=152704280506081575525\). Deleting at most one periodic seed jointly leaves at least \(s_j2^{R'}\) first-hit seeds of height at most \(t2^{b^\#-j}\) per terminal. Their equal-depth predecessor families are disjoint as in §215.
+
+Use \(\mathfrak m=871188/10^{15}<Z-T\) from the same §334 mass inequalities. The §223 three-annulus factor at addend \(215=141+74\) is \((1057/1024)2^{74}900\mathfrak m^2/(28\cdot489^2)>198/100\). Write \(W(h)=(4^{h+5}-256-3(h+1))/9\). For every positive integer \(N,t\) with \(3\nmid t\), the same-clock count goes from
+\[
+\left\lfloor\frac{W(H_o)N}{t^2 2^{215+2b-R'}}\right\rfloor
+\quad\longrightarrow\quad
+\left\lfloor\frac{198W(H)N}{100t^2 2^{215+2b^\#-R'}}\right\rfloor .
+\]
+At \(N\ge100t2^{215+2b^\#-R'}/(198W(H))\), the smallest of the three half-open annuli, \(X=N/32768\), starts above \(t2^{b^\#+B}\) by \(b^\#>(k-1)M/2,\ R'<2^{71},\ M>2^{145}\) and \(W(H)<2^{2H+7}\). The other annuli start at \(N/32,N/1024\). Below onset the quotient is \(<1/t\) and its floor is zero. These positive odd \(n<N\) reach \(t\) under \(C(n)=n/2\) on evens and \(C(n)=3n+1\) on odds; under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds they reach the odd part. At \(u=\log(n/t)\), the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\) and the original linear floors are unchanged.
+
+The effective base-two denominator exponent falls by \(2mU-\log_2(W(H_o)/((198/100)W(H)))>109M/20\) since \(2mU>5456M/1000\) and \(2H_o+7<6M/1000\). Tower 30 and all separately stronger clock and local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_fclosing_steep_201500_relative_overlap.py | cmp - results/lau-density-fclosing-steep-201500-relative-overlap.json
+~~~
+
+**Older fixed-suffix bracket.** On §330's 202-billion propagation, the nominal width \(619310000\) with every random window shortened by 64 has \(\ell=619309936,\ k=158783858167,\ G_*=418286230\). The directed post-debit gate \(\mathcal S-k-d/2-103+\lfloor J+P_J-\mathcal S-D_{\rm last}\rfloor\) equals the certified lower margin \(3544171742303944230939/2^{80}>1/350\) in the staircase calculation. At nominal \(619300000\) the checked shell-legal range has raw upper peak \(-5072658362322556636099969625147/2^{79}\), before the nonnegative last debit and floor, at \(k=160356191667,J=551176947\). This rules out that grid only. The positive fixed-suffix witness is wider than the strongest end-to-end equal-window count above; it is recorded as seed progress, without claiming a smaller global denominator from this bracket.
+
+~~~sh
+python3 scripts/lau_density_fclosing_quarter_202000_fixed_suffix.py 619310000 | cmp - results/lau-density-fclosing-quarter-202000-fixed-suffix-619310000.json
+python3 scripts/lau_density_fclosing_quarter_202000_fixed_suffix.py 619300000 | cmp - results/lau-density-fclosing-quarter-202000-fixed-suffix-619300000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the compatible §§330 and 334 profiles, and previous selector, histogram, clock and census contributors. The new rational replay matched byte for byte; the pinned §330 seed/propagation replay also matched independently. The Fourier-shell proof was not repeated. Independent review of the new splice and bracket is pending.
