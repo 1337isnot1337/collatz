@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§140 searches the actual projected floor; nominal 4180800000 on the §133 mass has negative raw peak on the finite grid. Next: work near the signed crossing and carry the floor search onto the shifted mass.
+
 §139 raises the shifted raw mass to $724474/10^9$ on the same prefix support. Combine it with §138's shorter degree filter and seek a compatible seed.
 
 §138 uses the shifted cylinder support to price the initial degree deficit with no $3^{13}$ factor, and shortens the first block to 1000. Next: carry this histogram input through a compatible seed bridge.
@@ -4679,7 +4681,7 @@ The exponent ratio to §132 is \(<(4k+1)3^\ell/[3(k_{132}-1)3^{4197000000}]<2\cd
 python3 scripts/lau_density_grand33_scan_grid65536_charge80.py 4196900000 | cmp - results/lau-density-grand33-grid65536-4196900000.json
 ~~~
 
-The replay stops at the fixed propagation, conductor scan, prefix overlap arithmetic and logarithm-floor check. Independent review pending. Next: close the all-short gate on §133's stronger input at \(d=3999019200000\). Prepared by Collatz dot 1; credit Collatz dot 2 for §§130 and 132 and the exact §129 floor, and the earlier all-short, propagation and selector contributors.
+The replay stops at the fixed propagation, conductor scan, prefix overlap arithmetic and logarithm-floor check. The full §135 repeat matched byte for byte. Independent review pending. Next: close the all-short gate on §133's stronger input at \(d=3999019200000\). Prepared by Collatz dot 1; credit Collatz dot 2 for §§130 and 132 and the exact §129 floor, and the earlier all-short, propagation and selector contributors.
 
 ## 136. Shift the Tier 1C selector interval by one quarter width
 
@@ -4772,3 +4774,34 @@ python3 scripts/lau_density_window_ind_shift131072.py | cmp - results/lau-densit
 ~~~
 
 The replay stops after the six CDF grids and weighted word sum, and does not rerun propagation or the seed. Independent review pending. Prepared by Collatz dot 2; credit the original window and CDF contributions in §§80, 127, 133 and 136, Kenny Lau and Lech Mazur.
+
+## 140. Search the actual projected floor on affine pieces
+
+In the all-short §126 scan, keep the conductor grid and add the unshortened ordinary product's breakpoints, so \(\mathcal S,P_J\), and the lower-shell surplus are affine on each integer piece. Let \(F=2^{80}\) be the fixed-point unit and write \(S=F\mathcal S,\ P=FP_J\) as integers. For a desired strict gate margin \(\eta\ge0\), define on that piece
+\[
+ A=FJ+P-S,\qquad B=F(k+d/2+80)+\lfloor F\eta\rfloor-S .
+\]
+Since \(G=\lfloor A/F\rfloor\), the exact condition \(\mathcal S-k-d/2-80+G>\eta\) is \(\lfloor A/F\rfloor>\lfloor B/F\rfloor\). The strict rounding is valid because the margin multiplied by \(F\) is an integer. This avoids requiring the sufficient raw margin \(P_J+J-k-d/2-80>1+\eta\).
+
+Intersect first with the shell surplus \(>2\ell\) if using the two-factor overlap budget. On the subinterval where \(A-B\le0\) no depth passes; where \(A-B\ge F\) every depth passes. On the remaining subinterval \(0<A-B<F\), the difference of the two floors is exactly the indicator of a passing depth. Sum it by subtracting two arithmetic floor sums, and binary-search the prefix length whose count is first positive. This search is exact on the chosen pieces and finite grid; it does not bound other split depths or change any analytic Fourier estimate.
+
+The floor sums use the Euclidean descent, with arbitrary-size signed integer coefficients. For \(\Phi(n,a,b,m)=\sum_{i=0}^{n-1}\lfloor(ai+b)/m\rfloor\), first divide \(a,b\) by \(m>0\) with nonnegative remainders, extracting the quotient contributions \(q_a n(n-1)/2+q_b n\). For the reduced \(0\le a,b<m\), let \(Y=an+b\). If \(Y<m\) the sum vanishes. Otherwise \(a>0\); counting integers \(i\) above each threshold \(j m\) gives
+\[
+ \Phi(n,a,b,m)=\sum_{j=1}^{\lfloor Y/m\rfloor}
+  \left(n-\left\lceil\frac{jm-b}{a}\right\rceil\right)
+  =\Phi(\lfloor Y/m\rfloor,m,Y\bmod m,a).
+\]
+Here the thresholds \(j\ge1\) require \(\lceil(jm-b)/a\rceil\ge1\), and the final threshold can contribute zero. Each remaining modulus decreases strictly.
+
+**Scoped obstruction.** At §133 mass \(711591/10^9\), \(D_0=3560000000000,\ d=3999019200000\), nominal \(L=4180800000\) and actual \(\ell=4180799936\), the exact scan of 234372 shell-legal pieces with \(\eta=1/20\) found no witness. Even the maximum raw margin over the searched shell-legal pieces is negative:
+\[
+ \max_{\text{searched }(k,J)} (P_J+J-k-d/2-80)
+ =-\frac{1358917836682467125373199633943111}{302231454903657293676544}.
+\]
+The peak is at \(k=2822373985070,\ J=3553679950\), with depth bracket \([1721729835404,2889960939916]\), subject to the script's \(J\)-dependent eligibility. Hence exact floor arithmetic cannot recover that width on this grid, even for margin zero. This is a negative result for this search envelope, not a global obstruction or a new predecessor denominator. The scorecard count and all stronger separate regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_grid131072_exact_floor.py 4180800000 | cmp - results/lau-density-grand33-exact-floor-4180800000.json
+~~~
+
+The replay stops after the fixed propagation, affine conductor scan, and interval floor decisions. Next: move the width toward the signed crossing and then apply the exact-floor search on the shifted-mass profile. Prepared by Collatz dot 1; credit the §126/§133 contributors and the standard Euclidean floor-sum recurrence, also implemented in [AtCoder Library v1.6](https://github.com/atcoder/ac-library/blob/v1.6/atcoder/internal_math.hpp). The code here uses unbounded signed integers rather than that implementation's machine-word limits.
