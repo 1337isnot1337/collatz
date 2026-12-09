@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§310 brackets the old 207.5-billion fixed suffix: nominal 630.5M passes its seed, 630M rejects the checked envelope, and the narrower 207-billion count stays stronger.
+
 §309 saves more than $5M$ on the §308 centered-histogram denominator exponent, with the same clocks. Next: apply the fixed-suffix scan below nominal 629500000 at 207 billion.
 
 §308 closes the centered-histogram proof at width 629500000. Next: check a lower compatible conductor and narrower seed.
@@ -10392,3 +10394,24 @@ python3 scripts/lau_density_f30342_207000_relative_overlap.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1. Credit Collatz dot 2 for the compatible centered-histogram composition, and the previous overlap, transfer, and clock contributors. Independent review of this splice is pending.
+
+## 310. Bracket the centered 207.5-billion fixed suffix
+
+On the older [§303 profile](https://github.com/1337isnot1337/collatz/commit/520773756af74fef42326b9d19e46e472d363d14), keep \(D_0=207500000000,\ d=233088900000,\kappa=103\), its signed nested-offset propagation and four-envelope Fourier minimum. The exact all-short scan at \(L=630500000\) gives physical \(\ell=630499936,\ k=160711023984,\ J=504399953,\ G_*=425117904\) with
+\[
+ D_{\rm last}=\frac{880347236846700869985807}{2^{78}}<3,\quad
+ \delta=\mathcal S-k-d/2-103+\lfloor J+P_J-D_{\rm last}-\mathcal S\rfloor
+ =\frac{1015100078263017729931}{2^{79}}>\frac1{600},
+ \quad
+ \Sigma=\frac{852881972241216594651213880907025919}{2^{80}}>36 .
+\]
+The cap-9 replacement would give credit \(425117897\) and fails at this row. The replay recovers the compatible \(Z\ge2.05905\cdot10^{-9}\), \(T\le3.923\cdot10^{-26}\) and 170/439 clocks, but the fixed suffix above is wider than the 207-billion equal witness at 629500000. This is a successful seed bracket, not a new strongest count.
+
+At nominal \(630000000\), physical \(\ell=629999936\), scan the same nineteen projected depths with \(d\) unchanged. The checked shell-legal pieces (107485) over the recorded integer-depth range give maximum raw excess \(-763300177633233991230478428180381/2^{80}\), attained in the table at \(k=164212269247, J=560699947\). Since the last-factor debit is nonnegative and the credit floor cannot increase the raw excess, this rejects the evaluated envelope even with the wider §301 reserve cutoff. It is not a claim about other cutoffs, periods, or decompositions.
+
+~~~sh
+python3 scripts/lau_density_f30342_207500_fixed_suffix.py 630500000 | cmp - results/lau-density-f30342-207500-fixed-suffix-630500000.json
+python3 scripts/lau_density_f30342_207500_fixed_suffix.py 630000000 | cmp - results/lau-density-f30342-207500-fixed-suffix-630000000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the centered nested-offset propagation and the preceding fixed-suffix and Fourier contributors. Next: reuse the exact high-shell debit on the narrower 207-billion profile.
