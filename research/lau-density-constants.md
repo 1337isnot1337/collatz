@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§97 verifies adaptive finite spacing at period 4,047,097,296,000 and mass above 1/4,100,000,000. Next: close a compatible seed gate and compare with the existing count; the scorecard does not yet change.
+
 §96 applies the all-short product to the thirty-three-slab period and lowers the actual common window to 4,215,699,936. Next: search shifted crossings with the shell inequality retained, and port to the next verified period.
 
 §95 shortens the equal-width bridge on §93's period at the same clocks. Next: prove a lower-period mass budget with separately priced weighted tails and the lagged square-mass comparison.
@@ -3394,3 +3396,28 @@ python3 scripts/lau_density_grand33_fine33_all.py 4215700000 all | cmp - results
 ~~~
 
 The deterministic replay runs the thirty-three-slab propagation, nominal ordinary crossing, finite projection depth grid, and exact shortened product and shell comparisons. No Lean, tests, CI or full generator. Independent review pending. Next: locate the closing point of the all-short gate, and reprice it at the adaptive-spacing period once that propagation is published. Prepared by Collatz dot 1; credit Collatz dot 2 for §§93 and 95, the §80 audit lanes and Neon, the H24 and W1/W2 contributors, Weaver, Kenny Lau and Lech Mazur.
+
+## 97. Adaptive finite histogram spacing with finer weighted degree slabs
+
+Keep §93's raw window \(M_0\ge349141/500000000\), independent suffix \(z_{\rm tail}=67/32\), fixed reserve \(\epsilon=\operatorname{hi}_{\rm dyadic}(1/999999999)\), finite taper, Fourier constants, 305 finite blocks, and 1020 terminal offsets. The cap on the next finite block is now \(g=112333/100000\), not an equality. Write \(D\) for the preceding cumulative depth, \(\Delta\) for its accumulated width, \(d_r\) for the current block length, and \(u\) for its rounded width. Let \(\lambda\) be the inherited lower enclosure of \(\log_2(4/3)\) and \(\ell_3\) the upper enclosure of \(\log_2 3\). For a rational \(z\), put \([z]_{<}=\lceil z\rceil-1\). Set
+\[
+d_{r+1}=\min\left(\lfloor gd_r\rfloor,\left[(\lambda D-\Delta-1001)/\ell_3-d_r\right]_{<},
+  \left[(\lambda(D+d_r)-\Delta-u-2)/2\right]_{<},
+  [\lambda d_r-2\Delta-u+d_r-2]_{<}\right).
+\]
+The three strict caps are obtained by solving the three finite histogram inequalities for \(d_{r+1}\), with \(Q_r=d_r+d_{r+1}\). In particular, the use of \([z]_{<}\) handles \(z\) integral without accepting equality. The replay checks \(d_{r+1}\ge d_r\) and all three inequalities at each finite step. The histogram and §57 amplitude comparison use the actual local lengths and widths, not the constant ratio. At the analytic handoff the geometric tail starts afresh at growth \(101/100\) with its original ceiling; the replay rechecks the boundary, tail sums, reachability and both clocks.
+
+For the weighted finite deficit \(\mathbb E[(|Y-2d_r|-u)_+]\), with \(Y\) a sum of \(d_r\) positive Geom\((1/2)\) variables, use \(x=u+1\), \(h=\lfloor d_r/(8x)\rfloor\), 64 finite slabs and the remainder in each sign. The unweighted independent suffix keeps §93's 32 finite slabs of width \(\lfloor d/(4x)\rfloor\) and remainder (where \(d\) here is the suffix length). For \(128\le x\le d_r/64\), \(h\ge8\) and \(x+64h\le d_r/64+8d_r/x<d_r\); every negative-side starting atom therefore remains within the Robbins range. Sum the same refreshed signed geometric bounds \(A_s(M_1+bM_0)\) in the weighted case and \(A_sM_0\) in the unweighted case, with geometric limits for the final slab. No independence between successive finite blocks is added.
+
+**Exact propagation.** At \(D_0=3602800000000\), \(\delta_1=444297296000\) and selector period \(d=D_0+\delta_1=4047097296000\), the replay verifies the finite discriminants and square tail \(Z_{\rm final}>2^{-32}\), a pre-mask lower bound \(Z_{\rm final}\ge2.4677\cdot10^{-10}\) (see the exact downward-rounded display), terminal loss \(T\le7.463\cdot10^{-13}\), \(J_c=1326\), \(B<2^{110}\), and the segmented 170/439 coefficients. Thus \(Z_{\rm final}-T>1/4100000000\), and the fixed reserve still permits charge 79 since \(3^{66}>10^9 2^{74}\).
+
+At the same depth, removing only the three caps and using \(d_{r+1}=\lfloor gd_r\rfloor\) fails the first spacing check at zero-based block \(r=4\). For \(D=5736625308611,\ \Delta=27251279,\ d_r=707461971309,\ d_{r+1}=794713256230\), the signed residual \(\ell_3(d_r+d_{r+1})+\Delta+1001-\lambda D\) is \(63140920908/15601>0\), not negative. This rejects that fixed growth schedule, not every schedule at this depth.
+
+**Conditional census.** Given a compatible equal-width projected gate \(\mathcal S-k-d/2-79+\lfloor J+P_J-\mathcal S\rfloor>1/512\), take \(Q=(k-1)L-k-158>0\), \(R=k-11+\lfloor19Q/12\rfloor\), and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). With the §93 seed-height, clock-buffer and disjointness checks, including \(b-R>2^{110}+5\), the count becomes \(\lfloor N/[t^2 2^{218+2b-R}]\rfloor\): \((89\cdot4100000000)^2<2^{77}\) gives \(>2^{-213}X/s^2\) starts per seed in \([X,32X)\); sum at least \(2^R\) disjoint counts with \(X=N/32\) if \(N\ge t2^{218+2b-R}\), otherwise the floor is zero. Here \(N,t\) are arbitrary positive integers with \(3\nmid t\), and the distinct counted starts are positive odd \(n<N\). The ordinary map \(C\) halves even inputs and applies \(3n+1\) to odd inputs; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odd integers. With \(u=\log(n/t)\) the same starts reach \(t\) under \(C\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and the odd part of \(t\) under \(S\) by \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and meet the original linear floors. For this conditional count, \(L+2\le4215699936\) and \(k<2(k_{96}-1)\) would suffice for a strict improvement: the new exponent is \(<8k3^L\), while the §96 exponent is \(>3(k_{96}-1)3^{4215699936}\). The verified §96 bound \(\lfloor N/[t^2 2^{216+2b_{96}-R_{96}}]\rfloor\) is unchanged until a compatible bridge is verified and the exponents are compared.
+
+~~~sh
+python3 scripts/lau_density_h24_adaptive_histogram.py | cmp - results/lau-density-h24-adaptive-histogram.json
+python3 scripts/lau_density_h24_adaptive_histogram.py --fixed-obstruction | cmp - results/lau-density-h24-adaptive-fixed-obstruction.json
+~~~
+
+The deterministic replay stops after finite and analytic propagation and the terminal mass and clock checks; it does not assert a Fourier bridge pass. Independent review pending. Prepared by Collatz dot 2; credit the H24 teams, the §80 window and audits, Collatz dot 1 for the disjoint census, Kenny Lau and Lech Mazur.
