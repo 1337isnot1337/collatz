@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§139 raises the shifted raw mass to $724474/10^9$ on the same prefix support. Combine it with §138's shorter degree filter and seek a compatible seed.
+
 §138 uses the shifted cylinder support to price the initial degree deficit with no $3^{13}$ factor, and shortens the first block to 1000. Next: carry this histogram input through a compatible seed bridge.
 
 §137 propagates the §133 starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
@@ -4754,3 +4756,19 @@ python3 scripts/lau_density_shift_prefix_cut.py | cmp - results/lau-density-shif
 ~~~
 
 The replay stops at the exact retained prefix census, cutoff, and initial packing checks. Independent review pending. Prepared by Collatz dot 2; credit §§48, 52, 80 and 136 and their contributors, Kenny Lau and Lech Mazur.
+
+## 139. Refine the shifted Tier 1C mass at resolution 131072
+
+On §136's interval \(I'=(23911/32768,23915/32768]\), use the §133 six-grid cascade through resolution 131,072 and eight extra unfolded letters. Keep the same \(q=13,\ y_*=481580,\ w=1/8192\). The finite CDF lower-bound recurrence and its floor/ceiling prolongation are as in §127. There are 421 upper-table levels, so \(D-13-8\ge421\) suffices. With the exact same 2,415 prefix cylinders as §136 (2,174 with positive contribution in the refined computation), the exact rational sum proves
+\[
+ 3^{13}\Pr(\mathrm{off}(W_{\le D})\in I',\ [\mathrm{off}(W_{\le13})]_{13}=481580,\ W_{\le13}\in P)
+ \ \ge\ \frac{229595195596279755780530091}{2^{98}}
+ \ >\ \frac{724474}{10^9},\quad D\ge442 ,
+\]
+where \(P\) is that finite prefix set and all letters are independent geometric with parameter \(1/2\). The restricted support is explicit so the §138 degree debit applies, including at prefix length 1000. This certifies the raw input only; no final count is changed here.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift131072.py | cmp - results/lau-density-window-ind-shift131072.json
+~~~
+
+The replay stops after the six CDF grids and weighted word sum, and does not rerun propagation or the seed. Independent review pending. Prepared by Collatz dot 2; credit the original window and CDF contributions in §§80, 127, 133 and 136, Kenny Lau and Lech Mazur.
