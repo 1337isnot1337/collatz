@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§138 uses the shifted cylinder support to price the initial degree deficit with no $3^{13}$ factor, and shortens the first block to 1000. Next: carry this histogram input through a compatible seed bridge.
+
 §137 propagates the §133 starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §136 raises the raw Tier 1C input to $722311/10^9$ by shifting the same-width interval; compose the smaller finite period and seed next.
@@ -4728,3 +4730,27 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2677227959882 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. The bridge receipt also checks the looser mass 1/30000000 (addend 204); the stated addend 201 follows from the displayed outward mass enclosures. Next: check a narrower equal window and retain any stronger all-short regime. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 138. Price the shifted initial degree cut inside its certified cylinders
+
+The §136 offset lower bound was proved by summing only a finite set \(P\) of 2,415 distinct 13-letter cylinders in the shifted interval \(I'=(23911/32768,23915/32768]\), at \(y_*=481580\). Therefore it remains a bound for the normalized mass of the interval **restricted to that union**, and one need not pay an unconditional degree-deficit multiplied by \(3^{13}\). With independent positive geometric letters of parameter \(1/2\), the exact normalized total prefix weight and maximal degree displacement are
+\[
+ W=\sum_{v\in P}3^{13}2^{-\deg v}
+   =\frac{412338301873101}{2^{49}}<\frac34,\qquad
+ \max_{v\in P}|\deg v-26|=23 .
+\]
+The prefix enumeration and its congruences are the same as §136. For an initial block of length \(D\ge413\) and an integer degree cutoff \(\Delta\ge23\), condition on each \(v\in P\). The remaining \(D-13\) letters are independent and a total degree violation \(|\deg W_{\le D}-2D|>\Delta\) implies a remaining degree displacement at least \(x=\Delta+1-23\). Discarding the interval condition only increases this bad mass. The normalized degree debit is at most \(W\) times the two-sided tail probability of that independent sum, and hence at most the same tail probability with no factor \(3^{13}\). By §48's exact tilt, the latter is at most \(2\exp[-x^2/(4(D-13)+2x)]\). In particular, for \(D=1000,\ \Delta=350\), \(x=328\) and \(x^2/(4(D-13)+2x)=26896/1151>33(7/10)>33\log 2\), so this debit is less than \(2^{-32}\).
+
+Keep §52's independent continuation, but now cap its offset at \(2^{28}\). Its failure probability is \(<2^{-27}\) by the same unconditional tail bound as §52. On the retained initial degree band the shift contributed by the continuation is less than \(2^{-36}\), since \(3^{1000}<2^{1586}\) and \(1586-(2000-350)+28=-36\). The full offsets stay below \(1\). The odd-source packing argument uses the half-width of the containing interval, not its endpoint or the old tail cutoff. Thus one may take \(w_{\rm half}=1/16384+2^{-34}\) (which also covers the previous \(2^{-999}\) slack), in place of \(1/16384+2^{-999}\). The initial effective mass is bounded exactly by the same product as in §52 with this adapted prefix debit, the independent suffix degree debit, and the offset loss \(2^{-27}\). The minimum prefix length from the old coupled §52 window is not needed: §136 directly certifies the restricted mass for \(D\ge413\).
+
+At \(D_0=3534000000000\) and independent degree parameter \(z=513/256\), the exact suffix mask \(\lceil z+\sqrt{z^2+4(D_0-D)z}\rceil\) is \(5322335\) for both \(D=16544\) and \(D=1000\). The old combined mask was \(5323935\); the new one is \(5322685\). Even with the larger width slack, the initial packing upper bound
+\[
+ H_0=w_{\rm half}(2\Delta_0+1)=\frac{11162491187067}{2^{34}}
+\]
+is more than \(3/20\) below its old value. This is an initial histogram and degree-debit refinement only; a new count needs the full finite and terminal propagation plus a compatible seed gate.
+
+~~~sh
+python3 scripts/lau_density_shift_prefix_cut.py | cmp - results/lau-density-shift-prefix-cut.json
+~~~
+
+The replay stops at the exact retained prefix census, cutoff, and initial packing checks. Independent review pending. Prepared by Collatz dot 2; credit §§48, 52, 80 and 136 and their contributors, Kenny Lau and Lech Mazur.
