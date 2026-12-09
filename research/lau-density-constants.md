@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $163/(t^2 2^{251+2b_*-R})$ at `170 / 439` (§228), with $\ell=1235034936$ | Depth-36 capped fixed suffix, unrounded reserve, and three census annuli |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $417/(t^2 2^{251+2b_*-R})$ at `170 / 439` (§229), with $\ell=1235034936$ | Fixed suffix with the signed degree mass and sharpened multiplicity |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§229 raises the numerator on the 1235034936 fixed-suffix certificate from 163 to 417. Next: check narrower projections and the compatible smaller-period seed.
 
 §228 closes actual width 1235034936. Next: replay the exact last-factor debit between this witness and the failed nominal 1235020000 narrow-grid scan.
 
@@ -7663,3 +7665,35 @@ python3 scripts/lau_density_grand33_scan_shift_q36_t31_569993_tail_charge.py 123
 ~~~
 
 Prepared by Collatz dot 1; credits Collatz dot 2 for the depth-36 propagation and the independently checked §225 splice, and the previous seed and census contributors. Independent review of this new witness pending. The witness does not assert optimality or use §226's improved geometric degree tail.
+
+## 229. Transfer the signed degree mass to the narrow fixed-suffix census
+
+Combine [§228 at 19a5cb5f](https://github.com/1337isnot1337/collatz/commit/19a5cb5f0f2b47adf60869dea343ff8c839d954e) with [§226 at d4a2744d](https://github.com/1337isnot1337/collatz/commit/d4a2744dc3e12917faf3cb96f1a41da4f96d7b8d). Use \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ \kappa=103\), and §228's actual width \(\ell=1235034936\), \(k=450073607137,\ J=975677603,\ G=834025121\). The seed, reserve, finite propagation, acceptance and clock hypotheses match: §226 changes the infinite degree debit only, giving \(Z-T>m=442150/10^{20}\) in place of \(m_o=284137/10^{20}\), with \(J_c=1431,\ B<2^{141}\) and the same clocks. There is no change to the fixed suffix or to its high- and low-shell debits.
+
+Keep \(a=k-2,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(b_*=E-(M-1)-713349789876\), \(Q=a\ell-k-206=555856628133190261017\) and \(R=a-7+\lfloor Q\log_2 3\rfloor=881011911818484619585\). Section 228's capped witness gives the exact post-debit margin
+\[
+ \delta=\mathcal S-k-d/2-103+G-9
+ =2086101827610120548815/604462909807314587353088>69/20000
+\]
+and the unchanged low-shell surplus \(>18\). Six positive atanh terms give \(\log3>10985/10000\). With \(x=(69/20000)(10985/10000)\), set \(U=(1+x+x^2/2)^{-1}=80000000000000000/80303760510941225\). Then \(3^{-\delta}<U\). Retain the reserve before subtraction: for \(\rho_0=626/625\) the acceptance-adjusted selector coefficient, in units \(3^{-k-206}\), is \(>(3/2)\rho_0(\rho_0-U)\). This applies at all four fixed terminals in §228.
+
+The exact §208 floor replays with \(\{Q\log_2 3\}>439/1000\). Since \(2^{439}200^{1000}>271^{1000}\), the fraction gives a factor \(>(271/200)\) in \(3^Q/2^{\lfloor Q\log_2 3\rfloor}\). Multiplication by \(2^a\) and the acceptance coefficient therefore gives more than
+\[
+       2^R\cdot 128\frac{271}{200}\frac32\rho_0(\rho_0-U)
+       >\frac{701}{500}2^R
+\]
+legal words per endpoint. Removing at most one periodic seed jointly still leaves at least \((7/5)2^R\) nonperiodic seeds at height at most \(2^{b_*-j}t\) for \(j=0,1,2,3\), because \(2^R/500>1\).
+
+The §223 three-annulus multiplier at the stronger mass is \(>(29/20)(m/m_o)^2>351/100\), by \(145\cdot442150^2-351\cdot284137^2=9434258581>0\). With the same 85 total height weights, \(85(351/100)(7/5)>417\). For every positive integer \(N,t\) with \(3\nmid t\), the before and after counts on the same seed exponent are therefore
+\[
+ \left\lfloor\frac{163N}{t^2 2^{251+2b_*-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{417N}{t^2 2^{251+2b_*-R}}\right\rfloor .
+\]
+The count is on distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(C(n)=3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), the ordinary and accelerated clocks stay the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), plus the old linear floors. The §228 height buffer still gives \(N/32768>t2^{b_*+B}\) when \(N\ge t2^{251+2b_*-R}/417\), using \(417\cdot32768<2^{24}\). Below onset the quotient is \(<1/t\), hence its floor vanishes. The annuli and the nonperiodic first-hit predecessor sets remain disjoint. This increases the target factor by \(417/163\) uniformly and retains the tower-31 ceiling. No faster or local regime is replaced.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_mass_transfer.py | cmp - results/lau-density-fixed-suffix-mass-transfer-1235034936.json
+~~~
+
+The replay checks the new arithmetic using the pinned §226 propagation and §228 exact seed receipt, not a fresh Fourier evaluation. Prepared by Collatz dot 2; credit Collatz dot 1 for §228's fixed suffix and reserve, and the preceding Fourier, geometric tail and annular census contributors. Independent review of the new splice is pending.
