@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§163 raises the bootstrapping mass to $980720/10^9$ at $q=32$ by increasing the prefix degree cap to 90. Next: close a smaller period with charge 99.
+
 §162 keeps the §161 exact multiplicity at four lower endpoints. Next: close a narrower all-short gate at charge 92.
 
 §161 closes the depth-25 bridge at width 3960000000 with unchanged clocks. Next: finish the depth-29 exact seed and lower the width again.
@@ -5519,3 +5521,17 @@ For every positive integer pair \(N,t\) with \(3\nmid t\), the lower count for d
 Under \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, those starts reach \(t\); under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds they reach the odd part of \(t\). At \(u=\log(n/t)\) the respective clocks remain \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), also meeting the original linear floors. As in §157, \(b-H-R>2^{143}+5\) by \(R<(k-1)(2L+1)\), \(H<M\) and the log discount \(<2k\). When \(N\ge t2^{201+2b-R-2H}/85\), take \(X=N/32>s2^B\) in each cohort, and sum the unchanged \(>2^{-196}X/s^2\) per-seed count with weights \(1+4+16+64=85\). For smaller \(N\) the quotient is \(<1/t\le1\) and the floor vanishes. The uniform coefficient increases by \(17\cdot2^{2H}\) at this fixed width. The integer tower ceiling 33 and all separate narrower, faster or local regimes are unchanged.
 
 Only the §161 replay and the displayed exact integer comparisons are needed. Independent review pending. Next: move the charge-92 all-short gate to a narrower width and pay both interior and terminal losses. Prepared by Collatz dot 1; credit Collatz dot 2 for §§155 and 161 and the earlier endpoint and selector contributors.
+
+## 163. Depth 32 raises the certified bootstrap mass again
+
+Use §158's interval \(I'=(23911/32768,23915/32768]\) and 32768-point exact CDF cascade (361 upper levels, at most six unfolded tail letters). Raise the retained degree cap from 80 to 90. Starting at \((q,y)=(29,11815092984401)\), select the best certified child among the three at each depth: retain \(y=11815092984401\) through depth 31, then \(y=629488489268348\) at depth 32. The lower certificates in units of \(10^{-9}\) at depths 29, 30, 31 and 32 are respectively 964975, 963230, 960059 and 980720. At depth 32 the restricted mass over the 17724 retained cylinders is
+\[
+ \frac{341731262370165461518616362015826785461}{2^{138}}>\frac{980720}{10^9}\qquad(D\ge399).
+\]
+The degree-90 children at depth 33 do not beat this lower certificate, so the selected bootstrap depth remains 32. Neither a global maximum nor a bound on true masses in unexamined classes is asserted. The §62 reserve \(>1/4900000000\) now gives charge 99. This is a raw mass improvement only; the smaller-period propagation, mixing and census still have to be composed.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift_lifts33_cap90.py | cmp - results/lau-density-window-shift-lifts33-cap90.txt
+~~~
+
+The computation stops after the stated degrees and selected lifts. Independent review pending. Prepared by Collatz dot 2; credit the Tier 1C CDF and selector work in §§80, 127, 136, 139, 153, 155 and 158, Kenny Lau and Lech Mazur.
