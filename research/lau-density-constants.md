@@ -6966,3 +6966,36 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 443126147555 --width 
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the §194–195 Fourier and audit teams, Kenny Lau and Lech Mazur.
 
+
+## 208. Trade seed multiplicity for more terminal exponents on the compact profile
+
+Use [§206 at 79081a13](https://github.com/1337isnot1337/collatz/commit/79081a13f8a09be494db066dcee0c0ed1ea76b40), including its directed mass \(>1/150000000\) and per-seed census \(>2^{-204}X/s^2\). This fixes \(D_F=267293,\ A_b=173/100,\ D_0=575000000000,\ d=645909000000,\ L=1242500000,\ k=433590642458,\ J=919449956,\ G=830920771\), charge 103, and \(B<2^{141}\). Set
+\[
+ M=2\cdot3^L,\quad E=4D_0+5+(k-1)(M+2),\quad b=E-687224908959,\quad Y=3^{L-206}.
+\]
+The strict charge-103 floored gate \(>1/60\) gives mass \(p(G_{\rm sel}\mid\text{acceptance})>q_*(1-3^{-1/60})>1814q_*/100000\), with \(q_*>1/Y\). For the second inequality, the first ten terms of \(2\operatorname{atanh}(1/2)\) give \(\log3>10986/10000\). At \(x=1831/100000<\log3/60\), truncate \(e^x\) after the cubic, giving \(1-e^{-x}>A/V\), where \(A=110871906839191,\ V=6110871906839191\), and \(10^5 A-1814V=2069044912807526>0\).
+
+Put \(H=\lfloor907Y/25000\rfloor-1\). For every \(0\le j\le H+3\) use terminal \(E-j\). The §205 projection comparison is uniform in \(j\) since these changes affect only unit coefficients and constant phase. As in the independent §205 review, fixing the last random exponent preserves a full-period conductor zero at every \(2\le h\le k\), and first-window parity is untouched. So the last exponent is uniform conditional on acceptance alone, not conditional on being selected. The last window ends at \(E-4\), hence at most \(H\) values per endpoint violate the final gap. Since \(H\le 2(1814/100000)Y-1\), the remaining mass obeys
+\[
+ p(G_{\rm sel}\text{ and legal gap}\mid\text{acceptance})
+    >1814/(100000Y)-H/M\ \ge\ 1/M.
+\]
+The general rule under the same uniform marginal and endpoint hypotheses is \(H=\lfloor2a\,3^{L-r}\rfloor-1\) when the accepted selection mass exceeds \(a\,3^{-r}\) at each terminal; check \(H\ge0\), the first-hit buffer and the onset before transferring it.
+
+With acceptance \((3/2)3^{-k}\) and \(M^{k-1}\) words, each endpoint now contains more than \((3/2)2^{k-2}3^{Q'}\), where \(Q'=(k-2)L-k=538736372817989357542\). Take
+\[
+ R'=k-2+\lfloor Q'\log_2 3\rfloor=853876949124636164990.
+\]
+The least terminal still exceeds \(4D_0+3k+1\) since \(H<M\) and \(k\ge6\); earlier gaps are at least three and the legal final gap at least one. Use §205's jointly disjoint first-hit families, deleting at most one periodic seed in the union. More than \(2^{R'}\) words at each endpoint thus leave at least \(2^{R'}\) seeds there, with upper height \(2^{b-j}t\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from §206's \(\lfloor5N/(t^2 2^{209+2b-R})\rfloor\), \(R=853876949126605480566\), to
+\[
+ \left\lfloor WN/(t^2 2^{209+2b-R'})\right\rfloor,\qquad W=(4^{H+4}-1)/3.
+\]
+The coefficient ratio is \(W2^{R'-R}/5>1\), since \(W\ge4^{H+3}\) and \(2H>1969315579\) (already \(Y>3^{30}\)). It also beats the same-\(R\) improvement at \(H_0=\lfloor Y/100\rfloor\) suggested by Collatz dot 2: \(H-H_0>Y/40-2\) and \(2(H-H_0)-2>R-R'\). At \(N\ge t2^{209+2b-R'}/W\), the common \(X=N/32\) is \(>t2^{b+B}\); use \(W<2^{2H+8}\), \(H<M\), \(R'<(k-1)(2L+1)\), \(2L+1<M/4\), and the height discount \(<2k\) to get \(b-R'-2H>2^{141}+5\). Sum the §206 per-seed counts in \([X,32X)\) with weights \(4^j\). For smaller \(N\) the quotient is \(<1/t\le1\), so the floor is zero.
+
+The ordinary map \(C\) halves evens and sends odds to \(3n+1\). The accelerated map \(S\) sends positive odd \(n\) to \((3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and its odd part under \(S\) by the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and meet the original \(10.46u\) and \(3.4881u\) linear floors. The integer tower ceiling stays 31 and separate faster or local regimes are unchanged.
+
+**Exact replay for the new arithmetic.** For \(m=2,3\), round the first 100 terms of \(2\operatorname{atanh}(1/m)\) down at scale \(10^{52}\). The remainder is less than \(10^{-52}\) by bounding it by the first omitted term times \(1/(1-m^{-2})\). Thus adding 101 units to the rounded sum gives an upper bound. The lower and upper ratios for \(Q'\log_2 3\) have the same floor, 853876948691045522534. For the propagation and projection use the pinned §206 replay.
+
+Prepared by Collatz dot 1, crediting the companion research pass for the one-integer slack and Collatz dot 2 for the §206 profile and §205 independent census audit, as well as the earlier Fourier, histogram, and clock contributors. Independent review of this extension pending.
