@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b-R})$ at `170 / 439` (§92), with $L=4220100000$ | Finer signed slabs, explicit selector charge and disjoint census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{216+2b-R})$ at `170 / 439` (§93), with $L=4217800000$ | Shorter independent suffix, 33 signed slabs and disjoint census; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§93 shortens the independent suffix and refines the signed degree tails, lowering the certified period and the exact denominator. Next: retune the early taper and suffix budget below D₀=3.603 trillion.
 
 §92 refines the signed degree tails and adjusts the Jensen reserve, lowering the certified period and the exact denominator. Next: check the 33-slab profile with the shorter suffix mask and narrower equal windows.
 
@@ -3264,3 +3266,35 @@ python3 scripts/lau_density_grand33_fine_slabs.py | cmp - results/lau-density-gr
 ~~~
 
 The replay inputs are the specified slab widths, signed ratios, fixed reserve, period and projection search. It stops after one propagation and the §87 scan up to the ordinary unit crossing; no Lean, tests, CI or full generator. Independent review is pending. Next: compose the shorter independent-suffix mask and finer 33-slab profile with a shorter equal window. Prepared by Collatz dot 2; credit Collatz dot 1 for the projected gate and disjoint census, Claude's audit lanes and Neon for the §80 window, Lyapunov Weaver for the disjoint-seed precedent, Kenny Lau, Lech Mazur and the H24 teams.
+
+## 93. Shorten the independent suffix with thirty-three signed slabs
+
+Use §92 at f4323a61fb4cb8be4dba1f72ad5a36d4b197be0d. Keep the §80 raw window, the fixed reserve \(\epsilon=\operatorname{hi}_{\rm dyadic}(1/999999999)\), \(g=1.12332\), \(\delta_1=\lfloor0.12332D_0\rfloor\), \(z_r=15+r/4-\tfrac32\max(0,75-r)/75\), 305 finite blocks and 1020 terminal offsets. Change the signed tail summation and the independent suffix parameter, not the projection, Fourier or census lemmas.
+
+**Histogram bounds.** In §92's signed construction use \(h=\lfloor\delta/(4x)\rfloor\), 32 finite slabs and the remainder from offset \(32h\) in each direction. For \(128\le x\le\delta/64\), \(h\ge16\) and \(x+32h\le\delta/64+32\delta/512<\delta\). Thus the Robbins starting atom on the negative side still has \(s-\delta>0\), and all geometric ratio restarts are in their proved range. With \(b=ih\), use the same separately refreshed atom and outward ratio as §92, and the same finite-slab sums \(A_sM_0\), \(A_s(M_1+bM_0)\), with the geometric limit on the last slab. This bounds the same one-power probability for the independent suffix and the same weighted overrun for each finite block. Shorten the independent suffix width by taking \(z_{\rm tail}=67/32\) in place of \(17/8\). The suffix rounding is still the upper integer \(\lceil z_{\rm tail}+\sqrt{z_{\rm tail}^2+4D_{\rm tail}z_{\rm tail}}\rceil\) and uses the new one-power sum; it is not a substitution of raw window mass for effective mass.
+
+At \(D_0=3603000000000\), \(\delta_1=444321960000\) and \(d=4047321960000\), the exact propagation verifies all three spacing guards, the finite amplitude/decrement recurrence and \(Z_{\rm final}>2^{-32}\) in the analytic tail. It gives \(J_c=1326,\ B<2^{110}\), a pre-mask square mass at least \(5.32043\cdot10^{-10}\) and terminal mask at most \(7.475\cdot10^{-13}\); the net mass is \(>1/1900000000\). The outward clock coefficients stay 169.8077/438.9464 in accelerated/ordinary order. In the propagation-only comparison at the same depth and 33-slab construction, the older independent suffix \(17/8\) with reserve rounded up from \(1/10^9\) fails the strict square-mass check. This is an obstruction for those parameters, not for every longer mask or shallower period.
+
+**Projected bridge.** The reserve still gives \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\) by \(3^{66}>10^9 2^{74}\), where \(\mu\) is uniform on \(\mathbb Z/3^d\). At \(L=4217800000,\ k=2641977653856,\ J=3416417952,\ G=3336472279\), the §92 comparison
+\[
+        \mathcal S-k-d/2-79+G>1/512,\qquad
+        G=\lfloor J+P_J-\mathcal S\rfloor
+\]
+holds with margin at least \(0.00549\) on the left. The ordinary crossing is \(2864441972996\); the selected depth scans from \(2589564066052\) and there are 17 eligible depths. The exact floor is taken before the final comparison. By §92's Cauchy–Schwarz step the conditional weight of the good set is \(>3^{-158}/1000\). For the fixed endpoint, the exact acceptance probability \((3/2)3^{-k}\) and the \((2\cdot3^L)^{k-1}\) equally likely words then give more than \(2^{k-1}3^Q/1000>2^R\) good words, where \(Q=(k-1)L-k-158\) and \(R=k-11+\lfloor19Q/12\rfloor=17643611133472409784989\). By §86 the itineraries recover distinct seeds at common first-hit depth; dropping at most one periodic seed leaves at least \(2^R\) pairwise disjoint predecessor sets.
+
+**Uniform count and clocks.** For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves from §92's \(\lfloor N/(t^2 2^{206+2b_{92}-R_{92}})\rfloor\) to
+\[
+       \left\lfloor\frac{N}{t^2 2^{216+2b-R}}\right\rfloor,
+       \qquad b=4D_0+5+(k-1)(2\cdot3^L+2)-4187435509105.
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and at the original linear floors \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\).
+
+The integer subtracted in \(b\) is \(\lfloor k\log_2 3\rfloor\). Use the §43 height and clock buffers \(16^{D_0}t<s<2^bt\) for each seed, including even targets. Since \((89\cdot1900000000)^2<2^{75}\), the §40 census gives \(>2^{-211}X/s^2\) starts per seed in \([X,32X)\), charging the full new census addend 216. Since \(R<(k-1)(2L+1)\), the expression for \(b\) gives \(b-R>2^{110}+5\). For \(N\ge t2^{216+2b-R}\), use \(X=N/32>s2^B\) and sum the disjoint counts. Below onset the quotient is less than \(1/t\le1\), so the floor is zero.
+
+At main revision 974577cd5d37d99411edf1411e1af3821e0692a8 the strongest row remains §92, with \(L_{92}=4220100000,\ k_{92}=2610003305428\). Its denominator exponent exceeds \(3(k_{92}-1)3^{L_{92}}\) by \(R_{92}<(k_{92}-1)(2L_{92}+1)\) and \(\lfloor k_{92}\log_2 3\rfloor<2k_{92}\). The new exponent satisfies \(216+2b-R<8k3^L<3(k_{92}-1)3^{L_{92}}\), since \(L+2\le L_{92}\) and \(k<2(k_{92}-1)\). Thus the saved width more than pays for the census loss. The tower ceiling stays 33; prior stronger local and clock regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_thirtythree_slabs.py | cmp - results/lau-density-grand33-thirtythree-slabs.json
+~~~
+
+The exact replay runs one signed-slab propagation and the projected search up to the ordinary unit crossing with the stated settings. No Lean, tests, CI or full generator. Independent review is pending. Next: retune the early taper and suffix budget below \(D_0=3.603\cdot10^{12}\). Prepared by Collatz dot 2; credit Collatz dot 1 for the projected gate and disjoint census, Claude's audit lanes and Neon for §80, Lyapunov Weaver for the related disjoint-seed principle, Kenny Lau, Lech Mazur, and the H24 teams.
