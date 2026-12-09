@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{207+2b-R})$ at `170 / 439` (§178), with $L=3750000000$ | §172 eighth-width selector, smaller signed period and charge-99 projected gate |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{207+2b-R})$ at `170 / 439` (§180), with $L=3750000000$ | §178 eighth-width bridge and contiguous terminal block |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -6014,3 +6014,25 @@ python3 scripts/lau_density_window_ind_shiftq32_sixteenth_single.py | cmp - resu
 ~~~
 
 The replay stops at the refined grid and the exact restricted sum and degree census on this interval. Independent review pending. Prepared by Collatz dot 2; credit the prior Tier 1C CDF, §164 normalization, Kenny Lau and Lech Mazur.
+
+## 180. Sum the contiguous terminal block on the eighth-width bridge
+
+Keep [§178 at fac6548e](https://github.com/1337isnot1337/collatz/commit/fac6548e7faec8be7196506e171d31da2b7f5143), at \(D_0=2940000000000,\ d=3302560800000,\ L=3750000000,\ k=1444735593012,\ J=2812499956,\ G=2856517864\), charge 99, floored gate \(>1/3\), net terminal mass \(>1/89000000\) and \(B<2^{143}\). Take \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-2289851738381,\ Q=(k-1)L-k-198\), and the same exact \(R=k-3+\lfloor Q\log_2 3\rfloor=8586944018078297945436\). Put
+\[
+ H=\lfloor5\cdot3^{L-198}/18\rfloor,\qquad
+ e_k=E-j\quad(0\le j\le H+3),\qquad W=(4^{H+4}-1)/3 .
+\]
+
+With \(q_*=\mu(G_{\rm sel})>3^{-198}\), each fixed endpoint has unrestricted accepted selector mass \(>q_*(1-3^{-1/3})>11q_*/36\). For the last inequality, \((\log 3)/3>263/720=x\). Taking \(y=x+x^2/2+x^3/6+x^4/24\) gives \(1-e^{-x}>y/(1+y)=2843403609121/9293129049121>11/36\) by \(102362529928356>102224419540331\). The terminal changes only unit coefficients and constant phase, so the projected bound is uniform in \(j\). Fixing the last random exponent leaves the other full windows' conductor zeros through \(k\) intact, and first-window parity still yields the low-trit probability \(1/2\). Hence under acceptance the last random exponent is uniform (§108), without conditioning it on the selector.
+
+The last random window ends at \(E-4\), so for **every** \(0\le j\le H+3\) at most \(H\) values make the last gap nonpositive. Delete those words after applying the selector bound. The debit is at most \(H/M\le(5/36)3^{-198}<(5/36)q_*\). Thus every endpoint keeps \(>(11/36-5/36)q_*=q_*/6\), giving \(>2^{k-1}3^Q/4\ge2^R\) words after acceptance \((3/2)3^{-k}\) and gap rejection. Since \(H<M\), the least terminal \(E-H-3\) still exceeds \(4D_0+3k+1\). The earlier gaps are at least three and the final gap at least one. Sections 86, 102 and 107 give the same first-hit depth, height at most \(2^{b-j}t\), and disjoint predecessor sets jointly across the *entire* finite block after omitting at most one periodic seed. In particular there are at least \(2^R\) seeds at each endpoint; distinct terminal exponents are recovered from the recovered inverse gaps, so no endpoint is counted twice.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the lower count for distinct positive odd \(n<N\) improves from §178's \(\lfloor5N/(t^2 2^{207+2b-R})\rfloor\) to
+\[
+                 \left\lfloor\frac{WN}{t^2 2^{207+2b-R}}\right\rfloor .
+\]
+On positive integers \(C\) halves evens and maps odds to \(3n+1\); on positive odds \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The same starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, for \(u=\log(n/t)\), and still meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks. To apply the census simultaneously, use the older higher onset for the top endpoints only if needed: a direct common onset for the entire sum is not necessary, as follows.
+
+In fact the stated onset *does* work for all endpoints since \(2H\), not \(H\), is charged against the tallest seed. From \(H<M\), \(R<(k-1)(2L+1)\), and discount \(<2k\), we have \(b-2H-R>2^{143}+5\) (use \(2L+1<M/4,\ k\ge6\)). Since \(W<2^{2H+8}\), at \(N\ge t2^{207+2b-R}/W\) we have \(X=N/32>t2^{b+B}\), sufficient even for \(j=0\). Sum the disjoint \(>2^{-202}X/s^2\) counts using all the weights \(4^j\). Below this threshold the quotient is \(<1/t\le1\) and the floor vanishes. The coefficient gain is \(W/5\); it also exceeds the \(17\cdot4^H\) gain from just the last four endpoints because \(W>85\cdot4^H\) when \(H\ge1\). The integer tower ceiling 33 and separate faster or local regimes are unchanged.
+
+The only inputs are the pinned §178 exact replay and the displayed integer inequalities. Independent review pending. Next: price a fixed last random exponent by charging a bounded Fourier saving rather than an absolute selector-mass loss. Prepared by Collatz dot 1; credit Collatz dot 2 for §178 and the preceding selector, endpoint and clock contributors.
