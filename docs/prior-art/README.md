@@ -742,3 +742,5 @@ The [depth-94 sparse refinement comparison](mergers-and-sieves.md#sparse-refinem
 The [fixed-target denominator comparison](forward-density.md#retaining-the-explicit-constants-in-the-fixed-target-count) pins Lau’s baseline and distinguishes the Track-B terminal-mass refinement from exact-atom counts and conditional basin applications.
 
 The [ternary-prefix and conductor-deficit comparison](forward-density.md#conditioning-a-ternary-prefix-in-the-bilinear-seed) separates bounded-window numerator divisibility from geometric total-exponent conditioning and notes why the ineffective deficit estimate cannot replace the explicit H24 gate.
+
+The [disjoint seed comparison](forward-density.md#disjoint-seed-families-and-the-explicit-census) distinguishes equal-depth precursor families from counting explicit selector hits and summing their uniform two-clock censuses.
