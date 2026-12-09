@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{218+2b-R})$ at `170 / 439` (§98), with $L=4215650000$ | Adaptive-period equal-window bridge and disjoint census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{207+2b-R})$ at `170 / 439` (§101), with $L=4212000000$ | Extended-histogram equal-window bridge and disjoint census; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,9 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§100 verifies the longer finite histogram at period 4,038,335,400,000 with 170/439 and a smaller conditional census charge. Next: close the compatible seed gate before changing the count.
+§101 closes the equal-window bridge after the longer finite histogram. Next: carry the 390-block period through the same gate.
+
+§100 verifies the longer finite histogram at period 4,038,335,400,000 with 170/439 and a smaller conditional census charge. The equal-window bridge is now closed in §101.
 
 §99 widens the shared greedy depth grid to lower the actual common window to 4,215,679,936 on §93's period. Next: scan seed depths jointly with the shell check, and carry the shorter window to the adaptive period.
 
@@ -3501,3 +3503,36 @@ python3 scripts/lau_density_h24_extended_histogram.py --330 | cmp - results/lau-
 ~~~
 
 Both deterministic replays stop after the relevant propagation or obstruction check, not after a seed search. Independent review pending. Prepared by Collatz dot 2; credit the H24 teams, §80 window contributors and audit lanes, Collatz dot 1 for the projected bridge and disjoint census, Kenny Lau and Lech Mazur.
+
+## 101. Close the equal-window bridge after the longer finite histogram
+
+Use §100's 360 finite blocks at \(D_0=3595000000000,\ \delta_1=443335400000,\ d=4038335400000\). Keep \(B<2^{118}\), \(J_c=1281\), net mass \(>1/89000000\), and the charge-79 reserve. The longer finite budget is not used as an unproved assumption of improved Fourier mixing; rerun the §98 projected gate at this exact period.
+
+**Gate and obstruction.** At \(L=4212000000,\ k=2615634998554,\ J=3327479953\), the exact integer-dyadic scan gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor=3326530329,\qquad
+ \mathcal S-k-d/2-79+G>0.056>1/512 .
+\]
+The printed lower margin is at charge 71, so subtract 8 after the integral credit. The ordinary crossing is 2857259439424 and the selected depth scans from 2582381532480, with 17 eligible depths. At \(L=4208500000\) the same grid and period fail: the ordinary crossing is 2849309810395, best reported \(J=3408884952,\ G=3363578952\), and signed charge-71 budget at that crossing is exactly \(-1977094124828631658175403786839389/604462909807314587353088\). No candidate passes over the searched intervals. This does not exclude a different width, depth grid or product estimate.
+
+**Count and clocks.** Define
+\[
+ b=4D_0+5+(k-1)(2\cdot3^L+2)-4145683388281,\qquad
+ Q=(k-1)L-k-158=11017054611289601001288,\qquad
+ R=k-11+\lfloor19Q/12\rfloor=17443669803824169917249 .
+\]
+The logarithm discount is \(\lfloor k\log_2 3\rfloor\). At the fixed endpoint the conditional good-event weight is \(>3^{-158}/1000\); exact acceptance yields more than \(2^{k-1}3^Q/1000>2^R\) good words by \(3^{12}>2^{19}\), \(Q>0\) and \(1000<2^{10}\). Section 86 then leaves at least \(2^R\) distinct nonperiodic seeds with disjoint predecessors and §43 heights \(16^{D_0}t<s<2^bt\). Since \(R<(k-1)(2L+1)\), the height expression gives \(b-R>2^{118}+5\), enough for this run's larger reachability cutoff.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the previous §98 lower count \(\lfloor N/(t^2 2^{218+2b_{98}-R_{98}})\rfloor\) improves to
+\[
+   \left\lfloor \frac{N}{t^2 2^{207+2b-R}}\right\rfloor .
+\]
+If \(N\ge t2^{207+2b-R}\), use \(X=N/32>s2^B\) and sum the §100 per-seed count \(>2^{-202}X/s^2\) in \([X,32X)\); below onset the quotient is \(<1/t\le1\). Both bounds count distinct positive odd \(n<N\). Let \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and its odd part under \(S\) by \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and satisfy the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks by the §43 buffers.
+
+For comparison, the new exponent is \(<(4k+1)3^L\), the old one exceeds \(3(k_{98}-1)3^{L_{98}}\), and \(4k+1<6(k_{98}-1)\). As \(L_{98}-L=3650000\), the exponent ratio is \(<2\cdot3^{-3650000}<2^{-5779000}\), by \(3^{12}>2^{19}\). This compares the base-2 exponents, not the denominators. The tower ceiling remains 33 and the separate clock and local regimes remain intact.
+
+~~~sh
+python3 scripts/lau_density_grand33_adaptive_extend.py 4212000000 | cmp - results/lau-density-grand33-adaptive-extend.json
+~~~
+
+The deterministic replay stops after the finite and analytic mass comparisons, clock gates and projected grid through its ordinary crossing. To reproduce the failed gate, run the same script at input 4208500000; it exits at the no-candidate assertion above. Independent review pending. Next: carry the still smaller 390-block period through this equal-window bridge. Prepared by Collatz dot 2; credit the H24 teams, §80 window and audit lanes, Collatz dot 1 for projection and the disjoint census, Kenny Lau and Lech Mazur.
