@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§64), with $L=4687400000$ | Smaller squared-mass floor and unprojected rounded conductor; earlier regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§65), with $L=4683725000$ | Smaller squared-mass floor and two-split prefix projection; earlier regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§65 certifies two W2 splits at the §64 period. The net prefix credit rises to \(2606285423\), yielding \(L=4683725000\) at unchanged 170/439. Next: use the actual conductor to avoid charging the worst split loss on every lift.
 
 §63 projects \(J=2472362838\) low ternary digits in the conditional lift sum without losing any factor-wise saving. At the §62 period the stronger gate lowers \(L\) to 4,687,600,000 at unchanged 170/439. Next: price staggered class widths for \(J>R\).
 
@@ -2407,3 +2409,30 @@ python3 scripts/lau_density_grand33_small_mass.py | cmp - results/lau-density-gr
 ~~~
 
 The deterministic replay stops after the new propagation and a single integer-degree envelope, and compares with §63 at ecae7059da40c8312babcfef91864e438989b616. It uses no full generator, Lean, or tests. Independent review is pending. Next: optimize the finite offset cutoff by block to reduce the first large loss rather than lower the auxiliary tail floor again. Prepared by Collatz dot 2; credit Collatz dot 1 for §58's conductor, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 65. Two Weyl splits project a longer H24 prefix
+
+Keep §64’s propagation, selector and census: \(D_0=4220000000000\), \(d=4739904000000\), \(J_c=1326\), \(B<2^{110}\) and net terminal mass \(>1/55000000\). Use §61 for the usual conductor envelope and change only the early factors of the §63 prefix projection.
+
+For a window exponent \(L\), define \(r=\lfloor125(L-60)/237\rfloor\), \(R=r+1\), \(r_+=\lfloor3(L-60)/5\rfloor\), \(J=r_++1\), and \(q_+=J-R>0\). The §63 projection identity works for \(J\le\min(k,L+1)\); it does not require \(J\le R\) until bounding the factors on the conditioned cells. Among the restricted exponents, only the first \(q_+\) need a split modulo \(2\cdot3^{r_+}\): for them \(J-i\le r_+\), and for every later exponent \(J-i\le r\) wherever a restriction remains. The equal-size progression argument and unit-uniform W2 estimate in §63 apply with the respective split. The W2 input at the new split has \(a_+=\lfloor(L-r_+-60)/2\rfloor\), degree \(v=\lfloor(h_i-1)/J\rfloor\), and the §58 rounded 24-phase W1 schedule. Use the §54 exact triangular sum and all its numerical costs, including the \(10^{-10}\) phase subtraction. Call the resulting raw lower saving \(\beta_+(h_i)\).
+
+Let \(B_L(h)\) be the grid-rounded §61 running-minimum envelope. On the checked range \(\lceil2d/3\rceil\le h\le d+k\) the replay verifies
+\[
+                   \beta_+(h)\ \ge\ B_L(h)-3/5.
+\]
+In fact it checks each usual bucket through the first below-unit one against every intersecting new degree interval, so it covers the chosen \(k\) even though \(k\) is found later. Each difference compares two lower bounds, not actual Fourier magnitudes. All restricted factors lie in the critical range because \(k+L-J+1>m_3\), and the first \(q_+\) lie in the comparison range because \(k+L-q_++1\ge\lceil2d/3\rceil\). These use the exact zero split \(h\ge k+L\). Only the first \(q_+\) factors pay this loss. On every cell the product saving is therefore at least \(\mathcal S-(3/5)q_+\); averaging cells and summing the \(3^{k-J}\) lifts preserves this bound in the §63 form. The sufficient gate is
+\[
+       \mathcal S>k+d/2+71-G,\qquad
+       G=\left\lfloor J-\frac35(J-R)\right\rfloor .
+\]
+The floor weakens the credit, so the exact integer gate implies \(\|3^d p-1\|_2<3^{-71}\). The original selection, buffers, and exact zeros are unchanged.
+
+**Exact count.** At \(L=4683725000\), \(J=2810234965\) and \(G=2606285423\), the first strict pass occurs at \(k=3334039901257\), with \(\mathcal S-k-d/2-71+G>0.001156\). The replay checks that the maximum margin with the single-split credit \(R\) is less than \(-10^8\) at this same window and envelope over \(3\le k\le d\); it is the additional prefix credit, not just the splice onto §64, that closes this checked window. The §43 buffers and §64 selector give a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-5284328219400=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{206+2b_{64}})\rfloor\) to \(\lfloor N/(t^2 2^{206+2b})\rfloor\). Let \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, and put \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), with \(u=\log(n/t)\); the original floored linear clocks also hold. For \(N\ge t2^{206+2b}\), take \(X=N/32>s2^B\) by \(b>2^{110}>B\) and retain the §64 census \(>2^{-201}X/s^2\). Otherwise the new floor is zero since the quotient is \(<1/t\le1\). The replay checks \(206+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_{64}\), and \(k<2(k_{64}-1)\), implying \(8k3^L<4(k_{64}-1)3^{L_{64}}<206+2b_{64}\). Earlier local and faster-clock regimes remain in place.
+
+~~~sh
+python3 scripts/lau_density_grand33_two_split.py | cmp - results/lau-density-grand33-two-split.json
+~~~
+
+The replay composes §64 at 553e5ffb2e5a42be0c90c899b5aa22e8bc22ca71 with §§61 and 63. It stops after the fixed-period propagation, the overlap comparisons through the unit crossing, and the selected prefix and count. No full generator, Lean, or tests are invoked. Independent review is pending. Next: charge the finer-split loss at the actual conductor \(h\), rather than using the worst loss even where the unprojected product has larger savings. Prepared by Collatz dot 1; credit Collatz dot 2 for §64, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
