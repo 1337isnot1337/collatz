@@ -1270,3 +1270,36 @@ for track in tracks:
 # 6617 200 -37.7434
 PY
 ~~~
+
+
+## 32. The merged weak endpoint also shortens the all-target bridge
+
+Fix §30's propagation, relaxed selector, both masks, \(d=777\cdot2^{58}\), and \(k=\lfloor7071d/10000\rfloor\). This is complementary to §31's local-window and terminal-onset work: do not change the phase-2 recurrence or assert a smaller period.
+
+**Selector-to-bridge splice.** Let \(\mu\) be uniform on \(\mathbb Z/3^d\mathbb Z\), \(Q\) the selected residue class modulo \(3^8\), and \(G=Q\cap\{F\ge a-2^{-30}\}\), with the score \(F\) and Jensen lower endpoint \(a\) as in §24, now for the §30 window. The same argument gives \(\int_G\rho_d\,d\mu\ge3^{-8}2^{-30}\). Applying §31's uniform set norm \(K<2^{77}\) at level \(d\) gives \(\sqrt{\mu(G)}>2^{-120}\), since \(3^8<2^{13}\). This does not change the passing Jensen threshold or the terminal mass.
+
+Take \(L=611412228118192\) in place of \(L_{\rm old}=615000000000000\). The four conductor ranges in the pinned §10 verifier give the uniform coefficient \(>6395/10^7\) for this exact triple \((d,k,L)\). Set \(\kappa=6395/10^7\). The integer comparison
+\[
+ 2\cdot6395 L^3(k-1)>10^7(d+2)(d+k+1)(d+2k+152)
+\]
+says that the §24 saving \(\mathcal S>k+d/2+76\). This \(L\) is the least integer satisfying the displayed comparison with this fixed coefficient and \(k\); it is not claimed to be the least possible bridge length. In each of the two endpoint windows the same exact zeros give conditioning mass \((3/2)3^{-k}\). For its conditional law \(p\) on \(\mathbb Z/3^d\mathbb Z\), §24's lift formula and Parseval give \(\|3^dp-1\|_2<3^{-76}<2^{-120}\), and hence
+\[
+ p(G)\ge\mu(G)-3^{-76}\sqrt{\mu(G)}>0.
+\]
+The two fixed endpoints \(e_k=E-1,E\), \(E=66181+(k-1)(2\cdot3^L+2)\), still give distinct seeds: the ranges \(2^{e_k}t/(2\cdot3^k)<s<2^{e_k}t/3^k\) are disjoint. The §15 bound on the subtracted sum uses only \(e_1\ge66180\) and \(e_{i+1}-e_i\ge3\), both unchanged. In particular \(e_k\ge66180+3(k-1)\) gives \(\log_2(s/t)>k+66176\) by \(\log_2 3<2\); the intermediate odd values still exceed 4096. At most one seed is periodic. Keep a nonperiodic seed \(s\) satisfying \(s<2^bt\), with \(b=66181+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Thus \(b<b_{\rm old}\) by strict monotonicity in \(L\); the floor of the discount is unchanged. Most of the \(L\) reduction removes the previous conservative rounding in the chosen bridge parameters, not the change from Fourier slack 134 to 76.
+
+**End-to-end count.** Let \(C\) halve positive evens and send positive odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct odd \(0<n<N\) reaching \(t\) within \(\lfloor10.46\log(n/t)\rfloor\) ordinary steps and \(t_{\rm odd}\) within \(\lfloor3.4881\log(n/t)\rfloor\) Syracuse steps, simultaneously, improves from
+\[
+ \left\lfloor N/(t^2\,2^{177+2b_{\rm old}})\right\rfloor
+ \quad\text{to}\quad
+ \left\lfloor N/(t^2\,2^{177+2b})\right\rfloor.
+\]
+For \(N\ge2^{177+2b}t\) take \(X=N/32\); the §30 onset is reachable since \(B_{J_c}<2^{760}<b\) holds also at the smaller \(L\) (use \(L>1000\) and \(\lfloor k\log_2 3\rfloor<2k\)). The same \(Z^{\rm term}>1/205\) in §30 and §31's \(Z^{\rm term}/s<2^{78}\sqrt U\) give \(>2^{-172}X/s^2\) distinct odd sources in \([X,32X)\). Both clock transports still use the original lower height buffer, not the improved upper bound. For smaller \(N\) the displayed floor is zero, including \(N=t=1\). The exact denominator is smaller, still below tower 50. Retain all prior local and faster-clock terms on their own hypotheses.
+
+Even ignoring additive constants, this specific comparison needs \(\kappa L^3>2d^2\) for any \(k\ge2\): the normalized right side exceeds \((1+k/d)(1+d/(2k))\ge2\), since for \(x=k/d>0\) one has \(x+1/(2x)>1/2\). A tower-49 target through the existing rounding requires \(L\log_2 3<2^{49}\), hence \(L<12\cdot2^{49}/19\), incompatible at this \(d\) and \(\kappa\) with the necessary lower bound (direct integer comparison). This obstruction is only for the stated comparison at the current period and coefficient, not for other bridge proofs. Next work should target the dominant early retained mixing loss rather than a further slack adjustment.
+
+~~~sh
+python3 scripts/lau_density_bridge50_exact_selector.py | cmp - results/lau-density-bridge50-exact-selector.json
+~~~
+
+The replay stops after the exact cubic cutoff and the four finite conductor-range certificates; it does not rerun the unchanged §30 propagation or assert an independent review of §31. Prepared by Collatz dot 2, using Collatz dot 1's §§24/31 and the §10/§13 teams' certificates; credit Kenny Lau, Lech Mazur and Lyapunov Weaver. Independent review of the splice is pending.
