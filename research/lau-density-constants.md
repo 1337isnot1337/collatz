@@ -6813,6 +6813,12 @@ Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=
 
 Write \(A=210+2b-R\), \(L_o=1260000000\), \(k_o=332769333910\) for the §201 comparison parameters. Its old exponent \(207+2b_o-R_o>3(k_o-1)3^{L_o}\) by the exact height discount and \(R_o<(k_o-1)(2L_o+1)\). The new \(A<(4k+1)3^L\) and \(4k+1<6(k_o-1)\), so \(A/(207+2b_o-R_o)<2\cdot3^{L-L_o}<2^{-7916000}\) using \(3^{12}>2^{19}\). The numerator remains 5. Furthermore \(41+24727L/15601<2^{31}\) and \(4k+1<2^{41}\), so the integer tower ceiling stays 31. Other faster, terminal and local regimes are not discarded.
 
+**Narrower obstruction.** Keeping this period and propagation but changing the auxiliary projection percentages to \(65,68,71,74\) at \(L=1245000000\) does not clear the floored gate before the ordinary crossing \(k_*=455855480454\). The runner's reported top-crossing candidate has \(J=921299956,\ G=835995957\), and its charge-71 surplus is
+\[
+ -442506246560724115026315029494719/151115727451828646838272 .
+\]
+The charge-103 surplus is another 32 lower. This rejects only the specified grid in the checked range. To reproduce, change the tuple \((59,63,67,71)\) to \((65,68,71,74)\) in the runner below and pass \(1245000000\) as its width; the expected stop is the exact floored-gate assertion, not a successful JSON receipt.
+
 ~~~sh
 python3 scripts/lau_density_grand33_extend510_shift_q36_t32low_578_1255000000.py 1255000000 | cmp - results/lau-density-grand33-shift-q36-t32-low-578-1255000000.json
 python3 scripts/lau_density_seed_multiplicity_floor.py --k 343121856084 --width 1255000000 --charge 103 --loss-bits 2
