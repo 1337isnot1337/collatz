@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b-R})$ at `170 / 439` (§88), with $L=4228980000$ | Conductor-specific exponent widths and disjoint good-seed census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b-R})$ at `170 / 439` (§89), with $L=4228976000$ | Narrower projected window and disjoint census; one-anchor composition also proved, prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§89 proves the one-anchor mixed product and a stronger narrower uniform count at the §85 period. Next: move the shorter arrays to the new propagation period once its inputs are available, and check if the longest window can be shortened without losing the low-conductor coverage.
 
 §88 combines §85 propagation with unequal exponent windows in the critical conductor band. Next: optimize the anchor width and the shorter windows jointly.
 
@@ -3109,3 +3111,47 @@ python3 scripts/lau_density_grand33_mixed_wide.py | cmp - results/lau-density-gr
 ~~~
 
 The deterministic replay stops after the selected wide-spacing propagation and the two-window product and multiplier arithmetic. It uses the uniform-height bound only as an available upper comparison; the mixed height and count follow from the displayed window geometry. No Lean, tests, CI or full generator is invoked. Independent review is pending. Next: retain conductor-specific alternate splits on every shortened factor and check the leftover low shell. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for the disjointness precedent, Kenny Lau, Lech Mazur and the H24 teams.
+
+## 89. Keep one long window as the exact-zero anchor
+
+Keep §85's wide-spacing propagation at 45418f3f1068e242a62f604692e4a27319fed205: \(D_0=3620000000000,\ d=4066418400000,\ B<2^{110}\), terminal net mass \(>1/32000000\), the selector, and both clocks. Change the bilinear seed distribution itself.
+
+Fix a projection depth \(J\) from the checked §83 grid, \(k\) at the base unit crossing, and \(L'=L-64\). Let \(m_3'=\min(200L',\lfloor d/5\rfloor)\). Put \(I=\{1,\ldots,k-2\}\). Set \(L_i=L'\) on \(I\) and \(L_i=L\) for all other \(1\le i<k\), and \(M_i=2\cdot3^{L_i}\). Only the last random window \(i=k-1\) is untrimmed. The check \(L'\ge J\) gives a complete progression for each residue fixed by the projection in the first \(J\) random windows. Define \(w_1=4D_0+4,\ w_{i+1}=w_i+M_i+2\); let independent \(e_i\) be uniform on \([w_i,w_i+M_i-1]\) for \(i<k\), and set \(e_k=E=w_k+1\). The gaps stay at least \(3\). Each candidate \(J\) is checked for its own resulting array; the proof uses a single chosen \(J\) and its array.
+
+**Zeros and projection.** At a character of conductor exponent \(h\), the \(i\)-th random factor has conductor exponent \(h-i+1\) whenever that is positive. For \(2\le h\le k\), take \(i=h-1\): its conductor is \(2\), and every window has length divisible by \(2\cdot3\), so averaging powers of \(2\) over full unit periods kills this primitive character. For \(k<h\le k+L-1\), use the last random factor \(i=k-1\); its conductor \(h-k+2\) is in \([3,L+1]\), and its untrimmed window contains complete unit periods. Thus the §24 zeros still hold on the whole original range. In particular the full acceptance probability is still \((3/2)3^{-k}\): the lone conductor-one term reflects exact parity balance of \(e_1\). The §63 projection to \(3^J\mid A\) fixes residue classes only in the first \(J\) coordinates, whose shorter windows still contain whole periods for those residue classes. Its normalization and \(3^{k-J}\) remaining lifts are therefore unchanged.
+
+**Mixed product and the low-conductor check.** Use the ordinary split depth \(R_{\rm split}=1+\lfloor125(L-60)/237\rfloor\) in each shortened progression; \(R_{\rm split}-1\le L'\). Run the exact W2 arithmetic with \(a'=\lfloor(L'-(R_{\rm split}-1)-60)/2\rfloor\). Compare the correctly priced shared greedy W1 path with the rounded path, round down, clip negative savings at zero and take running minima on \(x\ge m_3'+1\). Denote the resulting uniform nonincreasing lower saving by \(A'(x)\). For every shortened factor maximize the eligible legal shorter-width bounds at the given conductor; split depth \(D\) must satisfy \(J-i+1\le D\le L'+1\). Include the ordinary shortened envelope wherever legal. In particular the first \(J\) factors are critical on the surviving range since \(k+L-J+1>m_3'\). For the last untrimmed random factor use §75's original ordinary envelope, which includes its certified low-conductor fallback.
+
+At \(H=d+k\) every shortened factor is in the critical range, and the exact top product lower saving \(P_J(H)\) is obtained by adding the trimmed band endpoints to the conductor partition. For any nonzero surviving conductor \(h\ge k+L\), if \(h-k+3\ge m_3'+1\), all shortened factors remain critical and monotonicity gives at least \(P_J(H)\). Otherwise their conductors range from \(h-k+3\le m_3'\) to \(h-J\). For that shell use just the factors \(J<i\le k-2\) above the critical cutoff, and only the trivial nonnegative saving from every other factor. The remaining shortened factors alone give
+\[
+   P_J(h)\ \ge\ \sum_{x=m_3'+1}^{h-J}A'(x)
+               \ \ge\ \sum_{x=m_3'+1}^{k+L-J}A'(x).
+\]
+The replay checks that this last sum is at least \(P_J(H)\) for the chosen \(J\). This check prices the low shell without extending a new W2 estimate below its domain. Thus \(\mathcal S-k-d/2-71+G>1/512\), with \(G=\lfloor J+P_J(H)-\mathcal S\rfloor\) and \(\mathcal S\) the old ordinary staircase at the same \(L,k\), is sufficient. The replay tries the base crossing only and maximizes \(G\) over the checked arrays passing the low-shell inequality.
+
+**Exact one-anchor choices.** With \(L=4228980000,\ k=2872588242372,\ J=3425473752\), the top gate uses \(G=3382007333\) and has margin \(>220750000>1/512\). The low-shell check has positive surplus \(45020353943807078725181304893491846162\) in units of \(2^{-80}\) in the additive saving. The height discount is \(4552944644172\) and the multiplicity exponent is \(19234520230503724966553\). The receipt stores the split trace digest.
+
+**Counting and clocks.** Define
+\[
+ b=4D_0+5+\sum_{i<k}(2\cdot3^{L_i}+2)-\lfloor k\log_2 3\rfloor,\quad
+ Q=\sum_{i<k} L_i-k-142,\quad R=k-11+\lfloor19Q/12\rfloor .
+\]
+Fixed \(E\) now gives \(\prod_{i<k}M_i\) equally probable input words. The positive margin gives \(p(G_{\rm sel})>3^{-142}/1000\) exactly as in §87's reserve argument, hence more than \(2^R\) good words. The §86 first-hit-depth and inverse-itinerary proof is unchanged, so at least \(2^R\) distinct good nonperiodic seeds have disjoint predecessor sets. All accepted words satisfy the §43 positivity and height buffers with this \(E,b\); in particular \(e_k\ge4D_0+3k+1\), the offset bound follows from the gaps, and every intermediate state is above \(4096\). Thus the exact clock transport still holds with the shorter endpoint, even for even \(t\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) is at least \(\lfloor N/(t^2 2^{204+2b-R})\rfloor\). Use \(C(n)=n/2\) on even positive inputs and \(C(n)=3n+1\) on odd positive inputs, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odd positive inputs. The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, where \(u=\log(n/t)\), and satisfy the original floored linear clocks. Since \(R<\sum_{i<k}(2L_i+1)\), \(b-R>4D_0+3+\sum_{i<k}(2\cdot3^{L_i}-2L_i-1)>2^{110}+5\). Thus above \(N=t2^{204+2b-R}\), \(X=N/32>s2^B\) holds for all seeds. Sum their disjoint §85 counts \(>2^{-199}X/s^2\); below onset the new floor is zero. The tower-33 ceiling holds because the mixed exponent is smaller than the unamplified uniform-height exponent with this \(L,k\).
+
+**Compare at the same window.** Put \(E=204+2b-R\), \(L_0=4228980000\). The lone long anchor gives \(\sum3^{L_i}=3^{L_0}(1+(k-2)3^{-64})<2\cdot3^{L_0}\), since \(k<2^{42}<3^{64}\); hence \(E<9\cdot3^{L_0}\). In any of these profiles,
+\[
+ E>8D_0+210+\sum_{i<k}(4\cdot3^{L_i}-2L_i-1)
+   >3\sum_{i<k}3^{L_i},
+\]
+using \(R<\sum_{i<k}(2L_i+1)\) and \(\lfloor k\log_2 3\rfloor<2k\). Thus §88's exponent exceeds \(3\cdot812480173751\cdot3^{L_0}\), and the new exponent is less than \(10^{-11}\) times that at equal maximum width and unchanged clocks. The failed ordinary-only shortened product in §88 is repaired by maximizing over alternate legal splits also beyond the projected prefix.
+
+**Smaller maximum width wins the global comparison.** The existing §87 scan already passes with common width \(L_1=4228976000\): \(k_1=2834737969613,\ J_1=3425470512,\ G_1=3376154443\), strict floored margin \(>0.00571438>1/512\). Its exact log-height discount is \(4492953381207\), and with \(Q_1=(k_1-1)L_1-k_1-142\) the multiplicity exponent is \(R_1=18981061494661375261489\). Use the same count, quantifiers, maps, and clocks above, now with \(b_1=4D_0+5+(k_1-1)(2\cdot3^{L_1}+2)-4492953381207\) and \(E_1=204+2b_1-R_1\). The onset proof is unchanged; below onset the floor is zero. This narrower uniform profile beats both §88 and the one-anchor candidate above: \(E_1<(4k_1+1)3^{L_1}<2^{45}3^{L_1}\), whereas the one-anchor \(E>3\cdot3^{L_0}\). Since \(3^{4000}>2^{6327}\), \(E_1<2^{-6200}E\). The before/after count on the same domain is therefore \(\lfloor N/(t^2 2^{E_{88}})\rfloor\) versus \(\lfloor N/(t^2 2^{E_1})\rfloor\), retaining all separate local and faster-clock regimes. The valid uniform row is stronger even though the one-anchor lemma is useful at fixed width.
+
+~~~sh
+python3 scripts/lau_density_grand33_anchor_full.py | cmp - results/lau-density-grand33-anchor-full.json
+python3 scripts/lau_density_grand33_wide_many.py 4228976000 | cmp - results/lau-density-grand33-wide-many-narrow.json
+~~~
+
+The deterministic replay stops after the selected wide-spacing propagation and the two-window product and multiplier arithmetic. It uses the uniform-height bound only as an available upper comparison; the mixed height and count follow from the displayed window geometry. No Lean, tests, CI or full generator is invoked. Independent review is pending. Next: optimize the length of the sole zero anchor alongside the shorter widths, comparing exact endpoint heights. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for the disjointness precedent, Kenny Lau, Lech Mazur and the H24 teams.
