@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{218+2b-R})$ at `170 / 439` (§110), with $L=4205500000$ | 390 finite blocks, 129 weighted slabs, and two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{220+2b-R})$ at `170 / 439` (§111), with $L=4205400000$ | Lagged square-mass handoff, finer signed slabs, two disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§111 verifies a smaller period by paying the entering decrement once in the squared tail budget. Next: extend the lagged handoff to a smaller depth and close its seed.
 
 §110 verifies finer signed slabs, a smaller propagation period, and a narrower seed. Next: carry the lagged-tail period through the same gate.
 
@@ -3863,3 +3865,49 @@ python3 scripts/lau_density_grand33_extend390_129.py | cmp - results/lau-density
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: drive the 390-block period down by rebalancing the early masks and check the next tighter width with the longer scan. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 111. Replace the geometric decrement cap by a lagged square-mass bound
+
+Keep §110's 129 weighted/65 unweighted signed slabs, adaptive spacing, 390 finite blocks, 920 terminal offsets, and the §104 degree masks and suffix. Lower \(D_0\) to \(3587250000000\), so \(\delta_1=442379670000\) and \(d=4029629670000\); use \(p_1=810/100000\) in the initial Jensen comparison. The charge-79 selector reserve and the terminal mask and clock inequalities are unchanged.
+
+**Lagged square-mass lemma.** Index the geometric tail by \(i\ge0\), with nonnegative upper bounds \(\alpha_i,\beta_i\) from the original mixing and histogram envelopes. At its entrance let \(c>0\) be the certified amplitude and \(p\ge0\) the bound on the incoming decrement. Put \(H_0=c+p\), \(H_i=c\) for \(i\ge1\), and
+\[
+ M=c^2-c\sum_{i\ge0}\alpha_i-p\alpha_0-\sum_{i\ge0}\beta_i,\qquad
+ y_j^2=c^2-\sum_{i<j}(H_i\alpha_i+\beta_i).
+\]
+If \(M>0\), choose the positive square roots, and set \(\pi_0=p,\ \pi_i=y_{i-1}-y_i\) for \(i\ge1\). Then \(y_i+\pi_i\le H_i\) and
+\[
+  y_i^2-\alpha_i(y_i+\pi_i)-\beta_i\ \ge y_{i+1}^2>0 .
+\]
+The §57 comparison transports a current amplitude at least \(y_i\) and an incoming decrement at most \(\pi_i\) to a new amplitude at least \(y_{i+1}\) and decrement at most \(\pi_{i+1}\). Indeed at fixed upper decrement \(p'\ge0\) the radicand \(w^2-\alpha_i(w+p')-\beta_i\) is increasing where \(w\ge y_i\) and the radicand at \(y_i\) is positive; there \(w-\sqrt{w^2-\alpha_i(w+p')-\beta_i}\) is nonincreasing, by the same completed square as §57. Apply this with \(p'=\pi_i\). Induction gives the lower bound \(M\) on squared amplitude at every tail level. The old cap \(\eta\) and its one-step lower-amplitude check are not needed, and the entrance debit \(p\alpha_0\) is paid only once. Replacing the sums and first coefficient by their outward upper bounds is valid because \(c,p\ge0\).
+
+The exact propagation gives \(M\ge1.37689\cdot10^{-10}\), \(T\le4.664\cdot10^{-18}\), hence net mass \(>1/7270000000\), with \(J_c=1311,\ B<2^{123}\) and unchanged 170/439. The replay checks \(M>2^{-45}\) and still requires the original strict terminal mask guard \(T<M/100\). This depends on the adapted initial debit as well as the changed handoff inequality. The old capped comparison at these settings misses its former auxiliary \(2^{-32}\) floor, but also certifies the point if that auxiliary floor alone is lowered. Thus this example does not claim the old decrement cap is infeasible; the lagged lemma removes it analytically.
+
+**Projected gate.** At \(L=4205400000,\ k=2635940961904,\ J=3406373952,\ G=3326399788\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-79+G>1/40>1/512.
+\]
+The printed charge-71 lower margin is \(8.02670\) or larger; subtract eight after the floor. The ordinary crossing is 2850724032288, the chosen depth scans from 1751212404512, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4177867578732,
+ \quad Q=(k-1)L-k-158=11085186118550935237938,
+ \qquad R=k-6+\lfloor1054Q/665\rfloor=17569603264218927038268.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-158}(1-3^{-1/40})>(1/41)3^{-158}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/32>2^R\), using \(3^{665}>2^{1054}\) and \((3/2)(1/41)>1/32\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §110 lower count \(\lfloor5N/(t^2 2^{218+2b_{110}-R_{110}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{220+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot7270000000)^2<2^{79}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-215}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{123}+5\). If \(N\ge t2^{220+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new base-2 denominator exponent is \(<(4k+1)3^{4205400000}\); the §110 exponent exceeds \(3(k_{110}-1)3^{4205500000}\) by its logarithm discount and \(R_{110}<(k_{110}-1)(2L_{110}+1)\). Because \(4k+1<6(k_{110}-1)\), their ratio is \(<2\cdot3^{-100000}<2^{-158000}\), by \(3^{12}>2^{19}\). The width gain more than pays the two-bit census charge. Both numerators are 5, and faster and local regimes are unchanged. The integer tower ceiling stays 33.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend390_lagged129.py | cmp - results/lau-density-grand33-extend390-lagged129.json
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Run with `4205400000 --old-cap --old-floor` for the previous capped check, which stops at the old square-mass floor; omit `--old-floor` to lower that auxiliary floor in the capped comparison. Independent review pending. Next: drive the 390-block period down by rebalancing the early masks and check the next tighter width with the longer scan. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
