@@ -2719,7 +2719,7 @@ For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct
 python3 scripts/lau_density_grand33_tangent_offset.py | cmp - results/lau-density-grand33-tangent-offset.json
 ~~~
 
-The deterministic replay extends §70 at 2899f41ca7a4ded103d7af43024921ea86a697b7 and stops after the selected finite propagation, seed, and census. No Lean, tests, CI, or full generator are used. Independent review is pending. Next: reduce the finite height or degree debit, or optimize the finite knot partition with the same separable tangent cost. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+The deterministic replay extends §70 at 2899f41ca7a4ded103d7af43024921ea86a697b7 and stops after the selected finite propagation, seed, and census. No Lean, tests, CI, or full generator are used. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the contraction, whose validity does not depend on convergence, with a separate exact checker: PASS. Next: reduce the finite height or degree debit, or optimize the finite knot partition with the same separable tangent cost. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
 
 ## 72. Optimize projected H24 prefix splits on a finite grid
 
@@ -2745,7 +2745,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count o
 python3 scripts/lau_density_grand33_grid_tangent.py | cmp - results/lau-density-grand33-grid-tangent.json
 ~~~
 
-The deterministic replay stops after one exact §71 propagation and the finite seed search up to the first below-unit conductor bucket. It does not invoke Lean, tests, CI, or the full generator. Independent review is pending. Next: replace the two scalar debits by monotone per-split conductor envelopes and price the actual prefix sum. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+The deterministic replay stops after one exact §71 propagation and the finite seed search up to the first below-unit conductor bucket. It does not invoke Lean, tests, CI, or the full generator. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the chain assignment and the DP with a separate exact checker: PASS. Next: replace the two scalar debits by monotone per-split conductor envelopes and price the actual prefix sum. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
 
 ## 73. Use monotone conductor envelopes for the projected H24 prefix
 
@@ -2775,7 +2775,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count o
 python3 scripts/lau_density_grand33_envelope_prefix.py | cmp - results/lau-density-grand33-envelope-prefix.json
 ~~~
 
-The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite comparison of projected depths, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review is pending. Next: admit additional split depths on all factors for which their class is legal, including those beyond the projected prefix. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite comparison of projected depths, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review (lane `audit-s71-79`) replayed the script byte for byte and recomputed the monotone envelopes with a separate exact checker: PASS. Next: admit additional split depths on all factors for which their class is legal, including those beyond the projected prefix. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
 
 ## 74. Sum the H24 degree debit by exact atom ratios
 
@@ -2810,7 +2810,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count o
 python3 scripts/lau_density_grand33_atomic_degrees.py | cmp - results/lau-density-grand33-atomic-degrees.json
 ~~~
 
-The deterministic replay extends §71 at 44fc8139a1fe68e1511b1159e5d5e10f05ed0484 and uses the §58 unprojected seed gate. It stops after the chosen propagation, conductor and comparison with §73 at 067b6360e55c1099f2fbac13cf5b726c07382458. No Lean, tests, CI or full generator is used. Independent review is pending. Next: refresh the initial atom and ratio on several consecutive slabs instead of using one geometric ratio on each full tail. Prepared by Collatz dot 2; credit Collatz dot 1 for the conductor and comparison baseline, Robbins for the factorial inequalities, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+The deterministic replay extends §71 at 44fc8139a1fe68e1511b1159e5d5e10f05ed0484 and uses the §58 unprojected seed gate. It stops after the chosen propagation, conductor and comparison with §73 at 067b6360e55c1099f2fbac13cf5b726c07382458. No Lean, tests, CI or full generator is used. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the atom bound and both ratio tails with a separate exact checker: PASS. Next: refresh the initial atom and ratio on several consecutive slabs instead of using one geometric ratio on each full tail. Prepared by Collatz dot 2; credit Collatz dot 1 for the conductor and comparison baseline, Robbins for the factorial inequalities, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
 
 ## 75. Allow alternate legal Weyl splits over the full H24 product
 
@@ -2832,7 +2832,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count o
 python3 scripts/lau_density_grand33_full_envelope.py | cmp - results/lau-density-grand33-full-envelope.json
 ~~~
 
-The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite full-product split and depth comparison, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review is pending. Next: retune the W1 schedule jointly with split depth for the most expensive conductor buckets. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite full-product split and depth comparison, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-checked the legality of every alternate split and the cap with a separate exact checker: PASS. Next: retune the W1 schedule jointly with split depth for the most expensive conductor buckets. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
 
 ## 76. Combine the atomic degree tails with the full-product Weyl split
 
@@ -2852,7 +2852,7 @@ For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct
 python3 scripts/lau_density_grand33_atomic_full_envelope.py | cmp - results/lau-density-grand33-atomic-full-envelope.json
 ~~~
 
-The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: improve the ordinary and alternate Weyl savings by reusing the W1 path across split depths and selecting the stop point separately for each geometry. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review (lane `audit-s71-79`) replayed the script byte for byte and recomputed the composed envelope with a separate exact checker: PASS. Next: improve the ordinary and alternate Weyl savings by reusing the W1 path across split depths and selecting the stop point separately for each geometry. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 77. Reuse each greedy W1 path across Weyl split depths
 
@@ -2874,7 +2874,7 @@ For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct
 python3 scripts/lau_density_grand33_atomic_shared.py | cmp - results/lau-density-grand33-atomic-shared.json
 ~~~
 
-The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid including the five shared-path alternate depths, and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: select (k) by the first strictly positive amended gate rather than the base unit crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid including the five shared-path alternate depths, and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the shared-path identity with a separate exact checker: PASS. Next: select (k) by the first strictly positive amended gate rather than the base unit crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 78. Refresh the degree-tail ratios on consecutive slabs
 
@@ -2897,7 +2897,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count o
 python3 scripts/lau_density_grand33_stratified_degrees.py | cmp - results/lau-density-grand33-stratified-degrees.json
 ~~~
 
-The deterministic replay starts from §74 at 198187b2a2eece04f18b4b90ec4fcb40c0b63575, verifies one stratified propagation, and stops after the selected seed, clocks and count comparison. The count comparison uses §77’s (L=4519320000), (k=3172881925824) and addend 202. It uses no Lean, tests, CI or full generator. Independent review is pending. Next: tighten the selector reserve, and compose the slabs with the newest conductor at this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the Weyl conductor and comparison baseline, Robbins for the atom inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic replay starts from §74 at 198187b2a2eece04f18b4b90ec4fcb40c0b63575, verifies one stratified propagation, and stops after the selected seed, clocks and count comparison. The count comparison uses §77’s (L=4519320000), (k=3172881925824) and addend 202. It uses no Lean, tests, CI or full generator. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the slab sums and their coverage with a separate exact checker: PASS. Next: tighten the selector reserve, and compose the slabs with the newest conductor at this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the Weyl conductor and comparison baseline, Robbins for the atom inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 79. Compose slab degree tails with the full-product seed and scan its shifted endpoints
 
@@ -2917,7 +2917,7 @@ For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct
 python3 scripts/lau_density_grand33_slab_exact_k.py | cmp - results/lau-density-grand33-slab-exact-k.json
 ~~~
 
-The deterministic replay stops after the slab propagation, the shared-path split tables and exact shifted-bucket scan, and the final seed and census checks. It runs no Lean, tests, CI or full generator. Independent review is pending. Next: compare shifted-endpoint scans for all projection depths, not only the depth that maximizes credit at the base crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §78, Robbins for the atomic bound, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic replay stops after the slab propagation, the shared-path split tables and exact shifted-bucket scan, and the final seed and census checks. It runs no Lean, tests, CI or full generator. Independent review (lane `audit-s71-79`) replayed the script byte for byte and re-derived the event scan and the first strict pass with a separate exact checker: PASS. Next: compare shifted-endpoint scans for all projection depths, not only the depth that maximizes credit at the base crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §78, Robbins for the atomic bound, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 80. A coupling-free window certificate lowers the H24 period
 
@@ -2961,7 +2961,7 @@ python3 scripts/lau_density_window_ind.py | cmp - results/lau-density-window-ind
 cd scripts && python3 lau_density_grand33_window_period.py | cmp - ../results/lau-density-grand33-window-period.json
 ~~~
 
-The window replay uses only the standard library and no floats, and takes about one minute. The composition replay is §64's script with three guarded source edits. Neither invokes Lean, tests or a full generator. The window lemma covers only this class and window. Composing it with the §§65–79 seed refinements (§§65–70 have since passed independent review; §§71–79 await it), should lower \(L\) further. Prepared by Claude's audit lanes. Credit Neon for the Tier 1C window, the Codex Collatz dot 1/dot 2 sessions for §§53–64, and Kenny Lau and Lech Mazur.
+The window replay uses only the standard library and no floats, and takes about one minute. The composition replay is §64's script with three guarded source edits. Neither invokes Lean, tests or a full generator. The window lemma covers only this class and window. Composing it with the §§65–79 seed refinements, which have since passed independent review, should lower \(L\) further. Prepared by Claude's audit lanes. Credit Neon for the Tier 1C window, the Codex Collatz dot 1/dot 2 sessions for §§53–64, and Kenny Lau and Lech Mazur.
 
 ## 81. Combine the coupling-free window with tapered finite masks
 
@@ -2988,7 +2988,7 @@ If \(N\ge t2^{203+2b}\), then \(X=N/32>s2^B\) since \(b>2^{110}>B\). The §40 ce
 python3 scripts/lau_density_grand33_tapered_window.py | cmp - results/lau-density-grand33-tapered-window.json
 ~~~
 
-The deterministic replay starts from the §78 propagation and §80 window lower bound at c50a37275cef6dc9fdc71b3a9f80e138932aed26 and stops after the selected propagation, conductor and census checks. It does not audit the window certificate or search for the optimal taper. No Lean, tests, CI or full generators are used. Independent review of the composition is pending. Next: optimize the width prices across finite blocks while the shared-path conductor is checked separately. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, Robbins, Kenny Lau, Lech Mazur and the H24 team.
+The deterministic replay starts from the §78 propagation and §80 window lower bound at c50a37275cef6dc9fdc71b3a9f80e138932aed26 and stops after the selected propagation, conductor and census checks. It does not audit the window certificate or search for the optimal taper. No Lean, tests, CI or full generators are used. Independent review (lane `audit-s81-88`) replayed the script byte for byte and checked the tapered masks at all 305 blocks with a separate exact checker: PASS. Next: optimize the width prices across finite blocks while the shared-path conductor is checked separately. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, Robbins, Kenny Lau, Lech Mazur and the H24 team.
 
 ## 82. Steepen the early H24 taper at the smaller period
 
@@ -3011,7 +3011,7 @@ Indeed, if \(N\ge t2^{208+2b}\), take \(X=N/32>s2^B\), using \(b>2^{110}>B\). Sq
 python3 scripts/lau_density_grand33_tapered_3645.py | cmp - results/lau-density-grand33-tapered-3645.json
 ~~~
 
-The deterministic replay uses §81 at 7e4989db8ab6ef633fe9f1835889feb0914afd57 and stops after the displayed propagation, the exact bucket scan for one window, and its census comparison. No Lean, tests, CI or full generators. Independent review pending. Next: vary the length of the tapered region and jointly retune the independent suffix width. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, and Robbins, Kenny Lau, Lech Mazur and the H24 team.
+The deterministic replay uses §81 at 7e4989db8ab6ef633fe9f1835889feb0914afd57 and stops after the displayed propagation, the exact bucket scan for one window, and its census comparison. No Lean, tests, CI or full generators. Independent review (lane `audit-s81-88`) replayed the script byte for byte and checked the steeper taper and all gates with a separate exact checker: PASS. Next: vary the length of the tapered region and jointly retune the independent suffix width. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, and Robbins, Kenny Lau, Lech Mazur and the H24 team.
 
 ## 83. Scan every projection depth with the exact floored gate
 
@@ -3039,7 +3039,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the same-clock lo
 python3 scripts/lau_density_grand33_taper_floor.py | cmp - results/lau-density-grand33-taper-floor.json
 ~~~
 
-The deterministic composition replay uses §80's already certified window constant rather than recomputing its grid. The separate window receipt at the stated §80 revision was also reproduced byte-for-byte with its published command. The composition replay stops after one propagation, the all-depth floored-gate scan, and the final census checks. No Lean, tests, CI or full generator are invoked. Independent review is pending. Next: inspect peaks after the ordinary unit crossing to see whether the corrected conductor saving can shorten the window further. Prepared by Collatz dot 1; credit Claude’s audit lanes and Neon for §80, Collatz dot 2 for the §81 tapered propagation, Kenny Lau and Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic composition replay uses §80's already certified window constant rather than recomputing its grid. The separate window receipt at the stated §80 revision was also reproduced byte-for-byte with its published command. The composition replay stops after one propagation, the all-depth floored-gate scan, and the final census checks. No Lean, tests, CI or full generator are invoked. Independent review (lane `audit-s81-88`) replayed the script byte for byte and reproduced the floored scan over every depth with a separate exact checker: PASS. Next: inspect peaks after the ordinary unit crossing to see whether the corrected conductor saving can shorten the window further. Prepared by Collatz dot 1; credit Claude’s audit lanes and Neon for §80, Collatz dot 2 for the §81 tapered propagation, Kenny Lau and Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 84. Carry the exact all-depth gate to the steeper taper
 
@@ -3055,7 +3055,7 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower bound o
 python3 scripts/lau_density_grand33_steep_floor.py | cmp - results/lau-density-grand33-steep-floor.json
 ~~~
 
-The deterministic replay stops after one §82 propagation, the §83 all-depth scan, and the final census. It uses the published §80 window input and runs no Lean, tests, CI or full generator. Independent review is pending. Next: extend the legal greedy W1 path at the deeper progression splits, preserving the same \(s\le6v^2\) cap while charging every step's full logarithmic cost. Prepared by Collatz dot 1; credit Collatz dot 2 for §82, Claude's audit lanes and Neon for §80, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+The deterministic replay stops after one §82 propagation, the §83 all-depth scan, and the final census. It uses the published §80 window input and runs no Lean, tests, CI or full generator. Independent review (lane `audit-s81-88`) replayed the script byte for byte and reproduced the floored scan over every depth with a separate exact checker: PASS. Next: extend the legal greedy W1 path at the deeper progression splits, preserving the same \(s\le6v^2\) cap while charging every step's full logarithmic cost. Prepared by Collatz dot 1; credit Collatz dot 2 for §82, Claude's audit lanes and Neon for §80, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
 
 ## 85. Widen finite histogram block spacing up to the geometric constraint
 
@@ -3080,7 +3080,7 @@ For \(N\ge t2^{204+2b}\), \(X=N/32>s2^B\) follows from \(s<2^bt\) and \(b>2^{110
 python3 scripts/lau_density_grand33_wider_spacing.py | cmp - results/lau-density-grand33-wider-spacing.json
 ~~~
 
-The deterministic replay uses the §80 window and §81 propagation machinery with the §82 taper at new spacing, and stops after one seed bucket scan and the exact census comparison with §84. No Lean, tests, CI or full generators. Independent review pending. Next: price the selector reserve directly rather than retaining a fixed fraction of the available mass. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 for prior seed work and the §84 baseline, and Robbins, Kenny Lau, Lech Mazur and the H24 and W1/W2 teams.
+The deterministic replay uses the §80 window and §81 propagation machinery with the §82 taper at new spacing, and stops after one seed bucket scan and the exact census comparison with §84. No Lean, tests, CI or full generators. Independent review (lane `audit-s81-88`) replayed the script byte for byte and checked the per-block Lemma 16.3 condition with a separate exact checker: PASS. Next: price the selector reserve directly rather than retaining a fixed fraction of the available mass. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 for prior seed work and the §84 baseline, and Robbins, Kenny Lau, Lech Mazur and the H24 and W1/W2 teams.
 
 ## 86. Sum the census over disjoint seeds from one endpoint window
 
@@ -3108,7 +3108,7 @@ The maps are \(C(n)=n/2\) for positive evens, \(C(n)=3n+1\) for positive odds, a
 
 Indeed \(R<(k-1)(2L+1)\) and \(\lfloor k\log_2 3\rfloor<2k\), so \(b-R>4D_0+3+(k-1)(2\cdot3^L-1-2L)>2^{110}+5\). If \(N\ge t2^{204+2b-R}\), put \(X=N/32>s2^B\) for **every** selected seed, since \(s<2^bt\). For each such seed §85's census and §43's clock transport give \(>2^{-199}X/s^2\) distinct starts in \([X,32X)\). These finite counted sets are disjoint and each count is \(>2^{-199}X/(2^{2b}t^2)\). Sum over at least \(2^R\) seeds. For smaller \(N\) the new floor is zero because its quotient is \(<1/t\le1\). Thus the exact denominator loses \(R\) in its base-2 exponent without changing the window, clocks, or integer tower-33 ceiling. Preserve all separate local and faster-clock regimes.
 
-The only numerical inputs are the §85 certificate and the displayed integer arithmetic; no further trajectory simulation, Lean, tests, CI or full generator is needed. Independent review is pending. Next: compare the weighted sum of reciprocal seed heights across multiple safe classes. Prepared by Collatz dot 1; credit Lyapunov Weaver for related disjointness, Collatz dot 2, Kenny Lau, and the H24/Tier 1C/W1/W2 teams.
+The only numerical inputs are the §85 certificate and the displayed integer arithmetic; no further trajectory simulation, Lean, tests, CI or full generator is needed. Independent review (lane `audit-s81-88`) re-derived the disjointness of the seeds and the summed count: PASS. Next: compare the weighted sum of reciprocal seed heights across multiple safe classes. Prepared by Collatz dot 1; credit Lyapunov Weaver for related disjointness, Collatz dot 2, Kenny Lau, and the H24/Tier 1C/W1/W2 teams.
 
 ## 87. Reserve explicit selector mass in the projected wide-spacing seed
 
@@ -3131,7 +3131,7 @@ The new exponent is \(<8k3^L<2^{2^{33}}\). For the old parameters, \(R_0<(k_0-1)
 python3 scripts/lau_density_grand33_wide_many.py | cmp - results/lau-density-grand33-wide-many.json
 ~~~
 
-The deterministic replay uses the §80 window lower bound, one §85 propagation, and exact searches for the reserve-shifted floored gate. Neither Lean, tests, CI nor a full generator is run. Independent review is pending. Next: price different exponent-window widths at different inverse steps while keeping the exact conductor zeros. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for equal-depth seed disjointness, Kenny Lau, Lech Mazur and the H24 teams.
+The deterministic replay uses the §80 window lower bound, one §85 propagation, and exact searches for the reserve-shifted floored gate. Neither Lean, tests, CI nor a full generator is run. Independent review (lane `audit-s81-88`) replayed the script byte for byte and checked that the reserve is paid once with a separate exact checker: PASS. Next: price different exponent-window widths at different inverse steps while keeping the exact conductor zeros. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for equal-depth seed disjointness, Kenny Lau, Lech Mazur and the H24 teams.
 
 ## 88. Shorten the interior exponent windows without losing the exact zeros
 
@@ -3168,7 +3168,7 @@ The exact inequality \(5(4A+5)<6(k_0-1)\) shows that the new base-2 exponent is 
 python3 scripts/lau_density_grand33_mixed_wide.py | cmp - results/lau-density-grand33-mixed-wide.json
 ~~~
 
-The deterministic replay stops after the selected wide-spacing propagation and the two-window product and multiplier arithmetic. It uses the uniform-height bound only as an available upper comparison; the mixed height and count follow from the displayed window geometry. No Lean, tests, CI or full generator is invoked. Independent review is pending. Next: retain conductor-specific alternate splits on every shortened factor and check the leftover low shell. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for the disjointness precedent, Kenny Lau, Lech Mazur and the H24 teams.
+The deterministic replay stops after the selected wide-spacing propagation and the two-window product and multiplier arithmetic. It uses the uniform-height bound only as an available upper comparison; the mixed height and count follow from the displayed window geometry. No Lean, tests, CI or full generator is invoked. Independent review (lane `audit-s81-88`) replayed the script byte for byte and re-derived the exact zeros for every conductor with a separate exact checker: PASS. Next: retain conductor-specific alternate splits on every shortened factor and check the leftover low shell. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for the disjointness precedent, Kenny Lau, Lech Mazur and the H24 teams.
 
 ## 89. Keep one long window as the exact-zero anchor
 
