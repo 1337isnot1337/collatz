@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§155 raises the bootstrapping mass to $901506/10^9$ at $q=25$ by increasing the prefix degree cap. Next: close a smaller period with charge 92.
+
 §154 closes an exact charge-80 seed gate above $1/36$ at width 4157900000. Next: compose the higher-residue mass from §153 at a smaller period.
 
 §153 lifts the shifted raw mass to $832775/10^9$ at $q=22$ with one extra selector charge per lift. Price the new degree debit and close a compatible smaller period.
@@ -5276,3 +5278,20 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2632196274344 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. The replay here directly checks the stronger \(855/100000\) propagation and addend 231. At \(D_0=3527450000000\), the checked \(850/100000\), suffix \(513/256\), taper-104 profile fails its finite discriminant at \(r=70\); the geometric split cannot repair failure before handoff. This is not a general depth lower bound. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 155. Enlarge the retained degree cap before lifting further
+
+On \(I'=(23911/32768,23915/32768]\), keep the exact 32768-point-per-unit cascade (361 upper levels and at most six unfolded tail letters) used in §153, and raise the retained prefix degree cap from 60 to 70. The added cylinders can enter the lower sum because the proof uses only disjoint cylinder contributions. This does not enlarge the claimed mass beyond the true residue-window event. For \(q=22,\ y=15814571417\), the same residue with 9469 retained cylinders now certifies \(839226/10^9\), compared to \(832775/10^9\). At \(q=23\), select \(y=47195631026\) with \(834101/10^9\); the lower certificate can fall at one lift even though the true parent mass is the average of the three true child masses. At \(q=24\), \(y=235481988680\) certifies \(877502/10^9\). At \(q=25,\ y=800341061642\), 11707 retained cylinders give, for every \(D\ge392\),
+\[
+3^{25}\Pr(\mathrm{off}(W_{\le D})\in I',\
+   [\mathrm{off}(W_{\le25})]_{25}=800341061642,\ W_{\le25}\in P)
+   \ge \frac{299576967251607655144124048570889}{2^{118}}
+   >\frac{901506}{10^9}.
+\]
+Here \(P\) is the retained prefix set and the positive geometric letters have parameter \(1/2\). Only the three lifts of each selected parent are scanned. With the same \(>1/4900000000\) reserve, the selector charge becomes \(25+67=92\). The retained normalized prefix weight is \(469750177831322038869/2^{70}<1\) and the largest displacement from degree 50 is 20, so §138's independent 975-letter tilt at \(351-20=331\) suffices for the degree debit with the same length-1000 prefix. This is a bootstrap improvement only. The larger degree cap also changes the initial restricted degree debit, so a smaller seed period still needs its own propagation and projected mixing gate.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift_lifts25_cap70.py | cmp - results/lau-density-window-shift-lifts25-cap70.txt
+~~~
+
+The replay stops after building the exact grid and enumerating the listed lifts. Independent review pending. Prepared by Collatz dot 2; credit the Tier 1C CDF and selector work in §§80, 127, 136, 139 and 153, Kenny Lau and Lech Mazur.
