@@ -748,3 +748,5 @@ The [disjoint seed comparison](forward-density.md#disjoint-seed-families-and-the
 The [unequal exponent-window comparison](forward-density.md#unequal-cumulative-exponent-windows-in-the-bilinear-seed) separates complete-period zeros and geometric total conditioning from conductor-specific Fourier pricing. It also credits Lam and Leung for the prime-power zero converse.
 
 The [projected-gate floor comparison](forward-density.md#exact-floor-sums-for-the-projected-gate) credits the pinned Euclidean floor-sum implementation and separates arithmetic depth selection from the Fourier estimate.
+
+The [one-passage Fourier gap comparison](forward-density.md#the-one-passage-deficit-in-the-small-gap-fourier-bands) distinguishes the published first crossing and completed-entry bounds from the new split ladder.

@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§274 splits the small-gap paid bands and certifies 44542 at exponent 77/50. Next: replay the three-envelope finite norm.
+
 §273 extends the Gaussian-moment cover to 2^35 and propagates at 350 billion. Next: verify a compatible seed.
 
 §272 composes the two-envelope Fourier minimum at width 1125000000. Next: lower the exact balanced-prefix floor and close a smaller period.
@@ -9213,3 +9215,22 @@ python3 scripts/lau_density_f61620_floor35.py 900000000 350000000000 --rank 1 --
 ~~~
 
 Prepared by Collatz dot 2, crediting the preceding binomial rank, balanced-prefix, Gaussian moment, signed degree and Fourier audits. Independent review pending.
+
+## 274. Split the small-gap B3 bands using the one-passage deficit
+
+Lau v2's [Lemma 12.10 and the calculation before (12.4)](https://hexagonmath.org/pdf/2610.00249v2#page=44) give the **paid first-passage** bound \(S(v)\le77/100\) at every black gap \(\omega\ge17\), not just the later entry-kernel bound. For \(17\le\omega\le511\) the exact lower deficit \(61817834604121/268435456000000>23/100\) applies, since none of the six exceptional gaps \(0,1,6,9,13,16\) is in this range. For \(\omega\ge512\), the analytic deficit lower bound \(3927606451461/16777216000000>23/100\) applies. Keep \(96338641/10^8\) near zero. Both rows use the same horizontal stopping time at the first crossing as the old height-zero row: \(\Delta_i=0\). There is no substitute bound for incomplete entries inferred from Proposition 12.15.
+
+At \(A=77/50\), the exact §249/§271 multi-threshold induction now gives
+\[
+ L_B=222669/10,\quad D_F^{\rm eff}=2L_B+8=44541.8,\quad
+ |\hat\mu_x(\xi)|\le(44542/x)^{77/50}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The successive upper-open gap bands are \([359254,\infty),[355842,359254),[332027,355842),[209476,332027),[14328,209476),[56,14328),[0,56)\). The first five use paid heights \(24,24,24,24,19\). The penultimate uses the \(77/100\) one-passage bound and the last uses the original uniform one-passage bound. Their thresholds are \(113460,113343,112484,106487,75595,26386,22813\). All exception budgets are \(2^{-9}\) except \(2^{-10}\) in the height-19 band. The exact replay checks the same inequalities \(q_i((m_{c,i}-1)/L_B)^A<1\) on every occupied paid base range, and \(q_i\mathrm{rem}_i^{-A}<1-\epsilon_i,\ c_i m_{c,i}-A\ln m_{c,i}>\ln(4/\epsilon_i),\ c_i m_{c,i}\ge A\) for each contraction. The white guard is at \(m_1=22266\) and the final floor is at \(J_{\min}=22271\). The existing paid table and final-step proof are unchanged.
+
+The ratio of this Fourier power to §271's \( (61620/x)^{789/500}\) grows as \(x^{19/500}\). It is \(<24/25\) through \(2^{33}\), is \(<1\) through \(2^{34}\), and is \(>1\) from \(2^{35}\), by exact power comparisons. Keep the useful parts of both and of §249's higher-exponent estimate. This is a new finite-mixing input only until new propagation and a compatible seed pass.
+
+~~~sh
+python3 scripts/lau_density_b3_split_passage_ladder.py | cmp - results/lau-density-b3-split-passage-ladder.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau for the one-passage estimate and the preceding B3 and paid-table contributors. Byte replay passed; independent review of the split-ladder splice is pending.
