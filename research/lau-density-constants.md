@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§67), with $L=4594650000$ | Adaptive finite offset cutoff and shell-specific prefix loss; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{205+2b})$ at `170 / 439` (§68), with $L=4582000000$ | Knotwise finite offset cutoff and rounded unprojected conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§68 assigns cutoffs per knot, preserving the paired return and discarded bounds. The accepted period is \(D_0=4080000000000\) with \(L=4582000000\) at unchanged 170/439. Next: replace the exponent grid by an exact clipped minimizer for the linearized price, then check composition with the conductor-shell route.
 
 §67 prices the finer Weyl split separately above and below \(h_0=\lceil3d/2\rceil\). At the §66 period the new gate certifies \(L=4594650000\) at unchanged 170/439. Next: price a wider finer split using the low-conductor surplus.
 
@@ -2496,3 +2498,27 @@ python3 scripts/lau_density_grand33_shell_prefix.py | cmp - results/lau-density-
 ~~~
 
 Input is §66 at fbfa277ae1b50529c83d5a74ba83d1e5d65cb580 and the §§61, 63 and 65 conductor proof. The replay checks one propagation and both loss ranges through the unit crossing, then the telescoping inequality at the selected prefix, selector and density arithmetic. It does not run the full generator, Lean or a test suite. Independent review is pending. Next: use the low-conductor surplus to price a wider fine split or a sequence of finer splits. Prepared by Collatz dot 1; credit Collatz dot 2 for §66, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 68. Choose the finite offset cutoff separately at each knot
+
+Keep the §66 recurrence and its initial and terminal clocks. Write \(H=H_r>0\) for the certified height of a finite block and \(D=w_{\rm half}I_r\) for its degree debit. At each of its unchanged layer-cake knots \(i\), choose a single eligible \(X_i=n_i^{\gamma_i}\) for both bounds: retained norm \(u_i\) and discarded mass \(v_i\). The interval certificate first checks \(20\le X_i\le2n_i^2\). Orthogonality in §13 is between the return increments at the fixed knots; each retained norm may be bounded separately, so varying the analytic cutoff does not alter the orthogonality or the discarded-mass triangle bound. With \(A=\sum_i u_i^2,\ V=\sum_i v_i\), the same finite lemma applies with \(\alpha=\sqrt{HA},\ \beta=HV+D\). The objective is \(h\alpha^2+w\alpha+\beta\), with \(h=M_{0,\rm eff}^{\rm lo}/(4p_1^2)\), \(w=\sqrt{M_{0,\rm eff}^{\rm lo}}\) at Jensen and \(h=0,\ w=c_r+p_r\) thereafter.
+
+For every \(\lambda>0\), the square \((\sqrt{HA}-\lambda)^2\ge0\) gives
+\[
+ h\alpha^2+w\alpha+\beta
+ \le H\sum_i\left[\left(h+\frac{w}{2\lambda}\right)u_i^2+v_i\right]
+       +\frac{w\lambda}{2}+D.
+\]
+The right side separates by knot. Use the finite grid \(\{.99,1.01,1.03,1.04,1.05,1.06,1.07,1.08,1.09,1.10,1.12\}\) for \(0\le r<95\) and \(21/20\) after. Start from the best uniform choice on this grid. Take \(\lambda\) equal to its outward upper amplitude coefficient \(\alpha\), and, at each knot, choose the least linearized cost using exact upper dyadics for \(h,w,u_i^2,v_i\). Re-evaluate the selected coherent pairs in the original objective and accept only a strict improvement of its outward upper endpoint. Stop after at most four passes or the first nonimproving pass. The tangent proposes the selection; the unlinearized interval bounds and the original recurrence certify it. No claim of global optimality is used.
+
+Use §66's H24 and Tier 1C inputs, \(p_1=74/10000,\ z_{\rm tail}=19/8,\ z_r=123/8+(14/100)r\), and selector fraction \(1/115\). At \(D_0=4080000000000\), \(\delta_1=502656000000\), \(d=4582656000000\), the knotwise replay certifies raw terminal square mass above \(2.49\cdot10^{-8}\), versus \(8.72\cdot10^{-9}\) (rounded-down receipt) for the expanded but blockwise grid at the same inputs. Both use the auxiliary square floor \(2^{-32}\). The same parameter choices at \(D_0=4075000000000\) fail this square-floor assertion and do not establish a smaller period. The accepted parameters retain \(\epsilon>1/240000\), \(J_c=1326\), \(B<2^{110}\), the per-step tail cap, and raw square mass minus terminal loss \(>1/41000000\).
+
+**Seed and count.** With the rounded §58 phase schedule and no prefix projection, at \(L=4582000000\) the strict gate \(\mathcal S>k+d/2+71\) first passes at \(k=3079031983688 (margin greater than \(0.01913\))\). The selector and two §43 arrays give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), where \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-4880150232666=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{201+2b_{67}})\rfloor\) to \(\lfloor N/(t^2 2^{205+2b})\rfloor\). Write \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t_{\rm odd}=t/2^{v_2(t)}\) under \(S\) within \(\lfloor 3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, respectively, with \(u=\log(n/t)\), and satisfy the original floored linear clocks. If \(N\ge t2^{205+2b}\), use \(X=N/32>s2^B\) since \(b>2^{110}>B\). The §40 weighted census and \((89\cdot41000000)^2<2^{64}\) give \(>2^{-200}X/s^2\) starts; below threshold the argument of the proposed floor is \(<1/t\). The checked \(205+2b<8k3^L<2^{2^{33}}\), \(k<2(k_{67}-1)\) and \(L+3\le L_{67}\) give \(8k3^L<4(k_{67}-1)3^{L_{67}}<201+2b_{67}\). Retain all stronger local or faster-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_knot_offset.py | cmp - results/lau-density-grand33-knot-offset.json
+~~~
+
+The deterministic replay uses §66 at fbfa277ae1b50529c83d5a74ba83d1e5d65cb580 and the older §58 unprojected conductor at the new period; the comparison baseline is §67 at 4dc7db210c23ec52d5eaa1230e5b1e0368c4e392. It stops after one propagation and one seed and count certificate; no Lean, tests, full generator, or CI. Independent review is pending. Next: use the closed-form minimizer for each linearized knot price rather than an exponent grid. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
