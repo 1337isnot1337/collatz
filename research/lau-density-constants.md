@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§51 shortens the fixed §50 bridge by 60 million using a monotone conductor staircase, with the same 170/439 clocks and tower ceiling.
+
 §50 further lowers the exact tower-35 uniform denominator at 170/439 by combining a sharper starting-block tail, the actual selector-measure threshold, and §49's triangular seed coefficient.
 
 A fixed-period B3 bridge now reaches the tower-35 ceiling at 170/439; see §49.
@@ -1983,3 +1985,27 @@ python3 scripts/lau_density_b3_initial_tail.py | cmp - results/lau-density-b3-in
 ~~~
 
 The replay uses the §48 propagation and §49 triangular coefficient pinned at `563f17866c8173545dc2558ed95aad99ee0380ac`, and stops after checking one starting distribution, one analytic tail and one 12-phase conductor pair. No Lean, full certificate or test suite is invoked. Independent review is pending. Next: sharpen the initial Jensen loss or the finite histogram norm below this depth; the reduced reserve by itself does not control later finite losses. Prepared by Collatz dot 2; credit Collatz dot 1 for §§47 and 49, Robbins, the B3 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver.
+
+## 51. A monotone critical-conductor staircase shortens the B3 seed
+
+Keep the §50 propagation schedule, selector, terminal mass and segmented clocks unchanged: \(D_0=(147/4)2^{40}\), \(d=45385201166686\), \(k=32091875744963\), \(J_c=1241\), \(B<2^{109}\), and terminal mass \(>1/800000\). Try \(L=21180000000\) in place of \(L_{\rm old}=21240000000\).
+
+**Pointwise bounds and monotonicity.** Split the integers \(d+2\le h\le d+k\) into 512 bands \((e_i,e_{i+1}]\) where
+\[
+ e_i=d+1+\left\lfloor\frac{i(k-1)}{512}\right\rfloor,\qquad 0\le i\le512.
+\]
+Use each band's endpoints to bound the auxiliary Weyl degree in §42's universal 12-phase calculation, retaining §49's triangular loss. If \(C_i\) is its resulting raw coefficient, every \(h\) in the band has savings at least \(C_iL^3/h^2-10^{-10}\ge C_iL^3/e_{i+1}^2-10^{-10}\), with the same phase adjustment as before. Round the latter down to a multiple \(\eta_i\) of \(2^{-80}\); all rounded values are positive. Set \(B(h)=\min_{0\le j\le i}\eta_j\) on that band. Use \(B(h)=\eta_0\) below the first band wherever the original envelope is needed: the small-conductor checks exceed 40, \(\eta_0<10\), and the replay checks all 43 intermediate intervals against \(\eta_0+10^{-10}\), so changing the critical bound does not create a gap. The unchanged complete-period zeros are handled before using this envelope.
+
+The prefix minimum gives a nonincreasing envelope even if locally verified coefficients rise. For every surviving frequency of exponent \(m\le d+k\), the exponent in factor \(i\) is \(m-i+1\le d+k-i+1\); apply the monotone envelope in the same range as §17. Thus the savings sum is at least the exact rational
+\[
+ \mathcal S_{\rm stair}=\sum_{i=0}^{511}(e_{i+1}-e_i)\min_{0\le j\le i}\eta_j.
+\]
+The replay gives \(\mathcal S_{\rm stair}>k+d/2+36\), with slack \(>5.57\cdot10^9\). At the same \(L,d,k\), the original single-coefficient comparison has margin \(<-1.13\cdot10^{11}\) in the exact replay. That is a failure of that sufficient comparison only. The §50 conditional discrepancy and selector therefore place a nonperiodic seed in at least one of the same two height-separated windows. No new probabilistic independence or per-target estimate is used.
+
+**Count with the shorter window.** Put \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-50864419633569=E-\lfloor k\log_2 3\rfloor\). For positive even \(n\), let \(C(n)=n/2\); for positive odd \(n\), let \(C(n)=3n+1\) and \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{194+2b_{\rm old}})\rfloor\) to \(\lfloor N/(t^2 2^{194+2b})\rfloor\). Indeed \(D_0,k\) and the logarithmic discount are unchanged, and \(L_{\rm old}-L=60000000\), so \(b_{\rm old}-b=2(k-1)(3^{L_{\rm old}}-3^L)>0\). Both counts hold simultaneously at the §50 clocks \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) under \(S\) to \(t_{\rm odd}\) and \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) under \(C\) to \(t\), with \(u=\log(n/t)\); the original linear clocks are unchanged. For \(N\ge t2^{194+2b}\) take \(X=N/32\); \(B<2^{109}<b\) and \(s<2^bt\) ensure \(X>s2^B\), and the same §50 weighted census gives the stated floor. Otherwise the floor vanishes since its argument is \(<1/t\le1\). The tower-35 ceiling still holds; the separate periodic and earlier regimes remain valid.
+
+~~~sh
+python3 scripts/lau_density_b3_conductor_bands.py | cmp - results/lau-density-b3-conductor-bands.json
+~~~
+
+The replay uses §50's pinned schedule at 6b8b5c91c78251c2d29d5dd0d5f8870566ac0ba1, the §49 arithmetic bound, and 512 critical bands and 43 intermediate comparisons. It stops after the exact integer count/ceiling checks and the single-band comparison; no Lean, test suite, or full generator is invoked. Independent review is pending. Next: compare pointwise integer VMVT phase costs to the present uniform coefficients near band boundaries. Prepared by Collatz dot 1; credit Collatz dot 2 for §50, Kenny Lau, Lech Mazur and the §42 bilinear and VMVT teams.
