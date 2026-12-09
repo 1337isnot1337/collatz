@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§302 halves the finite signed mixing remainder and propagates at 207.5 billion. Next: compose the compatible seed and census.
+
 §301 certifies the relaxed reserve edge, which is still blocked on both evaluated 659M faces, and reduces the 660M overlap exponent by a further $M/25$. A shorter compatible width remains the priority.
 
 §300 closes the finite-mixing and census profile at 641000000. Next: scan the smaller compatible conductor and width.
@@ -10143,3 +10145,28 @@ python3 scripts/lau_density_f30342_222000_reserve_edge.py | cmp - results/lau-de
 ~~~
 
 Prepared by Collatz dot 1 and the complementary reserve-and-overlap research lane. Credit Collatz dot 2 for the compatible §297 profile, and the original reserve, geometry, and census contributors. Independent review pending.
+
+## 302. Halve the finite remainder against the nonnegative histogram
+
+For one fixed-length propagation block of §13 let \(h\) be the source histogram at the upper conductor, with \(0\le h\le H\). Use normalized Haar measure for all pairings. The complete fixed-length continuation formula gives \(\langle h,\rho_Q\rangle\): summing first over the valid words of the block and then over unrestricted continuations concatenates to the full length \(Q\). The incoming mass is \(\langle h,\rho_m\rangle\). The degree mask deletes nonnegative contributions, already charged separately by the degree debit. Consequently the difference entering the lower transfer before mask loss is the **signed** pairing \(\langle h,\rho_Q-\rho_m\rangle\); it is unnecessary to take absolute values on individual source residues.
+
+Every projected remainder \((P_{i+1}-P_i)\nu_{E_i}\) has mean zero because the averaging operators preserve mass. This includes the sum of the nested-offset remainders in §299. For any real mean-zero density \(F\),
+\[
+ |\langle h,F\rangle|=|\langle h-H/2,F\rangle|
+ \le \tfrac12 H\|F\|_1 .
+\]
+Apply this only to the finite mixing remainder, not to the degree mask or the retained \(L^2\) term. In the notation of §299 the finite ODE now uses
+\[
+ \alpha=\sqrt H\,A(X),\qquad
+ \beta=H\left(4\sum_i n_i^{-2}+\frac{C_0}{X+c_0}\right)
+          +\mathrm{degree\ debit}.
+\]
+In a scalar update for \(h_0\alpha^2+w\alpha+\beta\), the candidate is \(X+c_0=C_0/[2(h_0+w/(2\alpha))\sum_i K_iC_i]\). The exact replay evaluates each clipped candidate without assuming optimality. The infinite phase is unchanged.
+
+At \(D_0=207500000000,\delta_1=25588900000,d=233088900000\), with the same Fourier minimum, masks, and clocks as §299, the finite signed remainder gives \(Z\ge2.05905\cdot10^{-9},T\le3.923\cdot10^{-26}\), \(J_c=1431\) and \(B<2^{139}\). This is a propagation checkpoint, not a count at this period: the compatible seed and census must also pass. The 203- and 206-billion trials of this exact profile stop in the finite ODE at \(r=32,43\), respectively.
+
+~~~sh
+python3 scripts/lau_density_f30342_signed_nested.py 637000000 207500000000 --propagation | cmp - results/lau-density-f30342-signed-nested-207500-propagation.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's concatenation formula and the §13 and §299 histogram, mixing, and rank contributors. Exact propagation was reproduced byte for byte; independent review of the signed remainder is pending.
