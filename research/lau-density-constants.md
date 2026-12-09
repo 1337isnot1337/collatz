@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{205+2b})$ at `170 / 439` (§69), with $L=4579575000$ | Knotwise finite cutoff and three-split prefix projection; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{200+2b})$ at `170 / 439` (§70), with $L=4560000000$ | Closed-form finite cutoff proposal and rounded unprojected conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§70 clips the single-knot minimizer of the linearized loss, verifies \(D_0=4045000000000\) and \(L=4560000000\) at unchanged 170/439. Next: retune the finite schedule or bound the self-consistent tangent without a grid.
 
 §69 uses three Weyl splits and two conductor shells at the §68 period, verifying \(L=4579575000\) at unchanged 170/439. Next: choose the split boundaries on a larger grid using certified band debits.
 
@@ -2568,3 +2570,29 @@ python3 scripts/lau_density_grand33_triple_prefix.py | cmp - results/lau-density
 ~~~
 
 The replay composes §68 at 4662e00c1185fbf20074548761ac750f3ea49185 with §§61, 63 and 67. It checks one propagation, the shell comparisons at both finer splits through the unit crossing, the telescope and the selected prefix and density. It invokes no full generator, Lean or tests. Independent review is pending. Next: optimize the split boundaries using a finite grid of certified high-shell debits. Prepared by Collatz dot 1; credit Collatz dot 2 for §68, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 70. Use a closed-form cutoff at each finite H24 knot
+
+Keep §68's coherent pair of retained and discarded bounds at each knot, and its tangent inequality for the actual finite loss. Set \(y=X+c_0\), \(K=(\Lambda\sum_d\sqrt{p_d})^2\) using the §13 envelope for that knot, and \(C_c\) the knot's conditional tail constant. The retained norm squared and discarded mass are bounded by
+\[
+ U(y)=K\{2(C_c-c_0)+2C_c\log(y/C_c)+2^{-40}\},\qquad
+ V(y)=8n^{-16}+2C_0/y.
+\]
+For each tangent \(\lambda>0\), put \(\rho=h+w/(2\lambda)\) in the notation of §68. The derivative of the separated price is
+\[
+ \frac{d}{dy}\{\rho U(y)+V(y)\}
+     =\frac{2\rho C_c K y-2C_0}{y^2}.
+\]
+When \(\rho>0\) it changes sign from negative to positive at \(y_*=C_0/(\rho C_c K)\). Thus the minimum over \(20+c_0\le y\le 2n^2+c_0\) is at the clipped \(y_*\). For \(\rho=0\) the right endpoint minimizes the price. Choose the outward upper dyadic endpoint of the enclosure of \(y_*\), subtract the outward upper dyadic endpoint of \(c_0\), and clip this exact rational \(X\) to \([20,2n^2]\). The certificate evaluates \(U,V\) together at that chosen \(X\), including a positivity check, and compares this pair with the grid candidates. Acceptance is still by the outward upper endpoint of the **original** objective \(h\alpha^2+w\alpha+\beta\). Only the first 95 blocks use this proposal; the finite recurrence, Jensen reserve, and geometric tail are rechecked rather than inferred from optimality. In particular the dyadic point need not be an exact minimizer, and the four tangent passes need not converge.
+
+Use the §68 inputs apart from \(D_0=4045000000000,\ \delta_1=498344000000,\ d=4543344000000\). The exact replay gives square mass above \(1.5496\cdot10^{-7}\) before the terminal mask and above \(1/6500000\) after it. It retains \(\epsilon>1/240000,\ B<2^{110},\ J_c=1326\) and all spacing and tail caps. At \(D_0=4025000000000\) with the remaining settings fixed, the finite amplitude guard \(c_r>1/10000\) fails at \(r=59\); this is an obstruction only for the checked parameter schedule.
+
+**Seed and count.** Use the unprojected rounded §58 conductor. At \(L=4560000000\) the strict gate \(\mathcal S>k+d/2+71\) first passes at \(k=2852782824627\) (margin \(>0.01150\)). The §43 arrays and unchanged weak-\(L^2\) selector give a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\) with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-4521553799735=E-\lfloor k\log_2 3\rfloor\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{205+2b_{69}})\rfloor\) to \(\lfloor N/(t^2 2^{200+2b})\rfloor\). Let \(C(n)=n/2\) on positive even inputs and \(C(n)=3n+1\) on positive odd inputs. On positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, respectively, and obey the original floored linear clocks. If \(N\ge t2^{200+2b}\), use \(X=N/32>s2^B\), since \(b>2^{110}>B\); otherwise the quotient in the new floor is \(<1/t\). In the nonvacuous range the §40 census and \((89\cdot6500000)^2<2^{59}\) give \(>2^{-195}X/s^2\) starts. The checked \(200+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{69}\) and \(k<2(k_{69}-1)\) imply \(8k3^L<4(k_{69}-1)3^{L_{69}}<205+2b_{69}\). Keep the stronger separate local and faster-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_continuous_offset.py | cmp - results/lau-density-grand33-continuous-offset.json
+~~~
+
+The deterministic replay extends §68 at 4662e00c1185fbf20074548761ac750f3ea49185, uses the unprojected rounded conductor, and stops after the single chosen propagation and its seed and count comparison against §69 at 21b1182f0f5a76f41e557c04202910074d6ca8f4. It does not run Lean, tests, CI, or the full generator. Independent review is pending. Next: bound the self-consistent tangent directly or retune the finite schedule below this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
