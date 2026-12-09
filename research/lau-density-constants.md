@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $29W_{\rm slack}/(20t^2 2^{251+2b-R'})$ at `170 / 439` (§223), with $L=1235051000$ | §222 seed, weighted terminal slack and three disjoint census annuli |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $29W_{\rm slack}/(20t^2 2^{251+2b-R'})$ at `170 / 439` (§224), with $L=1235050000$ | Narrower seed, exact cutoff barrier and §223 weighted annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§224 closes width 1235050000 and excludes all cutoffs in the fixed six-depth envelope at width 1235049000 through the ordinary crossing. Next: strengthen the Fourier table or check enough post-crossing conductors to move the barrier.
 
 §222 closes the 569.993-billion period at width 1235051000 with unchanged clocks. Next: check the adjacent projected widths with reserve slack before subtraction.
 
@@ -7437,3 +7439,52 @@ For all positive integers \(N,t\) with \(3\nmid t\), improve §222's \(\lfloor 5
 If \(N\ge20t2^{251+2b-R'}/(29W_{\rm slack})\), the smallest \(X=N/32768\) exceeds \(t\,2^{b+B}\): use \(W_{\rm slack}<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\) from §215 with these parameters. This qualifies all seeds and all three annuli. Below onset the quotient is \(<1/t\le1\), so its floor vanishes. The coefficient ratio is \((29/20)(W_{\rm slack}/5)2^{R'-R}>1\), by \(W_{\rm slack}\ge4^{H+3}\) and \(2H>R-R'+3=1957509192\). The bounded count consists of distinct positive odd \(n<N\). The ordinary map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\), each counted start reaches \(t\) under \(C\) and its odd part under \(S\) within the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and meets \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\). The 31 ceiling and separate faster and local results are unchanged.
 
 Use the pinned §222 replay and §208's exact log enclosure with the displayed \(Q'\); the new census comparison is the integer identity above. Prepared by Collatz dot 1; credit Collatz dot 2 for §222, the companion research pass for annular stacking, and prior Fourier, histogram, layer-cake and clock contributors. Independent review of this composition pending.
+
+## 224. Close the 569.993-billion equal window at width 1235050000
+
+Keep the §222 propagation, including \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ \delta_1=70291536760,\ d=640284536760,\ J_c=1431,\ B<2^{141}\), the charge-103 reserve, and \(Z-T>284137/10^{20}\) from §223. Scan the same six Fourier evaluation depths and check the best integer cutoff at the ordinary crossing as described below. At \(L=1235050000\), the actual passing cutoff remains the grid node \(J=975689453\), so the improvement is not attributed to off-grid cutoffs. The exact witness is \(k=451764710802,\ G=802867171\), with
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \Delta=\mathcal S-k-d/2-103+G>7/10 .
+\]
+The charge-71 lower margin is at least \(32.7473\); the charge change subtracts 32 after the floor. The ordinary crossing is \(452109318936\). At \(L=1235049500\) the six depths and the additional maximizing cutoff at the ordinary crossing reject through \(452108876208\), even with \(\Delta>-1/1024\). This last statement does not optimize \(J\) at every other \(k\).
+
+**Compatible weighted census.** Take \(Y=3^{L-206}\), \(M=2\cdot3^L\), \(E=4D_0+5+(k-1)(M+2)\), and \(b=E-716030125770\), subtracting \(\lfloor k\log_2 3\rfloor\). As \(3^7>2^{10}\), \(3^{-\Delta}<1/2\). Even the old reserve bound \(q_*>3^{-206}\) therefore gives accepted selector mass \(>(1/2)3^{-206}\); the stronger §220 reserve bound is not needed here. Therefore §223's exact endpoint calculation applies with
+\[
+ H=Y-1,\qquad
+ Q'=(k-2)L-k=557952005621775289198,\quad
+ R'=k-2+\lfloor Q'\log_2 3\rfloor=884333006564438265414 .
+\]
+Here \(H<M\), \(k\ge6\), \(H+3<E-(4D_0+3k+1)\). For \(j=0,\dots,H+3\), the accepted last-exponent marginal debits at most \(\max(0,j-3)/M\), so the legal conditional probability is \(> (H+1-\max(0,j-3))/M\). Section 102 gives acceptance \((3/2)3^{-k}\) also at these endpoints. Sections 205 and 215 give first-hit disjointness, so after deleting at most one periodic seed jointly there are at least \((H+1-\max(0,j-3))2^{R'}\) seeds at height at most \(t\,2^{b-j}\) for every terminal. No independence between the last exponent and the selector is assumed.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the before and after counts are
+\[
+ \left\lfloor\frac{29 W_oN}{20t^2\,2^{251+2b_o-R'_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{29 WN}{20t^2\,2^{251+2b-R'}}\right\rfloor,\qquad
+ W=(4^{H+5}-256-3(H+1))/9 .
+\]
+The left-hand side is §223 (\(L_o=1235051000,\ k_o=450641827171\)). These count distinct positive odd \(n<N\) reaching \(t\) under \(C\) (evens halve, odds go to \(3n+1\)) and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\) they keep the ordinary and accelerated floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\) and the original linear floors. The three annuli and the reciprocal-square constant of §223 require only the same directed mass and seed onset. In fact \(W<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\), by \(R'<(2L+1)(k-2)\), \(2H<2\cdot3^{L-206}\), and the displayed \(b\). Thus \(N\ge20t\,2^{251+2b-R'}/(29W)\) makes \(X=N/32768>t2^{b+B}\); below this onset the quotient is less than \(1/t\) and its floor vanishes.
+
+Define the effective base-2 exponent \(A=251+2b-R'-\log_2(29W/20)\). Since \(A<(4k+1)3^L\) and §223's \(A_o>3(k_o-1)3^{L_o}\) (use \(W_o<2^{2H_o+7}\), \(2H_o<3^{L_o}\)), the ratio is \(A/A_o<2\cdot3^{-1000}<2^{-1582}\), by \(3^{12}>2^{19}\). The upper bound \((4k+1)3^L<2^{2^{31}}\) follows from \(4k+1<2^{41}\) and \(41+24727L/15601<2^{31}\). The tower ceiling remains 31, and this does not replace the faster or local regimes.
+
+**Off-grid cutoff obstruction.** The ordinary Fourier depth is \(R_b=1+\lfloor125(L-60)/237\rfloor\); use the same six extra evaluation depths \(1+\lfloor p(L-60)/100\rfloor\) for \(p=71,73,75,77,79,81\). Write \(D_{\max}\) for the largest. The cutoff \(J\) is a separate integer, \(R_b\le J\le D_{\max}\). The §75 conductor eligibility inequality is \(D\ge J-d-k+x\) at histogram index \(x\). The conditioned class is a union of whole split-\((D-1)\) classes; membership of \(J\) in the evaluation grid is not used. Let \(f_D(x)\ge0\) be the directed fixed-point savings at conductor index \(x\) from the ordinary or auxiliary depth \(D\), with the monotone cap applied exactly as in §222. In this section \(P_J(k)\) and \(\mathcal S(k)\) are the explicit directed sums of these tables, not the true analytic saving. Thus
+\[
+ P_J(k)=\sum_{x=d+2}^{d+k}\max_{D\ge J-d-k+x} f_D(x),\qquad
+ \mathcal E(k,J)=\mathcal S(k)-k-d/2-103+\lfloor J+P_J(k)-\mathcal S(k)\rfloor .
+\]
+Keep §222's relaxed gate \(\mathcal E>-1/1024\), which conditionally suffices for selector multiplicity loss 11. The relaxation does not alter propagation or clock hypotheses.
+
+**Two boundary lines suffice for a raw upper barrier.** Define \(U(k,J)=J+P_J(k)-k-d/2-103\), so \(\mathcal E(k,J)\le U(k,J)\) by the floor. Let \(k_*\) be the ordinary crossing and sweep the §222 scan range \(k\le k_*\) with \(k\ge k_*-2^{40}\), \(k\ge J+1\), \(k+L-J+1\ge y_0\), and \(k>J-R_b+1\). Translating \((k,J)\mapsto(k+u,J+u)\) keeps every old eligibility predicate \(D\ge J-d-k+x\) unchanged. The sum gains only nonnegative terms. All four lower constraints continue to hold, and the shift stops at either \(k=k_*\) or \(J=D_{\max}\). Consequently the maximum of \(U\) over the scan domain equals the larger of the two boundary maxima. This is a barrier for the **directed certificate within these evaluation depths and \(k\) range**, not an upper bound for the actual selector weight. It would be invalid to slide the exact floored margin without controlling the changing fractional part of \(P_J-\mathcal S\).
+
+**Exact boundary evaluation.** On \(k=k_*\), partition \(x\) into integer bands \([\ell,r]\) where every \(f_D(x)\) is constant. For the ordered depths \(D_i\) write \(g_i=\max_{j\ge i}f_{D_j}(x)\) in each band. The one-step difference at integer \(J\) includes a debit of \(g_i-g_{i+1}\) for exactly those \(J\) in \([d+k_*+D_i-r,d+k_*+D_i-\ell]\) before clipping to the scan interval. This follows from the single-depth disappearance at \(J=d+k_*+D_i-x\) in the finite difference. Adding the \(+1\) slope from \(J\) itself gives a piecewise affine directed score; exact slope events and both endpoints suffice. The replay also evaluates its maximizing \(J\) by a direct band sum. On \(J=D_{\max}\), use the existing exact \(k\)-scan, retaining its maximum **before** the floor by checking both endpoints of every affine stretch.
+
+At width \(1235049000\) with \(k_*=452108435157\), the exact maxima of \(U+1/1024\) on the crossing and depth-cap faces are, respectively, \(-2163585437423470936329237631305/1208925819614629174706176\) at \(J=975688663\), and \(-2171099669889977446599386651213/1208925819614629174706176\). Both are strictly negative, excluding every integer cutoff in the stated range with the same evaluation depths. The obstruction does not apply to a larger Fourier table or beyond the ordinary crossing.
+
+
+~~~sh
+python3 scripts/lau_density_projection_frontier.py 1235050000 | cmp - results/lau-density-projection-frontier-1235050000.json
+python3 scripts/lau_density_projection_frontier.py 1235049000 | cmp - results/lau-density-projection-frontier-1235049000.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the §223 weighted endpoints and three-annulus proof, the prior Fourier, histogram, and auditing contributors, Kenny Lau, and Lech Mazur. Independent review of the new exact composition is pending.
