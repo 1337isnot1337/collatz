@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(253/50)W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§348), with $L=617165900$ | earlier frozen-prefix census, centered rank, exact overlap edge and seed rounding |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(68/5)W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§349), with $L=617165900$ | shifted clipping census, centered rank, exact overlap edge and seed rounding |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§349 shifts both clipping cuts together and bounds the slower tail separately. Next: reprice the stopped-shell weak endpoint or lower the compatible centered-rank propagation period.
 
 §348 shifts the census cap freeze to a short prefix, reaching residual floor 2^80 without losing the mixing bound. Next: reduce the compatible propagation depth or sharpen the separate weak-endpoint shell charge.
 
@@ -11590,3 +11592,36 @@ python3 scripts/lau_density_early_freeze_census.py | cmp - results/lau-density-e
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, Lyapunov Weaver and the earlier cap and shell contributors, and Collatz dot 1 for the relative overlap, exact seed rounding and three-annulus census. The directed scalar replay matched byte for byte; independent review of the earlier frozen-prefix splice is pending.
+
+## 349. Shift the two clipping windows while keeping their norm series summable
+
+Keep §348's residual \(2^j\), prefix \(\ell_j=100(j+1)\), total \(n_j=2^j+\ell_j\), and \(j\ge80\). Write \(d_*=37\) for a clipping shift, not the selector period. Use \(w_j=j+1-d_*,\ K_j=20w_j,\ U_j=\lceil(9/5)\sqrt{n_jw_j}\rceil\). The positive \(w_j\) is smaller than in §348, so Lau's small-parameter Chernoff guard still holds. The separate degree and real-offset errors are each at most \(2\cdot2^{-(36/35)(j-d_*)}\), by the same exponents \(18w_j/25\) and \(3w_j/4\). The frozen-cap error \(40\cdot2^{-2j}\) is at most \(4\cdot2^{-(36/35)(j-d_*)}\), since \((2-36/35)j+(36/35)d_*>4\). Thus the consecutive \(L^1\) difference is at most the old Fourier term \(2^{108}(j+2)2^{-37j/20}\) plus \(2^4\,2^{-(36/35)(j-d_*)}\).
+
+The degree-wise supremum is \(\le84w_j^{3/2}\sqrt{n_j}\); the consecutive difference has supremum \(<2^7(j+2-d_*)^{3/2}2^{j/2}\). At \(j=80\) the exact initial bound is \(23157797431494474\), so \(\|g_{80}\|_3<(37/125)2^{38}\). For the Fourier part of the norm sum keep the looser §348 bound \(2^{30}\). The clipping part of each difference is bounded by
+\[
+ G_j=2^6(j+2-d_*)2^{36d_*/105}r^j,\qquad r=2^{-1/105}.
+\]
+The factor \(2^6\) uses the smaller separate frozen-cap debit above. Sum starting at \(j=80\), not zero. Since \(2^{36d_*/105}<(13/8)2^{12}\), \(r^{80}<3/5\), and \((1-r)^{-1}<154\) by \(\log2>69/100\), the sum of \(G_j\) is less than
+\[
+ (13/8)\,2^{18}(3/5)\bigl(154^2+(81-d_*)154\bigr)<2^{33}.
+\]
+Consequently \(\|\sigma_2\|_3<2^{38}(37/125+2^{-8}+2^{-5})\) and \(K=1+2^{74/3}\|\sigma_2\|_3<(53/100)2^{62}\).
+
+Retain **all** §347–348 seed parameters: \(D_0=200950000000,\ d=225731154000,\ B<2^{139},\ L=617165900,\ k=159155332506,\ \Delta\ge6927/10000,\ M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U_1=\lfloor(135544/5)M/2^{47}\rfloor-1,\ H=\lfloor Y/20000\rfloor-1,\ b_1^\#=4D_0+5+(k-1)(M+2)-252255233811-mU_1,\ R'=155683328310124122510\), and \(W(H)=(4^{H+5}-256-3(H+1))/9\). The \(133/50\) factor still comes from the exact seed rounding after the single periodic deletion. With \(\mathfrak m=947473/10^{18}\), the exact improved multiplier is
+\[
+ \frac{133}{50}\frac{1057}{1024}\,2^{82}\frac9{28}
+ \left(\frac{100}{53}\right)^2\mathfrak m^2>\frac{68}{5}.
+\]
+For all positive integers \(N,t\) with \(3\nmid t\), improve the lower count
+\[
+ \left\lfloor\frac{253W(H)N}{50t^2\,2^{211+2b_1^\#-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{68W(H)N}{5t^2\,2^{211+2b_1^\#-R'}}\right\rfloor .
+\]
+At \(N\ge(5/68)t2^{211+2b_1^\#-R'}/W(H)\) the first annulus starts at \(N/32768>t2^{b_1^\#+B}\), by the same \(b_1^\#-R'-2H>2^{139}+16\) and \(W(H)<2^{2H+7}\); below onset the quotient is \(<1/t\) and the floor vanishes. The disjoint right-open annuli and first-hit families count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\) keep \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), floored, and the original linear floors. The effective denominator is divided by \(680/253\) relative to §348, with no new tower level or propagation depth claimed.
+
+~~~sh
+python3 scripts/lau_density_shifted_clip_census.py | cmp - results/lau-density-shifted-clip-census.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau, Weaver and the preceding cap, endpoint and seed contributors, and Collatz dot 1 for the overlap and seed rounding. The scalar replay matched byte for byte; independent review of the shifted clip is pending.
