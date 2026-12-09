@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $322W''/(t^2 2^{254+2b_*-R'})$ at `170 / 439` (§237), with $\ell=1235025936$ | Exact removed factor, relative interior overlap, and two short gaps on the smaller ridge |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $322W''/(t^2 2^{254+2b_*-R'})$ at `170 / 439` (§238), with $\ell=1235025936$ | Actual high-shell cap, wider relative interior overlap, and two short gaps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§238 uses the actual high-shell cap <3 to enlarge interior overlap on the same 569.988-billion fixed-suffix profile. Next: replay the smaller Fourier-267292 bridge and test per-pair debit sums.
 
 §237 closes actual width 1235025936 by composing the exact suffix debit, relative overlap, and two short gaps on the 569.988B ridge. Next: replay the midpoint and compare compatible smaller-period profiles.
 
@@ -8008,3 +8010,40 @@ python3 scripts/lau_density_fixed_suffix_exact_ridge569988.py 1235023000 | cmp -
 ~~~
 
 Prepared by Collatz dot 1; credit Collatz dot 2 for the compatible smaller-period propagation and wider grid, a companion research pass for the short-gap geometry, and the earlier overlap, Fourier, first-hit and annular census contributors. Independent review of the new joint splice is pending.
+
+## 238. Replace the cap-18 overlap charge by the actual high-shell cap
+
+Use [§237 at 69f16f7a](https://github.com/1337isnot1337/collatz/commit/69f16f7a94cfee9f6e3c3e261788dbd839d192bf) without changing its propagation or seed. In particular \(D_F=267293,\ A_b=173/100,\ D_0=569988000000,\ d=640278920160,\ \kappa=103,\ B<2^{141}\), actual window \(\ell=1235025936\), \(k=450265448846,\ J=994195882,\ G_*=836772315,\ \delta>1/750,\ \Sigma>36\). Keep its directed mass \(Z-T>998469/10^{21}\) and annular factor \(>143/100\).
+
+**The exact removed summand is a cap for all retained high summands.** In the pinned conductor table, the removed last factor has argument \(x=d+2\), with all splits eligible because \(J-k+2\le0\). Its assigned value
+\[
+ D_{\rm last}=\frac{3521891623023781281059871}{2^{80}}<3
+\]
+is the maximum of the directed per-split savings there. The same table entries are nonincreasing in \(x\) for each split. Every retained high-shell factor evaluates its assigned saving at an argument \(x\ge d+2\) and a subset of those splits. Its assigned saving, not its actual Fourier decay, is therefore \(\le D_{\rm last}<3\). Temporarily fixing any interior pair now loses less than 6 in the high shell, on top of the already debited suffix. Keep §237's conservative low-shell payment of 36 (\(9+27\)), which is available from its existing \(\Sigma\). The same exact zero coverage and arithmetic acceptance as in §237 follow because the two pair positions are internal. Thus the selector probability at any fixed pair, conditional on arithmetic acceptance, is less than \(q(1+3^6)\): the discrepancy contributes \(\sqrt q\,3^{-103-\delta+6}<q\,3^6\) because \(\rho=3^{103}\sqrt q>1\) and \(\delta>0\).
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\), and enlarge the overlap from \(U_o=\lfloor3M/2^{39}\rfloor-1\) to \(U=\lfloor9M/2^{31}\rfloor-1\) on exactly the same \(2\le i\le a-2\) spacings. The full selector mass before rejection is \(>(309/100000)q\), as in §237. Arithmetic acceptance leaves each temporarily fixed pair uniform on \(M^2\) points. Each bad triangle has \(U(U+1)/2\) points, so the selector-relative total debit is
+\[
+ \frac{mU(U+1)}{2 M^2}(1+3^6)
+ < \frac{81\cdot 730m}{2^{63}} < \frac{289}{100000}.
+\]
+This union bound does not assume independence of bad pairs, or independence from the selector. In particular the surviving mass is \(>q/5000>3^{-206}/5000\).
+
+**End block and clocks.** With \(Y=3^{\ell-206}\) take \(H=\lfloor Y/2500\rfloor-1\). As in §237, use its translated two-short-gap geometry: \(w=4D_0+4+a(M+2)-mU\), \(e_{a+1}=w-j,\ e_k=w-j+g\), \(0\le j\le H+2,\ 1\le g\le4\). The accepted-only marginal of the last random exponent remains uniform and its extra debit is at most \(\max(0,j-2)/M\). Then the legal conditional probability exceeds \(s_j/M\) for \(s_j=H+1-\max(0,j-2)\). Both \(U<M/16\) and \(H+2<M/4\) still hold, so §237's earliest-terminal, two-short-gap, first-hit, joint deletion and height arguments all apply. The same \(Q'=(k-3)\ell-k=556089506955520743202\), \(R'=881381016019282380172\), and logarithm floors give at least \((53/20)s_j2^{R'}\) seeds per pair with height at most \(t\,2^{b_*-j+g-4}\), where
+\[
+ E=4D_0+5+(k-1)(M+2),\qquad b_*=E-(M-1)-mU-713653851791 .
+\]
+Keep the exact same three disjoint annuli and the four \(g\) weights totaling 85. Put \(W''=16(4^{H+2}-3H-7)/9+5(H+1)\). For all positive integers \(N,t\) with \(3\nmid t\), the same-hypothesis comparison is
+\[
+ \left\lfloor\frac{322 W''_o N}{t^2 2^{254+2b_{*,o}-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{322 W'' N}{t^2 2^{254+2b_*-R'}}\right\rfloor .
+\]
+Here \(b_{*,o},W''_o\) are the §237 quantities. By \(U<M/16\), \(b_*>(k-2)M/2\). At the new onset \(N\ge t2^{254+2b_*-R'}/(322W'')\) the smallest annulus \(N/32768>t2^{b_*+B}\) follows exactly as in §237; below it the quotient is \(<1/t\) and its floor is zero. The count is on distinct positive odd \(n<N\) reaching \(t\) under \(C\) (evens halve, odds go to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), the floors remain those of \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, plus the original linear clocks.
+
+**Denominator saving at the same width.** The floor comparison gives \(U-U_o>2301M/2^{39}-2\), and \(2301m-1884\cdot2^{39}=320844418149>0\). Since \(M>2^{145}\), this gives \(m(U-U_o)>1884M\). Although the new \(H\) is smaller, \(W''\ge1,\ \log_2 W''_o<2H_o+7<M\). Thus the effective base-2 denominator exponent drops by **more than \(3767M\)**. The integer tower ceiling 31 and separate faster or local bounds are unchanged.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_local_cap.py | cmp - results/lau-density-fixed-suffix-local-cap-1235025936.json
+~~~
+
+The replay uses the existing §237 exact directed cap and checks the new overlap, weight and onset arithmetic; no fresh Fourier scan is claimed. Prepared by Collatz dot 2, crediting Collatz dot 1 for §237's exact suffix debit, relative overlap, and translated short-gap census, and the preceding histogram and Fourier contributors. Independent review pending.
