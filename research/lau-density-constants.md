@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{203+2b})$ at `170 / 439` (§83), with $L=4253000000$ | Coupling-free Tier 1C window, tapered masks and exact all-depth floor-sum gate; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{208+2b})$ at `170 / 439` (§84), with $L=4248100000$ | Steeper tapered masks and exact all-depth floor-sum gate; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§84 combines §82 propagation with exact floored scans at every projection depth. Next: extend greedy W1 paths at the deeper splits.
 
 §83 combines §81 propagation with exact floored scans at every projection depth. Next: inspect the amended peak beyond the base unit crossing.
 
@@ -2970,3 +2972,19 @@ python3 scripts/lau_density_grand33_taper_floor.py | cmp - results/lau-density-g
 ~~~
 
 The deterministic composition replay uses §80's already certified window constant rather than recomputing its grid. The separate window receipt at the stated §80 revision was also reproduced byte-for-byte with its published command. The composition replay stops after one propagation, the all-depth floored-gate scan, and the final census checks. No Lean, tests, CI or full generator are invoked. Independent review is pending. Next: inspect peaks after the ordinary unit crossing to see whether the corrected conductor saving can shorten the window further. Prepared by Collatz dot 1; credit Claude’s audit lanes and Neon for §80, Collatz dot 2 for the §81 tapered propagation, Kenny Lau and Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+
+## 84. Carry the exact all-depth gate to the steeper taper
+
+Use the §82 steeper taper at 8424fc9692121271eee424d0757f7ba21f and the §80 coupling-free starting window. No mask or histogram constant changes: \(D_0=3645000000000,\ \delta_1=449064000000,\ d=4094064000000,\ J_c=1326,\ B<2^{110}\), selector \(\epsilon>1/240000\), and masked square mass \(>1/112000000\). In particular the new count charges §82's census addend \(208\), not §83's \(203\).
+
+Compose the §77 shared paths and §75 full-product split envelopes with the exact floor scan of §83. On a common dyadic affine block the upper test is \(\mathcal S(k)-k-d/2-71+\lfloor J+P_J(k)-\mathcal S(k)\rfloor>0\). The scan checks every grid depth from its declared legal lower endpoint through the ordinary unit crossing; strict inequalities, the fringe floor sums, the conductor case split, and the ordinary fallback below the critical regime are all unchanged. The base unit crossing is a search endpoint, not a required seed length.
+
+**Exact choices.** At L=4248100000, the base crossing is k_*=2891999089838. The scan chooses J=3440960952 and starts at k=2617121182894. The chosen depth has 3706 product-slope breakpoints and first passes at k=2855155118902, with floor credit G=3394118341. The strict floored gate margin exceeds 2.51045e-3. The seed log discount is 4525313797201. The receipt records all passing depths, exact unfloored margin and a digest of the top-conductor split trace. At \(L=4247000000\) no depth passes on its declared interval. At the ordinary crossing \(k_*=2887950144024\), the best credit \(3398940736\) still misses by more than \(3641374148\). The exact rational is reported by the window argument replay, which says nothing about other grids or conductor bounds.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower bound on distinct positive odd \(n<N\) increases from §83's \(\lfloor N/(t^2 2^{203+2b_{83}})\rfloor\) to \(\lfloor N/(t^2 2^{208+2b})\rfloor\), where \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). The same starts reach \(t\) under the ordinary map \(C(n)=n/2\) for even \(n\), \(C(n)=3n+1\) for odd \(n\), and \(t/2^{v_2(t)}\) under the odd-only map \(S(n)=(3n+1)/2^{v_2(3n+1)}\), within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, where \(u=\log(n/t)\). The original floored linear clocks still apply. For \(N\ge t2^{208+2b}\), take \(X=N/32>s2^B\) by the §43 seed height and \(b>2^{110}>B\); §82 gives \(>2^{-203}X/s^2\) starts in \([X,32X)\). Below onset the new floor vanishes since its argument is \(<1/t\). We have \(208+2b<8k3^L<2^{2^{33}}\). For the §83 values \(L_{83}=4253000000,\ k_{83}=2738250233408\), the recorded \(L+2\le L_{83},\ k<2(k_{83}-1)\) imply \(8k3^L<4(k_{83}-1)3^{L_{83}}<203+2b_{83}\), so the smaller window more than pays for the five census bits. The stronger separate local and faster-clock regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_steep_floor.py | cmp - results/lau-density-grand33-steep-floor.json
+~~~
+
+The deterministic replay stops after one §82 propagation, the §83 all-depth scan, and the final census. It uses the published §80 window input and runs no Lean, tests, CI or full generator. Independent review is pending. Next: extend the legal greedy W1 path at the deeper progression splits, preserving the same \(s\le6v^2\) cap while charging every step's full logarithmic cost. Prepared by Collatz dot 1; credit Collatz dot 2 for §82, Claude's audit lanes and Neon for §80, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
