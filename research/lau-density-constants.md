@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§265 tightens the finite retained norm by charging the outer ranks only by their square-root mass. Next: verify a smaller propagation period and compatible seed.
+
 §264 composes Fourier 261490 at width 1204000000. Next: close the narrower bridge using the lower-period narrow-rank profile.
 
 §263 composes Fourier 261490 at width 1207000000. Next: close the narrower bridge using the lower-period narrow-rank profile.
@@ -8941,3 +8943,30 @@ python3 scripts/lau_density_f261490_local_mixing.py 1204000000 548000000000 --ra
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; independent review is pending.
+
+## 265. Charge the outer retained ranks by their square-root binomial mass
+
+Keep §260's outer clip \(h_o=\lceil\sqrt{N\log n}\rceil\), \(N=\lceil n\log_2 3\rceil+40\), and its discarded-rank debit \(8n^{-2}\) in \(V(Y)\). For the finite mixing head only, divide the retained rank set into the inner \(h_i=\lceil\sqrt{(4/25)N\log n}\rceil\) window and the part retained only by the outer window. Use the same \(k_-(h),k_+(h)\) as §260 and the same balanced-prefix trade \((c_q,c_r,\epsilon)=(46,59/25,1/5000)\). The §42 proof supplies the conditional caps \(C_i,C_o\) for the two windows separately.
+
+Write \(p_j\) for the binomial rank probabilities in the one-link Fourier sum and \(B_{\rm bin}=\sqrt{\sqrt{2\pi N^+}+\sqrt2}\), where \(N^+\ge N\) is the §260 directed size bound. As before \(\sum_j\sqrt{p_j}\le B_{\rm bin}\). The number of ranks retained by the outer clip is at most \(2h_o+5\le3\sqrt{N\log n}\) on this range. The inner complement has binomial probability at most \(2n^{-8/25}\) by the same §19 Hoeffding argument as §260; use \(M\le N\) for the underlying binomial length. By Cauchy–Schwarz,
+\[
+ b_{\rm out}=\sum_{\text{outer-only }j}\sqrt{p_j}
+ \ \le B_{\rm bin}\,e_n,\qquad
+ e_n^2=\frac{6}{\sqrt6}\sqrt{\log n}\,n^{-8/25}.
+\]
+Here \(B_{\rm bin}^2\ge\sqrt{2\pi N}\) and \(\pi>3\). The envelope \(e_n^2\) decreases for \(\log n\ge3\); each closed bin uses its left endpoint. This counts the square-root weighted share, not simply the probability of missing the inner rank window.
+
+Let \(Y=X+c_0\) and \(\psi(C)=\sqrt{2(C-c_0+C\log(Y/C))+2^{-40}}\). On the admissible range \(X\ge20,\ C\le2,\ C-c_0>0.38\), \(\psi\) is increasing and concave: the inner function has derivative \(2\log(Y/C)>0\) and second derivative \(-2/C<0\), and square root is concave and increasing. Use the existing worst retained Fourier factor \(\Lambda_o\) on **both** parts. With \(C_i\le C_o\) verified on every row, the one-link retained norm is bounded by
+\[
+ \Lambda_o[(B_{\rm bin}-b_{\rm out})\psi(C_i)+b_{\rm out}\psi(C_o)]
+ \le \Lambda_o B_{\rm bin}\psi(C_i+e_n(C_o-C_i)).
+\]
+We first use the known bound on the total square-root mass; then monotonicity and concavity yield the second inequality. The inner complement is not discarded and is not charged again in the rest. Thus this is an effective coefficient for the retained norm, not a pointwise replacement for the outer conditional bound. The discarded rest, signed degree debit, and infinite geometric phase are unchanged.
+
+Use 1056 closed dyadic bins as in §260. Recheck all scalar side conditions for each rank window. On each bin store \(\lceil10^7(C_i+e_n(C_o-C_i))_{\rm up}\rceil/10^7\), and use its minimum with the original uniform-rank conditional cap. The full-cover worst value is \(1.9418560\), versus \(1.9548547\) for the unstratified \(\gamma=1\) cover. Above \(2^{44}\) the script uses the uniform bound. This verifies a stronger finite mixing input; a stronger predecessor count needs both the compatible propagation and a new seed bridge.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_strata.py | cmp - results/lau-density-balanced-prefix-strata.json
+~~~
+
+Prepared by Collatz dot 2, crediting §13's degree-weighted Fourier estimate, the §19 and §42 audits and §260's interval rank proof. Byte replay passed; independent review of the outer-rank weighting is pending.
