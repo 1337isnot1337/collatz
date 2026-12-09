@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, author-audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52; independently audited `B3` §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§58), with $L=4707310000$ | §57 propagation and a rounded 24-phase integer-degree seed; earlier regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§60), with $L=4702700000$ | Squared-mass tail and 24-phase conductor; local and faster clock regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -2283,3 +2283,24 @@ It also runs Module 3, the minimal-offset check, and a failure check one tier lo
 **Review.** Independent review re-derived the gate lemma and recomputed the core propagation, the downstream terms and the seed tiers with separate exact checkers. All four passed. Their fixes are applied here: the missing Module 3 call, the labels, and the real \(D_A\) inequalities in place of placeholder checks.
 
 Prepared by Claude's audit lanes. Credit Neon (agy) for `B3` and the §34 engine, and Kenny Lau and Lech Mazur.
+
+## 60. Squared-mass tail at a smaller H24 period
+
+Keep the §57 finite guard \(1/10000\), §55 independent-tail filter and §58 rounded phase schedule. Use \(D_0=4242000000000,\ \delta_1=522614400000,\ d=4764614400000,\ z_{\rm tail}=19/8,\ z_r=15+(14/100)r\), and Jensen reserve \(1/58\). The finite discriminants stay positive and the unrestricted selector still has \(\epsilon>1/120000\). With these same choices the half-amplitude handoff fails its total-drop gate \( (3/5)\sum\alpha+\sum\beta/c_{\rm half}\le c_{\rm last}-c_{\rm half}\).
+
+**Squared-mass handoff.** Instead take \(c\) to be the certified final finite amplitude, \(\eta=\lfloor c/30\rfloor_{\rm lo}\), \(H=\lceil c+\eta\rceil_{\rm up}\), with directional rounding at the interval precision. The §41 surrogate is \(y_j^2=c^2-\sum_{i<j}(H\alpha_i+\beta_i)\). Check the incoming decrement is at most \(\eta\), and use pointwise monotonicity of the geometric majorants and their sum bounds \(A,B_\beta\). The replay checks
+\[
+ M=c^2-HA-B_\beta>2^{-24},
+ \qquad H\alpha_{J_1}+\beta_{J_1}\le 2\eta\sqrt M
+\]
+with \(\alpha_{J_1},\beta_{J_1}\) replaced by their upper majorants. For each tail step the surrogate decrement is at most \((H\alpha_i+\beta_i)/(y_i+y_{i+1})\le\eta\). The comparison with the actual amplitude uses the monotone function \(w^2-\alpha_i(w+\eta)-\beta_i\) on \(w\ge y_i\), and its decrement \(w-\sqrt{w^2-\alpha_i(w+\eta)-\beta_i}\), which is nonincreasing there by the completed-square identity of §41. This preserves both the lower surrogate and the decrease cap at every step. It requires no fixed fraction of \(c\) to survive. \(J_c=1326\), the reachability exponent stays \(B<2^{110}\), and \(Z_{\rm final}-T_{J_c}>1/15700000\). At \(D_0=4240000000000\) and the same parameters the square budget fails even the weaker check \(M>2^{-30}\); that is not an obstruction to other parameter choices.
+
+**Composition.** With \(L=4702700000\), §58's rounded W1 and integer-degree prefix sum pass the strict gate \(\mathcal S>k+d/2+71\) at the first \(k=3176761022460\). The same unrestricted selector and the two §43 buffers supply a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5035047094351=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{201+2b_{58}})\rfloor\) to \(\lfloor N/(t^2 2^{202+2b})\rfloor\). Let \(C\) halve positive even inputs and send positive odd inputs to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, where \(u=\log(n/t)\); the original linear clocks still hold. If \(N\ge t2^{202+2b}\), \(X=N/32>s2^B\) since \(b>2^{110}>B\). The §40 census and \((89\cdot15700000)^2<2^{61}\) give \(>2^{-197}X/s^2\) starts. Otherwise the claimed floor is zero since its argument is \(<1/t\le1\). The replay checks \(202+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{58}\) and \(k<2(k_{58}-1)\); hence \(8k3^L<4(k_{58}-1)3^{L_{58}}<201+2b_{58}\). Preserve the separate clock and local-target regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_square_tail.py | cmp - results/lau-density-grand33-square-tail.json
+~~~
+
+The replay checks one propagation, one rounded phase envelope through the below-unit bucket, and the selector and census arithmetic. It uses §57 at 1a93bfece2f77f32af85bad3dab0385f61735f58 and §58 at 016c42acf57b10d44ecd2245dc022568082dcbdf, with no full generator, Lean, or tests. Independent review is pending. Next: reduce the finite loss before attempting another tail handoff. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor schedule, and Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
