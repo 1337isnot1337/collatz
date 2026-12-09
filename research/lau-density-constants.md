@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§135 carries the §130 mass through all-short width 4196899936 and improves the §132 count. Next: close the all-short gate using §133's stronger mass.
+
 §134 propagates the §130 starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §133 raises the Tier 1C input to $711591/10^9$ with no change to the count until the smaller period is composed.
@@ -4549,7 +4551,7 @@ The new base-2 denominator exponent is \(<(4k+1)3^\ell\). The §129 exponent exc
 python3 scripts/lau_density_grand33_scan_refined_mass_charge80.py 4201600000 | cmp - results/lau-density-grand33-refined-mass-4201600000.json
 ~~~
 
-The replay stops after the 510+920 propagation, exact seed scan, prefix budget and integer exponent checks. Independent review pending. Next: run the all-short gate using §130's stronger mass at the smaller period. Prepared by Collatz dot 1; credit Collatz dot 2 for §§123, 127 and 129, the prior all-short/endpoint contributors, Kenny Lau and Lech Mazur.
+The replay stops after the 510+920 propagation, exact seed scan, prefix budget and integer exponent checks. The full §131 repeat matched byte for byte. Independent review pending. Next: run the all-short gate using §130's stronger mass at the smaller period. Prepared by Collatz dot 1; credit Collatz dot 2 for §§123, 127 and 129, the prior all-short/endpoint contributors, Kenny Lau and Lech Mazur.
 
 ## 132. Propagate the 65536-grid mass through a smaller equal window
 
@@ -4637,3 +4639,36 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2681044108875 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. The bridge receipt also checks the looser mass 1/30000000 (addend 204); the stated addend 201 follows from the displayed outward mass enclosures. Next: check a narrower equal window and retain any stronger all-short regime. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 135. Carry the 65536-grid mass through an all-short window
+
+Use §132's \(D_0=3576000000000,\ \delta_1=440992320000,\ d=4016992320000\), 510+920 propagation, \(B<2^{143}\), selector reserve charge 80, and terminal net mass \(>1/9000000\). In particular the §40 seed census still exceeds \(2^{-196}X/s^2\) for \(X>s2^B\), with the same clocks. Replacing the equal window with the §§126 and 131 all-short construction, choose nominal \(L=4196900000\), actual \(\ell=4196899936\), \(M=2\cdot3^\ell\), \(k=2613553531616,\ J=3315550953,\ G=3321874637\). On the widened exact scan of 224507 shell-legal pieces the lower-shell surplus is \(43106427670137000671443782863624802516/2^{80}>2\ell\); therefore §131's bound of \(\ell\) on an ordinary lower-shell factor covers both omitted factors when fixing a pair. The raw gate satisfies
+\[
+ 21/20 < P_J+J-k-d/2-80
+   =80111772144687024889523/75557863725914323419136 < 2.
+\]
+After the floor in \(G\) the margin exceeds \(1/20\). With \(q=\mu(G_{\rm sel})>3^{-160}\), the unrestricted accepted selector mass is \(>q(1-3^{-1/20})>q/21\).
+
+Write \(m=k-4\), \(r=\lfloor m/9\rfloor=290394836845\). The exact inequality \(2(k+d/2+82-J)<4(m-r+1)\) and the monotone envelope give debit at most four on the first \(r\) internal pairs, as in §131. Fixed-pair exact zeros and acceptance normalization persist in the all-short law; thus the accepted conditional selector mass given a pair is at most \(82q\). Shorten those spacings by \(U=\lfloor9M/2^{28}\rfloor\), all others remaining \(M+2\), and put \(V=rU\). Since \(U\ge1024\), the triangle probabilities give rejected selector mass
+\[
+ \le q\,82r (1025/2048)(9/2^{28})^2 < 11q/672
+\]
+by \(1328559166356308712000<1623313478486440542208\) after clearing denominators. Hence the retained mass exceeds \(q/32\).
+
+At the four endpoints \(E-V-j,\ 0\le j\le3\), set \(E=4D_0+5+(k-1)(M+2)\), \(b=E-4142384341238\). The discount is \(\lfloor k\log_2 3\rfloor\). For \(Q=(k-1)\ell-k-160=10968822646954013944864\), the exact §129 enclosure gives \(R=k-6+\lfloor Q\log_2 3\rfloor=17385172575096639113817\). Using acceptance \((3/2)3^{-k}\), the legal-word count at each endpoint exceeds \((3/2)2^{k-1}3^Q/32>2^R\). The gaps and terminal buffer meet §131's inequalities by \(V<(k-4)M/8\). The same first-hit argument leaves at least \(2^R\) seeds per endpoint of height at most \(2^{b-V-j}t\) after simultaneous removal of at most one periodic seed, with disjoint predecessor sets.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the distinct odd positive starts \(n<N\) have lower count
+\[
+ \left\lfloor\frac{85N}{t^2 2^{201+2b-R-2V}}\right\rfloor
+ \quad\text{instead of §132's}\quad
+ \left\lfloor\frac{5N}{t^2 2^{201+2b_{132}-R_{132}}}\right\rfloor .
+\]
+For \(u=\log(n/t)\), counted starts reach \(t\) under \(C(n)=n/2\) for even \(n\), \(3n+1\) for odd \(n\), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The respective clocks are \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), as well as the original linear ones. Indeed \(R<(k-1)(2\ell+1)\), the discount is \(<2k\), and \(V<(k-4)M/8\), giving \(b-V-R>2^{143}+5\). Thus when \(N\ge t2^{201+2b-R-2V}/85\) every seed satisfies \(X=N/32>s2^B\); summing their disjoint counts gives the weight \(1+4+16+64=85\). Otherwise the quotient is \(<1/t\le1\) and the floor vanishes.
+
+The exponent ratio to §132 is \(<(4k+1)3^\ell/[3(k_{132}-1)3^{4197000000}]<2\cdot3^{-100064}<2^{-158400}\). The numerator also rises, so the comparison is uniform under the same hypotheses. This comparison is to §132, not to any later narrower equal-width profile. All separate faster/local regimes and the integer tower ceiling 33 are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_grid65536_charge80.py 4196900000 | cmp - results/lau-density-grand33-grid65536-4196900000.json
+~~~
+
+The replay stops at the fixed propagation, conductor scan, prefix overlap arithmetic and logarithm-floor check. Independent review pending. Next: close the all-short gate on §133's stronger input at \(d=3999019200000\). Prepared by Collatz dot 1; credit Collatz dot 2 for §§130 and 132 and the exact §129 floor, and the earlier all-short, propagation and selector contributors.
