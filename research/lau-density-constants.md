@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§158 raises the bootstrapping mass to $964972/10^9$ at $q=29$ by increasing the prefix degree cap to 80. Next: close a smaller period with charge 96.
+
 §157 keeps the §156 multiplicity at four lower endpoints and the same 170/439 clocks. Next: take the exact-floor/overlap route at charge 85.
 
 §156 closes the depth-18 split-geometric composition at width 4080000000 and unchanged clocks. Next: narrow the bridge on the depth-22 propagation.
@@ -5358,3 +5360,20 @@ For every positive integer pair \(N,t\) with \(3\nmid t\), §156's lower count o
 For the map \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, the counted starts hit \(t\); for \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds they hit its odd part. At \(u=\log(n/t)\), the respective step floors remain \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), as well as the original linear floors. By \(H<M\), the log discount \(<2k\), and \(R<(k-1)(2L+1)\), \(b-H-R>2^{143}+5\) as in §148. For \(N\ge t2^{200+2b-R-2H}/85\), take \(X=N/32>s2^B\) and sum the same \(>2^{-195}X/s^2\) counts, with height weights \(1+4+16+64=85\). Below the threshold the quotient is \(<1/t\le1\) and rounds to zero. The coefficient gains \(17\cdot2^{2H}\) on this profile. The tower ceiling 33, separately verified narrower profiles, and all faster and local regimes are unchanged.
 
 Only §156's existing receipts and the displayed rational comparison are needed. Independent review pending. Next: transport the exact terminal budget to a narrower all-short solution at the higher selector charge. Prepared by Collatz dot 1; credit Collatz dot 2 for §§153 and 156 and the earlier H24 and endpoint contributors.
+
+## 158. Increase the cap to 80 and lift the selector to depth 29
+
+Keep the §155 shifted interval \(I'=(23911/32768,23915/32768]\) and the same 32768-point exact CDF cascade, with 361 upper levels and up to six unfolded letters. Raising the retained degree cap from 70 to 80 at \((q,y)=(25,800341061642)\) certifies \(901587/10^9\). Select successive lifts \((26,1647629671085)\), \((27,4189495499414)\), \((28,11815092984401)\), and \((29,11815092984401)\); their respective lower bounds in units \(10^{-9}\) are 901585, 918341, 943024, and 964972. As in §153 these are lower bounds along the checked path, not the true maxima over residues.
+
+At depth 29, the restricted event (same geometric letters and residue convention as §153) over the 15052 retained prefix cylinders has exact normalized lower mass
+\[
+  \frac{82090739578880026700894550969608877}{2^{126}}>\frac{964972}{10^9}
+  \qquad(D\ge396).
+\]
+The normalized retained weight is \(168731109883629127662957/2^{79}<1\), and the maximum displacement from degree 58 is 22. Thus the length-1000 prefix with cutoff 350 pays at most the independent 971-letter tilt at \(351-22=329\), without a \(3^{29}\) multiplier. With the unchanged \(>1/4900000000\) reserve, the selector charge is \(29+67=96\). This is a restricted mass gain, not yet a count improvement.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift_lifts29_cap80.py | cmp - results/lau-density-window-shift-lifts29-cap80.txt
+~~~
+
+The replay stops at the five retained depths of the residue path (depths 25–29) and their exact finite lower sums. Independent review pending. Prepared by Collatz dot 2; credit the Tier 1C CDF and selector work in §§80, 127, 136, 139, 153 and 155, Kenny Lau and Lech Mazur.
