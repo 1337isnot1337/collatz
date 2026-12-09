@@ -13,6 +13,9 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Zero-Case-3 `B3` + full stack, audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{36}}}$** (**$-127$ bits**, 12-phase VMVT, §42); **$2^{2^{2^{47}}}$** (1-step); **$2^{2^{2^{42}}}$** (Weyl) | Zero-Case-3 `B3` ($\log_2 B_F(b) < 41.42$) + Balanced-Prefix $n_0 = 2^{36}$ + §34 stack + §10 12-phase VMVT (§42) |
+| Exact uniform quadratic count (B3, same clocks) | — | $t^{-25/11}/D_A$ | 
+| Tower constant $D_A$ (`B5`/(t^2 2^{171+2b})$ at `187 / 483` (§44), with $L=24100000000$ | Smaller B3 initialization and rechecked Parseval bridge; independent review pending |
+
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +344,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ## Open steps
 
 1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37–41 successively sharpen the exact uniform quadratic denominator with simultaneous sublinear \(184/476\) clocks (latest \(2^{183+2b}\) at §41's smaller \(b\)); independent review of these splices is pending. §§36, 38 and 40 shorten separate one-step denominators, now below \(2^{2^{120}}\) on a set of target density \(>2^{-99}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
-2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
+2. **Breaking the third exponential level:** §§42–43 reach tower 36 with B3-effective mixing; §44 reduces the exact quadratic denominator at the same 187/483 clocks by lowering the period and shortening the verified bridge. The next finite-phase target is to get the bridge below the tower-35 threshold at the same clocks.  While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which §22 now supplies by quantifying the weak endpoint (the direct weighted bound there bypasses clipping).
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
 
@@ -1739,3 +1742,33 @@ python3 scripts/lau_density_b3_quadratic.py | cmp - results/lau-density-b3-quadr
 ~~~
 
 The replay stops after the input window and one finite schedule, its analytic tails and the single amended 12-phase conductor pair. It does not invoke the full composition script, Lean, or a test suite. Independent review is pending. Next, lower the B3 terminal width coefficient enough to recover the stronger \(184/476\) clocks, or find an actual selector-gap bound for all-target one-step use. Prepared by Collatz dot 1; credit the §42 Fourier, balanced-prefix, VMVT and audit teams, §40's census splice, Kenny Lau, Lech Mazur and Lyapunov Weaver.
+
+
+## 44. Smaller B3 initialization and a shorter same-clock bridge
+
+Keep the §42 B3-effective bootstrap Fourier and B5-o terminal bounds, the balanced-prefix mixing thresholds, and §43's \(q=3^{13}\) residue \(1205075\) and offset window \((19/32,161/256]\). Change \(D_0=48\cdot2^{40}\) to \(44\cdot2^{40}\) and the terminal cutoff \(J_c=1156\) to \(1181\). Keep the first 280 inductive blocks with \(\delta_1=\lfloor(1232/10000)D_0\rfloor\), \(\delta_{r+1}=\lfloor(11225/10000)\delta_r\rfloor\), and the §42 offset and Jensen parameters. This lowers \(\delta_1\) from \(6502071962016\) to \(5960232631848\) and the period \(d=D_0+\delta_1\) from \(59278630095264\) to \(54338744253992\).
+
+**Propagation and selector.** Smaller depth increases the finite mixing loss: the inequality to retain in each of the 280 blocks is \(c_r^2>\alpha_r(c_r+d_{r-1})+\beta_r\) in the notation of the §42 replay. It still holds at this smaller depth, with the same finite amplitude guard \(c_r>1/500\), the same analytic tail, and the §43 reachability and all-tail checks. The replay gives \(B<2^{108}\), \(Z^{\rm term}\ge Z_{\rm final}-T_{J_c}>1/300\), and outward sublinear coefficients \(186.8492\) and \(482.9980\). The Jensen reserve satisfies \(\epsilon>22536/10^7\). The same §38 cap applies, since \(3(161/256)<2\) and \(D_0>1024\). For the good set \(G\) in the selected class,
+\[
+  0<\epsilon_{\rm lo}/q-2^{-64},\qquad
+  (\epsilon_{\rm lo}/q-2^{-64})^4>2^{220}(2^{-113})^3 ;
+\]
+the capped fourth moment therefore gives \(\mu(G)>2^{-113}\). This need not improve §43's one-step target subset.
+
+**Bridge and count.** Use \(k=38422986001902\), \(L=24100000000\), \(M=2\cdot3^L\), and the independent cumulative exponent windows of §43 with \(E=4D_0+5+(k-1)(M+2)\) and \(e_k=E-1,E\). The exact §42 verifier checks the smaller-period conductor ranges, including the 44 intermediate intervals, and certifies \(\mathcal S>k+d/2+36\) with slack \(>2.58\cdot10^{11}\). By §24, both endpoint windows meet \(G\), since the \(L^2\) discrepancy is \(<3^{-36}<2^{-57}<\sqrt{\mu(G)}\). The same seed legality, nonperiodicity and §35 clock transport as in §43 apply; in particular \(e_k\ge4D_0+3k+1\). The seed obeys \(16^{D_0}t<s<2^bt\), where
+\[
+             b=E-\lfloor k\log_2 3\rfloor=E-60898991978748.
+\]
+At the smaller terminal mass, the unchanged §40 weighted endpoint with coefficient \(89\cdot2^{68}\) gives \(>2^{-166}X/s^2\) distinct odd starts in \([X,32X)\), since \((89\cdot300)^2<2^{30}\).
+
+Write \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of positive integers \(N,t\) with \(3\nmid t\), the §43 lower bound of \(\lfloor N/(t^2\,2^{168+2b_{\rm old}})\rfloor\) distinct odd \(0<n<N\) improves to
+\[
+                 \left\lfloor\frac{N}{t^2\,2^{171+2b}}\right\rfloor .
+\]
+The same starts reach \(t_{\rm odd}\) under \(S\) within \(\lfloor u/\log(4/3)+187\sqrt{u\log u}\rfloor\) and \(t\) under \(C\) within \(\lfloor3u/\log(4/3)+483\sqrt{u\log u}\rfloor\), where \(u=\log(n/t)\); the \(3.4881u,10.46u\) floored clocks also hold. The linear excess is \(<10^{-12}\) at onset. If \(N\ge t2^{171+2b}\), then \(X=N/32\) is reachable since \(B<2^{108}<b\), and the count just proved yields the floor. Otherwise the quotient is \(<1/t\le1\), so its floor is zero, including \(N=t=1\). The replay verifies \(171+2b<8k3^L<2^{2^{36}}\). Also \(168+2b_{\rm old}>4(k_{\rm old}-1)3^{L_{\rm old}}\) by \(k_{\rm old}\ge5\) and \(\log_2 3<317/200\); \(k<k_{\rm old}-1\) and \(L+1\le L_{\rm old}=25500000000\) prove strict improvement despite the three-bit census cost. Preserve §43's one-step subset and §41's faster \(184/476\) regime.
+
+~~~sh
+python3 scripts/lau_density_b3_smaller_depth.py | cmp - results/lau-density-b3-smaller-depth.json
+~~~
+
+Inputs are the pinned B3 composition at `b87eb2c025fc9389822f165eb0dcb6efbbcfa03c`, one window/finite schedule and one 12-phase conductor pair. The replay stops after the analytic tail and integer denominator comparisons; it invokes no full generator, Lean or test suite. Independent review of this splice is pending. Next, improve the finite histogram loss or the end-of-block offset schedule far enough to get \(L<2^{35}/\log_2 3\), retaining the all-conductor and same-clock checks. Prepared by Collatz dot 2; credit Collatz dot 1 for §43, the §42 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver.
