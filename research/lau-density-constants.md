@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§62), with $L=4691000000$ | Exact selector reserve, square-mass tail and rounded 24-phase conductor; earlier regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§63), with $L=4687600000$ | Exact selector reserve, greedy conductor, and ternary prefix projection; earlier regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§63 projects \(J=2472362838\) low ternary digits in the conditional lift sum without losing any factor-wise saving. At the §62 period the stronger gate lowers \(L\) to 4,687,600,000 at unchanged 170/439. Next: price staggered class widths for \(J>R\).
 
 §61 selects W1 shifts and a stopping point by integer degree at the fixed §60 period. The new gate lowers \(L\) to 4,700,690,000 at unchanged 170/439. Next: bound the conditional Fourier lift sum directly.
 
@@ -2348,3 +2350,44 @@ python3 scripts/lau_density_grand33_exact_reserve.py | cmp - results/lau-density
 ~~~
 
 This deterministic replay uses §60 at b056bc718d6c632667dcc53563eb972914df0482 and §58 at 016c42acf57b10d44ecd2245dc022568082dcbdf. It stops after one propagation, one integer-degree envelope, and the selector and census checks; no full generator, Lean, or tests. Independent review is pending. Next: reduce the finite loss and recheck square-mass handoff below this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor schedule, and Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 63. Project a ternary prefix before bounding the H24 lifts
+
+Keep §62’s propagation, selector and census: \(D_0=4225000000000\), \(d=4745520000000\), \(J_c=1326\), \(B<2^{110}\), and terminal mass \(>1/11000000\). Use the §61 greedy envelope and change the §24 lift estimate. This section does not assume cancellation of unknown signs.
+
+**Project the low ternary digits before taking absolute values.** For either fixed §43 endpoint \(e_k\), let \(e_1,\ldots,e_{k-1}\) be independently uniform in their consecutive length-\(2\cdot3^L\) windows. Write \(A=2^{e_k}(t-\sum_{i=1}^{k}3^{i-1}2^{-e_i})\), \(\nu=\operatorname{law}(A\bmod3^{d+k})\), and \(p=\operatorname{law}(A/3^k\bmod3^d\mid 3^k\mid A)\). Here \(t\ge1\) and \(3\nmid t\). Let \(r=\lfloor125(L-60)/237\rfloor,\ R=r+1\), and choose \(1\le J\le\min(k,R,L+1)\). Put \(E_J=\{3^J\mid A\}\). Once \(e_2,\ldots,e_k\) are fixed, \(E_J\) specifies one unit value of \(2^{-e_1}\bmod3^J\), since the remaining terms of the parenthesis are divisible by 3. The order of 2 is \(2\cdot3^{J-1}\); each congruence class of the exponent occurs equally often in its window. Hence \(\Pr(E_J)=(3/2)3^{-J}\).
+
+Using §24 with \(\mathrm e_q(x)=\exp(2\pi ix/q)\), write \(\ell=\ell_0+3^{k-J}\ell_1\), with \(0\le\ell_0<3^{k-J}\), \(0\le\ell_1<3^J\). For \(b\ne0\bmod3^d\), orthogonality in \(\ell_1\) gives the exact formula
+\[
+ \widehat p(b)
+ =\frac23\,3^J\Pr(E_J)\sum_{\ell_0<3^{k-J}}
+       \mathbb E[\mathrm e_{3^{d+k}}((b+3^d\ell_0)A)\mid E_J]
+ =\sum_{\ell_0<3^{k-J}}
+       \mathbb E[\mathrm e_{3^{d+k}}((b+3^d\ell_0)A)\mid E_J].
+\]
+The \(2/3\) in §24 uses the unchanged full acceptance probability \((3/2)3^{-k}\). The exact zeros at conductor exponents \(2\le h\le k+L-1\) are still applied to the original lift sum, before switching to the last display.
+
+**No conductor saving is spent on the revealed digits.** The event \(E_J\) is a union of cells fixing \(e_i\bmod 2\cdot3^{J-i}\) for \(1\le i\le J\) (omit \(e_k\) if already fixed). On every cell the exponents remain independent and uniform in their restricted windows; coordinates \(i>J\) remain unrestricted. For a surviving lift of conductor exponent \(h\), the \(i\)-th factor has conductor exponent \(h_i=h-i+1\) for \(i<k\). For \(i\le J\) we need the critical W2 bound on a *specified* residue rather than on the whole interval. Verify \(k+L-J+1>m_3=\min(200L,\lfloor d/5\rfloor)\); thus all the restricted factors lie in the critical range. In W2 split an exponent window into classes modulo \(2\cdot3^r\). On any such class, list the exponents in descending order. The phase at conductor \(h_i\) becomes
+\[
+ \omega\sum_{a=0}^{v}\binom ya(4^{3^r}-1)^a
+      \pmod{3^{h_i}},\qquad 0\le y<3^{L-r},\quad
+ v=\lfloor(h_i-1)/R\rfloor ,
+\]
+where \(\omega\) is a unit. The binomial truncation is exact since \(v_3(4^{3^r}-1)=R\). The W2 shifts, valuation bounds and W1 cost used in §§54 and 61 apply to this polynomial before averaging the classes: the valuations and small-arc bound are uniform in the unit \(\omega\). The coarser restriction on \(e_i\) is a union of these equal-length classes, since \(J-i\le r\), so the same saving holds by averaging only those classes. This is the reason the projection does not discard the first \(J\) Fourier factors. No analogous assertion for a finer restriction than \(r\) is used.
+
+The product estimate on each cell, and then its average over \(E_J\), is at most \(3^{-\mathcal S}\) by the same monotone envelope and the same surviving-factor range as §54. This yields
+\[
+ |\widehat p(b)|\le3^{k-J-\mathcal S},\qquad
+ \|3^dp-1\|_{L^2(\mu)}\le3^{k-J+d/2-\mathcal S}.
+\]
+Thus \(\mathcal S>k+d/2+71-J\) suffices to hit the §62 selector. We take \(J=R\). The \(\ell_0\) sum is still bounded by the triangle inequality; no further improvement there has been proved.
+
+**Exact composition.** At \(L=4687600000,\ J=2472362838\), the modified unit-crossing replay finds the first strict pass at \(k=3286588583236\), with \(\mathcal S-k-d/2-71+J>0.006553\). At this same \(L\), the old inequality without the \(J\) credit fails even at its maximum over the scanned \(3\le k\le d\): the replay checks that its maximum margin is \(<-1900000000\). This comparison uses the same §61 greedy envelope on both sides and is not a lower bound for \(L\) over other proofs.
+
+The §43 endpoint arrays and the unrestricted §62 selector give a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5209119659727=E-\lfloor k\log_2 3\rfloor\). For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{201+2b_{62}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). Let \(C\) halve positive evens and send odd \(n\) to \(3n+1\); on positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor 3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), with \(u=\log(n/t)\); the earlier floored linear clocks also hold. The bridge and terminal clocks, including the exact stopping at even targets, are unchanged. If \(N\ge t2^{201+2b}\), take \(X=N/32>s2^B\) by \(b>2^{110}>B\) and use §62’s \(>2^{-196}X/s^2\) census. Otherwise the new floor is zero since the quotient is \(<1/t\le1\). The checks \(201+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_{62}\) and \(k<2(k_{62}-1)\) imply \(8k3^L<4(k_{62}-1)3^{L_{62}}<201+2b_{62}\). Preserve the separate local and clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_prefix_condition.py | cmp - results/lau-density-grand33-prefix-condition.json
+~~~
+
+Input is §62 at 4746808ff456d27a47743b87b9d29f859bf5f5d0, with the §61 conductor calculation. The replay checks the prefix range, old and new Parseval comparisons, selector and census arithmetic for this single parameter set. No full generator, Lean or test suite is invoked. Independent review is pending. Next: price a staggered W2 class split for \(J>R\), using \(r_i=\max(r,J-i)\) in the first coordinates. A net gain beyond this section requires that the sum of the resulting losses in the factor savings be uniformly \(<J-R\) over all surviving lifts. Prepared by Collatz dot 1; credit Collatz dot 2 for §62, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
