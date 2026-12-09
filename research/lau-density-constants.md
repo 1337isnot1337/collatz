@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $744V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§355), with physical width $617163536$ | strict projected gate, shorter suffix and sharper weighted record tail |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $734V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§356), with physical width $617163136$ | strict projected suffix, larger selector reserve and half-record census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§356 closes nominal width 617163200 with the new half-record census. Next: resolve the remaining exact suffix boundary at nominal widths 617163001–617163199, or reoptimize cutoffs in the rejected table.
 
 §355 improves the same-seed census by $93/10$. Keep the census price separate from the projected suffix gate; transfer it only after the new seed's selector reserve and outer annulus onset are replayed.
 
@@ -11885,3 +11887,48 @@ python3 scripts/lau_density_half_record_moment.py | cmp - results/lau-density-ha
 ~~~
 
 Prepared by Collatz dot 2, crediting Lyapunov Weaver for (7), (11), and the earliest-support method, Kenny Lau for propagation, and Collatz dot 1 for §354's narrowed seed. The directed scalar replay matched byte for byte. Independent review of the new splice is pending.
+
+## 356. Narrow the fixed suffix to width 617163136 with the half-record census
+
+Keep the whole centered thirteen-link propagation of §350 and the sharper endpoint from [§355 at a6757bf9](https://github.com/1337isnot1337/collatz/commit/a6757bf9a7cdf8a93d1a201d7160dabb9d0d027c), including \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), with \(Z\ge9.47474\cdot10^{-13}, T\le4.097\cdot10^{-26}\). No new propagation constant is assumed. Recompute §350's projected all-short nineteen-depth scan with a strictly positive floored gate at selection, at nominal width \(617163200\) and physical \(\ell=617163136\). It gives \(k=159125104437,\ J=493730513\) and
+\[
+ D_{\rm last}=\frac{1758132597307297463677645}{2^{79}}<3,\qquad
+ G_*=\lfloor J+P_J-\mathcal S-D_{\rm last}\rfloor=417443184,
+\]
+\[
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{369698688537238770787493}{2^{79}}>\frac{61}{100},
+ \qquad \Sigma=\frac{846828880383873180637527530531470753}{2^{80}}>36.
+\]
+The cap-9 credit would be \(417443177\), which fails. The narrower nominal widths \(617163000\) and \(617162900\) recorded maximum raw margins \(-160461959129634673654749466221/2^{80}\) and \(-320595741306644672864833790675/2^{80}\), respectively, before the nonnegative fixed suffix debit and credit floor. These reject only the checked tables and cutoffs, not all possible suffix constructions.
+
+**Retain a legal selector reserve.** Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor95M/2^{30}\rfloor-1,\ H=\lfloor M/10000\rfloor\). Set \(r=3^{67}/(4900000000\,2^{74})<3^{103}\sqrt q\), \(q=\mu(G_{\rm sel})>3^{-206}\), \(x=(61/100)(109861228/10^8)\), \(v=[r\sum_{i=0}^9 x^i/i!]^{-1}\). The §242/350 gap transfer, using \(D_{\rm last}<3,\Sigma>36\), bounds the conditional selector at any fixed internal pair by \(730q\) and at the separately fixed last random exponent by \(28q\). These bounds use the same exterior full windows, preserved exact zeros through \(k+\ell-2\) and \(k+\ell-3\) respectively, and uniform marginals conditional only on arithmetic acceptance. No selector/legality independence is asserted. At each endpoint pair the interior triangle and terminal marginal subtractions now give
+\[
+ p_{\rm legal} >
+ q\left(1-v-\frac{730m\,95^2}{2^{61}}-\frac{28}{10000}\right)>\frac q{32}.
+\]
+Coefficient 99 in place of 95 fails this directed comparison. Write \(E=4D_0+5+(k-1)(M+2)\) and \(w=4D_0+4+a(M+2)-mU\). As in §350, shorten interior spacings \(2\le i\le a-2\), take \((e_{a+1},e_k)=(w-j,w-j+g)\) for \(0\le j\le H+2,\ 1\le g\le4\), and retain the §232 two-short-gap state and affine-offset bounds. In particular the admissible early gaps are at least three, both short gaps at least one, and \(w-H-1>4D_0+3k+1\) since \(U<M/16,\ H+2<M/4,\ k\ge6\). The deterministic first-hit itinerary recovers \((j,g)\) and gives disjoint families across cohorts.
+
+**Same-clock census.** The exact arithmetic acceptance \((3/2)3^{-k}\) gives \(>(3/2)2^{-5}2^a3^Q\) legal words per pair, \(Q=a\ell-k-206=98206148310307003517\). The directed log floor is \(155653062412096934972\) with fractional part \(>11/20\), and \(2^{11}50^{20}>73^{20}\). Thus there are more than \((219/100)2^R\) words per pair with \(R=a-5+\lfloor Q\log_2 3\rfloor=155653062571222039402\); deleting at most one periodic seed jointly leaves at least \((109/50)2^R\). Their height is \(\le t\,2^{b_*-j+g-4}\), \(b_*=E-(M-1)-mU-252207323455\), with the last integer exactly \(\lfloor k\log_2 3\rfloor\).
+
+Use the unchanged §355 endpoint \(K<(341/100)2^{36}\), mass \(\mathfrak m=947473/10^{18}<Z-T\), and three disjoint right-open annuli starting at \(N/32768,N/1024,N/32\). With \(V_H=(4^{H+3}-1)/3\), the factor from the four \(g\)-weights and the three annuli at addend 164 is
+\[
+ 85(109/50)(1057/1024)2^{87}(9/28)(100/341)^2\mathfrak m^2>734.
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\), the before and after lower counts are
+\[
+ \left\lfloor\frac{744 V_{H_o}N}{t^2\,2^{164+2b_{*,o}-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{734 V_H N}{t^2\,2^{164+2b_*-R}}\right\rfloor .
+\]
+Here \(M_o=2\cdot3^{617163536},\ k_o=158816597970,\ H_o=\lfloor M_o/100000\rfloor,\ R_o=155351388271001553944,\ b_{*,o}=4D_0+5+(k_o-1)(M_o+2)-(M_o-1)-(k_o-5)(\lfloor7M_o/2^{30}\rfloor-1)-251718352274\), exactly as in §355.
+
+At \(N\ge t2^{164+2b_*-R}/(734V_H)\), the first annulus begins at \(N/32768>t2^{b_*+B_{\rm reach}}\). Use \(b_*>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5},\ R<2^{71},\ M>2^{145}\); below onset the quotient is \(<1/t\) and floors to zero. Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), retain the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
+
+The old effective log-two denominator exceeds \(3(k_o-2)3^{617163536}\) by §355's \(U_o<M_o/16,\ H_o<M_o/4,\ R_o<2^{71}\), the formula for \(b_{*,o}\), \(M_o>2^{145}\) and \(744<2^{10}\). The new exponent is less than \((4k+1)3^\ell\) by the \(b_*\) formula. Since \(4k+1<6(k_o-2)\), the ratio is less than \(2\cdot3^{-400}<2^{-632}\); use \(3^{53}>2^{84},3^{29}>2^{45}\) with \(400=7\cdot53+29\). The rounded tower-30 ceiling and stronger separate clocks and local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_fclosing_centered_positive_suffix.py 617163200 | cmp - results/lau-density-fclosing-centered-fixed-suffix-617163200.json
+python3 scripts/lau_density_fclosing_centered_fixed_census_617163200.py | cmp - results/lau-density-fclosing-centered-fixed-census-617163200.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered-rank and half-record endpoint inputs, and the earlier suffix and annulus contributors. The targeted replay and scalar composition matched byte for byte; independent review of the new seed width is pending.
