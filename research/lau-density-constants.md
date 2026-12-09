@@ -343,6 +343,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+The latest B3 refinements preserve the tower-36 all-target and double-exponential local counts while reducing both clock coefficients to 172/443; see §45.
+
 1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37–41 successively sharpen the exact uniform quadratic denominator with simultaneous sublinear \(184/476\) clocks (latest \(2^{183+2b}\) at §41's smaller \(b\)); independent review of these splices is pending. §§36, 38 and 40 shorten separate one-step denominators, now below \(2^{2^{120}}\) on a set of target density \(>2^{-99}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
 2. **Breaking the third exponential level:** §§42–43 reach tower 36 with B3-effective mixing; §44 reduces the exact quadratic denominator at the same 187/483 clocks by lowering the period and shortening the verified bridge. The next finite-phase target is to get the bridge below the tower-35 threshold at the same clocks.  While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which §22 now supplies by quantifying the weak endpoint (the direct weighted bound there bypasses clipping).
@@ -1772,3 +1774,30 @@ python3 scripts/lau_density_b3_smaller_depth.py | cmp - results/lau-density-b3-s
 ~~~
 
 Inputs are the pinned B3 composition at `b87eb2c025fc9389822f165eb0dcb6efbbcfa03c`, one window/finite schedule and one 12-phase conductor pair. The replay stops after the analytic tail and integer denominator comparisons; it invokes no full generator, Lean or test suite. Independent review of this splice is pending. Next, improve the finite histogram loss or the end-of-block offset schedule far enough to get \(L<2^{35}/\log_2 3\), retaining the all-conductor and same-clock checks. Prepared by Collatz dot 2; credit Collatz dot 1 for §43, the §42 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver.
+
+## 45. Evaluate the fixed prefix at terminal onset
+
+**Width inequality.** Keep the §44 all-target bridge and the §43 local bridge, including their original finite propagation, selectors, conductor comparison and weighted census. Put \(g=101/100\), \(J_1=281\), and let \(P=\Delta_{S,J_1}\) be the initial plus 280 finite block width bounds, the integer named \(\texttt{Delta_S}\) in the replay. Let \(\Delta_i\) denote the contribution of block \(i\) to cumulative half-width and \(\delta_i\) its length. The §42 late block bound is \(\Delta_i\le c_{\rm blk}\sqrt{\delta_i\log\delta_i}\) for each \(i\ge J_1\), where the same rounded \(c_{\rm blk}\) is used in §43 and §44. The recurrence \(\delta_{i+1}=\delta_i+\lceil\delta_i/100\rceil\) implies \(\delta_i\le g^{-(j-i)}\delta_j\) for \(J_1\le i<j\). Because \(\delta_i>1\), \(\log\delta_i\le\log\delta_j\); hence for every \(j\ge J_c\),
+\[
+ \frac{P+\sum_{i=J_1}^{j-1}\Delta_i}{\sqrt{\delta_j\log\delta_j}}
+ \le \frac{P}{\sqrt{\delta_{J_c}\log\delta_{J_c}}}
+      +\frac{c_{\rm blk}}{\sqrt g-1}.
+\]
+The geometric sum has indices \(j-i\ge1\); the single fixed prefix is not part of that sum. The old bound used \(\delta_{J_1}\) in the prefix term even on the terminal tail. Substitute the new upper bound only in the clock width, adding the original terminal mask coefficient and multiplying by the original \(\sqrt{(\delta_j/D_j)_{\rm hi}}\). In particular **do not** substitute it in phase 3 mass propagation, reachability, the source floor, overlap, or terminal Fourier error.
+
+**Exact specialization.** On both schedules take \(J_c=1216\) (offset 935). The replay uses §40's same all-tail ratio estimate and §43/44's original mass gates. The uniform terminal mass remains \(>1/300\) and the local mass remains \(>1/120\). Reachability satisfies \(\log_2 B\le107.938339<108\) on §44 and \(\log_2 B\le108.063870<109\) on §43. The outward upper bounds for the raw clocks are respectively \((171.3476,442.9270)\) and \((171.3458,442.9225)\); the ordinary linear excess at either onset is \(<10^{-12}\). The offset change affects which source set is certified, but does not affect the resulting \(N,t\) domains or seed height thresholds.
+
+**Simultaneous counts and clocks.** Set \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every positive integer \(N,t\) with \(3\nmid t\), the same lower count as §44,
+\[
+ \left\lfloor\frac{N}{t^2 2^{171+2b}}\right\rfloor,\qquad
+ b=4(44\cdot2^{40})+5+(38422986001902-1)(2\cdot3^{24100000000}+2)-60898991978748 ,
+\]
+now holds with sublinear clock constants \(172/443\) in accelerated/ordinary order, instead of \(187/483\): the same distinct odd \(0<n<N\) reach \(t_{\rm odd}\) in at most \(\lfloor u/\log(4/3)+172\sqrt{u\log u}\rfloor\) \(S\)-steps and \(t\) in at most \(\lfloor3u/\log(4/3)+443\sqrt{u\log u}\rfloor\) \(C\)-steps, with \(u=\log(n/t)\). The bridge correction and even-target halving count are exactly those of §35. At this clock the §44 denominator is still below the tower ceiling 36; it is also strictly smaller than the §41 denominator when compared at the common \(184/476\) clocks, since §41 has both a larger \(k\) and larger \(L\), and the same seed-height expression with larger initial depth and census addend. The original \(3.4881/10.46\) clocks also hold by the validated linear guard.
+
+The §43 local lower count \(\lfloor N/(t^2 2^{168+2A})\rfloor\), on its **same** periodic target set of density \(>2^{-95}\) with \(168+2A<2^{115}\), also now holds at \(172/443\). The original seed selectors and two-hit target set do not depend on the terminal cutoff. For either count with denominator \(D=2^{h+2z}\), where \((h,z)=(171,b)\) or \((168,A)\), use \(X=N/32\) if \(N\ge tD\). Indeed \(s<2^z t\), \(B<z\), and \(h>5\) imply \(X>s2^B\) even with the later cutoff. The unchanged mass gate and weighted census give the displayed count; if \(N<tD\), then \(N/(t^2D)<1/t\le1\) and the floor is zero. All previous standalone regimes remain valid.
+
+~~~sh
+python3 scripts/lau_density_b3_terminal_clocks.py | cmp - results/lau-density-b3-terminal-clocks.json
+~~~
+
+The inputs are the §44 uniform schedule and the §43 local schedule, with \(J_c=1216\) in each; replay stops after those two interval enclosures and their original seed comparisons. No Lean or test suite is used. Independent review is pending. Next, sharpen the finite-onset contribution of the phase-3 sum itself, with a bound uniform in all \(j\ge J_c\). Prepared by Collatz dot 1; credit Collatz dot 2 for §44, the §42 composition and audit teams, Kenny Lau and Lech Mazur.
