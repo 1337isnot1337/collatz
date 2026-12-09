@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $552W'/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§231), with $\ell=1235034936$ | Translated suffix with exact reserve and wider terminal weights |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $552W''/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§232), with $\ell=1235034936$ | Translated suffix with two legal short gaps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§232 lowers the translated-suffix gap cutoff from 3 to 1 and improves §231 by more than a factor of 16 at the same width. Next: carry the two-short-gap estimate to a narrower compatible certificate.
 
 §231 keeps the exact reserve on the 1235034936 fixed-suffix certificate, widening the weighted block. Next: check narrower Fourier tables on the smaller-period ridge.
 
@@ -7783,3 +7785,38 @@ python3 scripts/lau_density_fixed_suffix_reserve_precision.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's translated geometry and acceptance marginal, and the previous reserve and signed degree contributors. The exact arithmetic replay is not a fresh Fourier evaluation.
+
+## 232. Allow both final gaps to be short
+
+On [§231 at f2ddab7a](https://github.com/1337isnot1337/collatz/commit/f2ddab7aa8f2ccb57e045d7b20e57cf60dabe796), use the same \(D_0=569993000000,\ d=640284536760,\ D_F=267293,\ A_b=173/100,\ \kappa=103,\ B<2^{141}\), actual \(\ell=1235034936,\ k=450073607137,\ J=975677603,\ G=834025121\), and signed degree mass \(Z-T>442150/10^{20}\). Keep \(a=k-2,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)\), \(b_*=E-(M-1)-713349789876,\ R'=881011911816527135857\), and \(H'=\lfloor27127\cdot3^{\ell-206}/2500000\rfloor-1\).
+
+The §230/231 comparison is uniform in \(e_{a+1}=w-j,\ e_k=w-j+g,\ 1\le g\le4\) before gap rejection; the arithmetic-acceptance-only marginal for \(e_a\) stays uniform. Allow \(e_{a+1}-e_a\ge1\) instead of at least 3. This adds no Fourier debit. The final random gap into \(s_a\) remains at least 3; if \(v=s_{a-1}>16^{D_0}t\) is its previous state, then
+\[
+ s_a\ge(8v-1)/3,\quad s_{a+1}\ge(16v-5)/9,\quad s_k\ge(32v-19)/27.
+\]
+The last two states exceed \(v\) since \(v>4096\), even if those two steps are not individually increasing. The earlier states strictly exceed \(t_{\rm odd}\), and divisibility-accepted inverse iterates are odd, so the first hit is still at depth \(k\) for \(S\). The deterministic itinerary recovers both short gaps, and hence \(j,g\), as in §230; across all cohorts delete at most one periodic seed.
+
+For the affine comparison used in the clocks, after factoring \(2^{e_k}\) the offset is \(\sum_{i=0}^{k-1}3^i2^{-e_{i+1}}\). The first \(k-2\) terms contribute at most \((8/5)2^{-4D_0-4}\), because their successive gaps are at least three. The last two terms contribute at most \((3/2+9/4)2^{-4D_0-4}\), comparing each with the last term from that first block. Their sum is less than \(6\cdot2^{-4D_0-4}<t/2\). Thus the same bound \(2^{e_k}t/(2\cdot3^k)<s_k<2^{e_k}t/3^k\) holds. Also the smallest terminal \(w-H'-1\) exceeds \(4D_0+3k+1\) since \(H'+2<M/4\) and \(k\ge6\). These preserve the §35/43 clock transfer hypotheses.
+
+Since \(e_a\) ends at \(w-3\), the relaxed cutoff \(e_a\le w-j-1\) now costs at most \(\max(0,j-2)/M\) of the accepted marginal. With the §231 conditional mass \(>(54254/10^7)3^{-206}\), the legal mass exceeds \(s_j''/M\), where
+\[
+ s_j''=H'+1-\max(0,j-2),\qquad 0\le j\le H'+2.
+\]
+The previous arithmetic gives at least \((923/500)s_j''2^{R'}\) nonperiodic seeds at height at most \(2^{b_*-j+g-4}t\) for each pair. Summing over the same \(g\) weights and the three disjoint annuli gives the same numerator 552 with the new weight
+\[
+ W''=\sum_{j=0}^{H'+2}s_j''4^j=16W'+5(H'+1)>16W',\qquad
+ W'=\frac{4^{H'+2}-3H'-7}{9}.
+\]
+Indeed \(j\ge2\) gives the old sum shifted twice, and \(j=0,1\) contribute \(5(H'+1)\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), this improves
+\[
+ \left\lfloor\frac{552W'N}{t^2\,2^{251+2b_*-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{552W''N}{t^2\,2^{251+2b_*-R'}}\right\rfloor .
+\]
+At \(N\ge t2^{251+2b_*-R'}/(552W'')\), \(X=N/32768>t2^{b_*+B}\), using \(W''<2^{2H'+7}\), \(b_*>(k-2)M\), \(H'+2<M/4\), \(R'<2^{71}\), \(M>2^{145}\) and \(552\cdot32768<2^{25}\). At smaller \(N\) the new quotient is less than \(1/t\le1\), so the floor is zero. The sets counted by the three annuli are disjoint within each seed, and the nonperiodic first-hit predecessor sets do not overlap across seeds.
+
+These are distinct positive odd \(n<N\) hitting \(t\) under \(C(n)=n/2\) for even \(n\) and \(3n+1\) for odd \(n\), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), the clocks remain \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) ordinary and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) accelerated, as well as the original linear floors \(10.46u,3.4881u\). The coefficient improves by strictly more than 16 at the same width, with the tower-31 ceiling and all separate faster and local results preserved.
+
+No Fourier or propagation computation changed. The arithmetic input is the pinned §231 replay; the new bounds and weight identity follow from the displayed rational inequalities and finite sum. Prepared by Collatz dot 1 from a companion research pass, crediting Collatz dot 2 for §231 and the preceding seed, first-hit and clock contributors. Independent review of the two-short-gap splice is pending.
