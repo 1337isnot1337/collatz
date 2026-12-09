@@ -1180,3 +1180,93 @@ The replay checks \(Z_j(s)\ge0.0049043\) at all terminal generations and termina
 python3 scripts/lau_density_bootstrap_bridge50_goldie.py | cmp - results/lau-density-bootstrap-bridge50-goldie.json
 ~~~
 The exact replay stops after the two DP endpoints, finite propagation, checked analytic envelopes, and the four bridge conductor ranges. Prepared by Collatz dot 2; credit Kenny Lau, Lech Mazur, Lyapunov Weaver, the §9 and §13 teams, and Collatz dot 1's weak endpoint and bridge. Independent review of the joint splice is pending. Next, a full extra tower step requires a larger reduction of the finite mixing loss than the nearby window and head tweaks alone.
+
+## 31. Merged terminal Fourier bound sharpens the global census and shortens local seed windows
+
+Use the audited §12 B5-R2 census coefficient \(B_F(o)<2^{100}\) in [Lau v2, (4.3)–(4.5)](https://hexagonmath.org/pdf/2610.00249v2#page=10). The shape parameters of the profile depend on \(a_o=18693/10000\), unchanged here; only \(B_F\) is replaced in (4.3). Consequently for \(m\ge2^{80}\)
+\[
+ M_o(m)\le126 B_F(o)m^{-a_o}\log m+105m^{-2}
+ <2^{107}m^{-a_o}\log m,
+\]
+since \(126\cdot2^{100}+105<2^{107}\). Use this profile in two places: to quantify §22's cap norm, and to recheck §29's earlier terminal cutoff. This is not a change to the §26 or §30 propagated word families, seed clock bounds, or overshoot masks.
+
+**Better effective weak endpoint.** Keep §22's random law, clipped approximants \(g_j\) at \(n=2^j\), and the same real-offset and degree cuts. Start at \(j=81\) (the frozen half-length is then at least \(2^{80}\)). The fixed-cap proof gives \(\|\sigma_2-g_j\|_1\le2^{112}(j+1)2^{-7j/4}\): replace the mixing term there by \(2^{107}(2^{j-1})^{-a_o}\log(2^{j-1})\); the cap violation and the additional real and degree losses are the same and are bounded by \(44\cdot2^{-2j}\) already for \(j\ge81\). Thus consecutive \(L^1\) differences are at most \(2^{114}(j+2)2^{-7j/4}\), and consecutive \(L^\infty\) differences are still at most \(2^{19}(j+2)^2 2^{j/2}\). Their cubed \(L^3\) norms are at most \(2^{152}(j+2)^5 2^{-3j/4}\). The exact inequalities \(83^{10}<2^{81}\) and \(84^{10}<2\cdot83^{10}\) imply \((j+2)^5<2^{j/2}\) from \(j=81\) on. The \(L^3\) difference norms therefore sum to \(<2^{50}\) using \(2^{51}2^{-j/12}\) and the same geometric bound as §22. Moreover \(\|g_{81}\|_\infty<2^{70}\) and \(\|g_{81}\|_1\le1\), so \(\|g_{81}\|_3<2^{47}\). This gives \(\|\sigma_2\|_3<2^{51}\) and \(M=\|\sigma_2\|_3^3<2^{153}\). No sharper record, overlap or shell estimates are assumed. The existing §22 shell bound \(2^{74}BM\) consequently proves a new uniform set inequality on every ternary level,
+\[
+ \int_A\rho_q\,d\mu\le K\sqrt{\mu(A)},\qquad K=1+(2^{74}M)^{1/3}<2^{77}.
+\]
+In particular the weighted inequality with \(T_0<7/4\) and the same capped source set now reads \(Z^{\rm term}/s<2^{78}\sqrt{U}\).
+
+**Global count.** On positive integers let \(C(n)=n/2\) for even \(n\) and \(C(n)=3n+1\) for odd \(n\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of integers \(N,t\ge1\) with \(3\nmid t\), the count of distinct odd \(n<N\) reaching \(t\) and \(t_{\rm odd}\) within \(\lfloor10.46\log(n/t)\rfloor\) \(C\)-steps and \(\lfloor3.4881\log(n/t)\rfloor\) \(S\)-steps respectively, on the same starts, improves from §30's \(\lfloor N/(t^2\,2^{361+2b_{\rm seed}})\rfloor\) to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{177+2b_{\rm seed}}}\right\rfloor .
+\]
+Here keep exactly §30's \(b_{\rm seed}\), \(k=\lfloor7071(777\cdot2^{58})/10000\rfloor\) and \(L=615000000000000\). The strict mass \(1/205\) and \(205^2<2^{16}\) give \(\#\mathrm{Src}>2^{-172}X/s^2\). At \(N\ge 2^{177+2b_{\rm seed}}t\) take \(X=N/32\), reachable since \(B_{J_c}<2^{760}<b_{\rm seed}\); substitute \(s<2^{b_{\rm seed}}t\). Otherwise the proposed floor is zero, including \(N=t=1\). The denominator saves 184 bits in its base-2 logarithm, not an integer tower level (still below tower 50). The old local cases and faster-clock results are retained as separate terms.
+
+**Shorter windows and earlier reachability.** For the original §26 relaxed score on \(d=30\cdot2^{63}\), re-use the same \(2^{-30}\) slack and \(F\le\rho_d\) on the \(q=8\) class. The stronger set inequality gives
+\[
+ \mu(G)\ \ge\ (3^{-8}2^{-30}/K)^2\ >\ 2^{-240}.
+\]
+Thus with \(J=7\cdot2^{238}\), the short-window theorem (the §26 local subsection) gives \(J\mu(G)>7/4\) and \(\mu(V\ge2)>(3/7)\mu(G)\). The resulting target set \(\mathcal T_{31}\) (those \(t\) with the same seed-residue test using this \(J\)) is periodic modulo \(3^{d+1}\), has natural density \(>(2/7)2^{-240}>2^{-242}\), and has two eligible one-step seeds as before. Keep the nonperiodic one; put \(A=66181+2(J-1)\), so \(s<2^At\).
+
+Use the §29 shifted-cell bound now with \(2M_o(\delta_j)\le2^{108}\delta_j^{-a_o}\log\delta_j\), retaining the degree and smooth overshoot terms. The targeted replay at \(J_c'=J_1+6000\) checks the same infinite-tail ratios, rechecks the relaxed clock inequalities and gives \(B_{J_c'}<2^{200}\), \(T_j<2^{-29}\), both on §26 and on §30 (with their own \(J_1\)). This time \(B_{J_c'}<A\), so for every \(t\in\mathcal T_{31}\) and every \(N\ge 2^{176+2A}t\), \(X=N/32\) is reachable. On §26 the \(1/160\) mass and \(160^2<2^{15}\) give \(\#\mathrm{Src}>2^{-171}X/s^2\); the same ordinary and accelerated clocks give the lower bound
+\[
+ \left\lfloor\frac{N}{t^2\,2^{176+2A}}\right\rfloor,\qquad
+ 176+2A<2^{243}.
+\]
+For \(N<2^{176+2A}t\) the floor is zero since \(t\ge1\). This strictly improves the local denominator on the new nested target set (its \(J\) is smaller), and improves the **certified density lower bound** from \(>2^{-426}\) to \(>2^{-242}\); it does not assert the new set contains the old one. Keep the maximum with all preceding applicable bounds. All clocks and masks remain unchanged. The dominant term on this short-window set is again the seed cap, not the terminal onset.
+
+Both pinned §12 B5 and §30 Goldie receipts matched byte for byte. The altered checks below stop at the two new finite cutoffs after checking the analytic infinite envelopes. The simple integer comparisons for the cap norm and the tower rounding are included; no orbit census or Lean is run. Independent mathematical review of the rescaled composition is pending.
+~~~sh
+python3 scripts/lau_density_fourier_b5.py | cmp - results/lau-density-fourier-b5.json
+python3 scripts/lau_density_bootstrap_bridge50_goldie.py | cmp - results/lau-density-bootstrap-bridge50-goldie.json
+PYTHONPATH=scripts python3 - <<'PY'
+assert 126*2**100+105 < 2**107
+assert 83**10 < 2**81 and 84**10 < 2*83**10
+assert 2**16*82**2*2**41 < 2**70
+assert 205**2 < 2**16 and 160**2 < 2**15 and 3**8 < 2**13
+assert 176+2*(66181+2*(7*2**238-1)) < 2**243
+from fractions import Fraction as F
+from inspect import getsource
+import lau_density_bootstrap_bridge50 as base
+import lau_density_bootstrap_bridge50_goldie as fast
+tracks = (base, fast)
+
+def edited_source(obj):
+    src=getsource(obj)
+    if obj is not fast.a6.verify_full_track:
+        return src
+    marker="    P3_STEPS = 45000"
+    assert src.count(marker)==1
+    p, q=src.split(marker)
+    for old,new in [
+        ("pref_Jc = (H_Jc * shifts_Jc).hi_iv()",
+         "pref_Jc = (Iv.from_int(2) * Delta_S_p611 + one).hi_iv()"),
+        ("Iv.pow2(366)", "Iv.pow2(108)"),
+        ("1 << 480", "1 << 40"),
+        ("1 << 500", "1 << 70"),
+        ("1 << 250", "1 << 70"),
+        ("1 << 400", "1 << 39"),
+        ("assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(D_Jc,",
+         "assert Fraction(Delta_S_Jc_ub + 3, 1) <= Fraction(d_Jc,"),
+    ]:
+        assert old in q
+        q=q.replace(old,new)
+    return p+"    P3_STEPS = 6000"+q
+
+eps = F(3,10*2**40)+F(2,2**70)
+assert eps < F(26,10*2**22)
+assert F(287682,10**6)-F(347,500)*(F(3,1000)+eps)>F(28559,100000)
+assert F(7,10*2**70)<F(287682,10**6*9000)
+assert (F(1,800)+F(1,2**43)+F(9,8*2**70))*F(7,10)<F(219,250000)
+for track in tracks:
+    track.getsource=edited_source
+    row=track.certificate()["propagation"]
+    b=row["fix5_section_8_and_downstream"]["prop_7_4_B_Jc_bit_length"]
+    term=row["fix4_prop_6_11"]
+    assert b<=201 and term["lt_2_neg29_for_all_j_ge_Jc"]
+    print(term["Jc"], b, term["log2_total_T_Jc_smooth_ub"])
+
+# 6624 200 -37.8494
+# 6617 200 -37.7434
+PY
+~~~
