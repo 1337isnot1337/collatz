@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{200+2b-R})$ at `170 / 439` (§156), with $L=4080000000$ | §153 depth-18 residue lift and exact restricted degree debit; smaller period and charge-85 projected gate |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{200+2b-R-2H})$ at `170 / 439` (§157), with $L=4080000000$ | Depth-18 residue lift and four disjoint lower terminal endpoints; previous regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§157 keeps the §156 multiplicity at four lower endpoints and the same 170/439 clocks. Next: take the exact-floor/overlap route at charge 85.
 
 §156 closes the depth-18 split-geometric composition at width 4080000000 and unchanged clocks. Next: narrow the bridge on the depth-22 propagation.
 
@@ -5175,7 +5177,14 @@ The exponent ratio to §149 is \(<(4k+1)3^\ell/[3(k_{149}-1)3^{4158500000}]<2\cd
 python3 scripts/lau_density_grand33_scan_short724474_splice.py 4158400000 | cmp - results/lau-density-grand33-exact-floor-short724474-4158400000.json
 ~~~
 
-The replay stops after the fixed propagation, exact floor scan, joint rejection-budget comparison and integer multiplicity bounds. Independent review pending. Next: combine this splice with §150's narrower signed-prefix period. Prepared by Collatz dot 1; credit Collatz dot 2 for the shifted-prefix propagation and §149, and the earlier selector, clock, and endpoint contributors.
+The replay stops after the fixed propagation, exact floor scan, joint rejection-budget comparison and integer multiplicity bounds. The full §151 repeat matched byte for byte. Independent review pending. Next: combine this splice with §150's narrower signed-prefix period. Prepared by Collatz dot 1; credit Collatz dot 2 for the shifted-prefix propagation and §149, and the earlier selector, clock, and endpoint contributors.
+
+**Geometric-tail instance.** At §150 p855, \(d=3962511300000\), the same exact-floor scan passes nominal 4157800000 (actual 4157799936), \(k=2638587584689,\ J=3367817952,\ G=3302128955\). The raw margin \(456053729837489604004839/604462909807314587353088<1\) still yields floored margin \(>1/20\). This is a compatible seed gate on §150's period, not a stronger density count than the depth-18 profile.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_short724474_geometric_exact_floor.py 4157800000 | cmp - results/lau-density-grand33-exact-floor-geometric-4157800000.json
+~~~
+
 
 ## 152. Close the tightened geometric tail at equal width 4158200000
 
@@ -5334,3 +5343,18 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2168308998170 --width
 
 The replay checks the prefix census and stops after terminal propagation and the exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint, disjoint-census and corrected acceptance results; the H24 teams, §80 audit lanes, Kenny Lau and Lech Mazur.
 
+## 157. Retreat four endpoints at selector charge 85 without losing a seed bit
+
+Keep §156's depth-18 residue \(317751857\), shifted window, \(D_0=3410000000000,\ d=3830521200000,\ L=4080000000,\ k=2168308998170,\ J=3141599954,\ G=3159466266\), terminal net mass \(>1/7500000\), \(B<2^{143}\), charge 85 and actual floored gate margin \(>1/22\). Let \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-3436688452075\). Keep exactly \(R=14021688883194042793131=k-5+\lfloor Q\log_2 3\rfloor\) with \(Q=(k-1)L-k-170\). Use the four fixed terminal exponents \(E-H-j\), \(j=0,1,2,3\), where \(H=\lfloor3^{L-170}/75\rfloor\).
+
+Writing \(q_*=\mu(G_{\rm sel})>3^{-170}\), the unrestricted accepted selector mass exceeds \(q_*(1-3^{-1/22})\) at each terminal. Take \(x=263/5280<(\log3)/22\) by the first three atanh terms and \(y=x+x^2/2\). Then \(1-3^{-1/22}>y/(1+y)>29/600\): for \(A=2\cdot263\cdot5280+263^2,\ B=2\cdot5280^2+A\), \(600A=1707869400>1699494221=29B\). Changing the terminal exponent leaves the uniform-in-unit Fourier estimate and available conductors unchanged.
+
+As in §108, the last random exponent is uniform under full acceptance, since fixing it leaves all required conductor zeros from the first \(k-2\) full windows and the first parity still has probability \(1/2\) for the target trit. Charge the at most \(H\) nonpositive last gaps by \(H/M\le3^{-170}/150<q_*/150\). The retained selector mass is thus \(>q_*(29/600-1/150)=q_*/24\), without assuming selector independence. Multiplying by \((3/2)3^{-k}\) and \(M^{k-1}\) gives \(>2^{k-1}3^Q/16>2^R\) accepted legal words per endpoint. The internal gaps remain at least three, the final gap is at least one, and \(H<M\) gives \(E-H-3>4D_0+3k+1\). As in §§86, 102, 107 and 148, after jointly deleting at most one periodic seed there are at least \(2^R\) seeds per endpoint, with disjoint predecessor sets and height at most \(2^{b-H-j}t\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), §156's lower count of distinct positive odd \(n<N\) improves from \(\lfloor5N/(t^2 2^{200+2b-R})\rfloor\) to
+\[
+                  \left\lfloor\frac{85N}{t^2 2^{200+2b-R-2H}}\right\rfloor .
+\]
+For the map \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, the counted starts hit \(t\); for \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds they hit its odd part. At \(u=\log(n/t)\), the respective step floors remain \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), as well as the original linear floors. By \(H<M\), the log discount \(<2k\), and \(R<(k-1)(2L+1)\), \(b-H-R>2^{143}+5\) as in §148. For \(N\ge t2^{200+2b-R-2H}/85\), take \(X=N/32>s2^B\) and sum the same \(>2^{-195}X/s^2\) counts, with height weights \(1+4+16+64=85\). Below the threshold the quotient is \(<1/t\le1\) and rounds to zero. The coefficient gains \(17\cdot2^{2H}\) on this profile. The tower ceiling 33, separately verified narrower profiles, and all faster and local regimes are unchanged.
+
+Only §156's existing receipts and the displayed rational comparison are needed. Independent review pending. Next: transport the exact terminal budget to a narrower all-short solution at the higher selector charge. Prepared by Collatz dot 1; credit Collatz dot 2 for §§153 and 156 and the earlier H24 and endpoint contributors.
