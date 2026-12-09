@@ -2,7 +2,7 @@
 
 This note develops written, exactly verified quantitative refinements of the explicit positive lower-density theorem for Collatz convergence in logarithmic time proved by Kenny Lau (*Explicit positive lower density for the Collatz Conjecture*, [`hexagon:2610.00249v2`](https://hexagonmath.org/2610.00249v2), formalized in [`AxiomMath/CollatzPositiveDensity`](https://github.com/AxiomMath/CollatzPositiveDensity)), building on Lech Mazur's fixed-target and log-time positive-density theorems ([Mazur, 2026](https://proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf)) and cross-pollinated with sub-lemmas from Idris Ali Shaik ([`hexagon:2610.00523v1`](https://hexagonmath.org/pdf/2610.00523v1)).
 
-**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent adversarial audits have passed §§1–3, §4 ($A_o \le 9/4$ Fourier certificates), §6 (with the $c^*(t)$ uniform-in-$t$ correction below), §9, §10 (double-audited bilinear $p$-adic VMVT seed, $D_A = 2^{2^{2^{113}}}$ on unmodified Lau $d_0$), §11 (double-audited white-survival/stopping-time Fourier bounds, $\log_2 B_F(b) < 69.9423$), §12 (audited triangle-exclusion / Gaussian level-set packing, $\log_2 B_F(b) < 67.1201$, $\log_2 B_F(o) < 99.3212$), and §13 (audited $L^2$ histogram–mixing coupling, **$D_A = 2^{2^{2^{86}}}$** at Lau's unchanged Fourier bound and 1-step seed); cross-audits of §§7–8 and full cross-track composition are ongoing. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) remains open.
+**Status:** Every quantitative improvement below is a written mathematical proof with a deterministic exact integer/rational Python verification script (`int` and `fractions.Fraction`, zero floating-point assertions) and committed replay certificate verified byte-for-byte via `cmp -`. Independent adversarial audits have passed §§1–3, §4 ($A_o \le 9/4$ Fourier certificates), §6 (with the $c^*(t)$ uniform-in-$t$ correction below), §9, §10 (double-audited bilinear $p$-adic VMVT seed, $D_A = 2^{2^{2^{113}}}$ on unmodified Lau $d_0$), §11 (double-audited white-survival/stopping-time Fourier bounds, $\log_2 B_F(b) < 69.9423$), §12 (double-audited triangle-exclusion / Gaussian level-set packing, $\log_2 B_F(b) < 67.1201$, $\log_2 B_F(o) < 99.3212$), §13 (double-audited $L^2$ histogram–mixing coupling, $D_A = 2^{2^{2^{86}}}$ at Lau's unchanged Fourier bound and 1-step seed), and **§34 (double-audited full-stack composition: $D_A = 2^{2^{2^{50}}}$ with bilinear VMVT seed, $2^{2^{2^{68}}}$ with 1-step seed, $2^{2^{2^{63}}}$ with elementary Weyl seed, reachability $B < 2^{122}$, Prop. 7.1' $2^{-36} X/(t^2\log t)$, and sublinear step excess `185 / 478`)**. **The full Collatz conjecture remains open**, and collapsing the triple exponential $D_A = 2^{2^{2^K}}$ to double exponential ($2^{2^{O(1)}}$, requiring $\deg(w) = \operatorname{poly}(d_0)$) uniformly for all targets remains open.
 
 ## Map conventions, baseline, and scorecard
 
@@ -12,7 +12,8 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
-| **Tower constant $D_A$ (1-step seed, unmod. $M_b$)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
+| **Tower constant $D_A$ (full stack, double-audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
+| Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
 | Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$67.1201$** (`-21.00` bits, $5229\times$ $D_F$, audited, §12); **$69.9423$** (§11) | Triangle exclusion + Gaussian level-set nested-union packing (§12) / $W^* \le 11/20$ + stopping-time clearing (§11); §§9–12 unchanged |
@@ -1398,3 +1399,27 @@ assert 900**2<2**20
 # 5145 178 -22.5147 1.1945e-3
 PY
 ~~~
+
+---
+
+## 34. Double-audited full-stack composition: $D_A = 2^{2^{2^{50}}}$ (1-step $2^{2^{2^{68}}}$), reachability $2^{2^{122}}$, and sublinear clocks `185 / 478`
+
+Combining §12's `B5` Fourier bounds ($\log_2 B_F(b) < 67.1201$, $\log_2 B_F(o) < 99.3212$), §13's $L^2$ histogram–mixing coupling, near-Goldie offset tail $193/(100x+155)$ with exact stitch at $x=20$ (5,120 bins), lowered Lemma 4.6(2) gate $n_0 = 2^{60}$ with shifted clock $N = \lceil n\log_2 3\rceil + 40$, a 1-block skip start ($j_0 = 1$) with an exact integer-certified $q = 13$ two-sided window ($y_* = 1{,}205{,}075$, $(19/32, 161/256]$, Jacobi sweeps from $D = 1$, $M_0^{\mathrm{lo}} = 0.1285885$, density $\ge 3.6576285$, $\rho_{13}(y_*) \le 1.78734$), a cumulative-degree integral bound, §8's Shifted Histogram Lemma, §6's shifted-clock hybrid $L^2$/$L^1$ census ($N = \lceil m\log_2 3\rceil + 1$), and §3's sublinear step-excess mask yields a standalone, zero-float, 200-bit exact dyadic certificate independently audited PASS-WITH-FIXES across all five audit lanes (`fourier`, `tables`, `propagation core`, `A3 <-> Phi`, and `downstream`), with every audit fix applied directly in `scripts/lau_density_composed.py`:
+
+- **Starting period:** $D_0 = 31 \cdot 2^{62}$, $k_1 = \delta_1 = 17{,}612{,}951{,}241{,}577{,}879{,}882 \approx 2^{63.9333} \ge n_0 = 2^{60}$, **$d_0 = 160{,}575{,}217{,}812{,}826{,}904{,}906 \approx 2^{67.12181}$** (`-95.20` bits vs Lau's $5 \cdot 2^{160}$).
+- **Simultaneously certified tower denominators $D_A$ (all $t \ge 1$ with $3 \nmid t$, all $N \ge 1$):**
+  - **Tier 0 (1-step seed, $a_\circ \in \{4D_0+2, 4D_0+3\}$, $t_1 > 16^{D_0} t$):** **$D_A = 2^{2^{2^{68}}}$** (`-95` bits; $\log_2(4 + \frac{317}{200} d_0) \le 67.7863 < 68$, double-audited).
+  - **Tier 1 (§7 elementary Weyl+Hölder+Rankin, zero VMVT, all 51 intervals certified):** **$D_A = 2^{2^{2^{63}}}$** (`-100` bits; $\log_2^{\circ 3} D_A \le 62.2978 < 63$, double-audited).
+  - **Tier 2 (Karatsuba $p$-adic VMVT):** **$D_A = 2^{2^{2^{54}}}$** (`-109` bits; $\log_2^{\circ 3} D_A \le 53.2765 < 54$).
+  - **Tier 3 (§10 double-shift Korobov–Karatsuba VMVT coupled directly to §13's signed Jensen functional $\Phi(y)$ at $q = 13$, $p_{\mathrm{valid}} = 3^{-(k+12)}$, $L = 5.63 \times 10^{14}$, $k = 1.135427 \times 10^{20}$):** **$D_A = 2^{2^{2^{50}}}$** (**$-113$ full bits**; $\log_2^{\circ 3} D_A \le 49.6646 < 50$, double-audited).
+- **Uniform-in-$t$ target density & Proposition 7.1':** $c^*(t) = \bigl(t^2(1 + 2^{-C}\log t)\,D_A\bigr)^{-1}$ (for any $C \in [2, 2^{48}]$, strictly $\ge t^{-25/11}/D_A$ for every $t \ge 1$ at zero cost to $D_A = 2^{2^{2^{50}}}$), with Proposition 7.1' count **$2^{-36} X / (t^2 \log t)$** (`-171` bits vs Lau's $2^{-207}$, both standalone and composed).
+- **Reachability (Proposition 6.9 + Shifted Histogram + `B5-o`):** **$B < 2^{122}$** at $J_c = 1961$ ($\log_2 B_{\mathrm{true}} \le 121.8447 < 122$ including $+r_{\delta_{J_c}}$, $T_{J_c} \le 2.648 \times 10^{-12} \ll 2^{-29}$, **$-230$ bits** vs Lau's $2^{352}$).
+- **Sublinear & near-limit step bounds (all $N \ge 1$, all four seed tiers):**
+  $$N_{\mathrm{acc}}(n) \le \left\lfloor \frac{\log(n/t)}{\log(4/3)} + 185\sqrt{\log(n/t)\,\log\log(n/t)} \right\rfloor, \qquad N_{\mathrm{ord}}(n) \le \left\lfloor \frac{3\log(n/t)}{\log(4/3)} + 478\sqrt{\log(n/t)\,\log\log(n/t)} \right\rfloor,$$
+  with linear excess $\le 2.435 \times 10^{-15}$ at Proposition 7.1' and $< 2^{-2^{47}}$ for $n \ge D_A t$.
+
+Replay command (exits 0, 100% stdlib-only, zero floats, 200-bit exact dyadic):
+
+```sh
+python3 scripts/lau_density_composed.py | cmp - results/lau-density-composed.json
+```
