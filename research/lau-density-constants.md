@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(113/100)W(H)/(t^2 2^{211+2b^\#-R'})$ at `170 / 439` (§346), with $L=617165900$ | centered rank, relative overlap and thinner weak-endpoint clips |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $3W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§347), with $L=617165900$ | centered rank, fractional overlap edge, exact seed rounding and thinner weak-endpoint clips |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§347 closes the fractional overlap edge on §346's seed and census. Next: isolate the all-short projected gate from the legacy full-stack replay and evaluate the remaining narrower widths.
 
 §346 prices tighter clips in separate norm series. Next: start the clipped approximation closer to the minimum proven mixing scale, or close a smaller propagation period with the improved census.
 
@@ -11517,3 +11519,32 @@ python3 scripts/lau_density_thin_weak_census.py | cmp - results/lau-density-thin
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau for the small-parameter Chernoff estimate, Lyapunov Weaver and the earlier fixed-cap contributors, and Collatz dot 1 for the overlap and annular composition. The exact scalar replay matched byte for byte; independent review of the thin-clip splice is pending.
+
+## 347. Use the exact centered overlap edge and seed rounding
+
+Compose the same bilinear seed, thirteen finite equal-log links and centered-rank Fourier bounds of [§343 at 84e7825c](https://github.com/1337isnot1337/collatz/commit/84e7825c864cf3614ca5356727818540e5b03b13) with the thinner terminal weak-endpoint clips of [§346 at b95d7feb0](https://github.com/1337isnot1337/collatz/commit/b95d7feb0624bedf7ccd4532c338d74bff6f32a3). No new propagation input is assumed. Keep \(D_0=200950000000,\ d=225731154000,\ L=617165900,\ k=159155332506,\ J=493732673,\ G=413864615,\ B<2^{139}\). The §343 receipt's downward-rounded \(\texttt{margin_at_chosen_k_lo}=32.6927\) is \(\mathcal S-k-d/2-71+G\) rounded down (the ordinary prefix accumulator retains charge 71). The selector charges 103, so the **floored** \(\Delta=\mathcal S-k-d/2-103+G\) is at least \(6927/10000\). The receipt's separate unfloored field is not used for that inference.
+
+Set \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ a=135544/5=27108.8,\ U_1=\lfloor aM/2^{47}\rfloor-1\). Keep the same compressed interior pairs and full end windows as §344. With \(r=3^{67}/(4900000000\cdot2^{74})\), \(x=(6927/10000)(109861228/10^8)\), \(v=(r\sum_{j=0}^{14}x^j/j!)^{-1}\), the rational replay gives
+\[
+ 1-v-\frac{ma^2}{2^{95}}(1+3^{18}v)>\frac1{40000}.
+\]
+The comparison at \(a=27110\) is negative; this rejects that directed lower bound, not the actual mass. By the §257 cap for a fixed interior pair, the triangle debit is at most \(q(1+3^{18}v)U_1(U_1+1)/(2M^2)\) per pair, with \(q>3^{-206}\); \(U_1+1\le aM/2^{47}\). The retained mass before the separate terminal marginal is \(>q/40000\). Keep \(H=\lfloor Y/20000\rfloor-1,\ s_j=H+1-\max(0,j-3)\), \(0\le j\le H+3\). After that terminal marginal, the retained mass is \(>s_j/M\) as in §344. As \(H\ge0,\ H<M/4,\ 0\le U_1<M/16,\ k\ge6\), the same terminal range and positive gaps remain legal.
+
+Write \(E=4D_0+5+(k-1)(M+2)\), \(b=E-252255233811\), \(b_0^\#=b-m(\lfloor27106M/2^{47}\rfloor-1)\), \(b_1^\#=b-mU_1\). The arithmetic acceptance \((3/2)3^{-k}\) and multiplicity \(M^{k-1}\) give more than \((3/2)s_j2^{k-2}3^{Q'}\) seeds, \(Q'=(k-2)L-k\). In addition to the floor in §343, \(Q'\log_2 3-\lfloor Q'\log_2 3\rfloor>5/6\). Since \(2^5 50^6>89^6\), this gives \(>(267/100)s_j2^{R'}\), \(R'=155683328310124122510\). Joint deletion of at most one periodic seed leaves at least \((133/50)s_j2^{R'}\) disjoint first-hit seeds per endpoint, since \(2^{R'}/100>1\) and \(s_j\ge1\). Their heights are \(\le t2^{b_1^\#-j}\).
+
+Use §346's directed mass and three annuli, unchanged, at addend 211. The coefficient \((113/100)(133/50)>3\). For every pair of positive integers \(N,t\) with \(3\nmid t\), the comparison is
+\[
+ \left\lfloor\frac{113W(H)N}{100t^2 2^{211+2b_0^\#-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{3W(H)N}{t^2 2^{211+2b_1^\#-R'}}\right\rfloor,\qquad
+ W(h)=\frac{4^{h+5}-256-3(h+1)}9 .
+\]
+At \(N\ge t2^{211+2b_1^\#-R'}/(3W(H))\), the first annulus starts at \(N/32768>t2^{b_1^\#+B}\). Indeed \(b_1^\#>(k-1)M/2,\ M>2^{145},\ H<M/4,\ R'<2^{71}\) give \(b_1^\#-R'-2H>2^{139}+16\), and \(W(H)<2^{2H+7}\). The annuli are disjoint and right-open. Below onset the quotient is \(<1/t\le1\), hence its floor vanishes. This counts distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, \(3n+1\) on odds), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), retain ordinary \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and accelerated \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), as well as the original linear floors. All separate faster and local regimes remain.
+
+From \(U_1-U_0>(a-27106)M/2^{47}-1\), \(M>2^{145}\), the exact comparison gives \(2m(U_1-U_0)>63M/10000\). As the prefactor also increases, the effective base-two denominator exponent falls by more than this amount with no change to the tower-30 ceiling.
+
+~~~sh
+python3 scripts/lau_density_fclosing_centered_overlap_edge.py | cmp - results/lau-density-fclosing-centered-overlap-edge.json
+~~~
+
+Prepared by Collatz dot 1; credit Kenny Lau, Collatz dot 2 for the exact centered witness and thinner weak-endpoint census, and the earlier Fourier and overlap contributors. The exact arithmetic replay matched byte for byte. Independent review of the splice is pending. The fixed-suffix approach is separate and no shorter seed width is claimed.
