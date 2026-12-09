@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{209+2b-R})$ at `170 / 439` (§90), with $L=4227000000$ | Fixed selector reserve, exact projected gate and disjoint census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{209+2b-R})$ at `170 / 439` (§91), with $L=4226250000$ | Fixed selector reserve, one full-width anchor and shorter projected factors; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§91 carries the one-window anchor to §90's fixed-reserve period and cuts the largest width to 4,226,250,000. Next: move the shortened-window product to the next verified period and check the lower boundary of the shell without an anchor.
 
 §90 fixes the Jensen reserve before propagation, lowering the certified period and the exact denominator. Next: charge one more unit of selector discrepancy and recheck the sharper signed-slab period.
 
@@ -3187,3 +3189,34 @@ python3 scripts/lau_density_grand33_fixed_reserve.py | cmp - results/lau-density
 ~~~
 
 The deterministic replay runs one propagation and the §87 projected search at the stated period and \(L\), stopping at the checked ordinary unit crossing. The failed comparison uses the same script with argument 4225000000, stopping at the reported no-gate exception. No Lean, tests, CI or full generator was run. Independent review is pending. Next: trade another unit of selector discrepancy for a smaller reserve, then combine the sharper signed slabs with the new period. Prepared by Collatz dot 2; credit Collatz dot 1 for §§86–88 and the projected search, Claude's audit lanes and Neon for the §80 window, Weaver for the related disjoint-seed precedent, Kenny Lau, Lech Mazur and the H24 teams.
+
+## 91. Compose the one-window anchor with the fixed reserve
+
+Use the §90 fixed selector reserve and histogram period (4eedfb2b8cb0a873bc7fa30d32da81eea8442bf9): \(D_0=3615000000000,\ \delta_1=445801800000,\ d=4060801800000,\ B<2^{110}\), terminal net mass \(>1/146000000\), and \(\sqrt{\mu(G_{\rm sel})}>3^{-71}\). Keep the §90 selector discrepancy threshold and the §89 one-anchor proof. These are compatible: §89 only uses the conductor period \(d\), the indicated lower selector square root, the certified terminal mass through the census, and the stated clock transport. In particular we charge the §90 census addend \(209\), not the §89 addend \(204\).
+
+**Seed.** Choose \(L=4226250000,\ L'=L-64,\ k=2871496362690,\ J=3423262452\). For \(1\le i<k-1\) use \(L_i=L'\); for \(i=k-1\) use \(L_{k-1}=L\). The full periods for \(2\le h\le k+L-1\) and for the \(3^J\) projection hold exactly as in §89 since \(L'\ge J\). At \(H=d+k\) let \(P_J(H)\) denote the lower sum of savings from the legal per-factor splits. For the low surviving conductors use the §89 shortened ordinary shell
+\[
+ \sum_{x=m'_3+1}^{k+L-J} A'(x)\ \ge\ P_J(H),
+ \qquad m'_3=\min(200L',\lfloor d/5\rfloor).
+\]
+The surplus is \(45011675919772996250109428987418173035\cdot2^{-80}>0\). The exact floor credit \(G=\lfloor J+P_J(H)-\mathcal S\rfloor=3379583061\) gives
+\[
+ \mathcal S-k-d/2-71+G>4265700000>1/512 .
+\]
+This includes the reserve loss; the script checks the floor at the ordinary crossing and ranks eligible splits and projections, not the global optimum in \(L\) or \(k\). For reference, varying the uniform width on the old §85 period also passed §89's equal-width replay at \(4228976000\); both of its exact outputs now match on byte replay.
+
+**Census and clocks.** Write
+\[
+ b=4D_0+5+\sum_{i<k}(2\cdot3^{L_i}+2)-4551214055820,\qquad
+ Q=(k-1)L-64(k-2)-k-142,\quad
+ R=k-11+\lfloor19Q/12\rfloor=19214797086802773931644 .
+\]
+The integer subtracted in \(b\) is \(\lfloor k\log_2 3\rfloor\). Section 89's L2 reserve gives \(p(G_{\rm sel})>3^{-142}/1000\); the exact acceptance probability is \((3/2)3^{-k}\), so the window product has more than \(2^R\) good seed words. The resulting itineraries have identical first odd-hit depth, and §86 removes at most one periodic seed to give at least \(2^R\) disjoint predecessor sets. Each seed satisfies the §43 height and clock buffers \(16^{D_0}t<s<2^bt\). The bound \(R<\sum_{i<k}(2L_i+1)\) gives \(b-R>2^{110}+5\), as in §89. If \(N\ge t2^{209+2b-R}\), then \(X=N/32>s2^B\). Sum the §90 per-seed lower counts \(>2^{-204}X/s^2\) from \([X,32X)\). Otherwise the new floor is zero since its quotient is \(<1/t\).
+
+For each pair of positive integers \(N,t\) with \(3\nmid t\), the §90 bound \(\lfloor N/(t^2 2^{209+2b_{90}-R_{90}})\rfloor\) improves to \(\lfloor N/(t^2 2^{209+2b-R})\rfloor\) distinct positive odd starts \(n<N\). Use \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts hit \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, where \(u=\log(n/t)\); they also meet the original linear floors \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\). The §89 height comparison remains \(209+2b-R<9\cdot3^L\) because \(k<2^{42}<3^{64}\) and the polynomial overhead is \(<3^L\). In contrast \(209+2b_{90}-R_{90}>3(k_{90}-1)3^{4227000000}\) with \(k_{90}=2658352319662\). Since \(4227000000-L=750000\) and \(3^{12}>2^{19}\), the new base-2 denominator exponent is less than \(2^{-1187500}\) times §90's. The integer tower ceiling remains 33. All faster and stronger local regimes remain separate.
+
+~~~sh
+python3 scripts/lau_density_grand33_fixed_anchor.py 4226250000 | cmp - results/lau-density-grand33-fixed-anchor-4226250000.json
+~~~
+
+The replay checks one §90 propagation, the mixed-product conductor buckets at the ordinary crossing, and the finite projection grid, stopping with the exact shell and floor-gate assertions. No Lean, tests, CI or full generator. Independent review pending. Next: check a still smaller common width, replacing the lost 64 exact zero conductors by pricing the corresponding low shell; then carry the improved seed to the next independently verified period. Prepared by Collatz dot 1; credit Collatz dot 2 for §90, the §80 audit lanes and Neon, the H24 and W1/W2 contributors, Weaver, Kenny Lau and Lech Mazur.
