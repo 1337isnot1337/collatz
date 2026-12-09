@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§61), with $L=4700690000$ | Squared-mass tail and per-degree integer W1 shifts; local and faster clock regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§62), with $L=4691000000$ | Exact selector reserve, square-mass tail and rounded 24-phase conductor; earlier regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -2328,3 +2328,23 @@ python3 scripts/lau_density_grand33_greedy.py | cmp - results/lau-density-grand3
 ~~~
 
 The replay uses §60 at b056bc718d6c632667dcc53563eb972914df0482 and scans at most \(3v\) steps per critical degree through the first below-unit bucket. It then checks the chosen prefix, selector and census arithmetic. No full generator, Lean, or test suite is invoked. Independent review is pending. Next: factor the Fourier lift sum in §24 and test whether its \(3^k\) triangle-inequality loss can be reduced. Prepared by Collatz dot 1; credit Collatz dot 2 for §60, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 62. Exact selector reserve lowers the H24 period
+
+Let \(\mu\) be uniform on \(\mathbb Z/3^d\mathbb Z\) and \(G\) the §53 good subset of the \(q=13\) initialization class. Keep the unrestricted §33 weak-\(L^2\) estimate and the §53 Jensen inequality:
+\[
+ 2^{74}\sqrt{\mu(G)}\ \ge\ \int_G\rho_d\,d\mu\ \ge\ \epsilon/3^{13}.
+\]
+Instead of rounding \(\epsilon\) and \(3^{13}\) separately to powers of two, compare directly with the existing §24 discrepancy \(<3^{-71}\). It is sufficient that \(\epsilon>2^{74}/3^{58}\). The exact integer check \(3^{58}>240000\cdot2^{74}\) makes the explicit reserve threshold \(1/240000\) sufficient. This uses the same unrestricted estimate and does not require a capped window or a new Fourier loss.
+
+In the §60 square-mass propagation, set the Jensen reserve fraction to \(1/115\), the initial decrement to \(73/10000\), and the finite schedule \(z_r=63/4+(14/100)r\), with \(z_{\rm tail}=19/8\). Keep the rest of the §60 parameters. At \(D_0=4225000000000,\ \delta_1=520520000000,\ d=4745520000000\), the replay checks \(\epsilon>1/240000\), finite amplitude \(>1/10000\) at every checked block, the §60 square-mass and decrement gates, \(J_c=1326,\ B<2^{110}\), and \(Z_{\rm final}-T_{J_c}>1/11000000\). At \(D_0=4210000000000\) with these same parameters the finite-amplitude check fails at block 71, before the infinite tail.
+
+Combine this with the §58 rounded integer-degree envelope at \(L=4691000000\). The first strict pass of \(\mathcal S>k+d/2+71\) occurs at \(k=3110787825313 (margin greater than \(0.0480\))\). The §43 buffers and unrestricted selector supply a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), where \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-4930482050821=E-\lfloor k\log_2 3\rfloor\). This uses the rounded §58 schedule, not the greedy §61 per-degree optimization.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{202+2b_{61}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). Let \(C\) halve positive evens and send positive odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, \(u=\log(n/t)\). The original floored linear clocks also hold. If \(N\ge t2^{201+2b}\), choose \(X=N/32>s2^B\) because \(b>2^{110}>B\). In §40, \((89\cdot11000000)^2<2^{60}\) yields \(>2^{-196}X/s^2\) starts in \([X,32X)\). Otherwise the floor is zero because its argument is \(<1/t\). We check \(201+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{61}\) and \(k<2(k_{61}-1)\); these give \(8k3^L<4(k_{61}-1)3^{L_{61}}<202+2b_{61}\). Preserve the separate clock and local regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_exact_reserve.py | cmp - results/lau-density-grand33-exact-reserve.json
+~~~
+
+This deterministic replay uses §60 at b056bc718d6c632667dcc53563eb972914df0482 and §58 at 016c42acf57b10d44ecd2245dc022568082dcbdf. It stops after one propagation, one integer-degree envelope, and the selector and census checks; no full generator, Lean, or tests. Independent review is pending. Next: reduce the finite loss and recheck square-mass handoff below this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor schedule, and Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
