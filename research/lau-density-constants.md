@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{201+2b-R})$ at `170 / 439` (§174), with $L=3795000000$ | §169 right quarter-width selector, smaller signed period and charge-99 projected gate |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{201+2b-R-2H})$ at `170 / 439` (§175), with $L=3795000000$ | §174 right quarter-width bridge, four lower terminal heights |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -5864,3 +5864,22 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1504736911541 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 175. Preserve exact multiplicity at four right-quarter endpoints
+
+Keep [§174 at fd0d9f91](https://github.com/1337isnot1337/collatz/commit/fd0d9f91b2a0baac82633de881464aa897273615), the depth-32 right-quarter bootstrap and \(D_0=3000000000000,\ d=3369960000000,\ L=3795000000,\ k=1504736911541,\ J=2846249956,\ G=2896442620\), charge 99, \(B<2^{143}\), and net terminal mass \(>1/11200000\). The actual floored gate exceeds \(1/27\). Use \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-2384951578243\) and retain \(R=k-6+\lfloor Q\log_2 3\rfloor=9050891238547672780932,\ Q=(k-1)L-k-198\). Set
+\[
+ H=\left\lfloor 2\cdot3^{L-198}/57\right\rfloor,\qquad e_k=E-H-j,\quad 0\le j\le3.
+\]
+With \(q_*=\mu(G_{\rm sel})>3^{-198}\), the unrestricted accepted selector mass exceeds \(q_*(1-3^{-1/27})>q_*/26\). Indeed \(x=263/(240\cdot27)<(\log3)/27\), and \(e^x>1+x+x^2/2\). For \(A=2\cdot263\cdot6480+263^2,\ B'=2\cdot6480^2+A\), \(26A=90418874>87458449=B'\). The new terminals preserve the Fourier magnitudes and projection. The §162 last-exponent marginal argument applies: with the last random exponent fixed, the remaining complete periods give all higher-conductor zeros, and first-window parity gives the same low-trit acceptance, so the last exponent is uniform under acceptance. Nonpositive final gaps remove conditional mass at most \(H/M\le3^{-198}/57<q_*/57\). The retained mass therefore exceeds \(q_*(1/26-1/57)>q_*/48\), since \(48(57-26)=1488>1482=26\cdot57\). Multiplying by acceptance \((3/2)3^{-k}\) and \(M^{k-1}\) gives \(>2^{k-1}3^Q/32\ge 2^R\) words per endpoint. No independence between gap failure and the selector is used.
+
+The unchanged interior gaps are at least three and all remaining final gaps at least one. As \(H<M\), the least terminal exceeds \(4D_0+3k+1\); §§86, 102 and 107 give the first-hit and disjointness conclusions, including for even \(t\). Remove at most one periodic seed jointly, leaving at least \(2^R\) seeds per endpoint with heights \(\le2^{b-H-j}t\). Using \(R<(k-1)(2L+1)\), \(\lfloor k\log_2 3\rfloor<2k\), \(H<M\), we have \(b-H-R>2^{143}+5\); the §43 lower-height and clock buffers are unchanged.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) improves from §174's \(\lfloor5N/(t^2 2^{201+2b-R})\rfloor\) to
+\[
+ \left\lfloor\frac{85N}{t^2 2^{201+2b-R-2H}}\right\rfloor .
+\]
+The positive-integer map \(C\) halves evens and sends odds to \(3n+1\); the positive-odd map \(S(n)=(3n+1)/2^{v_2(3n+1)}\) removes all factors of two. The counted starts reach \(t\) under \(C\) and its odd part under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, for \(u=\log(n/t)\), and meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks. For \(N\ge t2^{201+2b-R-2H}/85\), take \(X=N/32>s2^B\), sum the §174 per-seed count \(>2^{-196}X/s^2\) over the disjoint sets, and use \(1+4+16+64=85\). Below the threshold the quotient is \(<1/t\le1\), so its floor is zero. The coefficient gain over §174 is exactly \(17\cdot2^{2H}\); integer tower ceiling 33 and separate faster, narrower and local regimes are not replaced.
+
+
+
+This comparison uses only the pinned §174 exact replay and the displayed integer inequalities. Independent review pending. Next: reprice the shorter windows at the right-quarter period. Prepared by Collatz dot 1; credit Collatz dot 2 for §174, and the earlier selector, endpoint and clock contributors.
