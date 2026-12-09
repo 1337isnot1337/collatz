@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(123/100)W(H)/(t^2 2^{234+2b^\#-R'})$ at `170 / 439` (§344), with $L=617165900$ | centered-rank 13-link window, exact relative overlap |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(203/200)W(H)/(t^2 2^{219+2b^\#-R'})$ at `170 / 439` (§345), with $L=617165900$ | centered rank, relative overlap, sharper weak-endpoint census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§345 reduces the weak-endpoint census charge at the same overlap witness. Next: close a smaller compatible period and apply the new census constant without changing the clocks.
 
 §343 closes the equal window at 617165900; next lower the compatible propagation period with nonuniform finite knots and keep fixed suffix and overlap separate.
 
@@ -11420,3 +11422,51 @@ python3 scripts/lau_density_fclosing_centered_200950_narrow_overlap.py | cmp - r
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §343 and the preceding Fourier, selector, overlap, census and clock contributors. The new rational replay matched byte for byte. Independent review of the overlap splice is pending.
+
+## 345. Tighten the weak-endpoint census on the centered-rank overlap witness
+
+Keep §344's propagation and seed, including \(D_0=200950000000,\ d=225731154000,\ B<2^{139},\ L=617165900,\ k=159155332506,\ J=493732673,\ G=413864615\), the exact floor gate \(\mathcal S-k-d/2-103+G>3463/5000\), and the joint relative-overlap reserve \(1-v-A(1+3^{18}v)>1/40000\). The following changes only the terminal weak-endpoint constant. It uses the same source families and cap as §§22,31; no new seed or tail-asymptotic theorem is assumed.
+
+**Keep the square-root width of the clipping window.** Use §22's clipped cylinder densities \(g_j\) for \(n=2^j\), \(j\ge81\), with \(K_j=160(j+1)\) and \(U_j=\lceil16\sqrt{n(j+1)}\rceil+64(j+1)\). For each total degree the injective numerator with stride \(3^n\) bounds the contribution by \(K_j+2\). Since \(65^2(j+1)\le 2^j\) at \(j=81\) and its preservation follows from \(j+2\le2(j+1)\),
+\[
+ 2U_j+1\le35\sqrt{n(j+1)},\qquad
+ \|g_j\|_\infty\le(K_j+2)(2U_j+1)
+ \le5635(j+1)^{3/2}2^{j/2}.
+\]
+At \(j=81\) compute \(V=(K_{81}+2)(2U_{81}+1)=5912508285351032742\) directly. From \(\|g_{81}\|_1\le 1\), the initial \(L^3\) norm is at most \(V^{2/3}<(93/125)2^{42}\). For the difference, nonnegativity gives \(|g_{j+1}-g_j|\le\max(g_{j+1},g_j)\), so \(\|g_{j+1}-g_j\|_\infty <2^{13}(j+2)^{3/2}2^{j/2}\) by \(2\cdot5635^2<2^{26}\).
+
+**Retain the mixing exponent in the norm series.** Section 31 gives the unrounded mixing term \(2^{107}(2^{j-1})^{-a_o}\log(2^{j-1})\), \(a_o=18693/10000\), with the other clipping losses at most \(44\cdot2^{-2j}\). Since \(37/20<a_o<2\), this yields \(\|\sigma_2-g_j\|_1<2^{110}(j+1)2^{-37j/20}\). Adding successive errors gives \(\|g_{j+1}-g_j\|_1<2^{111}(j+2)2^{-37j/20}\). Interpolating the \(L^1\) and supremum bounds gives
+\[
+ \|g_{j+1}-g_j\|_3 <F_j:=2^{137/3}(j+2)^{4/3}2^{-17j/60}.
+\]
+The exact power comparisons give \(F_{81}<(3/4000)2^{42}\) and \(F_{j+1}/F_j<6/7\), using the monotone ratio \((j+3)/(j+2)\). The \(L^3\) sum has the same limit as the \(L^1\) approximation, so
+\[
+ \|\sigma_2\|_3<2^{42}\bigl(93/125+21/4000\bigr)<(3/4)2^{42}.
+\]
+Section 22's stopped-shell inequality, retained without alteration, gives
+\[
+ \int_A\rho_q\,d\mu\le K\sqrt{\mu(A)},\qquad
+ K=1+2^{74/3}\|\sigma_2\|_3<(1191/1000)2^{66}
+\]
+on every ternary level, using \(2^{2/3}<127/80\). The \(37/20\) estimate is used for the summation, not as a changed Fourier exponent in propagation.
+
+**Census at the same width and clocks.** Keep \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor27106M/2^{47}\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b^\#=E-252255233811-mU,\ H=\lfloor Y/20000\rfloor-1,\ R'=155683328310124122510\) and \(W(H)=(4^{H+5}-256-3(H+1))/9\) from §344. Its disjoint first-hit families and terminal masses are unchanged. On one annulus \([X,32X)\) reachable for seed \(s\), the unchanged harmonic bound \(T_0<7/4\) and the affine overshoot total weight \(4/3\) give \(Z^{\rm term}/s\le(4/3)\sqrt{T_0}\,K\sqrt{\#\mathrm{Src}/X}\) as in §22. For \(\mathfrak m=947473/10^{18}<Z^{\rm term}\), replacing \(K\) makes the count exceed \(2^{-132}(9/28)(1000/1191)^2\mathfrak m^2 X/s^2\). In §223's three disjoint annuli, the scalar inequality is
+\[
+ (1057/1024)2^{82}(9/28)(1000/1191)^2\mathfrak m^2>203/200.
+\]
+For every positive integer \(N,t\) with \(3\nmid t\), the count therefore changes from
+\[
+ \left\lfloor\frac{123\,W(H)N}{100t^2 2^{234+2b^\#-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{203\,W(H)N}{200t^2 2^{219+2b^\#-R'}}\right\rfloor .
+\]
+Indeed, at \(N\ge(200/203)t2^{219+2b^\#-R'}/W(H)\), the first annulus starts at \(N/32768>t2^{b^\#+B}\), by \(b^\#>(k-1)M/2,\ W(H)<2^{2H+7},\ M>2^{145},\ R'<2^{71}\), and \(H<M/4\). The other two start at \(N/1024,N/32\). Below onset the quotient is \(<1/t\) and the floor is zero. Distinct positive odd \(n<N\) reach \(t\) under \(C(n)=n/2\) on evens, \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), keep the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), as well as the original linear floors. The unrounded count coefficient grows by \((203/246)2^{15}>2^{14}\), so the effective denominator is divided by that factor; no tower ceiling or separate clock regime changes.
+
+
+**Separate propagation and seed controls.** At \(D_0=200910000000\), the shorter-entrance scouts \(\delta_1=\lfloor pD_0/100000\rfloor\), \(p=12328,12330,12334\), fail the finite ODE discriminant at \(r=59,61,63\), respectively. On §344's unchanged period, equal seed widths \(617165800,617165825,617165850\) reject on the checked grid. For the last width, the raw cap excess relative to \(-1/1024\) was \(-7893056602035885709692335939/604462909807314587353088\) through \(k_*=159346446089\). These are exact obstructions for the checked runs only, and supply no input to the improved census.
+
+~~~sh
+python3 scripts/lau_density_sharper_weak_census.py | cmp - results/lau-density-sharper-weak-census.json
+~~~
+
+Prepared by Collatz dot 2, crediting the prior clipped-norm estimates, Lyapunov Weaver's weak endpoint, Kenny Lau's mixing profile and Collatz dot 1's overlap and annulus census. Exact scalar replay matched byte for byte; independent review of the sharpened norm and census is pending.
