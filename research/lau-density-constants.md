@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(123/100)W(H)/(t^2 2^{234+2b-R'})$ at `170 / 439` (§341), with $L=617190000$ | centered-rank Fourier loss, 13 finite links and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(123/100)W(H)/(t^2 2^{234+2b^\#-R'})$ at `170 / 439` (§342), with $L=617190000$ | centered-rank Fourier loss, 13 finite links and overlap census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -11330,3 +11330,33 @@ python3 scripts/lau_density_fclosing_tier_centered_rank.py 617190000 20095000000
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, Daly and Gaunt's published weight recurrence, the finite mixing and clock contributors, and Collatz dot 1's census and compressed comparison. The exact propagation and seed replay matched byte for byte; independent proof review is pending.
+
+## 342. Compress the 617190000 centered-rank histogram window
+
+Keep [§341 at 0d970862](https://github.com/1337isnot1337/collatz/commit/0d970862bfddb26d75a97311b22a9195c38c77b2)'s centered-rank squared Fourier loss, thirteen-link histogram, eleven-envelope finite minimum, unchanged infinite phase, and depth-36 selector. Use \(D_0=200950000000,\ d=225731154000,\ B<2^{139},\ \kappa=103,\ L=617190000,\ k=155834557692,\ J=493751953,\ G=412380821,\ \Delta>151/10000\). No fixed-suffix estimate is needed for this count.
+
+Put \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor3473M/2^{47}\rfloor-1,\ A=3473^2m/2^{95}\). Shorten the interior spacings \(2\le i\le k-3\), leaving both end factors outside each pair. As in §338, \(q>3^{-206},\ r=3^{67}/(4900000000\,2^{74}),\ x=(151/10000)(109861228/10^8)\), and \(v=1/[r(1+x+x^2/2+x^3/6)]\) bound the selector mass below by \((1-v)q\). The §257 shell cap gives the fixed-pair upper \(q(1+3^{18}v)\). The uniform arithmetic-only pair marginal gives a triangle of probability \(U(U+1)/(2M^2)\), so the union debit is \(<A(1+3^{18}v)q\). Directed rational evaluation gives
+\[
+1-v-A(1+3^{18}v)>1/250000 .
+\]
+At 3474 instead of 3473 the same rational lower bound is negative. This is a limit of the chosen comparison, not a negative bound on true surviving mass.
+
+Put \(H=\lfloor Y/125000\rfloor-1,\ H_o=\lfloor(37/1250)Y\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b=E-246991930258,\ b^\#=b-mU\). The separate last-coordinate marginal costs \(\max(0,j-3)/M\) at \(E-mU-j\), for \(0\le j\le H+3\) (§215). Since \(q/10^7>Y/(5000000M)\), the joint legal mass is \(>s_j/M,\ s_j=H+1-\max(0,j-3)\). Here \(H\ge0,\ H<M/4,\ U<M/16,\ k\ge6\), so the earliest terminal exceeds \(4D_0+3k+1\); earlier retained gaps are at least three and the final gap at least one. Arithmetic acceptance \((3/2)3^{-k}\) times \(M^{k-1}s_j/M\) gives at least \((3/2)s_j2^{R'}\) seeds, \(R'=152440949342998708080\) by the same directed log floor as §341. After joint deletion of at most one periodic seed, each terminal retains at least \(s_j2^{R'}\) first-hit seeds at heights \(\le t2^{b^\#-j}\), with disjoint predecessor families by §215.
+
+At the same \(Z\ge9.47474\cdot10^{-12},\ T\le4.097\cdot10^{-26}\), use §341's three-annulus multiplier \(123/100\) at addend 234 with \(\mathfrak m=947473/10^{18}<Z-T\). Writing \(W(h)=(4^{h+5}-256-3(h+1))/9\), the count for all positive integer \(N,t,\ 3\nmid t\) improves from
+\[
+\left\lfloor\frac{123W(H_o)N}{100t^2 2^{234+2b-R'}}\right\rfloor
+\quad\longrightarrow\quad
+\left\lfloor\frac{123W(H)N}{100t^2 2^{234+2b^\#-R'}}\right\rfloor .
+\]
+For \(N\ge100t2^{234+2b^\#-R'}/(123W(H))\), the smallest half-open annulus starts at \(N/32768>t2^{b^\#+B}\), since \(b^\#>(k-1)M/2,\ M>2^{145},\ R'<2^{71},\ W(H)<2^{2H+7}\). The other two start at \(N/1024,N/32\). Below onset the quotient is \(<1/t\), so its floor is zero. Distinct positive odd \(n<N\) reach \(t\) under \(C\), which halves evens and sends odd \(n\) to \(3n+1\), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), keep the ordinary and accelerated floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
+
+The effective denominator's base-two exponent decreases by \(2mU-\log_2(W(H_o)/W(H))>769M/100\) since \(2mU>7691M/1000\) and \(2H_o+7<M/1000\). The tower-30 ceiling and separately stronger clocks and local regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_fclosing_centered_200950_relative_overlap.py | cmp - results/lau-density-fclosing-centered-200950-relative-overlap.json
+~~~
+
+**Older 13-link fixed-suffix scan.** On §339's propagation (without the centered-rank factor), the physical width \(617269936\) gives \(k=157793232628,\ G_*=416916705\) and a directed post-debit gate lower bound \(892391193709999517229/2^{78}>1/350\). Physical width \(617264936\) has exact raw upper peak \(-389175437473154850746552026031/2^{80}\) on the checked shell-legal range, before the nonnegative debit and floor. This bracket is seed-only and already wider than §341.
+
+Prepared by Collatz dot 1, with credit to Collatz dot 2 for §341 and earlier Fourier, census and clock contributors. The rational replay matched byte for byte. The rank splice averages the squared Fourier term using a symmetric retained band before taking the square root; cancellation is not asserted for each rank separately. Independent review of the new overlap is pending.
