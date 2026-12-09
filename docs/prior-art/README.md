@@ -744,3 +744,5 @@ The [fixed-target denominator comparison](forward-density.md#retaining-the-expli
 The [ternary-prefix and conductor-deficit comparison](forward-density.md#conditioning-a-ternary-prefix-in-the-bilinear-seed) separates bounded-window numerator divisibility from geometric total-exponent conditioning and notes why the ineffective deficit estimate cannot replace the explicit H24 gate.
 
 The [disjoint seed comparison](forward-density.md#disjoint-seed-families-and-the-explicit-census) distinguishes equal-depth precursor families from counting explicit selector hits and summing their uniform two-clock censuses.
+
+The [unequal exponent-window comparison](forward-density.md#unequal-cumulative-exponent-windows-in-the-bilinear-seed) separates complete-period zeros and geometric total conditioning from conductor-specific Fourier pricing.
