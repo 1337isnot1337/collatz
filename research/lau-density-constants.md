@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§65), with $L=4683725000$ | Smaller squared-mass floor and two-split prefix projection; earlier regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§66), with $L=4599500000$ | Adaptive finite offset cutoff and rounded conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -2436,3 +2436,30 @@ python3 scripts/lau_density_grand33_two_split.py | cmp - results/lau-density-gra
 ~~~
 
 The replay composes §64 at 553e5ffb2e5a42be0c90c899b5aa22e8bc22ca71 with §§61 and 63. It stops after the fixed-period propagation, the overlap comparisons through the unit crossing, and the selected prefix and count. No full generator, Lean, or tests are invoked. Independent review is pending. Next: charge the finer-split loss at the actual conductor \(h\), rather than using the worst loss even where the unprojected product has larger savings. Prepared by Collatz dot 1; credit Collatz dot 2 for §64, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 66. Price the finite offset cutoff by the block's actual loss
+
+For the finite blocks in §64 write \(H_r\) for the histogram-height bound and \(c_r,p_r\) for the certified lower amplitude and upper incoming decrement. For a layer knot of length \(n\), allow \(X=n^\gamma\) subject to \(20\le X\le2n^2\). In §13's layer-cake step \(X\) enters the retained term by a factor of the form \(\sqrt{a+2C\log(X+c_0)}\) and the discarded term by a multiple of \(1/(X+c_0)\); all other factors at that knot are fixed. Thus smaller \(X\) need not give a better recurrence. For each \(r<65\) compute separate outward pairs
+\[
+ \alpha_r(\gamma)=\sqrt{H_r}\,M_{{\rm ret},r}(\gamma),
+ \qquad
+ \beta_r(\gamma)=H_r M_{{\rm rest},r}(\gamma)+w_{\rm half} I_r
+\]
+on \(\gamma\in\{1,1.02,1.04,1.05,1.06,1.08,1.10\}\), with \(I_r\) the unchanged cumulative degree deficit. For \(r\ge65\) use \(\gamma=21/20\). The pair is kept together throughout, so the Pythagorean head and discarded mass are bounds at the same cutoffs. In the first Jensen block, at the fixed certified \(M_{0,\rm eff}^{\rm lo}\) and initial decrement \(p_1\), minimize the upper endpoint of
+\[
+ \frac{\alpha_0(\gamma)^2}{4p_1^2}M_{0,\rm eff}^{\rm lo}
+ +\alpha_0(\gamma)\sqrt{M_{0,\rm eff}^{\rm lo}}+\beta_0(\gamma).
+\]
+For later finite blocks choose by the upper endpoint of \(\alpha_r(\gamma)(c_r+p_r)+\beta_r(\gamma)\). Endpoints are compared as exact dyadics including their exponents; comparing only their mantissas does not order the costs. This chooses a bound for the current step, not a claim of global optimality. The §57 finite proof and §60 square-mass handoff are rechecked for the actual chosen pairs.
+
+Keep §64's seed class, \(z_{\rm tail}=19/8\), \(z_r=123/8+(14/100)r\), \(p_1=74/10000\), and \(1/115\) selector reserve fraction. With \(D_0=4100000000000,\ \delta_1=505120000000,\ d=4605120000000\), the replay has \(\epsilon>1/240000\) and terminal net mass \(>1/10400000\). The square-mass floor \(2^{-26}\), individual decrement gates, terminal loss check, \(J_c=1326\) and \(B<2^{110}\) are unchanged. At this same period the fixed cutoffs \(X=n^{26/25}\) and \(X=n^{21/20}\) failed the finite discriminant at blocks 32 and 31 respectively; their failure does not imply a propagation obstruction.
+
+**Seed and count.** Use the unchanged rounded §58 phase schedule, without the §65 prefix credit, at \(L=4599500000\). The strict gate \(\mathcal S>k+d/2+71\) first passes at \(k=2953639330726 (margin greater than \(0.0578\))\). As before the good-set comparison and the two §43 arrays supply a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-4681407579855=E-\lfloor k\log_2 3\rfloor\).
+
+For every positive integer \(N,t\), \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{206+2b_{65}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). Write \(C(n)=n/2\) for positive even \(n\) and \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps respectively, with \(u=\log(n/t)\); the earlier floored linear clocks still hold. If \(N\ge t2^{201+2b}\), take \(X=N/32>s2^B\) as \(b>2^{110}>B\). The §40 census and \((89\cdot10400000)^2<2^{60}\) give \(>2^{-196}X/s^2\) starts; otherwise the floor is zero since the quotient is \(<1/t\). The check \(201+2b<8k3^L<2^{2^{33}}\) preserves the tower ceiling, and \(L+3\le L_{65}\), \(k<2(k_{65}-1)\) imply \(8k3^L<4(k_{65}-1)3^{L_{65}}<206+2b_{65}\). Preserve separate local and clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_adaptive_offset.py | cmp - results/lau-density-grand33-adaptive-offset.json
+~~~
+
+The deterministic replay uses §64 at 553e5ffb2e5a42be0c90c899b5aa22e8bc22ca71 and §58's rounded conductor, and stops after one adaptive propagation and one seed/count comparison against §65 at 003adfb3ee2bea2e37964344f5de5206585f84e4. No full generator, Lean, or tests. Independent review is pending. Next: allow cutoff choices by knot instead of imposing the same exponent across a block, and measure which finite losses remain dominant. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and the comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
