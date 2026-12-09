@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§150 separates the geometric degree cost from the histogram mixing and checks the signed short-prefix period 3,962,511,300,000. Next: close its seed gate.
+
 §149 propagates the §139 shifted mass and §138 short-prefix gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §148 uses the full §147 margin to retain its seed count at four lower terminals. Next: transfer the gain to the next verified narrower seed.
@@ -5105,3 +5107,32 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2619885967255 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. The scripted looser mass floor is 1/3200000000 (addend 218); the stated addend 217 follows from the displayed outward-rounded mass bounds and the exact square comparison. At the same interval, prefix cut and taper, the attempted smaller \(D_0=3525000000000\) stops at the finite discriminant \(r=44\), not the seed bound; this does not rule out another taper. At the older long-prefix period \(3970936200000\) and \(L=4158000000\), the separate search stops at the gate with signed charge-71 crossing budget \(-18823109581142965631582279332460915/1208925819614629174706176\). Neither obstruction is a global lower bound on width or depth. Next: check the smaller-period seed and propagate §143's signed grade debit. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 150. Separate the geometric degree debit from histogram mixing
+
+Use §139's shifted raw mass \(724474/10^9\) and §143's signed 920-letter prefix. This section changes the phase-3 propagation inequalities, not the seed class. Let \(d_i\) be the geometric block lengths after handoff \(i=0\), \(g=101/100\), and \(d_{i+1}/d_i\in[g,g_+]\), with the inherited upper ratio \(g_+\). Write \(f_i=\sqrt{d_i\log d_i}\), \(\Delta_i\) for accumulated widths before block \(i\), and \(c_{\rm blk}\) for the old bound \(u_i\le c_{\rm blk} f_i\). Set \(B=\Delta_0/f_0\), \(A=c_{\rm blk}/(\sqrt g-1)\) and \(\rho=1/\sqrt g\). The old constant \(A+B\) can be replaced by
+\[
+ \Delta_i/f_i\ \le A+(B-A)\rho^i .
+\]
+Indeed \(f_{i+1}\ge\sqrt g\,f_i\) and \(\Delta_{i+1}\le\Delta_i+c_{\rm blk}f_i\); induction uses \(A=\rho(A+c_{\rm blk})\). In particular \(\max(A,B)\) suffices at every \(i\). Outward bounds on \(A,B\) may be substituted in the convex combination.
+
+On the checked profile \(B<A\). With \(w_{\rm half}\) from §143 take \(H_\infty=w_{\rm half}(2A+1/\sqrt{d_0})\) and \(\xi=2w_{\rm half}(A-B)/H_\infty\in[0,1]\). Then \(H_i\le f_i H_\infty(1-\xi\rho^i)\). Relative to the flat \(H_\infty\) envelope, the return contribution to \(\alpha_i\) gains \(1-\xi\rho^i/2\) by \(\sqrt{1-z}\le1-z/2\), and the discarded mixing contribution to \(\beta_i\) gains \(1-\xi\rho^i\). The respective geometric sums replace \(1/(1-r)\) by \(1/(1-r)-\xi/(2(1-r\rho))\) and \(1/(1-r)-\xi/(1-r\rho)\). The entrance \(\alpha\) for the lagged debit gains \(1-\xi/2\). All subtracted quantities use lower rational enclosures; the main series use upper ones. In particular \(r\) is a fixed upper envelope for the positive decay powers at each level, not a lower estimate of the actual sequence.
+
+**Degree debit.** This term carries \(w_{\rm half}\), not a histogram norm. For \(x=u_i+1\) and \(h(y)=y^2/(4d_i+2y)\), the §48 Chernoff estimate summed on the integers gives
+\[
+ I(x)\le \frac{2e^{-h(x)}}{1-e^{-h'(x)}}\le 2e^{-h(x)}(1+1/h'(x)),
+\]
+since \(h\) is convex and \(1/(1-e^{-a})\le1+1/a\) for \(a>0\). The geometric cutoff satisfies \(x\ge\sqrt{4.02\cdot0.85\,d_i\log d_i}\) and \(x\le\sqrt{4.02\cdot0.85\,d_i\log d_i}+2\). The replay checks \(x\le d_i/100\) at the initial length using the upper expression, and its ratio to \(d_i\) decreases thereafter. Hence \(h(x)\ge0.85\log d_i\), \(h'(x)\ge x/(4d_i)\), and \(1+4d_i/x\le f_i\) from \(f_i\ge2,\log d_i\ge8\). Thus
+\[
+ w_{\rm half} I(x)\le 2 w_{\rm half} f_i d_i^{-17/20}.
+\]
+Sum this degree debit separately at ratio \(r_{\rm deg}=g^{-7/20}\sqrt{1+\log(g_+)/\log(d_0)}\). The discarded mixing contribution uses \(r_{\rm mix}=g^{-1/2}\sqrt{1+\log(g_+)/\log(d_0)}\) and its own histogram correction. The return ratio is the inherited \(g^{1/2-A_b}(1+\log(g_+)/\log(d_0))^{3/4}\). No histogram correction is claimed on the degree term itself.
+
+**Exact propagation.** At \(D_0=3527500000000,\ \delta_1=435011300000,\ d=3962511300000\), take the finite taper \(15+0.31r-(27/16)\max(0,104-r)/104\), entrance decrement \(850/100000\), suffix \(513/256\), and continuous knot choices when \(r<410\). Keep the charge-80 reserve, 257 weighted/129 unweighted slabs, 510 finite blocks and 920 terminal offsets. For these same parameters the old lagged lower budget is \(-1180485805437459384434703791062143065191677133695158977584895\cdot2^{-235}\), which does not certify positive mass. Under the separated debit the replay gives \(Z_{\rm final}\ge1.13280\cdot10^{-12}\), \(T\le2.713\cdot10^{-26}\), \(J_c=1431,\ B_{\rm reach}<2^{143}\), and the unchanged 170/439 clocks. In particular the net mass exceeds \(1/900000000000\), sufficient for census addend 234 if a compatible bridge passes. With only the entrance decrement changed to \(855/100000\), the same checks give \(Z_{\rm final}\ge3.45765\cdot10^{-12}\) and \(T\le2.713\cdot10^{-26}\); the net exceeds \(1/290000000000\). Since \((89\cdot290000000000)^2<2^{90}\), this gives potential census addend 231. The two profiles use the same seed inputs: \(D_0,d,q,H_0,\epsilon\) and all windows are unchanged, since the initial packing bound is computed before the recurrence and the reserve is fixed. These are propagation improvements, not yet new predecessor counts.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_shift724474_geometric.py --propagation | cmp - results/lau-density-grand33-shift724474-geometric-prop.json
+python3 scripts/lau_density_grand33_extend510_shift724474_geometric.py --propagation --p855 | cmp - results/lau-density-grand33-shift724474-geometric-p855.json
+~~~
+
+The replay stops after the exact finite and infinite histogram ledger and terminal clock guards; it does not search the seed in this mode. Independent review pending. Prepared by Collatz dot 2; credit the §13 histogram and mixing contributors, §48 signed deficit and §111 lagged tail contributors, Kenny Lau and Lech Mazur.
