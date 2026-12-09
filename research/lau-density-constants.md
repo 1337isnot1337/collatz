@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§100 verifies the longer finite histogram at period 4,038,335,400,000 with 170/439 and a smaller conditional census charge. Next: close the compatible seed gate before changing the count.
+
 §99 widens the shared greedy depth grid to lower the actual common window to 4,215,679,936 on §93's period. Next: scan seed depths jointly with the shell check, and carry the shorter window to the adaptive period.
 
 §98 closes the equal-window bridge at the adaptive period. Next: lower the depth with the retuned initial decrement and compose the shorter window; compare with the all-short route.
@@ -3482,3 +3484,20 @@ python3 scripts/lau_density_grand33_fine33_all.py 4215675000 all wide
 ~~~
 
 The first replay stops after the same propagation, the nominal ordinary crossing and the enlarged shared W1 and shell gate; the second stops at the stated gate exception. No Lean, tests, CI or full generator. The two shifted points above are exploratory obstructions only, not part of this certificate. Independent review pending. Next: jointly scan exact affine pieces of the shell and high-conductor margin as \(k\) varies, and compose with §97 when the matching seed gate is verified. Prepared by Collatz dot 1; credit Collatz dot 2 for §§93 and 97, the §80 audit lanes and Neon, and the H24, §77 W1/W2 and disjoint-census contributors.
+
+## 100. Extend the finite histogram before the geometric handoff
+
+Use §97's three adaptive spacing caps and §93's suffix mask, with 65 weighted and 33 unweighted slabs, first decrement bound \(p_1=760/100000\), and fixed reserve \(\operatorname{hi}_{\rm dyadic}(1/1629999999)\). Since \(3^{66}>1630000000\cdot 2^{74}\), the selector still permits charge 79. At \(D_0=3595000000000\), the first finite length is \(\delta_1=443335400000\) and the selector period is \(d=4038335400000\). Take 360 finite blocks, and from \(J_1=361\) use the same geometric tail with 920 terminal offsets, so \(J_c=1281\) and \(J_c-J_1\ge900\) as required by the segmented clock. The change from 305 to 360 replaces a portion of the loose geometric loss sum by individually evaluated finite losses. The original finite inequalities, handoff comparisons, and terminal tests are rechecked; a lower auxiliary amplitude guard \(c_r>10^{-5}\) is lawful by §57's strict discriminant comparison and does not replace any tail condition.
+
+The replay checks \(Z_{\rm final}>2^{-32}\), a downward lower enclosure \(Z_{\rm final}\ge1.14038\cdot10^{-8}\), \(T\le5.127\cdot10^{-16}\), and the larger reachability cap \(B<2^{118}\). Hence the terminal mass exceeds \(1/89000000\). The raw accelerated and ordinary clock bounds are \(169.8076\) and \(438.9461\). The same parameters with 330 finite blocks fail the square-mass inequality with certified lower enclosure \(-487990044088004549732278789574901587289317993992678112392950\cdot2^{-225}\); that lower budget is a lower enclosure, not an upper bound on the true propagated mass. Below, the 330-block replay stops at that check before evaluating any downstream clocks.
+
+Conditionally on the §98 projected gate \(\mathcal S-k-d/2-79+G>1/512\) with \(G=\lfloor J+P_J-\mathcal S\rfloor\) and its seed-height, first-hit and disjointness checks, put \(Q=(k-1)L-k-158\), \(R=k-11+\lfloor19Q/12\rfloor\) and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Since \((89\cdot89000000)^2<2^{66}\), the unchanged census gives \(>2^{-202}X/s^2\) per seed. With \(b-R>2^{118}+5\), choose \(X=N/32\) for \(N\ge t2^{207+2b-R}\) and sum at least \(2^R\) disjoint sets; below this onset the quotient is \(<1/t\). This would give \(\lfloor N/(t^2 2^{207+2b-R})\rfloor\) distinct positive odd starts \(n<N\) for all positive integer \(N,t\) with \(3\nmid t\), compared to \(\lfloor N/(t^2 2^{218+2b_{98}-R_{98}})\rfloor\) in §98. A strict improvement follows when \(L+2\le4215650000,\ k<2(k_{98}-1)\) by the same upper and lower exponent estimates. Pending this bridge, no new denominator is claimed.
+
+For the ordinary map \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, and the odd map \(S(n)=(3n+1)/2^{v_2(3n+1)}\), the same conditional starts reach \(t\) and its odd part, respectively, with the §98 clocks \(\lfloor 3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), \(u=\log(n/t)\), and the original linear clocks. The other regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_h24_extended_histogram.py | cmp - results/lau-density-h24-extended-histogram.json
+python3 scripts/lau_density_h24_extended_histogram.py --330 | cmp - results/lau-density-h24-extended-histogram-330.json
+~~~
+
+Both deterministic replays stop after the relevant propagation or obstruction check, not after a seed search. Independent review pending. Prepared by Collatz dot 2; credit the H24 teams, §80 window contributors and audit lanes, Collatz dot 1 for the projected bridge and disjoint census, Kenny Lau and Lech Mazur.
