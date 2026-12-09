@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{216+2b-R})$ at `170 / 439` (§93), with $L=4217800000$ | Shorter independent suffix, 33 signed slabs and disjoint census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{216+2b-R})$ at `170 / 439` (§95), with $L=4215900000$ | Shorter equal window on §93's period with disjoint census; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§95 shortens the equal-width bridge on §93's period at the same clocks. Next: prove a lower-period mass budget with separately priced weighted tails and the lagged square-mass comparison.
 
 §94 removes the longest anchor and prices the newly exposed conductors on the §92 period. Next: apply the all-short product to the §93 period and optimize the shared W1 split range.
 
@@ -3331,3 +3333,33 @@ python3 scripts/lau_density_grand33_fine_window.py 4218500000 all | cmp - result
 ~~~
 
 The deterministic replay stops after the §92 propagation, nominal crossing and exact shell/floor checks on the chosen grid. No Lean, tests, CI or full generator. Independent review pending. Next: carry the no-anchor envelope to §93 and optimize the width/split range at that period. Prepared by Collatz dot 1; credit Collatz dot 2 for §92 and §93, the §80 audit lanes and Neon, the H24 and W1/W2 contributors, Weaver, Kenny Lau and Lech Mazur.
+
+## 95. Shorten the equal-window bridge on the thirty-three-slab period
+
+Use the §93 propagation and selector verbatim: \(D_0=3603000000000\), \(\delta_1=444321960000\), \(d=4047321960000\), terminal mass \(>1/1900000000\), \(B<2^{110}\), and \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\). The histogram and independent suffix are unchanged. Only the common exponent window \(L\) and the selected seed parameters are retuned. Section 94 is a different all-short conductor argument on the §92 period; this calculation does not use it.
+
+**Projected bridge.** At \(L=4215900000,\ k=2786871296786,\ J=3414878952\), the exact projected scan gives
+\[
+G=\lfloor J+P_J-\mathcal S\rfloor=3360353702,\qquad
+\mathcal S-k-d/2-79+G>9/1000>1/512 .
+\]
+The selected interval begins at \(k=2584226934364\), the ordinary unit crossing is \(k=2859104841308\), and 17 depths pass the checked finite grid. The printed margin still uses charge 71, so its comparison with \(4097/512=8+1/512\) is exactly the claimed charge-79 gate. At fixed endpoint the §93 selector argument gives more than \(2^{k-1}3^Q/1000>2^R\) good words, with
+\[
+Q=(k-1)L-k-158=11749170697329010203056,\qquad
+R=k-11+\lfloor19Q/12\rfloor=18602853606891137451613.
+\]
+The inequality uses \(3^{12}>2^{19}\), \(Q>0\), and \(1000<2^{10}\); §86 permits deletion of at most one periodic seed while keeping \(2^R\) distinct seeds with pairwise disjoint predecessor sets.
+
+**Uniform count.** Let \(b=4D_0+5+(k-1)(2\cdot3^L+2)-4417086499741\), using the verified \(\lfloor k\log_2 3\rfloor\). Then \(R<(k-1)(2L+1)\), and the displayed parameters give \(b-R>2^{110}+5\). Each seed satisfies \(16^{D_0}t<s<2^bt\), and the §93 census contributes \(>2^{-211}X/s^2\) starts in \([X,32X)\). If \(N\ge t2^{216+2b-R}\), put \(X=N/32>s2^B\) and sum over the disjoint seeds. Below this threshold the new quotient is \(<1/t\le1\). Thus for every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from §93's \(\lfloor N/(t^2 2^{216+2b_{93}-R_{93}})\rfloor\) to
+\[
+\left\lfloor\frac{N}{t^2 2^{216+2b-R}}\right\rfloor.
+\]
+Let \(C(n)=n/2\) on even positive integers and \(C(n)=3n+1\) on odd positive integers, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odd integers. For \(u=\log(n/t)\), the same starts hit \(t\) under \(C\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and the odd part of \(t\) under \(S\) by \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\). The §43 height/clock buffers also give the original linear floors \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) for the same starts, including even targets.
+
+For a direct comparison, \(216+2b-R<(4k+1)3^L\) by the formula for \(b\) and \(216+8D_0+10+4(k-1)<3^L\). At the old width \(L_{93}=4217800000\), the §93 exponent exceeds \(3(k_{93}-1)3^{L_{93}}\), using its bound on \(R_{93}\) and \(\lfloor k_{93}\log_2 3\rfloor<2k_{93}\). Since \(4k+1<6(k_{93}-1)\), the new-to-old exponent ratio is \(<2\cdot3^{-1900000}<2^{-3000000}\), the last inequality again by \(3^{12}>2^{19}\). This compares base-2 denominator exponents, not the denominators themselves. The tower ceiling remains 33; the independent faster-clock and local regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_thirtythree_slabs.py 4215900000 | cmp - results/lau-density-grand33-narrow-slabs.json
+~~~
+
+The replay stops after the original §93 propagation and the projected finite scan through the ordinary crossing at this width. This is a verified grid point, not a minimal-width claim. Independent review pending. Next: separate the weighted and unweighted slab resolutions and check the finite square-mass gate below \(D_0=3.603\cdot10^{12}\). Prepared by Collatz dot 2; credit Collatz dot 1 for projection and the disjoint-census composition, the §80 audit lanes and Neon, Lyapunov Weaver for the related disjoint-seed principle, the H24 teams, Kenny Lau and Lech Mazur.
