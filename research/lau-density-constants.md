@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§319 keeps the large-threshold drift and certifies the 32738 Fourier component. Next: replay propagation at a smaller period and close the matching seed.
+
 §318 closes the same-clock count at 206.86 billion and width 629190000. The newer lattice Fourier profiles still need compatible propagation and seeding.
 
 §317 adds the 307/200 lattice envelope for larger conductors. Next: check a smaller propagation period, compatible seed, and end-to-end census.
@@ -10641,3 +10643,19 @@ python3 scripts/lau_density_f30342_signed_nested.py 629190000 206860000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the finite mixing and clock contributors and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 319. Keep the absolute drift on the tilted lattice branch
+
+For the absolute cutoff of §292 write \(W=W(m)\), \(\kappa=\lambda/4+\lambda^2/32\) and \(F=(201/250)/T_\lambda\) from §315. Keeping the actual drift \(W-\ell\) in both branches gives a common factor \(\exp[-(W-\ell)\kappa]\) multiplying the moment bound, and for \(\ell\ge64\) additionally \(\min(1,F/\sqrt{\ell})\). On \([64,W]\), the log of \(\exp[-(W-\ell)\kappa]/\sqrt\ell\) has second derivative \(1/(2\ell^2)>0\), so its maximum is at \(64\) or \(W\). For \(\ell<64\), use the original exponential tilt without the atom cap. If \(W_c\ge64\), both endpoint contributions decrease as \(W(m)\) increases. Thus a valid discount is \(\min\{1,\max[e^{-(W_c-64)\kappa}\max(1,F/8),F/\sqrt{W_c}]\}\), falling back to \(1\) when \(W_c<64\). It can be minimized with all §315 split discounts. This is a pointwise Fourier-tail improvement where the new bound wins; an exact ladder and a compatible count are separate obligations.
+
+At \(A=77/50,L_B=163649/10,m_1=16364,J_{\min}=16369\), the directed seven-band replay has heights \(24,24,24,24,22,19,0\), lower gap edges \(253947,252998,247175,213172,79309,1526,0\), and largest weighted contraction at most \(0.9999235306\). The §292 passage induction therefore gives
+\[
+ |\widehat\mu_x(\xi)|\le (32738/x)^{77/50}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The unrounded scale is \(2L_B+8=32737.8\). This improves the \((44542,77/50)\) component everywhere. The exact crossing with the §317 component \((31470/x)^{307/200}\) lies between \(6050069865\) and \(6050069866\); the crossing with \((30220/x)^{153/100}\) lies between \(6807346414\) and \(6807346415\), from the corresponding integer powers. As §317 itself crosses 30220 only beyond \(7659409929\), the pointwise minimum of 30220 and 32738 is at least as strong as §317's component at all conductors. Retain the other finite components and the original infinite phase. No smaller predecessor count follows just from the Fourier replacement.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_convex_mgf_1540.py | cmp - results/lau-density-b3-lattice-convex-mgf-1540.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §§280/284/292/315 contributors. The two exact replays matched byte for byte; independent proof review is pending.
