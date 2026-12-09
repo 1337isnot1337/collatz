@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{203+2b})$ at `170 / 439` (§81), with $L=4300000000$ | Coupling-free window, tapered slabs and rounded unprojected seed; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{208+2b})$ at `170 / 439` (§82), with $L=4280000000$ | Coupling-free window, steeper tapered slabs and rounded unprojected seed; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§82 steepens the finite taper, lowering \(D_0\) to \(3645000000000\) and \(L\) to \(4280000000\) at 170/439. Next: retune the taper length and independent starting suffix.
 
 §81 composes §80's window with tapered §78 masks at \(D_0=3650000000000\) and \(L=4300000000\); the exact uniform denominator improves at unchanged 170/439. Next: retune finite widths and evaluate projected seed options at the new period.
 
@@ -2915,3 +2917,26 @@ python3 scripts/lau_density_grand33_tapered_window.py | cmp - results/lau-densit
 ~~~
 
 The deterministic replay starts from the §78 propagation and §80 window lower bound at c50a37275cef6dc9fdc71b3a9f80e138932aed26 and stops after the selected propagation, conductor and census checks. It does not audit the window certificate or search for the optimal taper. No Lean, tests, CI or full generators are used. Independent review of the composition is pending. Next: optimize the width prices across finite blocks while the shared-path conductor is checked separately. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, Robbins, Kenny Lau, Lech Mazur and the H24 team.
+
+## 82. Steepen the early H24 taper at the smaller period
+
+Keep §81's coupling-free window, atom slabs, independent suffix \(z_{\rm tail}=17/8\), spacing \(g=1.1225\), selector reserve \(1/115\), and 305 finite blocks. Set
+\[
+ z_r=15+r/4-\tfrac32\max(0,75-r)/75,\qquad 0\le r<305.
+\]
+As in §81, use the outward ceiling of \(z_r+\sqrt{z_r^2+4d_rz_r}\) as the integer mask width, and carry that actual width into every later histogram and the phase-3 entrance. For \(D_0=3645000000000,\ \delta_1=449064000000,\ d=4094064000000\), the replay gives \(J_c=1326,\ B<2^{110},\ \epsilon>1/240000\), pre-mask square mass \(>9.23746\cdot10^{-9}\), and net terminal square mass \(>1/112000000\). The smaller mass is charged to the census, not ignored. In the exploratory finite scan, taking the original §81 taper at this smaller period fails the \(2^{-32}\) square-mass gate; taking the steeper taper at \(D_0=3640000000000\) also fails that gate. These are obstructions only to those parameter choices.
+
+The unprojected rounded §58 gate \(\mathcal S>k+d/2+71\) first passes at \(k=2150093976647\) for \(L=4280000000\), with strict margin \(>0.18636\). The §43 arrays give a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\) with
+\[
+ b=4D_0+5+(k-1)(2\cdot3^L+2)-3407818326011,\qquad
+ 3407818326011=\lfloor k\log_2 3\rfloor .
+\]
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{203+2b_{81}})\rfloor\) to at least \(\lfloor N/(t^2 2^{208+2b})\rfloor\). Here \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, respectively. The original floored linear clocks and stronger separate regimes are unchanged.
+
+Indeed, if \(N\ge t2^{208+2b}\), take \(X=N/32>s2^B\), using \(b>2^{110}>B\). Squaring the §40 census inequality and using \((89\cdot112000000)^2<2^{67}\) gives \(>2^{-203}X/s^2\) starts. Below the onset the new floor is zero since its quotient is \(<1/t\le1\). Even with the extra five census bits and larger \(k\), \(208+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{81}\), and \(k<2(k_{81}-1)\) give \(208+2b<4(k_{81}-1)3^{L_{81}}<203+2b_{81}\). Thus the exact denominator decreases without changing the tower ceiling.
+
+~~~sh
+python3 scripts/lau_density_grand33_tapered_3645.py | cmp - results/lau-density-grand33-tapered-3645.json
+~~~
+
+The deterministic replay uses §81 at 7e4989db8ab6ef633fe9f1835889feb0914afd57 and stops after the displayed propagation, the exact bucket scan for one window, and its census comparison. No Lean, tests, CI or full generators. Independent review pending. Next: vary the length of the tapered region and jointly retune the independent suffix width. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, and Robbins, Kenny Lau, Lech Mazur and the H24 team.
