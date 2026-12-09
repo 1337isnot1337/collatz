@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{205+2b})$ at `170 / 439` (§68), with $L=4582000000$ | Knotwise finite offset cutoff and rounded unprojected conductor; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{205+2b})$ at `170 / 439` (§69), with $L=4579575000$ | Knotwise finite cutoff and three-split prefix projection; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§69 uses three Weyl splits and two conductor shells at the §68 period, verifying \(L=4579575000\) at unchanged 170/439. Next: choose the split boundaries on a larger grid using certified band debits.
 
 §68 assigns cutoffs per knot, preserving the paired return and discarded bounds. The accepted period is \(D_0=4080000000000\) with \(L=4582000000\) at unchanged 170/439. Next: replace the exponent grid by an exact clipped minimizer for the linearized price, then check composition with the conductor-shell route.
 
@@ -2522,3 +2524,47 @@ python3 scripts/lau_density_grand33_knot_offset.py | cmp - results/lau-density-g
 ~~~
 
 The deterministic replay uses §66 at fbfa277ae1b50529c83d5a74ba83d1e5d65cb580 and the older §58 unprojected conductor at the new period; the comparison baseline is §67 at 4dc7db210c23ec52d5eaa1230e5b1e0368c4e392. It stops after one propagation and one seed and count certificate; no Lean, tests, full generator, or CI. Independent review is pending. Next: use the closed-form minimizer for each linearized knot price rather than an exponent grid. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 69. A third Weyl split extends the projected H24 prefix
+
+Keep §68’s knotwise propagation, selector and census: \(D_0=4080000000000\), \(d=4582656000000\), \(J_c=1326\), \(B<2^{110}\) and net terminal mass \(>1/41000000\). Use the §61 ordinary envelope \(B_L(h)\), and refine the §67 split assignment without changing the phase schedule inside the finer progressions.
+
+Put
+\[
+ R=\left\lfloor\frac{125(L-60)}{237}\right\rfloor+1,\quad
+ P=\left\lfloor\frac{3(L-60)}5\right\rfloor+1,\quad
+ J=\left\lfloor\frac{33(L-60)}{50}\right\rfloor+1.
+\]
+Project \(J\) digits by §63. Write \(q_w=J-P,\ q_m=P-R\) and \(h_0=\lceil3d/2\rceil\). On each conditioned cell the first \(q_w\) factors use split \(J-1\), the next \(q_m\) use split \(P-1\), and all the others use split \(R-1\). Indeed the fixed exponent residues in the event \(3^J\mid A\) have depths \(J-i\); at the two boundaries these drop to \(P-1\) and \(R-1\), respectively. The same W2 class estimate before averaging applies separately at all three depths. For \(s=P,J\), the finer estimate uses \(a_s=\lfloor(L-(s-1)-60)/2\rfloor\), degree \(\lfloor(x-1)/s\rfloor\) at conductor \(x\), §54’s arithmetic saving and explicit phase subtraction, and §58’s rounded W1 losses.
+
+The replay checks the finer saving relative to \(B_L(x)\) on every intersecting conductor bucket for each split. The debit bounds are
+\[
+\begin{array}{c|cc}
+ &x\ge\lceil 2d/3\rceil &x\ge h_0-(J-R)+1\\
+\hline
+ P-1 &3/5&1/8\\
+ J-1 &2&7/20 .
+\end{array}
+\]
+Both ranges end at \(d+k\); the scan checks through the first below-unit bucket so it covers that endpoint. Here a debit means that the finer split’s lower saving is at least \(B_L(x)\) minus the stated rational. As in §65, \(k+L-J+1>m_3\) puts all restricted factors in the critical range, and \(k+L-(J-R)+1\ge\lceil 2d/3\rceil\) puts all finer factors in the checked range. At \(h\ge h_0\) use high-shell total debit \(D_{\rm hi}=7q_w/20+q_m/8\). At \(h<h_0\) use \(D_{\rm lo}=2q_w+3q_m/5\). The §67 telescope gives
+\[
+ \Sigma(h_0)-\mathcal S
+ \ \ge\ (d+k-h_0)\big(B_L(d+1)-B_L(h_0+1)\big)
+ \ \ge\ (66q_w+19q_m)/40 = D_{\rm lo}-D_{\rm hi};
+\]
+the last inequality is checked in exact grid units. Thus the saving is uniformly at least \(\mathcal S-D_{\rm hi}\) after projection, and a sufficient strict gate is
+\[
+        \mathcal S>k+d/2+71-G,\qquad
+        G=\left\lfloor J-\frac{7q_w}{20}-\frac{q_m}{8}\right\rfloor.
+\]
+This floors the credit, not the required saving. The exact zeros, \(3^{k-J}\) lift count, §62 selector threshold, and disjoint height intervals are unchanged.
+
+**Exact seed and count.** For \(L=4579575000\), the replay uses \(J=3022519461\), \(G=2884803720\) and first strictly passes at \(k=3208752306675\), with \(\mathcal S-k-d/2-71+G>0.0061769\). On this same base envelope, window and \(k\), the §67 two-split credit \(\lfloor P-(P-R)/8\rfloor\) misses by more than \(10^8\). The §43 arrays and §68 selector provide a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\), where \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5085752080182=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{205+2b_{68}})\rfloor\) to \(\lfloor N/(t^2 2^{205+2b})\rfloor\). Let \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds; on positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps respectively, where \(u=\log(n/t)\). The original floored linear clocks and stronger separate regimes are unchanged. For \(N\ge t2^{205+2b}\), take \(X=N/32>s2^B\) because \(b>2^{110}>B\). The §68 census yields \(>2^{-200}X/s^2\) starts in \([X,32X)\). Otherwise the argument of the new floor is \(<1/t\le1\). The replay checks \(205+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_{68}\) and \(k<2(k_{68}-1)\); these imply \(8k3^L<4(k_{68}-1)3^{L_{68}}<205+2b_{68}\).
+
+~~~sh
+python3 scripts/lau_density_grand33_triple_prefix.py | cmp - results/lau-density-grand33-triple-prefix.json
+~~~
+
+The replay composes §68 at 4662e00c1185fbf20074548761ac750f3ea49185 with §§61, 63 and 67. It checks one propagation, the shell comparisons at both finer splits through the unit crossing, the telescope and the selected prefix and density. It invokes no full generator, Lean or tests. Independent review is pending. Next: optimize the split boundaries using a finite grid of certified high-shell debits. Prepared by Collatz dot 1; credit Collatz dot 2 for §68, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
