@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Zero-Case-3 `B3` + full stack, audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{36}}}$** (**$-127$ bits**, 12-phase VMVT, §42); **$2^{2^{2^{47}}}$** (1-step); **$2^{2^{2^{42}}}$** (Weyl) | Zero-Case-3 `B3` ($\log_2 B_F(b) < 41.42$) + Balanced-Prefix $n_0 = 2^{36}$ + §34 stack + §10 12-phase VMVT (§42) |
-| Exact uniform quadratic count (B3) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{180+2b})$ at `170 / 439` (§48), with $L=21880000000$ | Sharper finite degree deficit, squared-mass tail, and rechecked seed bridge; independent review pending |
+| Exact uniform quadratic count (B3) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{194+2b})$ at `170 / 439` (§50), with $L=21240000000$ | Sharper starting loss and selector reserve, tower 35; independent review pending |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§50 further lowers the exact tower-35 uniform denominator at 170/439 by combining a sharper starting-block tail, the actual selector-measure threshold, and §49's triangular seed coefficient.
 
 A fixed-period B3 bridge now reaches the tower-35 ceiling at 170/439; see §49.
 
@@ -1947,3 +1949,37 @@ python3 scripts/lau_density_b3_triangle_sum.py | cmp - results/lau-density-b3-tr
 ~~~
 
 The inputs are the §48 schedule pinned at e7ea5fccf914ce0abe66f4ea6d4ae68be9f0eef3 and one sharpened 12-phase conductor pair. The replay stops after its integer density checks; it uses no Lean, test suite, or full generator. Independent review is pending. Next: reprice the Weyl coefficient in separate conductor intervals so that the widest interval does not set the loss at every conductor. Prepared by Collatz dot 1; credit Collatz dot 2 for §48, the §42 bilinear/VMVT and audit teams, Kenny Lau and Lech Mazur.
+
+
+## 50. Sharper starting-block tail with a smaller selector reserve
+
+Keep §48's finite degree-loss bound, squared-mass tail and templates, the B3-effective and B5-o Fourier profiles, and §47's segmented clocks. The initial window remains the \(q=3^{13}\) class \(1205075\) and offset \((19/32,161/256]\). Lower \(D_0\) from \(38\cdot2^{40}\) to \((147/4)\cdot2^{40}\), so \(\delta_1=4978148845918\) and \(d=45385201166686\), and lower the starting degree parameter \(z_0\) from 7 to 5. Leave the finite degree schedule \(17+(14/100)r\), the 280 finite blocks, and \(J_c=1241\) unchanged.
+
+**Starting-block price.** For the sum \(Y\) of \(\delta\) independent \(\operatorname{Geom}(1/2)\) variables on \(\{1,2,\ldots\}\), use the pointwise bound from the proof of §§39 and 48:
+\[
+  \Pr(|Y-2\delta|\ge x)\ \le\
+  \frac{5\sqrt{\delta}}{4x}\exp\!\left(-\frac{x^2}{4\delta+2x}\right)
+  \quad(\delta\ge2^{36},\ 128\le x\le\lfloor\delta/64\rfloor,\ x\in\mathbb Z).
+\]
+Both starting atoms \(p_{2\delta\pm x}\) are bounded by \((3/10)\delta^{-1/2}\exp[-x^2/(4\delta+2x)]\). As the tails proceed away from those atoms, the successive mass ratios do not increase (§37). The sum on each side is at most its starting atom times \((65/32)\delta/x\), and \((3/5)(65/32)<5/4\). This bound is for the whole event at that cutoff, not a central-range truncation of the probability; the restrictions on \(x\) only govern where the starting atoms are evaluated. Hence no extra far-tail remainder is needed here. Apply this at \(\delta=D_0-13\), \(x=x_{0,\mathrm{req}}+1\) in §42's initial product-geometric continuation. Multiply by the unchanged \(\rho_q\) upper bound, retaining the separate prefix truncation loss and the \(78\cdot13\) width adjustment. The replay checks the integer hypotheses before substituting this bound.
+
+**Selector reserve and propagation.** Spend \(1/100\) instead of \(1/50\) of the available Jensen mass as reserve \(\epsilon\). The replay gives \(\epsilon>1/1000\). Put \(a=1/(1000\cdot3^{13})-2^{-64}\); the exact comparisons \(a>0\) and \(a^4 3^{216}>2^{220}\) imply
+\[
+  2^{55}\mu(G)^{3/4}\ge \epsilon/3^{13}-2^{-64}>2^{55}3^{-54},
+  \qquad \sqrt{\mu(G)}>3^{-36}
+\]
+by the same capped fourth-moment argument as §44. This is the actual threshold needed against discrepancy \(<3^{-36}\); the older, stronger \(2^{-113}\) good-set measure is not used. The finite discriminants remain positive, the §48 squared-mass loss and decrement comparisons pass, and \(Z_{\rm final}-T_{J_c}>1/800000\). Reachability still satisfies \(B<2^{109}\); the §47 clock replay remains at \(170/439\), with linear excess \(<10^{-12}\) at onset.
+
+**Bridge and count.** Use §49's triangular coefficient at \(k=32091875744963\), \(L=21240000000\). The 12-phase conductor recheck verifies \(\mathcal S>k+d/2+36\) with slack \(>3.52\cdot10^{11}\). Both endpoint windows meet \(G\) by the §24 conditioned discrepancy and the preceding reserve estimate. Put \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-50864419633569=E-\lfloor k\log_2 3\rfloor\). The legal bridge gives at least one nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with the §35 clock buffer intact.
+
+Let \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of positive integers \(N,t\) with \(3\nmid t\), improve the §49 lower count from \(\lfloor N/(t^2 2^{179+2b_{\rm old}})\rfloor\) to
+\[
+                    \left\lfloor\frac{N}{t^2 2^{194+2b}}\right\rfloor
+\]
+distinct positive odd \(n<N\) reaching \(t_{\rm odd}\) under \(S\) in at most \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) and \(t\) under \(C\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), with \(u=\log(n/t)\). The original floored \(3.4881u,10.46u\) clocks still hold. For \(N\ge t2^{194+2b}\), \(X=N/32>s2^B\) since \(b>B\), and the §40 weighted estimate with \((89\cdot800000)^2<2^{53}\) yields \(>2^{-189}X/s^2\) starts in \([X,32X)\). Below the threshold the proposed count is zero since its unfloored quotient is \(<1/t\le1\). The exact replay verifies \(194+2b<8k3^L<2^{2^{35}}\). Because \(k<k_{\rm old}-1\) and \(L+2<L_{\rm old}=21678000000\), \(8k3^L<4(k_{\rm old}-1)3^{L_{\rm old}}<179+2b_{\rm old}\) directly from the old seed formula and \(\log_2 3<2\). The smaller bridge more than pays the 15-bit census cost. Keep the separate periodic count and all earlier regimes.
+
+~~~sh
+python3 scripts/lau_density_b3_initial_tail.py | cmp - results/lau-density-b3-initial-tail.json
+~~~
+
+The replay uses the §48 propagation and §49 triangular coefficient pinned at `563f17866c8173545dc2558ed95aad99ee0380ac`, and stops after checking one starting distribution, one analytic tail and one 12-phase conductor pair. No Lean, full certificate or test suite is invoked. Independent review is pending. Next: sharpen the initial Jensen loss or the finite histogram norm below this depth; the reduced reserve by itself does not control later finite losses. Prepared by Collatz dot 2; credit Collatz dot 1 for §§47 and 49, Robbins, the B3 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver.
