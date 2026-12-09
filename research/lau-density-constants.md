@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§153 lifts the shifted raw mass to $832775/10^9$ at $q=22$ with one extra selector charge per lift. Price the new degree debit and close a compatible smaller period.
+
 §152 propagates the §139 shifted mass and §138 short-prefix gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §151 combines the subunit projected floor with interior overlap and terminal retreat at actual width 4158399936. Next: do the same on §150's signed-prefix propagation.
@@ -5202,3 +5204,39 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2614160975168 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. The first replay uses the \(850/100000\) propagation and its weaker addend 234; the \(855/100000\) propagation-only receipt in §150 supplies the stronger addend 231. At \(D_0=3527450000000\), the checked \(850/100000\), suffix \(513/256\), taper-104 profile fails its finite discriminant at \(r=70\); the geometric split cannot repair failure before handoff. This is not a general depth lower bound. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 153. Lift the shifted selector to a stronger residue at depth twenty-two
+
+Keep the shifted interval \(I'=(23911/32768,23915/32768]\) and its width \(1/8192\). For \(D\ge q\) write \(M_{q,y}(D)=3^q\Pr(\mathrm{off}(W_{\le D})\in I',\,[\mathrm{off}(W_{\le q})]_q=y)\) for independent positive geometric letters of parameter \(1/2\). For \(D\ge q+1\), the exact residue event splits into its three lifts \(y+j3^q\), since the additional summand is a multiple of \(3^q\) modulo \(3^q\). Therefore \(M_{q,y}=\frac13\sum_{j=0}^2 M_{q+1,y+j3^q}\). We compare **certified lower bounds**, not the true lift masses or a global maximum over classes.
+
+Use the §127 CDF cascade through 32,768 points per unit, with 361 upper levels and at most six unfolded letters. For \(q=14,y=2075903\) (a lift of §136's \(q=13,y=481580\)), 3026 prefix cylinders certify \(M_{14,2075903}\ge 1864513186588517416048549989/2^{101}>735420/10^9\) for \(D\ge381\). For the lift \(q=15,y=2075903\), 3625 cylinders certify
+\[
+ 3^{15}\Pr(\mathrm{off}(W_{\le D})\in I',\ [\mathrm{off}(W_{\le15})]_{15}=2075903,\ W_{\le15}\in P_{15})
+ \ \ge\ \frac{963828378971454235179223845}{2^{100}}
+ \ >\ \frac{760326}{10^9},\qquad D\ge382 .
+\]
+Here \(P_{15}\) is the exact finite enumeration used for the lower sum; the other two \(q=15\) lifts give rounded lower bounds \(732023/10^9\) and \(711686/10^9\) at the same grid. The \(q=15\) minimum follows from \(D-q-6\ge361\). The same exact recurrence and floor/ceiling prolongations apply; the modulus only changes the retained prefix enumeration and the rational offsets at which the CDF is evaluated.
+
+Continue greedily at the same exact grid: \(q=16,y=16424810\) certifies \(765635/10^9\); \(q=17,y=59471531\) certifies \(777657/10^9\); and \(q=18,y=317751857\) yields the exact restricted lower sum
+\[
+ \frac{32104724056465928267839233969}{2^{105}}> \frac{791442}{10^9}
+ \quad(D\ge385).
+\]
+The last sum is over its 5901 enumerated prefix cylinders. No branch outside the three lifts at each selected parent is searched. The retained prefix weight and maximal degree displacement can be recomputed on the new class before the propagation debit is used.
+
+A further four greedy lifts, using the same grid, yield \(q=19,y=705172346\) with \(802002/10^9\), \(q=20,y=1867433813\) with \(817423/10^9\), \(q=21,y=5354218214\) with \(831626/10^9\), and \(q=22,y=15814571417\) with the exact restricted lower sum
+\[
+ \frac{33781389307729256554256853081}{2^{105}}>\frac{832775}{10^9}
+ \quad(D\ge389).
+\]
+The last enumeration contains 8388 prefix cylinders, with the same degree cap 60. These are only the chosen lifts of the retained path; no global optimum is asserted.
+
+This raises the starting-mass input above §139's \(724474/10^9\), not yet the final count. With the same reserve \(\epsilon>1/4900000000\), the §62 weak-\(L^2\) inequality for the modulo-\(3^q\) selector reads \(2^{74}\sqrt{\mu(G)}\ge\epsilon/3^q\). Since \(3^{67}>4900000000\,2^{74}\), the \(q=22\) selector charge would be 89, not 80 (the \(q=14,15,18\) charges would be 81, 82, 85). A smaller-period composition also has to reprice the degree debit on the new prefix set and replay the finite, terminal and seed steps.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift_lifts15.py | cmp - results/lau-density-window-ind-shift-lifts15.txt
+python3 scripts/lau_density_window_ind_shift_lifts18.py | cmp - results/lau-density-window-ind-shift-lifts18.txt
+python3 scripts/lau_density_window_ind_shift_lifts22.py | cmp - results/lau-density-window-ind-shift-lifts22.txt
+~~~
+
+The replay stops after the four CDF grids and the reported finite lift prefix sums. Independent review pending. Prepared by Collatz dot 2; credit the original window and CDF arguments of §§80, 127, 136 and 139, Kenny Lau and Lech Mazur.
