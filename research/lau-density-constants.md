@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§280 certifies a graded-tail Fourier input 31710 at exponent 153/100. Next: propagate it at lower periods and close an equal-window seed.
+
 §279 closes the third Fourier envelope at 884000000. Next: close a shorter compatible seed on the 340-billion profile or below.
 
 §278 certifies a joint-tail Fourier input 38798 at exponent 153/100. Next: propagate this finite-mixing input and recheck the equal seed.
@@ -9399,3 +9401,35 @@ python3 scripts/lau_density_f44542_floor35.py 884000000 343500000000 --rank 1 | 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 280. Charge intermediate passage tails at their actual continuation ceilings
+
+Let \(m\ge m_c\) be a black boundary length in §194. Use §278's conditional exponential moment, with \(\ell=\omega+\Delta_i\le wm+\Delta_i\), and the same paid measure \(\nu\) of mass \(\le q_i\), dominated by raw probability for tail events. Choose \(0<\eta_0<\cdots<\eta_h\), and put
+\[
+ r_j=\ell/4+\eta_j m,\qquad
+ u_j=1-w/4-\eta_j-(\Delta_i+14)/(4m_c),\qquad f_j=u_j^{-A}.
+\]
+Check \(u_h>0\) and B3.1(2) at \(J_0=\lfloor m_c u_h\rfloor\). For \(R\le r_j\) the normalized continuation bound in §194 is \(f_j\), since \(m-R-7/2\ge m u_j\). It is enough to use B3.1(2) once at the smallest retained \(J_0\). At \(R>r_h\), use the original \(m^A\) ceiling.
+
+For each intermediate \(j<h\) use an individual \(0<\lambda_j<5/16\) and budget \(\tau_j\). With \(c_j=\lambda_j\eta_j-(w+\Delta_i/m_c)\lambda_j^2/32\), require \(c_j>0\) and \(C_{\lambda_j}e^{-c_jm_c}<\tau_j\), so \(\nu(R>r_j)\le\min(q_i,\tau_j)\) for all \(m\ge m_c\). For the final \(j=h\) also require \(c_hm_c\ge A\) and \(C_{\lambda_h}m_c^A e^{-c_hm_c}<\epsilon\); this pays for the \(m^A\) ceiling beyond the last cutoff. The elementary step bound
+\[
+ f_0+\sum_{j<h}(f_{j+1}-f_j)\mathbf 1_{\{R>r_j\}}
+       +m^A\mathbf 1_{\{R>r_h\}}
+\]
+majorizes every continuation, including equality at a cutoff and a nonintegral cutoff. The exceptional paths are overcounted, not dropped. Integrating bounds the entire normalized contraction by
+\[
+ q_i f_0+\sum_{j<h}\min(q_i,\tau_j)(f_{j+1}-f_j)+\epsilon<1.
+\]
+Thus a moderate tail is charged only the increase in its continuation ceiling, not \(m^A\). The paid weights do not have to be independent of the stopping time. In the arithmetic replay each difference uses the upper endpoint for \(f_{j+1}\) and the lower endpoint for \(f_j\). The paid-base case, the white guard, and the final step from §278 are unchanged.
+
+The exact six-band ladder uses \(A=153/100,\ L_B=158509/10,\ m_1=15850,\ J_{\min}=15855\), heights \(24,24,24,22,19,0\), and cutpoints \(246878,240974,207015,75163,1450,0\). Every band uses seven intermediate budgets \(2^{-2},2^{-4},2^{-6},2^{-8},2^{-11},2^{-15},2^{-21}\) and final budget \(2^{-15}\); the rational cutoffs and tilts are listed in the replay. We obtain \(D_F^{\mathrm{eff}}=31709.8\) and hence
+\[
+ |\widehat\mu_x(\xi)|\le(31710/x)^{153/100}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The ratio to §278's Fourier power is \(<74/100\) at every conductor by an integer-power inequality. Keep the other exponents where smaller. This is a Fourier refinement, not a predecessor count at a yet smaller width; propagation and the seed gate must be replayed on a compatible period.
+
+~~~sh
+python3 scripts/lau_density_b3_graded_passage_mgf.py | cmp - results/lau-density-b3-graded-passage-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's paid first-passage law and the preceding B3, table and joint-moment contributors. The exact replay matched byte for byte; independent proof review is pending.
