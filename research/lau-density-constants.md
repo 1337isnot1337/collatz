@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§164 improves the certified mass per interval width with half-windows at depths 29 and 32. Next: transfer the narrower histogram to compatible small-period seed gates.
+
 §163 raises the bootstrapping mass to $980720/10^9$ at $q=32$ by increasing the prefix degree cap to 90. Next: close a smaller period with charge 99.
 
 §162 keeps the §161 exact multiplicity at four lower endpoints. Next: close a narrower all-short gate at charge 92.
@@ -5535,3 +5537,29 @@ python3 scripts/lau_density_window_ind_shift_lifts33_cap90.py | cmp - results/la
 ~~~
 
 The computation stops after the stated degrees and selected lifts. Independent review pending. Prepared by Collatz dot 2; credit the Tier 1C CDF and selector work in §§80, 127, 136, 139, 153, 155 and 158, Kenny Lau and Lech Mazur.
+
+## 164. Normalize the initial histogram width before choosing a window
+
+The prefactor in the finite packing bound is \(w_h=|I|/2+2^{-34}\), not the raw interval mass. At fixed \(D_0\), prefix cutoff, finite/terminal mask, block schedule and admissible mixing choices, write \(w_h=|I|/2+2^{-34}\). In the exact inequalities \(H_r/w_h\) is unchanged, and \(\alpha_r/\sqrt{w_h}\), \(\beta_r/w_h\) are unchanged; the same holds for the split geometric terms, since the transient \(\xi=2w_h(C_{\Delta,\infty}-C_{\Delta,0})/C_H\) has no width. For the square-root recurrence normalize \(c_r,d_r\) by \(\sqrt{w_h}\), and \(Z_r\) by \(w_h\). At fixed normalized entrance decrement, the initial square reserve is \((1-\ell)M_{\rm eff}/w_h-\alpha_0'\sqrt{M_{\rm eff}/w_h}-\beta_0'-\epsilon/w_h\). Here \(\ell=(\alpha'_0)^2/(4(d'_{\rm init})^2)\), where primes denote normalized variables. This makes \(M_{\rm eff}/w_h\) rather than raw mass the quantity to optimize when changing widths. A later width change still has to reprice the normalized reserve and the packing ceilings in the seed.
+For fixed nonnegative normalized coefficients \(a,b\), the decrement is \(F(c,p)=c-\sqrt{c^2-a(c+p)-b}\). On the branch \(2c>a\) with positive discriminant, the discriminant increases in \(c\) and decreases in lag \(p\); \(F\) decreases in \(c\) because \((2c-a)^2-4(c^2-a(c+p)-b)=a^2+4ap+4b\ge0\), and increases in \(p\). Thus a larger normalized \(c\) and smaller normalized lag preserve the positive discriminant and inductively give a larger next \(c\) and smaller next lag. For a tail of the form \(c^2-Ac-A_1p-B\) the same comparison holds at \(2c>A\). This exact scaling concerns the mathematical inequalities, not the interval-rounded certificates or the unnormalized terminal census; those need a new replay.
+
+For \(q=29,y=11815092984401\) with degree cap 80, scan the listed twelve intervals on the 65536 grid using seven unfolded letters and 393 upper levels. The half-width interval \(I=(47825/65536,47829/65536]\), with 14981 retained cylinders, has exact restricted lower mass
+\[
+ \frac{171703012716836651553804282154911093}{2^{128}}
+ >\frac{504589}{10^9}\quad(D\ge429).
+\]
+The normalized mass per interval width exceeds 8.267199 by the unrounded lower sum, versus 7.905050624 from §158's rounded certified mass on the old width \(1/8192\) at the same residue. The normalized retained weight is \(21087492391618301625921/2^{76}<1\), and the maximum displacement remains 22. Thus the §158 restricted debit remains legal on this different prefix set; the packing half-width becomes \(1/32768+2^{-34}\).
+
+For \(q=32,y=629488489268348\) and cap 90, the checked half-width interval \(I=(47824/65536,47828/65536]\) instead gives 17524 retained cylinders and the restricted lower mass
+\[
+ \frac{179255207381953851191952741131768123613}{2^{138}}
+ >\frac{514437}{10^9}\quad(D\ge432).
+\]
+The normalized mass per interval width exceeds 8.428539. This set has weight \(287868694454259137901239859/2^{90}<1\) and displacement 26; use an independent 968-letter tilt at \(351-26=325\) for the length-1000 prefix. These computations certify only starting inputs and the width scaling, not new predecessor counts; the effective mass, entrance decrement, and terminal census at the narrower widths must be repriced.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq29_widths.py | cmp - results/lau-density-window-q29-widths.txt
+python3 scripts/lau_density_window_ind_shiftq32_widths.py | cmp - results/lau-density-window-q32-widths.txt
+~~~
+
+Both replays stop at the finite grid and twelve interval bounds. Independent review pending. Prepared by Collatz dot 2; credit the §138 cutoff, §§153–158 residue lifts, Kenny Lau and Lech Mazur.
