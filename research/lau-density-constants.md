@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§315 certifies the 30220 Fourier input; keep the old same-clock count until the compatible propagation and seed close.
+
 §314 closes the centered-histogram count at 206.875 billion and L629215000. The next step is to locate a smaller compatible period and seed.
 
 §313 closes the centered-histogram proof at width 629263000. Next: check a lower compatible conductor and narrower seed.
@@ -10544,3 +10546,19 @@ python3 scripts/lau_density_f30342_signed_nested.py 629215000 206875000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the finite mixing and clock contributors and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 315. Sharpen the tilted lattice factor in the absolute-cutoff ladder
+
+In §292 the tilt probability satisfies \(p_\lambda=(1+\tanh(\lambda/4))/2\le 1/2+\lambda/8\le109/200\) for \(0<\lambda\le9/25\). The standard mode \(j=\lfloor(\ell+1)p_\lambda\rfloor\) at integer \(\ell\ge64\) has \(1/2\le u=j/\ell\le(65/64)(109/200)<277/500\). Thus Stirling and nonnegative binary relative entropy give \(\max_j\Pr_\lambda(X=j)\le(201/250)/\sqrt{\ell}\), using \(2(157/50)(277/500)(223/500)(201/250)^2>384/383\). Convolution with the independently tilted geometric part does not increase the mode. For \(x=\lambda/2\), let \(T=x-x^2/2+x^3/6-x^4/24\). The alternating Taylor inequality gives \(1-e^{-x}\ge T\). Moreover \(T>x/(1+x)=\lambda/(2+\lambda)\), since \((1+x)T/x-1=x(1/2-x/3+x^2/8-x^3/24)>0\) for \(x\le9/50\). Hence the large-\(\ell\) branch in §292 can use \((201/250)/(T\sqrt{vW_c})\) instead of \((13/16)(2+\lambda)/(\lambda\sqrt{vW_c})\), with all other branches unchanged. This is a strict improvement on the lattice branch; alone it does not certify a smaller \(D_F\), period or count.
+
+Use §292's absolute horizontal cutoff \(W(m)/4+\eta m\), retaining the small-\(\ell\) exponential and the same rational moment prefactor. The exact replay increases each proposed slab cutoff if needed to the next \(10^{-10}\)-grid point above the directed log requirement, checks ordered cutoffs and positive tails, and pays the final exceptional slab with \(cm_c\ge A\). At \(A=153/100,L_B=151059/10,m_1=15105,J_{\min}=15110\), its seven bands use heights \(24,24,24,24,22,19,0\), lower gap edges \(234489,233612,227970,196005,71182,1413,0\), and largest directed weighted contraction \(0.9999163460<1\). The same §292 passage closes at \(D_F^{\rm eff}=2L_B+8=30219.8\):
+\[
+ |\widehat\mu_x(\xi)|\le(30220/x)^{153/100}\quad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+By \(30220^{153}1000^{100}<30342^{153}995^{100}\), this envelope is less than \(0.995\) times §292's same-exponent envelope at every conductor. Preserve the pointwise minimum with the other finite envelopes and the original infinite phase. This certifies a Fourier input, not a smaller density count until propagation, a compatible seed and the census close. Section 314 remains independently usable.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_mgf.py | cmp - results/lau-density-b3-lattice-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §280/284/292 paid-slab and tilted-lattice contributors. The exact Fourier replay matched byte for byte; independent proof review is pending.
