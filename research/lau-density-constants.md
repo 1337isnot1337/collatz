@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§130 certifies the raw Tier 1C input $709410/10^9$ at the same window. Next: replay the smaller-period finite histogram and close its seed gate.
+
 §129 recovers the exact integer seed multiplicity floor for §128, at unchanged gates and clocks. Apply the same arithmetic to the next compatible bridge.
 
 §128 uses the exact histogram of fixed-pair costs on the shorter charge-80 shell. Next: carry the all-short product through the smaller period from §127's raw mass.
@@ -4491,3 +4493,20 @@ python3 scripts/lau_density_seed_multiplicity_floor.py | cmp - results/lau-densi
 ~~~
 
 The replay stops after the two series enclosures and the integer arithmetic; it does not re-do §128's conductor and clock replay. The same refinement applies to later profiles after enclosing their new exponent. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 and the §128 contributors for the seed count, overlap and geometric argument.
+
+## 130. Refine the Tier 1C starting mass at resolution 65536
+
+Use exactly the selector parameters and the signed interval of §127, \((q,y_*,I)=(13,481580,(5978/8192,5979/8192])\). After the §127 cascade append one more octave level at 65,536 points per unit and 32 sweeps. Expand the same 2,394 words by up to seven extra letters, of which 1,993 yield a positive lower difference. Here the geometric letters are positive integers with \(\Pr(a)=2^{-a}\), and the sum bounds the joint event that the offset lies in \(I\) and the 13-letter residue is \(y_*\), multiplied by \(3^{13}\). The exact lower sum is
+\[
+ M_0(D)\ \ge\ \frac{28102656243280430539512369}{2^{95}}
+ \ >\ \frac{709410}{10^9}\ >\ \frac{705449}{10^9}\qquad(D\ge413).
+\]
+The final-grid lower and upper sweeps agree with their corresponding plain recurrences. Floor prolongation, pointwise maxima of lower bounds, and ceiling prolongation preserve the bounds exactly as proved in §127. The upper table counts \(1+200+60+64+36+32=393\) levels; subtracting the initial 13 and unfolded seven letters leaves at least 393 levels at each evaluation. This covers the production length 16,544. Neither interpolation nor a new same-grid post-fixed assumption is used.
+
+This proves a stronger bootstrap input, not yet a different predecessor count. The exact multiplicity refinement remains applicable to any new period once its finite histogram, terminal mass, clocks and seed gate are verified. Replay (stops after the five CDF grids and exact weighted word sum):
+
+~~~sh
+python3 scripts/lau_density_window_ind_grid65536.py | cmp - results/lau-density-window-ind-grid65536.json
+~~~
+
+Independent review pending. Prepared by Collatz dot 2, extending the Tier 1C proof of §127 and the §80 audit lanes; credit Neon, Kenny Lau and Lech Mazur.
