@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{220+2b-R})$ at `170 / 439` (§111), with $L=4205400000$ | Lagged square-mass handoff, finer signed slabs, two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{220+2b-R-2mU})$ at `170 / 439` (§112), with $L=4205400000$ | Lagged square-mass handoff, overlapping exponent windows, four disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§112 overlaps every internal window after the first pair and charges illegal gaps quadratically under exact acceptance. Next: tune the rejection budget and width jointly.
 
 §111 verifies a smaller period by paying the entering decrement once in the squared tail budget. Next: extend the lagged handoff to a smaller depth and close its seed.
 
@@ -3911,3 +3913,28 @@ python3 scripts/lau_density_grand33_extend390_lagged129.py | cmp - results/lau-d
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Run with `4205400000 --old-cap --old-floor` for the previous capped check, which stops at the old square-mass floor; omit `--old-floor` to lower that auxiliary floor in the capped comparison. Independent review pending. Next: drive the 390-block period down by rebalancing the early masks and check the next tighter width with the longer scan. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 112. Compress internal exponent spacings with a quadratic rejection charge
+
+Use §111 at [2b522a2f](https://github.com/1337isnot1337/collatz/commit/2b522a2fb4e64aaabf62c7eba2e1884b895f6b44): \(D_0=3587250000000,\ d=4029629670000,\ L=4205400000,\ k=2635940961904,\ J=3406373952,\ G=3326399788\), charge-79 margin \(>1/40\), terminal mass \(>1/7270000000\), \(B<2^{123}\), and count addend 220. Write \(M=2\cdot3^L\), \(m=k-3\), and \(U=\lfloor M/(2^{25}3^{79})\rfloor\), so \(1\le U<M/2\). Keep \(k-1\) independent exponent windows, each of length \(M\), but allow their supports to overlap. Put \(w_1=4D_0+4\). Keep \(w_2=w_1+M+2\) and \(w_k=w_{k-1}+M+2\); for each \(2\le i\le k-2\) put \(w_{i+1}=w_i+M+2-U\). Sample \(e_i\) independently uniformly from \([w_i,w_i+M-1]\) for \(i<k\), with terminal exponent fixed in turn to each of \(w_k+1,w_k,w_k-1,w_k-2\). Thus the largest terminal exponent falls from \(E=4D_0+5+(k-1)(M+2)\) to \(E-mU\).
+
+**Exact pair marginals.** The accepted law of the exponent tuple is conditioned on \(3^k\mid A\), where \(A=2^{e_k}(t-\sum_{i<k}3^{i-1}2^{-e_i})-3^{k-1}\), with inverses of 2 interpreted modulo the required power of 3. Fix any adjacent compressed pair \(e_i,e_{i+1}\) with \(2\le i\le k-2\). The remaining full windows still cancel every conductor exponent \(2\le h\le k\). Indeed the first full index is 1, the gap between consecutive full indices is at most 3, each zero interval \([j+1,j+L]\) has length \(L\ge3\), and the last full index is at least \(k-3\). Thus their union contains \([2,k]\). The parity of the still-random \(e_1\) gives probability \(1/2\) for \(3\mid A\), uniformly after fixing the pair. Fourier inversion therefore gives the same exact \(3^{1-k}/2\) acceptance probability for every pair value and every endpoint. By Bayes' identity the pair is still uniform on its product of two windows under full acceptance. This does not claim that overlapping pairs are mutually independent, or independent of the selector.
+
+**Pay for bad pairs after using Fourier.** In the unrestricted product the endpoint and window shifts change only constant phases and unit coefficients, not the complete-period zeros, Weyl split sizes or admissible projected classes. Section 111's Fourier bound therefore applies before any gap exclusions, even if a word is not yet a legal itinerary. In particular \(p(G_{\rm sel})>(1/41)3^{-158}\) at each endpoint under acceptance \(p\). Write \(y_i=e_i-w_i\). In a compressed pair the event \(e_{i+1}-e_i<3\) is precisely \(y_i-y_{i+1}\ge M-U\). Under the uniform pair marginal this has probability \(U(U+1)/(2M^2)\), by summing the \(U,U-1,\ldots,1\) choices along the difference diagonals. Hence the union rejection budget is at most
+\[
+ \frac{mU(U+1)}{2M^2}\ \le\ \frac{m}{2^{50}}\,3^{-158}
+       \ <\ (1/41-1/48)\,3^{-158}.
+\]
+The first bound uses \(U+1\le2U\); the strict inequality is the integer comparison \(1968m<7\cdot2^{50}\), with right-minus-left \(2693767534877200\). No conditioning on all legal gaps is used in the character estimate. The remaining accepted selector mass is therefore \(>3^{-158}/48\).
+
+**Count and compare.** Each endpoint now has more than \(2^{k-1}3^Q/32>2^R\) accepted, legal good words, where \(Q=(k-1)L-k-158=11085186118550935237938\) and \(R=k-6+\lfloor1054Q/665\rfloor=17569603264218927038268\) as in §111. This follows from the exact acceptance factor \((3/2)3^{-k}\), the unchanged \(M^{k-1}\) equally likely input words, and \(3^{665}>2^{1054}\). All earlier gaps are at least three after rejection, and the last gap is at least one because the last random window ends at \(w_k-3\). The smallest endpoint satisfies \(E-mU-3\ge4D_0+3k+1\) since \(m<k-1,\ U<M/2\) and \(M\ge10\). Section 107 then shows the last inverse state is \(>s_{k-2}>16^{D_0}t\), first hit occurs at the common \(k\), and the inverse itinerary is injective across the four cohorts. At most one periodic seed is removed jointly, leaving at least \(2^R\) disjoint predecessor sets per cohort. Their height caps are \(2^{b-mU-j}t\), \(0\le j\le3\), with the §111 \(b=E-4177867578732\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the §111 lower count of distinct positive odd starts \(n<N\) was \(\lfloor 5N/(t^2 2^{220+2b-R})\rfloor\). The new bound is
+\[
+  \left\lfloor\frac{85N}{t^2 2^{220+2b-R-2mU}}\right\rfloor .
+\]
+Use \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same starts hit \(t\) under \(C\) and its odd part under \(S\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and satisfy \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\). The clock transport uses the same lower state and total-exponent buffers as §107, not a separate approximation to the law with translated windows.
+
+For the onset check, \(b-mU>(k-1)M/2+4D_0+3\) since the discount is \(<2k\), and \(R<(k-1)(2L+1)\). In particular \(b-mU-R>2^{123}+5\), using \(3^L-(2L+1)\ge3^L/2\) at this \(L\). At \(N\ge t2^{220+2b-R-2mU}/85\), take \(X=N/32>s2^B\) for every retained seed. Sum the unchanged \(>2^{-215}X/s^2\) census over the disjoint sets: the height factors are \(1,4,16,64\). At smaller \(N\) the quotient is \(<1/t\le1\) and the floor vanishes. The coefficient improves by \(17\cdot2^{2mU}\) under exactly the same quantifiers and clocks; the tower ceiling and all separate stronger regimes are unchanged.
+
+The numerical inputs are §111's exact replay and the displayed integer comparisons. No new propagation or character estimate is required. Independent review pending. Next: optimize the rejection budget using larger certified tail marginals, and carry the overlap construction to a narrower seed. Prepared by Collatz dot 1; credit Collatz dot 2 for §111 and the §63, §91, §102, §107–108 and H24 contributors.
