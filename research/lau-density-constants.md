@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§94 removes the longest anchor and prices the newly exposed conductors on the §92 period. Next: apply the all-short product to the §93 period and optimize the shared W1 split range.
+
 §93 shortens the independent suffix and refines the signed degree tails, lowering the certified period and the exact denominator. Next: retune the early taper and suffix budget below D₀=3.603 trillion.
 
 §92 refines the signed degree tails and adjusts the Jensen reserve, lowering the certified period and the exact denominator. Next: check the 33-slab profile with the shorter suffix mask and narrower equal windows.
@@ -3298,3 +3300,34 @@ python3 scripts/lau_density_grand33_thirtythree_slabs.py | cmp - results/lau-den
 ~~~
 
 The exact replay runs one signed-slab propagation and the projected search up to the ordinary unit crossing with the stated settings. No Lean, tests, CI or full generator. Independent review is pending. Next: retune the early taper and suffix budget below \(D_0=3.603\cdot10^{12}\). Prepared by Collatz dot 2; credit Collatz dot 1 for the projected gate and disjoint census, Claude's audit lanes and Neon for §80, Lyapunov Weaver for the related disjoint-seed principle, Kenny Lau, Lech Mazur, and the H24 teams.
+
+## 94. Price the newly exposed shell without a full-width anchor
+
+Use §92 at f4323a61fb4cb8be4dba1f72ad5a36d4b197be0d: \(D_0=3605000000000,\ \delta_1=444568600000,\ d=4049568600000,\ B<2^{110}\), terminal net mass \(>1/59000000\), and \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\). Keep the same 170/439 clocks and census addend \(206\). The sharp-zero lemma in §91 says precisely why shortening the final factor loses the highest exact cancellations before projection.
+
+**Uniformly shorter window, not an extrapolated zero.** Let \(L\) be the nominal width used for the split grid and ordinary crossing; use actual width \(\ell=L-64\) at **every** index \(1\le i<k\), so \(M_i=2\cdot3^\ell\). Keep the independent intervals beginning at \(w_1=4D_0+4,\ w_{i+1}=w_i+M_i+2\) and fix \(e_k=w_k+1\). At projection depth \(J\), \(\ell\ge J\) and \(\ell\ge D-1\) for every eligible split depth \(D\). The §89 projection therefore checks complete periods on the fixed-residue cells, and the exact zero range stops at \(h=k+\ell-1\), not \(k+L-1\). Acceptance still has probability \((3/2)3^{-k}\). In the Fourier comparison retain every surviving conductor, including the \(64\) newly exposed exponents \(k+\ell\le h<k+L\).
+
+For \(H=d+k\), let \(P_J(H)\) be the integer-dyadic sum of the largest proved shortened-width savings at \(x=H-i+1\), among splits \(J-i+1\le D\le\ell+1\); use the §89 downward-rounded monotone envelopes, with the unconditioned ordinary split also included wherever eligible. Above its own cutoff \(m'_3=\min(200\ell,\lfloor d/5\rfloor)\) let \(A'(x)\) be the ordinary shortened-width saving. If \(h-k+2>m'_3\), all random factors have critical conductors and monotonicity gives a sum at least \(P_J(H)\). Otherwise discard the first \(J\) factors and the noncritical factors among the rest. As \(i\) varies from \(J+1\) to \(k-1\), the local conductor takes each integer in \([h-k+2,h-J]\) once. The ordinary split is eligible on each of these unconditioned coordinates; hence the sum is at least
+\[
+  \sum_{x=m'_3+1}^{h-J} A'(x)
+       \ge \sum_{x=m'_3+1}^{k+\ell-J} A'(x).
+\]
+The replay verifies the last sum is \(\ge P_J(H)\); this prices the extra shell without assuming sector estimates below their valid range. With \(\mathcal S\) the original nominal staircase at the same \(L,k\), \(G=\lfloor J+P_J(H)-\mathcal S\rfloor\) is consequently a sufficient floor credit even though no factor uses the nominal width. This is an upper bound on Fourier magnitudes, not an assertion of new zeros.
+
+**Exact certificate.** Take \(L=4218500000,\ \ell=4218499936,\ k=2863342431182,\ J=3416984952\). The shell surplus is \(44886727053457131527931490112270268830\cdot2^{-80}>0\), and \(G=3372661495\) gives \(\mathcal S-k-d/2-79+G>4393900000>1/512\). The certificate checks the finite projection grid at the ordinary crossing and the relevant conductor partitions; it does not optimize over other depths or crossing intervals.
+
+**Density and clocks.** Let
+\[
+ b=4D_0+5+(k-1)(2\cdot 3^\ell+2)-4538290380147,\quad
+ Q=(k-1)\ell-k-158,\quad
+ R=k-11+\lfloor19Q/12\rfloor=19125098947578010680208 .
+\]
+The height discount equals \(\lfloor k\log_2 3\rfloor\). Section 92's reserve argument gives \(p(G_{\rm sel})>3^{-158}/1000\), so the exact acceptance probability gives more than \(2^{k-1}3^Q/1000>2^R\) equally likely good seed words. The legal inverse itineraries and disjointness after removing at most one periodic seed follow from §§43,86,89. Each retained \(s\) satisfies \(16^{D_0}t<s<2^bt\); \(R<(k-1)(2\ell+1)\) and the height expression give \(b-R>2^{110}+5\). If \(N\ge t2^{206+2b-R}\), set \(X=N/32>s2^B\) and sum the §92 census \(>2^{-201}X/s^2\) over at least \(2^R\) disjoint sets in \([X,32X)\). If \(N\) is smaller the new quotient is \(<1/t\) and its floor vanishes.
+
+For all positive integers \(N,t\) with \(3\nmid t\) this replaces the §92 lower count \(\lfloor N/(t^2 2^{206+2b_{92}-R_{92}})\rfloor\) by \(\lfloor N/(t^2 2^{206+2b-R})\rfloor\) positive odd \(n<N\). Let \(C(n)=n/2\) on evens and \(C(n)=3n+1\) on odds; let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) steps and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps. They meet the original \(10.46,3.4881\) linear floors. By \(4k+1<6(k_{92}-1)\), the exponent \(206+2b-R<(4k+1)3^\ell\) is less than \(2\cdot3^{-(4220100000-\ell)}\) times §92's exponent, using the lower comparison \(3(k_{92}-1)3^{4220100000}\) from §93. Since \(\lfloor(4220100000-\ell)/12\rfloor\cdot19>2500001\), this factor is \(<2^{-2500000}\). This is a same-period improvement; **§93's shorter period still gives the stronger overall count**, and all other stronger regimes remain intact.
+
+~~~sh
+python3 scripts/lau_density_grand33_fine_window.py 4218500000 all | cmp - results/lau-density-grand33-fine-window-4218500000.json
+~~~
+
+The deterministic replay stops after the §92 propagation, nominal crossing and exact shell/floor checks on the chosen grid. No Lean, tests, CI or full generator. Independent review pending. Next: carry the no-anchor envelope to §93 and optimize the width/split range at that period. Prepared by Collatz dot 1; credit Collatz dot 2 for §92 and §93, the §80 audit lanes and Neon, the H24 and W1/W2 contributors, Weaver, Kenny Lau and Lech Mazur.
