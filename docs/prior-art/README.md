@@ -1,6 +1,7 @@
 # Collatz prior-art review
 
 The [fixed-period seed comparison](forward-density.md#fixed-period-seed-selection-and-the-residue-wise-splice) credits Lau’s exact period selection and distinguishes the new conditional full-support splice from joint-law floors.
+- [Ternary-prefix conditioning](forward-density.md#conditioning-a-ternary-prefix-in-the-bilinear-seed): complete-period selection and a separate conditioned affine model, with their hypotheses distinguished.
 - [Terminal reachability and cutoff margins](forward-density.md#terminal-reachability-and-the-cutoff-margins): Lau v2, the pinned implementation and the different single-orbit sparsity count.
 - [Weak endpoint and logarithm-free census](forward-density.md#weak-endpoint-and-the-logarithm-free-census): Weaver 146/v1's original geometric marginal, bounded audit scope, and its effective transfer to the all-target same-clock count.
 - [Degree-tail atom bound](forward-density.md#negative-binomial-atoms-and-the-finite-degree-tail): published Stirling input and the exact finite histogram refinement.
