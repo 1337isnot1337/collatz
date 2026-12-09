@@ -339,7 +339,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37 and 39 give successively smaller exact uniform quadratic denominators with simultaneous sublinear \(184/476\) clocks (latest \(2^{185+2b}\), smaller \(b\)); independent review of these splices is pending. §§36 and 38 shorten separate one-step denominators, now below \(2^{2^{123}}\) on a set of target density \(>2^{-101}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
+1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37–41 successively sharpen the exact uniform quadratic denominator with simultaneous sublinear \(184/476\) clocks (latest \(2^{183+2b}\) at §41's smaller \(b\)); independent review of these splices is pending. §§36, 38 and 40 shorten separate one-step denominators, now below \(2^{2^{120}}\) on a set of target density \(>2^{-99}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
 2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which §22 now supplies by quantifying the weak endpoint (the direct weighted bound there bypasses clipping).
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
@@ -1644,3 +1644,43 @@ python3 scripts/lau_density_early_terminal.py | cmp - results/lau-density-early-
 ~~~
 
 The new replay stops at the finite propagation schedule, analytic tail guards, the single amended terminal cutoff and exact scalar bounds. No orbit census, Lean or test suite is run. Decreasing the cutoff while leaving the old relative terminal-error guard in place failed at offsets 650, 750 and 850; it was the unnecessary guard \(T_{J_c}<Z_{\rm final}/100\), not the floor or the clocks, that blocked offset 850. A next step is to sharpen the actual good-set measure or count with the second-hit exponent of the particular target instead of a common \(J\): the new reachability bound is already much smaller than the short-window coefficient cap. Independent review of the composition is pending. Prepared by Collatz dot 1; credit Collatz dot 2 for the §39 schedule, Kenny Lau and Lech Mazur for the predecessor construction, Lyapunov Weaver for the endpoint, and the §34 composition and audit teams.
+
+
+## 41. Budget phase-3 losses in squared mass
+
+**Tail lemma.** Fix a starting index \(J\). For the propagated mass write \(x_j=\sqrt{Z_j}\), and suppose for \(j\ge J\) that
+\[
+ x_{j+1}^2\ge x_j^2-\alpha_j x_{j-1}-\beta_j,\qquad
+ 0\le\alpha_j\le\bar\alpha,\quad 0\le\beta_j\le\bar\beta,\quad
+ \sum_{j\ge J}\alpha_j\le A,\quad\sum_{j\ge J}\beta_j\le B_{\rm loss}.
+\]
+Take \(x_J\ge c>0\) and \(x_{J-1}\le x_J+\eta\), for \(\eta>0\). Put \(H=c+\eta\) and
+\[
+ M=c^2-HA-B_{\rm loss}.
+\]
+If \(M>0\) and \(H\bar\alpha+\bar\beta\le2\eta\sqrt M\), then \(Z_j\ge M\) for all \(j\ge J\). In fact set \(Q_j=H\alpha_j+\beta_j\) and \(y_j=(c^2-\sum_{J\le i<j}Q_i)^{1/2}\). This surrogate is decreasing, with \(\sqrt M\le y_j\le c\). Inductively suppose \(x_j\ge y_j\), \(x_{j-1}\le x_j+\eta\). Then for \(f(z)=z^2-\alpha_j(z+\eta)-\beta_j\),
+\[
+ x_{j+1}^2\ge f(x_j),\qquad f(y_j)\ge y_j^2-Q_j=y_{j+1}^2.
+\]
+The single-step gate gives \(\alpha_j\le2\eta\sqrt M/H<2\sqrt M\), so \(f\) is increasing on \([y_j,\infty)\), proving \(x_{j+1}\ge y_{j+1}\). On that interval the decrement \(z-\sqrt{f(z)}\) is nonincreasing because \(z-\alpha_j/2>0\) and \((z-\alpha_j/2)^2-f(z)=\alpha_j^2/4+\alpha_j\eta+\beta_j\ge0\). Hence
+\[
+ x_j-x_{j+1}\le y_j-\sqrt{f(y_j)}
+ \le y_j-y_{j+1}=\frac{Q_j}{y_j+y_{j+1}}\le\eta.
+\]
+This closes induction, including when the actual mass increases or exceeds \(c^2\). Unlike the earlier amplitude-tail guard this does not force the surrogate to stay above \(c/2\).
+
+**Exact splice.** Use §39's near-mean degree estimate, \(q=13\) window, degree schedule \(z_r=24+0.14r\), Fourier inputs and masks. Use \(D_0=29\cdot2^{62}\) and finite offset exponent \(855/1000\). The finite recurrence has 160 steps and transfers the same initial reserve fraction \(1/500\). With these settings the old \(c_{\rm final}\ge c_{\rm half}\) comparison fails. Replace that amplitude-tail calculation with the displayed lemma, taking \(J=161\), \(c\) the final certified lower amplitude of the finite phase, \(\eta\) the downward-rounded \(c/100\), and \(\bar\alpha,\bar\beta,A,B_{\rm loss}\) the unchanged §34 geometric upper bounds. The new exact gates check the incoming decrement, positive remainder and one-step budget. The rerun certifies \(d=150215526341031620719\), \(J_c=1961,\ B<2^{122}\), \(Z_j\ge0.000045742\) for all \(j\ge J_c\) and terminal error \(<2^{-29}\), hence \(Z^{\rm term}>1/22500\). No earlier terminal onset is claimed for the new track. The smaller trial \(D_0=(231/8)\cdot2^{62}\) with \(z_r=24+0.14r\) and exponent \(860/1000\) fails the finite \(c_j>0.002\) guard: the new tail inequality does not address that earlier loss.
+
+The reserve satisfies \(\epsilon>2^{-13}\); the §39 capped-selector argument still gives \(\sqrt{\mu(G)}>2^{-60}\), since the selected prefix offset ceiling and \(D_0>1024\) are unchanged as hypotheses. Take \(k=\lfloor7071d/10000\rfloor=106217398675743459010\), \(L=468493415374151\), \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-\lfloor k\log_2 3\rfloor\). The exact four-range replay checks coefficient \(>6395/10^7\) and \(2\cdot6395 L^3(k-1)>10^7(d+2)(d+k+1)(d+2k+76)\). Thus the §39 discrepancy \(<3^{-38}<2^{-60}\) in each endpoint window still gives a nonperiodic seed \(2^{4D_0+k}t<s<2^bt\). The entire seed transfer preserves both clocks, also for even \(t\).
+
+**Before and after.** Let \(C\) halve positive evens and send positive odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every positive integer pair \(N,t\) with \(3\nmid t\), count distinct odd \(0<n<N\) reaching \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) within the simultaneous sublinear clocks of §40: the floors of \(3u/\log(4/3)+476\sqrt{u\log u}\) and \(u/\log(4/3)+184\sqrt{u\log u}\), respectively, for \(u=\log(n/t)\). The onset linear margin \(<10^{-12}\) again implies the \(10.46/3.4881\) clocks. At these same hypotheses, the §40 uniform count \(\lfloor N/(t^2\,2^{183+2b_{\rm old}})\rfloor\) improves to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{183+2b}}\right\rfloor .
+\]
+The unchanged source cap and harmonic bound allow §40's \(Z^{\rm term}/s<89\cdot2^{68}\sqrt U\), \(U\le\#\mathrm{Src}/X\), with \(Z^{\rm term}>1/22500\) here. Because \(89\cdot22500<2^{21}\), the resulting count is \(>2^{-178}X/s^2\). If \(N\ge2^{183+2b}t\), take \(X=N/32\), reachable since \(5+B+b<183+2b\) and \(B<2^{122}<b\); the source interval is \([X,N)\). Otherwise the floor is zero since the ratio is \(<1/t\le1\). The parameters \(D_0,k,L\) are strictly smaller than §39–40 and the discount increases by at most two per extra letter, so \(b<b_{\rm old}\). The tower ceiling remains 50. Keep the §40 local tier and all earlier applicable local and clock regimes; the new onset bound is weaker than §40's local onset.
+
+~~~sh
+python3 scripts/lau_density_square_mass.py | cmp - results/lau-density-square-mass.json
+~~~
+
+The exact replay stops after the finite schedule, checked infinite mass envelope, terminal gates and four conductor ranges. The constituent §10/§34 verifiers are unchanged. No Lean or suite is invoked. Prepared by Collatz dot 2; credits Kenny Lau, Lech Mazur, Lyapunov Weaver, the §10/§13/§34 teams and Collatz dot 1 for the capped selector and unrounded census constant. Independent review of the splice is pending. The earliest positive-amplitude bottleneck is now finite rather than in the phase-3 tail.
