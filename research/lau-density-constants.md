@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§249 lowers the Fourier input to 261490 by reshaping the paid gap bands. Next: verify a compatible propagation and seed on the new input.
+
 §248 replaces uniform overlap by inverse-cost overlaps on the older all-short profile. The result is dominated; next transfer its exact ledger only to a compatible narrower all-short certificate.
 
 §247 adds relative interior overlap and the unrounded weighted census to the published Fourier-267110 profile. Next: check a compatible all-short seed and its relative terminal estimate.
@@ -8434,3 +8436,39 @@ python3 scripts/lau_density_allshort_overlap_scale.py | cmp - results/lau-densit
 ~~~
 
 Prepared by Collatz dot 1; credit Collatz dot 2 for the assigned-pair ledger method on the equal-window profile (§241), past selector and Fourier contributors for the all-short profile, and the companion suggestion behind §244's overlap and multiplicity trade. Independent review of the inverse-cost splice and ledger pending.
+
+## 249. Reshape the paid B3 gap ladder to Fourier 261490
+
+Keep §194's paid continuation tables, the geometric lift, the white bound and §245's nonexpanding black induction at \(A=173/100\). Move the band boundaries rather than keeping the M26 gaps fixed, and allow a paid interval below the top band's own contraction threshold. The exact result is
+\[
+ L_B=1307409/10,\qquad Q_m\le L_B^A,\qquad
+ |\hat\mu_n(\xi)|\le(261490/n)^A\quad(n\ge1,\ 3\nmid\xi).
+\]
+The earlier integer Fourier input was 267110.
+
+For each band set \(g_i=\lfloor153\,\mathrm{lo}_i/485\rfloor+1\) and \(m_{c,i}=\max(m_1,\mu_i,\lceil153\,\mathrm{lo}_i/485\rceil)\), with \(m_1=130740\). A black boundary point cannot be in the band below \(g_i\). In the range \(\max(m_1+1,g_i)\le m<m_{c,i}\), use \(Q(p)\le q_i\) and \(q_i((m_{c,i}-1)/L_B)^A<1\). This is §194(ii)(c), now used also for the top band: B3.3's paid estimate requires only the lower gap bound, not a finite upper gap. The top interval is precisely \(645966\le m\le646053\). Above \(m_{c,i}\), use \(w=\mathrm{hi}_i/m_{c,i}\) for lower bands and the existing \(w=485/153\) for the top. The certified inequalities are
+\[
+ q_i\,\mathrm{rem}_i^{-A}<1-\epsilon_i,\qquad
+ c_i m_{c,i}-A\ln m_{c,i}>\ln(4/\epsilon_i),\qquad c_i m_{c,i}\ge A,
+\]
+where \(\epsilon_i=2^{-11}\) for the first six bands and \(2^{-12}\) for the last; \(\mathrm{rem}_i,c_i\) are as in §194. Thus the good and exceptional payments sum to less than 1 at all larger \(m\), as in §245. White and small points are unchanged. No top-band payment is allowed twice, since \(m=m_{c,i}\) belongs only to the contraction case.
+
+| Height | Gap interval | \(m_{c,i}\) |
+|---|---|---:|
+| 26 | \([2047667,\infty)\) | 646054 |
+| 26 | \([2045291,2047667)\) | 645984 |
+| 26 | \([2026238,2045291)\) | 645388 |
+| 26 | \([1875231,2026238)\) | 640609 |
+| 25 | \([917332,1875231)\) | 602728 |
+| 19 | \([8701,917332)\) | 362280 |
+| 0 | \([0,8701)\) | 133591 |
+
+The certificate records the rational \(\eta_i\), directed margins and hash of the unchanged pre-audited paid masses. It checks the generalised Lemma 14.5 at every required \(J_0=\lfloor\mathrm{rem}_i m_{c,i}\rfloor\) and at \(J_{\min}=130745\) for the final Fourier step. As in §245, \(n\le2J+1\) gives \(J-7/2\ge(n-8)/2\). For integer \(n>2L_B+8=261489.8\) we have \(J\ge130745\) and \(2L_B/(n-8)\le(2L_B+8)/n\); smaller \(n\) use \(|\hat\mu_n|\le1\). Round the Fourier input upward.
+
+~~~sh
+python3 scripts/lau_density_b3_gap_ladder.py | cmp - results/lau-density-b3-gap-ladder.json
+~~~
+
+**Scope.** This Fourier lemma by itself changes neither the count nor the clocks in §247. For all positive integers \(N,t\), \(3\nmid t\), that section already gives \(\lfloor147W N/(50t^2 2^{223+2b^\#-R'})\rfloor\) distinct positive odd \(n<N\) reaching \(t\) under the ordinary map \(C\) (halve evens, \(3n+1\) on odds), or its odd part under the odd-only map \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The 170/439 clocks are unchanged. A stronger count needs an independently compatible period and seed.
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lech Mazur, and the §194 and §245 lanes and exact M26 table auditors. Byte replay passed; independent review of the shifted bands and top base interval is pending.

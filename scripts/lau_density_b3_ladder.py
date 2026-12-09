@@ -293,11 +293,11 @@ def contraction(A, mc, hi, Delta, q, eta):
                 exc_marg=exc_marg, branch="gauss" if cg < ce else "exp")
 
 
-def check_row(spec, T, lift):
+def check_row(spec, T, lift, *, explicit_top=False):
     A, Ds, m1, r_hi, C = spec["A"], spec["D_star"], spec["m_1"], spec["r_hi"], spec["C"]
     L = r_hi * (Ds - 1)
     bands = spec["bands"]
-    assert bands[0][2] is None and bands[0][4] is None and bands[-1][1] == 0
+    assert bands[0][2] is None and (bands[0][4] is None or (lift and explicit_top)) and bands[-1][1] == 0
     for a, b in zip(bands, bands[1:]):
         assert a[1] == b[2] and b[1] < b[2]                        # gapless partition of [0, inf)
     if spec["kind"] == "P":                                        # published B3.5 structure
@@ -314,7 +314,7 @@ def check_row(spec, T, lift):
             Delta = H - 2
         g_strict = 153 * lo // 485 + 1 if lift else 1
         g_ceil = -(-153 * lo // 485) if lift else 0
-        mu = m1 if i == 0 else mu
+        mu = m1 if i == 0 and mu is None else mu
         mc = max(mu, m1, g_ceil)
         r = contraction(A, mc, hi, Delta, q, eta)
         lo_m = max(m1 + 1, g_strict)
