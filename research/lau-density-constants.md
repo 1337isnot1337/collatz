@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, author-audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52; independently audited `B3` §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{193+2b})$ at `170 / 439` (§55), with $L=4850000000$ | Independent-tail geometric price and §53 triangular conductor; earlier clocks and local regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§57), with $L=4720000000$ | Lower finite amplitude guard and §56 integer-degree seed; earlier regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -2154,3 +2154,25 @@ python3 scripts/lau_density_grand33_retuned_seed.py | cmp - results/lau-density-
 ~~~
 
 The deterministic replay uses §55 at bf109e427a8076e3c24236649d476feb43a79428 and the §54 integer-degree envelope. It scans 2918 exact degree buckets through the first below-unit saving and then finishes the selected prefix, selector and count checks. No Lean, full generator, or test suite is invoked. Independent review is pending. Next: tune the shift phases per degree to shorten \(L\) rather than just moving \(k\) along this envelope. Prepared by Collatz dot 1; credit Collatz dot 2 for §55 and the H24, Tier 1C, §52 Weyl and audit teams, Kenny Lau and Lech Mazur.
+
+## 57. A smaller finite-amplitude guard lowers the H24 bridge
+
+In the §55 finite propagation let \(c_r\) be the lower amplitude and \(p_r\) its incoming decrement bound. With the same outward upper bounds \(\alpha_r,\beta_r\), the finite step checks
+\[
+ Q_r=c_r^2-\alpha_r(c_r+p_r)-\beta_r>0,\qquad
+ p_{r+1}\ge c_r-\sqrt{Q_r}\ge\alpha_r/2,\qquad
+ c_{r+1}\le c_r-p_{r+1}.
+\]
+Here the replay sets \(c_{r+1}\) by downward rounding the last right-hand side. To see why the fixed \(1/2000\) guard can be lowered, for \(w\ge c_r\) use \(f(w)=w^2-\alpha_r(w+p_r)-\beta_r\). Since \(Q_r>0\) and all costs are nonnegative, \(c_r>\alpha_r\) if \(\alpha_r>0\), so \(f\) is increasing on this range. Also \(w-\sqrt{f(w)}\) is nonincreasing by \((w-\alpha_r/2)^2-f(w)=\alpha_r^2/4+\alpha_r p_r+\beta_r\ge0\). Thus the same comparison transports the lower amplitude and the upper decrement without a fixed lower threshold except positivity. Use a finite guard \(1/10000\) and recheck the independent infinite-tail handoff rather than weakening any of its inequalities.
+
+Keep the §55 window and tail inequality, using \(z_{\rm tail}=19/8\), \(z_r=15+(14/100)r\) and Jensen reserve \(1/55\) of the available mass instead of \(1/50\). All other propagation choices stay as in §55. At \(D_0=4250000000000\), \(\delta_1=523600000000\), \(d=4773600000000\), the finite gates and half-amplitude tail pass; the replay checks \(\epsilon>1/120000\), \(B<2^{110}\), \(J_c=1326\) and \(Z_{\rm final}-T_{J_c}>1/9500000\). The same point with reserve \(1/50\) and the lower finite guard reaches the tail but fails the inequality \((3/5)\sum\alpha+\sum\beta/c_{\rm half}\le c_{\rm last}-c_{\rm half}\). This is a limit of that estimate, not evidence of zero propagated mass.
+
+Combine with the §56 integer-degree unit crossing at \(L=4720000000\). The first strict Parseval pass is at \(k=2873865035507\), with margin \(>0.0912\) and 2905 buckets through the first below-unit bucket. The unchanged unrestricted weak-\(L^2\) selector and two separated arrays give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-4554968313412=E-\lfloor k\log_2 3\rfloor\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{193+2b_{56}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). For the ordinary map \(C\) (halving even inputs, \(3n+1\) on odds) and odd-only map \(S(n)=(3n+1)/2^{v_2(3n+1)}\), the same starts reach \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\), respectively, within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), \(u=\log(n/t)\); the original floored linear clocks still hold. If \(N\ge t2^{201+2b}\), take \(X=N/32>s2^B\) since \(b>2^{110}>B\). By §40 and \((89\cdot9500000)^2<2^{60}\), the count in \([X,32X)\) is \(>2^{-196}X/s^2\). Otherwise the new floor is zero since its argument is \(<1/t\). The checked inequality \(201+2b<8k3^L<2^{2^{33}}\) and \(8k3^L<4(k_{56}-1)3^{L_{56}}<193+2b_{56}\) (use \(k<2(k_{56}-1)\), \(L+3\le L_{56}\)) show that the shorter bridge more than pays the eight-bit census cost. Preserve all separate local and stronger clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_small_guard.py | cmp - results/lau-density-grand33-small-guard.json
+~~~
+
+This targeted replay checks one propagation and integer-degree seed, composing §55 at bf109e427a8076e3c24236649d476feb43a79428 with §56 at 6a04748b58a0e78031a1332ad4b4e6a8c5e1dd17. No Lean, tests or full generator. Independent review is pending. Next: use the §41 square-mass tail to avoid the fixed half-amplitude allocation where the finite discriminants still pass. Prepared by Collatz dot 2; credit Collatz dot 1 for §§54 and 56, the H24 and Tier 1C teams, Kenny Lau and Lech Mazur.
