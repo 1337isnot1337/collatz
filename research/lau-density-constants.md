@@ -1510,3 +1510,50 @@ python3 scripts/lau_density_negative_binomial.py | cmp - results/lau-density-neg
 ~~~
 
 Replay inputs are the pinned §34 propagation and §10 conductor code, the stated window/degree schedule and the single bridge pair. It stops after the complete finite schedule, analytic tail checks and four conductor ranges; no orbit census, Lean or test suite is used. Prepared by Collatz dot 2; credit the §10/§13/§34 teams, Collatz dot 1, Kenny Lau, Lech Mazur, Lyapunov Weaver and Herbert Robbins. Independent review of the new splice is pending. Next, use separate upper- and lower-tail atom factors to check whether a non-affine early cutoff schedule can lower the depth further.
+
+## 38. Cap the selector law before bounding its good-set measure
+
+The unrestricted weak endpoint is enough for the terminal census, but it is needlessly expensive for the starting score. Every selected initial word lies in the real-offset window with upper endpoint \(u_*\le161/256\). This bounds **every** real multiplier through that word, not just the terminal one. Applying the already quantified cubic norm to the resulting capped law gives much shorter local seed windows. This does not prove coverage for every target.
+
+Write \(e_i\) for independent random exponents of law \(\Pr(e_i=j)=2^{-j}\), \(j\ge1\), \(H_i=3^i2^{-\sum_{r\le i}e_r}\) for their real multipliers with \(H_0=1\), and \(\beta_i=(H_1+\cdots+H_i)/3\) for their offsets. The ternary limit is \(\beta_\infty\), with \([\beta_\infty]_{3^d}=[\beta_d]_{3^d}\). In the §17 score \(F=Z-a_0\sqrt W-b_0-\lambda W\), denote the initial word length by \(D_0\). The integral of \(Z\) over any set \(G\) of residues modulo \(3^d\), with normalized uniform measure \(\mu\), is exactly the probability of a selected first \(D_0\) letters and \([\beta_\infty]_{3^d}\in G\). To see this, fix a selected word of weight \(w\), with degree \(D\) and offset \(\beta_{D_0}\). Conditional on this word,
+\[
+ \beta_\infty=\beta_{D_0}+3^{D_0}2^{-D}\beta_\infty',
+\]
+with independent continuation. On the congruence making the word valid, its level-\(d\) cylinder density is \(3^{D_0}w\rho_{d-D_0}(2^D(y-\beta_{D_0})/3^{D_0})\). Summing is precisely \(Z\) by the inverse-word normalization in §17. The filters involve only the selected prefix, not its integer representative.
+
+Every selected word has \(H_i\le3\beta_{D_0}\le3u_*<2\) for \(i\le D_0\), since all terms in \(\beta_{D_0}\) are positive. For its independent extension the relative multiplier is a positive mean-one martingale: a letter multiplies it by \(3\,2^{-e}\), whose mean is \(1\). Stopping at the first crossing of \(2/H_{D_0}\) before a finite cutoff bounds the crossing probability by \(H_{D_0}/2\); let the cutoff increase. This is at most \(\sqrt{H_{D_0}}\) on selected words. The total probability of a selected word whose extension ever crosses the cap is consequently less than \((19/20)^{D_0}<2^{-64}\): use the half moment from §22, the elementary \((19/20)^{16}<1/2\), and \(D_0>1024\) on all three tracks below. Dropping the selection on the capped event only increases it. If \(\sigma_2\) is the fixed-cap density of §22, Hölder and §33 give
+\[
+ \int_G Z\,d\mu
+ \ \le\ \int_{\{\beta\bmod 3^d\in G\}}\sigma_2\,d\mu_{\rm Haar}+2^{-64}
+ \ <\ 2^{49}\mu(G)^{2/3}+2^{-64}.                     \tag{38.1}
+\]
+There is no claim that the unrestricted full law has this cubic norm, nor a pointwise bound on \(Z\).
+
+For the selector on each track let \(Q\) be its coarse class modulo \(q=3^h\), write \(a\) for the Jensen lower endpoint, and let \(\epsilon\) be the reserve already charged to propagation. Put \(G=Q\cap\{F\ge a-\epsilon\}\). Then \(F\le Z\), \(\mathbb E(F\mid Q)\ge a\), and \(\epsilon/q\le\int_G Z\,d\mu\), by bounding \(F\) by \(a-\epsilon\) outside \(G\) in \(Q\). Thus
+\[
+ 2^{49}\mu(G)^{2/3}>\epsilon/q-2^{-64}>(15/16)\epsilon/q.
+\]
+For §33, \(h=8,\epsilon=43/512\), and the last expression exceeds \(2^{-17}\), giving \(\mu(G)>2^{-99}\). For §35, \(h=13,\epsilon>2^{-9}\), and it exceeds \(2^{-30}\), giving \(\mu(G)>2^{-119}\) (in fact \(2^{-118.5}\)). For §37, \(h=13,\epsilon>2^{-13}\), and it exceeds \(2^{-34}\), giving \(\mu(G)>2^{-125}\) (in fact \(2^{-124.5}\)). The inequalities are integer comparisons \(15\cdot43\cdot16>3^8\) and \(15\cdot2^{17}>3^{13}\). The terminal mass, selected masks and reachability exponents on each track are unchanged.
+
+**Same-clock counts.** Use \(H=2^\ell\) with \(\ell=99,119,125\) on the three tracks, \(m=\lceil3H/(2q)\rceil\) and \(J=qm\). By §36, the target set defined by \(V_J(y)\ge2\) has natural density greater than
+\[
+ (2/3)\,q\,(\mu(G)-1/J)>(2q/9)2^{-\ell}.
+\]
+Here \(y=(2^{a_t}t-1)/3\bmod3^d\), and \(a_t\) is either \(66180\) or \(66181\) on §33 and either \(4D_0+4\) or \(4D_0+5\) on §§35 and 37, chosen even for \(t\equiv1\bmod3\) and odd for \(t\equiv2\bmod3\). Each of the two unit classes of targets pushes forward uniformly. Let \(a_{\max}\) be the larger of the corresponding two exponents and \(A=a_{\max}+2(J-1)\). The two positive odd seeds have distinct values, both with successor \(t_{\rm odd}\), so one is nonperiodic and satisfies \(s<2^At\). On §33 it also satisfies \(s>2^{66177}t\); on §§35 and 37 it satisfies \(s>16^{D_0}t\), its halving count is at least \(4D_0+4\), and its one odd bridge state exceeds 4096. These are exactly the §33 and §35–37 clock hypotheses, with \(k=1\) on the latter two.
+
+Let \(C\) halve positive evens and send positive odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For all positive integers \(N,t\) with \(t\) in the stated track's target set, the new lower count of distinct odd \(n<N\) reaching \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\), at that track's simultaneous clocks, is
+\[
+ \left\lfloor\frac{N}{t^2\,2^{E_{\rm loc}}}\right\rfloor,
+ \qquad E_{\rm loc}=\max\{c_{\rm term}+2A,\ 5+R+A\},
+\]
+where \(R\) is the indicated strict upper bound on the original reachability exponent \(B\), and \(c_{\rm term}-5\) is the exponent of the unchanged terminal lower count \(>2^{-(c_{\rm term}-5)}X/s^2\). For \(N\ge t2^{E_{\rm loc}}\), \(X=N/32\) is reachable since \(X\ge2^{R+A}t>2^Bs\). Apply this count using \(s<2^At\) and the open right endpoint \(32X=N\). For \(N<t2^{E_{\rm loc}}\) the quotient is \(<1/t\le1\), including the small cases. Numerically, the following are exact dyadic ceilings and density lower bounds:
+ 
+| Track | \(R\) | \(c_{\rm term}\) | New target density \(>\) | \(E_{\rm loc}<\) | Clocks also certified |
+| --- | ---: | ---: | ---: | ---: | --- |
+| §33 | \(2^{178}\) | 175 | \(2^{-89}\) | \(2^{179}\) | Original \(3.4881/10.46\) |
+| §35 | \(2^{122}\) | 183 | \(2^{-101}\) | \(2^{123}\) | Sublinear \(185/477\) |
+| §37 | \(2^{122}\) | 181 | \(2^{-107}\) | \(2^{128}\) | Sublinear \(184/476\) |
+
+The original clocks mean \(\lfloor3.4881\log(n/t)\rfloor\) accelerated and \(\lfloor10.46\log(n/t)\rfloor\) ordinary; sublinear \(u=\log(n/t)\) clocks mean the floors of \(u/\log(4/3)+k_{\rm acc}\sqrt{u\log u}\) and \(3u/\log(4/3)+k_{\rm ord}\sqrt{u\log u}\). The last two rows also meet the original clocks. For the first row §36 supplied \(2^{175+2A_{36}}\) at the same clocks on a larger **actual** set containing the new one; the new exponent is smaller than \(175+2A_{36}\), and only the **certified density lower bound** increases. The other rows improve their respective \(\lfloor N/(t^2\,2^{c_{\rm term}+2b})\rfloor\) counts under the same clocks on the new target subsets, since their \(E_{\rm loc}<c_{\rm term}+2b\) by the prior bridge formulas. Retain §37's uniform bound, §36 and the other previously certified regimes by taking the maximum wherever their hypotheses and clocks apply.
+
+The gain uses (38.1) on the starting statistic only. It neither improves the weak endpoint of the terminal count nor bounds the worst two-gap sum from §36. A next step is to estimate the capped score mass in **translated** short intervals of the actual \(P^q\) index rather than under uniform Haar measure over that cycle. Independently reproduce the three-track splice before treating it as audited. Prepared by Collatz dot 1; credit the §33/§35/§37 input certificates, Kenny Lau and Lech Mazur for the predecessor construction, and Lyapunov Weaver for the fixed-cap law.
