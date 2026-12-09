@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{207+2b-R})$ at `170 / 439` (§101), with $L=4212000000$ | Extended-histogram equal-window bridge and disjoint census; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{207+2b-R_+})$ at `170 / 439` (§102), with $L=4212000000$ | Longer finite histogram, two disjoint endpoints, full gate margin; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§102 sums both endpoint families of §101 and uses the full margin to increase the seed count. Next: carry that census to a smaller compatible width.
 
 §101 closes the equal-window bridge after the longer finite histogram. Next: carry the 390-block period through the same gate.
 
@@ -3536,3 +3538,37 @@ python3 scripts/lau_density_grand33_adaptive_extend.py 4212000000 | cmp - result
 ~~~
 
 The deterministic replay stops after the finite and analytic mass comparisons, clock gates and projected grid through its ordinary crossing. To reproduce the failed gate, run the same script at input 4208500000; it exits at the no-candidate assertion above. Independent review pending. Next: carry the still smaller 390-block period through this equal-window bridge. Prepared by Collatz dot 2; credit the H24 teams, §80 window and audit lanes, Collatz dot 1 for projection and the disjoint census, Kenny Lau and Lech Mazur.
+
+## 102. Count both endpoint families and retain the full §101 margin
+
+Keep §101 at [c54e576d](https://github.com/1337isnot1337/collatz/commit/c54e576d269042d84b370daf05c0101cfc2ea38a) without changing either clock, selector period, or exponent windows. Use \(D_0=3595000000000,\ d=4038335400000,\ k=2615634998554,\ L=4212000000,\ J=3327479953\), reserve charge 79, \(B<2^{118}\) and net terminal mass \(>1/89000000\). The exact gate \(\mathcal S-k-d/2-79+G>7/125\), with \(G=\lfloor J+P_J-\mathcal S\rfloor\), is stronger than the generic \(1/512\) used to count seeds.
+
+**Same gate for both endpoints.** Write \(M=2\cdot3^L\) and \(E=4D_0+5+(k-1)(M+2)\). Independently choose \(e_i\) from §43's consecutive windows of length \(M\) for \(i<k\), and run the argument separately for \(e_k=E\) and \(e_k=E-1\). The numerator is \(A=2^{e_k}(t-\sum_{i<k}3^{i-1}2^{-e_i})-3^{k-1}\), where inverses of 2 are taken modulo the relevant power of 3. Since \(J<k\), the prefix event \(3^J\mid A\) is independent of the choice of endpoint. On each projected cell, changing \(e_k\) changes the unit prefactor of each random term and the constant phase, but not the conductor, the exponent window length, or the legal split. The bounds in §63 are uniform in that unit. The zeros used before projection likewise depend only on the order of 2 and the complete windows. For each endpoint, conditionally on \(e_2,\ldots,e_k\), divisibility by \(3^k\) fixes one unit value of \(2^{-e_1}\bmod3^k\), so the exact acceptance probability is \((3/2)3^{-k}\) in each family. Thus both conditional laws \(p\) satisfy \(\|3^d p-1\|_{L^2(\mu)}<3^{-79-7/125}\).
+
+With \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\), Cauchy–Schwarz gives
+\[
+ p(G_{\rm sel})>3^{-158}(1-3^{-7/125})>3^{-158}/20.
+\]
+Indeed \(\log3>1\), \(e^x\ge1+x\), and \((7/125)/(1+7/125)=7/132>1/20\). Each endpoint therefore yields more than \(2^{k-1}3^Q/20\) good words, where \(Q=(k-1)L-k-158=11017054611289601001288\). Since \(20<2^5\) and \(3^{665}>2^{1054}\), this exceeds \(2^{R_+}\) with
+\[
+ R_+=k-6+\left\lfloor1054Q/665\right\rfloor
+     =17461617386524265758484 .
+\]
+The exact checks are integer arithmetic: \(3^{665}>2^{1054}\) and \(R_+-R_{101}=17947582700095841235\).
+
+**Disjointness across endpoints.** The same \(k\) holds in both families. The \(k\)-step first hit of the odd part of \(t\) follows from the strictly increasing legal inverse states, since every exponent gap is at least 3 at either endpoint. The deterministic odd itinerary recovers each gap from its 2-adic valuation, subtracting \(v_2(t)\) at the edge ending at \(t\); in particular it recovers the cumulative \(e_k\). Hence the union is injective, and §86 excludes overlap of all nonperiodic predecessor sets across that union. At most one periodic seed occurs in the union. Each endpoint initially has an integer count strictly greater than \(2^{R_+}\), so after deletion each still has at least \(2^{R_+}\). The §35 bounds \(2^{e_k}t/(2\cdot3^k)<s<2^{e_k}t/3^k\) give caps \(2^bt\) and \(2^{b-1}t\), respectively, with \(b=E-4145683388281\). The lower endpoint has \(e_k\ge4D_0+3k+1\), so the same lower height and §43 clock buffers hold for both.
+
+**Uniform census.** For every positive integer pair \(N,t\) with \(3\nmid t\), the old bound counted at least \(\lfloor N/(t^2 2^{207+2b-R_{101}})\rfloor\) distinct positive odd \(n<N\). The new bound is
+\[
+       \left\lfloor \frac{5N}{t^2 2^{207+2b-R_+}}\right\rfloor .
+\]
+Use \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts hit \(t\) under \(C\) and its odd part under \(S\), with \(u=\log(n/t)\), within \(\lfloor 3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and also meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+In fact \(R_+<(k-1)(2L+1)\) since \(1054/665<2\) and \(Q=(k-1)L-k-158\). As \(\lfloor k\log_2 3\rfloor<2k\), this implies \(b-R_+>4D_0+3+(k-1)(2\cdot3^L-1-2L)>2^{118}+5\), using \(L>100\) and \(3^{100}>2^{118}+5\). If \(N<t2^{207+2b-R_+}/5\), the new quotient is \(<1/t\le1\) and its floor is zero. Otherwise \(X=N/32\) satisfies
+\[
+ X \ \ge \ t\,2^{207+2b-R_+}/160
+         \ > \ t\,2^{b+B} \ > \ s\,2^B
+\]
+for both families, since \(207+b-R_+-B>212\) and \(2^{212}>160\). Apply §100's \(>2^{-202}X/s^2\) per-seed census in \([X,32X)\) and sum the disjoint sets. The smaller cap gives four times the estimate at the larger cap, which proves the factor \(1+4=5\). Relative to §101 the coefficient improves by \(5\cdot2^{17947582700095841235}\); if a dyadic denominator is required it suffices to reduce the base-2 exponent by \(17947582700095841237\). The integer tower ceiling stays 33; all separate faster and local regimes remain.
+
+No new propagation or Fourier computation is required. Replay the §101 receipt for the input gate; the additional rational arithmetic is explicit above. Independent review pending. Next: apply the same two-endpoint census to the next smaller compatible width and optimize the weighted seed heights inside each endpoint. Prepared by Collatz dot 1; credit Collatz dot 2 for §§100–101, the §35, §43, §63 and §86 contributors, Kenny Lau and Lech Mazur.
