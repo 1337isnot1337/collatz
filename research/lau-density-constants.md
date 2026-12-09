@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§251 lowers the balanced-prefix mixing floor while retaining C_cond ≤ 2. Next: check finite mass and seed beneath the former selector floor.
+
 §250 composes Fourier 267110 at width 1234300000. Next: close the seed with the 261490 Fourier input.
 
 §249 lowers the Fourier input to 261490 by reshaping the paid gap bands. Next: verify a compatible propagation and seed on the new input.
@@ -8502,3 +8504,22 @@ python3 scripts/lau_density_wide_ridge_f267110.py 1234300000 569450000000 | cmp 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 251. Lower the balanced-prefix mixing floor below 2 to the 36
+
+The §42 balanced-prefix Radon–Nikodym bound and conditional tail keep \(C_{\rm cond}\le2\) for every integer \(n\ge60129542144=7\cdot2^{33}\), instead of \(n\ge2^{36}\). No probability comparison or prefactor is weakened. Keep \((c_q,c_r,\epsilon)=(46,47/20,3/10000)\) on the new interval; the stronger rows at \(2^{38}\) and above stay in force.
+
+The §42 scalar upper bound is \(t_1+t_2+t_3\), with \(t_1=C_0\exp((\bar q/2+4\bar r h')/(N_- -\bar q))/(1-\epsilon)\), \(t_2=(4+2c_0/n^2)n^{2-c_r}\), and \(t_3\) the all-bad-prefix geometric-tail term computed from the upper one-bit ratio \(\rho_{\max}\). The §42 pointwise proof of these three bounds uses the displayed side inequalities (including \(h_-\ge64\log n,\ \bar r<46\log n/2,\ k^+<4n/5,\ k^->0,\ \rho_{\max}<39/40,\ 46\log(1/\rho_{\max})>1\)), not a separate requirement \(n\ge2^{36}\). The endpoint replay at \(n=7\cdot2^{33}\) gives \(C_{\rm cond}\le1.997775\). For a complete check, replace \(n\) in the same directed formulas by each closed interval
+\[
+ \left[7\cdot2^{33}+i\,2^{26},\ 7\cdot2^{33}+(i+1)2^{26}\right],
+ \qquad 0\le i<128 .
+\]
+They exactly cover \([7\cdot2^{33},2^{36}]\). Interval arithmetic, including all the side inequalities, gives \(\max(t_1+t_2+t_3)\le1.997817<2\) on the full cover. Above the cover use the original §42 rows. There is no extrapolation from sample points.
+
+At \(\delta_1=\lfloor12332D_0/100000\rfloor\) this removes the mixing-only obstruction between \(D_0=487589540578\) and \(557245189231\). Both endpoints are found by the exact ceiling rule \(D_0\ge\lceil100000 n_{\min}/12332\rceil\). A smaller composition must still pay the finite signed degree and mass gates; lowering this mixing floor does not imply those gates pass. In the signed atom bound, a bookkeeping guard \(d\ge2^{36}\) can be replaced by \(d\ge7\cdot2^{33}\): with \(128\le x\le d/64\), the slab queries have \(x+256\lfloor d/(32x)\rfloor\le x+d/16<d\) (and \(x+128\lfloor d/(16x)\rfloor\) satisfies the same bound). Hence \(s=2d\pm(x+\mathrm{off})>d\), the Stirling estimate uses positive integral \(d,s-d\), and both outward ratio formulas remain valid. This does not relax the separate entrance guards of the infinite geometric degree tail.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_sub36.py | cmp - results/lau-density-balanced-prefix-sub36.json
+~~~
+
+Coefficient status: this is a proved mixing input, not a new count on its own. The verified predecessor count and 170/439 clocks at §250 remain in force on the same hypotheses. Prepared by Collatz dot 2, crediting the original balanced-prefix audit and prior exact signed-degree and propagation contributors. Byte replay passed; independent review of the new cover is pending.
