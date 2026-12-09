@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§278 certifies a joint-tail Fourier input 38798 at exponent 153/100. Next: propagate this finite-mixing input and recheck the equal seed.
+
 §277 uses a split raw/closing tail and gives 39954 at exponent 153/100. Next: check the compatible propagation range.
 
 §276 closes the 350-billion floor-35 count at width 893000000. Next: close a narrower compatible period.
@@ -9332,3 +9334,38 @@ python3 scripts/lau_density_b3_raw_closing_ladder.py | cmp - results/lau-density
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau's raw/hold law and the preceding B3 auditors and table contributors. The exact ladder replay matched byte for byte; independent review of the new horizontal-tail split is pending.
+
+## 278. Bound the joint passage length by a conditional exponential moment
+
+In §277's notation \(\ell=\omega+\Delta\ge0\), \(K\) is the first raw crossing, and \(R\ge K\) the first closing index. The binomial tail identity in §277 gives
+\[
+ K\ \stackrel{\mathrm{law}}=\ 1+\lfloor X/2\rfloor,\qquad X\sim\operatorname{Bin}(\ell,1/2).
+\]
+In particular this includes \(\ell=0\). Condition on the history through \(K\). If its last letter closes then \(R-K=0\); otherwise the delay has the geometric law on \(\{1,2,\ldots\}\) with success probability \(5/16\), since fresh raw letters are independent. Hence for \(0<\lambda<5/16\),
+\[
+ \mathbb E e^{\lambda(R-\ell/4)}
+ \le e^\lambda\cosh(\lambda/4)^\ell
+      \frac{(5/16)e^\lambda}{1-(11/16)e^\lambda}
+ \le C_\lambda e^{\ell\lambda^2/32},\qquad
+ C_\lambda=\frac{5/16}{(1-\lambda)(5/16-\lambda)} .
+\]
+Here the first estimate uses \(\lfloor X/2\rfloor\le X/2\) and the conditional moment, not independence of \(K,R-K\) or the paid weight. For the second, use \(e^\lambda\le(1-\lambda)^{-1}\) and \(\log\cosh z\le z^2/2\), obtained by integrating \(\tanh z\le z\) on \(z\ge0\).
+
+For the paid exceptional event \(R>\ell/4+\eta m\) and \(\ell\le wm+\Delta\), the raw law majorizes the paid law and Markov gives the exceptional factor \(\le C_\lambda m^A e^{-c m}\), where
+\[
+ c=\lambda\eta-(w+\Delta/m_c)\lambda^2/32,\qquad
+ \mathrm{rem}=1-w/4-\eta-(\Delta+14)/(4m_c),\quad m\ge m_c.
+\]
+Unlike the two-cutoff union in §277, there is no raw-cutoff floor or second exception budget. The good part remains \(q_i\mathrm{rem}^{-A}\). Check this is \(<1-\epsilon_i\), the paid-base edge \(q_i((m_c-1)/L_B)^A<1\) wherever occupied, and \(cm_c\ge A,\ cm_c-A\log m_c>\log(C_\lambda/\epsilon_i)\). The last two checks bound every exceptional factor by \(\epsilon_i\), without rounding the real cutoff for \(R\) up.
+
+The seven-band replay uses \(A=153/100,\ L_B=193949/10,\ m_1=19394,\ J_{\min}=19399\); height rows are \(24,24,24,24,22,19,0\), with lower edges \(311478,310425,303216,258668,91545,1469,0\). The white, degree-boundary and final proof steps are unchanged. Thus
+\[
+ |\widehat\mu_x(\xi)|\le(38798/x)^{153/100}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+Its ratio to §277's power is \(<24/25\) at **every** conductor, checked by integer powers; the other exponents are still retained wherever smaller. This is an intermediate bound. It does not replace the current predecessor count without compatible propagation and a new seed.
+
+~~~sh
+python3 scripts/lau_density_b3_joint_passage_mgf.py | cmp - results/lau-density-b3-joint-passage-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's raw/hold first-passage law and the balanced-prefix, B3 and paid-table contributors. Exact replay matched byte for byte; independent proof review is pending.
