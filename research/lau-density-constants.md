@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{218+2b-R})$ at `170 / 439` (§211), with $L=1236505000$ | §193 depth-36 thirty-second-width selector and a six-depth charge-103 projected scan |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{218+2b-R'})$ at `170 / 439` (§212), with $L=1236505000$ | §211 lower-slope taper and terminal tradeoff using the exact selector reserve |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -7078,3 +7078,28 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 450295132690 --width 
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the §194–195 Fourier and audit teams, Kenny Lau and Lech Mazur.
 
+
+## 212. Keep the exact selector reserve in the 571-billion terminal block
+
+On [§211 at 1d016d99](https://github.com/1337isnot1337/collatz/commit/1d016d995214350cfee152e73c113d1bfb0985de), use \(D_F=267293,\ A_b=173/100,\ D_0=571000000000,\ d=641415720000,\ L=1236505000,\ k=450295132690,\ J=976838903,\ G=802799563\), charge 103 and gate \(>1/160\), \(B<2^{141}\), and directed terminal mass \(>1/3700000000\). Set \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-713700899570\).
+
+**Exact reserve.** Before rounding to charge 103, the depth-36 §62 Cauchy–Schwarz estimate with the §211 reserve gives \(\sqrt{q_*}>1/(4900000000\cdot 2^{74}\cdot3^{36})\). Thus
+\[
+ q_* > (1003/1000)3^{-206},
+ \qquad 1000\cdot3^{134}>1003(4900000000\cdot2^{74})^2.
+\]
+The charge in the Fourier gate and its exact floor are unchanged. For \(x=5493/800000<\log3/160\) by §208, the positive quadratic truncation of \(e^x\) gives \(1-e^{-x}>A/V\) with \(A=8818973049,\ V=1288818973049\). The unfiltered accepted selector mass therefore exceeds \(343/(50000Y)\), since \(1003\cdot50000 A-343\cdot1000 V=206590651543000>0\).
+
+Set \(H=\lfloor343Y/25000\rfloor-1\), and take \(E-j\) for every \(0\le j\le H+3\). Projection and acceptance \((3/2)3^{-k}\) are uniform in \(j\) as in §§205 and 208. Conditional on acceptance alone, the last random exponent is uniform by the surviving complete-period zeros and first-window parity. The last gap costs at most \(H/M\), leaving accepted selected legal mass
+\[
+ p_{\rm legal}>343/(50000Y)-H/M\ge1/M .
+\]
+This does not assume independence between gap and selector. The least terminal exceeds \(4D_0+3k+1\) since \(H<M\) and \(k\ge6\). Earlier gaps are at least three and the legal last gap is positive, so the §205 first-hit cohorts apply jointly. The count exceeds \((3/2)2^{k-2}3^{Q'}\) per endpoint, with \(Q'=(k-2)L-k=556792182594080307310\). The §208 100-term log enclosure gives \(\lfloor Q'\log_2 3\rfloor=882494730106304133337\). With \(R'=k-2+\lfloor Q'\log_2 3\rfloor=882494730556599266025\), deleting at most one periodic seed jointly leaves at least \(2^{R'}\) seeds at each height cap \(2^{b-j}t\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), improve §211's \(\lfloor5N/(t^2 2^{218+2b-R})\rfloor\), \(R=882494730558559079750\), to
+\[
+   \left\lfloor WN/(t^2 2^{218+2b-R'})\right\rfloor,\qquad W=(4^{H+4}-1)/3 .
+\]
+The count is of distinct positive odd \(n<N\). The ordinary map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\), the same starts hit \(t\) under \(C\) and its odd part under \(S\) within the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks. If \(N\ge t2^{218+2b-R'}/W\), use \(X=N/32>t2^{b+B}\) by \(W<2^{2H+8}\) and \(b-R'-2H>2^{141}+5\) as in §208. Sum §211's \(>2^{-213}X/s^2\) disjoint per-seed counts in \([X,32X)\) with weights \(4^j\). For smaller \(N\) the quotient is \(<1/t\le1\) and the floor vanishes. The coefficient improves by \(W2^{R'-R}/5>1\) because \(W\ge4^{H+3}\) and \(2H>R-R'+3=1959813728\). The tower ceiling remains 31; faster and local regimes are unaffected.
+
+Use the pinned §211 numerical replay, the displayed integer comparisons and the §208 log-floor recipe. Independent review pending. Prepared by Collatz dot 1; credit Collatz dot 2 for §211 and the §205/209 independent audits, the companion research pass for the terminal tradeoff, and earlier Fourier, histogram and clock contributors.
