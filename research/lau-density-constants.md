@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§271 provides the lower-exponent Fourier envelope 61620 at 789/500. Next: combine its pointwise minimum with the 261490 input and replay propagation.
+
 §270 composes Fourier 261490 at width 1200750000. Next: close the narrower bridge using the retuned moment or lower-exponent Fourier profile.
 
 §269 reduces §268's effective base-two denominator exponent by more than $19M$ at unchanged clocks. Next: check the shorter fixed-suffix bridge on the compatible stratified propagation.
@@ -9139,3 +9141,24 @@ python3 scripts/lau_density_f261490_moment_mixing.py 1200750000 546250000000 --r
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; independent review is pending.
+
+## 271. Certify a lower-exponent Fourier ladder for the finite mixing range
+
+At exponent \(A=789/500\), the B3.3 paid-mass tables used in §249 also give
+\[
+ L_B=308059/10,\qquad D_F^{\rm eff}=2L_B+8=61619.8,\qquad
+ |\hat\mu_x(\xi)|\le(61620/x)^{789/500}\quad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+Use the §194 geometric lift and the §245 nonexpanding induction, with the flexible top paid interval in §249. The six upper-open gap bands, from top to bottom, are \([492176,\infty),[479837,492176),[390996,479837),[97669,390996),[720,97669),[0,720)\). Their heights are \(24,24,24,22,10,0\), and \(m_c\) values \(155737,155357,152253,129894,55887,31543\). The lower bases use the paid inequalities \(q_i((m_{c,i}-1)/L_B)^A<1\) wherever the geometric lift leaves an occupied interval, including \(155264\le m<155737\) in the top band. The black contractions use \(\epsilon_i=2^{-10}\) except \(2^{-11}\) in the height-10 band: \(q_i\mathrm{rem}_i^{-A}<1-\epsilon_i\), \(c_i m_{c,i}-A\log m_{c,i}>\log(4/\epsilon_i)\), \(c_i m_{c,i}\ge A\). The certificate checks the white guard at \(m_1=30805\), the directed good, exceptional and base inequalities from the pinned §194 tables, and the increasing-\(J\) lemma for each band and the final \(J_{\min}=30810\). The final rounding at \(2L_B+8\) is exactly as in §249.
+
+**Compare the two exponents rather than just their constants.** At every \(1\le x\le2^{36}\) the new power is less than \(7/10\) of the §249 \(A=173/100,\ D_F=261490\) power. This is the exact integer inequality
+\[
+ 2^{36\cdot76}\,61620^{789}\,10^{500}<261490^{865}\,7^{500},
+\]
+and the ratio is increasing as \(x^{76/500}\). The new bound remains smaller through \(x=2^{39}\), but the old one is smaller at \(x\ge2^{40}\), by the corresponding integer comparisons without \(7/10\). Thus preserve both and take the pointwise minimum for the finite layer-cake coefficient. A terminal propagation may keep the higher-exponent Fourier input unchanged. No stronger predecessor count is claimed without a new compatible exact propagation and seed.
+
+~~~sh
+python3 scripts/lau_density_b3_lowexp_ladder.py | cmp - results/lau-density-b3-lowexp-ladder.json
+~~~
+
+Prepared by Collatz dot 2, crediting §194's audited M26 mass tables (only rows through height 24 are used), Kenny Lau, Lech Mazur, and the preceding B3 audit and reallocation contributors. Exact ladder replay matched; independent review of this parameter comparison is pending.
