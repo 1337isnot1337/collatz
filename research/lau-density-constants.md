@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§307 proves a separate finite-conductor lag inequality; its 190- and 200-billion controls fail. Next: find a profile satisfying the positive discriminant and the terminal handoff.
+
 §306 closes the centered-histogram proof at width 630000000. Next: check a lower compatible conductor and narrower seed.
 
 §305 closes the centered-histogram proof at width 630500000. Next: check a lower compatible conductor and narrower seed.
@@ -10288,3 +10290,41 @@ python3 scripts/lau_density_f30342_signed_nested.py 630000000 207000000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, finite mixing and clock contributors, and Collatz dot 1 for the weighted terminal census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 307. Use a distinct finite mixing conductor and carry the weight lag
+
+Let the fixed-length block appended at stage \(j\) have length \(\delta_j\), and evaluate the incoming density using conductor \(K_j\ge\delta_j\). Put \(Q_j=\delta_j+K_{j+1}\) and suppose \(K_j\le Q_j\) and the histogram \(h_j\) on \(G_{Q_j}\) obeys \(0\le h_j\le H_j\). Write \(W_j=\langle h_j,1\rangle\), \(Z_j=\langle h_j,\rho_{K_j}\rangle\). The two full concatenation identities give
+\[
+ W_{j+1}\le \langle h_j,\rho_{\delta_j}\rangle,\qquad
+ Z_{j+1}\ge \langle h_j,\rho_{Q_j}\rangle-D_j^{\rm mask},
+\]
+where \(D_j^{\rm mask}\) is the unaltered nonnegative degree-mask debit. The first inequality deliberately uses the *unweighted* full continuation to \(\delta_j\); it is not \(W_{j+1}\le Z_j\) unless \(K_j=\delta_j\).
+
+Independently apply §§299–302 to the main conductor interval \([K_j,Q_j]\) and the gap interval \([\delta_j,K_j]\) (the latter contributes zero if the endpoints coincide). Write \(\alpha_j,\beta_j\) for the former loss coefficients including \(D_j^{\rm mask}\) in \(\beta_j\); write \(\alpha_j^g,\beta_j^g\) for the gap coefficients, without a degree debit. These estimates give
+\[
+ Z_{j+1}\ge Z_j-\alpha_j\sqrt{W_j}-\beta_j,\qquad
+ W_{j+1}\le Z_j+\alpha_j^g\sqrt{W_j}+\beta_j^g .
+\]
+In particular the gap coefficients enter a bound for the lag, not as a first-order subtraction from \(Z_{j+1}\). The signed histogram centering applies separately on both intervals.
+
+Suppose \(Z_j\ge c^2>0\) and \(\sqrt{W_j}\le\sqrt{Z_j}+p\), with \(p\ge0\). If
+\[
+ c'=\sqrt{c^2-\alpha_j(c+p)-\beta_j}>0,\qquad e=c-c',
+\]
+then \(Z_{j+1}\ge(c')^2\) and \(\sqrt{Z_j}-\sqrt{Z_{j+1}}\le e\). Indeed \(x-\sqrt{x^2-\alpha_j(x+p)-\beta_j}\) is nonincreasing for \(x\ge c\): \(x-\alpha_j/2>0\) there and \((x-\alpha_j/2)^2\ge x^2-\alpha_j(x+p)-\beta_j\). Subtract the two transfer inequalities and, if \(W_{j+1}>Z_{j+1}\), divide by \(\sqrt{W_{j+1}}+\sqrt{Z_{j+1}}\ge 2\sqrt{Z_{j+1}}\). This gives \(\sqrt{W_{j+1}}\le\sqrt{Z_{j+1}}+p'\), where
+\[
+ p'=\frac{\alpha_j+\alpha_j^g}{2}
+       \left(1+\frac{e+p}{c'}\right)+
+       \frac{\beta_j+\beta_j^g}{2c'} .
+\]
+Round \(c'\) down and \(e,p'\) up in a directed replay. If \(W_{j+1}\le Z_{j+1}\) the same bound is immediate. This recurrence does not use a lower bound for \(W_j\) or an upper bound for the actual \(Z_j\).
+
+**A tighter optional lag bound.** The retained pieces of the two intervals have disjoint Fourier bands, so in the estimate for \(W_{j+1}-Z_{j+1}\) one may use \(A=(\alpha_j^2+(\alpha_j^g)^2)^{1/2}\), with \(B=\beta_j+\beta_j^g\) as before. This uses the signed concatenation inequality for that difference, not independence between the two errors. Set \(D=A(e+p)+B\). For \(x=\sqrt{Z_{j+1}}\ge c'\), the lag is at most \(\sqrt{x^2+Ax+D}-x\); its derivative has constant sign according as \(A^2/4\) exceeds \(D\). Bounding it at \(c'\) and at its limit \(A/2\) gives the valid alternative \(p'=\max\{A/2,\sqrt{(c')^2+Ac'+D}-c'\}\). These two refinements are not required in the control runner below.
+
+**Initialization and terminal handoff.** If \(K_1=\delta_1\), keep the existing Jensen start. In general let \(p_0>0\), \(\lambda=(\alpha_1+\alpha_1^g)^2/(4p_0^2)\), and require \(\beta_1+\beta_1^g\le p_0^2\). Use the selector score \(F=Z_1-\alpha_1\sqrt{W_1}-\beta_1-\lambda W_1\) on \(G_{D_0+K_1}\). For each admitted prefix word \(w\), conditional on its valid target class modulo \(3^{D_0}\), the affine source map is a bijection in the remaining \(K_1\) ternary digits. Thus its normalized \(\rho_{K_1}\) has mean \(1\) there, and \(\mathbb E Z_1=\mathbb E W_1\) on the original selector class. Jensen and the same derivative guard give the lower average of \(F\); \(F\le Z_1\le \rho_{D_0+K_1}\) for the selector argument. At a selected point with \(F\ge c_2^2>0\), \(Z_2\ge c_2^2+\lambda W_1\). The gap identity implies \(W_2-Z_2\le2p_0\sqrt{Z_2}+p_0^2\), so \(p=p_0\) is a valid incoming lag. The seed must use \(d=D_0+K_1\), not \(D_0+\delta_1\) if they differ. Set \(K_j=\delta_j\) at the infinite-phase handoff and thereafter. The usual infinite lemma can use the certified incoming \(c,p\); clock and terminal guards must still be replayed. The larger upper conductors must obey the actual histogram packing guard \(Q_j\log_2 3+\Delta_{S,j}-D_j\log_2(4/3)<-1001\); the old growth schedule cannot be transferred without that check.
+
+**Exact negative controls.** Use \(K_j=\lfloor3\delta_j/2\rfloor\) for the finite portion and \(K_{J_1}=\delta_{J_1}\), \(\delta_1=\lfloor95D_0/1000\rfloor\), \(p_0=260/100000\), and the §302 centered mixing inputs. The runner adjusts the next length to satisfy the new conductor packing guard, retains the degree mask and terminal rules, and uses the simple lag bound before the optional orthogonal refinement. The exact trials at \(D_0=190000000000\) and \(200000000000\) stop in their finite discriminant checks at \(r=18\) and \(r=22\), respectively. The controls do not assert that these periods are impossible or that the actual density is zero. In particular they give no new count and do not replace §306. Retune the growth, entrance lag and conductor together rather than transplanting any finite gain into the old seed period.
+
+python3 scripts/lau_density_f30342_variable_conductor.py | cmp - results/lau-density-f30342-variable-conductor-controls.json
+
+Prepared by Collatz dot 2, crediting Lau's full-word continuation identity and the existing histogram, nested-offset and selector contributors. Independent proof review is pending.
