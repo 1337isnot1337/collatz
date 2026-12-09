@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§133 raises the Tier 1C input to $711591/10^9$ with no change to the count until the smaller period is composed.
+
 §132 propagates the §130 starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §131 closes the §127-mass all-short bridge at actual width 4201599936. Next: close a narrower all-short bridge on the §130 mass and smaller period.
@@ -4580,3 +4582,22 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 2609006093889 --width
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. The bridge receipt also checks the looser mass 1/30000000 (addend 204); the stated addend 201 follows from the displayed outward mass enclosures. Next: check a narrower equal window and retain any stronger all-short regime. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 133. Certify the Tier 1C mass at resolution 131072
+
+Use the same selector window \((q,y_*,I)=(13,481580,(5978/8192,5979/8192])\) as §§127 and 130. Append the octave level of resolution 131,072 with 28 sweeps, and unfold the same 2,394 prefix-cylinder differences by up to eight additional geometric letters. Of these, 2,147 contribute a certified positive lower difference. No new operator assumptions are used: §127's induction validates each floor-prolongated universal lower bound and each ceiling-prolongated finite-length upper bound. The last packed sweep of each type at each grid is compared to its plain recurrence.
+
+The exact weighted lower sum is
+\[
+ M_0(D)\ \ge\ \frac{14094518855025796606204857}{2^{94}}
+   \ >\ \frac{711591}{10^9}\ >\ \frac{709410}{10^9}\qquad(D\ge442).
+\]
+Here \(M_0(D)=3^{13}\Pr(\mathrm{off}(W_{\le D})\in I,\ [\mathrm{off}(W_{\le13})]_{13}=y_*)\) under positive independent geometric letters of parameter \(1/2\). There are \(393+28=421\) upper-table levels, and \(D-13-8\ge421\) ensures the finite-length upper bound at all leaves. In particular it holds at the production length 16,544.
+
+The stronger input does not alone reduce the final denominator. Keep the scorecard count until the reduced depth certifies the finite histogram, terminal mass and clocks and a compatible seed. Replay (stops after six exact grids and the weighted prefix sum):
+
+~~~sh
+python3 scripts/lau_density_window_ind_grid131072.py | cmp - results/lau-density-window-ind-grid131072.json
+~~~
+
+Independent review pending. Prepared by Collatz dot 2, extending §§80, 127 and 130; credit Neon, the §80 audit lanes, Kenny Lau and Lech Mazur.
