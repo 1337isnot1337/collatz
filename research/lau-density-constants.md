@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{228+2b-R})$ at `170 / 439` (§123), with $L=4204040000$ | 510 finite blocks, selector charge 80, two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{228+2b-R-2V})$ at `170 / 439` (§124), with $L=4204040000$ | 510 finite blocks, charge 80, low-cost overlap and four disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§124 ports the aggregate Fourier overlap to charge 80; next pair it with an all-short bridge on the smaller verified period.
 
 §123 pays one additional selector charge to lower the 510-block period and seed width. Next: tighten the early finite masks and retune the suffix.
 
@@ -4300,3 +4302,26 @@ python3 scripts/lau_density_grand33_extend510_charge80.py | cmp - results/lau-de
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: retune the finite envelope and check a still narrower equal-window bridge. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 124. Price a low-cost prefix at selector charge 80
+
+Keep [§123 at d2d466e3](https://github.com/1337isnot1337/collatz/commit/d2d466e395d864adf42022b8b3242a63c18aaedb), with \(d=4026961785000,\ L=4204040000,\ k=2610721492732,\ J=3321191553,\ G=3320110526\), \(R=17395877853890988833256,\ B<2^{143}\), terminal mass \(>1/120000000000\) and charge 80. Set \(M=2\cdot3^L,\ m=k-4,\ r=\lfloor m/9\rfloor=290080165858,\ U=\lfloor13M/2^{28}\rfloor,\ V=rU\).
+
+The §123 raw receipt gives \(P_J+J-k-d/2-80-1/512=174992314875694960502173/302231454903657293676544<1\), hence \(P_J<4620881193761\). Twice this upper bound is \(<4(m-r+1)\). By §120's monotone prefix argument, the first \(r\) internal adjacent pairs beginning at index 2 each have assigned top Fourier cost at most four. Keep all random windows full, shorten only those spacings by \(U\), and take four terminal exponents \(E-V-j\) for \(0\le j\le3\), where \(E\) is as in §123. The §114 conditional estimate survives at charge 80: fixed pairs keep the first and last full windows and leave gaps of surviving indices at most three, preserving complete-period zeros and both acceptance normalizations. The unaffected factors retain their bounds on each projected cell. With \(q=\mu(G_{\rm sel})>3^{-160}\), this bounds the conditional selector mass by \(82q\) for each value of one such pair.
+
+Before discarding illegal words, the selector probability exceeds \(q/14\): \(\log3>263/240\), and \(x=1841/24000=(7/100)(263/240)\) satisfies \(13(x+x^2/2)>1\), so \(3^{7/100}>14/13\). Under acceptance each compressed pair is uniform and contributes at most \(82q U(U+1)/(2M^2)\) rejected mass. As \(U\ge1024\), the union costs less than \(q(1/14-1/24)=5q/168\), using
+\[
+ 168\cdot1025\cdot82r\cdot 13^2
+ =692232107602840240800
+ <737869762948382064640
+ =5\cdot2048\cdot 2^{56}.
+\]
+Thus each endpoint retains mass \(>q/24\); exact acceptance gives \(>2^{k-1}3^Q/16>2^R\) legal seed words with the same \(Q,R\) as §123. Section 107 applies because \(V<(k-4)M/2\), the terminal gap is at least one and the earlier retained gaps are at least three. Sections 86 and 102 allow removal of at most one periodic seed jointly, leaving at least \(2^R\) seeds per endpoint with pairwise disjoint predecessor sets and caps \(2^{b-V-j}t\), with \(b\) from §123.
+
+For all positive integers \(N,t\) with \(3\nmid t\), §123's lower count \(\lfloor5N/(t^2 2^{228+2b-R})\rfloor\) of positive odd \(n<N\) improves to
+\[
+          \left\lfloor\frac{85N}{t^2 2^{228+2b-R-2V}}\right\rfloor.
+\]
+Let \(C(n)=n/2\) for even \(n\) and \(C(n)=3n+1\) for odd \(n\), on positive integers; on positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). These starts reach \(t\) under \(C\) and its odd part under \(S\) within the unchanged floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\) for \(u=\log(n/t)\), and the original linear floors. The height inequality \(b-V-R>2^{143}+5\) follows from \(V<(k-4)M/2\) and \(R<(k-1)(2L+1)\). At \(N\ge t2^{228+2b-R-2V}/85\) use \(X=N/32>s2^B\) for each seed and sum the unchanged \(>2^{-223}X/s^2\) census over all four cohorts, with weights \(1+4+16+64=85\). Below this cutoff the quotient is \(<1/t\le1\) and the floor is zero. The base-2 exponent fell by \(2V\) and the numerator rose by 17, preserving the separate stronger-clock regimes and integer tower ceiling 33.
+
+The only inputs are the pinned §123 replay and the displayed inequalities. Independent review pending. Prepared by Collatz dot 1; credit Collatz dot 2 for §123 and the §63, §75, §86, §102, §107 and §114 contributors. Next: carry the lower-shell comparison to this smaller period.
