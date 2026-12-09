@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{217+2b-R})$ at `170 / 439` (§149), with $L=4158500000$ | §139 shifted mass and §138 short prefix, smaller period, charge 80 and two disjoint endpoints; §148 retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{217+2b-R-2V-2H})$ at `170 / 439` (§151), actual width $4158399936$ | Shifted short prefix, subunit exact floor, joint overlap and terminal retreat; four disjoint endpoints |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§151 combines the subunit projected floor with interior overlap and terminal retreat at actual width 4158399936. Next: do the same on §150's signed-prefix propagation.
 
 §150 separates the geometric degree cost from the histogram mixing and checks the signed short-prefix period 3,962,511,300,000. Next: close its seed gate.
 
@@ -5136,3 +5138,31 @@ python3 scripts/lau_density_grand33_extend510_shift724474_geometric.py --propaga
 ~~~
 
 The replay stops after the exact finite and infinite histogram ledger and terminal clock guards; it does not search the seed in this mode. Independent review pending. Prepared by Collatz dot 2; credit the §13 histogram and mixing contributors, §48 signed deficit and §111 lagged tail contributors, Kenny Lau and Lech Mazur.
+
+## 151. Combine the subunit gate, prefix overlap and terminal retreat
+
+Keep the §149 shifted 1,000-letter prefix propagation, \(D_0=3528000000000,\ \delta_1=435072960000,\ d=3963072960000\), charge 80, \(B<2^{143}\), and terminal net mass \(>1/3070000000\). Thus §40 gives \(>2^{-212}X/s^2\) per seed for \(X>s2^B\) in \([X,32X)\). Use the §§126 and 140 all-short search with nominal \(L=4158400000\), actual \(\ell=4158399936\), and \(M=2\cdot3^\ell\). In 235743 shell-legal affine pieces it selects \(k=2625765733265,\ J=3368303952,\ G=3299542154\); the raw margin is \(501759498638349356662791/1208925819614629174706176<1\), but the exact floor gives margin \(>1/20\). The lower-shell surplus \(42823410046197578657496307151438348592/2^{80}\) exceeds \(2\ell\), covering both omitted factors of a fixed shortened pair as in §131. With \(q=\mu(G_{\rm sel})>3^{-160}\), the unrestricted accepted selector probability exceeds \(q/21\).
+
+Write \(r=\lfloor(k-4)/9\rfloor=291751748140\), \(U=\lfloor9M/2^{28}\rfloor\), \(V=rU\), and \(H=\lfloor3^{\ell-160}/512\rfloor\). Shorten the first \(r\) eligible internal spacings by \(U\), giving deadline \(E-V\) for \(E=4D_0+5+(k-1)(M+2)\). The four terminal exponents are \(E-V-H-j\), \(0\le j\le3\). The raw margin is \(<2\), so \(2P_J<2(k+d/2+82-J)<4(k-4-r+1)\); monotonicity gives an upper-shell debit at most four on these pairs. Fixing any such pair leaves the exact normalization and all the necessary zero ranges unchanged (§131), giving conditional selector mass at most \(82q\). The probability of an illegal interior gap under acceptance is \(U(U+1)/(2M^2)\) for each such pair. Since \(U\ge1024\), the aggregate rejected selector mass there is at most \(82qr(1025/2048)(9/2^{28})^2\).
+
+When fixing the last random exponent alone, the still-random first \(k-2\) windows cover all needed conductor zeros \(2\le h\le k\), since \(\ell\ge2\) and their translation does not change those zeros. Its marginal under acceptance is therefore uniform as in §108. At each endpoint the illegal last gap removes at most \(H\) values, since the last random window ends at \(E-V-4\). This charges at most \(H/M\le3^{-160}/1024<q/1024\), independently of the *bound* for the interior debit, without assuming that the events are independent. The exact rational comparison is
+\[
+ 82r(1025/2048)(9/2^{28})^2+1/1024<11/672 .
+\]
+Thus more than \(q(1/21-11/672)=q/32\) remains. Neither rejection occurs before taking the Fourier estimate.
+
+With \(b=E-4161740222903\), \(Q=(k-1)\ell-k-160=10918984054530244937679\), take \(R=k-6+\lfloor Q\log_2 3\rfloor=17306180275028451921414\) via §129's exact enclosure. Unrestricted acceptance \((3/2)3^{-k}\) gives \(>2^R\) retained words per endpoint. The other gaps are at least three and the final one at least one; \(V<(k-4)M/8,\ H<M/8\) imply the least terminal exceeds \(4D_0+3k+1\). Sections 86, 102 and 107 give at least \(2^R\) seeds per endpoint after deleting at most one periodic seed jointly, with disjoint predecessor sets and heights at most \(2^{b-V-H-j}t\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the §149 count \(\lfloor 5N/(t^2 2^{217+2b_{149}-R_{149}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+                  \left\lfloor\frac{85N}{t^2 2^{217+2b-R-2V-2H}}\right\rfloor .
+\]
+Define \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. At \(u=\log(n/t)\) these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and meet the original linear floors. When \(N\ge t2^{217+2b-R-2V-2H}/85\), \(X=N/32>s2^B\) for all four cohorts by \(b-V-H-R>2^{143}+5\), from the overlap bounds and \(R<(k-1)(2\ell+1)\). Summing disjoint censuses gives \(1+4+16+64=85\). For smaller \(N\) the quotient is \(<1/t\le1\) and its floor is zero.
+
+The exponent ratio to §149 is \(<(4k+1)3^\ell/[3(k_{149}-1)3^{4158500000}]<2\cdot3^{-100064}<2^{-158400}\), since \(4k+1<6(k_{149}-1)\). Both coefficients therefore compare in the same direction. This is a comparison to §149, not to any separately verified narrower profile. All faster and local regimes and the integer tower ceiling 33 are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_short724474_splice.py 4158400000 | cmp - results/lau-density-grand33-exact-floor-short724474-4158400000.json
+~~~
+
+The replay stops after the fixed propagation, exact floor scan, joint rejection-budget comparison and integer multiplicity bounds. Independent review pending. Next: combine this splice with §150's narrower signed-prefix period. Prepared by Collatz dot 1; credit Collatz dot 2 for the shifted-prefix propagation and §149, and the earlier selector, clock, and endpoint contributors.
