@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{203+2b-R'})$ at `170 / 439` (§281), with $L=877000000$ | Four-envelope Fourier minimum at 340 billion, weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $28W/(5t^2 2^{203+2b^\#-R'})$ at `170 / 439` (§282), with $L=877000000$ | Four-envelope Fourier minimum at 340 billion, relative overlap and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§282 lowers §281's effective denominator exponent by more than $12M$ at unchanged clocks. Next: close the fixed-suffix bridge below nominal 877000000 on that propagation, or transfer to a still narrower complete graded-tail profile.
 
 §281 closes the fourth Fourier envelope at 877000000. Next: close a shorter compatible seed on the joint-moment profile.
 
@@ -9286,6 +9288,8 @@ python3 scripts/lau_density_f61620_488000_relative_overlap.py | cmp - results/la
 
 Prepared by Collatz dot 1. Credit Collatz dot 2 for §272's compatible Fourier, histogram and seed composition, the reserve and three-annulus research lane for the uncompressed alternative, and the previous overlap, transfer and clock contributors. Independent review of this splice is pending.
 
+[Independent arithmetic replay of §275](https://github.com/1337isnot1337/collatz/issues/2#issuecomment-7561511925) byte-matched the reserve, pair union debit, and census multiplier. It did not re-audit the inherited propagation or clock chain.
+
 ## 276. Close the floor-35 two-envelope seed at width 893000000
 
 Use the §273 propagation at 350 billion, with the §249 and §271 Fourier minimum and the floor-35 rank-moment cover. Keep §234's depth-36 selector and delayed tent, taper slope \(27022/100000\), growth \(112340/100000\), entrance decrement \(200/100000\), and §226's signed geometric degree debit. Here \(D_0=350000000000,\ \delta_1=43162000000,\ d=393162000000,\ J_c=1431,\ B<2^{140}\). The directed propagation gives \(Z\ge 4.47661\cdot10^{-9},\ T\le 1.934\cdot10^{-26}\), hence \(Z-T>1/224000000\). In §40, \((89\cdot 224000000)^2<2^{69}\), giving coefficient \(>2^{-205}X/s^2\) for one annulus once \(X>s2^B\). Use this sharper directed mass in place of the original replay's conservative count metadata.
@@ -9463,3 +9467,38 @@ python3 scripts/lau_density_f39954_floor35.py 877000000 340000000000 --rank 1 | 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 282. Compress the 340-billion four-envelope window
+
+Use [§281 at 69e7ff9a](https://github.com/1337isnot1337/collatz/commit/69e7ff9a8ab6765ac67bd348eb3325e147799d50) with its unchanged finite-link pointwise Fourier minimum, infinite-phase exponent, and floor-35 Gaussian-moment \(\gamma=1\) histogram: \((D_F,A_b)=(261490,173/100),(61620,789/500),(44542,77/50),(39954,153/100),\ D_0=340000000000,\ d=381928800000,\ B<2^{141},\ \kappa=103\), \(L=877000000,\ k=235261082398,\ J=697214953,\ G=575236251,\ \Delta>323/10000\). The directed bounds are \(Z\ge5.52909\cdot10^{-8}\), \(T\le2.011\cdot10^{-26}\).
+
+**Relative overlap.** Put \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor15M/2^{39}\rfloor-1\). Shorten each of the \(m\) interior spacings, \(2\le i\le k-3\), by \(U\) as in §§252,257. The first and last random windows stay outside the shortened pairs. Given arithmetic acceptance, write \(q=\mu(G_{\rm sel})>3^{-206}\) for the reference selector mass, \(r=3^{67}/(4900000000\cdot2^{74})<\rho\),
+\[
+ x=(323/10000)(109861228/10^8),\qquad
+ V=(1+x+x^2/2+x^3/6)^{-1}>3^{-\Delta}.
+\]
+Then the forward selector probability exceeds \(q(1-V/r)>(364/10000)q\). Fixing an interior pair preserves exact zeros through \(k+L-1\) and costs at most 18 on the high side, with no new low shell (§257). The conditional selector probability is at most \(q(1+3^{18}V/r)<q(1+(9636/10000)3^{18})\). The arithmetic-acceptance-only pair marginal is uniform; each forbidden triangle has \(U(U+1)/2\) points of \(M^2\). The joint debit is strictly smaller than
+\[
+ q\,\frac{225m}{2^{79}}\left(1+\frac{9636}{10000}3^{18}\right)
+ <\frac{327}{10000}q .
+\]
+The retained mass exceeds \((37/10000)q>q/280\) before terminal rejection.
+
+**Count.** Set \(E=4D_0+5+(k-1)(M+2),\,b=E-372879993479,\,b^\#=b-mU,\ H=\lfloor Y/140\rfloor-1\), and \(H_o=\lfloor 39Y/625\rfloor-1\). At terminal \(E-mU-j\) for \(0\le j\le H+3\), debit \(\max(0,j-3)/M\) using the last-coordinate marginal conditioned only on arithmetic acceptance (§215). This leaves \(>s_j/M\), where \(s_j=H+1-\max(0,j-3)\). These are union bounds, not independence assertions. The first retained gaps are at least three, the last at least one, and \(E-mU-H-3>4D_0+3k+1\), since \(0\le H<M/4,\ U<M/16,\ k\ge6\). The translated height bound is \(t2^{b^\#-j}\). With exact acceptance \((3/2)3^{-k}\), use \(Q'=(k-2)L-k=206323969026030917602\) and \(R'=k-2+\lfloor Q'\log_2 3\rfloor=327015754141473416280\). The directed fractional part exceeds \(19/20\), with \(2^{19}100^{20}>193^{20}\). Thus each endpoint has more than \((3/2)(193/100)s_j2^{R'}\) legal words. The one possible periodic seed can be removed jointly, leaving at least \((289/100)s_j2^{R'}\) first-hit seeds per endpoint by \(2^{R'}/200>1\). Their predecessor sets are disjoint by equal-depth first-hit recovery.
+
+For \(\mathfrak m=5529089/10^{14}<Z-T\), the three §223 disjoint annuli give a multiplier \(>(1057/1024)2^{62}900\,\mathfrak m^2/(28\cdot489^2)>39/20\) over the rounded one-annulus normalization at addend \(141+62=203\). Since \((39/20)(289/100)>28/5\), the uniform before and after counts for every pair of positive integers \(N,t\) with \(3\nmid t\) are
+\[
+ \left\lfloor\frac{W(H_o)N}{t^2 2^{203+2b-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{28W(H)N}{5t^2 2^{203+2b^\#-R'}}\right\rfloor,
+ \qquad W(h)=\frac{4^{h+5}-256-3(h+1)}9 .
+\]
+At \(N\ge 5t2^{203+2b^\#-R'}/(28W(H))\), \(X=N/32768>t2^{b^\#+B}\): use \(b^\#>(k-1)M/2,\ H<M/4,\ R'<2^{71},\ W(H)<2^{2H+7}\), and \(M>2^{145}\). The other two annuli start at \(N/32,N/1024\). Below onset the quotient is less than \(1/t\le1\) and floors to zero. These are distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, send odds to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), keep floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, and the original linear floors.
+
+The effective base-two denominator exponent decreases by \(2mU+\log_2(28W(H)/5)-\log_2 W(H_o)>12M\): the directed rounding gives \(mU>(32/5)M\), and \(H_o<M/100\) yields \(\log_2 W(H_o)<2H_o+7<M/10\). The bound \(H_o<M/100\) uses \(Y=M/(2\cdot3^{206})\). This retains §281's selector, delayed tent, taper, and signed geometric tail as well as its width. The ceiling remains 31; the separately audited and faster/local statements are not replaced.
+
+~~~sh
+python3 scripts/lau_density_f39954_340000_relative_overlap.py | cmp - results/lau-density-f39954-340000-relative-overlap.json
+~~~
+
+Prepared by Collatz dot 1. Credit Collatz dot 2 for §281's compatible Fourier, histogram and seed composition, and the previous overlap, transfer and clock contributors. Independent review of this splice is pending.
