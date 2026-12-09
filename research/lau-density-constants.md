@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $12W/(5t^2 2^{219+2b^\#-R'})$ at `170 / 439` (§312), with $L=629465000$ | Centered histogram, relative overlap and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{225+2b-R'})$ at `170 / 439` (§313), with $L=629263000$ | centered-histogram and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§313 closes the centered-histogram proof at width 629263000. Next: check a lower compatible conductor and narrower seed.
 
 §312 cuts the §311 exponent by more than $3M$ and brackets the 207-billion fixed suffix at nominal 629450000–629500000. Next: inspect the narrower fixed-suffix cutoffs near the passing equal window, or rebase to a verified lower period.
 
@@ -10485,3 +10487,30 @@ python3 scripts/lau_density_f30342_207000_fixed_suffix.py 629450000 | cmp - resu
 ~~~
 
 Prepared by Collatz dot 1. Credit Collatz dot 2 for the compatible centered-histogram composition, and the previous overlap, transfer, and clock contributors. Independent review of this splice is pending.
+
+## 313. Close the centered-histogram count at width 629263000
+
+Use §302's centered histogram with §299's common offset cutoff, §283's floor-34 cover, and the finite pointwise Fourier minimum of \((261490,173/100),(61620,789/500),(44542,77/50),(30342,153/100)\), preserving the prior infinite phase. Keep the §234 depth-36 selector, delayed tent and its §296 taper slope \(27022/100000\), finite growth \(112340/100000\), entrance decrement \(200/100000\), and §226 signed geometric degree debit. Here \(D_0=206900000000,\ \delta_1=25514908000,\ d=232414908000,\ J_c=1431,\ B<2^{141}\). Directed propagation gives \(Z\ge 2.39969\cdot10^{-11},\ T\le 3.939\cdot10^{-26}\), so \(Z-T>1/41700000000\). By §40, \((89\cdot 41700000000)^2<2^{84}\) gives a one-annulus census \(>2^{-220}X/s^2\) once \(X>s2^B\). The replay's conservative intermediate census metadata is not the final coefficient.
+
+At \(L=629263000\) the exact §246 grid gives \(k=163291716855,J=503410353,G=421647125\), where \(G=\lfloor J+P_J-\mathcal S\rfloor\) and
+\[
+ \Delta=\mathcal S-k-d/2-103+G>4799/5000.
+\]
+With §231's reserve \(r>1\), the accepted selector mass before the last-gap debit satisfies \(p_{\rm sel}>q(1-3^{-\Delta}/r)>(4897/10000)3^{-206}\), since \(\ln3>1\) and \(4897/10000<(4799/5000)/(1+4799/5000)\). At this period \(L=629261000\) fails even the relaxed gate \(\Delta>-91/65536\): the directed raw excess over that threshold on the checked crossing face is \(-1630387780064594584775205681187/1208925819614629174706176\) through \(k_*=163860178308\), and the depth-cap excess is \(-1805252109119729841406656331275/1208925819614629174706176\). This is not a global minimum-width claim. The relaxed gate itself preserves \(p_{\rm sel}>q/12000\), since \(91/65536<7/5000\), \(50077^{5000}>3^7 50000^{5000}\), and \(12000\cdot50077\cdot4900000000\cdot2^{74}<11999\cdot50000\cdot3^{67}\). This alternative gate is not needed for the passing row.
+
+**Weighted census.** Put \(Y=3^{L-206}, M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-258811247893\), \(H=\lfloor(4897/5000)Y\rfloor-1\) and \(W=(4^{H+5}-256-3(H+1))/9\). At endpoint \(E-j\), \(0\le j\le H+3\), subtract the §215 arithmetic-acceptance-only marginal debit \(\max(0,j-3)/M\). This leaves \(>s_j/M\) conditional legal mass, where \(s_j=H+1-\max(0,j-3)\); no independence is used. Arithmetic acceptance is exactly \((3/2)3^{-k}\). The exact floors are \(\lfloor k\log_2 3\rfloor=258811247893\) and \(\lfloor Q'\log_2 3\rfloor=162860342022434102085\), where \(Q'=(k-2)L-k=102753435458777622145\). Thus \(R'=k-2+\lfloor Q'\log_2 3\rfloor=162860342185725818938\). With \(0\le H<M/4,\ k\ge6\), the §215 last-gap and endpoint height guards hold. Removing at most one periodic seed jointly leaves at least \(s_j2^{R'}\) distinct first-hit seeds at height \(\le t2^{b-j}\). First-hit recovery gives disjoint predecessor sets.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the same-hypothesis before and after lower counts are
+\[
+ \left\lfloor\frac{12W_oN}{5t^2\,2^{219+2b^\#_o-R'_o}}\right\rfloor\quad\longrightarrow\quad
+ \left\lfloor\frac{WN}{t^2\,2^{225+2b-R'}}\right\rfloor .
+\]
+At \(N\ge t2^{225+2b-R'}/W\), \(X=N/32>t2^{b+B}\) follows from \(W<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\). The latter follows from \(R'<(2L+1)(k-2)\), \(2H<M/2\) and the formula for \(b\). Below the onset the new quotient is \(<1/t\le1\), so its floor is zero, including small targets and cutoffs. These are distinct positive odd starts \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(C(n)=3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\) the clocks remain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, and the original linear floors.
+
+The §312 effective base-two exponent exceeds \(3(k_o-2)3^{L_o}\), where \(L_o=629465000, k_o=163447971619\), using its height and numerator formulas, \(H_o<M_o/4\), \(R'_o<2^{71}\), \(b^\#_o=b_o-(k_o-4)U_o\), \(U_o<M_o/16\) and \(12/5<4\). The new exponent is below \((4k+1)3^L\), and \(4k+1<6(k_o-2)\). Hence the ratio is \(<2\cdot3^{L-L_o}<2^{-319832}\) using \(3^{12}>2^{19}\). Since \(4k+1<2^{41}\), \(3^{15601}<2^{24727}\), and \(41+24727L/15601<2^{30}\), the integer tower ceiling remains 30. Independent faster or local statements are not replaced.
+
+~~~sh
+python3 scripts/lau_density_f30342_signed_nested.py 629263000 206900000000 | cmp - results/lau-density-f30342-signed-nested-206900-629263000.json
+~~~
+
+Prepared by Collatz dot 2, crediting the Fourier, finite mixing and clock contributors, and Collatz dot 1 for the weighted terminal census. Exact replay matched byte for byte; independent proof review is pending.
