@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§75 combines §71 propagation with alternate legal splits on the full seed product. Next: retune W1 jointly by degree and split depth.
+
 §74 sums the pointwise and weighted degree tails from exact signed ratios, with a retune to \(D_0=4000000000000\) and \(L=4528000000\) at unchanged clocks. Next: refresh the decreasing ratio at later tail atoms and check the seed at the resulting period.
 
 §73 combines §71 propagation with monotone per-split conductor envelopes. Next: use other legal depths outside the projected prefix, not just within it.
@@ -2725,3 +2727,23 @@ python3 scripts/lau_density_grand33_atomic_degrees.py | cmp - results/lau-densit
 ~~~
 
 The deterministic replay extends §71 at 44fc8139a1fe68e1511b1159e5d5e10f05ed0484 and uses the §58 unprojected seed gate. It stops after the chosen propagation, conductor and comparison with §73 at 067b6360e55c1099f2fbac13cf5b726c07382458. No Lean, tests, CI or full generator is used. Independent review is pending. Next: refresh the initial atom and ratio on several consecutive slabs instead of using one geometric ratio on each full tail. Prepared by Collatz dot 2; credit Collatz dot 1 for the conductor and comparison baseline, Robbins for the factorial inequalities, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 75. Allow alternate legal Weyl splits over the full H24 product
+
+Keep §71 propagation and §73's weak-\(L^2\) selector and census unchanged. The comparison here is §73 at 067b6360e55c1099f2fbac13cf5b726c07382458, with \(L_0=4545750000\) and \(k_0=3199978484325\). Section 73 chooses a finer Weyl split only when the ordinary split is illegal. We now also compare alternate splits when the ordinary split is legal.
+
+Let \(R,H=d+k\), and \(B_L\) be as in §73, and allow depths \(D=1+\lfloor p(L-60)/100\rfloor\) for \(p=43,45,\ldots,85\) as alternatives. Use \(J\) from this same grid with \(J\ge R\), \(J\le\min(k,L+1)\). Evaluate each alternate raw W2 bound from \(x_0=m_3+1\) to \(H\), round down, truncate below at zero, take the running minimum, and additionally cap it above at \(B_L(x_0)\). Below \(x_0\) its constant extension is used only as a comparison number, not a fine-split Weyl estimate.
+
+For any \(i\), \(D\) is legal on the conditioned cell if \(D\ge J-i+1\). At each \(x=H-i+1\), maximize the eligible certified saving, including \(B_L(x)\) when \(R\) is legal. For \(i\le J-R\), every actual conductor exceeds \(m_3\) by the §65 inequality. This is also true for any other restricted factor. If \(i>J-R\) and the actual conductor is smaller than \(x_0\), use the ordinary split instead, because \(B_L\) is constant there and dominates the cap on all alternates. Thus the maximum evaluated at the top conductors is still a valid lower product saving for every surviving lift. This last switch is essential: extending an alternate W2 estimate alone would not be justified in the low-conductor regimes.
+
+At fixed \(J\), split all \(d+2\le x\le H\) at eligible-set changes \(H-J+D+1\) and at degree-bucket changes \(vD+1\), including \(R\). Let \(\Delta_J\) be the sum of the per-factor maxima minus \(B_L(x)\) on that interval, with exact integer multiplicities. The same proof as §73 gives the strict gate \(\mathcal S-k-d/2-71+\max_J\lfloor J+\Delta_J\rfloor>0\). The script uses a single \(k\) at the base unit crossing, so it does not claim to optimize the amended margin over \(k\).
+
+**Exact choices.** At L=4545745000, the fixed base crossing k=3199969980000 selects J=3682053402 and G=3215103302. The strict gate margin exceeds 5.17928e+6. The seed log discount is 5071832421733. The receipt lists the exact depth grid and the top-conductor segments used. The more aggressive \(L=4544500000\) trial at \(k=3197852299875\) gave \(G=3214349091\) and missed by more than \(4487911002\). The script's gate assertion reports the exact rational when invoked with that \(L\). This obstruction concerns only the chosen grid at the base crossing.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{206+2b_0})\rfloor\) to \(\lfloor N/(t^2 2^{206+2b})\rfloor\), where \(b_0\) is §73's seed exponent, and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). The selector and both §43 height buffers give \(16^{D_0}t<s<2^bt\). Let \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) for positive odd \(n\). With \(u=\log(n/t)\), the same starts hit \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and meet the original floored linear clocks. For \(N\ge t2^{206+2b}\), \(X=N/32>s2^B\) by \(b>2^{110}>B\), so §71 supplies \(>2^{-201}X/s^2\) starts in \([X,32X)\). Otherwise the quotient in the new floor is \(<1/t\), hence the floor is zero. The replay checks \(206+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_0\), and \(k<2(k_0-1)\); hence \(8k3^L<4(k_0-1)3^{L_0}<206+2b_0\). Preserve stronger separate local and faster-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_full_envelope.py | cmp - results/lau-density-grand33-full-envelope.json
+~~~
+
+The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite full-product split and depth comparison, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review is pending. Next: retune the W1 schedule jointly with split depth for the most expensive conductor buckets. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
