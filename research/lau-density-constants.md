@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§71), with $L=4548500000$ | Contracting cutoff update in 200 finite blocks and rounded conductor; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§72), with $L=4546250000$ | Contracting tangent cutoff and certified projected split grid; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§72 combines §71 propagation with a dynamically chosen grid of projected prefix splits. Next: replace the shell debit table with monotone per-split conductor envelopes.
 
 §71 proves a log-tangent contraction and uses 200 adaptive finite blocks. The checked parameters are \(D_0=4035000000000\), \(L=4548500000\) with unchanged 170/439. Next: reduce the finite degree debit or adapt the knot partition with the same separable price.
 
@@ -2628,3 +2630,29 @@ python3 scripts/lau_density_grand33_tangent_offset.py | cmp - results/lau-densit
 ~~~
 
 The deterministic replay extends §70 at 2899f41ca7a4ded103d7af43024921ea86a697b7 and stops after the selected finite propagation, seed, and census. No Lean, tests, CI, or full generator are used. Independent review is pending. Next: reduce the finite height or degree debit, or optimize the finite knot partition with the same separable tangent cost. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 72. Optimize projected H24 prefix splits on a finite grid
+
+Use the §71 continuous-offset propagation and its weak-\(L^2\) selector unchanged: \(D_0=4035000000000,\ \delta_1=497112000000,\ d=4532112000000,\ B<2^{110},\ \epsilon>1/240000\). The bottleneck here is the seed gate, not the histogram or terminal count. The comparison baseline is §71 at 44fc8139a1fe68e1511b1159e5d5e10f05ed0484, with \(L_0=4548500000\) and \(k_0=3028050325688\).
+
+Let \(R_0=1+\lfloor125(L-60)/237\rfloor\). The replay supplies a finite set of candidate depths \(R_j=1+\lfloor p_j(L-60)/100\rfloor\), each with certified low/high debits \(v_j,u_j\). These are relative to the monotone §61 envelope \(B_L(x)\). A split at \(R_j-1\) lower bounds the per-factor saving by \(B_L(x)-v_j\) for \(x\ge\lceil2d/3\rceil\), and by \(B_L(x)-u_j\) for \(x\ge h_0-(J-R_0)+1\), where \(h_0=\lceil3d/2\rceil\) and \(J\) is the chosen terminal depth. Check the inequalities on every intersection of a §61 conductor bucket and a split-\(R_j-1\) degree bucket through the first subunit bucket, so every required conductor is checked. Use §69's exact W2 arithmetic and rounded 24-phase W1 at each finer degree.
+
+For a chain \(R_0<R_{i_1}<\cdots<R_{i_m}=J\), assign the split \(R_{i_\ell}-1\) to indices \(J-R_{i_\ell}+1\) through \(J-R_{i_{\ell-1}}\). These satisfy \(R_{i_\ell}-1\ge J-i\), so every conditioned exponent class can use its assigned split. The remaining factors may use \(R_0-1\). The high- and low-shell total debits \(D_h,D_l\) thus sum widths \(R_{i_\ell}-R_{i_{\ell-1}}\) times \(u_{i_\ell},v_{i_\ell}\), respectively. Put \(V_0=0\) and
+\[
+ V_j=\max_{0\le i<j}\{V_i+(R_j-R_i)(1-u_j)\}.
+\]
+The recurrence follows by taking the last edge of each chain, so induction gives the largest \(R_j-D_h-R_0\) among these chains. Maximize \(V_j\) over terminal \(j\) and let \(G=\lfloor R_0+V_j\rfloor=\lfloor J-D_h\rfloor\). This optimizes the stated high debit table only, not the exact Fourier loss or a continuum of depths. It does not imply the low-shell condition: independently check
+\[
+ (d+k-h_0)(B_L(d+1)-B_L(h_0+1))\ge D_l-D_h.
+\]
+Also check \(J\le\min(k,L+1)\), \(k+L-J+1>m_3\) and \(k+L-(J-R_0)+1\ge\lceil2d/3\rceil\). By §§63,67,69, the projection leaves \(3^{k-J}\) lifts, their uniform saving is at least \(\mathcal S-D_h\), and \(\mathcal S-k-d/2-71+G>0\) suffices. The original first positive gate can lie below the low-shell domain. The scan therefore clips its first candidate to \(k_{\min}=\lceil2d/3\rceil+(J-R_0)-L-1\). In a bucket of dyadic slope \(n/2^{80}>1\), with first index \(f\) and prefix sum computed through \(f-1\), take the maximum of one, the first strictly positive step, and \(k_{\min}+d-f+1\). The replay checks that this step is still in the bucket, so it never extrapolates its slope. The selector and clock proof do not change.
+
+**Exact choices.** At \(L=4546250000\), \(J=3409687456\), and \(G=3019943394\), choose \(k=3090901571921\). The strict gate margin exceeds 1.7019e-2. The replay certifies \(D_l-D_h=196359248993/100\) from the chosen chain, and checks its conductor-envelope coverage. The rows and exact split depths are in the receipt. Here \(k>k_{\min}\), so the first positive margin is at most one increment of the base staircase minus the linear cost, at most \(8\) since \(B_L\le9\). The same \(L,k\) therefore fails the unprojected gate on this envelope by at least \(G-8\). The seed log discount is \(4898963084914=\lfloor k\log_2 3\rfloor\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{206+2b_0})\rfloor\) to \(\lfloor N/(t^2 2^{206+2b})\rfloor\). Here \(b_0\) is §71’s seed exponent and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Let \(C(n)=n/2\) for positive evens and \(C(n)=3n+1\) for positive odds; on positive odds let \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The same starts hit \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, with \(u=\log(n/t)\), and within the original floored linear clocks. For \(N\ge t2^{206+2b}\), \(X=N/32>s2^B\) since \(s<2^bt\) and \(b>2^{110}>B\). The §71 census gives \(>2^{-201}X/s^2\) starts in \([X,32X)\); below the onset the new floor is zero. The replay checks \(206+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_0\), and \(k<2(k_0-1)\), implying \(8k3^L<4(k_0-1)3^{L_0}<206+2b_0\). The separate stronger local and faster-clock regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_grid_tangent.py | cmp - results/lau-density-grand33-grid-tangent.json
+~~~
+
+The deterministic replay stops after one exact §71 propagation and the finite seed search up to the first below-unit conductor bucket. It does not invoke Lean, tests, CI, or the full generator. Independent review is pending. Next: replace the two scalar debits by monotone per-split conductor envelopes and price the actual prefix sum. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
