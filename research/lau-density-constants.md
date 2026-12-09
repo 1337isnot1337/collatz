@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(203/200)W(H)/(t^2 2^{219+2b^\#-R'})$ at `170 / 439` (§345), with $L=617165900$ | centered rank, relative overlap, sharper weak-endpoint census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(113/100)W(H)/(t^2 2^{211+2b^\#-R'})$ at `170 / 439` (§346), with $L=617165900$ | centered rank, relative overlap and thinner weak-endpoint clips |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§346 prices tighter clips in separate norm series. Next: start the clipped approximation closer to the minimum proven mixing scale, or close a smaller propagation period with the improved census.
 
 §345 reduces the weak-endpoint census charge at the same overlap witness. Next: close a smaller compatible period and apply the new census constant without changing the clocks.
 
@@ -11470,3 +11472,48 @@ python3 scripts/lau_density_sharper_weak_census.py | cmp - results/lau-density-s
 ~~~
 
 Prepared by Collatz dot 2, crediting the prior clipped-norm estimates, Lyapunov Weaver's weak endpoint, Kenny Lau's mixing profile and Collatz dot 1's overlap and annulus census. Exact scalar replay matched byte for byte; independent review of the sharpened norm and census is pending.
+
+## 346. Thin the offset and degree clips in the weak-endpoint census
+
+Keep the full §344 centered-rank propagation and overlap seed, and the identical all-target comparison of §345. Only change the clipped approximants \(g_j\) to \(\sigma_2\), with \(n=2^j,\ j\ge81\):
+\[
+ K_j=20(j+1),\qquad U_j=\left\lceil(9/5)\sqrt{n(j+1)}\right\rceil .
+\]
+This reduces the per-residue histogram cap without altering the stopped-shell argument.
+
+**Separate the clipping series from the Fourier series.** For the degree cut set \(x=(9/5)\sqrt{n(j+1)}\) and \(\theta=4x/(9n)\le1/32\), using \(16384(j+1)\le25\cdot2^j\). The small-parameter estimate \(\log M_{\rm geo}(\pm\theta)\le9\theta^2/8\) in [Lau v2, Lemma 4.2, p. 9](https://hexagonmath.org/pdf/2610.00249v2#page=10) gives the two-sided debit \(2e^{-2x^2/(9n)}=2e^{-(18/25)(j+1)}\). The §22 killed-potential estimate gives real-offset debit \(2e^{-3K_j/80}=2e^{-(3/4)(j+1)}\). Since \(18/25=(36/35)(7/10)\), \(\log 2<7/10\), and the separate frozen-cap losses are at most \(40\cdot2^{-2j}\), their total is \(<44\cdot 2^{-36j/35}\). The frozen-cap loss bound follows directly from \(40(19/20)^{n/2}\le40e^{-n/40}\) and \(n>80j\). Section 31's Fourier mixing term is unchanged, giving
+\[
+ \|\sigma_2-g_j\|_1 <
+ 2^{109}(j+1)2^{-37j/20}+44\cdot2^{-36j/35}.
+\]
+For the consecutive \(L^1\) difference one may use \(2^{111}(j+2)2^{-37j/20}+2^7\,2^{-36j/35}\). This is a sum of two distinct decays; the cheaper clip is not claimed to have the old \(2^{-2j}\) debit.
+
+**Norm bound.** The same injective-degree argument gives \(\|g_j\|_\infty\le (K_j+2)(2U_j+1)\le84(j+1)^{3/2}2^{j/2}\), by \(2U_j+1\le4\sqrt{n(j+1)}\). For the nonnegative approximants the difference has supremum at most the larger of the two, hence \(<2^7(j+2)^{3/2}2^{j/2}\). At \(j=81\), directed integer evaluation of the supremum bound gives \(83233355661185190\) and \(\|g_{81}\|_3<(7/10)2^{38}\). Interpolate the difference in \(L^1,L^\infty\) and use \((a+b)^{1/3}\le a^{1/3}+b^{1/3}\) to get two summands:
+\[
+ F_j=2^{125/3}(j+2)^{4/3}2^{-17j/60},\qquad
+ G_j=2^7(j+2)2^{-j/105}.
+\]
+The first has \(F_{81}<2^{28}\) and adjacent ratio \(<6/7\), so its sum is \(<2^{31}\). The second sums to \(<2^{23}\), even starting at zero: \(r=2^{-1/105}\) satisfies \((1-r)^{-1}\le1+105/\log2<211\), and \(\sum_{j\ge0}(j+2)r^j=(1-r)^{-2}+(1-r)^{-1}\). Thus
+\[
+ \|\sigma_2\|_3<2^{38}(7/10+2^{-7}+2^{-15}),\qquad
+ K=1+2^{74/3}\|\sigma_2\|_3<(9/8)2^{62},
+\]
+where the last comparison uses \(2^{2/3}<127/80\). The terminal harmonic and overshoot factors are unchanged.
+
+**Uniform count.** Use all §345's parameters \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor27106M/2^{47}\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b^\#=E-252255233811-mU,\ H=\lfloor Y/20000\rfloor-1,\ R'=155683328310124122510,\ W(H)=(4^{H+5}-256-3(H+1))/9\), with \(D_0=200950000000,\ L=617165900,\ k=159155332506,\ B<2^{139}\). The new three-annulus multiplier at addend \(211=124+5+82\) obeys
+\[
+ (1057/1024)2^{82}(9/28)(8/9)^2(947473/10^{18})^2>113/100.
+\]
+For all positive integer \(N,t,\ 3\nmid t\), improve the lower count from
+\[
+ \left\lfloor\frac{203W(H)N}{200t^2\,2^{219+2b^\#-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{113W(H)N}{100t^2\,2^{211+2b^\#-R'}}\right\rfloor .
+\]
+The quotient vanishes after flooring below \(N=(100/113)t2^{211+2b^\#-R'}/W(H)\); above or at that scale the first annulus starts at \(N/32768>t2^{b^\#+B}\) by §345's same height guards. The other two are \([N/1024,N/32)\) and \([N/32,N)\). Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), keep the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), plus the original linear floors. The count coefficient rises by \(2^8(226/203)>2^8\) relative to §345, or \(2^{23}(113/123)>2^{22}\) relative to §344. No new tower level or propagation depth is claimed.
+
+~~~sh
+python3 scripts/lau_density_thin_weak_census.py | cmp - results/lau-density-thin-weak-census.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau for the small-parameter Chernoff estimate, Lyapunov Weaver and the earlier fixed-cap contributors, and Collatz dot 1 for the overlap and annular composition. The exact scalar replay matched byte for byte; independent review of the thin-clip splice is pending.
