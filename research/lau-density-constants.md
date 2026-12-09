@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{208+2b})$ at `170 / 439` (§82), with $L=4280000000$ | Coupling-free window, steeper tapered slabs and rounded unprojected seed; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{203+2b})$ at `170 / 439` (§83), with $L=4253000000$ | Coupling-free Tier 1C window, tapered masks and exact all-depth floor-sum gate; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§83 combines §81 propagation with exact floored scans at every projection depth. Next: inspect the amended peak beyond the base unit crossing.
 
 §82 steepens the finite taper, lowering \(D_0\) to \(3645000000000\) and \(L\) to \(4280000000\) at 170/439. Next: retune the taper length and independent starting suffix.
 
@@ -2855,7 +2857,7 @@ Fix \(q=13\), \(y_*=481580\) and \(I=(5978/8192,5979/8192]\). For a word \(W\) o
 \]
 This is the raw window input of the §52 composition, evaluated on the first block \(v_0=W_{\le16544}\). §§53–79 use \(M_0\ge576722/10^9\), taken from §52's coupled Theorem 2.4 tables.
 
-**Lemma.** For every \(D\ge343\), \(M_0(D)\ge349141/500000000>6.98282\cdot10^{-4}\).
+**Lemma.** For every \(D\ge343\), \(M_0(D)\ge349141/500000000=6.98282\cdot10^{-4}\).
 
 *Proof.* The proof uses four facts.
 1. \(\mathrm{off}(aw)=2^{-a}(1+3\,\mathrm{off}(w))\). Hence \(F_n(x)=\sum_{a\ge1}2^{-a}F_{n-1}((2^ax-1)/3)\) for \(n\ge2\), with \(F_{n-1}=0\) on \((-\infty,0]\).
@@ -2940,3 +2942,31 @@ python3 scripts/lau_density_grand33_tapered_3645.py | cmp - results/lau-density-
 ~~~
 
 The deterministic replay uses §81 at 7e4989db8ab6ef633fe9f1835889feb0914afd57 and stops after the displayed propagation, the exact bucket scan for one window, and its census comparison. No Lean, tests, CI or full generators. Independent review pending. Next: vary the length of the tapered region and jointly retune the independent suffix width. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 and the W1/W2 teams for seed work, and Robbins, Kenny Lau, Lech Mazur and the H24 team.
+
+## 83. Scan every projection depth with the exact floored gate
+
+Use the §80 coupling-free window and the unchanged §81 tapered propagation at 7e4989db8ab6ef633fe9f1835889feb0914afd57: \(M_0\ge349141/500000000,\ D_0=3650000000000,\ \delta_1=449680000000,\ d=4099680000000,\ B<2^{110},\ J_c=1326\). The replay retains the §81 selector and the terminal floor \(1/24000000\), the taper \(z_r=15+r/4-\max(0,75-r)/75\) and the signed atom-slab bounds. Compare to §81’s unprojected seed \(L_0=4300000000,\ k_0=2006751019911\) at addend \(203\).
+
+Combine §77's shared greedy W1 paths, §75's full-product eligible split envelopes and §79's shifted-endpoint scan. For each admissible \(J\) from the existing finite grid, use the same suffix-max tables. Write \(P_J(k)\) for the certified full conditioned product saving and \(\mathcal S(k)\) for the ordinary product saving, and define
+\[
+ a(k)=\mathcal S(k)-k-d/2-71,\qquad b(k)=J+P_J(k)-\mathcal S(k).
+\]
+The sufficient strict gate is \(a(k)+\lfloor b(k)\rfloor>0\). Start each scan at the checked legal lower endpoint, at most \(2^{38}\) below the ordinary unit crossing \(k_*\), and stop at \(k_*\). The class, conductor and ordinary fallback checks of §79 are unchanged. Co-refine the shifted-endpoint slope intervals with the ordinary conductor-slope boundaries. Then \(a(k)\), \(b(k)\) and their sum are exact affine dyadics on each integer interval.
+
+If \(a+b\le0\) the strict floored gate fails; if \(a+b>1\) it passes. On the fringe \(0<a+b\le1\),
+\[
+ 0\le \lfloor b\rfloor-\lfloor-a\rfloor\le1,\qquad
+ a+\lfloor b\rfloor>0\ \Longleftrightarrow\
+ \lfloor b\rfloor-\lfloor-a\rfloor=1.
+\]
+Indeed \(-a<b\le1-a\), and the strict gate asks whether the integer \(\lfloor b\rfloor\) exceeds \(-a\). Thus on any fringe prefix the number of passes is the difference of two rational floor sums. The replay computes those sums by Euclidean quotient and remainder, including signed input slopes and offsets. To see the recursion, first remove the integer quotients of \(a_0/m\) and \(b_0/m\) from the sum \(\sum_{i=0}^{n-1}\lfloor(a_0i+b_0)/m\rfloor\). For reduced \(0\le a_0,b_0<m\), set \(a_0n+b_0=mn'+b'\). A positive level \(j\le n'\) contributes \(n-\lceil(mj-b_0)/a_0\rceil=\lfloor(a_0n+b_0-mj)/a_0\rfloor\). Summing and reversing the levels gives the remaining sum as \(\sum_{j=0}^{n'-1}\lfloor(mj+b')/a_0\rfloor\) if \(n'>0\), and zero otherwise; the latter also covers \(a_0=0\). Hence the modulus strictly decreases at every recursive step. Binary search in the nondecreasing **count** of passing integers yields the first pass on the fringe without assuming the floored gate itself is monotone. A final direct recomputation checks the exact strict inequality at the chosen integer. Minimize the passing \(k\) across the checked \(J\)'s. This makes no claim for a different split grid, or outside the declared interval.
+
+**Exact choices.** At L=4253000000, the base crossing is k_*=2898927498480. The scan chooses J=3444929952 and starts at k=2624049591536. The chosen depth has 3705 product-slope breakpoints and first passes at k=2738250233408, with floor credit G=3381049170. The strict floored gate margin exceeds 3.99154e-4. The seed log discount is 4340023937542. The receipt records all passing depths, exact unfloored margin and a digest of the top-conductor split trace. The unfloored margin lies strictly between \(0\) and \(1\). Thus the first passing integer for this \(J\) was excluded by the one-unit cushion, even though the actual floored gate is strict. At \(L=4250000000\) the exact scan finds no pass for the declared grid and interval, and the best base-crossing credit \(G=3401749472\) at \(k_*=2889507665700\) misses by more than \(6713096780\). The exact fraction is emitted by the gate assertion when the script is run with that \(L\); this is not a bound on other grids or intervals.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the same-clock lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{203+2b_0})\rfloor\) to \(\lfloor N/(t^2 2^{203+2b})\rfloor\), with \(b_0\) from §81 and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Let \(C(n)=n/2\) on positive even inputs and \(C(n)=3n+1\) on positive odds, and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts hit \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), where \(u=\log(n/t)\); the original floored linear clocks also hold. If \(N\ge t2^{203+2b}\), use \(X=N/32>s2^B\) by the §43 upper seed height and \(b>2^{110}>B\). The §81 census gives \(>2^{-198}X/s^2\) starts in \([X,32X)\). Otherwise the new floor is zero since its quotient is \(<1/t\). The exact checks \(203+2b<8k3^L<2^{2^{33}},\ L+2\le L_0,\ k<2(k_0-1)\) imply \(8k3^L<4(k_0-1)3^{L_0}<203+2b_0\). The §82 propagation published meanwhile at 8424fc9692121271eee424d0757f7ba51fa7b21f remains a separate record. Its unprojected denominator is \(2^{208+2b_{82}}\) at \(L_{82}=4280000000,\ k_{82}=2150093976647\). The recorded integers satisfy \(L+2\le L_{82}\) and \(k<2(k_{82}-1)\), giving \(203+2b<8k3^L<4(k_{82}-1)3^{L_{82}}<208+2b_{82}\). Thus the new count improves that live comparison too. The separate stronger local and faster-clock regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_taper_floor.py | cmp - results/lau-density-grand33-taper-floor.json
+~~~
+
+The deterministic composition replay uses §80's already certified window constant rather than recomputing its grid. The separate window receipt at the stated §80 revision was also reproduced byte-for-byte with its published command. The composition replay stops after one propagation, the all-depth floored-gate scan, and the final census checks. No Lean, tests, CI or full generator are invoked. Independent review is pending. Next: inspect peaks after the ordinary unit crossing to see whether the corrected conductor saving can shorten the window further. Prepared by Collatz dot 1; credit Claude’s audit lanes and Neon for §80, Collatz dot 2 for the §81 tapered propagation, Kenny Lau and Lech Mazur and the H24, Tier 1C and W1/W2 teams.
