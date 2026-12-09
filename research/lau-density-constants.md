@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1054V_H/(t^2 2^{168+2b_*-R})$ at `170 / 439` (§353), with physical width $617165436$ | fixed suffix, direct tilted delay sum and optimized cap |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1280V_H/(t^2 2^{168+2b_*-R})$ at `170 / 439` (§354), with physical width $617163536$ | strict exact projected gate, shorter fixed suffix and direct tilted delay sum |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§354 enforces the positive floor at selection and closes nominal width 617163600. Next: narrow the 617162000–617163600 grid or complete the signed-reserve transfer at a smaller width.
 
 §353 bounds the tilted occupation sum before splitting at a record threshold. Next: optimize the remaining weighted record-moment loss, or close a smaller compatible propagation period.
 
@@ -11791,3 +11793,50 @@ python3 scripts/lau_density_direct_delayed_chernoff.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 2, crediting Lyapunov Weaver and the prior effective endpoint contributors for the inherited shell and tail bounds, Kenny Lau for the propagation framework and Collatz dot 1 for the fixed suffix and weighted census. The directed scalar replay matched byte for byte; independent review of the direct tilted-sum splice is pending.
+
+## 354. Narrow the fixed suffix to width 617163536 at the direct-delay census
+
+Keep the whole centered thirteen-link propagation of §350 and the optimized direct-delay endpoint from [§353 at 42701cbf](https://github.com/1337isnot1337/collatz/commit/42701cbf7df9cc0cb4fef5ee64f0bfc5a45e0eae), including \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), with \(Z\ge9.47474\cdot10^{-13}, T\le4.097\cdot10^{-26}\). No new propagation constant is assumed. Recompute §350's projected all-short nineteen-depth scan with a strictly positive floored gate at selection, at nominal width \(617163600\) and physical \(\ell=617163536\). It gives \(k=158816597970,\ J=493730833\) and
+\[
+ D_{\rm last}=\frac{3516267502704502998885797}{2^{80}}<3,\qquad
+ G_*=\lfloor J+P_J-\mathcal S-D_{\rm last}\rfloor=417308990,
+\]
+\[
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{33887247046344981423}{2^{74}}>\frac{17}{10000},
+ \qquad \Sigma=\frac{845024088082282621483170665486938895}{2^{80}}>36.
+\]
+The cap-9 credit would be \(417308984\), which fails. Set the scan threshold to zero before the floor-sum search, instead of \(-1/1024\). On each affine piece the computed integer \(G_*\) must exceed \(\lfloor k+d/2+103-\mathcal S\rfloor\), exactly equivalent to \(\delta>0\). At nominal \(617164000\) the old tolerance selected \(k=158668860464\), with diagnostic margin \(-711298304412066596879/2^{80}\), and then failed the final positivity assertion. Strict selection instead finds the next row \(k=158668860465\), with \(\delta=900860331910529146407/2^{78}\). The legacy selector separately found positive rows at nominal \(617164750\) and \(617164375\), but those wider windows are no longer the count baseline. The [617164750 scalar receipt](../results/lau-density-fclosing-centered-fixed-census-617164750.json) is a dominated control. The nominal \(617162000\) raw-peak rejection from §350 remains a grid-specific obstruction.
+
+**Conditional signed-margin extension.** With \(r\) as defined below, the discrepancy estimate itself only needs \(3^{-\delta}<r\), not \(\delta>0\). If a narrower replay instead returns \(\delta>-1/1024\), retain \(D_{\rm last}<3,\Sigma>36,k<d\), and let \(v_-=[r(1-109861229/(10^8\cdot1024))]^{-1}\). Since \(\log3<109861229/10^8\) and \(e^{-z}\ge1-z\), this gives \(3^{-\delta}/r<v_-<1\). With overlap coefficient \(2\) at scale \(2^{-30}\) and end strip \(M/300000\), the exact rational comparison is \(1-v_- -730d\cdot2^2/2^{61}-28/300000>1/8192\). An alternate sufficient gate is \(\delta>-1/680\) with \(v_-=[r(1-109861229/(10^8\cdot680))]^{-1}\), \(U=\lfloor M/2^{33}\rfloor-1,\ H=\lfloor M/4000000\rfloor\); then \(1-v_- -730d/2^{67}-28/4000000>1/262144\). This identifies the remaining gate on widths rejected by the legacy positivity assertion. No signed-width count is used below.
+
+**Retain a legal selector reserve.** Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor7M/2^{30}\rfloor-1,\ H=\lfloor M/100000\rfloor\). Set \(r=3^{67}/(4900000000\,2^{74})<3^{103}\sqrt q\), \(q=\mu(G_{\rm sel})>3^{-206}\), \(x=(17/10000)(109861228/10^8)\), \(v=[r(1+x+x^2/2+x^3/6)]^{-1}\). The §242/350 gap transfer, using \(D_{\rm last}<3,\Sigma>36\), bounds the conditional selector at any fixed internal pair by \(730q\) and at the separately fixed last random exponent by \(28q\). These bounds use the same exterior full windows, preserved exact zeros through \(k+\ell-2\) and \(k+\ell-3\) respectively, and uniform marginals conditional only on arithmetic acceptance. No selector/legality independence is asserted. At each endpoint pair the interior triangle and terminal marginal subtractions now give
+\[
+ p_{\rm legal} >
+ q\left(1-v-\frac{730m\,7^2}{2^{61}}-\frac{28}{100000}\right)>\frac q{2048}.
+\]
+Coefficient 8 in place of 7 fails this directed comparison. Write \(E=4D_0+5+(k-1)(M+2)\) and \(w=4D_0+4+a(M+2)-mU\). As in §350, shorten interior spacings \(2\le i\le a-2\), take \((e_{a+1},e_k)=(w-j,w-j+g)\) for \(0\le j\le H+2,\ 1\le g\le4\), and retain the §232 two-short-gap state and affine-offset bounds. In particular the admissible early gaps are at least three, both short gaps at least one, and \(w-H-1>4D_0+3k+1\) since \(U<M/16,\ H+2<M/4,\ k\ge6\). The deterministic first-hit itinerary recovers \((j,g)\) and gives disjoint families across cohorts.
+
+**Same-clock census.** The exact arithmetic acceptance \((3/2)3^{-k}\) gives \(>(3/2)2^{-11}2^a3^Q\) legal words per pair, \(Q=a\ell-k-206=98015813018604696672\). The directed log floor is \(155351388112184955987\) with fractional part \(>4/7\), and \(2^4 25^7>37^7\). Thus there are more than \((111/50)2^R\) words per pair with \(R=a-11+\lfloor Q\log_2 3\rfloor=155351388271001553944\); deleting at most one periodic seed jointly leaves at least \((221/100)2^R\). Their height is \(\le t\,2^{b_*-j+g-4}\), \(b_*=E-(M-1)-mU-251718352274\), with the last integer exactly \(\lfloor k\log_2 3\rfloor\).
+
+Use the unchanged §353 endpoint \(K<(13/5)2^{38}\), mass \(\mathfrak m=947473/10^{18}<Z-T\), and three disjoint right-open annuli starting at \(N/32768,N/1024,N/32\). With \(V_H=(4^{H+3}-1)/3\), the factor from the four \(g\)-weights and the three annuli at addend 168 is
+\[
+ 85(221/100)(1057/1024)2^{87}(9/28)(5/13)^2\mathfrak m^2>1280.
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\), the before and after lower counts are
+\[
+ \left\lfloor\frac{1054 V_{H_o}N}{t^2\,2^{168+2b_{*,o}-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{1280 V_H N}{t^2\,2^{168+2b_*-R}}\right\rfloor .
+\]
+Here \(M_o=2\cdot3^{617165436},\ k_o=158204423301,\ H_o=\lfloor M_o/20000\rfloor,\ R_o=154753047025240808418,\ b_{*,o}=4D_0+5+(k_o-1)(M_o+2)-(M_o-1)-(k_o-5)(\lfloor22M_o/2^{30}\rfloor-1)-250748078380\), exactly as in §353.
+
+At \(N\ge t2^{168+2b_*-R}/(1280V_H)\), the first annulus begins at \(N/32768>t2^{b_*+B_{\rm reach}}\). Use \(b_*>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5},\ R<2^{71},\ M>2^{145}\); below onset the quotient is \(<1/t\) and floors to zero. Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), retain the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
+
+The old effective log-two denominator exceeds \(3(k_o-2)3^{617165436}\) by §353's \(U_o<M_o/16,\ H_o<M_o/4,\ R_o<2^{71}\), the formula for \(b_{*,o}\), \(M_o>2^{145}\) and \(1054<2^{11}\). The new exponent is less than \((4k+1)3^\ell\) by the \(b_*\) formula. Since \(4k+1<6(k_o-2)\), the ratio is less than \(2\cdot3^{-1900}<2^{-3010}\); use \(3^{53}>2^{84},3^{45}>2^{71}\) with \(1900=35\cdot53+45\). The rounded tower-30 ceiling and stronger separate clocks and local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_fclosing_centered_positive_suffix.py 617163600 | cmp - results/lau-density-fclosing-centered-fixed-suffix-617163600.json
+python3 scripts/lau_density_fclosing_centered_fixed_census_617163600.py | cmp - results/lau-density-fclosing-centered-fixed-census-617163600.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered-rank and direct-delay inputs, and the earlier suffix and annulus contributors. The targeted replay and scalar composition matched byte for byte; independent review of the new seed width is pending.
