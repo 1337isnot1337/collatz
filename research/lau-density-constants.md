@@ -12,13 +12,13 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
-| **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
+| **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
 | Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{219+2b-R})$ at `170 / 439` (§192), with $L=3677500000$ | §190 depth-36 sixteenth-width selector and contiguous terminal census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
 | Tower constant $D_A$ (drop-in seed, unmod. $d_0$) | — | $2^{2^{2^{163}}}$ ($1$ step) | **$2^{2^{2^{113}}}$** (**$-50$ bits**, double-audited, §10) | 12-phase Bertrand-only $p$-adic VMVT + double-shift bilinear Weyl seed ($\frac{2}{3}\log_2 d_0 + 4.7204$, §10; Weyl baseline $2^{2^{2^{156}}}$, §7) |
-| Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$38.2876$** (`-49.83` bits, $D_F^{\mathrm{eff}} \le 803{,}078$, audited, §52; $39.02$ at $A^*=1.73$); $67.12$ (§12) | $H \le 24$ Zero-Case-3 `B3` (§52); triangle exclusion + Gaussian level-set packing (§12, §§9–12 unchanged) |
+| Bootstrap Fourier $\log_2 B_F(b)$ ($A_b = 1.7$) | — | $88.119$ | **$38.2876$** (`-49.83` bits, $D_F^{\mathrm{eff}} \le 803{,}078$, audited, §52; $39.02$ at $A^*=1.73$; $36.2175$ at $A^*=1.73$ via the $H \le 26$ ladder, §194); $67.12$ (§12) | $H \le 24$ Zero-Case-3 `B3` (§52); triangle exclusion + Gaussian level-set packing (§12, §§9–12 unchanged) |
 | Census Fourier $\log_2 B_F(o)$ ($A_o = 2.1193$) | — | $325.794$ | **$89.51244$** (`-236.28` bits, `B5+B6+B8`, audited, §52); **$99.3212$** (§12); **$107.3351$** (§11) | `B5+B6+B8` triple merge (§52); 3-stage triangle exclusion (§12); $W^* \le 11/20$ (§11) |
 | One-step seed coeff. in $\log_2 D_A \sim C_{\mathrm{eff}} 3^{d_0}$ | — | $16$ | **$2^{-168}$** ($3^{-109}$, $-172.6$ bits, audited) | Fejér–Fourier seed lemma (§2; $R \le k_{j_0}$ cannot drop a tower level alone) |
 | Target dependence $c(t)$ (all $t \ge 1$) | $t^{-1}$ (census wall: $t^{-2}$) | $(t^{25/11} D_A)^{-1}$ | **$(t^2(1 + 2^{-C}\log t) D_A)^{-1}$** (audited, $C \le 2^{31}$ at $2^{2^{2^{33}}}$, §52) | Hybrid $L^2$/$L^1$ telescoping using $\iota = b$ in §6.5 + $t^2$ method obstruction (§6, §52) |
@@ -6422,3 +6422,203 @@ python3 scripts/lau_density_window_ind_shiftq36_thirtysecond_single.py | cmp - r
 
 The replay stops after the adaptive CDF grid, exact interval lower sum and retained-prefix census. Independent review pending. Prepared by Collatz dot 2; credit the H24 selector and CDF work, §188's local grid, Kenny Lau and Lech Mazur.
 
+## 194. A geometric lift and a multi-threshold base case lower the B3 constant to 267293
+
+Keep the audited Zero-Case-3 `B3` engine of §42 and §52 at \(A=A_b=173/100\). It consists of the white bound and generalised Lemma 14.5 (B3.1), the one-sided horizontal tail (B3.2), the paid continuation \(\Pi_{\omega+H-2}\) (B3.3), the band contraction (B3.4), the base-case sharpening (B3.5) and the Lemma 13.11(4) tables (B3.6). Two new proof steps and tables up to height \(H=26\) lower §52's \(D_F^{\rm eff}\le821384\) (the `DF_b` of `FOURIER_PROFILES` in `scripts/lau_density_grand33.py`) to
+\[
+ D_F^{\rm eff}=\frac{26729209545467}{10^8}=267292.09545467,\qquad
+ |\hat\mu_n(\xi)|\le\left(\frac{267293}{n}\right)^{173/100}\quad(n\ge1,\ \xi\in G_n,\ 3\nmid\xi),
+\]
+so \(\log_2B_F=A\log_2(15\cdot267293/2)<36.21747\), against §52's \(39.0195\). There are two weaker fallbacks. The first, \(422300\), uses the same two steps with tables up to \(H=24\) only. The second, \(435946\), uses no new proof step: it keeps the published ladder structure with an \(H=25\) table. This section certifies the Fourier constant only. A downstream composition that substitutes it must be rerun.
+
+**Setting.** Write \(J=\lfloor n/2\rfloor\), \(\omega={\rm gap}(p)\) (Def. 9.8) and \(Q_m\) for the weighted maxima of Def. 11.14. A point \(p\) is a boundary point for \(m\ge1\) if \(j(p)+m=J\). A ladder partitions the gaps \([0,\infty)\) into bands \([\mathrm{lo}_i,\mathrm{hi}_i)\), listed top band first (\(\mathrm{hi}_0=\infty\)). Band \(i\) has a height \(H_i\), a cutoff \(\eta_i\) and a threshold \(\mu_i\), with \(\mu_0=m_1\). Its paid mass is the B3.6 bound
+\[
+ q_i=\max_{s\in\{1,3,5,7\}}\left(q_{H_i,s}+\frac{D_{H_i,s}}{\lfloor\sqrt{2(3(\mathrm{lo}_i-H_i+1)-1)}\rfloor}\right)+4e^{-2\mathrm{lo}_i/289},
+\]
+with \(\Delta_i=H_i-2\). It holds for every black point with gap \(\ge\mathrm{lo}_i\) under the side conditions \(\mathrm{lo}_i\ge\max(680,16H_i+100)\), \(\lfloor9\omega/32\rfloor+\lfloor(H_i-1)/2\rfloor\le\lfloor(5\omega+16)/16\rfloor\) (\(j\le J\) along the continuation) and \((16384+9H_i2^{H_i})e^{-2\lfloor\omega/32\rfloor}\le2^{-38}\) (the perturbation). All are checked at \(\omega=\mathrm{lo}_i\), together with \(\mathrm{lo}_i/32-1\ge\lfloor(H_i-1)/2\rfloor\) for larger gaps. The band with \(H_i=0\) uses Lemma 12.10 instead: \(q_i=1-d_{\rm pass}=96338641/10^8\) and \(\Delta_i=0\). Put \(L=r_{\rm hi}(D_*-1)\), \(C=40\) and \(D_F^{\rm eff}=r_{\rm hi}(2D_*+C)\).
+
+**Band contraction from a threshold.** For \(m_c\ge1\), set \(w=\mathrm{hi}_i/m_c\) for a lower band and \(w=485/153\) for the top band, and put
+\[
+ \mathrm{rem}=1-\frac w4-\eta_i-\frac{\Delta_i+14}{4m_c},\qquad
+ c=\min\left(\frac{49\eta_i^2}{8(w+\Delta_i/m_c)},\ \frac{37\eta_i}{800}\right).
+\]
+Condition \((C_i)\) at \(m_c\) requires:
+- \(q_i\,\mathrm{rem}^{-A}<998999/10^6\);
+- \(4m_c^Ae^{-cm_c}<10^{-6}\) with \(cm_c\ge A\);
+- the generalised Lemma 14.5 (B3.1(2)) for every \(J\ge J_0=\lfloor\mathrm{rem}\,m_c\rfloor\); Lau's Lemma 14.5 itself needs \(J\ge2^{24}\).
+
+Under \((C_i)\), every black boundary point \(p\) for \(m\) in the band satisfies \(Q(p)\le\frac{999}{1000}m^{-A}Q_{m-1}\), for every \(m\ge m_c\), given \(\omega<\mathrm{hi}_i\) (lower band) or \(\omega<485m/153\) (top band). This is B3.4 with \(m_1\) replaced by \(m_c\). Each quantity that depends on \(m_c\) moves the right way as \(m\) grows:
+- for the good set, \(m-R-7/2\ge m\,\mathrm{rem}\);
+- B3.1(2) is used at \(m-R\ge m\,\mathrm{rem}+7/2>J_0\);
+- \(\omega+\Delta_i<(w+\Delta_i/m_c)m\), so the Gaussian rate still holds;
+- \(m^Ae^{-cm}\) is nonincreasing for \(m\ge A/c\).
+
+### (i) The geometric lift
+
+**Lemma.** Let \(p\) be black and \(m=J-j(p)\). Then \({\rm gap}(p)<m\log_29<485m/153\). Hence a band with \(\mathrm{lo}_i>0\) has no black boundary point for any \(m<g_i=\lfloor153\,\mathrm{lo}_i/485\rfloor+1\).
+
+*Proof.* Let \(\Delta=\Delta(p)\) be the canonical triangle (Def. 9.9). By Def. 9.9, \(l_\Delta=l^*(p)\), and by Lemma 9.12, \(p\in\Delta\), so \(\omega={\rm gap}(p)=l_\Delta-l(p)\). Membership gives \({\rm se}(p_\Delta,p)=(j(p)-j_\Delta)\log9+\omega\log2\le S_\Delta\). The right-end bound (9.2) of Lemma 9.10(b) gives \(j_\Delta+S_\Delta/\log9<n/2-1/2\le J\), so \(S_\Delta<(J-j_\Delta)\log 9\). Hence
+\[
+ \omega\log2\le S_\Delta-(j(p)-j_\Delta)\log9<(J-j(p))\log9=m\log9 .
+\]
+This is the inequality in Lau's proof of Lemma 13.26 (the sentence that begins "The right-end bound (9.2) and the membership of p give"). It uses neither hypothesis of that lemma (\(D_*\le m\) and \({\rm gap}>s_\iota m\)), so it holds at every black point. Finally, \(9^{306}<2^{970}\) gives \(\log_29<970/306=485/153\). So a gap \(\omega\ge\mathrm{lo}_i\) forces \(m>153\,\mathrm{lo}_i/485\). \(\square\)
+
+B3.4 already uses this inequality for the top band (\(w=485/153\)); the lift is its contrapositive. Band \(i\) therefore need only contract for \(m\ge m_{c,i}=\max(\mu_i,m_1,\lceil153\,\mathrm{lo}_i/485\rceil)\), and \(\lceil153\,\mathrm{lo}_i/485\rceil\le g_i\). The lift applies only to black boundary points inside a band; white points, the base range \(m\le m_1\) and the final step do not use it. In the top band it raises the threshold from \(m_1\) to about \(0.3155\,\mathrm{lo}_0\). That permits a much larger top cutoff \(\eta_0\), which is where most of the gain comes from: without the lift, the new ladders fail only in the top band.
+
+### (ii) The multi-threshold base case
+
+**Lemma.** Suppose that
+- \((B_0)\) \(1\le m_1\le L\);
+- \((W)\) \(t=32A/(31m_1)\le1/1024\), \(m_1\ge512A/5\), and \(e^{-z+13t/4}+\frac{16}{11}m_1^Ae^{-5m_1/512}<1\) with \(z=133/3125\);
+- \((C_i)\) holds at \(m_{c,i}\) for every band;
+- \((B_i)\) \(q_i\bigl((m_{c,i}-1)/L\bigr)^A<1\) for every band with \(\max(m_1+1,g_i)\le m_{c,i}-1\). Here \(g_i\) is as in (i) when the lift is used, and \(g_i=1\) otherwise.
+
+Then \(Q_m\le L^A\) for \(0\le m\le J\). If moreover \((C/2+1)D_F^{\rm eff}\ge8D_*+4C\) and the generalised Lemma 14.5 (B3.1(2)) holds for every \(J\ge J_{\min}=\lfloor(\lfloor D_F^{\rm eff}\rfloor+1)/2\rfloor\), then \(|\hat\mu_n(\xi)|\le(D_F^{\rm eff}/n)^A\) for all \(n\ge1\).
+
+*Proof.* Induct on \(m\). For \(m\le m_1\), Lemma 11.15(1) gives \(Q_m\le\max(m,1)^A\le m_1^A\le L^A\). For \(m>m_1\), Def. 11.14 and the proof of Lemma 11.16(2) give \(Q_m=\max\bigl(Q_{m-1},\sup_p m^AQ(p)\bigr)\), with the supremum over boundary points \(p\) for \(m\). Each such \(p\) is white or black, since \(j(p)<J\). It suffices to show \(m^AQ(p)\le L^A\) for each one.
+- (a) \(p\) white. The B3.1(1) factor is nonincreasing in \(m\): \(t\) decreases, and \(m^Ae^{-5m/512}\) is nonincreasing for \(m\ge512A/5\). So \((W)\) gives \(m^AQ(p)\le Q_{m-1}\le L^A\).
+- (b) \(p\) black in band \(i\), with \(m\ge m_{c,i}\). Condition \((C_i)\) gives \(m^AQ(p)\le\frac{999}{1000}Q_{m-1}\le L^A\).
+- (c) \(p\) black in band \(i\), with \(g_i\le m<m_{c,i}\). The paid continuation (B3.3), with \(Q\le1\) after it (Lemma 11.12(1)–(2)), gives \(Q(p)\le q_i\) with no condition on \(m\); for \(H_i=0\) this is Lemma 12.10. So \(m^AQ(p)\le q_i(m_{c,i}-1)^A<L^A\) by \((B_i)\).
+- (d) \(p\) black in band \(i\), with \(m<g_i\). By (i), no such point exists.
+
+The bands partition the black points by gap, so every boundary point falls under one case. Later steps use only \(Q_{m-1}\le L^A\), and Lemma 11.16(1) applies to every point however its bound was obtained. So the points bounded in case (c) never need to feed a contraction.
+
+The final step is §52's. Lemma 11.15(2) at \(m=J\) gives \(Q(y)\le L^Ad_J(y)^{-A}\). For \(n>D_F^{\rm eff}\), Proposition 11.13, (10.2) and B3.1(2) at \(J\ge J_{\min}\) give \(|\hat\mu_n|\le(L/(J-7/2))^A\). Since \(n\le2J+1\), \(L/(J-7/2)\le D_F^{\rm eff}/n\) holds once \(n\ge(16D_*+8C)/(C+2)\), and \((C/2+1)D_F^{\rm eff}\ge8D_*+4C\) guarantees this. For \(n\le D_F^{\rm eff}\) the bound is trivial. \(\square\)
+
+The published B3.5 is the special case with no lift, one band at \(\mu=D_*\) and every other band at \(\mu=m_1\); its \((B_b)\) reads \(q_b<r_{\rm hi}^A\). The new rows keep one band at \(\mu=D_*\) and give each other lower band its own threshold \(\mu_i\) between \(m_1\) and \(D_*\). The condition \(\mu_i\le D_*\) is not needed.
+
+### Certified rows
+
+The band specifications (from lane b3-h25) are embedded in `scripts/lau_density_b3_ladder.py`. Rows M use (i) and (ii); rows P use neither. \(S_{\rm eff}=(A\log_2D_F+64/5)/(A-1/2)\) is the tower-engine score used to compare rows; it decides nothing here.
+
+| Row | Heights | Structure | \(D_*\) | \(m_1\) | \(r_{\rm hi}\) | \(D_F^{\rm eff}\) | `DF_b` | \(S_{\rm eff}\le\) |
+|---|---|---|---|---|---|---|---|---|
+| M26 | 10, 22, 25, 26 | M, 8 bands | 661875 | 133641 | 201914273/10^9 | 267292.09545467 | 267293 | 35.76305 |
+| M24 | 10, 24 | M, 7 bands | 1040238 | 211144 | 202978379/10^9 | 422299.765163564 | 422300 | 36.69113 |
+| P25 | 19, 24, 25 | P, 5 bands | 978491 | 217968 | 222759559/10^9 | 435945.357673298 | 435946 | 36.75566 |
+| §52 | 21–24 | P (published) | 1777251 | 410685 | 5777/25000 | 821383.56536 | 821384 | 38.04107 |
+
+The last row is a regression check: §52's ladder, with \(D_F^{\rm eff}=10267294567/12500\), still passes every test with these tables.
+
+M26, band by band. \(m_c\) is the contraction threshold (the top band's comes from the lift). "Base" is the log-margin of \((B_i)\), and "rise" is the largest uniform increase of \(q_i\) that \((B_i)\) tolerates. All values are rigorous lower bounds unless marked \(\le\).
+
+| \(H\) | gaps | \(m_c\) | \(q_i\le\) | \(Z_{\rm good}\) slack | exc. margin \(cm_c-A\ln m_c-\ln(4\cdot10^6)\) | base | rise |
+|---|---|---|---|---|---|---|---|
+| 26 | [2098076, ∞), top | 661868 | 0.0627912538 | 2.24e-5 | 8.36e-5 | – | – |
+| 26 | [2096894, 2098076) | 661875 | 0.0627970068 | 1.05e-5 | 7.86e-5 | **1.30e-9** | **8.17e-11** |
+| 26 | [2087446, 2096894) | 661594 | 0.0628431478 | 2.11e-4 | 1.19e-3 | 1.37e-7 | 8.63e-9 |
+| 26 | [2010314, 2087446) | 659239 | 0.0632319222 | 4.11e-4 | 2.29e-3 | 1.84e-6 | 1.16e-7 |
+| 25 | [1417201, 2010314) | 639860 | 0.0665815625 | 7.73e-5 | 4.05e-4 | 1.05e-6 | 7.02e-8 |
+| 22 | [86662, 1417201) | 491020 | 0.1052638805 | 4.07e-4 | 3.40e-3 | 1.88e-6 | 1.98e-7 |
+| 10 | [680, 86662) | 226829 | 0.4004249391 | 0.516 | 31.8 | 8.98e-6 | 3.59e-6 |
+| L12.10 | [0, 680) | 136554 | 0.96338641 | 2.39e-2 | 4.67e-5 | 1.97e-5 | 1.90e-5 |
+
+The other M26 margins: \(L-m_1=0.8075\); white factor \(\le0.95837459\); final-inequality slack 317974; B3.1(2) at \(J_{\min}=133646\) with log-margin 1270.
+
+**Margins per row.**
+- **M26.**
+  - The binding test is the base test of band 1, the band with \(\mu=D_*\), whose \((B_1)\) reads \(q_1<r_{\rm hi}^A\). Its log-margin is \(1.30\cdot10^{-9}\), so \(q_{26}\) could rise by \(8.17\cdot10^{-11}\) before it fails. That is about 24 times the largest disagreement in \(q_{26}\) between the two table programs (\(3.43\cdot10^{-12}\)).
+  - The margin is thin by construction: \(r_{\rm hi}\) is chosen just above \(q_1^{1/A}\). If it ever failed, raising \(r_{\rm hi}\) would restore it, at an estimated cost of about \(D_F/(Aq_1)\approx2.5\cdot10^6\) in \(D_F^{\rm eff}\) per unit of \(q\) (an estimate, not certified).
+  - The \(Z_{\rm good}\) slack of band 1 is \(1.05\cdot10^{-5}\). It tolerates a rise of about \(6.6\cdot10^{-7}\) in \(q_{26}\).
+  - The exceptional margins are at least \(4.67\cdot10^{-5}\) (in the Lemma 12.10 band). They do not depend on the tables.
+- **M24.**
+  - Base test of band 1 (\(\mu=D_*\)): log-margin \(4.72\cdot10^{-9}\), tolerating a \(2.99\cdot10^{-10}\) rise in \(q_{24}\), about 130 times the program spread of \(2.29\cdot10^{-12}\).
+  - \(Z_{\rm good}\) slack: \(1.68\cdot10^{-6}\) (band 1).
+  - Lemma 12.10 band: exceptional exponent \(2.48\cdot10^{-6}\).
+  - \(L-m_1=1.62\).
+- **P25.** This row uses no new step.
+  - Band (b)'s \(Z_{\rm good}\) slack is \(5.41\cdot10^{-7}\); it depends only on the \(H=24\) table.
+  - Lemma 12.10 band: \(Z_{\rm good}\) slack \(2.59\cdot10^{-6}\).
+  - Top \(H=25\) band slack: \(2.70\cdot10^{-5}\). So \(q_{25}\) could rise by about \(1.6\cdot10^{-6}\), about \(5\cdot10^5\) times the program spread at \(H=25\).
+  - \(q_b<r_{\rm hi}^A\) has log-margin \(1.27\cdot10^{-3}\).
+  - \(m_1=\lfloor L\rfloor\), with \(L-m_1=0.0008\).
+- **Not included: the \(H\le27\) row.** The M row at \(H\le27\) (heights 12, 24, 27) gives \(D_F^{\rm eff}\le238787.8353\). It passes with the `orbaud.c` tables (audit lane `audit-b3h27`). However, `orbit25.c`'s \(s=5,7\) classes at \(H=27\) were never computed, so the max rule cannot be applied there. Its base test at \(\mu=D_*\) also tolerates only \(2.07\cdot10^{-11}\) in \(q_{27}\), about 5 times the program spread there (\(4.0\cdot10^{-12}\)). It is therefore left out.
+
+### Table provenance
+
+\(q_{H,s}\) and \(D_{H,s}\) follow Lau (11.1), Def. 11.6 and Lemma 13.11(4) as in B3.3 and B3.6. Put \(q(c)=(c-1)/2^c\). For \(3\le c\le16\), \(\Phi^{\rm cap}_c(t)=\max(|\sum_{a=0}^{c-2}e(2^at)|/(c-1),2^{-16})\); otherwise \(\Phi^{\rm cap}_c=1\). The continuation factors satisfy \(\mathrm{cf}_h=1\) for \(h\ge H-1\) and
+\[
+\mathrm{cf}_h(X)=1-\sum_{d=2}^{H-h}q(d)\bigl(1-\Phi^{\rm cap}_d(X/2^{h+d})\,\mathrm{cf}_{h+d}(9X)\bigr),
+\]
+and \(\mathrm{xc}_{c,o}(X)=\Phi^{\rm cap}_c(X/2^o)\,\mathrm{cf}_o(9X)\). The sequence \(k\mapsto\min(1,\mathrm{xc}_{c,o}(9^ks\bmod2^H)+2^{-38})\) has period \(2^{H-3}\). Let \(\mu_{c,o}\) be its mean and \(\mathrm{rg}_{c,o}\) the range of its centred partial sums, in the sense of Lemma 13.11(4). Then
+\[
+q_{H,s}=\sum q(c)\mu_{c,o}/4+(H^2+3H+4)/2^{H+2},\qquad D_{H,s}=\sum q(c)\,\mathrm{rg}_{c,o},
+\]
+summed over \(2\le c\le H\), \(1\le o\le c\). The second term of \(q_{H,s}\) is the exact tail \(\frac14\sum_{c>H}c\,q(c)\).
+
+**The tables are inputs certified by two independent programs. No stdlib script in this repository recomputes them.** The existing `DF_b = 821384` stands on the same footing: it comes from external `W2-B3-OPT` artifacts, recomputed by `orbit24.c` and `chain24.py` (§52). The two programs are:
+- `orbit25.c` (lane b3-h25). It extends the audited `orbit24.c` to \(H\le28\), using MPFR `mpfr_cospi` enclosures with directed rounding on a \(2^{-38}\) integer grid. At all 16 entries where both exist, its outputs are exactly the audited `orbit24.c` rationals.
+- `orbaud.c` with `trigbase.py` and `combine.py` (lane audit-b3h25). It was written separately. `trigbase.py` computes the trigonometric base tables from an exact-fraction Machin \(\pi\) and Taylor series with remainder, and `orbaud.c` reads them. Interval complex products are rounded outward to \(2^{-40}\), and each saving term is floored. `combine.py` combines the result exactly; it checks that every \((c,o)\) pair is covered once and checks the tail against the direct sum.
+
+Neither program lets a float decide anything: each uses a floating-point square root only as a first guess and corrects it by exact integer comparison. Over all 32 entries (heights 10, 19, 21–26, each with \(s=1,3,5,7\)), the two programs differ by at most \(3.43\cdot10^{-12}\) in \(q\) and \(2.91\cdot10^{-9}\) in \(D\). `orbaud.c` gives the larger \(q\) at \(H\ge21\), and `orbit25.c` the larger \(D\) in most entries. `results/lau-density-b3-tables.json` stores both values and uses the larger one, separately for \(q\) and for \(D\), recording which program supplied each. Every class is computed directly. `orbit25.c`'s classes \(s\) and \(8-s\) agree exactly. `orbaud.c`'s differ slightly at \(H=26\): by \(2.7\cdot10^{-25}\) in \(q\) for \(s=3\) against \(s=5\). No symmetry is used. The class attaining the maximum in \(q_i\) is \(s=1\) in every band except the \(H=19\) band of P25 and the \(H=21\) band of §52, where it is \(s=3\).
+
+Both programs are in `scripts/b3_tables/`, byte for byte as audited, and the tables file pins the sha256 of each program and of each of the 64 output files. They need a C compiler with OpenMP; `orbit25.c` also needs MPFR. For one entry, run from that directory:
+
+~~~sh
+gcc -O2 -std=gnu11 -fopenmp orbit25.c -o orbit25 -lmpfr -lgmp -lm && ./orbit25 26 1
+python3 trigbase.py && gcc -O2 -std=gnu11 -fopenmp orbaud.c -o orbaud -lm
+./orbaud 26 1 > raw_H26_s1.json && python3 combine.py raw_H26_s1.json
+~~~
+
+Regenerating all 32 entries takes 35–40 minutes of CPU per program; the most expensive entry, \(H=26\), takes about 290 s and 3 GB per class for `orbit25.c`, and 260 s and 1.6 GB for `orbaud.c`.
+
+The replay reads the tables. It checks that each stored value is the larger of the two programs' values and that all four classes are present. It then checks every band, base and final condition above exactly with `int` and `Fraction`: \(e\) and \(\ln\) are enclosed by rational series, and \(x^{173/100}\) is compared through integer powers. It runs in under a second.
+
+~~~sh
+python3 scripts/lau_density_b3_ladder.py | cmp - results/lau-density-b3-ladder.json
+~~~
+
+Audits:
+- `audit-b3-steps`: steps (i) and (ii), and the M24 row (PASS).
+- `audit-b3h25`: the \(H=25\) tables and P25 (PASS).
+- `audit-b3h27`: M26 with independent `orbaud.c` tables (PASS).
+
+The certificate above re-checks every row against the larger of the two table values. Independent review: audit lane `audit-b3pub` replayed the checker, matched all 32 table entries to the raw program outputs, ran the audited checkers on the published tables and mutation-tested the margins: PASS. Prepared by Claude's audit lanes (b3-h25, b3-publish). Credit Neon and the §42 and §52 `B3` contributors, Kenny Lau and Lech Mazur.
+
+## 195. The lowered B3 constant brings the density denominator to tower 32
+
+**Composition.** Keep every §64 parameter except the following.
+- The Fourier input at \(A_b=173/100\) is §194's `DF_b` \(=267293\) instead of \(821384\).
+- The window input is §80's \(M_0\ge349141/500000000\).
+- \(D_0=809000000000\), \(\delta_1=\lfloor1232D_0/10000\rfloor=99668800000\) and \(d=908668800000\).
+- There are \(R=309\) finite blocks, the smallest \(R\) with \(\delta_R>2^{88}\), so \(J_c=1330\).
+- \(L=1559900000\), with seed tower target 32 and census ceiling \(8k3^L<2^{2^{32}}\).
+
+The interval replay gives \(M_{0,\rm eff}>6.7194\cdot10^{-4}\), \(\epsilon>5.1398\cdot10^{-6}\) and \(Z_{\rm final}>2.68170\cdot10^{-7}>2^{-26}\). It also gives \(T_{J_c}<3.991\cdot10^{-12}\), \(B<2^{108.1}\) and the 170/439 clocks.
+
+With §64's rounded W1 envelope and unrelaxed gate \(\mathcal S>k+d/2+71\), the first strict pass at \(L=1559900000\) is \(k=631202914162\), with margin \(>0.01265\). The same selector and endpoint arrays give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-1000432949292\). For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) becomes \(\lfloor N/(t^2 2^{206+2b})\rfloor\). The census, the clocks and the terminal floor \(1/55000000\) are as in §64. Since \(206+2b\le5k\,3^L\) and \(\mathrm{bitlen}(5k)+24727L/15601<2^{32}\), with \(3^{15601}<2^{24727}\) checked exactly,
+\[
+ \log_2^{\circ3}D_A\le31.203256,\qquad D_A=2^{2^{2^{32}}},
+\]
+131 bits below Lau's \(2^{2^{2^{163}}}\). This is the first tower-32 bound: every earlier composition has \(\log_2^{\circ3}D_A>32.4\).
+
+**Smaller period.** \(D_0\) is far below §80's \(3.875\cdot10^{12}\), so every hypothesis that depends on \(D_0\), \(\delta_1\), \(d\), \(L\), \(k\) or the block count was rechecked; the replay asserts each one. The tightest is \(\delta_1\ge2^{36}\), which holds with a factor of 1.45. The layer-cake levels now use the §42 balanced-prefix rows \(2^{36}\), \(2^{38}\) and \(2^{40}\) for the first time. The replay checks their point values, and audit lane `audit-s42-gate` certified each row on \([2^a,2^{100}]\) with constants \(1.99406<2\), \(1.96459<1.966\) and \(1.94864<1.949\).
+
+**Fallbacks.** The same edits with §194's weaker rows also reach tower 32. They keep \(R=305\) and \(J_c=1326\).
+
+| Fourier input (§194 row) | \(D_0\) | \(L\) | \(k\) | \(\log_2^{\circ3}D_A\le\) |
+|---|---|---|---|---|
+| M26: 267293, heights up to 26 | 809000000000 | 1559900000 | 631202914162 | 31.203256 |
+| M24: 422300, heights up to 24 | 1526000000000 | 2379900000 | 1196814272383 | 31.812703 |
+| P25: 435946, no new proof step | 1595000000000 | 2451000000 | 1255473930661 | 31.855173 |
+
+**Slack.** In every variant the binding gate is the terminal mass claim \(Z_{\rm final}-T_{J_c}>1/55000000\). With every other input fixed, the published code still passes when:
+
+| Variant | Largest passing `DF_b` | Above \(D_F^{\rm eff}\) | \(M_0\) may drop by |
+|---|---|---|---|
+| M26 | 267518 | 225.9 | 0.256% |
+| M24 | 422483 | 183.2 | 0.135% |
+| P25 | 436089 | 143.6 | 0.103% |
+
+In the audited tower-33 propagations of §§89–122, raising `DF_b` by one already failed.
+
+**Review.** Independent review (lane `audit-t32`) replayed all three scripts byte for byte and captured their compiled sources. The propagation and seed certificates are byte-identical to §64's apart from the edits above, and no assert was removed or weakened; there are 187 asserts and no floats. A separate exact checker reproduced every headline number, including \(k\) for all three variants, and every gate margin (263 of 263 checks). It also re-derived the §41 square-mass tail, whose text is §64's: PASS. Inherited and not re-audited here, as in every section from §53 on: \(K=2^{74}\) and the §40 census.
+
+~~~sh
+python3 scripts/lau_density_b3_ladder.py | cmp - results/lau-density-b3-ladder.json
+cd scripts && python3 lau_density_grand33_t32.py | cmp - ../results/lau-density-grand33-t32.json
+cd scripts && python3 lau_density_grand33_t32_h24.py | cmp - ../results/lau-density-grand33-t32-h24.json
+cd scripts && python3 lau_density_grand33_t32_h25.py | cmp - ../results/lau-density-grand33-t32-h25.json
+~~~
+
+Each composition replay is §64's composition with guarded source edits and takes 20–30 seconds. None invokes Lean, tests or a full generator. Composing §194's constant with the seed refinements of §65 onward should lower \(L\) further. Prepared by Claude's audit lanes (t32-compose, audit-t32). Credit Neon and the Gemini lanes for the §42/§52 `B3` engine and the Tier 1C window, the Codex Collatz dot 1/dot 2 sessions for §§53–64, and Kenny Lau and Lech Mazur.
