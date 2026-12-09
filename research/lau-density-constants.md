@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $341V_H/(t^2 2^{253+2b_*-R})$ at `170 / 439` (§243), with $\ell=1235019936$ | Fourier 267292, narrowed exact-debit bracket and larger relative terminal range |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $341V_{H_+}/(t^2 2^{253+2b_+-R_+})$ at `170 / 439` (§244), with $\ell=1235019936$ | Larger overlap paid from the exact reserve and eight seed bits |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§244 trades eight seed-count bits for a larger interior overlap at the §243 width. Next: move the same relative rejection budget to a narrower certified profile.
 
 §243 closes actual width 1235019936 with a same-profile raw rejection at nominal 1235019000. Next: replay the midpoint and optimize the directed pair ledger on the all-short profile.
 
@@ -8264,3 +8266,38 @@ python3 scripts/lau_density_fixed_suffix_exact_ridge569988.py 1235024000 | cmp -
 ~~~
 
 Prepared by Collatz dot 1; credit Collatz dot 2 for the underlying smaller-period propagation and termwise saving cap, the earlier Fourier and census contributors, and the companion research pass for the two-short-gap geometry. Independent review of this narrower splice is pending.
+
+## 244. Trade eight seed-count bits for a larger interior overlap
+
+Keep [§243 at e4a4714f](https://github.com/1337isnot1337/collatz/commit/e4a4714fc8c4d2897d3f600ee804afbfa4cb0110), in particular \(D_F=267292,\ A_b=173/100,\ D_0=569985000000,\ d=640275550200,\ \kappa=103,\ B<2^{141},\ Z-T>165990/10^{20}\), and the exact witness \(\ell=1235019936,\ k=452104744976,\ J=994191052,\ G_*=837459672,\ D_{\rm last}<3,\ \delta>71/1000,\ \Sigma>36\). Neither propagation, Fourier tables, nor width change. As in §243 \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\). The old overlap was \(U=\lfloor M/2^{26}\rfloor-1\) and the old terminal range \(H=\lfloor M/2000\rfloor\).
+
+Use the unrounded §231 reserve \(r=3^{67}/(4900000000\cdot2^{74})<\rho=3^{103}\sqrt q\), \(q=\mu(G_{\rm sel})\). Put \(x=(71/1000)(109861228/10^8)\), so \(3^{-\delta}<(1+x+x^2/2+x^3/6)^{-1}=V\). The exact rational comparison gives \(1-V/r>76/1000\), hence the untruncated selector mass conditional on arithmetic acceptance exceeds \((76/1000)q\). Take
+\[
+ U_+=\lfloor23M/2^{30}\rfloor-1,\qquad H_+=\lfloor M/250000\rfloor .
+\]
+The same §243 conditionings give selector bounds \(<730q\) at any fixed interior pair and \(<28q\) at a fixed last surviving random exponent, because the translated windows are still full and the parameters of the discrepancy are unchanged. The internal triangles cost less than
+\[
+ 730m q\,U_+(U_++1)/(2M^2)
+  <q\,\frac{730m\cdot23^2}{2^{61}}<q\,\frac{758}{10000}.
+\]
+The last exact cross-product gap is \(758\cdot2^{61}-10000\cdot730m\cdot23^2=1936107329469315616>0\). Separately the bad terminal gap costs at most \(28q H_+/M\le (28/250000)q\). The union-bound remainder exceeds \(q(76/1000-758/10000-28/250000)>q/12000>3^{-206}/12000\). No independence of the bad events or the selector is asserted.
+
+Keep \(E=4D_0+5+(k-1)(M+2)\), and put \(w_+=4D_0+4+a(M+2)-mU_+\), \(b_+=E-(M-1)-mU_+-716569067185\). Here \(U_+<M/16,\ H_++2<M/4\), so \(w_+-H_+-1>4D_0+3k+1\). For \(0\le j\le H_++2,\ 1\le g\le4\), use \(e_{a+1}=w_+-j,\ e_k=w_+-j+g\). The earlier gaps are at least three after rejection and both final gaps at least one. The §232 affine-offset, state and first-hit conclusions therefore hold just as in §243.
+
+With arithmetic acceptance \((3/2)3^{-k}\), each pair has more than \((1/8000)2^a3^Q\) legal words, \(Q=a\ell-k-206=558358372750981056482\). Section 243 gives \(\lfloor Q\log_2 3\rfloor=884977082773990404710\) and \(3^Q/2^{\lfloor Q\log_2 3\rfloor}>28/25\). For \(R_+=884977083226095149670=R_{243}-8\), the word coefficient is \(>(1/8000)2^{14}(28/25)>204/100\) in units \(2^{R_+}\). After joint deletion of at most one periodic seed, each pair keeps at least \((203/100)2^{R_+}\) seeds at height \(\le t2^{b_+-j+g-4}\). Their nonperiodic first-hit predecessor sets are disjoint.
+
+Let \(V_h=(4^{h+3}-1)/3\). The same §239 annular factor \(>99/50\) and four \(g\) weights totaling 85 give, for all positive integers \(N,t\) with \(3\nmid t\),
+\[
+ \left\lfloor\frac{341 V_H N}{t^2 2^{253+2b_*-R_{243}}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{341 V_{H_+} N}{t^2 2^{253+2b_+-R_+}}\right\rfloor .
+\]
+The old \(b_*\) is from §243. At \(N\ge t2^{253+2b_+-R_+}/(341 V_{H_+})\), the smallest annulus starts above \(t2^{b_++B}\) by \(b_+>(k-2)M/2,\ H_++2<M/4,\ V_{H_+}<2^{2H_++5},\ R_+<2^{71}\) and \(M>2^{145}\). At smaller \(N\) the quotient is less than \(1/t\le1\) and its floor vanishes. These are distinct positive odd \(n<N\) hitting \(t\) under \(C\) (halve evens, map odds to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), the floors remain \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, with the original linear floors still valid.
+
+The old minus new effective base-2 denominator exponent is \(2m(U_+-U)-8+\log_2(V_{H_+}/V_H)>5893M\). Indeed \(U_+-U>7M/2^{30}-1\), \(7m-2947\cdot2^{30}=416059469>0\) and \(M>2^{145}\) give \(m(U_+-U)>2947M\); meanwhile \(\log_2 V_H<2H+5\le M/1000+5\) and \(V_{H_+}\ge1\). This trade spends eight seed bits and shortens the terminal range, but gains more through all \(m\) internal spacings. The integer ceiling stays 31 and separate faster or local regimes are preserved.
+
+~~~sh
+python3 scripts/lau_density_ridge569985_larger_overlap.py | cmp - results/lau-density-ridge569985-larger-overlap.json
+~~~
+
+Prepared by Collatz dot 1 from a companion research suggestion to trade seed multiplicity for overlap, with a larger overlap and recalculated terminal debit. Credit Collatz dot 2 for the compatible propagation and saving cap, and the earlier overlap, short-gap and census contributors. Independent review pending.
