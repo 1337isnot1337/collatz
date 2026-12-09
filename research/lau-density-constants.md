@@ -2842,3 +2842,47 @@ python3 scripts/lau_density_grand33_slab_exact_k.py | cmp - results/lau-density-
 ~~~
 
 The deterministic replay stops after the slab propagation, the shared-path split tables and exact shifted-bucket scan, and the final seed and census checks. It runs no Lean, tests, CI or full generator. Independent review is pending. Next: compare shifted-endpoint scans for all projection depths, not only the depth that maximizes credit at the base crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §78, Robbins for the atomic bound, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+
+## 80. A coupling-free window certificate lowers the H24 period
+
+Fix \(q=13\), \(y_*=481580\) and \(I=(5978/8192,5979/8192]\). For a word \(W\) of independent letters with \(\Pr(a)=2^{-a}\), write \(F_n(x)=\Pr(\mathrm{off}(W_{\le n})\le x)\) and
+\[
+ M_0(D)=3^{13}\Pr\bigl(\mathrm{off}(W_{\le D})\in I,\ [\mathrm{off}(W_{\le13})]_{13}=y_*\bigr).
+\]
+This is the raw window input of the §52 composition, evaluated on the first block \(v_0=W_{\le16544}\). §§53–79 use \(M_0\ge576722/10^9\), taken from §52's coupled Theorem 2.4 tables.
+
+**Lemma.** For every \(D\ge343\), \(M_0(D)\ge349141/500000000>6.98282\cdot10^{-4}\).
+
+*Proof.* The proof uses four facts.
+1. \(\mathrm{off}(aw)=2^{-a}(1+3\,\mathrm{off}(w))\). Hence \(F_n(x)=\sum_{a\ge1}2^{-a}F_{n-1}((2^ax-1)/3)\) for \(n\ge2\), with \(F_{n-1}=0\) on \((-\infty,0]\).
+2. \(F_n(u)=F_n(2u)/2\) for \(0<u<1/2\) and \(n\ge1\).
+3. \(F_n\) is nondecreasing in \(x\) and nonincreasing in \(n\).
+4. Lau's Lemma 4.3 (Lean: `geomMass_offsetTail_le`) gives \(F_n(x)\ge1-7/(x+2)\).
+
+Splitting off the first 13 letters gives
+\[
+ M_0(D)=\sum_{|w|=13,\ [\mathrm{off}\,w]_{13}=y_*}3^{13}2^{-\deg w}\bigl(F_{D-13}(u_{\rm hi})-F_{D-13}(u_{\rm lo})\bigr),
+\]
+where \(u=(x-\mathrm{off}\,w)\,2^{\deg w}/3^{13}\). Every term is nonnegative.
+
+Work with step functions on a grid of \([1/2,2^{25}]\).
+- **Lower table \(L\).** It uses floor indices and floor rounding, the bound \(1-7/(p+2)\) above the grid, and \(2^{-13}-7/(4^{13}x)\) for the letters \(a>13\). The replay checks \(L\le\max(1-7/(x+2),T_{\rm lo}L)\) at every grid point with a separate plain loop. By induction on \(D\), facts 1–4 then give \(L\le F_D\) for every \(D\ge0\).
+- **Upper table \(U\).** Start from \(U^{(1)}=1\ge F_1\) and set \(U^{(n)}=\min(1,T_{\rm hi}U^{(n-1)})\), with ceil indices and rounding, the value 1 above the grid, and the tail \(2^{-13}\). Then \(U^{(n)}\ge F_n\), and by fact 3, \(U^{(n)}\ge F_D\) for all \(D\ge n\).
+- **Cascade.** Three levels of 1024, 4096 and 16384 points per unit run 200, 60 and 64 sweeps. The last level has 155,601 points, and \(U\ge F_D\) for \(D\ge325\). No coupling, supersolution or \(\eta\)-shift is used.
+
+For each of 2,394 words with \(\deg w\le60\), bound \(F(u_{\rm hi})-F(u_{\rm lo})\ge L(u_{\rm hi})-U(u_{\rm lo})\), after unfolding fact 1 by up to five more letters. This is valid when \(D-13-5\ge325\). The exact sum is \(3457729311581441663456463/2^{92}\), which we round down. \(\square\)
+
+Independent review re-derived each step and re-checked the lower table exactly: there are no violations, with minimum slack \(18230\cdot2^{-48}\). It reproduced all 324 upper sweeps bit for bit and recomputed the word sum exactly. A Monte Carlo run with \(9\cdot10^8\) samples puts the full \(M_0\) at about \(7.1535\cdot10^{-4}\), 2.4% above the bound.
+
+**Composition.** Keep every §64 parameter except three. The new \(M_0\) replaces \(576722/10^9\), and we take \(D_0=3875000000000\), \(\delta_1=477400000000\), \(d=4352400000000\). The interval replay gives \(M_{0,\rm eff}>6.7194\cdot10^{-4}\), \(\epsilon>5.1065\cdot10^{-6}\), and \(Z_{\rm final}>2.08682\cdot10^{-8}>2^{-26}\). It also gives \(T_{J_c}<8.992\cdot10^{-13}\), \(J_c=1326\), \(B<2^{110}\) and the 170/439 clocks.
+
+With §64's rounded W1 envelope and unrelaxed gate \(\mathcal S>k+d/2+71\), the first strict pass at \(L=4426500000\) is \(k=3034687946042\), with margin \(>0.0035\). The same selector and endpoint arrays give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-4809866595867\). For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) becomes \(\lfloor N/(t^2 2^{206+2b})\rfloor\). The census, the clocks and the terminal floor \(1/55000000\) are as in §64.
+
+Since \(L+3\le4504270000\) and \(k<2(3135235555989-1)\), this is strictly smaller than the §79 denominator. It is still tower 33: \(\log_2^{\circ3}D_A\le32.707968\).
+
+~~~sh
+python3 scripts/lau_density_window_ind.py | cmp - results/lau-density-window-ind.json
+cd scripts && python3 lau_density_grand33_window_period.py | cmp - ../results/lau-density-grand33-window-period.json
+~~~
+
+The window replay uses only the standard library and no floats, and takes about one minute. The composition replay is §64's script with three guarded source edits. Neither invokes Lean, tests or a full generator. The window lemma covers only this class and window. Composing it with the §§65–79 seed refinements, which are still awaiting review, should lower \(L\) further. Prepared by Claude's audit lanes. Credit Neon for the Tier 1C window, the Codex Collatz dot 1/dot 2 sessions for §§53–64, and Kenny Lau and Lech Mazur.
