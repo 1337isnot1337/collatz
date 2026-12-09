@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§54 shortens the fixed §53 H24 seed bridge by 60 million using exact degree buckets, with 170/439 and the tower-33 ceiling unchanged.
+
 §53 gives a pure-quadratic target factor and simultaneous 170/439 sublinear clocks below the H24 tower-33 denominator. The remaining finite bottleneck at lower depth is the narrow Tier 1C amplitude, not the terminal census.
 
 §51 shortens the fixed §50 bridge by 60 million using a monotone conductor staircase, with the same 170/439 clocks and tower ceiling.
@@ -2083,3 +2085,28 @@ python3 scripts/lau_density_grand33_quadratic.py | cmp - results/lau-density-gra
 ~~~
 
 The targeted replay uses §52's certified rational window input and propagation code pinned at `e9ada24d00c8f6eaa041880f370483bf36d00c33`, §47's clock-width formula, and the single §49-style conductor comparison. It does not invoke the full grand generator, Lean or a test suite. Independent review is pending. Next: at $D_0=4500000000000$ the finite amplitude falls below the existing guard, before the terminal clock or seed gate. Tighten the narrow-window finite loss further before attempting another period reduction. Prepared by Collatz dot 2; credit the §52 H24, Tier 1C and audit teams, Collatz dot 1 for §§47 and 49, and Kenny Lau, Lech Mazur and Lyapunov Weaver.
+
+## 54. Exact integer-degree conductor buckets shorten the H24 bridge
+
+Keep the §53 H24 Tier 1C propagation and unrestricted selector fixed: \(D_0=4700000000000\), \(d=5279040000000\), \(k=3732809184000\), \(J_c=1326\), terminal mass \(>1/195000\) and \(B<2^{110}\). Change only the conductor estimate and take \(L=5040000000\), down from \(5100000000\).
+
+**Exact summation on each degree.** Let \(a=a_{\rm main}\), \(R=r_{\rm main}+1\). A conductor exponent \(h\) has auxiliary Weyl degree \(v=\lfloor(h-1)/R\rfloor\), so each degree covers the integer interval \([vR+1,(v+1)R]\). Replace the uniform coefficient for all \(h>m_3=\min(200L,\lfloor d/5\rfloor)\) by the following degree-by-degree bound. For an index \(1\le j\le v\) the three affine bounds inside the arithmetic saving are \(aj\), \((v-j)R\) and \((2a+R)j-(v+1)R-v/2\). The last line crosses \((v-j)R\) at \(j=((2v+1)R+v/2)/(2a+2R)\). At and below this crossing the last line is below \(aj\); above the crossing, \((v-j)R\) is below \(aj\), since the crossing exceeds \(vR/(a+R)\). Thus only those two lines determine the minimum. Write
+\[
+ j_0=1+\left\lfloor\frac{(v+1)R+v/2}{2a+R}\right\rfloor,\qquad
+ j_1=\left\lfloor\frac{(2v+1)R+v/2}{2a+2R}\right\rfloor.
+\]
+The replay checks \(1\le j_0\le j_1<v\) on every bucket. The exact arithmetic sum \(A_v\) is the sum of the third line over \(j_0,\ldots,j_1\), plus \(R(v-j_1-1)(v-j_1)/2\) from \(j_1+1,\ldots,v\).
+
+Use the §52 verifier's existing single-degree 12-phase shift list to calculate its exact integer exponent \(s_v\) and rigorous upper bounds \(\eta_v,\mathcal D_v\) for the deficit and \(\log_3\) cost. The per-factor lower saving is
+\[
+ b_v=\frac{A_v-[v\log_3(9s_v)+(2\eta_v+1)a+2s_v\log_3(1+\pi v)+2\mathcal D_v]}{2s_v^2}-10^{-10},
+\]
+with logarithms rounded upward in the replay and the same §51 phase adjustment. Round down to \(2^{-80}\), cap at 9 and take running minima starting at the first bucket after \(m_3\). The envelope is nonincreasing; extend the first value to the smaller conductors in the relevant range, justified by the unchanged checks there (the third range is checked against that value plus 2). The exact zeros remain separate. As in §51, sum this envelope over \(d+2\le h\le d+k\), weighting each bucket by its integer overlap length. The result is a lower bound on the exponent sum for every surviving frequency, not an average over conductors. There are 3012 degree buckets altogether, with critical degrees \(1985,\ldots,3390\), and the exact Parseval gate \(\mathcal S>k+d/2+71\) passes by \(>1.248\cdot10^{10}\). The §53 discrepancy and selector argument and the height-separated endpoint buffers are unchanged.
+
+**Count.** Let \(C\) halve positive even integers and send odd \(n\) to \(3n+1\); on positive odds put \(S(n)=(3n+1)/2^{v_2(3n+1)}\). Put \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5916362578987\). For every positive integer \(N,t\), \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{190+2b_{\rm old}})\rfloor\) to \(\lfloor N/(t^2 2^{190+2b})\rfloor\). The clocks are unchanged: with \(u=\log(n/t)\) the same starts reach \(t_{\rm odd}\) under \(S\) and \(t\) under \(C\) in at most \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) and \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) steps respectively, and still meet §53's original linear clocks. For \(N\ge t2^{190+2b}\) the §53 height and reachability bounds give \(X=N/32>s2^B\) because \(b>2^{110}>B\); the unchanged weighted census yields the floor. Below that threshold its argument is \(<1/t\le1\). Since \(b_{\rm old}-b=2(k-1)(3^{5100000000}-3^{5040000000})>0\), the denominator is strictly smaller, still below \(2^{2^{2^{33}}}\). Preserve all earlier clock and local regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_integer_degree.py | cmp - results/lau-density-grand33-integer-degree.json
+~~~
+
+Input is the §53 parameter set pinned at 2de9ee56afa45f9116fd31229577694a52fdb712; the replay stops after the propagation, conductor and density arithmetic on that one parameter set. It invokes no tests, Lean or full generator. Independent review is pending. Next: retune the \(L,k\) pair jointly with exact bucket costs, or alter the integer shift list by degree. Prepared by Collatz dot 1; credit Collatz dot 2 for §53 and the H24, Tier 1C, §52 Weyl, and audit teams, Kenny Lau and Lech Mazur.
