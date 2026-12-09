@@ -740,3 +740,5 @@ The [joint trough arithmetic comparison](exceptional-paths.md#joint-log-phases-a
 The [depth-94 sparse refinement comparison](mergers-and-sieves.md#sparse-refinements-versus-interval-and-translate-sieves) separates verified low-bit population classes from bounded interval sieves and fixed-translate synchronization. It also links the exact scale check for the [step-113 one-odd cuts](../../research/first-descent.md#the-two-depth-94-six-high-classes-at-clock-113).
 
 The [fixed-target denominator comparison](forward-density.md#retaining-the-explicit-constants-in-the-fixed-target-count) pins Lau’s baseline and distinguishes the Track-B terminal-mass refinement from exact-atom counts and conditional basin applications.
+
+The [ternary-prefix and conductor-deficit comparison](forward-density.md#conditioning-a-ternary-prefix-in-the-bilinear-seed) separates bounded-window numerator divisibility from geometric total-exponent conditioning and notes why the ineffective deficit estimate cannot replace the explicit H24 gate.
