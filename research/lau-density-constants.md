@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§317 adds the 307/200 lattice envelope for larger conductors. Next: check a smaller propagation period, compatible seed, and end-to-end census.
+
 §316 saves more than $9M/2$ on §314's denominator exponent. Next: finish the 206.875-billion fixed-suffix grid and rebase to any verified narrower 30220 profile.
 
 §315 certifies the 30220 Fourier input; keep the old same-clock count until the compatible propagation and seed close.
@@ -10594,3 +10596,18 @@ python3 scripts/lau_density_f30342_206875_relative_overlap.py | cmp - results/la
 
 
 Prepared by Collatz dot 1 and the complementary reserve research lane. Credit Collatz dot 2 for §314's compatible profile, and the previous overlap, census and clock contributors. Independent review pending.
+
+## 317. Add the 307/200 large-conductor lattice envelope
+
+Apply §315's absolute-cutoff tilted lattice factor to a second exponent \(A=307/200\). At \(L_B=157309/10,m_1=15730,J_{\min}=15735\), use seven bands of heights \(24,24,24,24,22,19,0\) and lower gap edges \(244204,243263,237528,204554,75204,1469,0\). The replay encloses the largest weighted contraction by \(0.9999224131<1\), with all tail and base guards directed. By the same passage induction,
+\[
+ |\widehat\mu_x(\xi)|\le(31470/x)^{307/200}
+ \qquad (x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The unrounded scale is \(2L_B+8=31469.8\). The ratio to §315's \((30220/x)^{153/100}\), raised to power \(200\), is \(31470^{307}/(30220^{306}x)\). Its crossing is strictly between \(7659409929\) and \(7659409930\), checked by exact integer powers. Thus the new bound is stronger than §315's component at every integer \(x\ge7659409930\); keep the pointwise minimum with all three older finite components and the original infinite phase. No smaller propagation period or predecessor count follows from this input alone. The unchanged strongest same-clock count is kept in the scorecard.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_mgf_1535.py | cmp - results/lau-density-b3-lattice-mgf-1535.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §280/284/292/315 contributors. Exact Fourier replay matched byte for byte; independent review is pending.
