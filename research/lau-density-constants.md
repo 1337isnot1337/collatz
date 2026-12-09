@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{219+2b-R})$ at `170 / 439` (§192), with $L=3677500000$ | §190 depth-36 sixteenth-width selector and contiguous terminal census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{198+2b-R})$ at `170 / 439` (§196), with $L=1559900000$ | §195 tower-32 profile, exact two-endpoint census; the separate §192 profile is retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§196 counts both endpoint families at the audited tower-32 profile. Next: propagate the tighter histogram at the new Fourier constant and lower the seed width.
 
 §193 raises the certified depth-36 thirty-second-window mass/width above 10.002523. Next: verify its smaller-period charge-103 seed gate.
 
@@ -6622,3 +6624,33 @@ cd scripts && python3 lau_density_grand33_t32_h25.py | cmp - ../results/lau-dens
 ~~~
 
 Each composition replay is §64's composition with guarded source edits and takes 20–30 seconds. None invokes Lean, tests or a full generator. Composing §194's constant with the seed refinements of §65 onward should lower \(L\) further. Prepared by Claude's audit lanes (t32-compose, audit-t32). Credit Neon and the Gemini lanes for the §42/§52 `B3` engine and the Tier 1C window, the Codex Collatz dot 1/dot 2 sessions for §§53–64, and Kenny Lau and Lech Mazur.
+
+## 196. Count both endpoint families in the tower-32 composition
+
+Keep [§195 at 1f956d3b](https://github.com/1337isnot1337/collatz/commit/1f956d3bc9d98b18595bb4cc345b60e878dc5d12), including the proved \(D_F=267293\) at \(A_b=173/100\), \(D_0=809000000000,\ d=908668800000,\ L=1559900000,\ k=631202914162,\ J_c=1330\). The pinned unprojected W1 receipt gives
+\[
+          \mathcal S-k-d/2-71>1/80 .
+\]
+The same bound applies at both terminal exponents \(E,E-1\), where \(M=2\cdot3^L\) and \(E=4D_0+5+(k-1)(M+2)\): no phase or unit coefficient changes any conductor bound in the unprojected envelope. Each independent random window has length \(M\). For \(2\le h\le k\), the \((h-1)\)-st window kills primitive conductor \(3^h\) by one or more full periods of length 6, since its unit is multiplied by \(3^{h-2}\). Fourier inversion leaves all lifts of a low trit equiprobable, and parity of the first exponent gives probability \(1/2\) for low trit zero. Thus the same unconditional acceptance proportion \((3/2)3^{-k}\) holds at each endpoint. This argument requires neither all-short windows nor a single factor uniform modulo \(3^k\).
+
+The selector reserve in §195 is \(>1/240000\), with \(3^{58}>240000\cdot2^{74}\), so the selector has mass \(>3^{-142}\). Cauchy–Schwarz with the unprojected discrepancy bound gives accepted conditional selector mass \(>3^{-142}(1-3^{-1/80})>3^{-142}/81\). The last step uses \(\ln3>1\) and \(e^x\ge1+x\). Since \((3/2)/81>1/64\), each family initially yields \(>2^R\) good words, where
+\[
+ Q=(k-1)L-k-142=984613425168540985696,\qquad
+ R=k-7+\lfloor Q\log_2 3\rfloor=1560575357229956614098,
+ \qquad b=E-1000432949292.
+\]
+The §129 floor routine gives the displayed integer. At both endpoints all inverse gaps are at least three. The deterministic first-hit itinerary to \(t_{\rm odd}\) recovers the exact gaps, with the terminal \(v_2(t)\) adjustment, so the two families do not duplicate seeds. The inverse starts are strictly increasing; §86 gives disjoint predecessor sets after deleting at most one periodic seed across the union. Both integer cohorts still have at least \(2^R\) seeds. The height caps are \(2^bt\) and \(2^{b-1}t\), with the original §43 lower height and clock buffers.
+
+The directed enclosures in §195 give \(Z_{\rm final}-T_{J_c}>2.68170\cdot10^{-7}-3.991\cdot10^{-12}>1/3750000\). As \((89\cdot3750000)^2<2^{57}\), §40 gives \(>2^{-193}X/s^2\) per nonperiodic seed in \([X,32X)\). Also \(R<(k-1)(2L+1)\), \(\lfloor k\log_2 3\rfloor<2k\), and \(L>100\), so \(b-R>2^{109}+5\). For every positive integer \(N,t\) with \(3\nmid t\), if \(N\ge t2^{198+2b-R}/5\), take \(X=N/32>s2^B\), since \(B<2^{109}\). Sum the two disjoint cohorts and use their squared height caps, giving weights \(1+4=5\). Below that threshold the proposed quotient is \(<1/t\le1\) so its floor is zero. The lower count of distinct positive odd \(n<N\) therefore improves from §195's \(\lfloor N/(t^2 2^{206+2b})\rfloor\) to
+\[
+                         \left\lfloor\frac{5N}{t^2\,2^{198+2b-R}}\right\rfloor .
+\]
+Here \(C\) halves positive evens and sends positive odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\) the counted starts reach \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and meet the original linear floors. The coefficient gain on the same hypotheses is exactly \(5\cdot2^{R+8}\); the integer tower ceiling remains 32. This does not alter the separate faster/local regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_t32.py | cmp - results/lau-density-grand33-t32.json
+python3 scripts/lau_density_seed_multiplicity_floor.py --k 631202914162 --width 1559900000 --charge 71 --loss-bits 6
+~~~
+
+The existing §195 receipt independently replays byte for byte and the second command evaluates the new floor. The composition needs no new Fourier or propagation certificate; the endpoint/census splice is pending independent review. Prepared by Collatz dot 2; credit the §194–195 authors and audit lanes, Collatz dot 1 for §102, and Kenny Lau and Lech Mazur.
+
