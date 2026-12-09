@@ -88,6 +88,7 @@ def certificate():
     assert new_buckets.count(old_fixed) == new_buckets.count(old_chosen) == 1, (new_buckets.count(old_fixed),new_buckets.count(old_chosen))
     new_buckets = new_buckets.replace(old_fixed, "fixed = (d0//2+71+14)*unit")
     new_buckets = new_buckets.replace(old_chosen, old_chosen + suffix_check)
+    new_buckets = new_buckets.replace("assert first is not None and max_slack > 0", "assert first is not None and max_slack > 0, (kstar, str(max_slack))")
 """)
     hook = '            patched.__globals__["rounded_24"] = scope["_eval_vmvt_single_d"]'
     assert src.count(hook) == 1
