@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§323 certifies the conditional closing-letter Fourier profiles. Next: verify propagation and a compatible seed/census.
+
 §322 closes the convex-lattice count at D0=204.5 billion and width 624400000. Next: lower the compatible period and seed.
 
 §321 closes the 30220 Fourier count at 205.8 billion and width 627050000. Next: check the 307/200 envelope and the lower-period frontier.
@@ -10767,3 +10769,28 @@ python3 scripts/lau_density_f32738_signed_nested.py 624400000 204500000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the finite mixing and clock contributors and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 323. Credit the closing crossing letter in the lattice tail
+
+Conditional on \(K=k\), write \(x=2k-2\); its mass is \(B_x+B_{x+1}\) with \(B\) the \(\mathrm{Bin}(\ell,1/2)\) mass. For \(x\ge 2\ell/5,\ell\ge64\), \(k\ge2\) and \(\Pr(C\mid K=k)\ge9/80\). Indeed \(\Pr(S_{k-1}=\ell-j)/B_x=2^j x(\ell-x)^{\underline j}/\ell^{\underline{j+1}}\) for valid \(j\), by the negative-binomial formula, and \(B_x/(B_x+B_{x+1})=(x+1)/(\ell+1)\). If \(x\ge3\ell/5\), \(j=0\) alone contributes at least \((5/16)(3/5)^2=9/80\). Otherwise each of \(j=0,\ldots,4\) contributes a ratio to the total pmf at least \((4/25)(7/10)^j\), since \(2(\ell-x-3)/\ell>7/10\). Summing \(d=4,5\) with \(q_d\) and \(j<d\) exceeds \(9/80\). Thus conditional on such \(k\), the delay is dominated by an independent comparison delay \(G_p\) with atom \(p=9/80\) at zero and geometric component of weight \(1-p\) and success \(5/16\). The high-\(K\) tail is bounded by dropping the restriction and using the unrestricted binomial/independent \(G_p\) convolution. Its exponential moment relative to the old geometric moment is at most \(1-p(16/5)(\lambda-\lambda^2/2)\). The low-\(K\) part has \(K<\ell/5+1\); at threshold \(W(m)/4+\eta m\) its geometric survival is at most \((16/11)^2 \exp[-\log(16/11)(W(m)/20+\eta m)]\), using the integer floor. Relative to \(C_\lambda^*e^{-cm}\) this adds at most \((16/11)^2\exp[-(\log(16/11)-\lambda)\eta m_c-W_c(\log(16/11)/20+\lambda^2/32)]\), since \(C_\lambda^*>1\) and \(\lambda\le9/25<\log(16/11)\). Use the previous drift-only bound for \(\ell<64\) and take the minimum against the unchanged original bound. The argument only uses a comparison delay, not independence of the true \(K,R-K\).
+
+Write \(e_0=\exp[-(W_c-64)(\lambda/4+\lambda^2/32)]\), \(F=(201/250)/T_\lambda\), \(L_*=\max(e_0 F/8,F/\sqrt{W_c})\) and \(B_*=(16/11)^2\exp[-W_c(37/2000+\lambda^2/32)]\). We dropped the nonnegative \((\log(16/11)-\lambda)\eta m_c\) in the low-\(K\) exponent and used \(\log(16/11)>37/100\). For \(W_c\ge64\), the high- and low-\(K\) split, together with §319, certifies the discount
+\[
+ \min\{1,\max(e_0,L_*),
+ \max[e_0,(1-(9/25)(\lambda-\lambda^2/2))\min(1,L_*)+B_*]\}.
+\]
+Both terms in this choice are valid for all later \(m\ge m_c\). If \(W_c<64\), use discount \(1\). In particular the positive closing charge is not subtracted from a paid measure; it is used only for raw stochastic domination. The separate marked-moment calculation can save raw mass, but without the conditional lattice argument it does not multiply the lattice cap.
+
+The exact eight-band replays have heights \(24,24,24,24,24,22,19,0\). At \((A,L_B,m_1,J_{\min})=(153/100,15096.9,15096,15101),(77/50,16353.9,16353,16358),(309/200,17028.9,17028,17033)\), the respective maximum directed contraction bounds are \(0.9999195532,0.9999250591,0.9999373455\). The §292 induction gives
+\[
+ |\widehat\mu_x(\xi)|\le
+ \min\{(30202/x)^{153/100},(32716/x)^{77/50},(34066/x)^{309/200}\}
+ \quad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The exact ratio checks verify the first two components improve 30220 and 32738 at their respective exponents. Preserve the older components when stronger and retain the original infinite phase. This changes the finite mixing input only: the scorecard stays at §322 until the compatible propagation and seed/census pass.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_closing_mgf.py | cmp - results/lau-density-b3-lattice-closing-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau's raw-pair passage law and the §§277–284 and §§315–319 tilted-lattice contributors. The exact Fourier replay matched byte for byte; independent review is pending.
