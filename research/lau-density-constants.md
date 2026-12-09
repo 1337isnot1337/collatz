@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§284 certifies a tilted lattice-tail input 30752 at exponent 153/100. Next: close lower propagation and a same-profile seed.
+
 §283 extends the finite mixing floor to 2^34. Next: certify propagation and seed on the same lower-period profile.
 
 §282 lowers §281's effective denominator exponent by more than $12M$ at unchanged clocks. Next: close the fixed-suffix bridge below nominal 877000000 on that propagation, or transfer to a still narrower complete graded-tail profile.
@@ -9528,3 +9530,40 @@ python3 scripts/lau_density_balanced_prefix_floor34.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 2, crediting the previous binomial, balanced-prefix, Gaussian-moment and signed-degree proofs. Exact cover was replayed byte for byte; independent proof review is pending.
+
+## 284. Recover the lattice factor in the paid passage tails
+
+Retain §280's paid slab weights. For a prefix of raw degree threshold \(\ell\), let \(X\sim{\rm Bin}(\ell,1/2)\) and let \(G\) be geometric on the positive integers with parameter \(5/16\), independently of \(X\). The conditional domination used in §278 and the binomial identity for \(K\) show that \(R-\ell/4\) is stochastically bounded above by
+\[
+ V=1+X/2+G-\ell/4.
+\]
+This comparison does not require \(R-K\) to be independent of the paid weight or of \(K\). Tilt the independent variables in \(V\) by \(\exp(\lambda V)/\mathbb E\exp(\lambda V)\), for \(0<\lambda<5/16\). Under the tilted law they are still independent; the binomial success probability becomes \(p_\lambda=e^{\lambda/2}/(1+e^{\lambda/2})\in[1/2,11/20]\). The tilted \(V\) lives on a shifted half-integer lattice. Its maximum point mass is at most the maximum binomial point mass, by convolution.
+
+For \(\ell\ge64\), a binomial mode \(j=\lfloor(\ell+1)p_\lambda\rfloor\) obeys \(12/25\le j/\ell\le57/100\). Stirling at that point and nonnegative binary relative entropy give
+\[
+ \max_j\Pr_\lambda(X=j)\le
+ \frac{e^{1/(12\ell)}}{\sqrt{2\pi\ell(12/25)(43/100)}}<\ell^{-1/2}.
+\]
+The final comparison uses \(\pi>3,\ e^{1/(6\ell)}\le(1-1/(6\cdot64))^{-1}\). For a real threshold \(a\), the tilted expectation of \(e^{-\lambda(V-a)}\mathbf1_{V>a}\) is therefore at most \(\ell^{-1/2}/(1-e^{-\lambda/2})\). The bound includes nonintegral \(a\): the first positive spacing has exponential weight at most one. By \(e^{\lambda/2}\ge1+\lambda/2\), this factor is \(\le(2+\lambda)/(\lambda\sqrt{\ell})\).
+
+In one band put \(W_c=wm_c+\Delta_i\); then \(\ell\le W(m)=W_c m/m_c\) for all \(m\ge m_c\). For any fraction \(v\in(0,1)\) with \(vW_c\ge64\), split according to \(\ell<vW(m)\) or \(\ell\ge vW(m)\). In the small case §278's moment gains \(e^{-(1-v)W_c\lambda^2/32}\) over its worst-case exponential; in the large case the tilted sum gains \((2+\lambda)/(\lambda\sqrt{vW_c})\). Taking the better of the unmodified bound and the worst of those branches gives the uniform paid tail
+\[
+ \nu(R>\ell/4+\eta m)\le
+ C_\lambda e^{-cm}\min\!\left(1,\ \max\!\left\{
+ e^{-(1-v)W_c\lambda^2/32},\frac{2+\lambda}{\lambda\sqrt{vW_c}}
+ \right\}\right),\qquad
+ c=\lambda\eta-\frac{W_c}{m_c}\frac{\lambda^2}{32}.
+\]
+Use the minimum of these certified discounts over \(v=1/5,7/20,1/2,13/20,4/5\) when eligible. This uses the exact rational square-root lower enclosure from integer square roots. The same discount is valid on the final exceptional event, where \(m^A e^{-cm}\) is decreasing when \(cm_c\ge A\). Intermediate cutoffs use the graded sum of §280, now with tail budgets \(2^{-2},\ldots,2^{-23}\) and final budget \(2^{-15}\).
+
+With \(A=153/100,\ L_B=153719/10,\ m_1=15371,\ J_{\min}=15376\), the six bands have heights \(24,24,24,22,19,0\) and lower gap edges \(238386,232585,199825,72363,1421,0\). The exact weighted sums are all below \(1\); the maximum upper bound printed to ten decimal places is \(0.9999215106\). This gives
+\[
+ |\widehat\mu_x(\xi)|\le(30752/x)^{153/100}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The ratio to §280's same-exponent envelope is \(<96/100\) at all conductors, by integer powers. Retain all other envelopes where smaller. No new count is inferred without a same-profile terminal mass and seed bridge.
+
+~~~sh
+python3 scripts/lau_density_b3_tilted_passage_mgf.py | cmp - results/lau-density-b3-tilted-passage-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the B3, paid-table and graded-tail contributors. Exact replay matched byte for byte; independent review of the tilted lattice argument is pending.
