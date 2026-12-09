@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§77), with $L=4519320000$ | Atomic degree tails and shared greedy W1 paths across splits; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§78), with $L=4511500000$ | Seven-slab degree tails, retuned finite masks and unprojected rounded conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§78 refreshes the degree-tail ratios on seven slabs. The retuned propagation reaches \(D_0=3980000000000\) and \(L=4511500000\) at unchanged 170/439. Next: tighten the reserve and check the full-product seed at the new period.
 
 §77 combines §74 propagation with shared greedy W1 paths at multiple split depths. Next: optimize the amended gate over admissible seed lengths.
 
@@ -2795,3 +2797,26 @@ python3 scripts/lau_density_grand33_atomic_shared.py | cmp - results/lau-density
 ~~~
 
 The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid including the five shared-path alternate depths, and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: select (k) by the first strictly positive amended gate rather than the base unit crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+
+## 78. Refresh the degree-tail ratios on consecutive slabs
+
+Keep §74's signed Robbins atom bound \(p_s\le A(s)\) for \(s>\delta\), where \(p_s=\Pr(Y=s)\) for the sum \(Y\) of \(\delta\) independent geometric variables of parameter \(1/2\) on \(\{1,2,\ldots\}\). Start each tail at distance \(x\), and put \(h=\lfloor\delta/x\rfloor\ge1\). Split the atom index \(j\ge0\) beyond that start into six slabs of length \(h\) and the infinite remainder. For slab \(i=0,\ldots,6\), set \(b=ih\), \(s=2\delta\pm(x+b)\), and let \(r\) be the corresponding outward step ratio at \(s\) from §74. At each of the seven starts the replay checks \(s-\delta\ge1\). Therefore the outward ratios are in \([0,1)\) and nonincreasing, with zero atoms beyond the support. In that slab the atom at \(j=b+\ell\) is at most \(A(s)r^\ell\); unlike §74 this restarts at the actual new atom, not at the previous geometric envelope.
+
+For a finite slab define
+\[
+ M_0(r,h)=\frac{1-r^h}{1-r},\qquad
+ M_1(r,h)=\frac{1-r^h(1+h(1-r))}{(1-r)^2}.
+\]
+These sum \(r^\ell\) and \((\ell+1)r^\ell\) over \(0\le\ell<h\); the second follows by subtracting the translated infinite tail from the full weighted sum. For the last slab replace them by \(1/(1-r)\) and \(1/(1-r)^2\). Sum \(A(s)M_0\) for pointwise failure and \(A(s)(M_1+bM_0)\) for the cumulative debit, over both signs and all slabs. Here \(b+\ell+1\) is the exact multiplicity of the atom in the cumulative tail sum. This yields upper bounds for the entire tails, with no omitted end slab even on the lower support. All ratios, powers and Stirling factors use outward dyadic arithmetic. Use the pointwise version only on the independent starting suffix and the weighted version in the 305 finite blocks; keep the exact start prefix and §71's contracting cutoff and unchanged infinite tail.
+
+Retune the masks to \(z_{\rm tail}=17/8,\ z_r=15+r/4\), and put \(D_0=3980000000000,\ \delta_1=490336000000,\ d=4470336000000\). The replay certifies \(J_c=1326,\ B<2^{110},\ \epsilon>1/240000\), and net terminal mass \(>1/57000000\). With §74’s original masks at the fixed period \(D_0=4000000000000\), the stratified rounded-down square-mass receipt before the terminal mask is \(2.06672\cdot10^{-7}\), versus \(7.24035\cdot10^{-8}\) for the single-ratio bounds. The attempted smaller \(D_0=3970000000000\) with the accepted masks fails the \(2^{-32}\) square-mass gate. Neither observation is a lower bound on what another schedule can attain.
+
+**Seed and count.** The unprojected rounded §58 conductor at \(L=4511500000\) first passes \(\mathcal S>k+d/2+71\) at \(k=2793124004271\), with margin \(>0.06877\). The two §43 buffers and weak-\(L^2\) selector give a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\), where \(b=4D_0+5+(k-1)(2\cdot3^L+2)-4426996806633\) and \(4426996806633=\lfloor k\log_2 3\rfloor\). The gain here does not rely on the full-product projection; its composition at the new period remains a separate check.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{202+2b_{77}})\rfloor\) to \(\lfloor N/(t^2 2^{206+2b})\rfloor\). Let \(C(n)=n/2\) for positive even \(n\) and \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, and satisfy the original floored linear clocks. At \(N\ge t2^{206+2b}\), the §43 height bound and \(b>2^{110}>B\) give \(X=N/32>s2^B\). The §40 census and \((89\cdot57000000)^2<2^{65}\) give \(>2^{-201}X/s^2\) starts. Below that threshold the new floor's argument is \(<1/t\le1\). The exact checks \(206+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{77}\) and \(k<2(k_{77}-1)\) imply \(8k3^L<4(k_{77}-1)3^{L_{77}}<202+2b_{77}\). Preserve stronger separate clock and local regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_stratified_degrees.py | cmp - results/lau-density-grand33-stratified-degrees.json
+~~~
+
+The deterministic replay starts from §74 at 198187b2a2eece04f18b4b90ec4fcb40c0b63575, verifies one stratified propagation, and stops after the selected seed, clocks and count comparison. The count comparison uses §77’s (L=4519320000), (k=3172881925824) and addend 202. It uses no Lean, tests, CI or full generator. Independent review is pending. Next: tighten the selector reserve, and compose the slabs with the newest conductor at this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the Weyl conductor and comparison baseline, Robbins for the atom inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
