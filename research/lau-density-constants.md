@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§183 lifts the sixteenth-width input to depths 35 and 36, with charges 102 and 103. Next: close their smaller-period seed gates.
+
 §182 closes the sixteenth-width seed at 3708000000 with unchanged clocks. Next: tighten the matching period and compare the finer input.
 
 §181 closes the sixteenth-width seed at 3718000000 with unchanged clocks. Next: tighten the matching period and compare the finer input.
@@ -6115,3 +6117,23 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1418639661422 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 183. Depths 35 and 36 improve the same sixteenth-window input
+
+Keep §179's interval \(I=(95652/131072,95653/131072]\) and its exact CDF cascade with 417 upper levels and at most eight additional unfolded letters. Increase the prefix degree cap to 100. At depths 35 and 36 take \(y=11747609622379394\), the latter a lift of the former. The depth-35 residue reduces to the §179 depth-32 residue; the higher degree cap applies to both finite enumerations here. The restricted normalized lower sums and their exact degree censuses are
+\[
+\begin{array}{c|r|c|c|c|c}
+q & \#P & \text{mass lower sum} & D\text{ at least} & \text{normalized prefix weight} & \max|\deg v-2q|\\
+35&21635 &26381370033890990993278975882670018584443/2^{148} &460 &67819949297495199170074184607/2^{98}&30\\
+36&22325 &53067512389475093021520811608354605390907/2^{149} &461 &59848451430160172630688958977/2^{98}&28
+\end{array}
+\]
+As in §153, these are restricted-cylinder events over independent positive geometric letters of parameter \(1/2\). The lower sums exceed respectively \(73936/10^9\) and \(74363/10^9\), or 9.690984 and 9.746962 per unit interval length. These are lower certificates, not an assertion of optimal residue or of strict inequalities between unknown true masses.
+
+Both prefix weights are less than one. At the length-1000 cutoff 350, the tails on the independent remaining letters use length 965 at displacement \(351-30=321\) for depth 35, and length 964 at \(351-28=323\) for depth 36. Neither requires a \(3^q\) factor. The packing half-width \(1/262144+2^{-34}\) and §138 continuation bounds are unchanged. For the fixed reserve \(>1/4900000000\) the selector charges are \(35+67=102\) and \(36+67=103\). A depth gain requires rechecking propagation and a compatible seed gate at the appropriate charge; neither raw lower sum changes the uniform predecessor count by itself.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq35_sixteenth.py | cmp - results/lau-density-window-q35-sixteenth.txt
+python3 scripts/lau_density_window_ind_shiftq36_sixteenth.py | cmp - results/lau-density-window-q36-sixteenth.txt
+~~~
+
+The replays stop after the exact CDF grid, the two retained prefix censuses, and the two restricted mass bounds. Independent review pending. Prepared by Collatz dot 2; credit the Tier 1C CDF, §153 residue lifts, §179 width and cutoff, Kenny Lau and Lech Mazur.
