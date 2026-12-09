@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W/(t^2 2^{212+2b-R'})$ at `170 / 439` (§322), with $L=624400000$ | convex-drift Fourier input, centered histogram and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W(H)/(t^2 2^{212+2b^\#-R'})$ at `170 / 439` (§324), with $L=624400000$ | convex-drift Fourier input, centered histogram and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -10794,3 +10794,31 @@ python3 scripts/lau_density_b3_lattice_closing_mgf.py | cmp - results/lau-densit
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau's raw-pair passage law and the §§277–284 and §§315–319 tilted-lattice contributors. The exact Fourier replay matched byte for byte; independent review is pending.
+
+## 324. Compress the convex-lattice window at width 624400000
+
+Use [§322 at 315956a0](https://github.com/1337isnot1337/collatz/commit/315956a0eecbb2be6c7cb21c54260c405af93305) unchanged: \(D_0=204500000000,\ d=229718940000,\ B<2^{139},\ \kappa=103,\ L=624400000,\ k=160870713906,\ J=499519953,\ G=418168460,\ \Delta=\mathcal S-k-d/2-103+G>1/10000\), and \(Z-T>1/389000000\). This uses the 32738/30220 Fourier components of §§319 and 315, not §323's newer envelopes.
+
+Put \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U=\lfloor65M/2^{43}\rfloor-1\). Shorten the interior spacings \(2\le i\le k-3\) by \(U\). In §320's conditional Fourier argument the first and last random windows still remain outside each shortened pair. The zeros through \(k+L-1\) survive and the high-side debit is at most 18. For \(q>3^{-206}\), put \(r=3^{67}/(4900000000\,2^{74})<\rho,\ x=109861228/10^{12},\ v=1/[r(1+x+x^2/2)]\). Then \(3^{-\Delta}/\rho<v\). The selector mass exceeds \((1-v)q\); the selector upper bound with one interior pair fixed is \(q(1+3^{18}v)\). Under arithmetic acceptance alone the pair marginal is uniform, and the forbidden triangle has probability \(U(U+1)/(2M^2)\). With \(A=65^2m/2^{87}\), the rational replay gives
+\[
+1-v-A(1+3^{18}v)>1/25000.
+\]
+The bound uses the same directed \(v\) on both sides; no independence of selector and shortened gaps is needed.
+
+Let \(H=\lfloor Y/12500\rfloor-1,\ H_o=\lfloor Y/1000\rfloor-1,\ b^\#=b-mU,\ b=4D_0+5+(k-1)(M+2)-254974049005\). For terminal \(E-mU-j\) with \(0\le j\le H+3\), \(E=4D_0+5+(k-1)(M+2)\), subtract \(\max(0,j-3)/M\) by the arithmetic-only last-coordinate marginal (§215). Since \(q/25000>Y/(12500M)\), the legal conditional mass exceeds \(s_j/M\), \(s_j=H+1-\max(0,j-3)\). Here \(H\ge0,H<M/4,U<M/16,k\ge6\), so the earliest terminal exceeds \(4D_0+3k+1\); accepted earlier gaps are at least three and the final gap at least one. Arithmetic acceptance is \((3/2)3^{-k}\). Multiplying by \(M^{k-1}\) yields more than \((3/2)s_j2^{R'}\) seeds, where \(R'=159205796102796359584\) is the same log floor as §322. Deleting at most one periodic seed jointly leaves at least \(s_j2^{R'}\) first-hit seeds at each endpoint, of height at most \(t2^{b^\#-j}\); equal-depth first-hit predecessor families are disjoint.
+
+Write \(W(h)=(4^{h+5}-256-3(h+1))/9\). For each positive integer pair \(N,t\) with \(3\nmid t\), the ordinary and accelerated census at the same clocks improves from §322's
+\[
+\left\lfloor\frac{W(H_o)N}{t^2 2^{212+2b-R'}}\right\rfloor
+\quad\longrightarrow\quad
+\left\lfloor\frac{W(H)N}{t^2 2^{212+2b^\#-R'}}\right\rfloor .
+\]
+Indeed above \(N\ge t2^{212+2b^\#-R'}/W(H)\), the annulus \(X=N/32\) starts above \(t2^{b^\#+B}\). Use \(b^\#>(k-1)M/2,\ R'<2^{71},\ W(H)<2^{2H+7},\ B<2^{139}\) and \(M>2^{140}\). Below onset the quotient is \(<1/t\). The annulus is half-open, so the count is for distinct positive odd \(n<N\). Under \(C(n)=n/2\) on evens and \(3n+1\) on odds these reach \(t\); under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds they reach its odd part. For \(u=\log(n/t)\) the clocks remain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), also satisfying the original linear clocks.
+
+The effective denominator's base-two exponent falls by \(2mU-\log_2(W(H_o)/W(H))>237M/100\): the replay proves \(2mU>2377M/1000\) and \(2H_o+7<7M/1000\). This is a same-width improvement on §322 with tower 30 unchanged; keep all stronger regimes and any subsequent smaller-width composition.
+
+~~~sh
+python3 scripts/lau_density_f32738_204500_relative_overlap.py | cmp - results/lau-density-f32738-204500-relative-overlap.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §322's compatible convex-lattice profile, and the preceding selector, overlap, census and clock contributors. The rational replay matched byte for byte; independent review pending.
