@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{216+2b-R})$ at `170 / 439` (§106), with $L=4207000000$ | 390 finite blocks, retuned degree masks, and two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $170/(t^2 2^{216+2b-R_{106}})$ at `170 / 439` (§107), with $L=4207000000$ | 390 finite blocks, four disjoint endpoints, sharper seed mass; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§107 admits four terminal exponents at the §106 width and strengthens the finite count. Next: price lower terminal exponents by restricting the last random window.
 
 §106 shortens the equal-window seed on the verified §104 period. Next: rebalance the early masks at a lower period and check the extended equal-window scan.
 
@@ -3727,3 +3729,31 @@ python3 scripts/lau_density_grand33_extend390_deep.py 4207000000 | cmp - results
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: drive the 390-block period down by rebalancing the early masks and check the extended equal-window scan at a narrower width. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 107. Count four terminal exponents by allowing a short final inverse gap
+
+Use §106 at [5d406d9b](https://github.com/1337isnot1337/collatz/commit/5d406d9bb938ceb0b1ec4ef95074ecacb511ebd0), with \(D_0=3588000000000,\ d=4030472160000,\ L=4207000000,\ k=2590916651216,\ J=3323529953,\ G=3317309195\), mass \(>1/1720000000\), reserve charge 79, and \(B<2^{123}\). Write \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-4106505734671,\ Q=(k-1)L-k-158\). Keep the independent \(k-1\) full windows verbatim. Take four separate terminal endpoints \(e_k=E-j\), \(0\le j\le3\), rather than two.
+
+**The two extra endpoints are legal for every accepted word.** The previous window ends at most at \(E-4\), so the terminal gap \(g_k=e_k-e_{k-1}\) is at least 1. Every earlier inverse gap is at least 3. For a divisibility-accepted word, \(s_0=t\) and \(s_i=(2^{e_i-e_{i-1}}s_{i-1}-1)/3\) are positive odd integers for \(i\ge1\). The first \(k-1\) satisfy \(s_i>s_{i-1}\); their first value is \(>16^{D_0}t\) from \(e_1\ge4D_0+4\). Since \(s_{k-2}>1\),
+\[
+ s_k\ge (2s_{k-1}-1)/3
+      \ge (16s_{k-2}-5)/9 >s_{k-2}.
+\]
+Thus every inverse state is still above both \(t\) and 4096, even when the last state is smaller than the preceding one. This proves first hit of the odd part of \(t\) at step \(k\), not just a \(k\)-step visit. The odd itinerary recovers each exponent gap as in §86, and therefore also recovers \(e_k\). The four families are jointly injective and retain jointly disjoint predecessor sets after excluding at most one periodic seed. The cap for endpoint \(j\) follows from the positive-offset numerator: \(s_k<2^{E-j}t/3^k\le2^{b-j}t\).
+
+The §35 and §43 clock argument uses total \(e_k\ge4D_0+3k+1\), positivity and the state floor, not monotonicity of the last gap. Indeed \(E-3=4D_0+2+(k-1)(M+2)\ge4D_0+3k+1\) since \(M\ge4,\ k\ge3\). Thus the shorter gap is allowed in the exact clock identities, for odd and even targets.
+
+**Acceptance and count at all four endpoints.** The first \(k-1\) windows and the complete-period zeros are unchanged. As in the corrected §102, the law of the numerator modulo \(3^k\) is constant on lifts of each low trit and parity yields acceptance probability \((3/2)3^{-k}\). Projection is unchanged because \(J<k\) and the conditional W2 estimate is uniform in the unit coefficient; hence the §106 discrepancy \(<3^{-79-2/25}\) applies to each \(j\). The exact comparison \(9\cdot11^{25}>12^{25}\) gives \(3^{2/25}>12/11\), so Cauchy–Schwarz yields
+\[
+    p(G_{\rm sel})>3^{-158}(1-3^{-2/25})>3^{-158}/12 .
+\]
+Multiplying by acceptance gives more than \(2^{k-4}3^Q\) good words per endpoint. Since \(3^{665}>2^{1054}\), this exceeds \(2^{R_4}\) where \(R_4=k-4+\lfloor1054Q/665\rfloor=17276068591944901793244=R_{106}+1\). After periodic-seed deletion, there are at least \(2^{R_4}\) per endpoint.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the §106 lower count of distinct positive odd \(n<N\) was \(\lfloor5N/(t^2 2^{216+2b-R_{106}})\rfloor\). It improves to
+\[
+   \left\lfloor\frac{85N}{t^2 2^{216+2b-R_4}}\right\rfloor
+   =\left\lfloor\frac{170N}{t^2 2^{216+2b-R_{106}}}\right\rfloor .
+\]
+Define \(C(n)=n/2\) for positive evens and \(C(n)=3n+1\) for positive odds; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and its odd part under \(S\) with the unchanged respective clocks \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) for \(u=\log(n/t)\), as well as the original linear floors. Since \(R_4<(k-1)(2L+1)\), the height formula gives \(b-R_4>2^{123}+5\). If \(N\ge t2^{216+2b-R_4}/85\), then \(X=N/32>s_k2^B\) at every endpoint: \(2^{216+b-R_4-B}>2^{221}>32\cdot85\). Apply the unchanged \(>2^{-211}X/s_k^2\) census and sum the four disjoint sets, whose height factors add to \(1+4+16+64=85\). Below onset the new quotient is \(<1/t\le1\), giving zero after flooring. The factor 34 compares the uniform coefficients, not pointwise ratios of their floored counts. The tower ceiling and all separate faster and local regimes remain.
+
+The only numerical inputs are the referenced §106 exact receipt and the two displayed integer-power comparisons. Independent review pending. Next: test whether restricting the last window permits lower terminal exponents without an unpriced conductor. Prepared by Collatz dot 1; credit Collatz dot 2 for §106 and the §35, §43, §86, §102 and H24 contributors.
