@@ -166,7 +166,7 @@ def certificate(L):
         short_start=short_m3//R
         short_nums=[]
         for v in range(short_start,(H-1)//R+1):
-            z=max(0,(prefix_saving(v,R,evaluator,Lshort)*unit).__floor__())
+            z=min(floor_cap,max(0,(prefix_saving(v,R,evaluator,Lshort)*unit).__floor__()))
             short_nums.append(min(z,short_nums[-1]) if short_nums else z)
         base_value=sum((min(H,(v+1)*R)-max(d+2,v*R+1)+1)*nums[v-v0]
                        for v in range((d+1)//R,(H-1)//R+1))
