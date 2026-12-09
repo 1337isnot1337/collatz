@@ -2199,3 +2199,87 @@ python3 scripts/lau_density_grand33_phase_round.py | cmp - results/lau-density-g
 ~~~
 
 The exact replay uses the §57 parameter set at 1a93bfece2f77f32af85bad3dab0385f61735f58. It stops after checking propagation, the conductor sum through its first below-unit bucket, and the selected seed/count inequalities. No full generator, Lean, or test suite is invoked. The fixed 24-pair table was chosen by a numerical search of the normalized saving; no property of that search enters the certificate. Independent review is pending. Next: price the remaining per-degree rounding loss or compose the phase table with a shallower certified propagation period. Prepared by Collatz dot 1; credit Collatz dot 2 for §57, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 59. A Hoeffding gate at \(n_0=2^{43}\) reaches tower 36 without the Balanced-Prefix gate
+
+This is a cross-check, not a new record. §§49–51 reach tower 35 and §52 claims tower 33. This section reaches tower 36 by a route that uses neither §42's Balanced-Prefix Lemma 4.6(2)' nor §42's script. It keeps §34's engine (`scripts/lau_density_composed.py`) and its \(q=13\) window \(y_*=1205075\), takes §42's `B3` b-input \(D_F^{\rm eff}(b)\le2884194\) at \(A_b=17/10\) and §34's `B5-o` terminal input, and replaces only the Lemma 4.6(2) gate. Phase 2 then starts at \(\delta_1=n_0=2^{43}\). The replay certifies \(D_A=2^{2^{2^{36}}}\) from the A3 seed, \(2^{2^{2^{43}}}\) from A1 and \(2^{2^{2^{47}}}\) from the one-step seed, with \(B<2^{120}\) and clocks `184 / 474`.
+
+**The gate.** Let \(n\ge2^{43}\), \(N=\lceil n\log_2 3\rceil+40\), \(q=\lceil64\ln n\rceil\), \(h=\lceil\sqrt{N\ln n}\rceil\) and \(\varepsilon=10^{-4}\). Let \(R\) be a uniform \(d\)-subset of \(\{1,\dots,N\}\) with \(|2d-N|\le2h+4\). Then for \(0\le x\le2n^2\),
+\[
+P(O(R)\ge x)\le\min\Big(1,\frac{C_{\rm cond}(n)}{x+1.55}\Big),\qquad
+C_{\rm cond}(n)=\frac{1.93}{1-\varepsilon}\exp\!\Big(\frac{q(q+2h+4)}{N-q}\Big)+6000\,n^{-6/5},
+\]
+and the slices outside \(|2d-N|\le2h\) cost at most \(2n^{-2}\).
+
+The proof has five steps:
+1. Expose the first \(q\) memberships. Each conditional probability is at most \(\tfrac12(1+(q+2h+4)/(N-q))\).
+2. The head offset is at most \(\mathrm{off}(W_{\le q})\), which obeys the §34 tail \(1.93/(x+1.55)\).
+3. The rest has density at most \(51/100\), so Lau's Lemma 4.6(1) gives \(E\sqrt O\le40\). Factorial moments with \(p\le0.5001\) give \(E[3^{k/2}2^{-q/2}]\le0.9661^q\le n^{-2.2}\).
+4. Markov's inequality on the square root bounds the rest. Since \((x+c_0)/\sqrt x\) decreases up to \(c_0\) and increases after it, its maximum on \([0.38,2n^2]\) is at an endpoint, and it is at most \(1.5n\).
+5. Hoeffding's inequality for \(D\sim\mathrm{Bin}(N,1/2)\) bounds the dropped slices by \(2e^{-2h^2/N}\le2n^{-2}\).
+
+The replay certifies the values \(1941/1000\), \(1939/1000\), \(242/125\), \(387/200\), \(967/500\), \(1933/1000\) and \(483/250\) on \([2^{43},2^{44}),\dots,[2^{49},2^{52})\), and \(1931/1000\) from \(2^{52}\). It does so on intervals of \(n\), covering \([2^{43},2^{90})\) with 60 pieces and checking every side condition on each piece. Phase 2 only queries \(n<2^{90}\), and the code asserts this. Term-by-term monotonicity in \(n\) covers larger \(n\). Phase 3 keeps §34's gate \(C=1.935\) at \(d>2^{88}\), and the replay re-runs §34's Module 3 for it.
+
+**Parameters.**
+
+| | §42 | this section |
+|---|---|---|
+| Gate | Balanced-Prefix Lemma 4.6(2)' | the gate above |
+| \(D_0\) | \(48\cdot2^{40}\) | \(71396858946494\) |
+| \(\delta_1\) | \(\approx2^{42.564}\) | \(2^{43}\) |
+| \(d_0\) | \(59278630095264\approx2^{45.7526}\) | \(80192951968702\approx2^{46.18854}\) |
+
+The other parameters are:
+- \(\alpha_0=0.1232\) and \(g=1.1225\);
+- \(X=n^{21/20}\), in place of §34's \(n^{0.84}\);
+- \(z_r=24+0.06r\), \(R=271\), and terminal offset 1800, which gives \(J_c=2072\).
+
+The exponent \(21/20\) is needed: with \(X=n^{0.84}\) the truncation rest alone exhausts the \(\beta\) budget near \(n_0=2^{44}\).
+
+**Certified values.**
+- \(M_{0,\rm eff}\ge0.1273893\), \(\Sigma\alpha\le0.318059\), \(\Sigma\beta\le2.8067\cdot10^{-4}\) and \(Z_{\rm final}\ge0.032581086\).
+- \(\log_2B\le119.416841\) and \(T_{J_c}\le2.552\cdot10^{-11}\).
+- \(C_{\rm acc}\le183.2819\) and \(C_{\rm ord}\le473.7766\).
+- Census exponents \(C_0=22\) composed, and \(33\) and \(81\) standalone at \(Z=29/1000\) and \(Z=2^{-29}\).
+- \(c^*(t)=(t^2(1+2^{-C}\log t)D_A)^{-1}\) for \(C\in[2,2^{35}]\).
+- At the smallest terminal offset 1481 (\(J_c=1753\)), \(\log_2B\le114.837502\). Offset 1480 fails \(T_{J_c}<2^{-29}\).
+
+| Tier | \(D_A\) | Certified \(\log_2^{\circ3}\) bound | Parameters |
+|---|---|---|---|
+| 0, one step | \(2^{2^{2^{47}}}\) | \(46.853024\) | — |
+| 1, A1 Weyl | \(2^{2^{2^{43}}}\) | \(42.873743\) | 17 intervals, \(\ell=5084678671225\) |
+| 3, A3 at \(q=13\) | \(2^{2^{2^{36}}}\) | \(35.764612\) | \(L=36830000000\), \(k=\lfloor0.7071d_0\rfloor\) |
+
+**A3 layout.** Regimes 1–3 are exact up to degree 300. Twelve doubling bridge blocks cover degrees up to \(d(d_0+1)=4093\), each with \(\beta>B_*+10^{-10}\), where \(B_*\ge3.279593\). The universal constant is taken only on \([d(d_0+2),d(d_0+k)]\), which gives \(C_{\rm cert}\ge0.0004221\). The telescoping margin is \(\ge0.151574\,d_0\), and the tightest block has ratio \(1.000741\). An independent bridge computation, with its own code, gives \(B_*=3.27915\) and margin \(15.14\%\). The cap-and-split layout of §34 at \(200L\) and \(400L\) also certifies 36, but with only about \(0.1\%\) margin.
+
+Proposition 7.4' is checked as exact inequalities, with \(S=\log_2(t_1/t)\), \(B<2^{120}\) and \(C_0\le81\):
+- For A3, \(S<2\cdot33089+2k(3^L+8)\). Both \(C_0+5+2S+\log_2(1+S\ln2)\) and \(5+B+S\) are at most \(5k3^L\le\log_2 D_A\).
+- For the one-step seed, \(S<4D_0+3+4\cdot3^{d_0}\), and the bound is \(16\cdot3^{d_0}\).
+
+The theorem-level linear excess is \(<2^{-2^{34}}\) for \(n\ge D_At\), and the per-step error is \(<2^{-2^{42}}\). §34's \(2^{-2^{47}}\) and \(2^{-2^{62}}\) do not transfer.
+
+**Limits.**
+- The result is conditional on `B3-b` (§42) and `B5-o` (§34).
+- The A4 tier stays in the output but is not part of the claim. Its lemmas have since passed independent review. This replay still uses §34's A4 certifier, though, with its \(L\ge10^{14}\) code floor and its reversed \(Q_d\ge N\) comparison.
+- Several structural margins are thin but hold:
+  - Lemma 16.3 at \(r=0\): \(5.8\cdot10^{-4}D_0\);
+  - \(r_\beta=0.996605<0.997\);
+  - \(D_{J_1}/\delta_{J_1}=8.163\ge8\).
+- §34's Section 8 paragraph for multi-step seeds applies to the A1 and A3 seeds unchanged.
+- The A1 bookkeeping inequality was checked by hand in review and is not coded.
+
+~~~sh
+python3 scripts/lau_density_hoeff2_c43.py | cmp - results/lau-density-hoeff2-c43.json
+~~~
+
+The script source-patches §34's verifier, and every patch is guarded by `src.count(old) == 1`. It patches:
+- the Phase-2 gate: \(h\), the \(2n^{-2}\) rest, and the \(C\) table;
+- the A1 interval pin;
+- the A3 layout;
+- the census pins and the \(c^*\) range.
+
+It also runs Module 3, the minimal-offset check, and a failure check one tier lower for each seed. It uses only the standard library, has no floats, and takes 30–45 s. It invokes no tests and no Lean.
+
+**Review.** Independent review re-derived the gate lemma and recomputed the core propagation, the downstream terms and the seed tiers with separate exact checkers. All four passed. Their fixes are applied here: the missing Module 3 call, the labels, and the real \(D_A\) inequalities in place of placeholder checks.
+
+Prepared by Claude's audit lanes. Credit Neon (agy) for `B3` and the §34 engine, and Kenny Lau and Lech Mazur.
