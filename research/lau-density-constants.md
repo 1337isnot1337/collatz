@@ -4824,6 +4824,13 @@ The replay stops after the fixed propagation, affine conductor scan, and interva
 
 **Subunit positive gates.** The same exact condition passes at \(d=3999019200000,\ L=4182400000,\ k=2741644478257,\ J=3387743952,\ G=3336521101\), and with the §136 shifted mass at \(d=3970936200000,\ L=4167000000,\ k=2499155981629,\ J=3291929953,\ G=3274577342\). The raw margins are respectively \(664362657455307749637879/1208925819614629174706176<1\) and \(884941892110392164248375/1208925819614629174706176<1\); the exact floored margins exceed \(1/20\) in both. These chosen depths would be rejected by the whole-unit sufficient test. The positive results are seed gates, not stronger counts than §142 at its narrower width. Both positive receipts and the negative receipt above repeated byte for byte.
 
+On the §146 shifted 1,000-letter prefix at \(d=3963072960000\), the all-short exact-floor scan at nominal 4159900000 has \(k=2552011886374,\ J=3286320953,\ G=3282945397\). The raw margin \(6081305598741371656013/9444732965739290427392<1\) yields an actual margin \(>1/20\). This extends the subunit arithmetic witness to the short-prefix profile, but the actual width 4159899936 is wider than §147's verified equal width. The separately replayable finite scan is:
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_short724474low_exact_floor.py 4159900000 | cmp - results/lau-density-grand33-exact-floor-short724474-4159900000.json
+~~~
+
+
 ~~~sh
 python3 scripts/lau_density_grand33_scan_grid131072_exact_floor.py 4182400000 | cmp - results/lau-density-grand33-exact-floor-4182400000.json
 python3 scripts/lau_density_grand33_scan_shift65536_exact_floor.py 4167000000 | cmp - results/lau-density-grand33-exact-floor-shift65536-4167000000.json
