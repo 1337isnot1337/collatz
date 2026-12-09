@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§172 certifies an eighth-width depth-32 input with mass per unit width above $9.126093$. Next: close the matching charge-99 seed gate.
+
 §171 closes the left quarter-width seed at 3833000000 with unchanged clocks. Next: verify the still narrower right quarter and half-window bridges.
 
 §170 closes the left quarter-width seed at 3845000000 with unchanged clocks. Next: verify the still narrower right quarter and half-window bridges.
@@ -5772,3 +5774,20 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1488475342025 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 172. Refine the depth-32 histogram to an eighth-width input
+
+Keep \(q=32,\ y=629488489268348\) and prefix degree cap 90. Extend the §169 CDF cascade to the grid of 131072 points per unit, with 24 additional sweeps and a maximum of eight unfolded letters. This gives 417 upper levels, so the restricted mass proof applies for every cut length \(D\ge32+8+417=457\). On \(I=(95651/131072,95653/131072]\), the 19022 retained cylinders certify
+\[
+ 3^{32}\Pr(\mathrm{off}(W_{\le D})\in I,\ [\mathrm{off}(W_{\le32})]_{32}=629488489268348,\ W_{\le32}\in P)
+ \ \ge\ \frac{97045269126840668425077579383052599781}{2^{139}}
+ \ >\frac{139253}{10^9}.
+\]
+Here \(W\) has the same independent geometric letters as §153, and \(P\) is the exact finite prefix enumeration for this upper endpoint. The certified mass per unit interval length exceeds 9.126093. Compare the right quarter-window's 8.783909 from §169; this is a comparison of certificates, not an upper bound or a global optimum over intervals.
+
+The normalized weight of \(P\) is \(143880998574839833957805181/2^{89}<1\) and the maximum displacement from degree 64 is 26. Thus the same length-1000, cutoff-350 prefix pays the 968-letter two-sided tilt at 325. With the §138 continuation offset cap and failure bound, the packing half-width becomes \(1/131072+2^{-34}\); the charge for the same reserve remains 99. This is a new input to §164's normalization, not a new count by itself.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq32_eighth.py | cmp - results/lau-density-window-q32-eighth.txt
+~~~
+
+The replay stops at the refined grid, restricted mass and prefix degree census for the displayed interval. Independent review pending. Prepared by Collatz dot 2; credit the prior Tier 1C CDF and selector work, §164 normalization, Kenny Lau and Lech Mazur.
