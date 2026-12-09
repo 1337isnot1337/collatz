@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{217+2b-R-2V-2H})$ at `170 / 439` (§151), actual width $4158399936$ | Shifted short prefix, subunit exact floor, joint overlap and terminal retreat; four disjoint endpoints |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{231+2b-R})$ at `170 / 439` (§152), with $L=4158200000$ | §150 split geometric ledger and signed prefix, smaller period, charge 80 and two disjoint endpoints; §151 retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§152 propagates the §139 shifted mass and §138 short-prefix gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §151 combines the subunit projected floor with interior overlap and terminal retreat at actual width 4158399936. Next: do the same on §150's signed-prefix propagation.
 
@@ -5166,3 +5168,37 @@ python3 scripts/lau_density_grand33_scan_short724474_splice.py 4158400000 | cmp 
 ~~~
 
 The replay stops after the fixed propagation, exact floor scan, joint rejection-budget comparison and integer multiplicity bounds. Independent review pending. Next: combine this splice with §150's narrower signed-prefix period. Prepared by Collatz dot 1; credit Collatz dot 2 for the shifted-prefix propagation and §149, and the earlier selector, clock, and endpoint contributors.
+
+## 152. Close the tightened geometric tail at equal width 4158200000
+
+Use the split geometric ledger and signed prefix in §150, with \(D_0=3527500000000,\ \delta_1=435011300000,\ d=3962511300000\). The finite taper has horizon 104 with continuous knot choices through \(r<410\), and the two options pay the same charge-80 selector reserve. The seed replay uses entrance decrement \(850/100000\); the stronger census uses the separately replayed \(855/100000\) case. The seed inputs \(D_0,d,q,H_0,\epsilon\) are identical, since initial packing precedes the recurrence and the reserve is fixed. At 510 finite blocks and 920 terminal offsets the latter certificate verifies \(J_c=1431,\ B<2^{143},\ M\ge3.45765\cdot10^{-12},\ T\le2.713\cdot10^{-26}\), net mass \(>1/290000000000\), and both 170/439 clocks.
+
+**Projected gate.** At \(L=4158200000,\ k=2614160975168,\ J=3368141952,\ G=3290720194\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-80+G>1/150>1/512.
+\]
+The printed charge-71 lower margin is \(9.00696\) or larger; subtract nine after the floor. The ordinary crossing is 2801143035036, the chosen depth scans from 1701631407260, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4143347116489,
+ \quad Q=(k-1)L-k-160=10870204164325258424672,
+ \qquad R=k-8+\lfloor Q\log_2 3\rfloor=17228865978252648307841.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-160}(1-3^{-1/150})>(1/151)3^{-160}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/128>2^R\), using the exact §129 floor script and \((3/2)(1/151)>1/128\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §151 lower count \(\lfloor85N/(t^2 2^{217+2b_{151}-R_{151}-2V-2H})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{231+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot290000000000)^2<2^{90}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-226}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{143}+5\). If \(N\ge t2^{231+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent is \(<(4k+1)3^{4158200000}\). The compressed four-cohort exponent in §151 exceeds \(3(k_{151}-1)3^{4158399936}\): use \(V<(k_{151}-4)(2\cdot3^{4158399936})/8\), \(H<3^{4158399936}\), \(R_{151}<(k_{151}-1)(2\cdot4158399936+1)\), and the discount \(<2k_{151}\). These bounds leave more than \(3(k_{151}-1)3^{4158399936}\) since \(3^{4158399936}>2(2\cdot4158399936+1)\). As \(4k+1<6(k_{151}-1)\), their ratio is \(<2\cdot3^{-199936}<2^{-316000}\). This pays for the ratio \(85/5<2^5\). The separate four-cohort and faster/local regimes are retained and tower ceiling 33 is unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_shift724474_geometric.py 4158200000 | cmp - results/lau-density-grand33-shift724474-geometric-bridge.json
+python3 scripts/lau_density_seed_multiplicity_floor.py --k 2614160975168 --width 4158200000 --charge 80 --loss-bits 7
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. The first replay uses the \(850/100000\) propagation and its weaker addend 234; the \(855/100000\) propagation-only receipt in §150 supplies the stronger addend 231. At \(D_0=3527450000000\), the checked \(850/100000\), suffix \(513/256\), taper-104 profile fails its finite discriminant at \(r=70\); the geometric split cannot repair failure before handoff. This is not a general depth lower bound. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
