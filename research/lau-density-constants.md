@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§267 bounds the finite retained norm by a Gaussian rank moment. Next: compose the smaller period and seed.
+
 §266 composes Fourier 261490 at width 1202700000. Next: close the narrower bridge using the lower-period narrow-rank profile.
 
 §265 tightens the finite retained norm by charging the outer ranks only by their square-root mass. Next: verify a smaller propagation period and compatible seed.
@@ -9002,3 +9004,39 @@ python3 scripts/lau_density_f261490_local_mixing.py 1202700000 547500000000 --ra
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; independent review is pending.
+
+## 267. Average the finite conditional cap using a Gaussian rank moment
+
+Retain the outer \(H=\lceil\sqrt{N\log n}\rceil\) rank clip of §265 and its \(8n^{-2}\) discarded rest. Put \(h_*=\lceil64\log n\rceil\). For a retained rank \(j\), use \(h_j=\max(h_*,\lceil |2j-N|/2-2\rceil)\) in the balanced-prefix estimate, so \(h_*\le h_j\le H\) and its rank guard holds. The binomial length \(M\) and padded size \(N\) obey \(M\le N\le M+41\). With \(x=j-M/2\), this gives \(h_j-h_*\le |x|+22\) and \(|x|\le H+23\).
+
+**Gaussian moment.** For a retained binomial rank, Stirling and the binary relative entropy bound give
+\[
+ \sqrt{p_j}\le(2/(\pi M))^{1/4}
+   (1-4x^2/M^2)^{-1/4}e^{1/(24M)}e^{-x^2/M}.
+\]
+Indeed \(I''(p)=1/p+1/(1-p)\ge4\) for the binary relative entropy against \(1/2\), so \(MI(1/2+x/M)\ge2x^2/M\). Stirling's upper error is \(e^{1/(12M)}\) before taking the square root, and all retained \(j,M-j>0\). Here \(M\ge2^{34}\) and \(|x|\le M/1000\) on the certified range, so the two middle factors are at most \(1001/1000\) by \(e^z\le1/(1-z)\). The function \(x e^{-x^2/M}\) on either positive ray has one maximum at most \(\sqrt M\), integral \(M/2\), and a unit-lattice sum bounded by the integral plus its maximum, also for a shifted lattice. This follows by splitting at the maximum and using the adjacent interval on the increasing and decreasing portions. Consequently \(\sum_{x\in\mathbb Z+\theta}|x|e^{-x^2/M}\le M+2\sqrt M\). Using \(B_{\rm bin}\ge(2\pi M)^{1/4}\) gives
+\[
+ \sum_{\rm retained}\sqrt{p_j}|x|\le
+ B_{\rm bin}\frac{1001}{1000\sqrt{\pi}}(\sqrt M+2)
+ \le B_{\rm bin}\frac35\sqrt N .
+\]
+The last exact comparison follows from \(\pi>3,\sqrt M\ge2^{17}\). The bounds \((H+23)/M\le1/1000,\ 22/\sqrt N\le1/100,\ h_*/\sqrt{N\log n}\le1/100\) are checked at the lower endpoint using \(M\ge(3/2)n-1\) and \(N\le(8/5)n+41\); the resulting normalized bounds decrease for \(\log n\ge3\). Thus
+\[
+ \sum_{\rm retained}\sqrt{p_j}\frac{h_j-h_*}{H-h_*}
+ \le B_{\rm bin}\frac{(3/5+1/100)}{(99/100)\sqrt{\log n}}
+ < B_{\rm bin}\frac{2}{3\sqrt{\log n}} .
+\]
+
+**Conditional cap.** For fixed \(n\), the explicit §42 three-term conditional cap is convex and increasing as a function of the allowed rank radius \(h\) on \([h_*,H]\). The balanced-prefix likelihood ratio is the exponential of a nonnegative, increasing quadratic in \(h+2\) (the residual radius is affine with positive coefficients). The bad-prefix Hoeffding term is constant. The remaining term is a positive constant times \(\rho(h)^a/(1-\rho(h))\), where \(\rho(h)\) is affine increasing in \(h\) and \(a=46\log n>1\); both factors in that product are positive, increasing and convex. The upper guards follow from the outer radius, and \(h\ge h_*\ge64\log n\) supplies the lower guard. So valid endpoint caps \(C_*,C_o\) bound the cap at \(h_j\) by their linear interpolation. Applying concavity of the §265 retained-head function \(\psi\), and adding missing square-root mass up to \(B_{\rm bin}\) at the inner cap, yields the effective coefficient
+\[
+ C_{\rm moment}=C_*+\frac{2}{3\sqrt{\log n}}(C_o-C_*).
+\]
+The outer Fourier factor and rest are not changed. This coefficient is for the sum of retained norms, not a uniform per-rank conditional bound.
+
+The replay checks both conditional endpoints on the 1056 closed dyadic bins of §265, the Gaussian constants and the outward ceiling of \(10^7 C_{\rm moment}\); the factor \(2/(3\sqrt{\log n})\) uses each bin's left endpoint. The maximum over the full cover is \(1.9348354\), against §265's \(1.9418560\). Outside the cover retain the original bound. No seed improvement is asserted from these finite mixing inequalities alone.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_moment.py | cmp - results/lau-density-balanced-prefix-moment.json
+~~~
+
+Prepared by Collatz dot 2, crediting the binomial exposure and balanced-prefix contributors, the previous rank-window and layer-cake audits, and Kenny Lau. Independent review of the rank-moment composition is pending.
