@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1145V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§357), with physical width $617163136$ | strict projected suffix, larger selector reserve and direct delay-norm census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1114V_H/(t^2 2^{164+2b_*-R})$ at `170 / 439` (§358), with physical width $617163036$ | strict projected suffix, exact small selector reserve and direct delay-norm census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§358 certifies nominal width 617163100. Next: vary J independently of the Fourier depth grid near the first passing width, and replay the legal reserve and annular onset at any narrower hit.
 
 §357 removes the fixed geometric Hölder weights and improves the §356 denominator by $1145/734$. Keep the projected seed and census changes separate; the next census check is a sharper delayed prefix multiplicity or weighted record tail.
 
@@ -11978,3 +11980,44 @@ python3 scripts/lau_density_direct_delay_norms.py | cmp - results/lau-density-di
 ~~~
 
 Prepared by Collatz dot 2, crediting Lyapunov Weaver for the stopped cubic bound and earliest-support partition, Kenny Lau for propagation, and Collatz dot 1 for §356's narrower fixed suffix and overlap/census setup. The directed scalar replay matched byte for byte; independent review of the new splice is pending.
+
+## 358. Narrow the fixed suffix to width 617163036 with the direct delay census
+
+Keep §350’s thirteen-link centered propagation and §357’s direct delay-norm census, with \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z\ge9.47474\cdot10^{-13}\), \(T\le4.097\cdot10^{-26}\), and \(\mathfrak m=947473/10^{18}<Z-T\). Use the same nineteen-depth scan and strict positive selection as §356 at nominal width \(617163100\), so \(\ell=617163036,\ k=159292003588,\ J=493730433\). The directed replay gives
+\[
+ D_{\rm last}=\frac{3516264644256267378274651}{2^{80}}<3,\quad G_*=417546800,\quad
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{23223560786337389385}{2^{77}}>\frac{15}{100000},\quad
+ \Sigma=\frac{847801833188705743082571946597767377}{2^{80}}>36.
+\]
+The cap-9 credit is \(417546794\) and fails. At nominal \(617163050\) the checked table has raw peak \(-78806926139831141133526376661/2^{80}\) before subtracting the debit and flooring. This rules out the checked table at that width, not other cutoffs or propagation choices. Adding split numerators \(182,186,190,194\) over \(200\) to the **Fourier depth grid** at nominal \(617162500\) and \(617163000\) stopped at the inherited prefix-envelope geometry assertion. Neither stopped run certifies a bound; varying the projection cutoffs separately avoids that particular grid change.
+
+**Retain a smaller overlap reserve.** Put \(M=2\cdot3^\ell,\ a=k-2,\ m=k-5,\ U=\lfloor5M/2^{30}\rfloor-1,\ H=\lfloor M/100000\rfloor\). With the §356 conditional bounds \(730q\) and \(28q\), \(q>3^{-206}\), put \(r=3^{67}/(4900000000\,2^{74})<3^{103}\sqrt q\) and \(x=(15/100000)(109861228/10^8)\). The linear Taylor lower bound on \(3^\delta\) suffices:
+\[
+ v=[r(1+x)]^{-1},\qquad
+ p_{\rm legal}>q\left(1-v-\frac{730m\,5^2}{2^{61}}-\frac{28}{100000}\right)>\frac q{4096}.
+\]
+Using 6 instead of 5 makes the displayed lower estimate negative. The selector is not assumed independent of legality. The hypotheses \(D_{\rm last}<3,\Sigma>36\) give the same conditional transfer as §356, and the triangle and last-coordinate estimates use uniform marginals conditional only on arithmetic acceptance.
+
+With \(E=4D_0+5+(k-1)(M+2)\) and \(w=4D_0+4+a(M+2)-mU\), take \((e_{a+1},e_k)=(w-j,w-j+g)\) for \(0\le j\le H+2,\ 1\le g\le4\). Shorten only \(2\le i\le a-2\) as in §356. The same first-hit and disjointness proof applies since \(U<M/16,\ H+2<M/4,\ k\ge6\); early gaps are at least three and final gaps at least one. The acceptance probability \((3/2)3^{-k}\) gives more than \((3/2)2^{a-12}3^Q\) legal words per pair, \(Q=a\ell-k-206=98309136384366643302\). The exact log floor is \(155816294647502957281\) and the fractional part exceeds \(1/2\). Hence the count exceeds \((2121/1000)2^R\), with \(R=a-12+\lfloor Q\log_2 3\rfloor=155816294806794960855\). After deleting at most one periodic seed jointly, each pair has at least \((53/25)2^R\) seeds, since \(R\ge10\). The same height bound is \(t2^{b_*-j+g-4}\), with \(b_*=E-(M-1)-mU-252471852351\); the last term is the exact floor of \(k\log_2 3\).
+
+**Census at unchanged clocks.** Use §357’s \(K_{\rm weak}<(273/100)2^{36}\), the same three right-open annuli with starts \(N/32768,N/1024,N/32\), and \(V_H=(4^{H+3}-1)/3\). The multiplier at addend 164 is
+\[
+ 85(53/25)(1057/1024)2^{87}(9/28)(100/273)^2\mathfrak m^2>1114 .
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\), the old and new lower counts are
+\[
+ \left\lfloor\frac{1145V_{H_o}N}{t^2\,2^{164+2b_{*,o}-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{1114V_HN}{t^2\,2^{164+2b_*-R}}\right\rfloor ,
+\]
+with old parameters exactly as in §357. At \(N\ge t\,2^{164+2b_*-R}/(1114V_H)\), even the smallest annulus starts above \(t2^{b_*+B_{\rm reach}}\) by \(1114<2^{11},\ b_*>(k-2)M/2,\ V_H<2^{2H+5},\ H+2<M/4,\ R<2^{71},\ M>2^{145}\). Below onset the quotient is \(<1/t\), so the new floor is zero. Count distinct positive odd \(n<N\) hitting \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\), retain floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and the original linear floors $\lfloor10.46u\rfloor$ and $\lfloor3.4881u\rfloor$.
+
+As in §356, the old effective base-two log denominator is greater than \(3(k_o-2)3^{617163136}\), where \(k_o=159125104437\); here \(1145<2^{11}\) still suffices in the coarse lower bound. The new one is less than \((4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\), their ratio is less than \(2\cdot3^{-100}<2^{-157}\) by \(3^{53}>2^{84}\) and \(3^{47}>2^{74}\). The rounded tower-30 ceiling and stronger separate clock and local regimes remain.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_centered_positive_suffix.py 617163100 | cmp - results/lau-density-fclosing-centered-fixed-suffix-617163100.json
+python3 scripts/lau_density_fclosing_centered_fixed_census_617163100.py | cmp - results/lau-density-fclosing-centered-fixed-census-617163100.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for §357’s endpoint and the centered propagation, and the earlier fixed-suffix and overlap contributors. The two targeted replays matched byte for byte. Independent review of the new width and splice is pending.
