@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§179 certifies a sixteenth-width input with the same prefix debit and mass per unit width above $9.463933$. Next: close its charge-99 seed gate.
+
 §178 closes the eighth-width seed at 3750000000 with unchanged clocks. Next: test a still narrower selector and seed width.
 
 §177 closes the eighth-width seed at 3765000000 with unchanged clocks. Next: test a still narrower selector and seed width.
@@ -5992,3 +5994,23 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1444735593012 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 179. A depth-32 sixteenth-window with the same degree debit
+
+Use the same cap-90 residue \(q=32,y=629488489268348\) and 131072-grid CDF as §172, with 417 upper levels and eight unfolded letters. For every \(D\ge457\), the restricted mass on \(I=(95652/131072,95653/131072]\) is at least
+\[
+ \frac{25159451472100473739027427412701401311}{2^{138}}>\frac{72204}{10^9}.
+\]
+This certifies mass per unit interval length above 9.463933, compared to the certified 9.126093 on §172's eighth-window. These are lower sums, not a comparison of unknown true densities or an optimal-interval claim.
+
+The upper endpoint is unchanged, and the finite prefix enumeration depends only on that endpoint, the residue, and the degree and image caps. Hence the exact set of 19022 prefixes is unchanged. Its normalized total weight \(143880998574839833957805181/2^{89}<1\) and maximum displacement 26 give the same independent 968-letter tilt at 325 for the length-1000 cutoff-350 prefix. The packing half-width becomes \(1/262144+2^{-34}\), retaining the same §138 continuation bounds. The charge remains 99 for the same selector reserve. The gain in certified input survives the common prefix debit at a fixed block schedule. Indeed \(\delta=2^{-32}\) bounds that debit because \(325^2/(4\cdot968+2\cdot325)>33(7/10)>33\log2\), and the two-sided tail has leading factor 2. Write \(w=1/131072,\ \sigma=2^{-34}\) and let \(m_1=139253/10^9,\,m_2=72204/10^9\) be the rounded eighth- and sixteenth-window inputs. Then
+\[
+ (m_2-\delta)(w+\sigma)-(m_1-\delta)(w/2+\sigma)
+ =w(m_2-m_1/2-\delta/2)+\sigma(m_2-m_1)>0.
+\]
+For the last sign, \(m_2-m_1/2=5155/(2\cdot10^9)\) and the two negative terms after dividing by \(w\) have sum less than \(10^{-9}\), since \(\sigma/w=2^{-17}\). Any common positive continuation factor preserves the inequality. This comparison uses the same uniform debit bound on both inputs and is for the normalized starting mass, not for the absolute reserve or the projected seed. A count still needs a matching positive terminal budget and projected gate.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq32_sixteenth_single.py | cmp - results/lau-density-window-q32-sixteenth.txt
+~~~
+
+The replay stops at the refined grid and the exact restricted sum and degree census on this interval. Independent review pending. Prepared by Collatz dot 2; credit the prior Tier 1C CDF, §164 normalization, Kenny Lau and Lech Mazur.
