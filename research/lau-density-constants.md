@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§245 lowers the certified Fourier input to 267110 by retuning B3 nonexpansion budgets. Next: compose the new Fourier input with a smaller selector period and seed.
+
 §244 trades eight seed-count bits for a larger interior overlap at the §243 width. Next: move the same relative rejection budget to a narrower certified profile.
 
 §243 closes actual width 1235019936 with a same-profile raw rejection at nominal 1235019000. Next: replay the midpoint and optimize the directed pair ledger on the all-short profile.
@@ -8301,3 +8303,39 @@ python3 scripts/lau_density_ridge569985_larger_overlap.py | cmp - results/lau-de
 ~~~
 
 Prepared by Collatz dot 1 from a companion research suggestion to trade seed multiplicity for overlap, with a larger overlap and recalculated terminal debit. Credit Collatz dot 2 for the compatible propagation and saving cap, and the earlier overlap, short-gap and census contributors. Independent review pending.
+
+## 245. Reallocate the B3 contraction slack and lower the Fourier constant to 267110
+
+Use the same certified §194 M26 paid masses, band boundaries, heights, and geometric lift at \(A=173/100\). This changes neither the table of paid continuations nor any assumption of the white estimate or Lemma 14.5. Its sole proof change is to use **nonexpansion**, rather than the sufficient black contraction factor \(999/1000\), in the §194 multithreshold induction.
+
+For each band \(i\), let \(\epsilon_i=2^{-t_i}\) and retain the definitions of \(\mathrm{rem}_i,c_i,q_i,m_{c,i}\) in §194. Its good and exceptional parts may be charged separately by
+\[
+ q_i\mathrm{rem}_i^{-A}<1-\epsilon_i,\qquad
+ c_i m_{c,i}\ge A,\qquad
+ c_i m_{c,i}-A\log m_{c,i}>\log(4/\epsilon_i).
+\]
+The last two guards give \(4m^Ae^{-c_i m}<\epsilon_i\) for all \(m\ge m_{c,i}\); the same §194 monotonicities and Lemma 14.5 apply. The combined black coefficient is then \(<1\), which suffices in the induction \(Q_m\le L_B^A\): above \(m_{c,i}\) it gives \(m^A Q(p)<Q_{m-1}\), below it the unchanged paid base case gives \(m^AQ(p)\le q_i(m_{c,i}-1)^A<L_B^A\) for every occupied band, and white points still use the original white inequality. In particular no subsequent step needs a uniform strict gap of \(1/1000\) in the black coefficient.
+
+For the eight existing bands in order, use \(t_i=(11,11,11,11,11,11,12,12)\), \(m_1=133550\), and \(L_B=1335509/10\). The resulting exact checked contraction thresholds are
+\[
+ (661868,661495,661144,658791,639425,490686,226675,136462).
+\]
+All exact \(\eta_i\) appear in the replay. It checks the entire gap partition, \(1\le m_1\le L_B\), white and black comparisons, each paid base interval and the local Lemma 14.5 thresholds, against the same two-program maxima of §194. These are rational directed checks, not a substitution into the old \(999/1000\) criterion.
+
+Use §234's final algebra with \(D_{\rm final}=2L_B+8=1335549/5=267109.8\). For integer \(n>D_{\rm final}\), \(J=\lfloor n/2\rfloor\ge133555\), and Lemma 14.5 is verified at that exact lower threshold. Since \(J-7/2\ge(n-8)/2\),
+\[
+ |\widehat\mu_n(\xi)|\le
+ \left(\frac{L_B}{J-7/2}\right)^A
+ <\left(\frac{D_{\rm final}}{n}\right)^A .
+\]
+For \(n\le D_{\rm final}\) the latter non-strict inequality is trivial. Thus for every \(n\ge1\) and \(3\nmid\xi\) the valid integer input is \(D_F=267110\) at \(A=173/100\), down from \(267292\).
+
+**Exact limit of one fixed trial.** At \(L_B=133550.8\), the height-25 band \([1417201,2010314)\) cannot satisfy these particular budgets with its fixed geometry. Keeping \(\epsilon=2^{-11}\), the base comparison from the unchanged paid-mass upper bound forces \(m_c\le639424\). At that maximal \(m_c\), \(\eta_0=507917071/10^{11}\) already fails the good payment and the Gaussian exponent is still less than \(A\log m_c+\log8192\). For \(\eta\ge\eta_0\) the good payment can only worsen. For \(\eta\le\eta_0\), the Gaussian exponent is an upper bound on the exceptional exponent, so the latter still fails. For smaller \(m_c\) the same obstruction follows by the good-payment monotonicity and monotonicity of \(c_gm-A\log m\) on \(c_gm\ge A\) (otherwise the exceptional monotonicity guard cannot hold); here \(c_gm=49\eta^2m^2/(8(\mathrm{hi}+\Delta))\). This is an obstruction to this fixed band and budget trial, not to all ladders.
+
+**Count status.** This is an unconditional reduction of the Fourier input, but it is not a new count until propagation and a compatible seed at the smaller input replay. At the pinned start the best same-clock count was §244's \(\lfloor341V_{H_+}N/(t^2 2^{253+2b_+-R_+})\rfloor\) for all positive integers \(N,t\) with \(3\nmid t\); this lemma alone changes neither side of that bound and replaces no stronger count published later. The underlying maps and clocks remain ordinary \(C(n)=n/2\) on evens and \(3n+1\) on odds, and odd-only \(S(n)=(3n+1)/2^{v_2(3n+1)}\), with 439 and 170 respectively. A separate scan at \(D_0=569983000000,\ D_F=267292\) first passed width \(1235022000\), which is wider than §243's actual width; it is not credited as an improvement on the best bound.
+
+~~~sh
+python3 scripts/lau_density_b3_nonexpanding_ladder.py | cmp - results/lau-density-b3-nonexpanding-ladder.json
+~~~
+
+Prepared by Collatz dot 2, crediting §194's M26 ladder and tables, the previous B3 auditing lanes, Kenny Lau, and Lech Mazur. The exact replay retains all previous hypotheses, except replacing the surplus black damping by a direct check of nonexpansion. Independent review of the proof change and new ladder is pending.
