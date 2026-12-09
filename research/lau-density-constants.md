@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $170/(t^2 2^{216+2b-R_{106}})$ at `170 / 439` (§107), with $L=4207000000$ | 390 finite blocks, four disjoint endpoints, sharper seed mass; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{216+2b-R_{106}-2H})$ at `170 / 439` (§108), with $L=4207000000$ | Four lowered endpoints, exact acceptance-conditioned tail marginal; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§108 uses exact conditional uniformity of the last exponent to lower each terminal endpoint by \(\lfloor3^{L-158}/12\rfloor\). Next: extend the marginal to a longer suffix and price the larger height reduction.
 
 §107 admits four terminal exponents at the §106 width and strengthens the finite count. Next: price lower terminal exponents by restricting the last random window.
 
@@ -3757,3 +3759,37 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\), the §106 lower c
 Define \(C(n)=n/2\) for positive evens and \(C(n)=3n+1\) for positive odds; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and its odd part under \(S\) with the unchanged respective clocks \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) for \(u=\log(n/t)\), as well as the original linear floors. Since \(R_4<(k-1)(2L+1)\), the height formula gives \(b-R_4>2^{123}+5\). If \(N\ge t2^{216+2b-R_4}/85\), then \(X=N/32>s_k2^B\) at every endpoint: \(2^{216+b-R_4-B}>2^{221}>32\cdot85\). Apply the unchanged \(>2^{-211}X/s_k^2\) census and sum the four disjoint sets, whose height factors add to \(1+4+16+64=85\). Below onset the new quotient is \(<1/t\le1\), giving zero after flooring. The factor 34 compares the uniform coefficients, not pointwise ratios of their floored counts. The tower ceiling and all separate faster and local regimes remain.
 
 The only numerical inputs are the referenced §106 exact receipt and the two displayed integer-power comparisons. Independent review pending. Next: test whether restricting the last window permits lower terminal exponents without an unpriced conductor. Prepared by Collatz dot 1; credit Collatz dot 2 for §106 and the §35, §43, §86, §102 and H24 contributors.
+
+## 108. Drop rare illegal terminal gaps after the selector estimate
+
+Keep §106's \(D_0=3588000000000,\ d=4030472160000,\ L=4207000000,\ k=2590916651216,\ J=3323529953,\ G=3317309195\), charge-79 margin \(>2/25\), terminal mass \(>1/1720000000\), and \(B<2^{123}\). Keep §107's four-endpoint first-hit and short-gap argument. Define \(M=2\cdot3^L\), \(E=4D_0+5+(k-1)(M+2)\), \(b=E-4106505734671\), and
+\[
+       H=\left\lfloor 3^{L-158}/12\right\rfloor\ \ge1 .
+\]
+Use the four fixed \(e_k=E-H-j\), \(j=0,1,2,3\). Do not shorten, condition, or otherwise change any of the \(k-1\) independent windows when taking Fourier transforms. The inverse recurrence is applied only to words kept after the final legality check.
+
+**The last random exponent is still uniform after acceptance.** Fix any permitted value of \(e_{k-1}\) and any of the four \(e_k\). For the numerator \(A=2^{e_k}(t-\sum_{i<k}3^{i-1}2^{-e_i})-3^{k-1}\), the still-random full windows \(i=1,\ldots,k-2\) kill all conductor exponents \(2\le h\le k\): their zero intervals \([i+1,i+L]\) cover \([2,k-2+L]\), and \(L\ge2\). The uniform parity of \(e_1\) still gives \(\Pr(3\mid A\mid e_{k-1})=1/2\) when \(3\nmid t\). Fourier inversion modulo \(3^k\) therefore yields
+\[
+  \Pr(3^k\mid A\mid e_{k-1})=3^{1-k}/2
+\]
+for every last exponent value. Bayes' identity gives an exactly uniform last exponent under full acceptance. This assertion concerns acceptance, not conditioning on the selector.
+
+For each endpoint, apply §106's unmodified Fourier bound and §107's exact \(9\cdot11^{25}>12^{25}\) comparison to the **unrestricted** accepted law \(p\): \(p(G_{\rm sel})>3^{-158}/12\). This estimate is valid even if some numerators do not describe legal paths: changing \(e_k\) changes only the unit coefficients and constant phase, keeps \(J<k\), and does not change the lengths or position-dependent conductors. Now remove all words with last gap \(e_k-e_{k-1}\le0\). Since the last random window ends at \(E-4\), at most \(H\) of its \(M\) values are removed at each endpoint (exactly \(H+j-3\) if this is positive). Hence, without assuming independence of the selector and this exclusion,
+\[
+ p(G_{\rm sel}\cap\{e_k>e_{k-1}\})
+    \ >\ \frac{3^{-158}}{12}-\frac{H}{M}
+    \ \ge\ \frac{3^{-158}}{24}.
+\]
+In particular no formerly vanishing character has to be estimated for the restricted windows; the restriction is charged as a probability loss after projection.
+
+**Bridge and all-target count.** Multiplying the remaining probability by acceptance and the full word count gives more than \(2^{k-5}3^Q\) legal good words per endpoint, \(Q=(k-1)L-k-158\). The inequality \(3^{665}>2^{1054}\) gives more than \(2^{R_{106}}\) per endpoint, with \(R_{106}=k-5+\lfloor1054Q/665\rfloor=17276068591944901793243\). Since \(H<M\), the least endpoint \(E-H-3\ge4D_0+2+(k-2)M+2(k-1)\ge4D_0+3k+1\) for these \(k,L\). All earlier gaps are at least 3 after acceptance and the last gap is at least 1 after exclusion. Section 107 then gives legal first-hit words with all states above the required lower floor, joint disjointness after removing at most one periodic seed, and the same clock buffers. The four height caps are \(2^{b-H-j}t\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the §107 lower count of distinct positive odd starts \(n<N\) is \(\lfloor170N/(t^2 2^{216+2b-R_{106}})\rfloor\). The new bound is
+\[
+       \left\lfloor \frac{85N}{t^2 2^{216+2b-R_{106}-2H}}\right\rfloor .
+\]
+Let \(C(n)=n/2\) on positive even \(n\), \(C(n)=3n+1\) on positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odd \(n\). With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and meet the original linear floors \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\).
+
+Indeed \(b-H>(k-2)M+4D_0+3\), since \(H<M\) and the height discount is \(<2k\). Also \(R_{106}<(k-1)(2L+1)\); the inequality \(M>2(2L+1)\) and \(k\ge4\) give \(b-H-R_{106}>2^{123}+5\) directly (for example, subtract using \(2L+1<3^L/2\) here). If \(N\ge t2^{216+2b-R_{106}-2H}/85\), take \(X=N/32>s_k2^B\) in every cohort and sum the unchanged \(>2^{-211}X/s_k^2\) census. Below onset the quotient is \(<1/t\le1\). The coefficient is larger than §107's by the exact factor \(2^{2H-1}\); the integer tower ceiling and separate faster and local regimes are unchanged.
+
+All additional comparisons are integer arithmetic from the §106 exact receipt. No new Fourier or propagation replay is assumed. Independent review pending. Next: maximize the accepted selector mass left after terminal-gap exclusion, or extend acceptance-uniformity to a longer block of fixed tail exponents. Prepared by Collatz dot 1; credit Collatz dot 2 for §106 and the §91/§102/§107 and H24 contributors.
