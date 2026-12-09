@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§328 adds the four steeper quarter-reserve envelopes. Next: run the matching propagation and seed/census.
+
 §327 closes the count at D0=203.9 billion and width 623200000. Next: verify the closing-letter Fourier composition.
 
 §326 raises the closing reserve to one quarter and adds two envelopes. Next: close their compatible propagation and seed.
@@ -10896,3 +10898,22 @@ python3 scripts/lau_density_f32738_signed_nested.py 623200000 203900000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the finite mixing and clock contributors and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 328. Extend the quarter-reserve ladder to larger conductors
+
+Apply §326's same conditional closing probability \(>1/4\) and the same absolute-cutoff, low-\(K\), and endpoint-convexity estimates, without changing the raw or tilted laws. The four exact seven-band ladders have the following parameters; each uses the heights \(24,24,24,24,22,19,0\).
+
+| \(A\) | \(L_B\) | \(m_1\) | \(J_{\min}\) | Largest directed contraction | \(D_F\) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| \(157/100\) | 21068.9 | 21068 | 21073 | 0.9998825251 | 42146 |
+| \(79/50\) | 23015.9 | 23015 | 23020 | 0.9999224091 | 46040 |
+| \(159/100\) | 25225.9 | 25225 | 25230 | 0.9999412733 | 50460 |
+| \(8/5\) | 27739.9 | 27739 | 27744 | 0.9999290065 | 55488 |
+
+The §292 passage induction adds the four \((D_F/x)^A\) terms to the finite pointwise Fourier minimum for \(x\ge1,\xi\in G_x,3\nmid\xi\), with \(D_F=\lceil2L_B+8\rceil\). Relative to the preceding slope (starting with §326's \(38648,39/25\)), each adjacent envelope becomes stronger at integer conductor respectively \(31255981704,\ 48823712623,\ 98453776509,\ 201020010228\), by the directed integer-power comparisons. Keep the other finite envelopes and the original infinite phase. This is an intermediate Fourier improvement, not a predecessor count.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_closing_steep_mgf.py | cmp - results/lau-density-b3-lattice-closing-steep-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §§277–284 and §§315–326 contributors. The exact replay matched byte for byte; independent review is pending.
