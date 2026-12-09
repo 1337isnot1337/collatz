@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§74), with $L=4528000000$ | Exact signed degree atoms, geometric debit and unprojected rounded conductor; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§76), with $L=4519500000$ | Atomic degree tails and full-product monotone conductor envelopes; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§76 combines §74 propagation with the §75 full-product envelope. Next: retune W1 jointly by degree and split depth.
 
 §75 combines §71 propagation with alternate legal splits on the full seed product. Next: retune W1 jointly by degree and split depth.
 
@@ -2749,3 +2751,23 @@ python3 scripts/lau_density_grand33_full_envelope.py | cmp - results/lau-density
 ~~~
 
 The deterministic replay stops after the unchanged §71 propagation, the base unit crossing, the finite full-product split and depth comparison, and the census checks. No full generator, test suite, Lean or CI is invoked. Independent review is pending. Next: retune the W1 schedule jointly with split depth for the most expensive conductor buckets. Prepared by Collatz dot 1; credit Collatz dot 2 for §71, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
+
+## 76. Combine the atomic degree tails with the full-product Weyl split
+
+Keep §74's finite and tail propagation unchanged, including the one-power atomic bound for the independent suffix and the squared-ratio debit for finite blocks. The parameters are \(D_0=4000000000000,\ \delta_1=492800000000,\ d=4492800000000,\ z_{\rm tail}=9/4,\ z_r=121/8+11r/50\). The replay certifies \(J_c=1326,\ B<2^{110},\ \epsilon>1/240000\) and masked terminal square mass \(>1/14000000\). The baseline is §74 at 198187b2a2eece04f18b4b90ec4fcb40c0b63575, with \(L_0=4528000000,\ k_0=2765950236981\) and count addend \(202\).
+
+Apply §75's full-product envelope, including the cap at \(B_L(m_3+1)\) and the switch back to the ordinary split below \(m_3+1\) when an alternate bound is unavailable. The ordinary split is \(R-1\), \(R=1+\lfloor125(L-60)/237\rfloor\); the alternate depth grid is \(D=1+\lfloor p(L-60)/100\rfloor\) for \(p=43,45,\ldots,85\). With \(H=d+k\), the replay checks \(J\le\min(k,L+1)\) and \(k+L-J+1>m_3=\min(200L,\lfloor d/5\rfloor)\) for the whole candidate range. For each selected projection depth \(J\), every surviving conditioned lift retains the saving \(\mathcal S+\Delta_J\), where \(\mathcal S=\sum_{x=d+2}^{H} B_L(x)\) and \(\Delta_J\) is the change from choosing the best eligible split on each factor. In the top conductor interval split at every \(vD+1\) and \(H-J+D+1\) and sum the exact segment lengths. No low-conductor extrapolation is needed. The projection still leaves \(3^{k-J}\) terms and the unchanged selector still requires error less than \(3^{-71}\). Consequently the single strict gate is
+\[
+    \mathcal S-k-d/2-71+G>0,\qquad G=\max_J\lfloor J+\Delta_J\rfloor.
+\]
+We only test \(k\) at the ordinary envelope's unit crossing. This does not optimize the amended margin over \(k\).
+
+**Exact choices.** At L=4519500000, the fixed base crossing k=3173187243216 selects J=3660794952 and G=3198100080. The strict gate margin exceeds 2.11378e+8. The seed log discount is 5029382788264. The receipt lists the exact depth grid and the top-conductor segments used.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{202+2b_0})\rfloor\) to \(\lfloor N/(t^2 2^{202+2b})\rfloor\). Here \(b_0\) is the §74 seed exponent and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Let \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same \(n\) reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively; the original floored linear clocks hold too. For \(N\ge t2^{202+2b}\), let \(X=N/32\). The §43 seed height gives \(s<2^bt\), so \(X>s2^B\) because \(b>2^{110}>B\). The §74 census yields \(>2^{-197}X/s^2\) starts in \([X,32X)\). Below onset the floor counts zero because its quotient is \(<1/t\). The exact checks \(202+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_0\), and \(k<2(k_0-1)\) imply \(8k3^L<4(k_0-1)3^{L_0}<202+2b_0\). Keep the separate stronger local and faster-clock results.
+
+~~~sh
+python3 scripts/lau_density_grand33_atomic_full_envelope.py | cmp - results/lau-density-grand33-atomic-full-envelope.json
+~~~
+
+The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: improve the ordinary and alternate Weyl savings by reusing the W1 path across split depths and selecting the stop point separately for each geometry. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
