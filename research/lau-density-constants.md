@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{218+2b-R})$ at `170 / 439` (§214), with $L=1236501600$ | §193 depth-36 thirty-second-width selector and a six-depth charge-103 projected scan |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $W_{\rm slack}/(t^2 2^{218+2b-R'})$ at `170 / 439` (§215), with $L=1236501600$ | §214 six-depth projected scan and endpoint-specific terminal slack |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -7164,3 +7164,29 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 452505233124 --width 
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the §194–195 Fourier and audit teams, Kenny Lau and Lech Mazur.
 
+
+## 215. Weight terminal cohorts by their exact gap slack
+
+Use [§214 at 2b5504c6](https://github.com/1337isnot1337/collatz/commit/2b5504c6ebab46782defa44a182e81eb044b0a4b): \(D_F=267293,\ A_b=173/100,\ D_0=571000000000,\ d=641415720000,\ L=1236501600,\ k=452505233124,\ J=976836217,\ G=803901109\), charge 103, floored gate \(>1/7\), \(B<2^{141}\), and directed terminal mass \(>1/3700000000\). Write \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-717203825881\). Keep §212's unrounded reserve \(q_*>(1003/1000)/Y\). With \(x=5493/35000<\log3/7\), the positive cubic gives \(1-e^{-x}>A/V\), \(A=43707460703157,\ V=300957460703157\), and \(1003\cdot200 A-29\cdot1000 V=39950256661741200>0\). Thus the accepted selector mass exceeds \(29/(200Y)\).
+
+Let \(H=\lfloor29Y/100\rfloor-1\), \(0\le j\le H+3\), and use terminal \(E-j\). The changes affect only unit coefficients and phase; the projected bound and acceptance \((3/2)3^{-k}\) hold at every endpoint. Fixing the last random exponent preserves a full-period zero for each \(2\le h\le k\) and the first-window parity, so it is uniform conditional on acceptance alone. Since its window ends at \(E-4\), use the **endpoint-specific** debit, not the worst debit at every endpoint. Putting \(s_j=H+1-\max(0,j-3)\ge1\), we have
+\[
+ p_{{\rm legal},j}>29/(200Y)-\max(0,j-3)/M\ \ge\ s_j/M .
+\]
+This is a union-bound subtraction after conditioning on acceptance, not independence with the selector. Each endpoint has more than \(s_j(3/2)2^{k-2}3^{Q'}\) words, \(Q'=(k-2)L-k=559523444311220762076\). The §208 arithmetic gives \(\lfloor Q'\log_2 3\rfloor=886823677507627027645\) and \(R'=k-2+\lfloor Q'\log_2 3\rfloor=886823677960132260767\). The least terminal exceeds \(4D_0+3k+1\) since \(H<M\) and \(k\ge6\). With earlier gaps at least three and the legal final gap positive, §205 gives jointly disjoint first-hit families after omitting at most one periodic seed. Strict excess before deletion leaves at least \(s_j2^{R'}\) seeds at each height cap \(2^{b-j}t\).
+
+The new endpoint weight is
+\[
+ W_{\rm slack}=\sum_{j=0}^{H+3}s_j4^j
+   =\sum_{m=0}^H(4^{m+4}-1)/3
+   =(4^{H+5}-4^4-3(H+1))/9.
+\]
+It exceeds the old uniform per-endpoint weight \(W=(4^{H+4}-1)/3\) for \(H\ge1\); precisely \(W_{\rm slack}=(4/3)W-(H+85)/3\), so the extra coefficient tends to a \(4/3\) multiplier as \(H\) grows. No bound based solely on minimum multiplicity captures this improvement.
+
+For all positive integers \(N,t\) with \(3\nmid t\), improve §214's \(\lfloor5N/(t^2 2^{218+2b-R})\rfloor\), \(R=886823677962092069106\), to
+\[
+       \left\lfloor W_{\rm slack}N/(t^2 2^{218+2b-R'})\right\rfloor .
+\]
+Here \(R-R'=1959808339\) and \(2H>R-R'+3\), so \(W_{\rm slack}2^{R'-R}/5>1\). The starts counted are distinct positive odd \(n<N\). The map \(C\) halves evens and maps odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts hit \(t\) under \(C\) and its odd part under \(S\) within, respectively, the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), \(u=\log(n/t)\), and meet the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks. At \(N\ge t2^{218+2b-R'}/W_{\rm slack}\), \(X=N/32>t2^{b+B}\) by \(W_{\rm slack}<4^{H+5}/9<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\) as in §208. Sum §214's \(>2^{-213}X/s^2\) per-seed census over the disjoint heights and multiplicities. Below onset the quotient is \(<1/t\le1\) and its floor is zero. The tower ceiling 31 and the separate faster and local results are unchanged.
+
+Replay the pinned §214 inputs, the displayed integer comparison, and the §208 exact log-floor recipe with this \(Q'\). Prepared by Collatz dot 1; credit Collatz dot 2 for §214 and independent audits, the companion research pass for the one-integer terminal tradeoff, and the earlier selector and clock contributors. Independent review pending.
