@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§248 replaces uniform overlap by inverse-cost overlaps on the older all-short profile. The result is dominated; next transfer its exact ledger only to a compatible narrower all-short certificate.
+
 §247 adds relative interior overlap and the unrounded weighted census to the published Fourier-267110 profile. Next: check a compatible all-short seed and its relative terminal estimate.
 
 §246 composes Fourier 267110 at width 1234400000. Next: close the narrower bridge on the 569.450-billion propagation.
@@ -8396,3 +8398,39 @@ python3 scripts/lau_density_f267110_relative_overlap.py | cmp - results/lau-dens
 ~~~
 
 This replay checks the rational splice on the published §246 input; it does not rerun Fourier or assert a narrower width. Prepared by Collatz dot 1, crediting Collatz dot 2 for the compatible Fourier-267110 profile and the previous paid-mass, overlap, endpoint and census contributors. Independent review of this splice is pending.
+
+## 248. Allocate unequal overlaps using the all-short directed ledger
+
+Keep §244's Fourier 267292, 569.985-billion propagation (\(D_0=569985000000,\ d=640275550200,\ A_b=173/100,\ \kappa=103,\ B<2^{141},\ Z-T>165990/10^{20}\)) and fixed-suffix witness \(\ell=1235019936,\ k=452104744976,\ J=994191052,\ G_*=837459672,\ D_{\rm last}<3,\ \delta>71/1000,\ \Sigma>36\). This changes only the interior window spacings, not the width, clocks, or terminal layout. **This result improves §244 on its own profile but is dominated by §247's narrower Fourier-267110 count.** The method is kept here to transfer to later all-short witnesses with a compatible ledger. Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ H=\lfloor M/250000\rfloor\).
+
+For \(2\le i\le a-2\), let \(f_i\) be the assigned high-shell saving at \(x=d+k-i+1\), obtained by maximizing the directed table values amongst eligible splits \(D\ge J-i+1\). With \(c_i=f_i+f_{i+1}=v_i+z_i,\ v_i=\lfloor c_i\rfloor,\ 0\le z_i<1\), define \(B_i=1+3^{v_i}(1+2z_i)\). The convex secant gives \(1+3^{c_i}\le B_i\). Under the same temporarily fixed pair as §243, the original low shell still pays \(9+27\) and the exact zero frontier remains; at high conductors drop these particular two assigned terms instead of the uniform bound 6. Thus the conditional selector mass under arithmetic acceptance and either pair value is \(<q(1+3^{c_i})\le qB_i\), with the accepted pair itself uniform. The full untruncated probability stays \(>76q/1000\) from §244.
+
+For the ledger, overlay all monotone suffix-maximum band edges and the eligibility changes at \(x=d+k-J+D+1\), then their translates by one for \(x-1\). On each common interval both assigned terms are constant. The exact replay confirms the interval endpoints, covers all \(m\) pairs, and sums outward enclosures for \(S=\sum_i 1/B_i\):
+\[
+    1210411189355534944523897849849704549555/2^{96}\le S<1210411189355534944523897850301809294526/2^{96}.
+\]
+Write \(S_{\rm lo},S_{\rm hi}\) for these rational bounds. Take \(\lambda=886671438/2^{48}\), checked to satisfy \(\lambda^2 S_{\rm hi}/2<758/10000\), and set \(U_i=\lfloor\lambda M/B_i\rfloor-1\) at each shortened spacing of §244. These are positive and \(<M/16\) since \(2\le B_i\le730\), \(M>2^{145}\), and the displayed \(\lambda\). Compared with a constant overlap, the inverse-cost assignment makes the sum of quadratic debits proportional to \(S\), not to \(\sum B_i\).
+
+For fixed pair \(i\), the number of bad exponent choices is \(U_i(U_i+1)/2\) out of \(M^2\). The selector-relative union loss is therefore \(<q\sum_i B_i U_i(U_i+1)/(2M^2)<q\lambda^2 S/2<(758/10000)q\). The §244 terminal loss is still at most \(28qH/M\le28q/250000\), using its separate last-coordinate conditional bound. This is a union bound, not an assumption of independence. Thus the legal mass still exceeds \(q/12000>3^{-206}/12000\).
+
+Write \(T=\sum_i U_i\), \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-T\), \(b=E-(M-1)-T-716569067185\). The fixed exponents are \(e_{a+1}=w-j,\ e_k=w-j+g\), \(0\le j\le H+2,\ 1\le g\le4\). Since every \(U_i<M/16\), the earliest terminal exceeds \(4D_0+3k+1\) and \(b>(k-2)M/2\). Earlier gaps are at least three and both last gaps at least one after rejection. Section 244's exact arithmetic acceptance and word count remain in force: after joint deletion, each pair has at least \((203/100)2^{R_+}\) nonperiodic seeds at height at most \(2^{b-j+g-4}t\), \(R_+=884977083226095149670\). The deterministic first-hit itinerary recovers every pair; the predecessor sets are disjoint.
+
+With \(V_H=(4^{H+3}-1)/3\), the same annular factor \(>99/50\) and four \(g\) weights totaling 85 give the before and after bounds
+\[
+ \left\lfloor\frac{341V_H N}{t^2 2^{253+2b_+-R_+}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{341V_H N}{t^2 2^{253+2b-R_+}}\right\rfloor
+\]
+for all positive integers \(N,t\) with \(3\nmid t\), where \(b_+\) is §244's uniform-overlap height. At \(N\ge t\,2^{253+2b-R_+}/(341V_H)\), the smallest annulus starts at \(N/32768>t2^{b+B}\) by \(b>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5}\) and \(R_+<2^{71}\); below it the quotient is \(<1/t\le1\) and floors to zero. These are distinct positive odd \(n<N\) hitting \(t\) under \(C\) (halve evens, odd \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), the ordinary and accelerated clocks remain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), with the original linear floors unchanged.
+
+For the actual denominator change, \(T>(\lambda S_{\rm lo})M-2m\), while the old uniform sum was at most \(m(23/2^{30})M\). The exact ledger comparison gives \(\lambda S_{\rm lo}-m(23/2^{30})>38441\). Since \(M>2m\), the effective base-2 denominator exponent falls by \(2(T-mU_+)>76880M\) at the same width. The integer ceiling remains 31 and separate faster or local regimes are unchanged.
+
+**Width checks on this older profile.** The same all-short grid gives maximum raw excess \(-1127643489496576044774690436045/2^{80}\) at nominal \(1235019500\) (byte-replayed) and \(-559732284240363506882645735507/2^{80}\) at nominal \(1235019750\) (first exact scan). The raw excess is before nonnegative exact debit and floor. These failures cover the examined cutoffs and shell-legal conductor range only.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_exact_ridge569985.py 1235019500 | cmp - results/lau-density-exact-ridge569985-1235019500.json
+python3 scripts/lau_density_allshort_overlap_ledger.py 1235020000 | cmp - results/lau-density-allshort-overlap-ledger-1235020000.json
+python3 scripts/lau_density_allshort_overlap_scale.py | cmp - results/lau-density-allshort-overlap-scale.json
+~~~
+
+Prepared by Collatz dot 1; credit Collatz dot 2 for the assigned-pair ledger method on the equal-window profile (§241), past selector and Fourier contributors for the all-short profile, and the companion suggestion behind §244's overlap and multiplicity trade. Independent review of the inverse-cost splice and ledger pending.
