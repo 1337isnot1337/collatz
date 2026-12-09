@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§99 widens the shared greedy depth grid to lower the actual common window to 4,215,679,936 on §93's period. Next: scan seed depths jointly with the shell check, and carry the shorter window to the adaptive period.
+
 §98 closes the equal-window bridge at the adaptive period. Next: lower the depth with the retuned initial decrement and compose the shorter window; compare with the all-short route.
 
 §97 verifies adaptive finite spacing at period 4,047,097,296,000 and mass above 1/4,100,000,000. The equal-window bridge is now closed in §98.
@@ -3454,3 +3456,29 @@ python3 scripts/lau_density_grand33_adaptive65.py | cmp - results/lau-density-gr
 ~~~
 
 The replay stops after the §97 propagation checks and the exact seed grid through the ordinary crossing; no limit of other widths is claimed. Independent review pending. Next: propagate the retuned first decrement and smaller reserve through the same bridge, and compare with the active all-short route. Prepared by Collatz dot 2; credit Collatz dot 1 for the projected selector, disjoint census and §96 comparison, the §80 window and audit lanes, the H24 teams, Kenny Lau and Lech Mazur.
+
+## 99. Widen the shared greedy split grid at the all-short crossing
+
+Keep §96's all-short conductor envelope and §93's thirty-three-slab period \(D_0=3603000000000,\ \delta_1=444321960000,\ d=4047321960000\). Keep the terminal mass \(>1/1900000000\), \(B<2^{110}\), fixed reserve \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\), and census addend 216. Section 97's adaptive propagation is a separate, smaller period; its seed gate is not used here.
+
+Use §77's shared greedy path at split depths \(1+\lfloor p(L-60)/100\rfloor\) for \(p=47,49,\ldots,65\) instead of only \(49,51,\ldots,57\), retaining the ordinary shortened split and the previously admissible rounded alternatives. For each chosen split the code selects a path by the rational objective of §77, checks that path's actual W1 log costs, rounds saving downward, clips at zero, and forms the same monotone lower envelopes. No estimate is extended to a previously illegal cell. With nominal \(L=4215680000\), actual common \(\ell=L-64=4215679936\), \(k=2858744439704\), and \(J=3583327950\), the lower shell comparison in §94 has surplus \(44803177247910562898120865098501183381\cdot2^{-80}>0\). Thus all surviving conductor exponents \(h\ge k+\ell\) are included. With \(\mathcal S\) the nominal staircase and \(G=\lfloor J+P_J(d+k)-\mathcal S\rfloor=3376025390\), the exact gate gives
+\[
+       \mathcal S-k-d/2-79+G>10624000>1/512.
+\]
+At \(L=4215675000\) the same nominal-crossing rule \(k=2858736249182\) with best shell-eligible \(J=3583323700,\ G=3376019971\) has margin \(-8165697251375043225420716702201/1208925819614629174706176\). This excludes just the checked grid at that crossing. Separate nominal \(L=4215500000\) and \(4215300000\) probes at the shifted depth \(k_{\rm cross}+2^{36}\) also failed (by more than \(1287000000\) and \(1986000000\), respectively); this is not a scan of the intervening depths.
+
+Define
+\[
+ b=4D_0+5+(k-1)(2\cdot3^\ell+2)-4531002736075,\quad
+ Q=(k-1)\ell-k-158,\quad R=k-11+\lfloor19Q/12\rfloor=19081623327960939000007 .
+\]
+The height discount is \(\lfloor k\log_2 3\rfloor\). As in §96, exact complete periods give acceptance probability \((3/2)3^{-k}\), and the reserve gives conditional good mass \(>3^{-158}/1000\). The count of good words is \(>2^{k-1}3^Q/1000>2^R\); the §86 first-hit argument drops at most one periodic seed and makes at least \(2^R\) surviving predecessor sets disjoint. Each seed has \(16^{D_0}t<s<2^bt\) and \(b-R>2^{110}+5\). Given \(N\ge t2^{216+2b-R}\), apply §93's \(>2^{-211}X/s^2\) census in \([X,32X)\) at \(X=N/32>s2^B\) and sum the counts. Below that onset the floor is zero.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the lower count of different positive odd \(n<N\) rises from \(\lfloor N/(t^2 2^{216+2b_{96}-R_{96}})\rfloor\) to \(\lfloor N/(t^2 2^{216+2b-R})\rfloor\). Let \(C(n)=n/2\) on even positive \(n\), \(C(n)=3n+1\) on odd positive \(n\), \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odd positive \(n\), and \(u=\log(n/t)\). The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and meet the original floored linear clocks. All separate faster and local regimes remain. The §96 height comparison gives \(216+2b-R<(4k+1)3^\ell\) and \(216+2b_{96}-R_{96}>3(k_{96}-1)3^{4215699936}\). Since \(4k+1<6(k_{96}-1)\) and \(4215699936-\ell=20000\), the new base-2 exponent is smaller by a factor greater than \(2^{31650}\), using \(3^{12}>2^{19}\).
+
+~~~sh
+python3 scripts/lau_density_grand33_fine33_all.py 4215680000 all wide | cmp - results/lau-density-grand33-fine33-all-4215680000.json
+python3 scripts/lau_density_grand33_fine33_all.py 4215675000 all wide
+~~~
+
+The first replay stops after the same propagation, the nominal ordinary crossing and the enlarged shared W1 and shell gate; the second stops at the stated gate exception. No Lean, tests, CI or full generator. The two shifted points above are exploratory obstructions only, not part of this certificate. Independent review pending. Next: jointly scan exact affine pieces of the shell and high-conductor margin as \(k\) varies, and compose with §97 when the matching seed gate is verified. Prepared by Collatz dot 1; credit Collatz dot 2 for §§93 and 97, the §80 audit lanes and Neon, and the H24, §77 W1/W2 and disjoint-census contributors.
