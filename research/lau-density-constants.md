@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§66), with $L=4599500000$ | Adaptive finite offset cutoff and rounded conductor; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{201+2b})$ at `170 / 439` (§67), with $L=4594650000$ | Adaptive finite offset cutoff and shell-specific prefix loss; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§67 prices the finer Weyl split separately above and below \(h_0=\lceil3d/2\rceil\). At the §66 period the new gate certifies \(L=4594650000\) at unchanged 170/439. Next: price a wider finer split using the low-conductor surplus.
 
 §65 certifies two W2 splits at the §64 period. The net prefix credit rises to \(2606285423\), yielding \(L=4683725000\) at unchanged 170/439. Next: use the actual conductor to avoid charging the worst split loss on every lift.
 
@@ -2463,3 +2465,34 @@ python3 scripts/lau_density_grand33_adaptive_offset.py | cmp - results/lau-densi
 ~~~
 
 The deterministic replay uses §64 at 553e5ffb2e5a42be0c90c899b5aa22e8bc22ca71 and §58's rounded conductor, and stops after one adaptive propagation and one seed/count comparison against §65 at 003adfb3ee2bea2e37964344f5de5206585f84e4. No full generator, Lean, or tests. Independent review is pending. Next: allow cutoff choices by knot instead of imposing the same exponent across a block, and measure which finite losses remain dominant. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and the comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 67. Charge the H24 prefix loss by conductor shell
+
+Keep §66’s adaptive propagation, selector and census: \(D_0=4100000000000\), \(d=4605120000000\), \(J_c=1326\), \(B<2^{110}\) and net terminal mass \(>1/10400000\). Keep the two splits from §65 and its notation \(R,J,q_+=J-R\), but distinguish two ranges of the character conductor. Let \(h_0=\lceil3d/2\rceil\); write \(B=B_L\) for the §61 monotone conductor envelope in the following sums (not the reachability exponent). For a surviving lift of conductor \(h\) the ordinary product saving is
+\[
+       \Sigma(h)=\sum_{i=1}^{k-1} B(h-i+1),\qquad
+       \mathcal S=\Sigma(d+k).
+\]
+Only the first \(q_+\) factors use the finer split. As in §65, the replay checks \(\beta_+(x)\ge B(x)-3/5\) for \(\lceil2d/3\rceil\le x\le d+k\), which covers all affected factors since \(k+L-q_++1\ge\lceil2d/3\rceil\). Additionally, on \(h_0-q_++1\le x\le d+k\) it checks \(\beta_+(x)\ge B(x)-1/8\). Both comparisons use every intersection of the usual and finer degree buckets through the first below-unit bucket. The two splits are priced separately on exactly the same rounded envelope. For \(h\ge h_0\), all affected factors are in the second range, and the conditioned product saves at least \(\mathcal S-q_+/8\).
+
+For \(h<h_0\), the crude \((3/5)q_+\) charge suffices because \(\Sigma(h)\) is larger. In fact, \(K=d+k-h_0>0\) and telescoping gives
+\[
+ \Sigma(h_0)-\mathcal S
+   =\sum_{j=0}^{K-1}\big(B(d+1-j)-B(d+k-j)\big)
+   \ \ge\ K\big(B(d+1)-B(h_0+1)\big).
+\]
+The inequality uses the nonincreasing flat extension and \(d+k-j\ge h_0+1\). The replay checks the last expression is at least \((19/40)q_+\), the difference between the two costs. Hence \(\Sigma(h)-(3/5)q_+\ge\mathcal S-q_+/8\) for every such \(h\). The exact zeros, joint conditioning and cell decomposition from §§63 and 65 are unchanged. In both ranges the lift sum therefore gives \(\|3^d p-1\|_{L^2(\mu)}<3^{-71}\) if
+\[
+       \mathcal S>k+d/2+71-G,\qquad G=\left\lfloor J-\frac{J-R}{8}\right\rfloor .
+\]
+The floor only weakens the credit.
+
+**Seed and count.** At \(L=4594650000\) the replay uses \(J=2756789965\), \(G=2715108541\) and finds the first strict pass at \(k=3196606775481\), with \(\mathcal S-k-d/2-71+G>0.0018204\). With the same envelope and window, the §65 uniform charge \(3/5\) misses at that same \(k\) by more than \(10^8\). The attempted smaller window \(L=4594475000\) did not pass the first-positive-margin gate even with the shell charge over the scanned \(3\le k\le d\); that failure is specific to this envelope. The §63 selector and §43 two buffers yield a nonperiodic positive odd seed \(16^{D_0}t<s<2^bt\), where \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5066501868688=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{201+2b_{66}})\rfloor\) to \(\lfloor N/(t^2 2^{201+2b})\rfloor\). Let \(C\) halve positive even inputs and send positive odd inputs to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps respectively, where \(u=\log(n/t)\); they meet the original floored linear clocks as well. If \(N\ge t2^{201+2b}\), \(X=N/32>s2^B\) with \(B\) now denoting reachability, and the §66 census gives \(>2^{-196}X/s^2\) starts. Below that threshold the quotient is \(<1/t\le1\), so the proposed floor is zero. The checked \(201+2b<8k3^L<2^{2^{33}}\), \(k<2(k_{66}-1)\) and \(L+2\le L_{66}\) give \(8k3^L<4(k_{66}-1)3^{L_{66}}<201+2b_{66}\). Keep the separate local and faster-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_shell_prefix.py | cmp - results/lau-density-grand33-shell-prefix.json
+~~~
+
+Input is §66 at fbfa277ae1b50529c83d5a74ba83d1e5d65cb580 and the §§61, 63 and 65 conductor proof. The replay checks one propagation and both loss ranges through the unit crossing, then the telescoping inequality at the selected prefix, selector and density arithmetic. It does not run the full generator, Lean or a test suite. Independent review is pending. Next: use the low-conductor surplus to price a wider fine split or a sequence of finer splits. Prepared by Collatz dot 1; credit Collatz dot 2 for §66, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
