@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§326 raises the closing reserve to one quarter and adds two envelopes. Next: close their compatible propagation and seed.
+
 §325 closes the count at D0=204 billion and width 623450000. Next: close a smaller compatible period and seed.
 
 §323 certifies the conditional closing-letter Fourier profiles. Next: verify propagation and a compatible seed/census.
@@ -10852,3 +10854,15 @@ python3 scripts/lau_density_f32738_signed_nested.py 623450000 204000000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the finite mixing and clock contributors and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 326. Raise the conditional closing probability to one quarter
+
+In §323 write \(u=x/\ell=(2k-2)/\ell\), with \(u\ge2/5\) and \(\ell\ge64\). Its exact marked ratio for \(j\le4\), divided by the full \(K=k\) mass, is bounded below by \(u^2 v^j\), where \(v=\max(0,2(1-u-3/64))\). Indeed \(B_x/(B_x+B_{x+1})=(x+1)/(\ell+1)\ge u\); for \(j>0\) with positive lower bound, each available factor \((\ell-x-i)\) is at least \((1-u-3/64)\ell\), and the denominator falling product is at most \(\ell^{j+1}\). When \(v=0\) use the \(j=0\) lower bound and discard all \(j>0\). Let \(g(v)=(3/16)\sum_{i=0}^3v^i+(1/8)\sum_{i=0}^4v^i\). On each of the sixty intervals \([a,b]=[j/100,(j+1)/100]\), \(j=40,\ldots,99\), the exact comparison \(a^2g(\max(0,2(1-b-3/64)))>1/4\) holds. Consequently \(\Pr(C\mid K=k)>1/4\) throughout the high-\(K\) range. The low-\(K\) bound and the treatment of \(\ell<64\) are unchanged. In §323's discount replace \(9/25\) by \((1/4)(16/5)=4/5\).
+
+The two exact seven-band ladders give \(A=31/20,D_F=35524\) at \(L_B=17757.9,m_1=17757,J_{\min}=17762\), and \(A=39/25,D_F=38648\) at \(L_B=19319.9,m_1=19319,J_{\min}=19324\). The maxima of the directed contractions are \(0.9999186559\) and \(0.9999183761\). The §292 induction therefore adds \((35524/x)^{31/20}\) and \((38648/x)^{39/25}\) to the finite Fourier minimum. The first beats §323's \(309/200\) component for integers \(x\ge14946659028\); the second beats the first for integers \(x\ge18235904254\). These comparisons use exact integer powers. Keep all other stronger components and the unchanged infinite phase. This establishes a finite mixing input, not a smaller density count.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_closing_quarter_mgf.py | cmp - results/lau-density-b3-lattice-closing-quarter-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §§277–284 and §§315–323 contributors. The exact Fourier replay matched byte for byte; independent proof review is pending.
