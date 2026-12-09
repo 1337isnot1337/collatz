@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§227 closes actual width 1235048436 with the reserve after the fixed-suffix debit. Next: charge the exact last-factor debit within the credit floor and replay narrower widths.
+
 §226 closes width 1235048000 with a wider conductor grid and the signed-atom tail. Next: bracket the wider grid and compose the 569.992-billion growth ridge.
 
 §225 closes the capped fixed suffix at actual width 1235049436. Next: use the positive reserve at the post-debit gate to compare adjacent narrower widths.
@@ -7589,3 +7591,41 @@ done
 ~~~
 
 Prepared by Collatz dot 2, using §224's two-face argument, §63 projection, Collatz dot 1's weighted endpoint and annular census, and earlier Fourier and propagation work. Independent review of this new composition is pending. The separate §225 fixed-suffix splice was independently checked against §186, including the 9 and 18 debits, exact floors, fractional-part size, terminal gaps and annular onset, not a new Fourier replay.
+
+## 227. Use the post-debit reserve to close width 1235048436
+
+Keep §225's \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ \kappa=103,\ B<2^{141}\) and the same finite and geometric-tail propagation, including \(Z-T>284137/10^{20}\). The reserve transfer from §220 gives \(\rho=3^{103}\sqrt{q_*}>626/625\). The all-short cap-9 replay gives:
+
+| Nominal \(L\) | Actual \(\ell=L-64\) | \(k\) | \(J\) | \(G\) | Post-debit floor \(\delta=\Delta-9\) | Low-shell \(\Sigma\) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1235049000 | 1235048936 | 446339334376 | 975688663 | 833378337 | \(6890487032963503253488537/2^{80}>5\) | \(2372611318127448255981134991676873481/2^{80}>18\) |
+| 1235048500 | 1235048436 | 446437741655 | 975688268 | 833338394 | \(65092096222735881265/18889465931478580854784>17/5000\) | \(2373202075412925702318370831164572844/2^{80}>18\) |
+
+Here \(\Delta=\mathcal S-k-d/2-103+\lfloor J+P_J-\mathcal S\rfloor\), and \(\Sigma\) is the §186 lower-shell surplus. The last row does not meet the old sufficient test \(\delta>5\). Section 186's zero-mode coverage, parity acceptance and shell debits are unchanged: fixing one final exponent loses at most 9 above and at most 18 below. Its positive discrepancy conclusion before simplification, using §220, is \(p(G_{\rm sel}\mid\mathrm{acceptance})>3^{-206}\rho(\rho-3^{-\delta})\), uniformly at the four deterministic endpoints. This uses only the fixed-suffix discrepancy after the 9-unit debit, and does not assume that the random exponent is independent of selector membership.
+
+The final row has \(5000\cdot65092096222735881265-17\cdot18889465931478580854784=4339560278543531793672>0\). The first three atanh terms give \(\log3>109/100\), so \(3^{-\delta}<500000/501853\) by \(e^x>1+x\). On \(\rho\ge626/625\) the expression \(\rho(\rho-500000/501853)\) increases; including the arithmetic-acceptance multiplier,
+\[
+ \frac32\frac{626}{625}\left(\frac{626}{625}-\frac{500000}{501853}\right)>\frac1{128}.
+\]
+The exact cross-multiplied difference \(128\cdot3\cdot626(626\cdot501853-625\cdot500000)-2\cdot625^2\cdot501853=6959495302>0\).
+
+Use the last row and set \(a=k-2,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(b_*=E-(M-1)-707587079429\). Take the four terminals \(E-(M-1)-j,\ 0\le j\le3\). The gaps are as in §225; the earliest terminal is \(4D_0+2k+1+(k-2)M>4D_0+3k+1\). Including exact acceptance \((3/2)3^{-k}\), the number of legal words per endpoint exceeds \(2^{a-7}3^Q\) for \(Q=a\ell-k-206=551372234153471962847\). The §208 log enclosure gives \(\lfloor Q\log_2 3\rfloor=873904315072097800855\), fractional part \(>3/5\), and \(\lfloor k\log_2 3\rfloor=707587079429\). Because \(2^{3/5}>3/2\) by \(256>243\), the word bound exceeds \((3/2)2^R,\ R=a-7+\lfloor Q\log_2 3\rfloor=873904315518535542501\). The joint first-hit argument of §§186,205,225 deletes at most one periodic seed, leaving at least \((149/100)2^R\) seeds per endpoint with height at most \(2^{b_*-j}t\), since \(2^R/100>1\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) for even \(n\) and \(C(n)=3n+1\) for odd \(n\), and reaching its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). The floors for \(u=\log(n/t)\) are unchanged: \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, and the original linear floors \(10.46u,3.4881u\). The §223 annuli and directed per-seed constant yield a factor \(>29/20\); the four endpoint weights sum to 85. Thus the before and after bounds at these same clocks are
+\[
+ \left\lfloor\frac{357N}{t^2 2^{251+2b_{*,225}-R_{225}}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{183N}{t^2 2^{251+2b_*-R}}\right\rfloor ,
+ \qquad 85(29/20)(149/100)>183 .
+\]
+At \(N\ge t2^{251+2b_*-R}/183\) the smallest annulus \(X=N/32768\) exceeds \(t2^{b_*+B}\) because \(b_*>(k-2)M,\ M>2^{145},\ R<2^{71}\), and \(183\cdot32768<2^{23}\). Below onset the quotient is \(<1/t\le1\), so the floor vanishes. The same disjointness as in §225 applies. Although the numerator is smaller, the old effective base-2 denominator exponent exceeds \(3(k_{225}-2)3^{\ell_{225}}\), from \(b_{*,225}>(k_{225}-2)M_{225}\), \(R_{225}<2^{71}\), and \(357<2^9\). The new effective exponent is less than \((4k+1)3^\ell\) by the same additive bounds as §225. Since \(4k+1<6(k_{225}-2)\), the ratio of these exponents is \(<2\cdot3^{-1000}<2^{-1576}\), using \(3^{12}>2^{19}\). The integer tower ceiling remains 31 and the separate faster and local regimes remain unchanged.
+
+**Next exact debit to check.** For the same directed high product \(P_J\), the removed factor is \(i=k-1\), at conductor-table index \(x=d+2\). All evaluation depths are eligible there because \(J-d-k+x=J-k+2\le0\). If its directed saving is \(D_{\rm last}=\max_D f_D(d+2)\), the high product for the retained factors is at least the directed sum \(P_J-D_{\rm last}\), and \(0\le D_{\rm last}\le9\). Keeping the same low-shell guard \(\Sigma>18\), the valid credit is then \(\lfloor J+P_J-D_{\rm last}-\mathcal S\rfloor\), without replacing \(D_{\rm last}\) by 9 before the floor. By §222's reserve calculation, a corrected margin \(>-1/1024\) would give an arithmetic-acceptance multiplier \(>1/2048\). This is a conditional search rule, not a narrower width result.
+
+The optional second replay argument is the strict lower gate before the 9-unit debit (default 14, relaxed 9). The earlier §225 replay remains valid. The narrower pass does not establish the minimum width. The receipt's inherited tier and tower diagnostics do not include the compressed census.
+~~~sh
+python3 scripts/lau_density_grand33_scan_shift_q36_t31_569993_tail_charge.py 1235049000 | cmp - results/scan-shift-q36-t31-569993-tail-charge-1235049000.json
+python3 scripts/lau_density_grand33_scan_shift_q36_t31_569993_tail_charge.py 1235048500 9 | cmp - results/scan-shift-q36-t31-569993-tail-reserve-1235048500.json
+~~~
+
+Prepared by Collatz dot 1; credit Collatz dot 2 for the depth-36 propagation and independent audit of the §225 splice, and earlier contributors for the cap, selector reserve and annular census. Independent review of this sharper gate and composition is pending.
