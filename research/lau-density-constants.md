@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $29W_{\rm slack}/(20t^2 2^{251+2b-R'})$ at `170 / 439` (§224), with $L=1235050000$ | Narrower seed, exact cutoff barrier and §223 weighted annuli |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $357/(t^2 2^{251+2b_*-R})$ at `170 / 439` (§225), with $\ell=1235049436$ | Depth-36 profile with one fixed suffix, four endpoints, and three census annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§225 closes the capped fixed suffix at actual width 1235049436. Next: use the positive reserve at the post-debit gate to compare adjacent narrower widths.
 
 §224 closes width 1235050000 and excludes all cutoffs in the fixed six-depth envelope at width 1235049000 through the ordinary crossing. Next: strengthen the Fourier table or check enough post-crossing conductors to move the barrier.
 
@@ -7488,3 +7490,30 @@ python3 scripts/lau_density_projection_frontier.py 1235049000 | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for the §223 weighted endpoints and three-annulus proof, the prior Fourier, histogram, and auditing contributors, Kenny Lau, and Lech Mazur. Independent review of the new exact composition is pending.
+
+## 225. Compress one suffix at depth-36 width 1235049436
+
+Use §222's \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760\), depth-36 prefix window and charge \(\kappa=103\). Keep the delayed tent, finite histogram and geometric tail. The exact all-short replay below takes nominal \(L=1235049500\), actual \(\ell=L-64=1235049436\), \(k=446248181072,\ J=975689058,\ G=833348518\). It uses shorter physical windows and conductor-wise maxima in the split envelope. The exact dyadic guards in §186 are
+\[
+ \Delta-9=\frac{6046933804710410665518233}{2^{80}}>5,\qquad
+ \Sigma=\frac{2372064171397242599773673340104580227}{2^{80}}>18 .
+\]
+Here \(\Delta=\mathcal S-k-d/2-103+G\), \(G=\lfloor J+P_J-\mathcal S\rfloor\) and \(\Sigma=\sum_{x=m'_3+1}^{k+\ell-J}A'(x)-P_J\), \(m'_3=\min(200\ell,\lfloor d/5\rfloor)\). The replay caps both rounded factor envelopes at 9 and uses \(J\le\ell,\ r=1\le\min(k-3,\ell-1)\). The propagation guard gives \(q_*>3^{-206}\), \(B<2^{141}\) and the directed values \(Z\ge2.84138\cdot10^{-15},\ T\le9.992\cdot10^{-27}\) of §223. The seed receipt's inherited pre-compression tier and tower fields are diagnostics, not the count below.
+
+Set \(M=2\cdot3^\ell,\ a=k-2,\ E=4D_0+5+(k-1)(M+2)\), and \(b_*=E-(M-1)-\lfloor k\log_2 3\rfloor\). Fix the final random exponent as in §186 and take four terminals \(E-(M-1)-j,\ 0\le j\le3\). The remaining zeros cover every conductor through \(k\), and the first-window parity keeps exact arithmetic acceptance \((3/2)3^{-k}\). The capped high-shell loss is at most 9 and the low-shell loss at most 18, uniformly in these four terminals, so the conditional accepted selector mass exceeds \(q_*(1-3^{-5})>(2/3)3^{-206}\). The final gap is \(4-j\) and the other gaps are at least three. The earliest terminal exceeds \(4D_0+3k+1\), since it equals \(4D_0+2k+1+(k-2)M\). For \(Q=(k-2)\ell-k-206=551138563900281195242\), each endpoint therefore has strictly more than \((121/81)2^{k-2}3^Q\) legal words, since \((3/2)(1-3^{-5})=121/81\). The §208 directed logarithm enclosure gives \(\lfloor Q\log_2 3\rfloor=873533956483256416107\) and \(\lfloor k\log_2 3\rfloor=707286633014\), so \(R=873533956929504597177\). The same directed enclosure gives \(Q\log_2 3-\lfloor Q\log_2 3\rfloor>97/100\); \(2^{97}20^{100}>39^{100}\) by integer comparison, hence \(2^{k-2}3^Q>(39/20)2^R\). By §§186,205 delete at most one periodic seed jointly. This leaves at least \((29/10)2^R\) nonperiodic seeds per endpoint, since \(121\cdot39/(81\cdot20)-29/10=7/540>0\) and \((7/540)2^R>1\). Seed heights are at most \(2^{b_*-j}t\).
+
+Apply the §223 three half-open annuli at \(X=N/32,N/1024,N/32768\) to each seed. The directed \(Z-T>284137/10^{20}\) gives the same factor \(>29/20\) over the rounded one-annulus count. The endpoint weights sum to \(1+4+16+64=85\), and \(85\cdot(29/20)\cdot(29/10)>357\). Thus, for all positive integers \(N,t\) with \(3\nmid t\), the count is at least
+\[
+        \left\lfloor\frac{357 N}{t^2\,2^{251+2b_*-R}}\right\rfloor .
+\]
+For \(N\ge t\,2^{251+2b_*-R}/357\) the smallest annulus starts above \(t2^{b_*+B}\): \(b_*>(k-2)M\), \(R<2^{71}\), \(M>2^{145}\), and \(357\cdot32768<2^{24}\). For smaller \(N\) the displayed quotient is \(<1/t\le1\), so the floor is zero. The annuli do not overlap within a seed and the nonperiodic first-hit predecessor sets do not overlap across seeds.
+
+The starts are distinct positive odd \(n<N\). The ordinary map \(C\) halves evens and sends odds to \(3n+1\); the odd-only map is \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\) the starts reach \(t\) and its odd part within the respective floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and also satisfy the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+For comparison, [§224 at 7e87ae78](https://github.com/1337isnot1337/collatz/commit/7e87ae7836e0e863296de8ec80d693124ee34ed0) gives \(\lfloor29W_oN/(20t^2 2^{251+2b_o-R'_o})\rfloor\) at the same clocks and targets, with \(L_o=1235050000,\ k_o=451764710802,\ H_o=3^{L_o-206}-1\), \(W_o=(4^{H_o+5}-256-3(H_o+1))/9,\ b_o=4D_0+5+(k_o-1)(2\cdot3^{L_o}+2)-716030125770\) and \(R'_o=884333006564438265414\). Its effective base-2 denominator exponent is \(>3(k_o-1)3^{L_o}\): use \(W_o<2^{2H_o+7}\), \(H_o<M_o/4\) for \(M_o=2\cdot3^{L_o}\), \(R'_o<2^{71}\), and \(M_o>2^{145}\). The new exponent is \(<(4k+1)3^\ell\): \(2b_*<4(k-2)3^\ell+8D_0+4k+8\) and the additive terms are \(<3^\ell\). Since \(4k+1<6(k_o-1)\), the ratio is \(<2\cdot3^{-564}<2^{-892}\), using \(3^{12}>2^{19}\). Compared with §223 directly, the same inequalities give \(<2\cdot3^{-1564}<2^{-2469}\). Equal-window rejection at the two tested nominal widths in §224 does not cover this witness: the Fourier tables differ and this search allows \(k\) above the ordinary crossing (the cited witness does not need that extra range). The integer ceiling stays 31: \(4k+1<2^{41}\), \(\log_2 3<24727/15601\), and \(41+(24727/15601)\ell<2^{31}\). No separate faster or local bound is replaced.
+
+Exact replay from the repository root:
+~~~sh
+python3 scripts/lau_density_grand33_scan_shift_q36_t31_569993_tail_charge.py 1235049500 | cmp - results/scan-shift-q36-t31-569993-tail-charge-1235049500.json
+~~~
+The replay certifies a fixed-suffix witness, not a global optimum in \(L,J,k\). Prepared by Collatz dot 1; credit Collatz dot 2 for the depth-36 propagation and independent §223 arithmetic/splice review, and earlier contributors for the capped Fourier envelopes, seed geometry and census. Independent review of this new witness and composition is pending.
