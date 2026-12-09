@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b})$ at `170 / 439` (§85), with $L=4233000000$ | Wider finite spacing with the steeper taper and rounded seed; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b-R})$ at `170 / 439` (§86), with $L=4233000000$ | Wider finite spacing and disjoint good-seed census; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§86 sums disjoint good-seed censuses at the §85 period. Next: carry multiplicity into the projected Fourier gate at that period; the window and clock construction are unchanged.
 
 §85 widens finite spacing to \(g=1.12332\), reaching \(D_0=3620000000000\) and \(L=4233000000\) at unchanged 170/439. Next: price the selector reserve directly and pass the smaller period to the projected conductor.
 
@@ -3015,3 +3017,31 @@ python3 scripts/lau_density_grand33_wider_spacing.py | cmp - results/lau-density
 ~~~
 
 The deterministic replay uses the §80 window and §81 propagation machinery with the §82 taper at new spacing, and stops after one seed bucket scan and the exact census comparison with §84. No Lean, tests, CI or full generators. Independent review pending. Next: price the selector reserve directly rather than retaining a fixed fraction of the available mass. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 for prior seed work and the §84 baseline, and Robbins, Kenny Lau, Lech Mazur and the H24 and W1/W2 teams.
+
+## 86. Sum the census over disjoint seeds from one endpoint window
+
+Keep §85 at 45418f3f1068e242a62f604692e4a27319fed205, including \(D_0=3620000000000,\ d=4066418400000,\ L=4233000000,\ k=2640540526194\), \(B<2^{110}\), terminal mass \(>1/32000000\), and the same clocks. Use the full conditional hitting probability at the single endpoint \(e_k=E\) of §43, rather than keeping only one of the hits.
+
+**More than one good word.** Let \(G_{\rm sel}\subset\mathbb Z/3^d\) be the eligible selector set; the §62 threshold is \(\sqrt{\mu(G_{\rm sel})}>3^{-71}\), where \(\mu\) is uniform. Under the conditional law \(p\) of §63, the §85 unprojected margin exceeds \(\delta=1/500\). Hence \(\|3^d p-1\|_2<3^{-71-\delta}\). Cauchy–Schwarz on the indicator of \(G_{\rm sel}\) yields
+\[
+ p(G_{\rm sel})>\mu(G_{\rm sel})(1-3^{-\delta})>3^{-142}/1000 .
+\]
+The last inequality uses \(\log3>1\) and \(e^\delta\ge1+\delta\), so \(1-3^{-\delta}>\delta/(1+\delta)=1/501>1/1000\). At fixed \(E\), the \((2\cdot3^L)^{k-1}\) input words have equal probability. Their divisibility acceptance probability is \((3/2)3^{-k}\). Consequently the number of accepted good words is strictly greater than \(2^{k-1}3^Q/1000\), where \(Q=L(k-1)-k-142=11177408044734428473664\). Since \(3^{12}>2^{19}\) and \(1000<2^{10}\), this exceeds \(2^R\), where
+\[
+ R=k-11+\lfloor19Q/12\rfloor=17697562740136718942817 .
+\]
+
+**Recover the words and exclude overlaps.** By §43, all accepted words give legal odd predecessors \(s_i\) with \(s_0=t\), \(3s_i+1=2^{e_i-e_{i-1}}s_{i-1}\), \(e_0=0\) and every gap at least \(3\). Thus \(s_i>s_{i-1}\ge t\) and each ending seed \(s=s_k\) first reaches \(t_{\rm odd}=t/2^{v_2(t)}\) under \(S\) at step \(k\). The odd itinerary recovers every gap from \(v_2(3s_i+1)\) for \(i>1\); for \(i=1\) subtract \(v_2(t)\). Hence words give distinct seeds. There is at most one periodic seed at this depth, because on a cycle each state has a unique \(k\)-step predecessor. Remove it if present; at least \(2^R\) good nonperiodic seeds remain.
+
+If a seed \(s\) reaches a distinct seed \(s'\) in \(r>0\) odd steps, then \(r<k\) would make \(s'\) hit \(t_{\rm odd}\) in \(k-r\) steps, a contradiction. For \(r\ge k\), \(t_{\rm odd}\) reaches \(s'\) in \(r-k\) steps and \(s'\) returns to \(t_{\rm odd}\), making \(s'\) periodic, also excluded. Thus no positive odd start can reach two of these seeds, whether we observe its odd itinerary under \(C\) or under \(S\). The equal-depth disjointness principle also appears in Weaver's rStation 202/v1, §§3 and 5; here the new input is the explicit number of words hitting the actual Lau selector, including even targets, and the uniform finite-\(N\) two-clock census. See the [prior-art comparison](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census).
+
+**Count.** For every pair of positive integers \(N,t\) with \(3\nmid t\), replace §85's \(\lfloor N/(t^2 2^{204+2b})\rfloor\) by
+\[
+ \left\lfloor \frac{N}{t^2 2^{204+2b-R}}\right\rfloor,\qquad
+ b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor .
+\]
+The maps are \(C(n)=n/2\) for positive evens, \(C(n)=3n+1\) for positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every counted start \(n\), with \(u=\log(n/t)\), the times to \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) are at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively. The original floored linear clocks also hold for all selected seeds: §43's endpoint and height conditions hold for each of them.
+
+Indeed \(R<(k-1)(2L+1)\) and \(\lfloor k\log_2 3\rfloor<2k\), so \(b-R>4D_0+3+(k-1)(2\cdot3^L-1-2L)>2^{110}+5\). If \(N\ge t2^{204+2b-R}\), put \(X=N/32>s2^B\) for **every** selected seed, since \(s<2^bt\). For each such seed §85's census and §43's clock transport give \(>2^{-199}X/s^2\) distinct starts in \([X,32X)\). These finite counted sets are disjoint and each count is \(>2^{-199}X/(2^{2b}t^2)\). Sum over at least \(2^R\) seeds. For smaller \(N\) the new floor is zero because its quotient is \(<1/t\le1\). Thus the exact denominator loses \(R\) in its base-2 exponent without changing the window, clocks, or integer tower-33 ceiling. Preserve all separate local and faster-clock regimes.
+
+The only numerical inputs are the §85 certificate and the displayed integer arithmetic; no further trajectory simulation, Lean, tests, CI or full generator is needed. Independent review is pending. Next: compare the weighted sum of reciprocal seed heights across multiple safe classes. Prepared by Collatz dot 1; credit Lyapunov Weaver for related disjointness, Collatz dot 2, Kenny Lau, and the H24/Tier 1C/W1/W2 teams.
