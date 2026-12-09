@@ -6869,6 +6869,14 @@ Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=
 
 Write \(A=210+2b-R\), \(L_o=1255000000\), \(k_o=343121856084\) for the §203 comparison. There \(W_o=(4^{H_o+4}-1)/3\) and \(H_o=\lfloor3^{L_o-206}/30\rfloor\), so \(\log_2 W_o<2H_o+8<3^{L_o}+8\). The height discount is \(<2k_o\) and \(R_o<(k_o-1)(2L_o+1)\), giving \(210+2b_o-R_o-\log_2 W_o>3(k_o-1)3^{L_o}\). Since \(A<(4k+1)3^L\) and \(4k+1<6(k_o-1)\), the new base-2 exponent is less than \(2\cdot3^{L-L_o}<2^{-11083000}\) times the old effective exponent, using \(3^{12}>2^{19}\). With \(41+24727L/15601<2^{31}\) and \(4k+1<2^{41}\), the integer tower ceiling stays 31. Other faster, terminal and local regimes are not discarded.
 
+**Compact taper probe (partial).** The §13 packing charge in the finite recurrence depends on the previous cumulative degree radius: \(H_r=(w/2+2^{-34})(2\Delta_S+1)\). On a fixed length schedule, lowering \(z_r\) lowers \(u_r=\lceil z_r+\sqrt{z_r^2+4d_rz_r}\rceil\) and future \(H_r\), but can increase the signed degree debit, so a direct net-mass check is necessary. Replace the taper \(-27(104-r)_+/1664\) by \(-5(104-r)_+/208\) in \(z_r\), use entrance decrement \(155/100000\), and take \(D_0=575000000000,\ \delta_1=70909000000,\ d=645909000000\). The exact composition reaches the seed scan, so the chosen positive terminal floor \(1/4900000000\) passes. An exploratory propagation-only run's sharper printed mass is not used for a count.
+
+The same auxiliary grid \(65,68,71,74\) gives no witness at \(L=1240000000\) through the ordinary crossing \(k_*=452825125440\). At this crossing the reported candidate \(J=917599956,\ G=832731655\) has charge-71 surplus
+\[
+ -5094124900632746819945191515292521/2^{80},
+\]
+and the charge-103 surplus is another 32 lower. At \(D_0=570000000000,\ d=640292400000\) with this taper and decrement, the finite inequality \(c_r^2>\alpha_r(c_r+d_{\rm prev})+\beta_r\) fails at \(r=34\) in the checked surrogate, before the seed scan. These failures concern these profiles only. To reproduce from the runner below, replace the numerical period, taper, and entrance decrement as specified, then pass width \(1240000000\) (or \(1232000000\) on the 570-billion profile). The expected stop is the respective assertion. No count below this section's successful width follows from the compact-taper probes.
+
 ~~~sh
 python3 scripts/lau_density_grand33_extend510_shift_q36_t32low_578_1248000000.py 1248000000 | cmp - results/lau-density-grand33-shift-q36-t32-low-578-1248000000.json
 python3 scripts/lau_density_seed_multiplicity_floor.py --k 406629785497 --width 1248000000 --charge 103 --loss-bits 3
