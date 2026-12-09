@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§258 closes physical width 1234249936 on the older Fourier-267110 profile; the narrower Fourier-261490 count remains stronger. Transfer only after rerunning a compatible all-short witness.
+
 §257 compresses the published Fourier-261490/555B equal window. Next: seek a compatible fixed-suffix seed below its present equal width using the verified sub-36 floor.
 
 §256 composes Fourier 261490 at width 1214000000. Next: close the narrower bridge using the 553-billion sub-floor propagation.
@@ -8708,3 +8710,46 @@ python3 scripts/lau_density_f261490_555000_relative_overlap.py | cmp - results/l
 ~~~
 
 The exact replay checks the rational transfer of the pinned §256 seed and propagation, not a new Fourier or seed scan. Prepared by Collatz dot 1; credit Collatz dot 2 for the compatible Fourier-261490 propagation and seed, and the previous Fourier, overlap and annular census contributors. Independent review pending.
+
+## 258. Close the shorter 569.450-billion Fourier-267110 suffix
+
+**This is a smaller-width result within Fourier 267110, but §257's Fourier-261490 count remains stronger at the same clocks.** Keep the signed-tail propagation of §§250,252–253: \(D_F=267110,\ A_b=173/100,\ D_0=569450000000,\ d=639674574000,\ \kappa=103,\ B<2^{141}\), with taper slope \(27022/100000\), finite growth \(112340/100000\), and decrement \(200/100000\). Its directed \(Z\ge3.18633\cdot10^{-13},\ T\le1.001\cdot10^{-26}\) again give \(Z-T>318632/10^{18}\). The replay's conservative census metadata is not the mass used here.
+
+Rerun the nineteen-depth all-short seed, not the equal-window bridge. At nominal \(L=1234250000\), physical \(\ell=L-64=1234249936\), it gives \(k=449734680871,\ J=993571202\), \(G_*=\lfloor J+P_J-D_{\rm last}-\mathcal S\rfloor=836239576\), with
+\[
+ D_{\rm last}=\frac{1759834790673219167370395}{2^{79}}<3,\quad
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{799443664156190040229}{2^{79}}>\frac1{760},
+ \quad
+ \Sigma=\frac{2392942905435414680938463524570125312}{2^{80}}>36 .
+\]
+The cap-9 credit on that row would be 836239569 and fails. At nominal \(L=1234200000\) the same evaluated all-short cutoffs give maximum raw excess \(-54621770203536252087477042202477/2^{79}\) before the nonnegative last-factor debit and the floor; this excludes only the checked shell-legal range and table, not other seed methods.
+
+**Joint legal mass.** Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor9M/2^{31}\rfloor-1\). Shorten internal spacings \(2\le i\le a-2\) by \(U\), leaving the first and last surviving random windows outside every shortened pair. The all-short projected Fourier comparison is uniform in the translations and fixed phases. Set \(r=3^{67}/(4900000000\cdot2^{74})<\rho\), \(x=109861228/(760\cdot10^8)\), \(V=(1+x+x^2/2+x^3/6)^{-1}\). With \(q=\mu(G_{\rm sel})\) and \(\rho=3^{103}\sqrt q\), the full selector probability conditional on arithmetic acceptance is \(>q(1-V/r)>(306/100000)q\).
+
+As in §242, conditioning on one interior pair preserves all complete-period zeros through \(k+\ell-2\), has extra high-shell cost \(<6\) from \(D_{\rm last}<3\), and pays \(9+27\) from the low-shell \(\Sigma\). The conditional selector probability is then \(<730q\). The accepted-only pair marginal is uniform, so the selector-relative cost of the union of overlap violations is \(<81\cdot730m\,q/2^{63}<(289/100000)q\).
+
+Take \(H=\lfloor M/400000\rfloor\). In a separate conditioning on only the last surviving random exponent \(e_a\), the zeros survive through \(k+\ell-3\). The low cost is \(18+18\), and the additional high cost \(<3\). Thus the selector mass conditional on this coordinate and arithmetic acceptance is \(<28q\). Write \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU,\ e_{a+1}=w-j,\ e_k=w-j+g\), \(0\le j\le H+2,\ 1\le g\le4\). The last random window ends at \(w-3\), so at most \(\max(0,j-2)\) values give a penultimate gap below one. Its uniform accepted-only marginal and the conditional selector bound charge at most \(28qH/M\le (7/100000)q\). The union bound thus leaves more than \(q/10000>3^{-206}/10000\) for every pair, with no selector or bad-event independence assumption.
+
+**Census.** Set \(b_*=E-(M-1)-mU-712812604454\). Since \(U<M/16,\ H+2<M/4\), the minimum terminal exceeds \(4D_0+3k+1\). Earlier gaps are at least three, and both final gaps are at least one after rejection; §232 supplies the same state, offset and first-hit bounds. Arithmetic acceptance \((3/2)3^{-k}\) yields more than \((3/20000)2^a3^Q\) legal words per pair, \(Q=a\ell-k-206=555085000629808993307\). The §208 log enclosure gives \(\lfloor Q\log_2 3\rfloor=879788910711026615990\), fractional part \(>39/50\), and \(\lfloor k\log_2 3\rfloor=712812604454\). Since \(2^{39}100^{50}>171^{50}\), the pre-deletion factor is \(>(3/20000)2^{13}(171/100)>2101/1000\) in units \(2^R\), \(R=a-13+\lfloor Q\log_2 3\rfloor=879788911160761296846\). Jointly deleting at most one periodic seed leaves at least \((21/10)2^R\) seeds per pair, because \(2^R/1000>1\). They have heights \(\le2^{b_*-j+g-4}t\), and the deterministic first-hit itinerary recovers every pair and makes the nonperiodic predecessor sets disjoint.
+
+Let \(V_H=(4^{H+3}-1)/3\). The §252 multiplier \(>111/100\) over the rounded addend-237 one-annulus census applies to the same directed mass in three disjoint annuli; the four \(g\) weights sum to 85. Since \(85(111/100)(21/10)>198\), for all positive integers \(N,t\) with \(3\nmid t\) the same-hypothesis comparison is
+\[
+ \left\lfloor\frac{29W(H_{253})N}{10t^2 2^{237+2b_{+,253}-R'_{253}}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{198V_H N}{t^2 2^{237+2b_*-R}}\right\rfloor .
+\]
+At \(N\ge t2^{237+2b_*-R}/(198V_H)\), \(N/32768>t2^{b_*+B}\) using \(b_*>(k-2)M/2,\ H+2<M/4,\ R<2^{71},\ V_H<2^{2H+5}\), and \(M>2^{145}\). At smaller \(N\), the quotient is less than \(1/t\le1\) and has zero floor. The starts are distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, \(3n+1\) on odds), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\), the ordinary and accelerated clocks are still the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), plus the original linear floors.
+
+The old effective base-2 exponent exceeds \(3(k_{253}-1)3^{L_{253}}\) by the §253 height, \(U_{253}<M_{253}/16\), \(H_{253}<M_{253}/4\) and \(R'_{253}<2^{71}\). The new exponent is below \((4k+1)3^\ell\), using §225's additive bounds before subtracting the overlap and terminal compression, and \(4k+1<6(k_{253}-1)\). Its ratio to the §253 exponent is therefore \(<2\cdot3^{-50064}<2^{-79267}\) by \(3^{12}>2^{19}\). The ceiling stays 31 and separate faster/local regimes are unchanged.
+
+The higher \(D_0=569550000000\) all-short table likewise rejects nominal \(1234300000\) and \(1234250000\), with raw maxima \(-209748710905962259864371626590993/2^{80}\) and \(-40403459400206303756197150278191/2^{77}\), respectively, on the tested cutoff/depth ranges. These byte-replayed failures use the separate §246 propagation profile.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_exact_ridge569550_f267110.py 1234300000 | cmp - results/lau-density-exact-ridge569550-f267110-1234300000.json
+python3 scripts/lau_density_fixed_suffix_exact_ridge569550_f267110.py 1234250000 | cmp - results/lau-density-exact-ridge569550-f267110-1234250000.json
+python3 scripts/lau_density_fixed_suffix_exact_ridge569450_f267110.py 1234250000 | cmp - results/lau-density-exact-ridge569450-f267110-1234250000.json
+python3 scripts/lau_density_fixed_suffix_exact_ridge569450_f267110.py 1234200000 | cmp - results/lau-density-exact-ridge569450-f267110-1234200000.json
+python3 scripts/lau_density_f267110_569450_fixed_relative.py | cmp - results/lau-density-f267110-569450-fixed-relative.json
+~~~
+
+Prepared by Collatz dot 1; credit Collatz dot 2 for the compatible signed-tail propagation and assigned saving cap, the §232 short-gap companion research, and preceding Fourier and census contributors. Independent review of the compatible shortened profile is pending.
