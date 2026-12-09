@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{210+2b-R_*})$ at `170 / 439` (§103), with $L=4209100000$ | 390 finite blocks, retuned degree masks, and two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{216+2b-R_*})$ at `170 / 439` (§104), with $L=4208700000$ | 390 finite blocks, retuned degree masks, and two disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§104 lowers the verified 390-block period with a steeper finite mask and a shorter seed. Next: extend the equal-window scan and retune the initial debit.
 
 §103 closes the equal-window bridge at the mixed-mask 390-block period with both endpoints. Next: lower the finite period again and widen the exact scan for the equal-window seed.
 
@@ -3614,3 +3616,38 @@ python3 scripts/lau_density_grand33_adaptive_extend390_mixed.py | cmp - results/
 ~~~
 
 Run the same script at input 4205000000 to reproduce the failed grid. The exact replay stops at the terminal propagation and projected grid through the ordinary crossing; the endpoint arithmetic above uses integer comparisons. Independent review pending. Next: carry the 390-block profile with its retuned taper to a smaller period. Prepared by Collatz dot 2; credit Collatz dot 1 for the projected gate, disjoint census and §102 two-endpoint argument, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 104. Use a steeper 390-block mask at the smaller period
+
+Keep §103's adaptive spacing, signed 65-weighted/33-unweighted slabs, suffix \(67/32\), reserve and first decrement \(780/100000\). Lower \(D_0\) to \(3588000000000\) with \(\delta_1=442472160000,\ d=4030472160000\); use
+\[
+ z_r=15+\tfrac3{10}r-\tfrac{53}{32}\max(0,75-r)/75 .
+\]
+The 390 finite blocks and 920 tail offsets verify all §103 guards with \(J_c=1311,\ B<2^{123}\), \(Z_{\rm final}\ge5.86446\cdot10^{-10}\), \(T\le4.663\cdot10^{-18}\), net mass \(>1/1720000000\), and the same raw clock upper coefficients \(169.8075,438.9460\). A stronger degree mask by itself does not imply a smaller total propagation debit; this is a certification at the stated parameters.
+
+**Projected gate.** At \(L=4208700000,\ k=2582622463406,\ J=3324872953,\ G=3316319982\), the finite replay gives \(G=\lfloor J+P_J-\mathcal S\rfloor\) and \(\mathcal S-k-d/2-79+G>4\cdot10^9>2\), after subtracting eight from the printed charge-71 margin. The ordinary crossing is 2857500370350, the chosen depth passes immediately at its scan start 2582622463406, and the grid checks 17 eligible depths. The §103 endpoint-invariant gate and joint first-hit argument apply without changing any of the positive-measure bounds.
+
+**Endpoint count.** Set
+\[
+ M=2\cdot3^L,\quad E=4D_0+5+(k-1)(M+2),\quad
+ b=E-4093359758018,\qquad Q=(k-1)L-k-158=10869483159150001036436 .
+\]
+The height discount is \(\lfloor k\log_2 3\rfloor\). Use the endpoint-invariant projected estimate of §102 separately at \(e_k=E,E-1\); all exponent gaps remain at least three and both endpoints obey \(e_k\ge4D_0+3k+1\). The discrepancy on either endpoint is \(<3^{-79-2}\), so Cauchy–Schwarz gives conditional selector weight \(>3^{-158}(1-3^{-2})=(8/9)3^{-158}\). The exact acceptance \((3/2)3^{-k}\) then yields more than \(2^{k-1}3^Q\) good words in each family, since \((3/2)(8/9)>1\). Because \(3^{665}>2^{1054}\), each count exceeds \(2^{R_*}\), where
+\[
+ R_*=k-1+\lfloor1054Q/665\rfloor=17227722182648939895590.
+\]
+Remove the unique possible periodic seed from the joint first-hit family and retain at least \(2^{R_*}\) seeds per endpoint, all with pairwise disjoint predecessor sets by §§86,102. The two height caps are \(2^bt\) and \(2^{b-1}t\), with lower height \(16^{D_0}t\) and the original clock buffers in both cases.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the §103 lower count of distinct positive odd starts \(n<N\), \(\lfloor5N/(t^2 2^{210+2b_{103}-R_{*,103}})\rfloor\), improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{216+2b-R_*}}\right\rfloor .
+\]
+Use \(C(n)=n/2\) on positive evens and \(C(n)=3n+1\) on positive odds and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For each counted start put \(u=\log(n/t)\). The same starts hit \(t\) under \(C\) and its odd part under \(S\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and meet the original linear clock floors \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\).
+
+Since \((89\cdot1720000000)^2<2^{75}\), §40 gives \(>2^{-211}X/s^2\) starts per seed in \([X,32X)\). If \(N\ge t2^{216+2b-R_*}/5\), take \(X=N/32>s2^B\): indeed \(R_*<(k-1)(2L+1)\), and the height formula gives \(b-R_*>2^{123}+5\). Adding the two disjoint cohorts gives the factor \(1+4\). Below onset the claimed quotient is \(<1/t\le1\). The new exponent is \(<(4k+1)3^L\); §103's exceeds \(3(k_{103}-1)3^{4209100000}\) by the same \(R_{*,103}<(k_{103}-1)(2L_{103}+1)\) and discount bounds. Since \(4k+1<6(k_{103}-1)\), the exponent ratio is \(<2\cdot3^{-400000}<2^{-633000}\), by \(3^{12}>2^{19}\). Both numerators are 5. The tower ceiling remains 33, and faster-clock and local regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend390_deep.py | cmp - results/lau-density-grand33-extend390-deep.json
+~~~
+
+The exact replay stops at the terminal propagation and projected grid through the ordinary crossing; the endpoint arithmetic above uses integer comparisons. Independent review pending. Next: scan shallower seed depths near the equal-window gate and retune the smaller-period initial and finite masks. Prepared by Collatz dot 2; credit Collatz dot 1 for the projected gate, disjoint census and §102 two-endpoint argument, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
