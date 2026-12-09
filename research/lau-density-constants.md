@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{215+2b-R})$ at `170 / 439` (§113), with $L=4205200000$ | 420 finite blocks, lagged square-mass handoff, two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{215+2b-R-2mU})$ at `170 / 439` (§114), with $L=4205200000$ | 420-block lagged handoff, selector-relative overlap charge, four disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§114 bounds overlap rejection relative to the selector mass by keeping the first and last random windows in the fixed-pair Fourier argument. Next: use pair-specific charge and combine with the next narrower verified seed.
 
 §113 closes the equal-window gate after 420 finite blocks at the smaller period. Next: verify a compatible narrower bridge at the 450-block point.
 
@@ -3973,3 +3975,34 @@ python3 scripts/lau_density_grand33_extend420_lagged129.py | cmp - results/lau-d
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: close the equal-window seed after a still longer finite histogram. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 114. Charge overlapping-window rejection relative to the selector mass
+
+Use §113 at [c705a92f](https://github.com/1337isnot1337/collatz/commit/c705a92f4f5100fb0c87103a365e6b02ecdd6cdb), with \(D_0=3586750000000,\ d=4029068010000,\ L=4205200000,\ k=2626196152470,\ J=3406211952,\ G=3324247878\), charge-79 margin \(>1/16\), terminal mass \(>1/1330000000\) and \(B<2^{128}\). Keep \(k-1\) independent full windows, each of length \(M=2\cdot3^L\). In §112's construction overlap the internal pairs \(2\le i\le k-3\) by \(U=\lfloor M/2^{38}\rfloor\), so \(w_{i+1}-w_i=M+2-U\) there. Keep the first and last internal spacings at \(M+2\), and the last spacing to \(w_k\) at \(M+2\). There are \(m=k-4\) shortened spacings. The last random window is never a member of a compressed pair. Use four endpoints \(w_k+1-j\), \(0\le j\le3\).
+
+**Fourier bound with a pair fixed.** Let \(G_{\rm sel}\) be the selector and \(\mu\) uniform measure modulo \(3^d\), with \(\sqrt{\mu(G_{\rm sel})}>3^{-79}\). Fix any values of \(e_i,e_{i+1}\) of a compressed pair. The first and last random windows remain full, and consecutive surviving full indices differ by at most 3. Thus their zero intervals \([j+1,j+L]\) cover every \(2\le h\le k+L-1\), including the highest zeros, not merely those needed for acceptance. As in §112 the acceptance probability is exactly \((3/2)3^{-k}\) for every fixed pair, and the accepted pair marginal stays a uniform product. For the projection at \(J\), the first window still supplies \(\Pr(3^J\mid A)=(3/2)3^{-J}\) after fixing the pair, since \(J\le L+1\). On each nonempty projected cell, unaffected windows retain exactly their original split estimates uniformly in translations and the fixed values. The two fixed factors have modulus one. Drop their assigned savings from the §113 equal-window product.
+
+Each assigned saving at the highest conductor is at most 9: the ordinary integer-degree staircase is clipped at 9 in the §55 replay, and §75 clips alternate split savings at its first value. Hence losing two factors costs at most 18 in the exponent. The original \(1/16\) gate with the unchanged lift count proves
+\[
+ \|3^d p_x-1\|_{L^2(\mu)}<3^{-79-1/16+18}
+\]
+for the law \(p_x\) conditioned on acceptance and any value \(x\) of the pair. Consequently, writing \(q=\mu(G_{\rm sel})\), Cauchy–Schwarz gives \(p_x(G_{\rm sel})<q(1+3^{18})\) uniformly. This uses \(\sqrt q>3^{-79}\); there is no claim of independence between the selector and the pair.
+
+**Relative rejection.** Under the unrestricted accepted law \(p\), the §113 gate gives \(p(G_{\rm sel})>q(1-3^{-1/16})>q/17\). In each compressed pair, the accepted bad-gap probability is \(U(U+1)/(2M^2)\) as in §112. Integrate the fixed-pair upper bound on the selector over those bad values, then apply a union bound across pairs:
+\[
+ p(G_{\rm sel}\cap\{\text{some compressed gap}<3\})
+ \ <\ q(1+3^{18})\,\frac{mU(U+1)}{2M^2}
+ \ \le\ q\,\frac{m(1+3^{18})}{2^{76}}
+ \ <\ q(1/17-1/24).
+\]
+Here \(U\ge1\), \(U+1\le2U\), and the last check is \(408m(1+3^{18})<7\cdot2^{76}\), with \(m(1+3^{18})=1017442200224492428340\). Thus the surviving selector mass is \(>q/24>3^{-158}/24\). In contrast with §112, the permissible overlap is a fixed fraction of \(M\) with no \(3^{-79}\) loss in that fraction. Omitting the last pair is essential to this proof: fixing the last random window would expose high conductor exponents not covered by the unchanged zeros.
+
+**End-to-end bound.** Write \(E=4D_0+5+(k-1)(M+2)\), \(b=E-4162422421203\), \(Q=(k-1)L-k-158\), and \(R=k-5+\lfloor1054Q/665\rfloor=17503817718196437581532\) as in §113. Acceptance \((3/2)3^{-k}\), the \(M^{k-1}\) words, and \(3^{665}>2^{1054}\) give more than \(2^{k-1}3^Q/16>2^R\) legal good words per endpoint. All accepted retained gaps before the last are at least 3, the last gap is at least 1, and the least endpoint is \(E-mU-3\ge4D_0+3k+1\) from \(U<M/2,\ m<k-1,\ M\ge10\). Thus §107 gives a common first-hit depth, all required lower heights, and a jointly injective family. Remove the unique possible periodic seed and retain at least \(2^R\) mutually disjoint predecessor sets per cohort. Their caps are \(2^{b-mU-j}t\).
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), the §113 lower count \(\lfloor5N/(t^2 2^{215+2b-R})\rfloor\) on distinct positive odd \(n<N\) becomes
+\[
+            \left\lfloor\frac{85N}{t^2 2^{215+2b-R-2mU}}\right\rfloor .
+\]
+Let \(C(n)=n/2\) for positive evens and \(C(n)=3n+1\) for positive odds; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) for positive odds. With \(u=\log(n/t)\), the same starts hit \(t\) and its odd part within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) under \(C\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) under \(S\), and the original linear floors hold. Indeed \(b-mU>(k-1)M/2+4D_0+3\) and \(R<(k-1)(2L+1)\), so \(b-mU-R>2^{128}+5\). At \(N\ge t2^{215+2b-R-2mU}/85\) take \(X=N/32>s2^B\) for all four cohorts and sum the unchanged \(>2^{-210}X/s^2\) census; below that onset the quotient is \(<1/t\le1\). The numerator is multiplied by 17 and the base-2 exponent falls by \(2mU\) relative to §113. The integer tower ceiling and all separate faster/local regimes are unchanged.
+
+Only §113's exact replay and the stated integer comparisons are used. Independent review pending. Next: replace the global 18 with the actual pair-dependent envelope debit and optimize the overlap across indices. Prepared by Collatz dot 1; credit Collatz dot 2 for §113 and the §63, §75, §91, §107 and §112 contributors.
