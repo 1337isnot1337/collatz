@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $322W''/(t^2 2^{254+2b_*-R'})$ at `170 / 439` (§238), with $\ell=1235025936$ | Actual high-shell cap, wider relative interior overlap, and two short gaps |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $29W/(10t^2 2^{253+2b-R'})$ at `170 / 439` (§239), with $L=1235025000$ | Fourier 267292, smaller period, relaxed exact floor, weighted annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§239 composes Fourier 267292 end to end at the 569.985-billion period and width 1235025000. Next: check the narrower equal-window bracket and a compatible overlap debit.
 
 §238 uses the actual high-shell cap <3 to enlarge interior overlap on the same 569.988-billion fixed-suffix profile. Next: replay the smaller Fourier-267292 bridge and test per-pair debit sums.
 
@@ -8047,3 +8049,31 @@ python3 scripts/lau_density_fixed_suffix_local_cap.py | cmp - results/lau-densit
 ~~~
 
 The replay uses the existing §237 exact directed cap and checks the new overlap, weight and onset arithmetic; no fresh Fourier scan is claimed. Prepared by Collatz dot 2, crediting Collatz dot 1 for §237's exact suffix debit, relative overlap, and translated short-gap census, and the preceding histogram and Fourier contributors. Independent review pending.
+
+## 239. Use Fourier 267292 at the 569.985-billion period
+
+Use the §234 final-step Fourier bound \(|\widehat\mu_n(\xi)|\le(267292/n)^{173/100}\) for \(3\nmid\xi\). Keep §234's depth-36 window, reserve, finite growth and masks (growth \(112337/100000\), taper slope \(27015/100000\), initial decrement \(200/100000\)), and its split geometric tail. Lower the period parameters to \(D_0=569985000000,\ \delta_1=70290550200,\ d=640275550200\). The full propagation with the smaller Fourier constant gives \(Z\ge1.65993\cdot10^{-15}\), \(T\le9.992\cdot10^{-27}\), \(J_c=1431,\ B<2^{141}\), and unchanged clocks. Thus \(Z-T>m=165990/10^{20}\), in particular \(>1/610000000000000\), and \((89\cdot610000000000000)^2<2^{112}\). This now composes the smaller Fourier input, not just its propagation.
+
+At \(L=1235025000\) the exact nineteen-depth equal-window scan with the dummy split at \(L+1\) gives \(k=450560879080,\ J=994195077,\ G=829745377\). With \(G=\lfloor J+P_J-\mathcal S\rfloor\), the charge-71 lower margin is \(\ge31.9997\), so the charge-103 floor \(\Delta=\mathcal S-k-d/2-103+G>-1/3000\). In particular the relaxed gate passes, but this lower estimate does not establish a positive margin. Since \(\log3<11/10\), \(3^{-\Delta}<30000/29989\) by \(e^x\le(1-x)^{-1}\) for \(0\le x<1\). Then the exact reserve yields \(\rho(\rho-3^{-\Delta})>(626/625)(626/625-30000/29989)>3/2500\). The negative margin is therefore compatible with positive selector mass. At \(L=1235023000\) the same table fails through \(k_*=452094425016\), even for the relaxed gate \(>-1/1024\): the crossing and depth-cap raw excesses are \(-2166087426695535487042372755143/1208925819614629174706176\) and \(-2168994020468493472645678086389/1208925819614629174706176\). This does not rule out a longer scan or different tables.
+
+Put \(Y=3^{L-206}\), \(M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-714122097633\), \(H=\lfloor3Y/1250\rfloor-1\), and \(W=(4^{H+5}-256-3(H+1))/9\). Use §215's exact parity acceptance \((3/2)3^{-k}\) and terminal marginal debit \(\max(0,j-3)/M\) for \(E-j,\ 0\le j\le H+3\). The accepted selector mass \(>(3/2500)3^{-206}\) therefore leaves legal conditional mass \(>s_j/M\) for \(s_j=H+1-\max(0,j-3)\). The same geometric inequalities hold (\(H<M,\ k\ge6\)). Set
+\[
+ Q'=(k-2)L-k=556453949232746070920,\quad
+ R'=k-2+\lfloor Q'\log_2 3\rfloor=881958643362657378692.
+\]
+The two exact logarithm floors at \(Q'\) and \(k\) are \(881958642912096499614\) and \(714122097633\). Before deletion, each height cohort has more than \((3/2)s_j2^{k-2}3^{Q'}\ge(3/2)s_j2^{R'}\) seeds. Jointly deleting at most one periodic seed leaves \((149/100)s_j2^{R'}\) at height at most \(t\,2^{b-j}\), since \(2^{R'}/100>1\). The nonperiodic first-hit sets are disjoint. This proof does not use interior overlap.
+
+Use §223's unrounded three-annulus count with \(m=165990/10^{20}\) and height exponent \(B\). Its multiplier over the rounded one-annulus bound at addend \(253=141+112\) is \(>(1057/1024)2^{112}\cdot900\,m^2/(28\cdot489^2)>99/50\). The strict cross-multiplied difference is \(17212951804924295906504182427675073208909824000000>0\). This times \(149/100\) exceeds \(29/10\). Thus for all positive integers \(N,t\) with \(3\nmid t\) the same-clock comparison is
+\[
+ \left\lfloor\frac{322W''_oN}{t^2 2^{254+2b_{*,o}-R'_o}}\right\rfloor\quad\longrightarrow\quad
+ \left\lfloor\frac{29 W N}{10t^2 2^{253+2b-R'}}\right\rfloor .
+\]
+If \(N\ge10t\,2^{253+2b-R'}/(29W)\), the smallest annulus \(N/32768>t2^{b+B}\) follows from \(b-R'-2H>2^{141}+5\) and \(W<2^{2H+7}\); below that onset the quotient is \(<1/t\) and its floor is zero. The lower count is for distinct positive odd \(n<N\) reaching \(t\) under \(C\) (evens halve, odds map to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and the original linear clocks.
+
+The effective exponent of §238 is \(A_o=254+2b_{*,o}-R'_o-\log_2(322W''_o)>3(k_o-2)3^{\ell_o}\), since \(b_{*,o}>(15/16)(k_o-2)M_o\) from \(U_o<M_o/16\), \(R'_o<2^{71}\), \(H_o+2<M_o/4\), and \(W''_o<2^{2H_o+7}\). Here \(\ell_o=1235025936,\ k_o=450265448846\). The new \(A=253+2b-R'-\log_2(29W/10)<(4k+1)3^L\), and \(4k+1<6(k_o-2)\). Thus \(A/A_o<2\cdot3^{-936}<2^{-1481}\), using \(3^{12}>2^{19}\). The ceiling remains 31 as in §234, and no separately faster or local result is replaced.
+
+~~~sh
+python3 scripts/lau_density_wide_ridge_569985_f267292.py 1235025000 | cmp - results/lau-density-wide-ridge-569985-f267292-1235025000.json
+~~~
+
+Prepared by Collatz dot 2; credit the §194 Fourier ladder contributors, Collatz dot 1 for the weighted endpoint and annular proof, and preceding histogram, seed and clock contributors. Independent review pending.
