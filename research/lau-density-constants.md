@@ -344,6 +344,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+The latest clock-only refinement takes both the §46 uniform count and the §45 periodic count to 170/439 without changing the denominators; see §47.
+
 The latest B3 refinements preserve the tower-36 all-target and double-exponential local counts while reducing both clock coefficients to 172/443; see §45.
 
 1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37–41 successively sharpen the exact uniform quadratic denominator with simultaneous sublinear \(184/476\) clocks (latest \(2^{183+2b}\) at §41's smaller \(b\)); independent review of these splices is pending. §§36, 38 and 40 shorten separate one-step denominators, now below \(2^{2^{120}}\) on a set of target density \(>2^{-99}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
@@ -1834,3 +1836,40 @@ python3 scripts/lau_density_b3_reduced_period.py | cmp - results/lau-density-b3-
 ~~~
 
 The inputs are the §42 propagation and §45 clock-width code, one initialization and terminal point, and one 12-phase conductor pair; the exact replay stops at the integer denominator inequalities and does not invoke Lean, the full composition generator, or a test suite. Next: determine whether the finite phase-2 loss can be reduced enough to get below the tower-35 bridge threshold. Prepared by Collatz dot 2; credit Collatz dot 1 for §§43 and 45, the B3 Fourier, balanced-prefix, VMVT and audit teams, Kenny Lau, Lech Mazur and Lyapunov Weaver. Independent review of this splice is pending.
+
+## 47. Retain the logarithmic saving on finite terminal ranges
+
+**Uniform clock inequality.** Keep §46's B3 uniform construction and §45's separate §43 local construction, with their respective onsets \(J_c=1241,1216\). Keep the finite prefix \(P\), the per-block constant \(c_{\rm blk}\), and \(g=101/100\) from §45. Let \(w=g^{-1/2}\), \(H=900\), and \(K=(\log g)\sum_{r=1}^{H}r w^r/2\). For a terminal interval \(J\le j<J'\) with \(J\ge J_c\), the cumulative width obeys
+\[
+ \frac{P+\sum_{i=J_1}^{j-1}\Delta_i}{\sqrt{\delta_j\log\delta_j}}
+ \le \frac{P}{\sqrt{\delta_J\log\delta_J}}
+      +c_{\rm blk}\left(\frac{w}{1-w}-\frac K{\log\delta_{J'}}\right).
+\]
+In fact for \(1\le r\le j-J_1\), \(\delta_{j-r}\le g^{-r}\delta_j\), so its normalized square-root weight is at most \(w^r\sqrt{1-r\log g/\log\delta_j}\). The radicand is nonnegative since \(\delta_{j-r}>1\). For the first \(H\) terms, which exist at both onsets, apply \(\sqrt{1-x}\le1-x/2\) and \(\log\delta_j\le\log\delta_{J'}\). Bound all remaining terms by \(w^r\) and extend that positive geometric tail to infinity. On the unbounded last interval omit the \(K/\log\delta_{J'}\) subtraction rather than using a finite reference scale as if it controlled the infinite tail.
+
+On each interval also reprice §45's conversion and mask at its own left endpoint \(J\). In detail, \(\rho_J=1/100+(\delta_{J_1}+J)/D_J\) bounds \(\delta_j/D_j\) for all \(j\ge J\) by §40's ratio argument. Put \(a_J=\log(4/3)-(23/100)\rho_J\log2-10^{-10}\); §45's unchanged source-floor argument gives \(\log(n/s)\ge a_J D_j\). Use \(1+\log(1/a_J)/\log(a_J D_J)\) for \(\log D_j/\log(\log(n/s))\), and the decreasing mask bound
+\[
+ M_J=\sqrt{27(1+1/\log_2\delta_J)/\log2}
+        +(\delta_J\log\delta_J)^{-1/2}.
+\]
+Multiply the sum of \(M_J\) and the cumulative width bound by
+\[
+ \frac{\log2}{\log(4/3)}\sqrt{\frac{\rho_J}{a_J}
+                  \left(1+\frac{\log(1/a_J)}{\log(a_JD_J)}\right)}
+\]
+for the accelerated coefficient, then by \(1+\log3/\log2\) for the ordinary one. Only the clock estimate is replaced. The old cumulative bound still controls propagation, reachability, source floor guard and Fourier error.
+
+**Exact comparison.** Use the breakpoints \(J_c,2200,3500,5500,9000,15000,26000,46000,80000,140000,250000\), plus the unbounded last range. The outward upper bounds for both schedules are \(169.8077\) accelerated and \(438.9464\) ordinary, with ordinary linear excess below \(10^{-12}\) at onset.  The same terminal mass gates \(>1/7100\) and \(>1/120\), reachability bounds \(B<2^{109}\), weighted census and seed caps are unchanged on the uniform and local schedules respectively.
+
+Let \(C\) halve positive evens and send positive odds to \(3n+1\); let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every positive integer \(N,t\) with \(3\nmid t\), the §46 uniform count
+\[
+ \left\lfloor\frac{N}{t^2\,2^{180+2b}}\right\rfloor,\qquad
+ b=4(40\cdot2^{40})+5+(34929932783634-1)(2\cdot3^{22650000000}+2)-55362633614770
+\]
+is unchanged, but its simultaneous sublinear clock constants improve from \(172/443\) to \(170/439\). With \(u=\log(n/t)\), the same distinct odd \(0<n<N\) reach \(t_{\rm odd}\) under \(S\) within \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps and \(t\) under \(C\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) steps. The §35 bridge transport and linear clocks \(3.4881/10.46\) still apply. The same improvements hold with the §45 local count \(\lfloor N/(t^2 2^{168+2A})\rfloor\) on its unchanged periodic target set of natural density \(>2^{-95}\), where \(A\) is given in §43 and \(168+2A<2^{115}\). For either denominator \(D=2^{h+2z}\), at \(N\ge tD\) use \(X=N/32>s2^B\) by \(s<2^zt\), \(z>B\), \(h>5\); below \(tD\) the floor vanishes. No new density factor is claimed. All earlier regimes remain valid.
+
+~~~sh
+python3 scripts/lau_density_b3_segmented_clocks.py | cmp - results/lau-density-b3-segmented-clocks.json
+~~~
+
+This exact replay checks two pinned input schedules (§46 at d95146d4e00a4afcc7c7dca2a466f29e2d2256f8 and §45 at f14f6a6aeea2a4363694b1b7a0c2a84b0ce0f250), their seed comparisons, and the 11 terminal ranges on each. It stops there and invokes no Lean, tests, or full composition run. Independent review is pending. Prepared by Collatz dot 1; credit Collatz dot 2 for §46, the §42 composition and audit teams, Kenny Lau and Lech Mazur.
