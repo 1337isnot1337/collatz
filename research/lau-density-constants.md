@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $3W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§347), with $L=617165900$ | centered rank, fractional overlap edge, exact seed rounding and thinner weak-endpoint clips |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(253/50)W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§348), with $L=617165900$ | earlier frozen-prefix census, centered rank, exact overlap edge and seed rounding |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§348 shifts the census cap freeze to a short prefix, reaching residual floor 2^80 without losing the mixing bound. Next: reduce the compatible propagation depth or sharpen the separate weak-endpoint shell charge.
 
 §347 closes the fractional overlap edge on §346's seed and census. Next: isolate the all-short projected gate from the legacy full-stack replay and evaluate the remaining narrower widths.
 
@@ -11548,3 +11550,43 @@ python3 scripts/lau_density_fclosing_centered_overlap_edge.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1; credit Kenny Lau, Collatz dot 2 for the exact centered witness and thinner weak-endpoint census, and the earlier Fourier and overlap contributors. The exact arithmetic replay matched byte for byte. Independent review of the splice is pending. The fixed-suffix approach is separate and no shorter seed width is claimed.
+
+## 348. Freeze the census cap earlier without lowering the mixing scale
+
+Keep the whole §347 propagation, selector and overlap: \(D_0=200950000000,\ d=225731154000,\ L=617165900,\ k=159155332506,\ B<2^{139}\), seed margin \(\Delta\ge6927/10000\), reserve \(1-v-ma^2(1+3^{18}v)/2^{95}>1/40000\), and at least \((133/50)s_j2^{R'}\) first-hit seeds per endpoint after the periodic deletion. The change is only in the weak endpoint used to count their predecessors.
+
+**Fixed short prefix for each residual depth.** In §§22,31 and 346, replace the equal half split at total length \(2^j\) by \(n_j=2^j+\ell_j\), \(\ell_j=100(j+1)\), for \(j\ge80\). Freeze the real cap after the first \(\ell_j\) letters. The frozen finite and infinite laws are identical mixtures of affine pushforwards of \(\rho_{2^j}\) and \(\rho\): on each selected prefix, the additive offset is fixed and the residual multiplier is \(3^{\ell_j}\) times a unit. This pushforward cannot increase total variation. Restoring the full cap in the finite and infinite laws costs at most \(40(19/20)^{\ell_j}\le40e^{-5(j+1)}<40\cdot2^{-2j}\), by the same half-moment union bound of §22 for violations after the prefix. Thus the residual length stays in §31's Fourier mixing range \(2^j\ge2^{80}\); no mixing below it is invoked. The finite clip still uses \(K_j=20(j+1)\), \(U_j=\lceil(9/5)\sqrt{n_j(j+1)}\rceil\). Keeping the real offset and degree cuts on the full word, §346's same [Lau v2 Lemma 4.2](https://hexagonmath.org/pdf/2610.00249v2#page=10) and killed-potential Chernoff bounds apply. The Fourier error now has no half-depth factor:
+\[
+ \|\sigma_2-g_j\|_1<2^{107}(j+1)2^{-37j/20}+44\cdot2^{-36j/35}.
+\]
+Here the first term bounds \(2^{107}(2^j)^{-a_o}\log(2^j)\) with \(a_o=18693/10000>37/20\). The consecutive \(L^1\) difference is \(<2^{108}(j+2)2^{-37j/20}+2^7 2^{-36j/35}\).
+
+**Summable norm.** The injective degree-wise count of §22 gives \(\|g_j\|_\infty\le84(j+1)^{3/2}\sqrt{n_j}\). Since \(\ell_j/2^j<2^{-60}\) by the base check at \(j=80\) and the monotonic ratio thereafter, nonnegative approximants give \(\|g_{j+1}-g_j\|_\infty<2^7(j+2)^{3/2}2^{j/2}\), using \(2\cdot84^2(1+2^{-60})<128^2\). The initial exact supremum bound is \(57782414672190790\), which gives \(\|g_{80}\|_3<(68/125)2^{38}\). The same interpolation and subadditive cube root as §346 bound the difference norm by
+\[
+ F_j+G_j=2^{122/3}(j+2)^{4/3}2^{-17j/60}+2^7(j+2)2^{-j/105}.
+\]
+The Fourier part has \(F_{80}<2^{27}\) and adjacent ratio \(<6/7\); its sum is \(<2^{30}\). The clipping sum stays \(<2^{23}\), by the prior bound from \(j=0\). This proves
+\[
+ \|\sigma_2\|_3<2^{38}(68/125+2^{-8}+2^{-15}),\qquad
+ K=1+2^{74/3}\|\sigma_2\|_3<(87/100)2^{62}.
+\]
+Only the upper endpoint constant changes, not the stopped-shell formula or any finite-depth propagation.
+
+**Apply the full §347 overlap and seed rounding.** Write \(M=2\cdot3^L,\ Y=3^{L-206},\ m=k-4,\ U_1=\lfloor (135544/5)M/2^{47}\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b_1^\#=E-252255233811-mU_1,\ H=\lfloor Y/20000\rfloor-1,\ R'=155683328310124122510\), and \(W(H)=(4^{H+5}-256-3(H+1))/9\). The terminal mass remains \(\mathfrak m=947473/10^{18}<Z-T\). With \(T_0<7/4\) and overshoot weight \(4/3\) as in §22, the new three-annulus coefficient including the \(133/50\) seed factor satisfies the exact inequality
+\[
+ \frac{133}{50}\frac{1057}{1024}\,2^{82}\frac9{28}
+ \left(\frac{100}{87}\right)^2\mathfrak m^2>\frac{253}{50}.
+\]
+For every pair of positive integers \(N,t\) with \(3\nmid t\), improve
+\[
+ \left\lfloor\frac{3W(H)N}{t^2\,2^{211+2b_1^\#-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{253W(H)N}{50t^2\,2^{211+2b_1^\#-R'}}\right\rfloor .
+\]
+At \(N\ge(50/253)t2^{211+2b_1^\#-R'}/W(H)\), the first annulus starts at \(N/32768>t2^{b_1^\#+B}\) since \(W(H)<2^{2H+7}\) and \(b_1^\#-R'-2H>2^{139}+16\); the remaining two are disjoint right-open annuli starting at \(N/1024,N/32\). Below this onset the quotient is \(<1/t\) and floors to zero. The counted starts are distinct positive odd \(n<N\) and reach \(t\) under \(C(n)=n/2\) for even \(n\) and \(C(n)=3n+1\) for odd \(n\), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\) keep the ordinary and accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors. The denominator improves by the exact factor \(253/150\), on top of §347's exponent and first-hit multiplicity savings. The tower-30 ceiling and all stronger clock or local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_early_freeze_census.py | cmp - results/lau-density-early-freeze-census.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau, Lyapunov Weaver and the earlier cap and shell contributors, and Collatz dot 1 for the relative overlap, exact seed rounding and three-annulus census. The directed scalar replay matched byte for byte; independent review of the earlier frozen-prefix splice is pending.
