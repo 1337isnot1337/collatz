@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§76), with $L=4519500000$ | Atomic degree tails and full-product monotone conductor envelopes; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§77), with $L=4519320000$ | Atomic degree tails and shared greedy W1 paths across splits; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§77 combines §74 propagation with shared greedy W1 paths at multiple split depths. Next: optimize the amended gate over admissible seed lengths.
 
 §76 combines §74 propagation with the §75 full-product envelope. Next: retune W1 jointly by degree and split depth.
 
@@ -2771,3 +2773,25 @@ python3 scripts/lau_density_grand33_atomic_full_envelope.py | cmp - results/lau-
 ~~~
 
 The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: improve the ordinary and alternate Weyl savings by reusing the W1 path across split depths and selecting the stop point separately for each geometry. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+
+## 77. Reuse each greedy W1 path across Weyl split depths
+
+Keep §74 atom-ratio propagation and §76's full-product gate. The comparison baseline is §76 at ac84ae3461852df3f74343ab2e67a98331332f2e, with \(L_0=4519500000\), \(k_0=3173187243216\), and \(D_0=4000000000000,\ d=4492800000000\). The previously rounded alternate splits used a fixed 24-phase W1 schedule. This check additionally uses the exact §61 greedy schedule at the alternate depth ratios \(49/100,51/100,53/100,55/100,57/100\).
+
+For an integer degree \(v\), the greedy choices of shifts and the state updates \((s_T,D_T)\) of §61 depend only on \(v,T\), not on the W2 geometry. Here \(s_T\) is the W1 variable count, \(D_T\) the integer numerator of its certified progress, and \(U=2^{48}\) its precision. For a Weyl split depth \(D\), use its own exact arithmetic saving \(A_v(D)\) and \(a_D=\lfloor(L-(D-1)-60)/2\rfloor\). At a step \(T\), its §61 surrogate is proportional to
+\[
+ \frac{[\,2A_v(D)-2(v(v+1)+1)a_D\,]U+4a_DD_T}{s_T^2}.
+\]
+Evaluate the same path once per degree, maintaining the maximizing \(T\) separately for each split by cross multiplication. In ties retain the first \(T\). This gives the same schedule choice as repeating the §61 scan separately, because all updates producing the candidate states are independent of the split. Caching only the selected states avoids storing all paths. The replay charges the full logarithmic costs for each chosen state, takes the larger certified saving of the greedy and rounded 24-phase paths, and rounds down before the §75 monotone envelope. It does not use the surrogate itself as a proved lower saving. The base split is computed the same way as in §61; the other alternate splits remain rounded-only.
+
+The all-factor eligibility check and ordinary fallback below \(m_3+1\) are unchanged. With \(\mathcal S=\sum_{x=d+2}^{d+k}B_L(x)\), the single strict gate remains \(\mathcal S-k-d/2-71+G>0\), where \(G\) is the floored maximized full-product credit of §75. The replay uses the base unit crossing for \(k\), without claiming it optimizes the new margin.
+
+**Exact choices.** At L=4519320000, the fixed base crossing k=3172881925824 selects J=3660649152 and G=3653694848. The strict gate margin exceeds 1.88540e+7. The seed log discount is 5028898871646. The receipt lists the exact depth grid and the top-conductor segments used. At \(L=4519000000\) the base crossing \(k=3172339138992\) selected \(J=3660389952,\ G=3653395172\), but the gate missed by more than \(1133446823\). To reproduce the obstruction, pass \(4519000000\) as the script argument; the failed gate reports an exact rational. This is not a lower bound on \(L\) for other depths or \(k\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{202+2b_0})\rfloor\) to \(\lfloor N/(t^2 2^{202+2b})\rfloor\). Here \(b_0\) is the §76 seed exponent and \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Let \(C(n)=n/2\) on positive evens and \(3n+1\) on positive odds, and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same \(n\) reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively; the original floored linear clocks hold too. For \(N\ge t2^{202+2b}\), let \(X=N/32\). The §43 seed height gives \(s<2^bt\), so \(X>s2^B\) because \(b>2^{110}>B\). The §74 census yields \(>2^{-197}X/s^2\) starts in \([X,32X)\). Below onset the floor counts zero because its quotient is \(<1/t\). The exact checks \(202+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_0\), and \(k<2(k_0-1)\) imply \(8k3^L<4(k_0-1)3^{L_0}<202+2b_0\). Keep the separate stronger local and faster-clock results.
+
+~~~sh
+python3 scripts/lau_density_grand33_atomic_shared.py | cmp - results/lau-density-grand33-atomic-shared.json
+~~~
+
+The deterministic replay stops after one §74 propagation, the base conductor unit crossing, the full-product split grid including the five shared-path alternate depths, and the exact census comparisons. It invokes no Lean, test suite, CI or full generator. Independent review is pending. Next: select (k) by the first strictly positive amended gate rather than the base unit crossing. Prepared by Collatz dot 1; credit Collatz dot 2 for §74, Robbins for the atomic inequality, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
