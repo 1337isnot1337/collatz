@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $552W''/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§232), with $\ell=1235034936$ | Translated suffix with two legal short gaps |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $550W''/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§233), with $\ell=1235031936$ | Exact removed Fourier factor, wider split grid, signed tail, and two short gaps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§233 combines the actual omitted factor and short-gap census at width 1235031936. Next: narrow the verified bracket with the same all-short table and port any compatible smaller period.
 
 §232 lowers the translated-suffix gap cutoff from 3 to 1 and improves §231 by more than a factor of 16 at the same width. Next: carry the two-short-gap estimate to a narrower compatible certificate.
 
@@ -7820,3 +7822,43 @@ At \(N\ge t2^{251+2b_*-R'}/(552W'')\), \(X=N/32768>t2^{b_*+B}\), using \(W''<2^{
 These are distinct positive odd \(n<N\) hitting \(t\) under \(C(n)=n/2\) for even \(n\) and \(3n+1\) for odd \(n\), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), the clocks remain \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) ordinary and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) accelerated, as well as the original linear floors \(10.46u,3.4881u\). The coefficient improves by strictly more than 16 at the same width, with the tower-31 ceiling and all separate faster and local results preserved.
 
 No Fourier or propagation computation changed. The arithmetic input is the pinned §231 replay; the new bounds and weight identity follow from the displayed rational inequalities and finite sum. Prepared by Collatz dot 1 from a companion research pass, crediting Collatz dot 2 for §231 and the preceding seed, first-hit and clock contributors. Independent review of the two-short-gap splice is pending.
+
+## 233. Use the actual removed Fourier factor at width 1235031936
+
+The §227 exact debit is now checked on the compatible §232 translated suffix. Use \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ \kappa=103,\ B<2^{141}\). Keep the same finite histogram and selector reserve \(\rho=3^{103}\sqrt{q_*}>1\), and use the compatible §229 signed degree tail with \(Z-T>442150/10^{20}\). This tail changes only the infinite degree debit and not the finite selector or the Fourier input.
+
+**Exact debit inside the floor.** At nominal \(L=1235032000\) and actual \(\ell=L-64=1235031936\), take \(k=451091141167,\ J=994200712\). The all-short grid uses depths \(1+\lfloor p(L-60)/200\rfloor\) at \(p=134,138,142,146,150,154,156,157,158,159,160,161,162,163,164,166,170,174,178\), with the ordinary depth also present. Let \(\mathcal S,\ P_J,\ \Sigma\) be the directed ordinary sum, high product saving and low-shell surplus of §227. After fixing the last factor \(i=k-1\), the missing summand of the high product is at \(x=d+2\); all depths are eligible there since \(J-k+2\le0\). Subtract the assigned directed summand \(D_{\rm last}\) from \(P_J\) before flooring. The monotone, conductor-wise table supplies a bound for each retained factor separately, not just for the full product, so their original directed savings can still be summed. Keep the conservative two cap-9 losses in the lower shell, so \(\Sigma>18\) remains sufficient. The replay gives
+\[
+ D_{\rm last}=\frac{440238600954275504744425}{2^{77}},\qquad
+ G_*=\lfloor J+P_J-D_{\rm last}-\mathcal S\rfloor=837249043,
+\]
+\[
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{313212759022371553558293}{2^{79}}>\frac{259}{500},\qquad
+ \Sigma=\frac{2400671434166919921311441727628852381}{2^{80}}>18 .
+\]
+The same row with the cap-9 credit would substitute \(837249036\) and fail even the relaxed lower threshold. The exact search checks the directed floor at each selected witness and still requires the inherited outer guard for a positive receipt. The inherited pre-compression tier and tower labels in the receipt are not the theorem below. At nominal width \(1235030000\) this widened grid has raw peak \(-3492728929240874812148256008139/2^{80}\): before subtracting any nonnegative last-factor saving or applying the floor, it already falls short of \(-1/1024\). The claim concerns the stated nineteen evaluated projection cutoffs and the scanned shell-legal range, not all possible depths, cutoffs, or widths.
+
+**Reserve and two short gaps.** Since \(\ln 3>549/500\), set \(x=(259/500)(549/500)\). The positive cubic truncation gives \(3^{-\delta}<(1+x+x^2/2+x^3/6)^{-1}\). In units \(3^{-206}\), the conditional selector mass exceeds \(\rho(\rho-3^{-\delta})>1-(1+x+x^2/2+x^3/6)^{-1}=23786730960207957/55036730960207957>43/100\). The cross-multiplied gap for the last step is \(12093664731853549>0\).
+
+Take \(a=k-2,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)\), \(b_*=E-(M-1)-714962543157\), \(Y=3^{\ell-206}\), and \(H=\lfloor43Y/50\rfloor-1\). The exact high/low estimate is uniform under the fixed choices \(e_{a+1}=w-j,\ e_k=w-j+g\) for \(0\le j\le H+2,\ 1\le g\le4\). The §230 acceptance-only marginal for \(e_a\) is uniform; complete periods through coordinate \(k-3\) cover conductors through \(k\) because \(\ell\ge3\). As in §232, accepting both final gaps as short as 1 costs at most \(\max(0,j-2)/M\), and gives legal mass \(>s_j/M\), \(s_j=H+1-\max(0,j-2)\). The final random gap is at least 3 and all earlier states exceed \(t_{\rm odd}\); the §232 lower bounds on the two final states and its affine-offset bound therefore apply. The smallest terminal \(w-H-1>4D_0+3k+1\) since \(H+2<M/4\).
+
+Arithmetic acceptance remains \((3/2)3^{-k}\), so each pair has more than \(s_j(3/2)2^{a-1}3^{Q'}\) legal words, \(Q'=(k-3)\ell-k=557111964933133072337\). The §208 exact log enclosure gives \(\lfloor k\log_2 3\rfloor=714962543157,\ \lfloor Q'\log_2 3\rfloor=883001573122095664437\), fractional part \(>299/1000\). In particular \(3^{Q'}/2^{\lfloor Q'\log_2 3\rfloor}>123/100\) by \(2^{299}100^{1000}>123^{1000}\). With \(R'=883001573573186805601\), the §232 joint deletion leaves at least \((46/25)s_j2^{R'}\) nonperiodic seeds per pair after deleting at most one periodic seed. The integer first-hit argument recovers both short gaps and excludes overlap; seed heights are at most \(2^{b_*-j+g-4}t\).
+
+**Same-clock count.** Put \(W''=16(4^{H+2}-3H-7)/9+5(H+1)<2^{2H+7}\). The §230 three half-open annuli \(X=N/32,N/1024,N/32768\) retain their multiplier \(>88/25\) on the same signed-tail mass, and the four \(g\) weights sum to 85. Thus \(85(88/25)(46/25)>550\) gives the same-hypothesis comparison
+\[
+ \left\lfloor\frac{552W''_{232}N}{t^2\,2^{251+2b_{*,232}-R'_{232}}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{550W''N}{t^2\,2^{251+2b_*-R'}}\right\rfloor .
+\]
+This holds for all positive integers \(N,t\) with \(3\nmid t\), with the exact left-hand parameters in §232. For \(N\ge t2^{251+2b_*-R'}/(550W'')\), \(N/32768>t2^{b_*+B}\) by \(b_*>(k-2)M,\ M>2^{145},\ R'<2^{71},\ H+2<M/4\), and \(550\cdot32768<2^{25}\). Otherwise the quotient is \(<1/t\le1\), so the floor is zero.
+
+The counted starts are distinct positive odd \(n<N\) hitting \(t\) under the ordinary map \(C\) (evens halve, odds go to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), the ordinary and accelerated clocks remain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), along with the original linear floors.
+
+The old effective base-2 denominator exponent exceeds \(3(k_{232}-2)3^{\ell_{232}}\), because \(b_{*,232}>(k_{232}-2)M_{232}\), \(W''_{232}<2^{2H_{232}+7}\), \(H_{232}+2<M_{232}/4\), and \(R'_{232}<2^{71}\). The new exponent is \(<(4k+1)3^\ell\) by the same explicit additive bounds as §225, and \(4k+1<6(k_{232}-2)\). Hence its ratio to the old exponent is \(<2\cdot3^{-3000}<2^{-4749}\), because \(3^{12}>2^{19}\). Tower 31 and the separate faster and local regimes stay unchanged.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_exact_debit.py 1235032000 | cmp - results/scan-shift-q36-t31-569993-tail-exact-wide-1235032000.json
+python3 scripts/lau_density_fixed_suffix_exact_debit.py 1235030000 | cmp - results/scan-shift-q36-t31-569993-tail-exact-wide-1235030000.json
+~~~
+
+Prepared by Collatz dot 1; credit Collatz dot 2 for the shared wider-depth idea and signed degree mass, a companion research pass for the two-short-gap geometry, and the previous seed, histogram, first-hit and clock contributors. Independent review of the new exact debit and composition is pending.
