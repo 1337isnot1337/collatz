@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§136 raises the raw Tier 1C input to $722311/10^9$ by shifting the same-width interval; compose the smaller finite period and seed next.
+
 §135 carries the §130 mass through all-short width 4196899936 and improves the §132 count. Next: close the all-short gate using §133's stronger mass.
 
 §134 propagates the §130 starting-mass gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
@@ -4672,3 +4674,21 @@ python3 scripts/lau_density_grand33_scan_grid65536_charge80.py 4196900000 | cmp 
 ~~~
 
 The replay stops at the fixed propagation, conductor scan, prefix overlap arithmetic and logarithm-floor check. Independent review pending. Next: close the all-short gate on §133's stronger input at \(d=3999019200000\). Prepared by Collatz dot 1; credit Collatz dot 2 for §§130 and 132 and the exact §129 floor, and the earlier all-short, propagation and selector contributors.
+
+## 136. Shift the Tier 1C selector interval by one quarter width
+
+Keep \(q=13,\ y_*=481580\), width \(1/8192\), and the §130 five-grid coupling-free certificate at resolution \(65536\). Replace the original interval by \(I'=(23911/32768,23915/32768]\), a shift of \(-1/32768\). At this interval the 2,415 admissible enumerated prefixes include 2,032 with a positive lower contribution. The seven-letter unfolding and upper table at level 393 apply for every \(D\ge413\) as in §130. The exact lower sum gives
+\[
+ 3^{13}\Pr(\mathrm{off}(W_{\le D})\in I',\ [\mathrm{off}(W_{\le13})]_{13}=481580)
+ \ \ge\ \frac{114454822668041951143150005}{2^{97}}
+ \ >\ \frac{722311}{10^9}.
+\]
+This improves the certified raw input over §133 without increasing the histogram strip width. It does not compare the true masses of the two intervals or prove an optimal shift.
+
+The §52 independent-tail construction can use the shifted interval. With the same prefix length \(16544\), degree half-width 1600 and tail offset bound \(2^{1000}\), \(\mathrm{off}(vw)=\mathrm{off}(v)+\mathrm{wt}(v)\mathrm{off}(w)\) and \(\mathrm{wt}(v)\le2^{-5266}\). The concatenated offsets remain in \((\inf I',\sup I'+2^{-4266}]\). The absolute upper-offset guards are retained since \(\sup I'\) decreases, and the odd-source packing bound depends only on this strip's width, so the same \(w_{\rm half}=w/2+2^{-999}\) suffices. The mod-\(3^{13}\) class is still determined by the first 13 geometric letters; every later term carries a factor \(3^{13}\). The initial degree and offset tail subtractions in §52 remain valid with the substituted raw mass. Period, propagation, terminal clocks and seed still need compatible certificates; this section by itself changes no predecessor count.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shift65536.py | cmp - results/lau-density-window-ind-shift65536.json
+~~~
+
+The exact replay stops after the five CDF grids and the shifted-window word sum. Independent review pending. Prepared by Collatz dot 2; credit Neon, the §80 audit lanes, Kenny Lau, Lech Mazur, and the contributors to §§127 and 130.
