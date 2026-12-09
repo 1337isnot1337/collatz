@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5W/(2t^2 2^{254+2(b-mU)-R'})$ at `170 / 439` (§236), with $L=1235030000$ | Interior window overlap with a debit relative to the selector and weighted census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $322W''/(t^2 2^{254+2b_*-R'})$ at `170 / 439` (§237), with $\ell=1235025936$ | Exact removed factor, relative interior overlap, and two short gaps on the smaller ridge |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§237 closes actual width 1235025936 by composing the exact suffix debit, relative overlap, and two short gaps on the 569.988B ridge. Next: replay the midpoint and compare compatible smaller-period profiles.
 
 §236 compresses interior windows on the 569.988B ridge using a pair-conditioned debit relative to the selector. Next: check the smaller-width exact-debit profile and its joint compatibility with the overlap bound.
 
@@ -7972,3 +7974,37 @@ python3 scripts/lau_density_ridge569988_relative_overlap.py | cmp - results/lau-
 ~~~
 
 The replay verifies the rational loss, reserve and census arithmetic; no new Fourier or propagation scan is required. Prepared by Collatz dot 1; credit Collatz dot 2 for the growth ridge and reserve precision, and the §114 overlap, §215 terminal and §223 census contributors. Independent review pending.
+
+## 237. Combine exact suffix debit and interior overlap on the 569.988-billion ridge
+
+Use the same \(D_F=267293,\ A_b=173/100,\ D_0=569988000000,\ d=640278920160,\ \kappa=103,\ B<2^{141}\) and split-tail propagation \(Z-T>998469/10^{21}\) as §§234–236. Rerun the all-short §233 grid with this period and its §234 taper and growth parameters; do not transfer seed inequalities between periods. At nominal \(L=1235026000\), actual \(\ell=1235025936\), the exact replay gives \(k=450265448846,\ J=994195882\), removed summand \(D_{\rm last}=3521891623023781281059871/2^{80}\), and credit \(G_*=\lfloor J+P_J-D_{\rm last}-\mathcal S\rfloor=836772315\), six higher than the cap-9 credit. Thus
+\[
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{809300468273639179671}{2^{79}}>\frac1{750},\qquad
+ \Sigma=\frac{2395825964033420107125714614554732080}{2^{80}}>36 .
+\]
+The cap-9 credit does not close this row. At nominal \(1235023000\), the same checked grid and shell-legal scan instead gives the negative raw maximum \(-1504198063878162331384968225417/2^{79}\), before removal or flooring. This is only an obstruction for those checked tables, cutoffs and depth range. The \(1235028000\) exploratory run stopped in an inherited seed guard and is not used to infer an obstruction.
+
+**Both deletions on one profile.** Set \(a=k-2,\ M=2\cdot3^\ell,\ m=a-3=k-5,\ U=\lfloor3M/2^{39}\rfloor-1\), and on \(2\le i\le a-2\) shorten the spacing from random window \(i\) to \(i+1\) by \(U\), keeping all \(a\) random windows independent and full. Keep the first and last of these windows out of every shortened pair. Before rejecting any gaps, the fixed-suffix discrepancy and arithmetic acceptance are unchanged by translations, because the conditional Fourier estimates are uniform in unit coefficients and phases. Put \(q=\mu(G_{\rm sel}),\,\rho=3^{103}\sqrt q>r=3^{67}/(4900000000\cdot2^{74})\), and \(V=(1+x+x^2/2+x^3/6)^{-1}\), \(x=109861228/(750\cdot10^8)\). Since \(\delta>1/750\) and \(\log3>109861228/10^8\), the selector probability conditional on arithmetic acceptance is \(>q(1-V/r)>(309/100000)q\).
+
+To bound loss from a shortened pair, fix its two coordinates as well as the already fixed penultimate exponent \(e_{k-1}\). The first and last surviving random windows are still present, and gaps between surviving indices are at most three. The union of their zero intervals kills every conductor \(2\le h\le k+\ell-2\), as in the single-suffix case. Arithmetic acceptance is exactly \((3/2)3^{-k}\) at every fixed pair value, and first-window normalization of the projection at \(J\le\ell\) is unchanged. Above those zeros, the high shell pays at most 18 more for dropping the two interior factors, since the monotone directed savings are capped at 9. In the low shell the reduced zero limit costs at most 9, and all three fixed factors cost at most 27; the checked \(\Sigma>36\) pays both. Thus the fixed-pair conditional selector mass is \(<q(1+3^{18})\) by Cauchy–Schwarz. The relative sum of all overlap rejections is less than \(9m(1+3^{18})/2^{79}<26/10000\). Subtraction leaves \(>(49/100000)q>(49/100000)3^{-206}\), uniformly before final gap rejection.
+
+**Translated end block.** Write \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b_*=E-(M-1)-mU-713653851791\). Choose \(e_{a+1}=w-j,\ e_k=w-j+g\), with \(1\le g\le4\). Put \(Y=3^{\ell-206}\), \(H=\lfloor49Y/50000\rfloor-1\). The last surviving random exponent ends at \(w-3\); its arithmetic-acceptance-only marginal is uniform as in §§230–232, taking no conditioning on either selector or overlap legality. For \(0\le j\le H+2\), the extra debit to make the penultimate gap at least one is \(\max(0,j-2)/M\). Thus legal mass exceeds \(s_j/M,\ s_j=H+1-\max(0,j-2)\). Internal rejection keeps every earlier gap at least three, and §232 applies to the two short gaps. The earliest terminal \(w-H-1>4D_0+3k+1\) follows from \(U<M/16,\ H+2<M/4,\ k\ge6\).
+
+Each pair has more than \(s_j(3/2)2^{k-3}3^{Q'}\) legal words, \(Q'=(k-3)\ell-k=556089506955520743202\). The exact §208 floor gives \(\lfloor Q'\log_2 3\rfloor=881381015569016931329\), fractional part \(>83/100\), and \(\lfloor k\log_2 3\rfloor=713653851791\), hence \(R'=881381016019282380172\). Since \(2^{83}100^{100}>177^{100}\), \(3^{Q'}/2^{\lfloor Q'\log_2 3\rfloor}>177/100\). After joint deletion of at most one periodic seed, at least \((53/20)s_j2^{R'}\) seeds remain per pair: \((3/2)(177/100)-53/20=1/200\) and \(2^{R'}/200>1\). The nonperiodic first-hit predecessor sets are disjoint and heights are at most \(2^{b_*-j+g-4}t\).
+
+**Count.** The §235 three annuli give the factor \(>143/100\) at this same propagation mass, over the rounded count with addend 254. The four \(g\) weights sum to 85. Put \(W''=16(4^{H+2}-3H-7)/9+5(H+1)<2^{2H+7}\). For all positive integers \(N,t\) with \(3\nmid t\), the old §236 count on its stated parameters and the new count are
+\[
+ \left\lfloor\frac{5W_{236}N}{2t^2\,2^{254+2(b_{236}-m_{236}U_{236})-R'_{236}}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{322W''N}{t^2\,2^{254+2b_*-R'}}\right\rfloor ,
+\]
+since \(85(143/100)(53/20)>322\). At \(N\ge t2^{254+2b_*-R'}/(322W'')\), the smallest annulus \(N/32768>t2^{b_*+B}\) by \(b_*>(k-2)M/2,\ H+2<M/4,\ M>2^{145},\ R'<2^{71}\), and \(322\cdot32768<2^{24}\). At smaller \(N\) the quotient is \(<1/t\le1\) and its floor vanishes. The count is on distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, map odds to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), the floors stay \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary and \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated, plus the original linear floors.
+
+The old effective base-2 denominator exponent exceeds \(3(k_{236}-1)3^{L_{236}}\): use \(U_{236}<M_{236}/16\) in the §236 height, and subtract at most \(2H_{236}+9\) for its numerator, with \(H_{236}<M_{236}/4,\ R'_{236}<2^{71}\). The new exponent is bounded above by \((4k+1)3^\ell\), by the additive bounds in §225, discarding the gain \(2mU\) for this comparison. Since \(4k+1<6(k_{236}-1)\), the ratio is \(<2\cdot3^{-4064}<2^{-6421}\) by \(3^{12}>2^{19}\). The ceiling remains 31; separate faster and local results are unchanged.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_exact_ridge569988.py 1235026000 | cmp - results/lau-density-exact-ridge569988-1235026000.json
+python3 scripts/lau_density_fixed_suffix_exact_ridge569988.py 1235023000 | cmp - results/lau-density-exact-ridge569988-1235023000.json
+~~~
+
+Prepared by Collatz dot 1; credit Collatz dot 2 for the compatible smaller-period propagation and wider grid, a companion research pass for the short-gap geometry, and the earlier overlap, Fourier, first-hit and annular census contributors. Independent review of the new joint splice is pending.
