@@ -22,7 +22,8 @@ BOOT = [('    alpha_tail_sum = (alpha_J1_base / (Iv.from_int(1) - r_alpha_exact)
 ]
 
 
-def certificate(L,shorten_all=False,widen_splits=False,shift=0):
+def certificate(L,shorten_all=False,widen_splits=False,shift=0,tail_gate=14):
+    assert tail_gate in (9,14)
     # These are the exact prefix cylinders supporting the §153 lower sum.
     import lau_density_window_ind as w
     from fractions import Fraction as F
@@ -183,7 +184,7 @@ def certificate(L,shorten_all=False,widen_splits=False,shift=0):
                 Ss=ordinary_at(d+a+2)-S0 if m>1 else 0
                 assert S0+(m-1)*Ss==ordinary_at(d+b)
                 A0,As=J*unit+p0-S0,ps-Ss
-                B0,Bs=(a+d//2+103)*unit+14*unit-S0,unit-Ss
+                B0,Bs=(a+d//2+103)*unit+tail_gate*unit-S0,unit-Ss
                 z0,zs=A0-B0,As-Bs
                 sure,sure_hi=restrict(lo,hi,z0,zs,unit)
                 first=sure if sure<=sure_hi else hi+1
@@ -211,7 +212,7 @@ def certificate(L,shorten_all=False,widen_splits=False,shift=0):
         S=sum((min(top,(v+1)*R)-max(d+2,v*R+1)+1)*nums[v-v0]
                      for v in range((d+1)//R,(top-1)//R+1))
         G=(J*unit+p-S)//unit
-        assert S-k*unit-(d//2+103)*unit+G*unit>14*unit
+        assert S-k*unit-(d//2+103)*unit+G*unit>tail_gate*unit
         Q=(k-1)*Lshort-k-206
         Rmulti=k-11+(19*Q)//12
         witness.update(projection=J,credit=G,short_window=Lshort,trimmed_factors=k-1,
@@ -232,7 +233,7 @@ def certificate(L,shorten_all=False,widen_splits=False,shift=0):
 """
     assert src.count("prefix_tail=knot.TAIL")==1
     src=src.replace("prefix_tail=knot.TAIL", "prefix_tail="+repr(tail))
-    scope=dict(vars(base),BOOT=BOOT,DYNAMIC=[('    for _ in range(R_prop_steps + 1):\n        deltas_prop.append((deltas_prop[-1] * g_prop_frac.numerator) // g_prop_frac.denominator)\n', ''), ('        d_r, d_next = deltas_prop[r], deltas_prop[r + 1]\n        Q_r = d_r + d_next\n        assert Q_r * LOG2_3_HI + Delta_S - LOG2_43_LO * D_cur < -1001\n', '        d_r = deltas_prop[r]\n'), ('        assert 2 * d_next + (Delta_S + u_r) + 2 < LOG2_43_LO * (D_cur + d_r)\n', '        bounds = (\n            (LOG2_43_LO*D_cur - Delta_S - 1001)/LOG2_3_HI - d_r,\n            (LOG2_43_LO*(D_cur+d_r) - Delta_S-u_r-2)/2,\n            LOG2_43_LO*d_r -(2*Delta_S+u_r)+d_r-2,\n        )\n        d_next = min(d_r*g_prop_frac//1,*(-((-q)//1)-1 for q in bounds))\n        assert d_next >= d_r\n        deltas_prop.append(d_next)\n        Q_r=d_r+d_next\n        assert Q_r * LOG2_3_HI + Delta_S - LOG2_43_LO * D_cur < -1001\n        assert 2 * d_next + (Delta_S + u_r) + 2 < LOG2_43_LO * (D_cur + d_r)\n')])
+    scope=dict(vars(base),BOOT=BOOT,tail_gate=tail_gate,DYNAMIC=[('    for _ in range(R_prop_steps + 1):\n        deltas_prop.append((deltas_prop[-1] * g_prop_frac.numerator) // g_prop_frac.denominator)\n', ''), ('        d_r, d_next = deltas_prop[r], deltas_prop[r + 1]\n        Q_r = d_r + d_next\n        assert Q_r * LOG2_3_HI + Delta_S - LOG2_43_LO * D_cur < -1001\n', '        d_r = deltas_prop[r]\n'), ('        assert 2 * d_next + (Delta_S + u_r) + 2 < LOG2_43_LO * (D_cur + d_r)\n', '        bounds = (\n            (LOG2_43_LO*D_cur - Delta_S - 1001)/LOG2_3_HI - d_r,\n            (LOG2_43_LO*(D_cur+d_r) - Delta_S-u_r-2)/2,\n            LOG2_43_LO*d_r -(2*Delta_S+u_r)+d_r-2,\n        )\n        d_next = min(d_r*g_prop_frac//1,*(-((-q)//1)-1 for q in bounds))\n        assert d_next >= d_r\n        deltas_prop.append(d_next)\n        Q_r=d_r+d_next\n        assert Q_r * LOG2_3_HI + Delta_S - LOG2_43_LO * D_cur < -1001\n        assert 2 * d_next + (Delta_S + u_r) + 2 < LOG2_43_LO * (D_cur + d_r)\n')])
     src=src.replace("F(112332,100000)", "F(112333,100000)")
     src = src.replace("Fraction(3*max(0,75-r),150)", "Fraction(3*max(0,104-r),104)-Fraction(max(0,min(104-r,r-40)),160)")
     exec(compile(src,"<fixed-reserve wide spacing>","exec"),scope)
@@ -258,7 +259,7 @@ def certificate(L,shorten_all=False,widen_splits=False,shift=0):
 if __name__ == "__main__":
     L = int(sys.argv[1])
     try:
-        out=certificate(L,True,True,2**36)
+        out=certificate(L,True,True,2**36,int(sys.argv[2]) if len(sys.argv)>2 else 14)
     except AssertionError as exc:
         if not exc.args or not isinstance(exc.args[0],tuple) or exc.args[0][0]!="all-k raw peak":
             raise
