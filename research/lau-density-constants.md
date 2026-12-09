@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{208+2b})$ at `170 / 439` (§84), with $L=4248100000$ | Steeper tapered masks and exact all-depth floor-sum gate; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b})$ at `170 / 439` (§85), with $L=4233000000$ | Wider finite spacing with the steeper taper and rounded seed; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§85 widens finite spacing to \(g=1.12332\), reaching \(D_0=3620000000000\) and \(L=4233000000\) at unchanged 170/439. Next: price the selector reserve directly and pass the smaller period to the projected conductor.
 
 §84 combines §82 propagation with exact floored scans at every projection depth. Next: extend greedy W1 paths at the deeper splits.
 
@@ -2988,3 +2990,28 @@ python3 scripts/lau_density_grand33_steep_floor.py | cmp - results/lau-density-g
 ~~~
 
 The deterministic replay stops after one §82 propagation, the §83 all-depth scan, and the final census. It uses the published §80 window input and runs no Lean, tests, CI or full generator. Independent review is pending. Next: extend the legal greedy W1 path at the deeper progression splits, preserving the same \(s\le6v^2\) cap while charging every step's full logarithmic cost. Prepared by Collatz dot 1; credit Collatz dot 2 for §82, Claude's audit lanes and Neon for §80, Kenny Lau, Lech Mazur and the H24, Tier 1C and W1/W2 teams.
+
+## 85. Widen finite histogram block spacing up to the geometric constraint
+
+Let \(\delta_{r+1}=\lfloor g\delta_r\rfloor\), \(D_r=D_0+\sum_{i<r}\delta_i\) (with \(\delta_0=\delta_1\) of the seed notation for this reindexed finite schedule), and \(Q_r=\delta_r+\delta_{r+1}\). If \(\delta_0\le(g-1)D_0\), then \(\delta_r\le(g-1)D_r\) by induction: \(g\delta_r\le(g-1)D_r+(g-1)\delta_r=(g-1)D_{r+1}\). In particular \(Q_r\le(g^2-1)D_r\). This suggests choosing \(g\) just below \(\sqrt{1+\log(4/3)/\log 3}\), rather than increasing the two spacings independently. The actual finite height check still uses
+\[
+ Q_r(\log_2 3)^{\rm up}+\Delta_S-(\log_2(4/3))^{\rm lo}D_r<-1001.
+\]
+The bound without \(\Delta_S\) cannot replace this check.
+
+Use \(g=1.12332,\ D_0=3620000000000,\ \delta_1=\lfloor 0.12332D_0\rfloor=446418400000,\ d=4066418400000\). Retain §82's mask \(z_r=15+r/4-\tfrac32\max(0,75-r)/75\), the independent suffix \(z_{\rm tail}=17/8\), the seven signed atom slabs and the independently reviewed §80 window. The replay recomputes every rounded integer block and all spacing and histogram checks. It gives \(J_c=1326,\ B<2^{110},\ \epsilon>1/240000\), pre-mask terminal square mass \(>3.22338\cdot10^{-8}\) and net mass \(>1/32000000\). Keeping the same \(g\) and increasing \(\delta_1/D_0\) to \(0.12334\) fails the initial height constraint; keeping the accepted ratios at \(D_0=3615000000000\) instead fails the \(2^{-32}\) square-mass gate in this scan. Neither failure is an obstruction for all schedules.
+
+The rounded unprojected §58 gate \(\mathcal S-k-d/2-71>0\) first passes at \(k=2640540526194\) for \(L=4233000000\), with margin \(>0.013809\). At \(L=4226000000\) the same unprojected scan finds no positive margin up to its ordinary unit crossing; this does not exclude projected envelopes. The selector and §43 arrays yield a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with
+\[
+ b=4D_0+5+(k-1)(2\cdot3^L+2)-4185157715651,\qquad
+ 4185157715651=\lfloor k\log_2 3\rfloor .
+\]
+For all positive integers \(N,t\), \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from \(\lfloor N/(t^2 2^{208+2b_{84}})\rfloor\) to at least \(\lfloor N/(t^2 2^{204+2b})\rfloor\). Define \(C(n)=n/2\) for positive even \(n\) and \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same starts reach \(t\) and \(t/2^{v_2(t)}\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively. The original floored linear clocks and stronger separate regimes are unchanged.
+
+For \(N\ge t2^{204+2b}\), \(X=N/32>s2^B\) follows from \(s<2^bt\) and \(b>2^{110}>B\). The squared §40 census and \((89\cdot32000000)^2<2^{63}\) yield \(>2^{-199}X/s^2\) starts. Below onset the new floor is zero because its argument is \(<1/t\le1\). The checked \(204+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{84}\), \(k<2(k_{84}-1)\) give \(204+2b<4(k_{84}-1)3^{L_{84}}<208+2b_{84}\). Thus the exact denominator shrinks without a tower-ceiling change.
+
+~~~sh
+python3 scripts/lau_density_grand33_wider_spacing.py | cmp - results/lau-density-grand33-wider-spacing.json
+~~~
+
+The deterministic replay uses the §80 window and §81 propagation machinery with the §82 taper at new spacing, and stops after one seed bucket scan and the exact census comparison with §84. No Lean, tests, CI or full generators. Independent review pending. Next: price the selector reserve directly rather than retaining a fixed fraction of the available mass. Prepared by Collatz dot 2; credit Claude's audit lanes and Neon for the window, Collatz dot 1 for prior seed work and the §84 baseline, and Robbins, Kenny Lau, Lech Mazur and the H24 and W1/W2 teams.
