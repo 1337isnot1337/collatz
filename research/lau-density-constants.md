@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{217+2b-R-2H})$ at `170 / 439` (§148), with $L=4159500000$ | §147 shifted short prefix, four disjoint endpoints with terminal retreat; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{217+2b-R})$ at `170 / 439` (§149), with $L=4158500000$ | §139 shifted mass and §138 short prefix, smaller period, charge 80 and two disjoint endpoints; §148 retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§149 propagates the §139 shifted mass and §138 short-prefix gain through a smaller period and narrower equal window. Next: try the still narrower bridge and carry the mass into the all-short regime.
 
 §148 uses the full §147 margin to retain its seed count at four lower terminals. Next: transfer the gain to the next verified narrower seed.
 
@@ -5069,3 +5071,37 @@ For all positive integer pairs \(N,t\) with \(3\nmid t\), the count of distinct 
 With \(u=\log(n/t)\), both clocks stay \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and the original linear floors are retained. The proof of \(b-H-R>2^{143}+5\) is as in §144, since \(R<(k-1)(2L+1)\) and \(H<M\). At \(N\ge t2^{217+2b-R-2H}/85\), use \(X=N/32>s2^B\) in every cohort and sum the unchanged per-seed lower bounds \(>2^{-212}X/s^2\). Their height weights sum to 85. Below that threshold the quotient is \(<1/t\le1\) and the floor is zero. The uniform coefficient gains the exact factor \(17\cdot2^{2H}\), without comparison to an independently narrower width. The tower ceiling and every separate local or faster count are unchanged.
 
 Only §147's existing numerical replay and the displayed integer comparison are needed. Independent review pending. Next: carry the terminal budget to a narrower passing gate. Prepared by Collatz dot 1; credit Collatz dot 2 for §147 and the earlier endpoint and selector contributors.
+
+## 149. Tighten the equal seed again at period 3963072960000
+
+Use §139's shifted interval \(I'=(23911/32768,23915/32768]\) with restricted raw mass \(M_0>724474/10^9\) and §138's 1,000-letter prefix, degree mask 350, tail-offset cap \(2^{28}\), and width slack \(2^{-34}\). In the initial deficit replace the unconditional \(3^{13}\) debit by the conditional tail at displacement 328 on the retained cylinders. Keep §123's 257 weighted/129 unweighted slabs, adaptive finite spacing, \(845/100000\) initial decrement, suffix \(513/256\), and selector reserve charge 80. Take \(D_0=3528000000000,\ \delta_1=435072960000,\ d=3963072960000\). At 510 finite blocks and 920 terminal offsets the exact certificate verifies \(J_c=1431,\ B<2^{143},\ M\ge3.26025\cdot10^{-10},\ T\le3.053\cdot10^{-26}\), net mass \(>1/3070000000\), and both 170/439 clocks.
+
+**Projected gate.** At \(L=4158500000,\ k=2619885967255,\ J=3368384952,\ G=3292393640\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-80+G>1/110>1/512.
+\]
+The printed charge-71 lower margin is \(9.00953\) or larger; subtract nine after the floor. The ordinary crossing is 2803262651845, the chosen depth scans from 1703751024069, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4152421014264,
+ \quad Q=(k-1)L-k-160=10894795792205873032585,
+ \qquad R=k-8+\lfloor Q\log_2 3\rfloor=17267842786280836334880.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-160}(1-3^{-1/110})>(1/111)3^{-160}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/128>2^R\), using the exact §129 floor script and \((3/2)(1/111)>1/128\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §148 lower count \(\lfloor85N/(t^2 2^{217+2b_{147}-R_{147}-2H})\rfloor\), \(H=\lfloor 3^{L_{147}-160}/56\rfloor\), on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{217+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot3070000000)^2<2^{76}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-212}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{143}+5\). If \(N\ge t2^{217+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent is \(<(4k+1)3^{4158500000}\). The exponent in §148's four-cohort count exceeds \(3(k_{147}-1)3^{4159500000}\): use \(H<3^{L_{147}}\), \(R_{147}<(k_{147}-1)(2L_{147}+1)\), the discount \(<2k_{147}\), and \(3^{L_{147}}>2(2L_{147}+1)\), \(k_{147}\ge5\). As \(4k+1<6(k_{147}-1)\), their ratio is \(<2\cdot3^{-1000000}<2^{-1583000}\) using \(3^{12}>2^{19}\). This pays for \(85/5<2^5\). The four-cohort construction remains valid on its profile; the tower ceiling 33 and faster and local regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_shift724474_d3528.py 4158500000 | cmp - results/lau-density-grand33-extend510-shift724474-d3528-narrow.json
+python3 scripts/lau_density_seed_multiplicity_floor.py --k 2619885967255 --width 4158500000 --charge 80 --loss-bits 7
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. The scripted looser mass floor is 1/3200000000 (addend 218); the stated addend 217 follows from the displayed outward-rounded mass bounds and the exact square comparison. At the same interval, prefix cut and taper, the attempted smaller \(D_0=3525000000000\) stops at the finite discriminant \(r=44\), not the seed bound; this does not rule out another taper. At the older long-prefix period \(3970936200000\) and \(L=4158000000\), the separate search stops at the gate with signed charge-71 crossing budget \(-18823109581142965631582279332460915/1208925819614629174706176\). Neither obstruction is a global lower bound on width or depth. Next: check the smaller-period seed and propagate §143's signed grade debit. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
