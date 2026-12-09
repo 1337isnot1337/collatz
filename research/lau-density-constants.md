@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§169 certifies a quarter-width depth-32 input with larger mass per unit width and unchanged prefix debit. Next: propagate it and close the charge-99 seed gate.
+
 §166 closes the depth-32 half-window bridge with unchanged clocks. Next: verify smaller half- and quarter-window seed widths.
 
 §165 closes the depth-29 bridge at width 3890000000 with unchanged clocks. Next: verify the smaller half-window bridges.
@@ -5673,3 +5675,27 @@ The positive-integer map \(C\) halves evens and sends odds to \(3n+1\); the posi
 
 
 Only the §166 replay and displayed integer comparisons are needed. Independent review pending. Next: shorten all nonterminal windows at charge 99 and debit both spacing and terminal rejections. Prepared by Collatz dot 1; credit Collatz dot 2 for §166 and the prior selector and census contributors.
+
+## 169. A quarter-width depth-32 selector with unchanged prefix debit
+
+Keep §164's depth \(q=32\), residue \(y=629488489268348\), cap 90, and exact CDF through 65536 points per unit (393 upper levels, at most seven unfolded letters). Of the smaller inputs examined, distinguish two quarter-width intervals:
+\[
+ I_a=(47823/65536,47825/65536],\qquad
+ I_b=(47826/65536,47828/65536] .
+\]
+For every \(D\ge432\), the same restricted-cylinder event as in §153 has certified normalized lower masses
+\[
+ M_a\ \ge\frac{11318480812697923405783309419767057121}{2^{135}}
+          >\frac{259859}{10^9},\qquad
+ M_b\ \ge\frac{93406552134505618752100579437524189349}{2^{138}}
+          >\frac{268063}{10^9}.
+\]
+Their certified masses per unit of original interval width exceed 8.515078 and 8.783909, respectively, on this grid; §164's half-width input at depth 32 certifies 8.428539. These are lower bounds on the three events, not comparisons of their unknown true densities or an optimal-interval claim.
+
+The \(I_a\) census retains 17634 cylinders of total normalized weight \(17966263602693867479224371/2^{86}<1\), with degree displacement at most 23. For \(I_b\), the **upper** endpoint agrees with the §164 half-window. The prefix enumeration depends only on that endpoint, the residue, and the degree and image caps, so the same 17524 prefix cylinders, normalized weight \(287868694454259137901239859/2^{90}<1\), and maximum displacement 26 remain. The length-1000 initial block with cutoff 350 therefore pays the unchanged independent 968-letter degree tilt at 325. With §138's shift and continuation bounds the half-width used for packing becomes \(1/65536+2^{-34}\), but the §62 charge remains 99 for the same reserve. This certifies two starting inputs, not a predecessor count. A smaller propagation period and its projected seed gate must both be checked.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq32_quarter_pair.py | cmp - results/lau-density-window-q32-quarter-pair.txt
+~~~
+
+The targeted replay stops after the exact grid, the two restricted sums and their prefix degree censuses. Independent review pending. Prepared by Collatz dot 2; credit the earlier Tier 1C CDF, §138 cut and §164 normalization, Kenny Lau and Lech Mazur.
