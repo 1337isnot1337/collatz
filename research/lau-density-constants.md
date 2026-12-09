@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl); **$2^{2^{2^{35}}}$** (Karatsuba) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52; `B3` §42 at $2^{2^{2^{36}}}$) |
-| Exact uniform quadratic count (B3) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{194+2b})$ at `170 / 439` (§50), with $L=21240000000$ | Sharper starting loss and selector reserve, tower 35; independent review pending |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{190+2b})$ at `170 / 439` (§53), with $L=5100000000$ | Tier 1C input, sharper finite degree losses, weak endpoint and segmented clocks; independent splice review pending |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§53 gives a pure-quadratic target factor and simultaneous 170/439 sublinear clocks below the H24 tower-33 denominator. The remaining finite bottleneck at lower depth is the narrow Tier 1C amplitude, not the terminal census.
 
 §51 shortens the fixed §50 bridge by 60 million using a monotone conductor staircase, with the same 170/439 clocks and tower ceiling.
 
@@ -2047,3 +2049,37 @@ Replay command (100% Python 3.10+ stdlib-only, zero floats, exits `0`):
 ```sh
 python3 scripts/lau_density_grand33.py | cmp - results/lau-density-grand33.json
 ```
+
+
+## 53. Pure quadratic grand H24 count at the 170/439 clocks
+
+Keep §52's audited H24 bootstrap \(D_F(b)=821384,\ A_b=173/100\), merged terminal \(D_F(o)=691002595290,\ A_o=21193/10000\), Tier 1C \(q=3^{13}\) class \(481580\) and interval \((5978/8192,5979/8192]\). Use its rounded-down raw window input \(M_0\ge576722/10^9\), initial split \(16544\) with degree half-width \(1600\), independent-tail filter, and 305 finite propagation blocks. Narrow the phase-2 degree parameter from \(22+(14/100)r\) to \(16+(14/100)r\) and use §48's cumulative negative-binomial bound at each exact cutoff. Keep the other propagation parameters. In particular \(D_0=4700000000000,\ \delta_1=579040000000,\ d=D_0+\delta_1=5279040000000\). The replay uses the audited window bound as input, not a re-audit of the grid or H24 Fourier certificates.
+
+**Same-scale propagation and faster clocks.** At §52's original narrow-track onset \(J_c=1326\), the exact replay keeps \(B<2^{110}\), the all-tail spacing and \(3^{k_j}/X<2^{-60000}\) guards, \(T_{J_c}<2^{-29}\), and \(Z^{\rm term}\ge Z_{\rm final}-T_{J_c}>1/195000\). Use the §40 ratio argument with the checked \(D_{J_1}\le100\delta_{J_1}\) at \(J_1=306\). In the clock bound only use the §47 segmented logarithmic estimate, including the unbounded last interval. Its raw upper coefficients are \(169.8077\) accelerated and \(438.9464\) ordinary, and the linear excess is \(<10^{-12}\) at onset. No change to the terminal mass filter or late propagation width formula is needed.
+
+**Bridge without assuming the prefix cap.** The new interval ends above \(2/3\), so the §38 prefix bound \(3\beta_{D_0}<2\) is not invoked. Let \(G\) be the §35 signed-score good set, with uniform measure \(\mu\) on the residues modulo \(3^d\). The actual reserve satisfies \(\epsilon>1/120000>2^{-17}\). The unchanged §33 unrestricted set bound and §35 Jensen argument give
+\[
+  2^{74}\sqrt{\mu(G)}\ge \int_G\rho_d\,d\mu\ge\epsilon/3^{13}>2^{-38},
+  \qquad \sqrt{\mu(G)}>2^{-112}.
+\]
+At \(L=5100000000,\ k=3732809184000\), the §52 12-phase bounds with §49's triangular loss pass every conductor range (40 intermediate intervals) and the stronger exact Parseval sum gate \(\mathcal S>k+d/2+71\), with slack \(>9.42\cdot10^{10}\). Thus each of §43's endpoint arrays with \(e_k=E-1,E\), \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), has a conditioned distribution with discrepancy \(<3^{-71}<2^{-112}<\sqrt{\mu(G)}\). Both arrays meet \(G\). The two height-separated legal bridges yield at least one nonperiodic odd seed \(16^{D_0}t<s<2^bt\), where
+\[
+       b=E-\lfloor k\log_2 3\rfloor=E-5916362578987.
+\]
+The lower bound on \(e_k\) and the state floor give the §35 clock transport, with the ordinary halving count stopping at \(t\) even if \(t\) is even.
+
+**Uniform theorem.** Let \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of positive integers \(N,t\) with \(3\nmid t\), there are at least
+\[
+                  \left\lfloor\frac{N}{t^2\,2^{190+2b}}\right\rfloor
+\]
+distinct positive odd \(n<N\), reaching \(t_{\rm odd}\) under \(S\) in at most \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) and \(t\) under \(C\) in at most \(\lfloor 3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), \(u=\log(n/t)\). The original linear \(3.4881u,10.46u\) floored clocks hold too.
+
+Indeed the §40 unrounded weak endpoint has \(Z^{\rm term}/s<89\cdot2^{68}\sqrt U\), \(U\le\#\mathrm{Src}/X\), since the same harmonic and terminal masks are used; no E2 log-loss estimate is needed. As \((89\cdot195000)^2<2^{49}\), the terminal count exceeds \(2^{-185}X/s^2\). For \(N\ge t2^{190+2b}\), \(X=N/32>s2^B\) by \(b>B\) and \(s<2^bt\); insert the seed height bound. Otherwise the new quotient is \(<1/t\le1\) and its floor is zero.
+
+This improves §52's \(\lfloor N/[t^2(1+2^{-c}\log t)2^{2^{2^{33}}}]\rfloor\) at the same original linear or \(187/482\) clocks for every \(2\le c\le2^{31}\), with a strictly better coefficient even at \(t=1\): \(190+2b<8k3^L<2^{2^{33}}\) by the exact integer checks. It also improves §51's \(\lfloor N/(t^2 2^{194+2b_{\rm old}})\rfloor\) at the common \(170/439\) clocks, since its old \(L=21180000000> L+2\) and \(k_{\rm old}>k+1\) imply \(8k3^{L}<4(k_{\rm old}-1)3^{L_{\rm old}}<194+2b_{\rm old}\). Preserve the separate one-step, periodic-target and near-floor linear regimes; this statement does not transfer §52's particular near-floor linear excess claim to the lower onset.
+
+~~~sh
+python3 scripts/lau_density_grand33_quadratic.py | cmp - results/lau-density-grand33-quadratic.json
+~~~
+
+The targeted replay uses §52's certified rational window input and propagation code pinned at `e9ada24d00c8f6eaa041880f370483bf36d00c33`, §47's clock-width formula, and the single §49-style conductor comparison. It does not invoke the full grand generator, Lean or a test suite. Independent review is pending. Next: at $D_0=4500000000000$ the finite amplitude falls below the existing guard, before the terminal clock or seed gate. Tighten the narrow-window finite loss further before attempting another period reduction. Prepared by Collatz dot 2; credit the §52 H24, Tier 1C and audit teams, Collatz dot 1 for §§47 and 49, and Kenny Lau, Lech Mazur and Lyapunov Weaver.
