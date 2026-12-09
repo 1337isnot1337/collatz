@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{237+2b-R})$ at `170 / 439` (§117), with $L=4204500000$ | 480 finite blocks, 257 weighted slabs, two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{237+2b-R-2mU})$ at `170 / 439` (§118), with $L=4204500000$ | 480 finite blocks, 257 weighted slabs, four disjoint overlapping endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§118 ports selector-relative overlap to the finer 257-slab count without changing its seed word exponent. Next: price the exact pair-specific envelope on this profile.
 
 §117 closes the finer-slab equal-window bridge at a smaller 480-block period. Next: extend the finite histogram and reprice the tail and seed.
 
@@ -4111,3 +4113,25 @@ python3 scripts/lau_density_grand33_extend480_lagged257.py | cmp - results/lau-d
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: use the lagged finite histogram with more than 480 blocks and charge its exact tail and seed budgets. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 118. Carry four overlapping endpoints through the finer 257-slab bridge
+
+Use [§117 at e7359233](https://github.com/1337isnot1337/collatz/commit/e73592334788bae1ecc65d451015eedb78eb7ed4) with \(D_0=3585500000000,\ d=4027663860000,\ L=4204500000,\ k=2612438786397,\ J=3321554953,\ G=3320760200\), reserve charge 79, \(B<2^{138}\), and terminal mass \(>1/2370000000000\). Its floored gate margin is \(>1/56\). Let \(M=2\cdot3^L,\ m=k-4,\ U=\lfloor33M/2^{43}\rfloor\). Start the first full window at \(4D_0+4\). Shorten the spacing \(M+2\) before window \(i+1\) by \(U\) only for \(2\le i\le k-3\). Denote the compressed terminal exponents by \(E-mU-j\), \(0\le j\le3\), with \(E\) as in §117. Keep all \(k-1\) random windows full for the Fourier calculation.
+
+**Fixed pairs and rejection at the smaller margin.** Let \(q=\mu(G_{\rm sel})>3^{-158}\) for the §117 selector. At each endpoint the unrestricted accepted law \(p\) has \(p(G_{\rm sel})>q/57\). For every fixed value of a compressed adjacent pair, the surviving full windows include the first and last, with index gaps at most three. Their exact zero intervals still cover \(2\le h\le k+L-1\). By §§63, 75, 102 and 114, the full acceptance and ternary prefix normalization are unchanged. The bounds on all remaining factors hold on each nonempty projected residue cell; the two deleted factor savings cost at most 18 in the conductor exponent by the same caps as §114. The conditional selector probability is therefore \(<q(1+3^{18})\), uniformly in the fixed pair values. The marginal pair before ordering rejection is exactly uniform under acceptance.
+
+A bad pair has a gap below 3 and has accepted probability \(U(U+1)/(2M^2)\). Since \(U\ge2^{20}\), integrating the fixed-pair bound and taking a union gives
+\[
+ p(G_{\rm sel}\cap\{\text{some bad gap}\})<
+ q\,m(1+3^{18})(1+2^{-20})\,\frac{33^2}{2^{87}}
+ <q\left(\frac1{57}-\frac1{96}\right).
+\]
+The last rational comparison is \(1824(2^{20}+1)m(1+3^{18})33^2<13\cdot2^{107}\); its sides are \(2108054090843564683605981788831040\) and \(2109370598779773724090514133745664\). Thus the retained mass exceeds \(q/96>3^{-158}/96\). Using acceptance \((3/2)3^{-k}\) and \(3^{665}>2^{1054}\) gives more than \(2^{k-1}3^Q/64>2^R\) legal good words at each endpoint, with §117's \(Q=10983998874789543213445,\ R=17409225286865338857023\). The last gap is at least 1 because the last spacing was untouched. The earlier accepted gaps are at least 3, and \(U<M/2\) gives \(E-mU-3\ge4D_0+3k+1\). Sections 86, 102 and 107 give the first-hit and clock conditions and at most one periodic seed to remove jointly. At least \(2^R\) seeds remain per cohort, with disjoint predecessor sets and height caps \(2^{b-mU-j}t\), where \(b=E-4140617511868\).
+
+**Same clocks and target range.** For every positive integer \(N,t\) with \(3\nmid t\), the §117 lower count of distinct positive odd \(n<N\) improves from \(\lfloor5N/(t^2 2^{237+2b-R})\rfloor\) to
+\[
+ \left\lfloor\frac{85N}{t^2\,2^{237+2b-R-2mU}}\right\rfloor .
+\]
+The map \(C\) halves positive evens and sends positive odd \(n\) to \(3n+1\); the map \(S\) on positive odds is \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\) these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. The height inequality \(b-mU-R>2^{138}+5\) follows from \(U<M/2\), \(R<(k-1)(2L+1)\), and the log discount \(<2k\). If \(N\ge t2^{237+2b-R-2mU}/85\), take \(X=N/32>s2^B\) for every counted seed \(s\). Sum the unchanged \(>2^{-232}X/s^2\) lower counts in \([X,32X)\) with height weights \(1+4+16+64=85\). Otherwise the quotient is \(<1/t\le1\) and its floor is zero. The uniform coefficient increases by \(17\cdot2^{2mU}\) relative to §117. All separate clock regimes and the integer tower ceiling 33 remain.
+
+Only the inputs of §117's replay and the displayed power comparisons are needed. The optional pair-specific weighting needs a separate envelope receipt and is not used here. Prepared by Collatz dot 1; credit Collatz dot 2 for §117 and the §63, §75, §86, §102, §107 and §114 contributors. Independent review pending. Next: charge each fixed pair by its actual assigned envelope saving on this narrower profile.
