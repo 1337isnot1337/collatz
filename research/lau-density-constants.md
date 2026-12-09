@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§292 certifies a common-cutoff Fourier input 30342 at exponent 153/100. Next: close lower propagation and a same-profile seed.
+
 §291 closes the finite-mixing and census profile at 677400000. Next: scan the smaller compatible conductor and width.
 
 §290 closes the 340-billion fixed-suffix bridge at physical width 876999936 and records failures at nominal 875M and 873M. The 233-billion width 691M count remains stronger. Next: transfer the fixed suffix to the 233-billion or 227-billion propagation; the crude tower-30 inequality $41+24727\ell/15601<2^{30}$ needs $\ell\le677455637$.
@@ -9807,3 +9809,39 @@ python3 scripts/lau_density_f30752_floor34.py 677400000 227000000000 --rank 1 | 
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 292. Use a common absolute cutoff to sharpen the tilted-tail ladder
+
+In §284 let \(W_c=wm_c+\Delta_i,\ W(m)=W_c m/m_c\), so the actual raw degree threshold \(\ell\le W(m)\) for every \(m\ge m_c\). For each slab use an **absolute** horizontal cutoff
+\[
+ r_j=W(m)/4+\eta_jm
+\]
+instead of \(\ell/4+\eta_jm\). This costs nothing in the continuation ceiling: when \(R\le r_j\), \(m-R-7/2\ge m[1-w/4-\eta_j-(\Delta_i+14)/(4m_c)]\), just as in §280. But in the raw tail estimate, the threshold relative to the actual center \(\ell/4\) is now \(\eta_jm+(W(m)-\ell)/4\). Thus for \(\ell<vW(m)\), the exponential argument gains the **linear** gap term in addition to §284's variance gap. The bound for each cutoff is
+\[
+ \nu(R>r_j)\le C_\lambda^* e^{-cm}
+ \min\!\left(1,\ \max\!\left\{
+ e^{-(1-v)W_c(\lambda/4+\lambda^2/32)},\
+ \frac{13(2+\lambda)}{16\lambda\sqrt{vW_c}}
+ \right\}\right),\qquad
+ c=\lambda\eta_j-\frac{W_c}{m_c}\frac{\lambda^2}{32}.
+\]
+In the complementary case \(\ell\ge vW(m)\), use the same tilted lattice sum as in §284 and discard the extra linear drift there. The factor \(13/16\) sharpens the binomial maximum: for \(\ell\ge64\), the mode fraction \(u\in[12/25,57/100]\) has \(u(1-u)\ge(57/100)(43/100)\) by concavity, and
+\[
+ (1-1/(6\cdot64))^{-1}
+ < 2(157/50)(57/100)(43/100)(13/16)^2.
+\]
+Stirling therefore gives the maximum \(\le 13/(16\sqrt{\ell})\). Take the minimum across the replay's eligible \(v\)'s with \(vW_c\ge64\).
+
+The exact geometric prefactor is majorized by \(C_\lambda^*=5u_\lambda^2/(16-11u_\lambda)\), where \(u_\lambda=\sum_{j=0}^6\lambda^j/j!+\lambda^7/(7!(1-\lambda/8))\ge e^\lambda\) and the denominator is checked positive. The shape and point-mass estimate hold for \(0<\lambda\le9/25\): \(p_\lambda\le1/(2-\lambda/2)\le50/91<11/20\). Bounds on \(c>0\) and \(c m_c\ge A\) for the last slab are unchanged. Insert these tail bounds in §280's telescoping sum, with the same good ceilings and no assumption of conditional independence.
+
+The exact six-band row at \(A=153/100,\ L_B=151669/10,\ m_1=15166,\ J_{\min}=15171\) uses heights \(24,24,24,22,19,0\) and lower gap edges \(234746,229029,196888,71471,1418,0\). The largest certified total contraction upper bound is \(0.9999356921\). Thus \(D_F^{\rm eff}=30341.8\) and
+\[
+ |\widehat\mu_x(\xi)|\le(30342/x)^{153/100}\qquad(x\ge1,\ \xi\in G_x,\ 3\nmid\xi).
+\]
+The power is below \(98/100\) of the §284 same-exponent power at every conductor. Keep the other exponents where smaller. This refinement does not replace the §291 predecessor count until propagation and a compatible seed both close.
+
+~~~sh
+python3 scripts/lau_density_b3_absolute_tilt_mgf.py | cmp - results/lau-density-b3-absolute-tilt-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the B3, paid-table, graded-tail and lattice-tilt contributors. Exact replay matched byte for byte; independent review of the common-cutoff argument is pending.
