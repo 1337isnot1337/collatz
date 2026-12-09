@@ -1607,3 +1607,40 @@ python3 scripts/lau_density_near_mean_degree.py | cmp - results/lau-density-near
 ~~~
 
 The targeted replay uses the pinned §34 and §10 exact verifier inputs; it stops after the finite window, propagation and four conductor ranges and checks the analytic tails. No suite or Lean is invoked. Prepared by Collatz dot 2; credit Robbins, Kenny Lau, Lech Mazur, Lyapunov Weaver, the §10/§13/§34 teams and Collatz dot 1's capped selector. Independent review of the new splice is pending.
+
+## 40. Earlier terminal cutoff and an exact smaller census factor
+
+Use §39's fixed prefix, degree schedule, infinite propagation and bridge, at \(D_0=233\cdot2^{59}\), \(d=150863007058018825981\), \(k=\lfloor7071d/10000\rfloor\), \(L=469838695538374\), \(b=4D_0+5+(k-1)(2\cdot3^L+2)-\lfloor k\log_2 3\rfloor\). Change only the terminal onset and its numerical census coefficient; keep the §34 shifted cells and the same overshoot and degree masks. The §39 receipt reproduced byte for byte at base `19f3d9a09b275569a8ec9b5567b6f646e58e6f4f`.
+
+**Earlier onset with the same clocks.** On the phase-3 tail let \(D_{j+1}=D_j+\delta_j\), \(\delta_{j+1}=\delta_j+\lceil\delta_j/100\rceil\), \(J_1=161\). From the checked \(D_{J_1}\le100\delta_{J_1}\), the difference \(100\delta_j-D_j\) is nondecreasing. Hence \(D_{j+1}\ge(101/100)D_j\) and \(j/D_j\) is nonincreasing for \(j\ge100\). Telescoping the rounded step gives \(\delta_j\le\delta_{J_1}+(D_j-D_{J_1})/100+(j-J_1)\). Therefore for all \(j\ge J_c\ge J_1\),
+\[
+ \frac{\delta_j}{D_j}\le\frac1{100}
+       +\frac{\delta_{J_1}+J_c}{D_{J_c}}.
+\]
+At \(J_c=1011\), use the value of this last bound in every downstream gate instead of imposing the auxiliary cutoffs \(\delta_{J_1}/D_{J_c}<2^{-25}\) and \(\delta_j/D_j<0.010001\). In particular it still satisfies the all-tail spacing comparison \((13/5)(\delta_j/D_j)\log_2 3<\tfrac12\log_2(4/3)\). The proportional width term is bounded by this same ratio times a constant multiple of \(\sqrt{\log\delta_j/\delta_j}\), which decreases; the proof of the terminal-size and harmonic gates is unchanged. The exact replay checks the finite gates at \(J_c\), including the \(+r_{\delta_{J_c}}\) term in the usual [Lau v2, Proposition 6.9](https://hexagonmath.org/pdf/2610.00249v2#page=20) reachability comparison, the state floor, the terminal-mask monotonicity, and \(3^{k_j}/X<2^{-60000}\) throughout the tail. It certifies \(\log_2 B\le108.116882<109\) versus \(121.754687\) at \(J_c=1961\). The \(184/476\) accelerated/ordinary sublinear clock upper constants remain valid (certified raw upper constants \(183.9885,475.6034\)); the linear excess is \(<10^{-12}\). We use [Lau v2, Proposition 6.11](https://hexagonmath.org/pdf/2610.00249v2#page=20) only with the existing shifted-cell error function. Do not call the earlier \(T_{J_c}\) less than \(2^{-29}\). Instead the replay checks the direct comparison
+\[
+ Z^{\rm term}_{j,X}\ge Z_{\rm final}-T_{J_c}>1/20000 \qquad (j\ge1011,\ X\ \text{reachable}),
+\]
+using the same monotonic envelope and the outward display bound \(T_{J_c}\le9.960\cdot10^{-7}\). The old \(Z^{\rm term}>2^{-15}\) lower bound therefore survives, with room to price the stronger terminal factor.
+
+**Census at the retained cut.** Use the unrounded §33 cubic-norm estimate \(\|\sigma_2\|_3<(154/5)2^{44}\). The §22 set constant is then
+\[
+ K=1+(2^{74}\|\sigma_2\|_3^3)^{1/3}
+ <1+(1232/25)2^{68}
+\]
+since \(2^{2/3}<8/5\). With the same harmonic cap \(T_0<7/4\), the exact layer-cake prefactor is \((4/3)\sqrt{T_0}<9/5\), not the rounded factor \(2\). Thus \(Z^{\rm term}/s<89\cdot2^{68}\sqrt U\), where \(U\le\#\mathrm{Src}/X\); the same starts yield \(\#\mathrm{Src}>2^{-178}X/s^2\), since \(89\cdot20000<2^{21}\). No change to the weak endpoint proof, terminal mask, or seed Fourier estimates is needed.
+
+For all positive integers \(N,t\) with \(3\nmid t\), use \(C(n)=n/2\) on evens and \(C(n)=3n+1\) on odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The previous §39 lower count \(\lfloor N/(t^2\,2^{185+2b})\rfloor\) of distinct odd starts \(0<n<N\) reaching \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\) improves to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{183+2b}}\right\rfloor.
+\]
+The simultaneous clocks for the same starts are the floors of \(3u/\log(4/3)+476\sqrt{u\log u}\) and \(u/\log(4/3)+184\sqrt{u\log u}\) respectively, \(u=\log(n/t)\). They also meet the original \(10.46/3.4881\) limits. Indeed if \(N\ge t2^{183+2b}\), \(X=N/32\) is reachable since \(B<2^{109}<b\); insert \(s<2^bt\) in the stronger census. Otherwise the new floor is zero, as the quotient is \(<1/t\). This tightens the exact denominator, with no change in the uniform tower ceiling.
+
+**Short-window composition on the §39 score.** Set \(q=3^{13}\). The exact reserved gap is \(>2197/10^7\), and §38's fourth-moment estimate yields \(\mu(G)>(15/8)2^{-118}\): the exact replay checks \((\epsilon_{\rm lo}/q-2^{-64})^4>2^{220}((15/8)2^{-118})^3\) with positive left base. Take \(J=q\lceil 3\cdot2^{116}/q\rceil\), \(A=4D_0+5+2(J-1)\), and choose the initial halving exponent \(4D_0+4\) or \(4D_0+5\) by the parity making the seed integral. Each unit class of targets sends \(y=(2^{a_t}t-1)/3\) uniformly modulo \(3^d\); the §36 two-hit argument gives a periodic target set of density \(>(2/3)q[(15/8)-(4/3)]2^{-118}>2^{-99}\). Two distinct eligible seeds have the same odd successor \(t_{\rm odd}\). A nonperiodic one has \(16^{D_0}t<s<2^At\), so satisfies the same one-step clock transfer as §38, including when \(t\) is even. At \(N\ge t2^{183+2A}\), \(A>B\) implies \(X=N/32\) is reachable, giving the lower count \(\lfloor N/(t^2\,2^{183+2A})\rfloor\) at both clocks. For smaller \(N\) that floor is zero. The denominator is \(<2^{2^{120}}\); it improves on the separate §38 ceiling \(2^{2^{123}}\) at \(184/476\), and the density guarantee is larger than the earlier \(2^{-101}\), without asserting inclusion of the actual target sets. Keep all earlier applicable local and tighter-clock regimes.
+
+~~~sh
+python3 scripts/lau_density_near_mean_degree.py | cmp - results/lau-density-near-mean-degree.json
+python3 scripts/lau_density_early_terminal.py | cmp - results/lau-density-early-terminal.json
+~~~
+
+The new replay stops at the finite propagation schedule, analytic tail guards, the single amended terminal cutoff and exact scalar bounds. No orbit census, Lean or test suite is run. Decreasing the cutoff while leaving the old relative terminal-error guard in place failed at offsets 650, 750 and 850; it was the unnecessary guard \(T_{J_c}<Z_{\rm final}/100\), not the floor or the clocks, that blocked offset 850. A next step is to sharpen the actual good-set measure or count with the second-hit exponent of the particular target instead of a common \(J\): the new reachability bound is already much smaller than the short-window coefficient cap. Independent review of the composition is pending. Prepared by Collatz dot 1; credit Collatz dot 2 for the §39 schedule, Kenny Lau and Lech Mazur for the predecessor construction, Lyapunov Weaver for the endpoint, and the §34 composition and audit teams.
