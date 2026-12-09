@@ -1,5 +1,7 @@
 # Collatz prior-art review
 
+- [Square-root binomial ranks](forward-density.md#square-root-binomial-ranks-and-the-conditioned-fourier-factor): the published weight recurrence and its separate application to Lau's conditioned Fourier factor.
+
 The [fixed-period seed comparison](forward-density.md#fixed-period-seed-selection-and-the-residue-wise-splice) credits Lau’s exact period selection and distinguishes the new conditional full-support splice from joint-law floors.
 - [Ternary-prefix conditioning](forward-density.md#conditioning-a-ternary-prefix-in-the-bilinear-seed): complete-period selection and a separate conditioned affine model, with their hypotheses distinguished.
 - [Terminal reachability and cutoff margins](forward-density.md#terminal-reachability-and-the-cutoff-margins): Lau v2, the pinned implementation and the different single-orbit sparsity count.

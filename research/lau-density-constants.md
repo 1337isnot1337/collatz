@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(183/100)W(H)/(t^2 2^{231+2b^\#-R'})$ at `170 / 439` (§340), with $L=617280000$ | equal-log histogram, tiered Fourier minimum and overlap census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(123/100)W(H)/(t^2 2^{234+2b-R'})$ at `170 / 439` (§341), with $L=617190000$ | centered-rank Fourier loss, 13 finite links and weighted census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§341 closes the centered-rank equal window at 617190000. Next: lower the compatible period with the tightened rank moments or seed scan; fixed suffix and overlap remain separate.
 
 §340 compresses the 201-billion equal-log witness at 617280000. Next: close a shorter fixed-suffix witness with the same thirteen links.
 
@@ -11255,3 +11257,76 @@ python3 scripts/lau_density_fclosing_tier_201100_fixed_suffix.py 617480000 | cmp
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the compatible equal-log profile and the preceding selector, histogram, Fourier, overlap and census contributors. The new rational arithmetic matched byte for byte. The exact root brackets in §339 do imply a legal increasing finite partition after repeated knots are dropped, and the mass, seed log floors and annulus factor were independently checked. This is not an independent derivation of §257's Fourier shell bound or §339's continuum estimates. Independent review of the new overlap is pending.
+
+## 341. Close the centered-rank Fourier count at width 617190000
+
+At a finite link \(m<n\), condition on the rank \(j\) of the exposed \(M\) fair bits in [Lau v2 (4.11) and Lemma 4.7](https://hexagonmath.org/pdf/2610.00249v2#page=12). The reduced primitive conductor is at least \(m+1-j\) since the frequency has order \(3^s\), \(s\ge m+1\), and the fresh tail multiplier has \(3\)-adic valuation \(j\). Write \(w_j=\sqrt{\Pr(\mathrm{Bin}(M,1/2)=j)}\) and \(x=j-M/2\). Use the same outer rank clip and discarded rest as §§267, 283 and 299; every retained \(j\) has \(|x|\le H+23\). The one-link retained \(L^2\) bound for one Fourier component is \(\sum_{\rm ret}w_j\Lambda_j\psi(C_j)\), with \(\Lambda_j\le(D_F/(m+1-j))^A\) and \(\psi(C)^2=2(C-c_0+C\log((X+c_0)/C))+2^{-40}\). The common-cutoff insertion and the per-rank head cap are unchanged.
+
+Cauchy–Schwarz with weights \(w_j\) splits this into \((\sum_{\rm ret} w_j\Lambda_j^2)^{1/2}(\sum_{\rm ret}w_j\psi(C_j)^2)^{1/2}\), without assuming independence. As \(\psi^2\) is increasing and concave on the same range, the §267 first-moment interpolation also gives \(\sum_{\rm ret}w_j\psi(C_j)^2\le B_{\rm bin}\psi(C_{\rm moment})^2\): use the same rankwise radii and add missing weight at the inner cap to obtain mass \(B_{\rm bin}\) before Jensen. Apply the same interpolation and outward roundings as §283. If the used cap is instead an applicable constant uniform in the retained ranks, the square-sum bound also holds directly with that cap. This is a statement about the total, not a pointwise cap.
+
+For the Fourier factor alone enlarge the sum to the symmetric band \(|x|\le H_*\), \(H_*\ge H+23\), with no change to the actual retained event. Let \(\sigma=m+1-N^+/2\), where \(N^+\ge M\). The inherited worst-rank conductor guard implies \(\sigma>0\); the replay checks \(z=H_*/\sigma<1/10\) with \(H_*=h_{\rm up}+23\). Then \(m+1-j\ge\sigma-x\). The Taylor upper bound
+\[
+ (1-x/\sigma)^{-2A}\le1+2A x/\sigma+
+ A(2A+1)(1-z)^{-2A-2}(x/\sigma)^2
+\]
+holds on that band from the positive second derivative. The linear term sums to zero since \(w_j=w_{M-j}\); the quadratic term is bounded by \(z^2 B_{\rm bin}\). It follows that in the retained-chain coefficient, the old worst-rank \(\Lambda\) can be minimized with the new averaged component
+\[
+ \left(\frac{D_F}{\sigma}\right)^A
+ \sqrt{1+A(2A+1)z^2(1-z)^{-2A-2}}.
+\]
+Use this once per **fixed** Fourier component, then take the minimum of the full certified averages. The loss relative to the Fourier factor at the central rank is now quadratic in \(z\), not linear. The discarded rank and offset probabilities, signed degree debit, and infinite phase are not changed. This proves a finite mixing bound independently of the compatible count below.
+
+The previous \(z^2\) loss admits a sharper exact bound. For \(w_j=\sqrt{2^{-M}\binom Mj}\) and \(x_j=j-M/2\),
+\(\sqrt{j+1}w_{j+1}=\sqrt{M-j}w_j\). Shifting the finite sum gives
+\[
+  \sum_{j=0}^M w_j x_j(\sqrt j-\sqrt{M-j})=\sum_{j=0}^M w_j\sqrt{M-j}.
+\]
+Indeed the left first term becomes \(\sum_{j=0}^{M-1}w_j(x_j+1)\sqrt{M-j}\) after shifting, and the omitted endpoint in the subtracted term is zero. Rationalizing the difference bounds the left below by \(\sqrt{2/M}\sum w_j x_j^2\), because \(\sqrt j+\sqrt{M-j}\le\sqrt{2M}\). Symmetry and concavity bound the right above by \(\sqrt{M/2}\sum w_j\). Hence \(\sum_{\lvert x_j\rvert\le H_*}w_j x_j^2\le (M/2)B_{\rm bin}\), including odd \(M\). For \(M=0\) both the second moment and Taylor remainder are zero. The band still gives the Taylor uniform derivative bound and exact cancellation of its linear term. Consequently the radicand may be reduced to
+\[
+ 1+\frac{A(2A+1)N^+}{2\sigma^2}(1-z)^{-2A-2},
+\]
+or use the minimum of \(N^+/(2\sigma^2)\) and \(z^2\). The bound is deterministic and does not involve binomial normal approximation.
+
+The same identity with \(\operatorname{sgn}(x_j)\) in place of \(x_j\) gives a first-moment improvement for the cap interpolation. The telescoping right side is supported only where the sign changes: it is \(2\sqrt{\lceil M/2\rceil}\,w_{\lfloor M/2\rfloor}\), including the two half-jumps through zero for even \(M\). Therefore
+\[
+ \sum_j w_j|x_j|\le \sqrt{2M\lceil M/2\rceil}\,w_{\lfloor M/2\rfloor}.
+\]
+Use the Stirling upper bound at even length \(M\) or \(M-1\) (in odd length the central probability is the even-length central probability times \(M/(M+1)\)). With \(B_{\rm bin}\ge(2\pi M)^{1/4}\), the normalized fourth power of the bound is at most
+\[
+ \frac{(M+1)^2\,e^{1/[6(M-1)]}}{\pi^2 M(M-1)}<(113/200)^4
+\]
+for \(M\ge2^{34}\), by \(\pi>157/50\), \(e^v\le1/(1-v)\) and monotonicity in \(M\). The existing finite-floor guards \(22/\sqrt N<1/5000\), \(h_*/\sqrt{N\log n}<1/500\) then reduce the interpolation numerator \(23/40\) to \(567/1000\), because \((113/200+1/5000)/(1-1/500)<567/1000\). No Gaussian tail or normal approximation is used in this first-moment improvement.
+
+Source-credit check: The normalized square-root binomial weights are Conway-Maxwell-binomial with \(p=\nu=1/2\). [Daly–Gaunt, ALEA 13 (2016), Lemma 2.9(ii), Eq. (2.6)](https://alea.math.cnrs.fr/articles/v13/13-25.pdf#page=9) gives the same general summation-by-parts identity; the two displayed moments and their application to Lau's stopping-time Fourier factor here were derived directly. The previously pinned Marchetto stationary transfer-operator contraction is not used.
+
+### Compatible count at width 617190000
+
+Use only the \(z^2\) version of the centered Fourier factor, §339's thirteen exact equal-log finite links, and the same tiered Fourier components, depth-36 selector, signed finite histogram and infinite phase. At \(D_0=200950000000,\delta_1=24781154000,d=225731154000,J_c=1431\), the replay gives \(B<2^{139}, Z\ge9.47474\cdot10^{-13},T\le4.097\cdot10^{-26}\). Thus \((89\cdot1060000000000)^2<2^{93}\) and \(Z-T>1/1060000000000\). The tighter first and second absolute-rank moment bounds in this section are not needed for this count.
+
+The §246 equal-window bridge at \(L=617190000\) gives \(k=155834557692,\ J=493751953,\ G=412380821=\lfloor J+P_J-\mathcal S\rfloor\) and
+\[
+ \Delta=\mathcal S-k-d/2-103+G>151/10000>1/512.
+\]
+At this same profile, \(L=617160000\) rejects through \(k_*=159342796534\) on the checked grid and cap, with raw cap excess \(-9382782760664569253403137700657/1208925819614629174706176\) over \(-1/1024\); \(L=617120000\) also rejects. The 13-link profile at \(D_0=200900000000\) with the \(z^2\) bound stops at the finite discriminant \(r=61\). At \(D_0=200925000000\) the tightened square-moment version fails at \(r=66\) with 13 links and \(r=59\) with 14 links. These are obstructions for the checked choices, not global lower bounds on the period.
+
+Write \(Y=3^{L-206},M=2\cdot3^L,E=4D_0+5+(k-1)(M+2),b=E-246991930258,H=\lfloor(37/1250)Y\rfloor-1,\ W(H)=(4^{H+5}-256-3(H+1))/9\). Since \(r>1,\ q>3^{-206},\ \ln3>1\) and \(37/2500<151/10151\), the selector mass is \(>(37/2500)3^{-206}\). With the arithmetic-only last-coordinate debit \(\max(0,j-3)/M\) at \(E-j,\ 0\le j\le H+3\), legal mass exceeds \(s_j/M\), \(s_j=H+1-\max(0,j-3)\). No independence or overlap is used. From arithmetic acceptance \((3/2)3^{-k}\) and \(M^{k-1}\) possible gap tuples, the multiplicity is at least \((3/2)s_j2^{R'}\). Here \(Q'=(k-2)L-k=96179530504856542308\), \(\lfloor Q'\log_23\rfloor=152440949187164150390,\ R'=152440949342998708080\), and \(\lfloor k\log_23\rfloor=246991930258\). The directed floors, \(0\le H<M/4,\ k\ge6\), and the single joint periodic deletion give §215's disjoint first-hit families, at least \(s_j2^{R'}\) seeds of height \(\le t2^{b-j}\) per endpoint. Sum \(\sum_j s_j4^j=W(H)\).
+
+For the three disjoint half-open annuli in §223, \(\mathfrak m=947473/10^{18}<Z-T\) and
+\[
+ (1057/1024)\,2^{93}\frac{900\mathfrak m^2}{28\cdot489^2}>123/100.
+\]
+Use addend \(234=141+93\). For every positive integer \(N,t\) with \(3\nmid t\), the lower count goes from §340's
+\[
+ \left\lfloor\frac{183W(H_o)N}{100t^2\,2^{231+2b_o^\#-R'_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{123W(H)N}{100t^2\,2^{234+2b-R'}}\right\rfloor .
+\]
+Above \(N\ge100t2^{234+2b-R'}/(123W(H))\), the smallest annulus begins at \(N/32768>t2^{b+B}\), using \(W(H)<2^{2H+7}\), \(b-R'-2H>2^{139}+16\), \(2H<M/2,\ R'<2^{71}\), and \(M>2^{145}\). Below onset the quotient is \(<1/t\) and its floor vanishes. The count is of distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) for evens and \(3n+1\) for odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), retain the original linear floors and ordinary/accelerated floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\).
+
+The §340 effective denominator's base-two exponent exceeds \(3(k_o-2)3^{L_o}\) using \(U_o<M_o/16,H_o<M_o/4,R'_o<2^{71}\) and multiplier \(183/100<2\). The new exponent is \(<(4k+1)3^L<6(k_o-2)3^L\); their ratio is \(<2\cdot3^{-90000}<2^{-142499}\) since \(3^{12}>2^{19}\). Keep the tower-30 ceiling by \(4k+1<2^{41},3^{15601}<2^{24727},41+24727L/15601<2^{30}\), and retain all separately stronger clocks and local results.
+
+~~~sh
+python3 scripts/lau_density_fclosing_tier_centered_rank.py 617190000 200950000000 | cmp - results/lau-density-fclosing-tier-centered-rank-200950-617190000.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau, Daly and Gaunt's published weight recurrence, the finite mixing and clock contributors, and Collatz dot 1's census and compressed comparison. The exact propagation and seed replay matched byte for byte; independent proof review is pending.
