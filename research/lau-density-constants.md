@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§260 sharpens the finite rank clip and conditional bound. Next: verify smaller-period propagation and the compatible seed.
+
 §259 composes Fourier 261490 at width 1212000000. Next: close the narrower bridge using the 553-billion sub-floor propagation.
 
 §258 closes physical width 1234249936 on the older Fourier-267110 profile; the narrower Fourier-261490 count remains stronger. Transfer only after rerunning a compatible all-short witness.
@@ -8783,3 +8785,32 @@ python3 scripts/lau_density_wide_ridge_f261490.py 1212000000 554000000000 --sub3
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; independent review is pending.
+
+## 260. Narrow the rank window in the finite mixing chain
+
+Reuse the balanced-prefix proof of §42 on a thinner range of retained binomial ranks. For \(n\ge7\cdot2^{33}\), write \(N=\lceil n\log_23\rceil+40\) and, for \(\gamma=1\) or \(3/4\), set
+\[
+ h_\gamma=\lceil\sqrt{\gamma N\log n}\rceil,\qquad
+ h'_\gamma=h_\gamma+2.
+\]
+The retained ranks satisfy \(|2d-N|\le2h_\gamma+4\), using the corresponding \(k_-(h_\gamma),k_+(h_\gamma)\) of the original layer-cake decomposition. The proof of §42 on each retained rank is unchanged, including the shift \(q h'_\gamma/N\) used to center the hypergeometric prefix. For discarded ranks, §19's binomial Hoeffding argument bounds the unweighted tail by \(2\exp(-2h_\gamma^2/N)\le2n^{-2\gamma}\); keep the conservative allowance \(4n^{-2\gamma}\) for the two-sided degree debit inside the layer-cake rest. This is the same rank/tail trade as §59, now used with the balanced-prefix likelihood ratio, the \(L^2\) chain, and the current depth-36 selector. The geometric tail phase retains its original rank width and coefficient.
+
+To avoid promoting point-endpoint estimates, cover \([7\cdot2^{33},2^{44}]\) by closed dyadic bins of step \(2^{a-7}\) in octave \(2^a\le n<2^{a+1}\), clipped at \(2^{44}\). The exact row counts are 1056. On each bin the §42 three-term conditional estimate and every scalar guard are checked on the full interval, with \((c_q,c_r,\epsilon)=(46,59/25,1/5000)\). The row stores the outward upper bound \(\lceil 10^7 C_{\rm cond}^{\rm up}\rceil/10^7\). Use the smaller of it and the original applicable bound; above \(2^{44}\) the old retained-rank conditional bound still applies to the narrower retained subset. Against \(C_{\rm cond}\le2\), the full-cover upper bounds are \(1.9978883\) for the unchanged width \(\gamma=8\), \(1.9548547\) for \(\gamma=1\), and \(1.9517388\) for \(\gamma=3/4\). All three are rechecked; none extrapolates from one representative per bin.
+
+For each finite link with \(Y=X+c_0\), update both the fixed-\(X\) and adaptive evaluation to
+\[
+ \begin{split}
+ U_\gamma(Y)&=K_\gamma\bigl(2(C_\gamma-c_0)+2C_\gamma\log(Y/C_\gamma)+2^{-40}\bigr),\\
+ V_\gamma(Y)&=8n^{-2\gamma}+2C_0/Y,
+ \end{split}
+\]
+where \(K_\gamma\) is the existing Fourier–binomial coefficient using \(s-d\ge m+2-k_+(h_\gamma)\). In the admissible \(X\)-range, increasing \(C_\gamma\) increases the head because \(\partial_C(C-c_0+C\log(Y/C))=\log(Y/C)>0\); substituting the smaller certified upper bound is valid. The adaptive minimizer uses the new \(V_\gamma\), including its larger rank-tail term. Only the finite mixing layer is altered, not the signed degree-window debit, selector reserve, terminal counts or clocks.
+
+This changes the finite mixing inequalities only. Without a compatible new propagation and seed certificate it does not change the strongest predecessor count or its 170/439 clocks.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_bins.py --rank 1 | cmp - results/lau-density-balanced-prefix-bins-1.json
+python3 scripts/lau_density_balanced_prefix_bins.py --rank 3/4 | cmp - results/lau-density-balanced-prefix-bins-3-4.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, the §19 and §59 rank-tail audits, the §42 balanced-prefix lanes and preceding \(L^2\) propagation contributors. Independent review of the narrower-rank splice is pending.
