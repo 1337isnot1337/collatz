@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{251+2b-R})$ at `170 / 439` (§222), with $L=1235051000$ | §193 depth-36 thirty-second-width selector and a six-depth charge-103 projected scan |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $29W_{\rm slack}/(20t^2 2^{251+2b-R'})$ at `170 / 439` (§223), with $L=1235051000$ | §222 seed, weighted terminal slack and three disjoint census annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -7413,3 +7413,27 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 450641827171 --width 
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint, disjoint-census and §220 reserve results, the §194–195 Fourier and audit teams, Kenny Lau and Lech Mazur.
 
+
+## 223. Combine weighted endpoints with three disjoint census annuli
+
+Take [§222 at f5359b9c](https://github.com/1337isnot1337/collatz/commit/f5359b9cfaf22a2b6ea614f218b731529bac53f9): \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ L=1235051000,\ k=450641827171,\ J=975690243,\ G=802447660\), charge 103, floored margin \(\Delta>1/245\), and \(B<2^{141}\). Set \(Y=3^{L-206},\ M=2\cdot3^L,\ E=4D_0+5+(k-1)(M+2),\ b=E-714250397322\).
+
+**Terminal weights.** Use §220 before subtracting the discrepancy: \(p(G_{\rm sel}\mid\text{acceptance})>3^{-206}\rho(\rho-3^{-\Delta})\) with \(\rho=3^{103}\sqrt{q_*}>626/625\). With \(x=5493/1225000<\log3/245\), the positive quadratic truncation gives \(1-3^{-1/245}>A/V,\ A=13488023049,\ V=3014738023049\). The exact comparison \(500\cdot626(626V-625(V-A))-3\cdot625^2 V=49311389414415125>0\) gives accepted selector mass \(>(3/500)3^{-206}\). Take \(H=\lfloor3Y/250\rfloor-1\), all terminals \(E-j,\ 0\le j\le H+3\), and \(s_j=H+1-\max(0,j-3)\). By the §215 endpoint-invariant projection and uniform last exponent conditional on acceptance alone, \(p_{{\rm legal},j}>(3/500)3^{-206}-\max(0,j-3)/M\ge s_j/M\). The last-gap removal imposes no independence assumption. Since \(H<M,\ k\ge6\), the earliest terminal exceeds \(4D_0+3k+1\); earlier gaps are at least three and the retained final gap is positive.
+
+With acceptance \((3/2)3^{-k}\), each endpoint has more than \(s_j(3/2)2^{k-2}3^{Q'}\) words, \(Q'=(k-2)L-k=556565638836258791829\). The §208 rational enclosure gives \(\lfloor Q'\log_2 3\rfloor=882135666745384576175\), so \(R'=k-2+\lfloor Q'\log_2 3\rfloor=882135667196026403344\). Sections 205 and 215 give jointly disjoint nonperiodic predecessor sets; deleting at most one periodic seed jointly still leaves at least \(s_j2^{R'}\) seeds at height at most \(2^{b-j}t\). Write \(W_{\rm slack}=(4^{H+5}-256-3(H+1))/9=\sum_j s_j4^j<2^{2H+7}\).
+
+**Census without rounding the layer-cake constant.** The pinned §222 bounds \(Z\ge2.84138\cdot10^{-15}\) and \(T\le9.992\cdot10^{-27}\) give \(Z-T>m=284137/10^{20}\). In §40 before rounding, the coefficient of \(\sqrt U\) is \((4/3)\sqrt{T_0}K\). Use \(127^3-4\cdot80^3=383>0\) to get \(2^{2/3}<127/80\) and \(K<1+(154/5)(127/80)2^{68}<(489/10)2^{68}\). With the unchanged \(T_0<7/4\), the per-seed count in any reachable \([X,32X)\) exceeds \(2^{-136}(900/(28\cdot489^2))m^2 X/s^2\) for seed \(s\). Apply this to the **disjoint half-open** annuli with \(X=N/32,N/1024,N/32768\). Relative to the old single-annulus bound \(2^{-246}N/(32s^2)\), their sum multiplies the coefficient by more than \(29/20\), since
+\[
+20\cdot1057\cdot900\cdot284137^2\cdot2^{110}
+ -29\cdot1024\cdot28\,(489\cdot10^{20})^2
+ =5634014838821136187725606179862526888148729856000>0.
+\]
+Here \(1057/1024=1+1/32+1/1024\). The annular disjointness is within a seed, and the first-hit argument gives disjointness across all seeds. No start is counted twice.
+
+For all positive integers \(N,t\) with \(3\nmid t\), improve §222's \(\lfloor 5N/(t^2 2^{251+2b-R})\rfloor\), \(R=882135667197983912533\), to
+\[
+              \left\lfloor\frac{29W_{\rm slack}N}{20t^2 2^{251+2b-R'}}\right\rfloor.
+\]
+If \(N\ge20t2^{251+2b-R'}/(29W_{\rm slack})\), the smallest \(X=N/32768\) exceeds \(t\,2^{b+B}\): use \(W_{\rm slack}<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\) from §215 with these parameters. This qualifies all seeds and all three annuli. Below onset the quotient is \(<1/t\le1\), so its floor vanishes. The coefficient ratio is \((29/20)(W_{\rm slack}/5)2^{R'-R}>1\), by \(W_{\rm slack}\ge4^{H+3}\) and \(2H>R-R'+3=1957509192\). The bounded count consists of distinct positive odd \(n<N\). The ordinary map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For \(u=\log(n/t)\), each counted start reaches \(t\) under \(C\) and its odd part under \(S\) within the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and meets \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\). The 31 ceiling and separate faster and local results are unchanged.
+
+Use the pinned §222 replay and §208's exact log enclosure with the displayed \(Q'\); the new census comparison is the integer identity above. Prepared by Collatz dot 1; credit Collatz dot 2 for §222, the companion research pass for annular stacking, and prior Fourier, histogram, layer-cake and clock contributors. Independent review of this composition pending.
