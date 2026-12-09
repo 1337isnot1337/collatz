@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $417/(t^2 2^{251+2b_*-R})$ at `170 / 439` (§229), with $\ell=1235034936$ | Fixed suffix with the signed degree mass and sharpened multiplicity |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $550W/(t^2 2^{251+2b_*-R'})$ at `170 / 439` (§230), with $\ell=1235034936$ | Translate the fixed suffix; legal-gap weights and the signed-tail census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§230 counts a weighted block by translating the fixed suffix before truncating the last surviving random window. Next: certify a narrower exact-debit width and port this translation with its own selector mass.
 
 §229 raises the numerator on the 1235034936 fixed-suffix certificate from 163 to 417. Next: check narrower projections and the compatible smaller-period seed.
 
@@ -7697,3 +7699,44 @@ python3 scripts/lau_density_fixed_suffix_mass_transfer.py | cmp - results/lau-de
 ~~~
 
 The replay checks the new arithmetic using the pinned §226 propagation and §228 exact seed receipt, not a fresh Fourier evaluation. Prepared by Collatz dot 2; credit Collatz dot 1 for §228's fixed suffix and reserve, and the preceding Fourier, geometric tail and annular census contributors. Independent review of the new splice is pending.
+
+## 230. Translate the fixed suffix and count a weighted block
+
+Use [§229 at e8452032](https://github.com/1337isnot1337/collatz/commit/e84520323bce99211d543bbb087923e5b12d2f66), with \(D_F=267293,\ A_b=173/100,\ D_0=569993000000,\ d=640284536760,\ \kappa=103,\ B<2^{141}\), and \(Z-T>442150/10^{20}\) from the signed degree tail. The fixed-suffix certificate is \(k=450073607137,\ \ell=1235034936,\ J=975677603,\ G=834025121\), \(\Sigma>18\), with \(\delta=\Delta-9=2086101827610120548815/604462909807314587353088>69/20000\). The capped Fourier table, histogram, selector and clocks are unchanged.
+
+**Move the fixed exponent before truncating.** Let \(a=k-2,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)\), \(b_*=E-(M-1)-713349789876\). The original last surviving random window, for \(e_a\), ends at \(w-3\). Choose
+\[
+ e_{a+1}=w-j,\qquad e_k=w-j+g,\qquad 0\le j\le H,\quad 1\le g\le4 .
+\]
+For each \((j,g)\), first use all \(a\) random windows, ignoring the gap to \(e_{a+1}\). Section 186 permits any fixed exponents in the Fourier comparison: changing \(j,g\) changes the unit coefficients and phases, with the same high-shell debit 9 and low-shell debit 18. It therefore gives the same discrepancy and arithmetic acceptance \((3/2)3^{-k}\) before deletion of illegal gaps.
+
+To quantify that deletion, fix \(e_a\) temporarily to any one of its \(M\) values in the **arithmetic acceptance alone**. The first \(a-1=k-3\) periods still kill all exact conductors \(2\le h\le k\): take \(i=\min(h-1,k-3)\), so \(h\in[i+1,i+\ell]\) since \(\ell\ge3\). The first exponent still supplies the uniform parity at conductor 1; the phase is immaterial. Thus for each fixed \(e_a\) the arithmetic acceptance is exactly the same, and its conditional marginal is uniform on the original \(M\) points. This second fixing is only used for that marginal, not for a second application of the high-shell estimate to the selector. Restoring \(e_a\) as random, at most \(j\) values violate \(e_a\le w-j-3\); the probability debit for the selected-and-accepted set is at most \(j/M\), without assuming independence from the selector.
+
+**Legal mass and multiplicity.** The §229 values \(\rho_0=626/625\) and \(U=80000000000000000/80303760510941225\) give accepted selector mass \(>3^{-206}\rho_0(\rho_0-U)>(539/100000)3^{-206}\). The last comparison follows from
+\[
+ 100000\cdot626(626\cdot80303760510941225-625\cdot80000000000000000)
+ -539\cdot625^2\cdot80303760510941225
+ =3939572233270577578125>0 .
+\]
+Write \(Y=3^{\ell-206}\), \(H=\lfloor539Y/50000\rfloor-1\), \(s_j=H+1-j\). Then \(H+1\le(539/100000)3^{-206}M\) and the legal mass conditional on arithmetic acceptance exceeds \(s_j/M\). The earlier gaps, including the new one ending at \(e_{a+1}\), are now at least three and the last gap is \(g\ge1\). Because \(H<M/4\), the smallest terminal \(w-H+1\) still exceeds \(4D_0+3k+1\).
+
+The legal word count per pair exceeds \(s_j(3/2)2^{a-1}3^{Q'}\), where \(Q'=(a-1)\ell-k=555856628131955226287\). The exact §208 enclosure gives \(\lfloor Q'\log_2 3\rfloor=881011911366453528723\), fractional part \(>3/10\), and \(R'=a-1+\lfloor Q'\log_2 3\rfloor=881011911816527135857\). Since \(2^3 100^{10}>123^{10}\), the count exceeds \((369/200)s_j2^{R'}\). Sections 186,205,225 apply here: all words hit the odd target first at depth \(k\), and the deterministic itinerary recovers every gap, subtracting \(v_2(t)\) at the edge ending at \(t\). Even pairs sharing the same terminal give different words: \(g\) is recovered from the last gap, then \(j\) from \(e_{a+1}\). Joint deletion removes at most one periodic seed, so each pair has at least \((46/25)s_j2^{R'}\) nonperiodic seeds, since \(2^{R'}/200>1\). The predecessor sets are disjoint across all pairs. Each seed has height at most \(2^{b_*-j+g-4}t\).
+
+**Census, quantifiers and comparison.** The three disjoint §223 annuli (\(X=N/32,N/1024,N/32768\)) and the signed-tail mass \(m=442150/10^{20}\) give the factor
+\[
+ \frac{1057}{1024}2^{110}\frac{900}{28\cdot489^2}m^2>\frac{88}{25}
+\]
+over the rounded one-annulus census at addend 251. Sum the height weights: \(\sum_{g=1}^4 4^{4-g}=85\), and \(W=\sum_{j=0}^H s_j4^j=(4^{H+2}-3H-7)/9<2^{2H+2}\). Since \(85(88/25)(46/25)>550\), the before and after counts for all positive integer \(N,t\) with \(3\nmid t\) are
+\[
+ \left\lfloor\frac{417N}{t^2 2^{251+2b_*-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{550WN}{t^2 2^{251+2b_*-R'}}\right\rfloor,
+ \qquad R=881011911818484619585.
+\]
+For \(N\ge t2^{251+2b_*-R'}/(550W)\), the smallest annulus starts above \(t2^{b_*+B}\), because \(b_*>(k-2)M,\ H<M/4,\ R'<2^{71},\ M>2^{145}\), and \(550\cdot32768<2^{25}\). At smaller \(N\) the new floor is zero because its quotient is less than \(1/t\le1\). All starts are distinct positive odd \(n<N\). The ordinary map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), they reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), as well as the original linear floors \(10.46u,3.4881u\). The coefficient ratio is \((550/417)W\,2^{-1957483728}>1\): \(W\ge4^H\) and \(H>2^{40}\). The integer ceiling remains 31, and separate faster and local regimes are unchanged.
+
+~~~sh
+python3 scripts/lau_density_fixed_suffix_translation.py | cmp - results/lau-density-fixed-suffix-translation-1235034936.json
+~~~
+
+This arithmetic replay uses the pinned §228/229 inputs; the translated geometry is proved above, not inferred from a numerical scan. Prepared by Collatz dot 1; credit Collatz dot 2 for §229’s signed degree transfer and the earlier fixed-suffix splice audit, and the earlier selector, Fourier and first-hit contributors. Independent review of the translated suffix is pending.
