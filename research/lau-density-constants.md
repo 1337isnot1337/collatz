@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§193 raises the certified depth-36 thirty-second-window mass/width above 10.002523. Next: verify its smaller-period charge-103 seed gate.
+
 §190 closes the depth-36 seed at 3677500000 with unchanged clocks. Next: compose the depth-36 thirty-second-window profile.
 
 §189 closes the depth-36 seed at 3685000000 with unchanged clocks. Next: verify tighter depth-36 and thirty-second-window periods.
@@ -6398,3 +6400,25 @@ On positive integers \(C\) halves evens and maps odds to \(3n+1\); on positive o
 
 
 The count uses only the pinned §190 replay and the displayed integer inequalities. Independent review pending. Next: check the capped suffix compression at smaller width on this charge-103 period. Prepared by Collatz dot 1; credit Collatz dot 2 for §190 and the preceding selector, endpoint, and clock contributors.
+
+## 193. Adaptive depth-36 thirty-second-window histogram
+
+Keep §183's depth-36 residue \(y=11747609622379394\) and cap 100, but use the §188 locally refined grid (20 extra CDF sweeps, 437 upper levels). Nine unfolded letters give validity for every \(D\ge36+9+437=482\). The exact lower sum on \(I=(191305/262144,191306/262144]\) is
+\[
+ m_*=\frac{27229459818539517406155886816699108890093}{2^{149}}>\frac{38156}{10^9}.
+\]
+It follows by summing the lower CDF differences of the disjoint retained prefix cylinders, not by rescaling or assuming uniformity in the larger window. Its normalized mass per unit interval width exceeds \(10.002523\), compared to \(9.746962\) for the §183 input. The shared upper endpoint preserves all 22325 prefixes, normalized weight \(59848451430160172630688958977/2^{98}<1\), and displacement at most 28. The length-1000 cutoff 350 is paid by the independent 964-letter two-sided tilt at 323: \(323^2/(4\cdot964+2\cdot323)>33(7/10)>33\log2\), so the loss is less than \(\delta=2^{-32}\). The packing half-width is now \(1/524288+\sigma\) with \(\sigma=2^{-34}\), and the fixed selector charge stays 103.
+
+For \(m_1=74363/10^9,\ m_2=38156/10^9,\ w=1/262144\), the cross-product comparison for the two rounded lower bounds with identical debit and slack is
+\[
+ (m_2-\delta)(w+\sigma)-(m_1-\delta)(w/2+\sigma)
+ =w(m_2-m_1/2-\delta/2)+\sigma(m_2-m_1)>0.
+\]
+Indeed \(m_2-m_1/2=1949/(2\cdot10^9)\), while \(\delta/2+(\sigma/w)(m_1-m_2)<10^{-9}\). A common positive continuation factor preserves this comparison. This is a histogram input improvement for a fixed schedule, not an end-to-end count, and it makes no optimality claim. The bottleneck is a matching \(Z-T>0\) and floored projected gate at a smaller period.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq36_thirtysecond_single.py | cmp - results/lau-density-window-q36-thirtysecond.txt
+~~~
+
+The replay stops after the adaptive CDF grid, exact interval lower sum and retained-prefix census. Independent review pending. Prepared by Collatz dot 2; credit the H24 selector and CDF work, §188's local grid, Kenny Lau and Lech Mazur.
+
