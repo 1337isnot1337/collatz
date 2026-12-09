@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{215+2b-R-2mU})$ at `170 / 439` (§114), with $L=4205200000$ | 420-block lagged handoff, selector-relative overlap charge, four disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{216+2b-R})$ at `170 / 439` (§115), with $L=4204850000$ | 450 finite blocks, lagged square-mass handoff, two disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§115 closes the equal-window gate after 450 finite blocks. Next: verify a compatible narrower bridge at the 480-block point.
 
 §114 bounds overlap rejection relative to the selector mass by keeping the first and last random windows in the fixed-pair Fourier argument. Next: use pair-specific charge and combine with the next narrower verified seed.
 
@@ -4006,3 +4008,36 @@ For every positive integer pair \(N,t\) with \(3\nmid t\), the §113 lower count
 Let \(C(n)=n/2\) for positive evens and \(C(n)=3n+1\) for positive odds; \(S(n)=(3n+1)/2^{v_2(3n+1)}\) for positive odds. With \(u=\log(n/t)\), the same starts hit \(t\) and its odd part within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) under \(C\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) under \(S\), and the original linear floors hold. Indeed \(b-mU>(k-1)M/2+4D_0+3\) and \(R<(k-1)(2L+1)\), so \(b-mU-R>2^{128}+5\). At \(N\ge t2^{215+2b-R-2mU}/85\) take \(X=N/32>s2^B\) for all four cohorts and sum the unchanged \(>2^{-210}X/s^2\) census; below that onset the quotient is \(<1/t\le1\). The numerator is multiplied by 17 and the base-2 exponent falls by \(2mU\) relative to §113. The integer tower ceiling and all separate faster/local regimes are unchanged.
 
 Only §113's exact replay and the stated integer comparisons are used. Independent review pending. Next: replace the global 18 with the actual pair-dependent envelope debit and optimize the overlap across indices. Prepared by Collatz dot 1; credit Collatz dot 2 for §113 and the §63, §75, §91, §107 and §112 contributors.
+
+## 115. Close a narrower bridge after 450 finite blocks
+
+Use §111's lagged square-mass lemma, adaptive spacing, 129 weighted/65 unweighted signed slabs, and the same masks and reserve, with first decrement \(820/100000\). Lower \(D_0\) to \(3586250000000\), giving \(\delta_1=442256350000\) and \(d=4028506350000\). Propagate 450 finite blocks before the 920 tail offsets. The replay rechecks all finite and terminal guards, including \(J_c=1371,\ B<2^{133}\), \(M\ge5.54920\cdot10^{-10}\), \(T\le3.748\cdot10^{-22}\), and raw accelerated/ordinary clock coefficients \(169.8074,438.9457\), which preserve 170/439. Thus the terminal mass is \(>1/1810000000\). The extra finite blocks change the splice scale and hence the reachability bound; this does not assume any reduction in the analytic tail larger than the replayed mass allows.
+
+**Projected gate.** At \(L=4204850000,\ k=2623896888763,\ J=3321831453,\ G=3323406574\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-79+G>1/50>1/512.
+\]
+The printed charge-71 lower margin is \(8.02036\) or larger; subtract eight after the floor. The ordinary crossing is 2850947508618, the chosen depth scans from 1751435880842, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4158778174448,
+ \quad Q=(k-1)L-k-158=11033092830086998811079,
+ \qquad R=k-7+\lfloor1054Q/665\rfloor=17487037360385846884060.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-158}(1-3^{-1/50})>(1/51)3^{-158}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/64>2^R\), using \(3^{665}>2^{1054}\) and \((3/2)(1/51)>1/64\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §114 lower count \(\lfloor85N/(t^2 2^{215+2b_{114}-R_{114}-2m_{114}U_{114}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{216+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot1810000000)^2<2^{75}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-211}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{133}+5\). If \(N\ge t2^{216+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent is \(<(4k+1)3^{4204850000}\). In §114 the overlap is \(U_{114}<M_{114}/8=3^{4205200000}/4\), so \(b_{114}-m_{114}U_{114}>(7/8)(k_{114}-1)M_{114}\); its \(R_{114}<(k_{114}-1)(2L_{114}+1)\) then gives old exponent \(>3(k_{114}-1)3^{4205200000}\). Since \(4k+1<6(k_{114}-1)\), the ratio is \(<2\cdot3^{-350000}<2^{-554000}\), by \(3^{12}>2^{19}\). The exponent saving exceeds five, so it pays for the old numerator \(85/5=17<2^5\). This comparison does not invalidate the four-endpoint overlap construction; the new count uses the two standard endpoints. The tower ceiling stays 33, and all separate faster and local regimes are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend450_lagged129.py | cmp - results/lau-density-grand33-extend450-lagged129.json
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: test the projected seed after the 480-block handoff and retune the earlier finite mask if it fails. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
