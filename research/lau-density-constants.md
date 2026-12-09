@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{209+2b-R})$ at `170 / 439` (§189), with $L=3685000000$ | §183 depth-36 sixteenth-width selector and a four-depth charge-103 projected scan |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{219+2b-R})$ at `170 / 439` (§190), with $L=3677500000$ | §183 depth-36 sixteenth-width selector and a four-depth charge-103 projected scan |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§190 closes the depth-36 seed at 3677500000 with unchanged clocks. Next: compose the depth-36 thirty-second-window profile.
 
 §189 closes the depth-36 seed at 3685000000 with unchanged clocks. Next: verify tighter depth-36 and thirty-second-window periods.
 
@@ -6314,6 +6316,40 @@ The new exponent \(209+2b-R\) is \(<(4k+1)3^{3685000000}\), whereas §187's \(21
 ~~~sh
 python3 scripts/lau_density_grand33_extend510_shift_q36_sixteenthfour.py 3685000000 | cmp - results/lau-density-grand33-shift-q36-sixteenth-four.json
 python3 scripts/lau_density_seed_multiplicity_floor.py --k 1390723735336 --width 3685000000 --charge 103 --loss-bits 3
+~~~
+
+The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
+
+## 190. Tighten the depth-36 sixteenth-window bridge to width 3677500000
+
+Use §183's cap-100 depth-36 residue \(q=36,\ y=11747609622379394\) on \(I=(95652/131072,95653/131072]\), with \(M_0>74363/10^9\) for \(D\ge461\). The 22325 retained cylinders have normalized weight \(59848451430160172630688958977/2^{98}<1\) and displacement at most 28. At length 1000 the cutoff 350 thus pays the independent 964-letter two-sided tilt at 323. No \(3^{36}\) multiplier is needed. The §138 continuation bounds, packing half-width \(1/262144+2^{-34}\), and fixed reserve give charge 103.
+
+Set \(D_0=2852000000000,\ \delta_1=351708640000,\ d=3203708640000\). With the §150 signed profile, decrement \(212/100000\), 510 finite blocks and 920 terminal offsets, the replay gives \(B<2^{143}, J_c=1431,\ Z\ge2.06596\cdot10^{-10},T\le2.261\cdot10^{-27}\), hence \(Z-T>1/4860000000\). At \(L=3677500000\), keep §181's four-depth rule. The exact witness is \(k=1389903014907,\ J=2758124956,\ G=2074657562\), and
+\[
+  G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+  \mathcal S-k-d/2-103+G>1/3>1/512 .
+\]
+The charge-71 lower margin is at least 32.495; subtract 32 after flooring. The scan begins at 1321647783924 and ends at ordinary crossing 2421159411700.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-2202944158266,
+ \quad Q=(k-1)L-k-206=5111368335926911984887,
+ \qquad R=k-3+\lfloor Q\log_2 3\rfloor=8101327141207556122891.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-206}(1-3^{-1/3})>(1/4)3^{-206}\), using \(\log3>1\) and \(1-e^{-x}\ge x/(1+x)\). Since \((3/2)(1/4)>1/4\), more than \(2^{k-1}3^Q/4>2^R\) words remain per endpoint, with the floor evaluated by the §129 script. Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §189 lower count \(\lfloor5N/(t^2 2^{209+2b_{189}-R_{189}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{219+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot4860000000)^2<2^{78}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-214}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{143}+5\). If \(N\ge t2^{219+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent \(219+2b-R\) is \(<(4k+1)3^{3677500000}\), whereas §189's \(209+2b_{189}-R_{189}>3(k_{189}-1)3^{3685000000}\) by its logarithm discount and multiplicity bound. Since \(4k+1<6(k_{189}-1)\), their ratio is \(<2\cdot3^{-7500000}<2^{-11874000}\). Both numerators are 5. The separate terminal, faster and local regimes are retained; tower ceiling 33 is unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_shift_q36_sixteenthfourmin.py 3677500000 | cmp - results/lau-density-grand33-shift-q36-sixteenth-four-min.json
+python3 scripts/lau_density_seed_multiplicity_floor.py --k 1389903014907 --width 3677500000 --charge 103 --loss-bits 2
 ~~~
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
