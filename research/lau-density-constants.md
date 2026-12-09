@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $357/(t^2 2^{251+2b_*-R})$ at `170 / 439` (§225), with $\ell=1235049436$ | Depth-36 profile with one fixed suffix, four endpoints, and three census annuli |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $7W/(2t^2 2^{251+2b-R'})$ at `170 / 439` (§226), with $L=1235048000$ | Wider Fourier grid, signed-atom degree tail and weighted three-annulus census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§226 closes width 1235048000 with a wider conductor grid and the signed-atom tail. Next: bracket the wider grid and compose the 569.992-billion growth ridge.
 
 §225 closes the capped fixed suffix at actual width 1235049436. Next: use the positive reserve at the post-debit gate to compare adjacent narrower widths.
 
@@ -7517,3 +7519,73 @@ Exact replay from the repository root:
 python3 scripts/lau_density_grand33_scan_shift_q36_t31_569993_tail_charge.py 1235049500 | cmp - results/scan-shift-q36-t31-569993-tail-charge-1235049500.json
 ~~~
 The replay certifies a fixed-suffix witness, not a global optimum in \(L,J,k\). Prepared by Collatz dot 1; credit Collatz dot 2 for the depth-36 propagation and independent §223 arithmetic/splice review, and earlier contributors for the capped Fourier envelopes, seed geometry and census. Independent review of this new witness and composition is pending.
+
+## 226. Widen the Fourier envelope and sharpen the geometric degree debit
+
+Keep the §224 equal-window Fourier envelopes for \(D_0=569993000000,\ d=640284536760\), selector depth 36 and charge 103. The maximization there stopped at the largest evaluated split \(D_{\max}\). That cutoff cap can be lifted without invoking another Weyl estimate: put a dummy depth \(D_*=L+1\) into the ordered grid with saving \(f_{D_*}(x)=0\) on all bands. This is the bound that a normalized Fourier factor on each conditioned cell has modulus at most one, not a W2 estimate at split \(D_*-1\). In particular, no geometric or shift hypothesis of W2 is asserted for \(D_*\).
+
+For every integer \(1\le J\le L+1\) in the §63 projection, \(2\cdot3^{J-1}\) divides the physical window length \(2\cdot3^L\), so the complete-period normalization is unchanged. An evaluated factor at coordinate \(i\) still requires \(D\ge J-i+1\); if no evaluated depth meets this inequality, use the dummy zero saving. Every positive envelope term comes from an eligible original depth. The common directed score is
+\[
+ P_J(k)=\sum_{x=d+2}^{d+k}\max_{\substack{D\in\{R_b,\text{six splits},D_*\}\\D\ge J-d-k+x}} f_D(x),\qquad
+ \Delta=\mathcal S-k-d/2-103+\lfloor J+P_J(k)-\mathcal S\rfloor .
+\]
+In the same conductor scan \(k_{\!*}-2^{40}\le k\le k_{\!*}\) impose \(k\ge J+1,\ k+L-J+1\ge y_0,\ k>J-R_b+1\); these are sufficient for the §224 envelopes. As before \(\Delta\le U=J+P_J-k-d/2-103\). Sliding \(k,J\) together preserves all old factor eligibility and adds only nonnegative terms. The maximum of \(U\) is on \(k=k_{\!*}\) or \(J=L+1\). The implementation sweeps \(R_b\le J\le L+1\) on the crossing face. For an initial \(J<R_b\), if the slide hits the crossing before reaching \(R_b\), increase \(J\) to \(R_b\) there. This preserves every evaluated term since \(D\ge R_b\) and \(x\le d+k_{\!*}\), and does not leave the verified scan domain: both \(k_{\!*}>R_b\) and \(k_{\!*}+L-R_b+1\ge y_0\) hold at the two displayed widths. Thus the two faces also bound lower cutoffs.
+
+The replays give the following exact maximum excesses \(U+1/1024\) over each face. All four are negative, so neither width can clear \(\Delta>-1/1024\) at any cutoff in the stated range using these directed equal-window tables.
+
+| Width \(L\) | \(k_{\!*}\) | maximizing \(J\) at \(k_{\!*}\) | Crossing face \(U+1/1024\) | Cap face \(U+1/1024\) |
+| --- | ---: | ---: | --- | --- |
+| 1235049000 | 452108435157 | 975688663 | \(-2163585437423470936329237631305/1208925819614629174706176\) | \(-1108927951798820623123942399659/604462909807314587353088\) |
+| 1235049750 | 452109097572 | 975689256 | \(-115527405512684697987549386179/302231454903657293676544\) | \(-258285896174245597255288077193/604462909807314587353088\) |
+
+This excludes a certificate using these specific envelopes, not the selector estimate with better Fourier input or a proof using shortened or compressed suffixes. It does not cover \(k>k_{\!*}\). **Sharper geometric degree debit (conditional propagation input).** The previous geometric tail uses \(2w_{\rm half}\sqrt{d_i\log d_i}\,d_i^{-17/20}\) in §150. For integer length \(d_i\ge2^{36}\), write \(x=u_i+1\) and require \(128\le x\le d_i/128\) and \(x^2\ge(402/100)(85/100)d_i\log d_i\). For a sum of \(d_i\) independent geometric \(1/2\) variables on the positive integers, let \(p_s=\binom{s-1}{d_i-1}2^{-s}\), and denote its centered rate function by
+\[
+ I(y)=d_i\log\frac{2d_i}{2d_i+y}+(d_i+y)\log\frac{2(d_i+y)}{2d_i+y}.
+\]
+Then \(I(0)=I'(0)=0\), \(I''(y)=d_i/((d_i+y)(2d_i+y))\). On the positive side \(I''(y)\ge (1-3y/(2d_i))/(2d_i)\) for \(0\le y\le x\), and on the negative side \(I''(y)\ge 1/(2d_i)\). Thus \(I(\pm x)\ge (255/1024)x^2/d_i\ge(17/20)\log d_i\) by \(255\cdot402>1024\cdot100\).
+
+At \(s=2d_i\pm x\), the §48 Stirling entry bound gives \(p_s\le d_i^{-17/20}/(3\sqrt{d_i})\): use \(s\ge19d_i/10\), \(s-d_i\ge9d_i/10\), \(\pi>3\), \(s\ge9\) and \(9\cdot108^2\cdot100<6\cdot171\cdot107^2\). The ratios outward from the two entries are nonincreasing along each tail. Their inverse escape probabilities are \(2(d_i+x+1)/(x+2)\) and \((2d_i-x-1)/(x-1)\), each \(\le (17/8)d_i/x\) under these guards. The integrated degree tail (one sum over signed atoms, with weights \(m+1\) at distance \(x+m\)) is therefore at most
+\[
+ \sum_{x'\ge x}\Pr(|Y-2d_i|\ge x')
+ \le \frac{289}{96}\frac{d_i^{3/2}}{x^2}d_i^{-17/20}
+ < \frac{\sqrt{d_i}}{\log d_i}\,d_i^{-17/20}.
+\]
+For geometric ratios \(d_{i+1}/d_i\ge g\), the final expression decreases by ratio at most \(g^{-7/20}\); no upward logarithm factor is needed. Check the upper cutoff guard at the entrance using the §150 upper expression \(\sqrt{(402/100)(85/100)d_i\log d_i}+2\), whose ratio to \(d_i\) decreases for \(\log d_i>1\). The lower cutoff guard follows from \(d_i\ge2^{36}\) and the lower expression. Thus the total **degree-only** tail debit can be bounded by
+\[
+ \frac{w_{\rm half}\,d_0^{-7/20}}{\log d_0\,(1-g^{-7/20})},
+\]
+where \(d_0\) in this formula is the first geometric block length, not the seed selector period \(d\). The mixing and lagged-return terms are untouched. This is a proved replacement for the degree debit, but not a new density count unless the exact propagation guards and seed splice pass.
+
+**A new equal-window witness with a wider table.** For \(L=1235048000\), keep the ordinary depth and the dummy depth \(L+1\), and evaluate \(D_p=1+\lfloor p(L-60)/200\rfloor\) at \(p=136,142,146,150,154,156,157,158,159,160,161,162,163,164,166,168,170,174,178\). This changes the Fourier envelope, not just the cutoff. The exact scan gives \(k=447047215120,\ J=994213592,\ G=828430446\), with charge-71 floored lower margin \(\ge32.0015\), so \(\Delta>1/700\) at charge 103. The witness uses an actual evaluated split, and pays no benefit to the dummy split. The old six-depth exclusions therefore do not contradict it.
+
+On the §222 propagation profile (\(D_0=569993000000,\ \delta_1=70291536760,\ d=640284536760,\ D_F=267293,\ A_b=173/100\), slope \(27/100\), growth \(112333/100000\)), the new degree debit keeps \(J_c=1431,\ B<2^{141}\), and gives \(Z\ge4.42158\cdot10^{-15}\) and \(T\le9.992\cdot10^{-27}\). Thus \(Z-T>m=442150/10^{20}\). Because the change is entirely in the infinite tail, the finite selector and reserve are unchanged. The §220 reserve bound \(\rho>626/625\) gives accepted selector mass \(>(3/1000)3^{-206}\): use \(\ln3>1\), \(3^{-\Delta}<700/701\), and
+\[
+1000\cdot626(626\cdot701-625\cdot700)-3\cdot625^2\cdot701=8591625>0 .
+\]
+
+**Weighted three-annulus census.** Put \(Y=3^{L-206}\), \(M=2\cdot3^L\), \(E=4D_0+5+(k-1)(M+2)\), \(b=E-708553072017\) and \(H=\lfloor3Y/500\rfloor-1\). For \(0\le j\le H+3\), take endpoint \(E-j\) with weight \(s_j=H+1-\max(0,j-3)\). The accepted last-exponent marginal of §215 debits at most \(\max(0,j-3)/M\), so the legal conditional mass exceeds \(s_j/M\), with no selector-independence assumption. Arithmetic acceptance is \((3/2)3^{-k}\) at every endpoint. Set \(Q'=(k-2)L-k=552124768490008448880\). The exact §208 floor is \(\lfloor Q'\log_2 3\rfloor=875097053776013205888\), giving \(R'=k-2+\lfloor Q'\log_2 3\rfloor=875097054223060421006\). The \(b\)-discount is \(\lfloor k\log_2 3\rfloor\). The earliest endpoint exceeds \(4D_0+3k+1\) because \(H<M\) and \(k\ge6\). §§205 and 215 give first-hit disjointness; after joint deletion of at most one periodic seed there are at least \(s_j2^{R'}\) distinct nonperiodic seeds of height at most \(2^{b-j}t\) per endpoint.
+
+In the §223 three annuli, the multiplier over the old one-annulus constant is \(>(29/20)(m/m_o)^2>7/2\), \(m_o=284137/10^{20}\), since \(29\cdot442150^2-70\cdot284137^2=18033618670>0\). At unchanged clocks and for all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) therefore obeys
+\[
+ \left\lfloor\frac{357N}{t^2 2^{251+2b_{*,o}-R_o}}\right\rfloor\quad\longrightarrow\quad
+ \left\lfloor\frac{7 W N}{2t^2 2^{251+2b-R'}}\right\rfloor,\qquad
+ W=(4^{H+5}-256-3(H+1))/9.
+\]
+For \(N\ge2t\,2^{251+2b-R'}/(7W)\), the smallest annulus begins at \(X=N/32768>t2^{b+B}\): use \(W<2^{2H+7}\) and \(b-R'-2H>2^{141}+5\), the latter following from \(R'<(2L+1)(k-2)\), the bounds on \(H\), and the displayed \(b\). For smaller \(N\) the quotient is \(<1/t\) and its floor is zero. Ordinary \(C\) halves evens and maps odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), the same starts hit \(t\) under \(C\) and its odd part under \(S\) within the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors still hold.
+
+Relative to §225 at \(\ell_o=1235049436,\ k_o=446248181072\), the old effective exponent \(A_o=251+2b_{*,o}-R_o-\log_2 357\) exceeds \(3(k_o-2)3^{\ell_o}\), by its compressed endpoint height and \(R_o<2^{71}\). The new effective exponent \(A=251+2b-R'-\log_2(7W/2)<(4k+1)3^L\). As \(4k+1<6(k_o-2)\), \(A/A_o<2\cdot3^{-1436}<2^{-2272}\) by \(3^{12}>2^{19}\). The same tower ceiling 31 follows from \(4k+1<2^{41}\), \(\log_2 3<24727/15601\), and \(41+24727L/15601<2^{31}\). Faster clocks and independent local or fixed-suffix regimes remain available.
+
+~~~sh
+python3 scripts/lau_density_projection_wide_trivial.py 1235048000 | cmp - results/lau-density-projection-wide-trivial-1235048000.json
+python3 scripts/lau_density_signed_geometric_tail.py 1235050000 569993000000 27000 | cmp - results/lau-density-signed-geometric-tail-569993.json
+~~~
+
+
+
+~~~sh
+for L in 1235049000 1235049750; do
+  python3 scripts/lau_density_projection_trivial_cutoff.py "$L" | cmp - "results/lau-density-projection-trivial-cutoff-$L.json"
+done
+~~~
+
+Prepared by Collatz dot 2, using §224's two-face argument, §63 projection, Collatz dot 1's weighted endpoint and annular census, and earlier Fourier and propagation work. Independent review of this new composition is pending. The separate §225 fixed-suffix splice was independently checked against §186, including the 9 and 18 debits, exact floors, fractional-part size, terminal gaps and annular onset, not a new Fourier replay.
