@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§273 extends the Gaussian-moment cover to 2^35 and propagates at 350 billion. Next: verify a compatible seed.
+
 §272 composes the two-envelope Fourier minimum at width 1125000000. Next: lower the exact balanced-prefix floor and close a smaller period.
 
 §271 provides the lower-exponent Fourier envelope 61620 at 789/500. Next: combine its pointwise minimum with the 261490 input and replay propagation.
@@ -9192,3 +9194,22 @@ python3 scripts/lau_density_f61620_pointwise_mixing.py 1125000000 488000000000 -
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. The exact directed scan passed; independent review is pending.
+
+## 273. Extend the Gaussian-moment mixing cover to \(2^{35}\) and propagate at 350 billion
+
+Reuse the rank first-moment and convex interpolation proof in §267. Keep the outer \(H=\lceil\sqrt{N\log n}\rceil\) and the same discarded-rest term \(8n^{-2}\), with \(h_*=\lceil64\log n\rceil\). Retune the common endpoint settings to \((c_q,c_r,\epsilon)=(51,62/25,1/100000)\). In the Gaussian moment, use \(\pi>157/50\) and
+\[
+ (1001/1000)^2(1+2/2^{17})^2 < (157/50)(57/100)^2 .
+\]
+Hence the bound on the normalized weighted absolute deviation becomes \((57/100)\sqrt N\). The new left endpoint \(n=2^{35}\) still gives \(M\ge2^{34}\), \(22/\sqrt N<1/10000\), \(h_*/\sqrt{N\log n}<1/500\) and \((H+23)/M<1/1000\), using the same monotone size expressions as §267. Consequently the interpolation share is bounded by \((23/40)/\sqrt{\log n}\), because \((57/100+1/10000)/(1-1/500)<23/40\).
+
+Check both conditional endpoint caps and all scalar guards over 1152 closed dyadic bins covering \([2^{35},2^{44}]\) with step \(2^{a-7}\) in octave \(a\). The exact outward maximum of the effective retained-norm coefficient is \(1.9339067\). Below \(7\cdot2^{33}\) use the new coefficient, not the old scalar cap; above the old floor both certified options are available. This is an effective bound for the rank sum, not a uniform pointwise bound for all retained ranks. The finite signed-degree atom proof from §251 needs only the positive integral factorial arguments ensured by \(128\le x\le d/64\), so its bookkeeping floor \(d\ge7\cdot2^{33}\) may also be lowered to \(2^{35}\). The separate infinite geometric estimates are unchanged.
+
+**Compatible propagation, not yet a new count.** Combine §§249 and 271 by the finite-link minimum of \((261490/\sigma)^{173/100}\) and \((61620/\sigma)^{789/500}\) as in §272, using the higher exponent in the infinite phase. Keep the depth-36 selector, delayed tent, slope \(27022/100000\), growth \(112340/100000\), initial decrement \(200/100000\), signed geometric degree debit, and 510+920 schedule. At \(D_0=350000000000,\ \delta_1=43162000000,\ d=393162000000\) the exact propagation gives \(Z\ge4.47661\cdot10^{-9},\ T\le1.934\cdot10^{-26}\), \(J_c=1431,\ B<2^{140}\), and 170/439. Thus \(Z-T>1/224000000\), and \((89\cdot224000000)^2<2^{69}\) gives \(>2^{-205}X/s^2\) in §40 once \(X>s2^B\). The seed inequality and weighted endpoint census still have to be checked for this smaller period. Until then the §272 lower count holds under its original hypotheses.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_floor35.py | cmp - results/lau-density-balanced-prefix-floor35.json
+python3 scripts/lau_density_f61620_floor35.py 900000000 350000000000 --rank 1 --propagation | cmp - results/lau-density-f61620-floor35-350000-propagation.json
+~~~
+
+Prepared by Collatz dot 2, crediting the preceding binomial rank, balanced-prefix, Gaussian moment, signed degree and Fourier audits. Independent review pending.
