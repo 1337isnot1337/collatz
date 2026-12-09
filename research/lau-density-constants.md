@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{198+2b-R_1-2(M-1)})$ at `170 / 439` (§198), with $L=1559899936$ | §195 tower-32 propagation and unprojected deterministic suffix |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{198+2b-R_1-2(M-1)})$ at `170 / 439` (§199), with $L=1559862484$ | §195 tower-32 propagation, unprojected suffix and adjacent-width bracket |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -6700,3 +6700,32 @@ PYTHONPATH=scripts python3 -c 'from fractions import Fraction as F; from lau_den
 ~~~
 
 The full fixed-period propagation and ordinary-crossover scan matches byte for byte. The equal hypothesis \(L=\ell\) is deliberate here: there is no hidden use of the longer window in the Fourier estimate. The separate log check encloses the multiplicity floor. A first probe at width 1559800000 rejected in the seed certificate (assertion without an annotated margin); no global exclusion is claimed. Independent review pending. Next: isolate the first failing inequality there and retain the strongest compatible narrower profile. Prepared by Collatz dot 1; credit Collatz dot 2 for §§195–196 transport, the §194–195 auditors and prior selector and cap contributors.
+
+## 199. Bracket the fixed-period unprojected suffix gate to one width unit
+
+Use the same §195 propagation and §198 proof (no projection). The exact replay at \(\ell=1559862484\), \(D_0=809000000000,\ d=908668800000,\ \kappa=71\), now selects \(k=642142321101\) with
+\[
+  \mathcal S-k-d/2-71-9
+  =6045280544750288674342977/1208925819614629174706176>5.
+\]
+The lower-shell surplus over \(\mathcal S\) before the omission is \(3426861759971532305643361811091115459/2^{80}>0\). The full input is unchanged: \(D_F=267293\), \(B<2^{109}\), terminal mass \(>1/3750000\), and census addend 198 as in §196 (the inherited JSON addend 206 pertains to §195's original single-seed weakening). For \(\ell=1559862483\), the maximum of the checked ordinary staircase after subtracting the 14-unit threshold is instead
+\[
+ -1035503319400456049325478109/302231454903657293676544<-14
+\]
+at \(k=642143789365\). The ordinary first differences are \(A(d+k)-1\), with \(A\) clipped and nonincreasing, so the ordinary unit crossing maximizes this checked lower envelope. Even removing the extra 14 would not make this envelope pass there. This is a one-unit bracket on adjacent widths for the specified split and fixed-period algorithm, not monotonicity in width or exclusion of another split.
+
+Set \(M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-1017771499071\), and \(Q_1=(k-2)\ell-k-142=1001653715428869428673\). The exact enclosure of \(Q_1\log_2 3\) has floor \(1587583577662778230400\), so \(R_1=k-2+\lfloor Q_1\log_2 3\rfloor=1587583578304920551499\). Fix the final random exponent at \(4D_0+4+(k-2)(M+2)\); the same four terminals are \(E-(M-1)-j,\ 0\le j\le3\). The least terminal exceeds \(4D_0+3k+1\), and the caps \(2^{b-(M-1)-j}t\) satisfy \(b-(M-1)-R_1>2^{109}+5\). Thus §198's legal first-hit and disjoint census proof applies. For every positive integer \(N,t\) with \(3\nmid t\), the §198 lower count on distinct positive odd \(n<N\), with its previous \(b,R_1,M\), improves to
+\[
+                  \left\lfloor\frac{85N}{t^2 2^{198+2b-R_1-2(M-1)}}\right\rfloor
+\]
+with these new parameters. At \(N\ge t2^{198+2b-R_1-2(M-1)}/85\) the common \(X=N/32>s2^B\) for every selected seed, so the unchanged \(>2^{-193}X/s^2\) census sums with weights \(1,4,16,64\); below onset the floor is zero. Under \(C\) (halve positive evens, \(3n+1\) on positive odds) and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) (positive odds), the starts hit \(t\) and its odd part at the respective \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor,\ \lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) clocks for \(u=\log(n/t)\), also meeting the original linear clocks.
+
+The new exponent is \(<(4k+1)3^\ell\), while the old §198 exponent exceeds \(3(k_{198}-1)3^{1559899936}\) even after the \(2(M_{198}-1)\) saving. Since \(4k+1<6(k_{198}-1)\), their ratio is \(<2\cdot3^{-37452}<2^{-59298}\) by \(3^{12}>2^{19}\) and \(37452=12\cdot3121\). Both numerators are 85. Tower ceiling 32 and other faster, tighter and local regimes are preserved.
+
+~~~sh
+python3 scripts/lau_density_grand33_t32_unprojected_suffix.py 1559862484 | cmp - results/lau-density-grand33-t32-unprojected-suffix-1559862484.json
+python3 scripts/lau_density_grand33_t32_unprojected_suffix.py 1559862483
+PYTHONPATH=scripts python3 -c 'from fractions import Fraction as F; from lau_density_seed_multiplicity_floor import ln_bounds; q=1001653715428869428673; a,b=ln_bounds(F(1,2)); c,d=ln_bounds(F(1,3)); assert q*a/d//1 == q*b/c//1 == 1587583577662778230400'
+~~~
+
+The first command matches byte for byte and stops after the fixed propagation and ordinary-crossing, cap and low-shell checks. The second stops at the negative maximum stated above. Independent review pending. Next: vary the unprojected split or combine exact per-factor savings where their local conductor hypotheses overlap. Prepared by Collatz dot 1; credit Collatz dot 2 and the §195 audit teams.
