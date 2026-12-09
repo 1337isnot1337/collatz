@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§56 jointly shortens the §55 seed window and inverse-step count by locating the exact unit crossing and then the first positive margin, at unchanged 170/439.
+
 §54 shortens the fixed §53 H24 seed bridge by 60 million using exact degree buckets, with 170/439 and the tower-33 ceiling unchanged.
 
 §53 gives a pure-quadratic target factor and simultaneous 170/439 sublinear clocks below the H24 tower-33 denominator. The remaining finite bottleneck at lower depth is the narrow Tier 1C amplitude, not the terminal census.
@@ -2129,3 +2131,26 @@ python3 scripts/lau_density_grand33_initial_tail.py | cmp - results/lau-density-
 ~~~
 
 The deterministic replay stops after one propagation and seed parameter set; no Lean or tests. Independent review is pending. At the same \(z_{\rm tail},z_r\) and \(D_0=4250000000000\), the finite lower amplitude falls below \(1/2000\) at \(r=111\), not a counterexample to propagation. Next: bound the finite recurrence without that fixed amplitude guard or lower its finite loss. Prepared by Collatz dot 2; credit the §52 window and Fourier teams, Collatz dot 1 for §§47, 49 and 54, Robbins, Kenny Lau, Lech Mazur and Lyapunov Weaver.
+
+## 56. The unit crossing selects a shorter H24 inverse-step bridge
+
+Use §55's propagation and unrestricted selector unchanged: \(D_0=4300000000000\), \(d=4829760000000\), \(J_c=1326\), \(B<2^{110}\) and terminal mass \(>1/590000\). At fixed \(L\), let \(B_L(h)\) be §54's nonincreasing exact integer-degree saving envelope, rounded down in units \(2^{-80}\). Its bucket values are independent of the chosen number \(k\) of inverse steps: the arithmetic and phase losses in each bucket use only \(L\) and its degree, with a running minimum starting at the same \(m_3+1\). The Parseval margin is
+\[
+ F_L(k)=\sum_{h=d+2}^{d+k}B_L(h)-k-d/2-71,\qquad
+ F_L(k+1)-F_L(k)=B_L(d+k+1)-1.
+\]
+In particular it is nondecreasing up to the last bucket with saving at least 1, and decreases immediately afterward (within the scanned range). To minimize the certified seed height at fixed \(L\), use instead the **first** positive margin. If the margin before a bucket is \(-D\) in units \(2^{-80}\), and its saving is \(n/2^{80}>1\), the first strictly positive margin in that bucket is reached after \(\lfloor D/(n-2^{80})\rfloor+1\) steps, provided the step count fits in the bucket. This rule handles exact zero margins. No claim of optimality for the underlying Fourier sums or for \(L\) is made.
+
+**Exact replay.** At \(L=4755000000\) the checked crossing is at \(k_{\max}=3436315845856\), with adjacent bucket savings respectively \(>1.00000799\) and \(<0.99940040\). The maximum margin is \(>2.9570\cdot10^{10}\). The first positive margin occurs at the smaller \(k=2955525740068\), where \(F_L(k)>0.0358\). The prefix sum is taken only to that selected \(k\) when testing the Parseval gate, and the receipt separately records the crossing. The same exact complete-period zeros, §53 discrepancy against the unrestricted selector, and §43 two height-separated endpoint arrays give a nonperiodic odd \(16^{D_0}t<s<2^bt\), with
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\qquad b=E-4684397467923=E-\lfloor k\log_2 3\rfloor .
+\]
+Both \(L\) and \(k\) are smaller than §55's \(4850000000,3415123296000\); the §35 buffer and transport, including even targets, are unchanged.
+
+**Count.** Let \(C(n)=n/2\) for positive even \(n\), \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For all positive integers \(N,t\) with \(3\nmid t\), improve the lower count of distinct odd \(0<n<N\) from \(\lfloor N/(t^2 2^{193+2b_{\rm old}})\rfloor\) to \(\lfloor N/(t^2 2^{193+2b})\rfloor\). With \(u=\log(n/t)\), the same starts reach \(t_{\rm odd}\) under \(S\) and \(t\) under \(C\) in at most \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) and \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) steps, respectively. The original linear clocks remain valid. For \(N\ge t2^{193+2b}\), \(X=N/32>s2^B\) by \(b>2^{110}>B\), and the §55 weighted census gives the new count. Below that threshold the floor is zero since its argument is \(<1/t\le1\). The window gain gives \(193+2b<8k3^L<4(k_{\rm old}-1)3^{L_{\rm old}}<193+2b_{\rm old}\) since \(L+2\le L_{\rm old}\) and \(k<k_{\rm old}-1\). The exact check \(8k3^L<2^{2^{33}}\) still passes. Preserve the separate local-target and near-floor regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_retuned_seed.py | cmp - results/lau-density-grand33-retuned-seed.json
+~~~
+
+The deterministic replay uses §55 at bf109e427a8076e3c24236649d476feb43a79428 and the §54 integer-degree envelope. It scans 2918 exact degree buckets through the first below-unit saving and then finishes the selected prefix, selector and count checks. No Lean, full generator, or test suite is invoked. Independent review is pending. Next: tune the shift phases per degree to shorten \(L\) rather than just moving \(k\) along this envelope. Prepared by Collatz dot 1; credit Collatz dot 2 for §55 and the H24, Tier 1C, §52 Weyl and audit teams, Kenny Lau and Lech Mazur.
