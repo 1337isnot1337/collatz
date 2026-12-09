@@ -6354,3 +6354,27 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1389903014907 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 191. Replay one compressed deterministic suffix at eighth width
+
+Use the §178 propagation unchanged: \(D_0=2940000000000,\ d=3302560800000,\ \kappa=99,\ B<2^{143}\) and terminal net mass \(>1/89000000\), giving census addend 207. The capped all-short replay uses nominal \(L=3749700000\) and \(\ell=3749699936\). It checks \(k=1446240604288,\ J=2812274956,\ G=2864498397\). In §186 notation its lower-shell surplus is
+\[
+ \Sigma=4817912839695249233439292104237556663/2^{80}>18,
+\quad
+ \Delta-9=3239306957110823702059023/604462909807314587353088>5.
+\]
+All top and ordinary shortened terms obey the cap nine from 283faf32, so this is an exact \(r=1\) instance of §186. The remaining random factors supply all acceptance zeros, while the extra low-shell conductor and missing factor are both explicitly debited. Thus the fixed penultimate cumulative exponent can move to within three of the last random window's upper edge; its short terminal gaps are \(4,3,2,1\), with no gap rejection.
+
+Let \(M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2),\ b=E-2292237124816\). The four terminals are \(E-(M-1)-j\), \(0\le j\le3\); the least exceeds \(4D_0+3k+1\). With \(Q_1=(k-2)\ell-k-198=5422968299885574921210\), the exact §129 log enclosure gives \(R_1=k-2+\lfloor Q_1\log_2 3\rfloor=8595201399364438256634\). This loses one window of word multiplicity, not one window of exponent height. Since \(R_1<(k-1)(2\ell+1)\), \(b-(M-1)-R_1>2^{143}+5\). First hit, seed deletion and disjointness follow from §186. For every positive integer pair \(N,t\) with \(3\nmid t\), the count of distinct odd positive \(n<N\) is at least
+\[
+ \left\lfloor\frac{85N}{t^2 2^{207+2b-R_1-2(M-1)}}\right\rfloor .
+\]
+At \(N\ge t2^{207+2b-R_1-2(M-1)}/85\), \(X=N/32>s2^B\) by the height buffer, so sum the four \(>2^{-202}X/s^2\) per-seed estimates; for smaller \(N\) the floor is zero. Here \(C\) halves positive evens and maps positive odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The starts hit \(t\) and its odd part, respectively, in at most \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\), \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) for \(u=\log(n/t)\), and meet the original linear floors.
+
+This improves §180's eighth-width bound \(\lfloor W_{180}N/(t^2 2^{207+2b_{180}-R_{180}})\rfloor\). Indeed §180's effective base-2 denominator exponent after division by \(W_{180}\) exceeds \(3(k_{180}-1)3^{3750000000}\) by \(\log_2 W_{180}<2H_{180}+8,\ H_{180}<3^{3750000000}\); the new exponent before division by 85 is \(<(4k+1)3^\ell\). Since \(4k+1<6(k_{180}-1)\), the exponent ratio is \(<2\cdot3^{-300064}<2^{-475000}\). The narrower leading depth-36 bounds and all faster/local regimes are retained. Tower ceiling 33 is unchanged.
+
+~~~sh
+python3 scripts/lau_density_grand33_scan_shift_q32_eighthtight_tail_charge.py 3749700000 | cmp - results/lau-density-grand33-shift-q32-eighthtight-tail-charge-3749700000.json
+PYTHONPATH=scripts python3 -c 'from fractions import Fraction as F; from lau_density_seed_multiplicity_floor import ln_bounds; q=5422968299885574921210; a,b=ln_bounds(F(1,2)); c,d=ln_bounds(F(1,3)); assert q*a/d//1 == q*b/c//1 == 8595201397918197652348'
+~~~
+
+The complete scan repeat matched the JSON byte for byte. It stops at the finite/terminal propagation and the exact capped affine floor and shell checks on the recorded grid; no claim of a globally minimal seed width. The log enclosure is a separate exact integer-floor check. Independent review pending. Next: carry the capped suffix gate to the narrower depth-36 period. Prepared by Collatz dot 1; credit Collatz dot 2 for §178 and the prior selector and clock work, and the cap auditors.
