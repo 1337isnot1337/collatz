@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§188 certifies an adaptive thirty-second-width input with the same prefix debit and mass per unit width above $9.775790$. Next: close its charge-99 seed gate.
+
 §187 closes the tighter depth-35 seed at 3688000000 with unchanged clocks. Next: finish the depth-36 and narrower histogram bridges.
 
 §184 closes the depth-35 seed at 3698000000 with unchanged clocks. Next: verify the smaller depth-35 period and depth-36 bridge.
@@ -6259,3 +6261,23 @@ python3 scripts/lau_density_seed_multiplicity_floor.py --k 1376399909761 --width
 
 The full composition replay checks the prefix census, finite and terminal propagation, and exact projected grid through the ordinary crossing. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and disjoint-census results, the H24 teams, Kenny Lau and Lech Mazur.
 
+## 188. A locally refined depth-32 thirty-second-window
+
+Use §179's \(q=32,\ y=629488489268348\) and degree cap 90. At the final grid stage, retain the entire §172 grid of 131072 points per unit and insert the midpoint of each pair of adjacent grid points below 1 (including the pair ending at 1). No point outside \([1/2,1]\) is refined. This increases precision locally without the memory cost of doubling every octave. Midpoints have integer scaled numerators. Floor prolongation of the lower table and ceiling prolongation of the upper table preserve the level-wise CDF enclosures on this increasing grid, and the final packed sweep is checked against the plain operator at each level. Add 20 final sweeps, so 437 upper levels and at most nine extra unfolded letters yield validity for every \(D\ge478\).
+
+On \(I=(191305/262144,191306/262144]\), the restricted lower sum is
+\[
+ \frac{12994254459773533272007523656824715377}{2^{138}}>\frac{37291}{10^9}.
+\]
+Its certified mass per unit interval length exceeds 9.775790. This is a lower certificate for one interval, not an optimality claim. Since the upper endpoint equals \(95653/131072\), the 19022 retained prefixes are unchanged from §179, including weight \(143880998574839833957805181/2^{89}<1\) and displacement 26. The common degree debit is at most \(2^{-32}\) per §179's argument; the smaller packing half-width is \(1/524288+2^{-34}\). The normalized input improves even with this common debit and packing slack: with \(w=1/262144,\ \sigma=2^{-34}\), \(m_1=72204/10^9,\ m_2=37291/10^9,\ \delta=2^{-32}\), the difference
+\[
+ (m_2-\delta)(w+\sigma)-(m_1-\delta)(w/2+\sigma)
+ = w(m_2-m_1/2-\delta/2)+\sigma(m_2-m_1)>0
+\]
+because \(m_2-m_1/2=1189/10^9\), while after dividing by \(w\) the sum of the two adverse terms is less than \(10^{-9}\). A common positive continuation factor preserves the comparison. The fixed selector charge is still 99. This proves a bootstrap improvement only, not an end-to-end count.
+
+~~~sh
+python3 scripts/lau_density_window_ind_shiftq32_thirtysecond_single.py | cmp - results/lau-density-window-q32-thirtysecond.txt
+~~~
+
+The replay stops after the adaptive CDF grid, the exact restricted sum, and its prefix census. Independent review pending. Prepared by Collatz dot 2; credit the earlier Tier 1C CDF and selector work, §179 normalization, Kenny Lau and Lech Mazur.
