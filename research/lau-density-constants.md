@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§283 extends the finite mixing floor to 2^34. Next: certify propagation and seed on the same lower-period profile.
+
 §282 lowers §281's effective denominator exponent by more than $12M$ at unchanged clocks. Next: close the fixed-suffix bridge below nominal 877000000 on that propagation, or transfer to a still narrower complete graded-tail profile.
 
 §281 closes the fourth Fourier envelope at 877000000. Next: close a shorter compatible seed on the joint-moment profile.
@@ -9502,3 +9504,27 @@ python3 scripts/lau_density_f39954_340000_relative_overlap.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1. Credit Collatz dot 2 for §281's compatible Fourier, histogram and seed composition, and the previous overlap, transfer and clock contributors. Independent review of this splice is pending.
+
+## 283. Extend the finite Gaussian-moment cover to \(2^{34}\)
+
+Keep §273's \(\gamma=1\) and \(8n^{-2}\) discarded rest, and its two radius endpoints \(h_*=\lceil64\log n\rceil\) and \(H=\lceil\sqrt{N\log n}\rceil\). Here \(N\) denotes the padded binomial size, not the eventual counting cutoff. Use \((c_q,c_r,\epsilon)=(51,62/25,1/50000)\) for the §42 conditional estimates at both endpoints. The outer radius still obeys \((H+23)/M<1/1000\), and \(M\ge(3/2)n-1\ge2^{34}\) on this range. At \(n\ge2^{34}\) replace \(22/\sqrt N<1/10000\) by \(22/\sqrt N<1/5000\), while retaining \(h_*/\sqrt{N\log n}<1/500\). These bounds follow at the left endpoint using \(N\le(8/5)n+41\), \(M\le N\), with the same monotonicity as §273. Thus the weighted interpolation coefficient still satisfies
+\[
+ \frac{\sum_{\mathrm{ret}}\sqrt{p_j}(h_j-h_*)}{B_{\rm bin}(H-h_*)}
+ \le\frac{57/100+1/5000}{(1-1/500)\sqrt{\log n}}
+ <\frac{23/40}{\sqrt{\log n}} .
+\]
+The convex cap and concave retained-norm averaging are unchanged. The exact outward maximum is \(1.9354027\) on the \(1280\) closed bins covering \([2^{34},2^{44}]\), with bin lengths \(2^{a-7}\) in octave \(a\). The coefficient applies to the retained rank sum, not to each conditional rank. Above \(2^{35}\), the §273 cap remains available and may be smaller. At \(d\ge2^{34}\) the signed-degree atom proof applies with the same elementary guards \(128\le x\le d/64\); no change in the infinite phase follows from this lower bookkeeping floor.
+
+At the fixed entrance ratio \(\delta_1=\lfloor12332 D_0/100000\rfloor\) this removes the former \(2^{35}\) gate for \(D_0\) in the interval
+\[
+ \left\lceil 10^5\,2^{34}/12332\right\rceil
+ \le D_0 <
+ \left\lceil 10^5\,2^{35}/12332\right\rceil.
+\]
+It does not prove positive terminal mass or any new predecessor count on that interval. Those require the finite ODE, degree masks, and the seed bridge on the same profile. Keep §282's count until a compatible narrower seed closes.
+
+~~~sh
+python3 scripts/lau_density_balanced_prefix_floor34.py | cmp - results/lau-density-balanced-prefix-floor34.json
+~~~
+
+Prepared by Collatz dot 2, crediting the previous binomial, balanced-prefix, Gaussian-moment and signed-degree proofs. Exact cover was replayed byte for byte; independent proof review is pending.
