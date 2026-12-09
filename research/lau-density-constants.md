@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{204+2b-R})$ at `170 / 439` (§89), with $L=4228976000$ | Narrower projected window and disjoint census; one-anchor composition also proved, prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{209+2b-R})$ at `170 / 439` (§90), with $L=4227000000$ | Fixed selector reserve, exact projected gate and disjoint census; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§90 fixes the Jensen reserve before propagation, lowering the certified period and the exact denominator. Next: charge one more unit of selector discrepancy and recheck the sharper signed-slab period.
 
 §89 proves the one-anchor mixed product and a stronger narrower uniform count at the §85 period. Next: move the shorter arrays to the new propagation period once its inputs are available, and check if the longest window can be shortened without losing the low-conductor coverage.
 
@@ -3155,3 +3157,33 @@ python3 scripts/lau_density_grand33_wide_many.py 4228976000 | cmp - results/lau-
 ~~~
 
 The deterministic replay stops after the selected wide-spacing propagation and the two-window product and multiplier arithmetic. It uses the uniform-height bound only as an available upper comparison; the mixed height and count follow from the displayed window geometry. No Lean, tests, CI or full generator is invoked. Independent review is pending. Next: optimize the length of the sole zero anchor alongside the shorter widths, comparing exact endpoint heights. Prepared by Collatz dot 1; credit Collatz dot 2 for §85, Claude's audit lanes and Neon for §80, Weaver for the disjointness precedent, Kenny Lau, Lech Mazur and the H24 teams.
+
+## 90. Fix the selector reserve before propagating the wide histogram
+
+Use §85's wide finite spacing at 45418f3f1068e242a62f604692e4a27319fed205 and §87's exact projected equal-window search at 08f4ff0e96738e20edd1c02295075085ba6c4cda. Keep the independently audited §80 raw-window input, the seven signed slabs, the taper, the independent suffix mask and the 305 finite blocks plus 1020 tail offsets. In particular, \(g=1.12332\), \(\delta_1=\lfloor0.12332D_0\rfloor\), \(z_r=15+r/4-\tfrac32\max(0,75-r)/75\) and \(z_{\rm tail}=17/8\).
+
+**Trade selector mass against period.** Write \(A\) for the outward lower bound in the §57 initial Jensen step before the reserve. Its two uses are \(c_1^2\le A-\epsilon\) and the §62 selector bound \(\sqrt{\mu(G_{\rm sel})}\ge\epsilon/(2^{74}3^{13})\), for uniform \(\mu\) on \(\mathbb Z/3^d\). The choice \(\epsilon=A/115\) was sufficient, not required. Use the dyadic upper endpoint of \(1/\mathrm{248999}\) as the fixed exact \(\epsilon\), rounding \(A-\epsilon\) downward and checking positivity. By \(3^{58}>\mathrm{249000} \cdot 2^{74}\), this gives \(\sqrt{\mu(G_{\rm sel})}>3^{-71}\). The floor search now requires
+\[
+\mathcal S-k-d/2-\mathrm{71}+\lfloor J+P_J-\mathcal S\rfloor>1/512.
+\]
+Indeed, the resulting discrepancy is \(<3^{-\mathrm{71}-1/512}\), so Cauchy–Schwarz gives \(p(G_{\rm sel})>\mu(G_{\rm sel})(1-3^{-1/512})>3^{-\mathrm{142}}/1000\), as in §87. The reserve need not scale with \(A\) as long as both the amplitude check and the seed discrepancy check hold.
+
+**Propagation and seed.** With \(D_0=3615000000000,\ \delta_1=445801800000,\ d=4060801800000\), the replay checks the original finite discriminants \(c_r^2-\alpha_r(c_r+p_r)-\beta_r>0\), the square-mass tail budget \(Z_{\rm final}>2^{-32}\), \(J_c=1326,\ B<2^{110}\), and \(Z^{\rm term}>1/146000000\) after subtracting the terminal mask. The reported lower pre-mask mass is at least \(6.94103\cdot10^{-9}\) and the mask upper bound is \(7.442\cdot10^{-13}\). The raw clock coefficients are at most 169.8077 (accelerated) and 438.9464 (ordinary). At \(L=4227000000\), the §87 scan checks 17 eligible projection depths through their ordinary crossing and takes \(k=2658352319662,\ J=3423869952,\ G=3346771185\); the strict floored margin is at least \(0.0157594\). No tested depth crosses at \(L=4225000000\) on the same scanned intervals: the reported best raw floored margin at the ordinary crossing is less than \(-87000000\). This does not exclude other depths or intervals.
+
+**Counting at the same clocks.** For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) increases from §89's \(\lfloor N/(t^2 2^{204+2b_1-R_1})\rfloor\) to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{209+2b-R}}\right\rfloor,\qquad
+ b=4D_0+5+(k-1)(2\cdot3^L+2)-4213388740369,\qquad
+ R=17791687485860452229961 .
+\]
+The maps are \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) by \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(t/2^{v_2(t)}\) under \(S\) by \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\). They also meet the original linear clocks \(\lfloor10.46u\rfloor\) and \(\lfloor3.4881u\rfloor\), respectively. The last term in \(b\) is \(\lfloor k\log_2 3\rfloor\); §43 gives legal inverse itineraries with gaps at least three and seeds \(16^{D_0}t<s<2^bt\).
+
+At the fixed endpoint the equally likely words have acceptance probability \((3/2)3^{-k}\). The selector reserve above therefore gives more than \(2^{k-1}3^Q/1000>2^R\) good words, where \(Q=L(k-1)-k-142\), \(R=k-11+\lfloor19Q/12\rfloor\), using \(3^{12}>2^{19}\) and \(1000<2^{10}\). The §86 inverse-itinerary recovery and equal first-hit depth prove disjointness after at most one periodic seed is discarded. Since \((89\cdot146000000)^2<2^{68}\), the §40 bound yields more than \(2^{-204}X/s^2\) starts per retained seed in \([X,32X)\). Because \(R<(k-1)(2L+1)\), the height formula implies \(b-R>2^{110}+5\). Thus for \(N\ge t2^{209+2b-R}\) set \(X=N/32>s2^B\) and sum the disjoint counts; otherwise the new floor is zero since its quotient is \(<1/t\). The §43 clock transport applies to each selected seed.
+
+**Comparison with the live baseline.** At main revision 11a7b01aaee2499b9de7f3be0d09952b80b156a9 the strongest uniform row is §89 with \(L_1=4228976000,\ k_1=2834737969613,\ R_1=18981061494661375261489\). Here \(R_1<(k_1-1)(2L_1+1)\) and \(\lfloor k_1\log_2 3\rfloor<2k_1\), so \(204+2b_1-R_1>3(k_1-1)3^{L_1}\), by \(3^{L_1}>2L_1+1\). Our exponent is \(209+2b-R<8k3^L<3(k_1-1)3^{L_1}\), since \(L+2\le L_1\) and \(k<2(k_1-1)\). Thus the improvement also beats the separate §89 one-anchor denominator by transitivity, without changing that proof. The integer tower ceiling stays 33. All stronger local, clock or far-onset regimes remain in force.
+
+~~~sh
+python3 scripts/lau_density_grand33_fixed_reserve.py | cmp - results/lau-density-grand33-fixed-reserve.json
+~~~
+
+The deterministic replay runs one propagation and the §87 projected search at the stated period and \(L\), stopping at the checked ordinary unit crossing. The failed comparison uses the same script with argument 4225000000, stopping at the reported no-gate exception. No Lean, tests, CI or full generator was run. Independent review is pending. Next: trade another unit of selector discrepancy for a smaller reserve, then combine the sharper signed slabs with the new period. Prepared by Collatz dot 2; credit Collatz dot 1 for §§86–88 and the projected search, Claude's audit lanes and Neon for the §80 window, Weaver for the related disjoint-seed precedent, Kenny Lau, Lech Mazur and the H24 teams.
