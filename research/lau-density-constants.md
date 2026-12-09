@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§60), with $L=4702700000$ | Squared-mass tail and 24-phase conductor; local and faster clock regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{202+2b})$ at `170 / 439` (§61), with $L=4700690000$ | Squared-mass tail and per-degree integer W1 shifts; local and faster clock regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§61 selects W1 shifts and a stopping point by integer degree at the fixed §60 period. The new gate lowers \(L\) to 4,700,690,000 at unchanged 170/439. Next: bound the conditional Fourier lift sum directly.
 
 §58 retunes the critical VMVT shift schedule at the fixed §57 period. The stronger Parseval sum shortens the window to 4,707,310,000 at unchanged 170/439. Next: compose with any newly certified shallower period, or select among exact phase choices per degree.
 
@@ -2304,3 +2306,25 @@ python3 scripts/lau_density_grand33_square_tail.py | cmp - results/lau-density-g
 ~~~
 
 The replay checks one propagation, one rounded phase envelope through the below-unit bucket, and the selector and census arithmetic. It uses §57 at 1a93bfece2f77f32af85bad3dab0385f61735f58 and §58 at 016c42acf57b10d44ecd2245dc022568082dcbdf, with no full generator, Lean, or tests. Independent review is pending. Next: reduce the finite loss before attempting another tail handoff. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor schedule, and Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 61. Greedy integer W1 shifts shorten the fixed-period H24 seed
+
+Use §60’s propagation, selector and terminal census unchanged: \(D_0=4242000000000\), \(d=4764614400000\), \(J_c=1326\), \(B<2^{110}\), and terminal mass \(>1/15700000\). Change only the W1 schedule used inside the critical conductor buckets.
+
+**Exact integer shift rule.** At degree \(v\), take \(r=m\), let \(\Delta\) be the certified W1 progress, and define \(A(m)=m^2-q(q+1)/2\), \(q=\max(0,2m-v-1)\). A single W1 step gains at least \((A(m)-\Delta)_+/m\) in \(\Delta\) and costs \(\min(v,m+1)\) new variables. For \(m\le\lfloor(v+1)/2\rfloor\), the raw gain per variable \((m^2-\Delta)/(m(m+1))\) is nondecreasing because \(\Delta\ge0\). For \(\lfloor(v+1)/2\rfloor\le m<v\), it is
+\[
+ -1+\frac{(2v+2)m-[v(v+1)/2+\Delta]}{m(m+1)}.
+\]
+The second formula also agrees at the common endpoint. Writing \(H=v(v+1)/2+\Delta\), the forward difference of its fraction is \([2H-(2v+2)m]/[m(m+1)(m+2)]\), so the maximum among interior integers lies at \(\lceil H/(v+1)\rceil\) clipped to the interval (ties are allowed). Check \(m=v\) separately because its cost is \(v\), not \(v+1\). The first step instead caps \(m\) at \(\lfloor3v/4\rfloor\). The positive part does not affect the maximizing rule. The replay compares these candidates by cross multiplication.
+
+Set \(U=2^{48}\), \(D=vU\), \(s=v\) and \(T=0\). At a selected \(m\) let \(D\gets D+\lfloor(A(m)U-D)_+/m\rfloor\), \(s\gets s+\min(v,m+1)\) and \(T\gets T+1\). Induction bounds the true W1 progress below by \(D/U\): the map \(x\mapsto x+(A(m)-x)_+/m\) is increasing, and the division rounds down. Scan \(1\le T\le3v\); \(s\le6v^2\) throughout. Choose the step count maximizing the cheap surrogate \([A_v-a(v(v+1)-2D/U+1)]/(2s^2)\), where \(A_v\) is the exact §54 arithmetic saving. This is a choice rule, not an upper bound or a claim of global optimization. For the chosen \(s,T,D\) the replay charges all the original W1/W2 losses, including the full logarithmic cost in §54. Take the larger of this rigorous saving and the §58 24-phase saving on the same bucket. Then use the ordinary downward grid rounding and running minima, leaving the original short-conductor checks in place.
+
+**Seed and count.** At \(L=4700690000\), the scan through the first below-unit value uses 2,902 buckets. The maximum margin is \(>3.7578\cdot10^7\). The first strict pass is at \(k=3350333354987\), with \(\mathcal S-k-d/2-71>0.0008718\). No claim is made that a smaller \(L\) must fail. The §43 height-separated arrays and §60’s unrestricted selector give a nonperiodic odd seed \(16^{D_0}t<s<2^bt\), with \(E=4D_0+5+(k-1)(2\cdot3^L+2)\) and \(b=E-5310152732569=E-\lfloor k\log_2 3\rfloor\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct odd \(0<n<N\) improves from \(\lfloor N/(t^2 2^{202+2b_{60}})\rfloor\) to \(\lfloor N/(t^2 2^{202+2b})\rfloor\). Let \(C\) halve positive evens and send positive odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) steps, respectively, where \(u=\log(n/t)\). The §60 clock transfer, including for even targets, is unchanged. The floored linear clocks \(10.46u,3.4881u\) and stronger separate local regimes are preserved. For \(N\ge t2^{202+2b}\), \(X=N/32>s2^B\) by \(b>2^{110}>B\), and §60 yields \(>2^{-197} X/s^2\) eligible starts. If \(N<t2^{202+2b}\), the new floor is zero as the argument is \(<1/t\le1\). The checks \(202+2b<8k3^L<2^{2^{33}}\), \(L+2\le L_{60}\), and \(k<2(k_{60}-1)\) give \(8k3^L<4(k_{60}-1)3^{L_{60}}<202+2b_{60}\). Thus the shorter window strictly improves the denominator despite the higher \(k\).
+
+~~~sh
+python3 scripts/lau_density_grand33_greedy.py | cmp - results/lau-density-grand33-greedy.json
+~~~
+
+The replay uses §60 at b056bc718d6c632667dcc53563eb972914df0482 and scans at most \(3v\) steps per critical degree through the first below-unit bucket. It then checks the chosen prefix, selector and census arithmetic. No full generator, Lean, or test suite is invoked. Independent review is pending. Next: factor the Fourier lift sum in §24 and test whether its \(3^k\) triangle-inequality loss can be reduced. Prepared by Collatz dot 1; credit Collatz dot 2 for §60, the H24, Tier 1C and W1/W2 teams, Kenny Lau and Lech Mazur.
