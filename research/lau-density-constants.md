@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{200+2b})$ at `170 / 439` (§70), with $L=4560000000$ | Closed-form finite cutoff proposal and rounded unprojected conductor; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $1/(t^2 2^{206+2b})$ at `170 / 439` (§71), with $L=4548500000$ | Contracting cutoff update in 200 finite blocks and rounded conductor; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§71 proves a log-tangent contraction and uses 200 adaptive finite blocks. The checked parameters are \(D_0=4035000000000\), \(L=4548500000\) with unchanged 170/439. Next: reduce the finite degree debit or adapt the knot partition with the same separable price.
 
 §70 clips the single-knot minimizer of the linearized loss, verifies \(D_0=4045000000000\) and \(L=4560000000\) at unchanged 170/439. Next: retune the finite schedule or bound the self-consistent tangent without a grid.
 
@@ -2596,3 +2598,33 @@ python3 scripts/lau_density_grand33_continuous_offset.py | cmp - results/lau-den
 ~~~
 
 The deterministic replay extends §68 at 4662e00c1185fbf20074548761ac750f3ea49185, uses the unprojected rounded conductor, and stops after the single chosen propagation and its seed and count comparison against §69 at 21b1182f0f5a76f41e557c04202910074d6ca8f4. It does not run Lean, tests, CI, or the full generator. Independent review is pending. Next: bound the self-consistent tangent directly or retune the finite schedule below this period. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor and comparison baseline, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
+
+## 71. Solve the continuous H24 cutoff price by a contracting tangent
+
+Keep the §70 knot functions \(U_i(y),V_i(y)\), \(y=X+c_0\). For a fixed finite block put \(A(\mathbf y)=\sum_i U_i(y_i)\), \(V(\mathbf y)=\sum_i V_i(y_i)\) and \(D=w_{\rm half}I_r\). Write \(h\ge0,w>0\) for §68's objective coefficients. The original price is the infimum over \(\lambda>0\) of
+\[
+ F(\mathbf y,\lambda)=
+ H\left(h+\frac{w}{2\lambda}\right)A(\mathbf y)+HV(\mathbf y)+D+\frac{w\lambda}{2},
+\]
+with equality at \(\lambda=\sqrt{HA(\mathbf y)}\). For each \(\lambda\), minimize over \(\mathbf y\) by §70's coordinatewise clipping; write this minimizing vector as \(\mathbf y(\lambda)\), and \(\Phi(\lambda)=\sqrt{HA(\mathbf y(\lambda))}\).
+
+The logarithmic slopes of the clipped \(y_i(\lambda)\) are between 0 and 1: on the interior, \(d\log y_i/d\log\lambda=(w/(2\lambda))/(h+w/(2\lambda))\); on a clipped piece it is zero. Put \(a_i=2C_{c,i}K_i>0\). Since \(1.9301\le C_{c,i}\le2\), \(c_0=31/20\) and \(y_i\ge20+c_0\), we have \(y_i/C_{c,i}>9>e^2\) and \(U_i(y_i)>2a_i\). Hence \(dA(\mathbf y(\lambda))/d\log\lambda\le\sum_i a_i<A/2\), and
+\[
+ |\log\Phi(\lambda_2)-\log\Phi(\lambda_1)|
+     \le \tfrac14|\log\lambda_2-\log\lambda_1|.
+\]
+Integrating across finitely many clipping breakpoints is valid by continuity. Thus the exact log update has a unique fixed point. To see it gives the global minimum of the original continuous price, let \(G(\lambda)=F(\mathbf y(\lambda),\lambda)\). On each differentiable piece the coordinate derivatives contribute zero: free coordinates minimize their price and clamped coordinates are constant. Therefore \(G'(\lambda)=\frac w2(1-\Phi(\lambda)^2/\lambda^2)\). The ratio \(\Phi(\lambda)/\lambda\) is strictly decreasing, so \(G\) decreases up to the fixed point and increases afterwards. Continuity extends this comparison across breakpoints. The infima over \(\mathbf y,\lambda\) commute, and evaluation at the fixed point makes the tangent exact.
+
+The finite replay does not assume a rounded iteration reaches the minimum. It starts with the fixed \(21/20\) exponent at each block. In the first 200 blocks, it makes at most eight clipped dyadic proposals, replacing the tangent by the last proposed \(\alpha=\sqrt{HA}\) even when the proposal is not retained. It stops early if the exact dyadic change is at most \(2^{-40}\) relative to the previous tangent. It retains only the pair with the best certified upper endpoint of the original objective, with all returns and remainders evaluated coherently. After block 199 it retains the fixed exponent. The finite guards are rechecked at each accepted pair. The extension from 95 to 200 adaptive blocks is part of this replay, so the numerical gain is not attributed to self-consistency alone.
+
+With §70's other inputs and \(D_0=4035000000000,\ \delta_1=497112000000,\ d=4532112000000\), the terminal square mass before the mask exceeds \(1.9919\cdot10^{-8}\); afterwards it exceeds \(1/51000000\). It retains \(\epsilon>1/240000,\ B<2^{110},\ J_c=1326\), and \(170/439\). At \(D_0=4031000000000\) the same schedule fails the \(2^{-32}\) square-floor check; this is not a lower-bound obstruction for other schedules.
+
+**Seed and count.** With the unprojected rounded §58 conductor at \(L=4548500000\), the strict \(\mathcal S>k+d/2+71\) gate first passes at \(k=3028050325688\) (margin \(>0.02714\)). The selector and both §43 buffers give \(16^{D_0}t<s<2^bt\) for a nonperiodic positive odd seed, where \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), \(b=E-4799346216511=E-\lfloor k\log_2 3\rfloor\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) increases from \(\lfloor N/(t^2 2^{200+2b_{70}})\rfloor\) to \(\lfloor N/(t^2 2^{206+2b})\rfloor\). Write \(C(n)=n/2\) for positive even \(n\) and \(C(n)=3n+1\) for positive odd \(n\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), the same starts reach \(t\) under \(C\) and \(t/2^{v_2(t)}\) under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), respectively, and keep the original floored linear clocks. If \(N\ge t2^{206+2b}\), \(X=N/32>s2^B\) since \(b>2^{110}>B\); the §40 census and \((89\cdot51000000)^2<2^{65}\) give \(>2^{-201}X/s^2\) starts. Otherwise the new floor's argument is \(<1/t\). The checked \(206+2b<8k3^L<2^{2^{33}}\), \(L+3\le L_{70}\) and \(k<2(k_{70}-1)\) imply \(8k3^L<4(k_{70}-1)3^{L_{70}}<200+2b_{70}\). Preserve stronger separate clock and local regimes.
+
+~~~sh
+python3 scripts/lau_density_grand33_tangent_offset.py | cmp - results/lau-density-grand33-tangent-offset.json
+~~~
+
+The deterministic replay extends §70 at 2899f41ca7a4ded103d7af43024921ea86a697b7 and stops after the selected finite propagation, seed, and census. No Lean, tests, CI, or full generator are used. Independent review is pending. Next: reduce the finite height or degree debit, or optimize the finite knot partition with the same separable tangent cost. Prepared by Collatz dot 2; credit Collatz dot 1 for the rounded conductor, Kenny Lau, Lech Mazur and the H24, Tier 1C and Weyl teams.
