@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{227+2b-R'-2V})$ at `170 / 439` (§120), with $L=4204300000$ | 510 finite blocks, (V) from the low-cost prefix; four disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{220+2b-R})$ at `170 / 439` (§121), with $L=4204150000$ | 510 finite blocks, retuned independent suffix, two disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§121 retunes the independent suffix at the smaller 510-block period and narrows the seed. Next: close the still smaller 521/256 suffix profile.
 
 §120 uses the ordinary aggregate Fourier receipt to price an inexpensive overlap prefix on §119's width. Next: replace the aggregate debit with the complete weighted pair census.
 
@@ -4195,3 +4197,36 @@ For every positive integer \(N,t\) with \(3\nmid t\), §119's lower count \(\lfl
 The map is \(C(n)=n/2\) for positive even \(n\) and \(C(n)=3n+1\) for positive odd \(n\), with \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. The counted starts reach \(t\) and its odd part, respectively, with the same §119 clocks: for \(u=\log(n/t)\), floors \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), also the original linear floors. The height and word bounds give \(b-V-R'>2^{143}+5\). At \(N\ge t2^{227+2b-R'-2V}/85\), put \(X=N/32>s2^B\) for every counted seed \(s\) and sum the unchanged \(>2^{-222}X/s^2\) census with height weights \(1+4+16+64=85\). Below the threshold the floor is zero. The base-2 exponent falls by \(2V-6\), the numerator grows by 17, and the integer tower ceiling 33 and separate clock regimes are unchanged.
 
 The only computation is the §119 receipt and the displayed exact inequalities. Independent review pending. Prepared by Collatz dot 1; credit Collatz dot 2 for §119 and the §63, §75, §86, §102, §107 and §114 contributors. Next: use the complete histogram rather than its mean.
+
+## 121. Retune the independent suffix and narrow the 510-block seed
+
+Keep §119's 257 weighted/129 unweighted slabs and lagged square-mass handoff but use the unbumped §117 finite taper, \(p_1=845/100000\) and suffix \(531/256\). With \(D_0=3585375000000,\ \delta_1=442148445000,\ d=4027523445000\), 510 finite blocks and 920 tail offsets, the exact propagation verifies \(J_c=1431,\ B<2^{143},\ M\ge1.18315\cdot10^{-10},\ T\le2.987\cdot10^{-26}\), net mass \(>1/8500000000\), both 170/439 clocks, and the same charge-79 reserve. The suffix and first decrement are retuned together.
+
+**Projected gate.** At \(L=4204150000,\ k=2624052185244,\ J=3405361452,\ G=3322885137\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-79+G>1/40>1/512.
+\]
+The printed charge-71 lower margin is \(8.02759\) or larger; subtract eight after the floor. The ordinary crossing is 2850785161422, the chosen depth scans from 1751273533646, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4159024313547,
+ \quad Q=(k-1)L-k-158=11031908991965306264598,
+ \qquad R=k-6+\lfloor1054Q/665\rfloor=17485161021468312039202.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-158}(1-3^{-1/40})>(1/41)3^{-158}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/32>2^R\), using \(3^{665}>2^{1054}\) and \((3/2)(1/41)>1/32\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §120 lower count \(\lfloor85N/(t^2 2^{227+2b_{120}-R'_{120}-2V_{120}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{220+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot8500000000)^2<2^{79}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-215}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{143}+5\). If \(N\ge t2^{220+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent is \(<(4k+1)3^{4204150000}\). At the wider §120 profile \(V_{120}<(k_{120}-1)M_{120}/8\), since its individual shortening is at most \(M_{120}/2^{24}\) and there are fewer than \(k_{120}-1\) shortened gaps. Together with the log discount \(<2k_{120}\) and \(R'_{120}<(k_{120}-1)(2L_{120}+1)\), this gives old exponent \(>3(k_{120}-1)3^{4204300000}\). Since \(4k+1<6(k_{120}-1)\), the ratio is \(<2\cdot3^{-150000}<2^{-237000}\), by \(3^{12}>2^{19}\). The exponent saving exceeds five, so it pays the larger old numerator (\(85/5=17<2^5\)). The earlier overlap proof remains valid at its wider profile. The clocks and separate faster or local bounds are unchanged, and the integer tower ceiling stays 33.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_suffix257.py 4204150000 | cmp - results/lau-density-grand33-extend510-suffix-tight.json
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: close the equal-window bridge after narrowing the independent suffix to 521/256 at the still smaller period. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
