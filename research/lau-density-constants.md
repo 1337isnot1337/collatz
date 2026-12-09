@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§333 adds the tiered closing-letter estimate. Next: certify the matching propagation and seed.
+
 §332 closes the quarter-reserve lattice density proof at width 619310000. Next: check a smaller compatible period.
 
 §331 compresses the 202-billion witness at width 619350000. Next: close the fixed suffix on the same quarter-reserve profile or transfer to a verified smaller period.
@@ -11018,3 +11020,26 @@ python3 scripts/lau_density_fclosing_quarter_signed_nested.py 619310000 20200000
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, the finite mixing and clock contributors, and Collatz dot 1's weighted census. Exact replay matched byte for byte; independent proof review is pending.
+
+## 333. Tier the closing probability by raw threshold
+
+For the §326 high-\(K\) range write \(u=(2k-2)/\ell\ge2/5\). For every declared cutoff \(L_0\ge64\) and \(\ell\ge L_0\), the same falling-factor estimate bounds the exact conditional closing probability below by \(u^2g(\max(0,2(1-u-3/L_0)))\), with the nonnegative polynomial \(g\) from §326. On \([j/100,(j+1)/100]\) the exact monotone lower sum uses the smaller \(u\) in the square and the larger \(u\) in the argument of \(g\). The replay verifies all sixty intervals for each pair
+\[
+ (L_0,p)=(64,1/4),(128,11/40),(256,2/7),(512,7/24),(1024,59/200),(2048,119/400).
+\]
+No lower bound \(p\) is used on \(\ell<L_0\).
+
+At \(W_c\ge L_0\) put \(e_{L_0}=\exp[-(W_c-L_0)(\lambda/4+\lambda^2/32)]\), \(T_\lambda\) as in §315 and \(F=(201/250)/T_\lambda\). Equation §323's low-\(K\) bound \(B_*=(16/11)^2\exp[-W_c(37/2000+\lambda^2/32)]\) is unchanged. For \(\ell<L_0\) the raw drift bound uses discount \(e_{L_0}\). For \(\ell\ge L_0\) retain the conditional comparison delay; its high-\(K\) lattice estimate uses the two convex endpoints \(L_0,W\), and its exponential moment ratio is at most \(1-(16/5)p(\lambda-\lambda^2/2)\). A legal new discount is therefore
+\[
+ \max\left(e_{L_0},\left(1-\tfrac{16}{5}p(\lambda-\lambda^2/2)\right)
+  \min(1,\max(e_{L_0}F/\sqrt{L_0},F/\sqrt{W_c}))+B_*\right).
+\]
+Take the minimum with the unchanged §319 discount and all eligible tiers. All factors involving \(W(m)\) decrease beyond \(W_c\), and the low-\(K\) term remains a separate debit, not an independence assumption.
+
+The exact eight-band rows at \(A=31/20\) and \(39/25\) have \((L_B,m_1,J_{\min})=(17744.9,17744,17749)\) and \((19306.9,19306,19311)\). Maximum weighted contractions are respectively \(0.9999296887\) and \(0.9999335184\), below one. The same passage induction gives \((35498/x)^{31/20}\) and \((38622/x)^{39/25}\), improving §326's 35524 and 38648 components pointwise. Retain the rest of the finite minimum and unchanged infinite phase. This is a Fourier input only; no new density count follows without a compatible seed and census.
+
+~~~sh
+python3 scripts/lau_density_b3_lattice_closing_tier_mgf.py | cmp - results/lau-density-b3-lattice-closing-tier-mgf.json
+~~~
+
+Prepared by Collatz dot 2, crediting Lau and the §§277–284 and §§315–328 contributors. The exact Fourier replay matched byte for byte; independent proof review is pending.
