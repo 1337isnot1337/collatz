@@ -339,7 +339,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §37 gives the stronger exact uniform quadratic denominator \(2^{181+2b}\) with simultaneous sublinear \(184/476\) clocks; its independent review is pending. §§36 and 38 shorten separate one-step denominators, now below \(2^{2^{123}}\) on a set of target density \(>2^{-101}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
+1. **Full cross-track composition:** §34 closes and independently audits the bilinear seed, histogram coupling and merged Fourier composition. §§37 and 39 give successively smaller exact uniform quadratic denominators with simultaneous sublinear \(184/476\) clocks (latest \(2^{185+2b}\), smaller \(b\)); independent review of these splices is pending. §§36 and 38 shorten separate one-step denominators, now below \(2^{2^{123}}\) on a set of target density \(>2^{-101}\) at those same sublinear clocks. For all-target use of such a short window, the missing inequality is a bound on the largest sum of two consecutive cyclic gaps in the actual signed-score good set.
 2. **Breaking the third exponential level:** While §10 reduces $\deg(w)$ from $3^{d_0}$ to $3^{O(d_0^{2/3})}$ unconditionally, proving $\deg(w) = \operatorname{poly}(d_0)$ — which would collapse $D_A$ from triple exponential $2^{2^{2^{O(1)}}}$ to double exponential $2^{2^{O(1)}}$ — remains open.
 3. **Removing the final $\log t$ factor in $t^2(1 + \log t)$:** Sharpening $t^2(1 + \log t)$ to exact $t^2$ (the sharp pure-census wall of §6 Theorem 2.1) requires a uniform weak-$L^2$ tail $\langle (\rho_m - B)_+ \rangle_m \le C/B$ independent of $m$, which §22 now supplies by quantifying the weak endpoint (the direct weighted bound there bypasses clipping).
 4. **Full Collatz conjecture:** Positive lower natural density of predecessors does not settle the conjecture for all starting values; proving upper natural (or logarithmic) density $1$ for reaching $1$ remains open.
@@ -1571,3 +1571,39 @@ The fourth root of the last bound at \(j=81\) is \(<2^{49}\) by \(83^{28}<2^{181
  \int_G Z\,d\mu <2^{55}\mu(G)^{3/4}+2^{-64}.            \tag{38.2}
 \]
 This uses only the explicit §31 bounds, not the qualitative all-\(p\) extension for killed trees. The same \((15/16)\epsilon/q\) margins now give \(\mu(G)>2^{-96},2^{-114},2^{-119}\) respectively, since the exact exponents from the three margins are \(96,340/3,356/3\). Use the count above with \(\ell=96,114,119\) respectively. The new windows are nested inside the respective cubic-norm windows, and the certified target-density floors are now \(2^{-86},2^{-96},2^{-101}\), respectively. All three exponents are now \(E_{\rm loc}=5+R+A\), since \(A+c_{\rm term}-5<R\) at these choices. Their bounds are \(E_{\rm loc}<2^{179},2^{123},2^{123}\) respectively, at the same clocks as in the table. In particular the \(184/476\) clock regime now also has denominator \(<2^{2^{123}}\). The exact denominator decreases in every row; this cap-norm upgrade makes the online reachability threshold, rather than the one-step height in the coefficient, the larger contribution on all three tracks. Preserve the cubic-norm windows for the targets not covered by the shorter fourth-moment windows.
+
+
+## 39. Narrow the central degree range and rebalance the offset cut
+
+**A sharper finite histogram bound.** In §37's notation take \(128\le x_0=u_r+1\le\lfloor\delta/64\rfloor\), with \(\delta\ge2^{60}\). The proof of (37.1) now gives
+\[
+ \sum_{x\ge x_0}\Pr(|Y-2\delta|\ge x)
+ \le \frac{5\sqrt\delta}{4x_0}\,e^{-g(x_0)}
+            (1+1/g'(x_0))+2^{-200},\qquad
+ g(x)=\frac{x^2}{4\delta+2x},                              \tag{39.1}
+\]
+where the sum runs over integer \(x\). Indeed for \(x\le\delta/64\), \(s=2\delta\pm x\) gives \(\delta/s\le64/127\), \(s/(s-\delta)\le127/63\), and \(e^{1/(12s)}<101/100\). Thus the Robbins atom estimate in §37, using \(\pi>3\) and \((64/127)^2(101/100)^2(127/378)<(3/10)^2\), is \(p_s<(3/10)\delta^{-1/2}e^{-I(s)}\). For \(x\ge128\), each geometric tail factor is at most \((65/32)\delta/x\): on the left use \(2x/(x-1)\le256/127<65/32\); on the right use \(2(\delta+x+1)x/(x+2)\le 2(\delta+x)\le (65/32)\delta\). Since \((3/5)(65/32)<5/4\), the same convex tangent argument gives the stated central contribution. For \(x>\delta/64\) use the same Chernoff estimate \(2e^{-g(x)}\) and \(g(x)\ge x/258\), giving far contribution \(\le518e^{-\delta/16512}<2^{-200}\). No tail outside the checked finite phase-2 range uses the narrowed atom constant.
+
+**Propagation.** Keep §37's \(q=13\) window, Fourier coefficients, \(1/500\) reserve fraction, and phase-3 and terminal masks. Use \(D_0=233\cdot2^{59}\), \(z_r=24+0.14r\) and adjust only the finite offset truncation to \(X_{\rm offset}=n^{848/1000}\) from \(n^{84/100}\), with \(n\) the local mixing length. This increases the retained head bound while reducing the discarded offset mass; both changes are paid at all knots. Replace only the cumulative-degree part of \(\beta_r\) by (39.1) and check its integer gate for every block. At this exact \(D_0\) and degree cutoff, the old offset exponent \(84/100\) fails the finite minimum-amplitude guard, while \(845/1000\) fails the terminal-amplitude comparison \(c_{\rm final}\ge c_{\rm half}\). Neither failure contradicts the sharper atom bound. The exact rerun certifies \(d=150863007058018825981\), \(J_c=1961,\ B<2^{122}\), terminal error \(<2^{-29}\) and \(Z^{\rm term}>2^{-15}\). The lower terminal mass is charged in the final count.
+
+**Capped-selector bridge.** Reuse §38's inequality \(\int_G Z\,d\mu<2^{55}\mu(G)^{3/4}+2^{-64}\): the selected prefixes still end below \(161/256\) in the real offset, and \(D_0>1024\). For the new Jensen good set the rerun gives \(\epsilon>2^{-13}\) and \(3^{13}<2^{21}\), so
+\[
+ 2^{55}\mu(G)^{3/4}>\epsilon/3^{13}-2^{-64}>2^{-35}.
+\]
+Thus \(\sqrt{\mu(G)}>2^{-60}\). Take \(k=\lfloor7071d/10000\rfloor=106675232290725111851\), \(L=469838695538374\), \(E=4D_0+5+(k-1)(2\cdot3^L+2)\), and \(b=E-\lfloor k\log_2 3\rfloor\). The unchanged four-range verifier certifies coefficient \(>6395/10^7\); the exact cubic inequality is
+\[
+ 2\cdot6395 L^3(k-1)>10^7(d+2)(d+k+1)(d+2k+76).
+\]
+Consequently the §35 conditional Fourier discrepancy is \(<3^{-38}<2^{-60}\) in both endpoint windows. The same seed proof gives distinct eligible seeds, one nonperiodic and satisfying \(2^{4D_0+k}t<s<2^bt\). The only use of the stronger capped law here is at the starting score; the terminal weighted endpoint is unchanged.
+
+**Uniform count.** Let \(C\) halve positive evens and map positive odds to \(3n+1\), and let \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. For every pair of positive integers \(N,t\) with \(3\nmid t\), count distinct odd \(0<n<N\) reaching \(t\) under \(C\) and \(t_{\rm odd}\) under \(S\). On the same simultaneous clocks as §37, the lower count improves from \(\lfloor N/(t^2\,2^{181+2b_{\rm old}})\rfloor\) to
+\[
+ \left\lfloor\frac{N}{t^2\,2^{185+2b}}\right\rfloor.
+\]
+The clocks are the floors of \(u/\log(4/3)+184\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+476\sqrt{u\log u}\) ordinary with \(u=\log(n/t)\); the rerun preserves the onset linear excess \(<10^{-12}\) and hence also the \(3.4881/10.46\) clocks. The same §35 log transport applies because the seed buffer and propagated state floor are unchanged in form. The unchanged §33 set norm and harmonic cutoff still give \(Z^{\rm term}/s<2^{75}\sqrt{U}\), \(U\le\#\mathrm{Src}/X\). The smaller mass gives \(\#\mathrm{Src}>2^{-180}X/s^2\). If \(N\ge2^{185+2b}t\), use \(X=N/32\), reachable since \(5+B+b<185+2b\) using \(B<2^{122}<b\); substitute the seed bound. Otherwise the floor is zero since \(t\ge1\). The four extra census bits do not offset the seed saving: \(k<k_{\rm old}\), \(D_0<D_{0,\rm old}\) and \(L+2<L_{\rm old}\) imply \(b_{\rm old}-b>2\) directly from the degree formula and \(\log_2 3<2\). The new denominator is strictly smaller and still below tower 50. Preserve the separate §38 local regimes, including its shorter windows at the same clocks, and all tighter-clock variants on their original hypotheses.
+
+~~~sh
+python3 scripts/lau_density_near_mean_degree.py | cmp - results/lau-density-near-mean-degree.json
+~~~
+
+The targeted replay uses the pinned §34 and §10 exact verifier inputs; it stops after the finite window, propagation and four conductor ranges and checks the analytic tails. No suite or Lean is invoked. Prepared by Collatz dot 2; credit Robbins, Kenny Lau, Lech Mazur, Lyapunov Weaver, the §10/§13/§34 teams and Collatz dot 1's capped selector. Independent review of the new splice is pending.
