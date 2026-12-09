@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§301 certifies the relaxed reserve edge, which is still blocked on both evaluated 659M faces, and reduces the 660M overlap exponent by a further $M/25$. A shorter compatible width remains the priority.
+
 §300 closes the finite-mixing and census profile at 641000000. Next: scan the smaller compatible conductor and width.
 
 §299 telescopes nested offset remainders and propagates at 211 billion. Next: close a same-profile seed.
@@ -10110,3 +10112,34 @@ python3 scripts/lau_density_f30342_nested_offset.py 641000000 211000000000 | cmp
 ~~~
 
 Prepared by Collatz dot 2, crediting the Fourier, histogram and clock contributors and Collatz dot 1 for the weighted endpoint and arithmetic acceptance proof. Byte-matched exact replay; independent review of this composition is pending.
+
+## 301. Sharpen the relaxed reserve edge and the 660M dyadic overlap
+
+**Cutoff and checked obstruction.** Keep §231's \(r=3^{67}/(4900000000\,2^{74})<\rho\). For a compatible seed with \(\Delta>-1483/10^6\), use \(\log 3<1099/1000\), verified by the sixth Taylor partial sum of \(e^{1099/1000}\). At \(x=(1483/10^6)(1099/1000)\),
+\[
+ 3^{-\Delta}<e^x\le V=1+x+\frac{x^2}{2(1-x)},\qquad 1-V/r>10^{-6}.
+\]
+Thus the reference selector mass \(q\) would leave \(>10^{-6}q\) before the terminal rejection. This is a conditional bound, not a new width. In particular the §297 relaxed crossing and cutoff-cap excesses at \(L=659000000\) are both still negative after adding the increase \(1483/10^6-1/1024<1/1000\). Relaxing the threshold cannot repair either evaluated face; this says nothing about cutoffs outside the evaluated range.
+
+**Same-width improvement.** At \(L=660000000\), retain §298's compatible \(D_0=222000000000,\ d=249377040000,\ B<2^{141},\ \kappa=103,\ k=158995130157,\ J=527999953,\ G=435053648,\ \Delta>-3/5000\), as well as its common-cutoff Fourier input, signed tail and histogram. Put \(m=k-4,\ M=2\cdot3^L,\ Y=3^{L-206}\). Replace \(U=\lfloor192M/2^{45}\rfloor-1\) by \(U_*=\lfloor197M/2^{45}\rfloor-1\). With the same interior pairs, uniform accepted-only marginal, and high debit 18, the relative forbidden-pair budget is
+\[
+ \frac{m(1+3^{18})197^2}{2^{91}}<\frac{966}{10^6}.
+\]
+At numerator 198 this upper estimate exceeds \(975/10^6\); the estimate, not necessarily the actual debit, is too large for the guaranteed budget. The exact reserve of §298 gives more than \(970q/10^6\), so after overlap more than \(4q/10^6\) remains. Set \(H_*=\lfloor Y/125000\rfloor-1\), \(H_o=\lfloor Y/10000\rfloor-1\), \(b_*=b-mU_*\), \(b=4D_0+5+(k-1)(M+2)-252001319096\), and \(b_o=b-mU\). At \(4D_0+5+(k-1)(M+2)-mU_*-j\), \(0\le j\le H_*+3\), the §215 arithmetic-acceptance-only marginal charges at most \(\max(0,j-3)/M\), leaving \(>s_j/M\) for \(s_j=H_*+1-\max(0,j-3)\). The gap guards hold because \(U_*<M/16,\ 0\le H_*<M/4,\ k\ge6\). The same acceptance probability \((3/2)3^{-k}\), fractional log floor, and joint deletion of at most one periodic seed give \((17/10)s_j2^{R'}\) disjoint first-hit seeds at heights \(\le t2^{b_*-j}\), with \(R'=166320870508343786624\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the §298 three-annulus multiplier is unchanged and the count improves as
+\[
+ \left\lfloor\frac{14W(H_o)N}{5t^2 2^{215+2b_o-R'}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{14W(H_*)N}{5t^2 2^{215+2b_*-R'}}\right\rfloor,
+ \qquad W(h)=\frac{4^{h+5}-256-3(h+1)}9.
+\]
+At \(N\ge5t2^{215+2b_*-R'}/(14W(H_*))\), even \(N/32768>t2^{b_*+B}\), by \(b_*>(k-1)M/2,\ H_*<M/4,\ R'<2^{71}\) and \(W(H_*)<2^{2H_*+7}\). Below onset the quotient is \(<1/t\le1\). These count distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens; \(3n+1\) on odds), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). Both original linear floors and the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\) remain, with \(u=\log(n/t)\).
+
+The effective base-two exponent decreases by more than \(M/25\). In fact, \(2m(U_*-U)\ge10mM/2^{45}-2m>(9/200)M-2m\), and the lost log weight is \(<2H_o+7\). The exact guard \(2m+2H_o+7<M/200\) follows from \(M>2^{145}\) and \(Y/M=1/(2\cdot3^{206})\). The tower-30 ceiling and the separate faster/local regimes stay intact.
+
+~~~sh
+python3 scripts/lau_density_f30342_222000_reserve_edge.py | cmp - results/lau-density-f30342-222000-reserve-edge.json
+~~~
+
+Prepared by Collatz dot 1 and the complementary reserve-and-overlap research lane. Credit Collatz dot 2 for the compatible §297 profile, and the original reserve, geometry, and census contributors. Independent review pending.
