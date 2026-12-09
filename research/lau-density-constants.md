@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $(68/5)W(H)/(t^2 2^{211+2b_1^\#-R'})$ at `170 / 439` (§349), with $L=617165900$ | shifted clipping census, centered rank, exact overlap edge and seed rounding |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $790V_H/(t^2 2^{211+2b_*-R})$ at `170 / 439` (§350), with physical width $617165436$ | exact projected fixed suffix, shorter overlapped spacings and shifted census clips |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§350 closes the centered fixed suffix at nominal width 617165500. Next: scan the remaining boundary between it and the checked negative 617162000, or reduce the compatible propagation period.
 
 §349 shifts both clipping cuts together and bounds the slower tail separately. Next: reprice the stopped-shell weak endpoint or lower the compatible centered-rank propagation period.
 
@@ -11625,3 +11627,53 @@ python3 scripts/lau_density_shifted_clip_census.py | cmp - results/lau-density-s
 ~~~
 
 Prepared by Collatz dot 2, crediting Lau, Weaver and the preceding cap, endpoint and seed contributors, and Collatz dot 1 for the overlap and seed rounding. The scalar replay matched byte for byte; independent review of the shifted clip is pending.
+
+## 350. Close the 200.95-billion fixed suffix at width 617165436
+
+Retain §343's centered-rank Fourier minimum (eleven finite envelopes), 13 equal-log links, depth-36 selector, signed histogram, unchanged infinite phase, and the §349 terminal weak-endpoint norm. Thus \(D_0=200950000000,\ \delta_1=24781154000,\ d=225731154000,\ J_c=1431,\ B<2^{139}\), with \(Z\ge9.47474\cdot10^{-13},\ T\le4.097\cdot10^{-26}\). The updated legacy wrapper uses the same finite propagation as §343. It writes \(D_0\) with digit separators so the decimal digits do not also match a legacy mass-constant substitution; the earlier assertion was not a failed mathematical gate.
+
+The all-short nineteen-depth table at nominal \(L=617165500\) and physical \(\ell=L-64=617165436\) gives \(k=158204423301,\ J=493732353\) and
+\[
+ D_{\rm last}=\frac{3516278390545858418417551}{2^{80}}<3,\quad
+ G_*=\lfloor J+P_J-\mathcal S-D_{\rm last}\rfloor=417058998,
+\]
+\[
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{29311049739810534746645}{2^{80}}>\frac3{125},\qquad
+ \Sigma=\frac{841419224269976176834940395545667824}{2^{80}}>36 .
+\]
+The replay checks that the maximum projected factor charge on the table is \(D_{\rm last}\), including the low-width corner. The cap-9 credit on this row is \(417058991\), seven less and insufficient. The replay's general all-short multiplicity and census metadata are not used: the theorem below deliberately fixes the last two exponents and recenses the remaining random words.
+
+As separate frontier controls, the same nineteen-cutoff upper-envelope scan at nominal widths 617162000 and 617150000 found maximum raw margins, before the nonnegative fixed debit and credit floor, of \(-880004048337901805488580060175/2^{79}\) and \(-20974951367267406912582426963979/2^{80}\), respectively. Both are below \(-1/1024\); the checked grid does not certify them. These numbers do not exclude other cutoffs or tables.
+
+**Gap rejection and first hits.** Use §242's exact suffix transfer and §232's two short gaps. Let \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor22M/2^{30}\rfloor-1,\ H=\lfloor M/20000\rfloor\). Keep the full random windows and shorten only interior spacings \(2\le i\le a-2\). With \(q=\mu(G_{\rm sel})>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})<3^{103}\sqrt q\), \(x=(3/125)(109861228/10^8)\), \(v=[r(1+x+x^2/2+x^3/6)]^{-1}\), the base selector mass is \(>q(1-v)\) conditional on arithmetic acceptance. The exact cap below 3 and \(\Sigma>36\) allow the same transferred conditional bounds as §242. For a temporarily fixed pair, the outside random windows retain zeros through \(k+\ell-2\); the exposed low-shell cost plus the three removed factors cost at most \(9+27\), and the two high factors cost less than 6. Hence the conditional selector mass is \(<730q\). For the separately fixed last random coordinate the zeros reach \(k+\ell-3\), the low cost is at most \(18+18\), and the high cost less than 3, giving \(<28q\). In both cases the marginal conditional on arithmetic acceptance alone is uniform. This does not assume independence after selection.
+
+Write \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), and select \(e_{a+1}=w-j,\ e_k=w-j+g\) for \(0\le j\le H+2,\ 1\le g\le4\). The last bad-gap event contains at most \(\max(0,j-2)\) values, as the last random window ends at \(w-3\). Together with the interior triangles of \(U(U+1)/2\) points, the residual mass for every pair \((j,g)\) exceeds
+\[
+ q\left(1-v-\frac{730m\,22^2}{2^{61}}-\frac{28}{20000}\right)>\frac q{512}.
+\]
+Replacing 22 by 23 fails this particular directed comparison. Since \(0\le U<M/16,\ H+2<M/4\), the earliest terminal \(w-H-1>4D_0+3k+1\); the early gaps are at least three and the final two at least one. §232 then gives the state and offset bounds, first hits and the same clock transfer. In particular the deterministic first-hit itinerary recovers both final gaps, hence \(j,g\), so the disjointness is joint over cohorts.
+
+**Uniform count.** The exact arithmetic acceptance \((3/2)3^{-k}\) gives \(>(3/2)2^{-9}2^a3^Q\) legal words per pair, \(Q=a\ell-k-206=97638301724251469857\). With \(\lfloor Q\log_2 3\rfloor=154753046867036385128\), fractional part \(>3/10\) and \(2^3 50^{10}>61^{10}\), the pre-deletion factor is \(>183/100\) in units \(2^R,\ R=a-9+\lfloor Q\log_2 3\rfloor=154753047025240808418\). A single joint periodic deletion still leaves at least \((91/50)2^R\) seeds per pair. Their height is \(\le t2^{b_*-j+g-4}\) with \(b_*=E-(M-1)-mU-250748078380\), since that last integer discount is \(\lfloor k\log_2 3\rfloor\).
+
+Apply §349's \(K<(53/100)2^{62}\) with \(\mathfrak m=947473/10^{18}<Z-T\) and three disjoint right-open annuli starting at \(N/32768,N/1024,N/32\). The \(g\) weights sum to 85, and the exact coefficient at addend 211,
+\[
+ 85\,(91/50)(1057/1024)2^{82}(9/28)(100/53)^2\mathfrak m^2,
+\]
+exceeds 790. Write \(V_H=(4^{H+3}-1)/3\). For all positive integers \(N,t\) with \(3\nmid t\), the same-hypothesis comparison is
+\[
+ \left\lfloor\frac{68W(H_o)N}{5t^2 2^{211+2b^\#_o-R'_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{790V_H N}{t^2 2^{211+2b_*-R}}\right\rfloor ,
+\]
+where the old terms are exactly §349's \(M_o=2\cdot3^{617165900}\), \(H_o=\lfloor3^{617165900-206}/20000\rfloor-1\), \(W(h)=(4^{h+5}-256-3(h+1))/9\), \(R'_o=155683328310124122510\), \(b^\#_o=4D_0+5+(159155332506-1)(M_o+2)-252255233811-(159155332506-4)(\lfloor135544M_o/(5\cdot2^{47})\rfloor-1)\).
+
+At \(N\ge t2^{211+2b_*-R}/(790V_H)\) the first annulus begins at \(N/32768>t2^{b_*+B}\), using \(b_*>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5},\ R<2^{71},\ M>2^{145}\). Below onset the quotient is \(<1/t\le1\), so the floor vanishes. Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). For \(u=\log(n/t)\), retain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, and the original linear floors \(10.46u,\ 3.4881u\).
+
+The effective base-two denominator exponent was \(>3(k_o-2)3^{617165900}\) with \(k_o=159155332506\), by the old \(U_o<M_o/16,\ H_o<M_o/4,\ R'_o<2^{71}\). The new exponent is \(<(4k+1)3^\ell\) by the displayed \(b_*\) and \(M>2^{145}\), and \(4k+1<6(k_o-2)\). Its ratio to the old exponent is \(<2\,3^{-464}<2^{-733}\), since \(464=38\cdot12+8,\ 3^{12}>2^{19},\ 3^8>2^{12}\). The tower-30 ceiling and all separate faster and local regimes remain.
+
+~~~sh
+python3 scripts/lau_density_fclosing_centered_fixed_suffix.py 617165500 | cmp - results/lau-density-fclosing-centered-fixed-suffix.json
+python3 scripts/lau_density_fclosing_centered_fixed_census.py | cmp - results/lau-density-fclosing-centered-fixed-census.json
+~~~
+
+Prepared by Collatz dot 1; credit Kenny Lau, Collatz dot 2 for the centered-rank propagation and shifted weak-endpoint census, and prior projected-seed, exact suffix and annulus contributors. Independent review of this full splice is pending.
