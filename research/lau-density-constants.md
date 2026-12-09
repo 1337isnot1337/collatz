@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{226+2b-R})$ at `170 / 439` (§122), with $L=4204150000$ | 510 finite blocks, further shortened independent suffix, two disjoint endpoints; prior regimes retained |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $5/(t^2 2^{228+2b-R})$ at `170 / 439` (§123), with $L=4204040000$ | 510 finite blocks, selector charge 80, two disjoint endpoints; prior regimes retained |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§123 pays one additional selector charge to lower the 510-block period and seed width. Next: tighten the early finite masks and retune the suffix.
 
 §122 retunes the suffix to 521/256 and lowers the seed depth at the same equal width. Next: compose the charge-80 smaller period.
 
@@ -4265,3 +4267,36 @@ python3 scripts/lau_density_grand33_extend510_suffix521.py | cmp - results/lau-d
 ~~~
 
 The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: test the smaller, charge-80 profile with a further shortened independent suffix. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
+
+## 123. Use one more selector charge at a smaller 510-block period
+
+At \(D_0=3584875000000,\ \delta_1=442086785000,\ d=4026961785000\), retain §122's adaptive spacing, 257 weighted/129 unweighted slabs, finite taper, and initial decrement \(845/100000\). Narrow the independent suffix to \(513/256\) and use fixed reserve \(\epsilon=\operatorname{hi}_{\rm dyadic}(1/4899999999)\). Since \(3^{67}>4900000000\cdot2^{74}\), §62's estimate \(\sqrt{\mu(G_{\rm sel})}\ge\epsilon/(2^{74}3^{13})\) now gives \(\sqrt{\mu(G_{\rm sel})}>3^{-80}\); charge 79 is not assumed. The 510+920 lagged-tail replay retains the strict finite and terminal checks and gives \(J_c=1431,\ B<2^{143},\ M\ge8.42036\cdot10^{-12},\ T\le2.988\cdot10^{-26}\), net mass \(>1/120000000000\), and the unchanged 170/439 clocks.
+
+**Projected gate.** At \(L=4204040000,\ k=2610721492732,\ J=3321191553,\ G=3320110526\), the exact §109 search gives
+\[
+ G=\lfloor J+P_J-\mathcal S\rfloor,\qquad
+ \mathcal S-k-d/2-80+G>7/100>1/512.
+\]
+The printed charge-71 lower margin is \(9.07453\) or larger; subtract nine after the floor. The ordinary crossing is 2851166852688, the chosen depth scans from 1751655224912, and the same finite grid has 17 eligible depths.
+
+**Two endpoints.** Take
+\[
+ E=4D_0+5+(k-1)(2\cdot3^L+2),\quad b=E-4137895665806,
+ \quad Q=(k-1)L-k-160=10975577581690111747108,
+ \qquad R=k-5+\lfloor1054Q/665\rfloor=17395877853890988833256.
+\]
+The discount is \(\lfloor k\log_2 3\rfloor\). At each of \(E,E-1\), use the endpoint-invariant projection and the corrected §102 acceptance argument: the complete-period zeros for \(2\le h\le k\) make the numerator law constant on the lifts of each low trit, and the parity of the first full window gives the probability \(1/2\) of low trit zero. Hence \(\Pr(3^k\mid A)=(3/2)3^{-k}\). This does not require that a single exponent window cover one full period modulo \(3^k\). The good conditional weight exceeds \(3^{-160}(1-3^{-7/100})>(7/107)3^{-160}\), by \(\log 3>1\) and \(e^x\ge1+x\). Thus the number of good words exceeds \(2^{k-1}3^Q/16>2^R\), using \(3^{665}>2^{1054}\) and \((3/2)(7/107)>1/16\). Remove at most one periodic seed jointly. Sections 86, 102 give pairwise disjoint predecessor sets, at least \(2^R\) per endpoint, and the §43 height and clock buffers. The two upper heights are \(2^bt\) and \(2^{b-1}t\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the §122 lower count \(\lfloor5N/(t^2 2^{226+2b_{122}-R_{122}})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{5N}{t^2 2^{228+2b-R}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on positive evens, \(C(n)=3n+1\) on positive odds, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds. With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\) respectively, also meeting the original linear floors. Since \((89\cdot120000000000)^2<2^{87}\), the §40 per-seed count in \([X,32X)\) is \(>2^{-223}X/s^2\). As \(R<(k-1)(2L+1)\) and the log discount is \(<2k\), \(b-R>2^{143}+5\). If \(N\ge t2^{228+2b-R}/5\), take \(X=N/32>s2^B\) for either cohort and add the disjoint lower bounds (the smaller height gives four times the contribution). Otherwise the quotient is \(<1/t\) and the floor is zero.
+
+The new exponent is \(<(4k+1)3^{4204040000}\); §122's exceeds \(3(k_{122}-1)3^{4204150000}\) from its logarithm discount and multiplicity bound. As \(4k+1<6(k_{122}-1)\), their ratio is \(<2\cdot3^{-110000}<2^{-174000}\), by \(3^{12}>2^{19}\). Both numerators are 5; the width saving pays the increased selector and census charges. The integer tower ceiling remains 33 and separate local and faster bounds are retained.
+
+~~~sh
+python3 scripts/lau_density_grand33_extend510_charge80.py | cmp - results/lau-density-grand33-extend510-charge80.json
+~~~
+
+The replay stops at the terminal propagation and exact projected grid through its ordinary crossing. Independent review pending. Next: retune the finite envelope and check a still narrower equal-window bridge. Prepared by Collatz dot 2; credit Collatz dot 1 for the endpoint and fixed-block results and the corrected acceptance law, the H24 teams and §80 audit lanes, Kenny Lau and Lech Mazur.
