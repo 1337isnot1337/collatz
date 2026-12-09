@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{33}}}$** (**$-130$ bits**, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{228+2b-R-2V})$ at `170 / 439` (§128), actual width $4203699936$ | 513/256 suffix, charge 80, all-short shell and exact weighted overlap; four disjoint endpoints |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $85/(t^2 2^{228+2b-R_*-2V})$ at `170 / 439` (§129), actual width $4203699936$ | 513/256 suffix, charge 80, all-short shell and exact weighted overlap; four disjoint endpoints |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§129 recovers the exact integer seed multiplicity floor for §128, at unchanged gates and clocks. Apply the same arithmetic to the next compatible bridge.
 
 §128 uses the exact histogram of fixed-pair costs on the shorter charge-80 shell. Next: carry the all-short product through the smaller period from §127's raw mass.
 
@@ -4461,3 +4463,31 @@ python3 scripts/lau_density_grand33_scan_lagged510_charge80_weighted.py 42037000
 ~~~
 
 The replay stops after the lagged histogram, finite conductor scan, and rational weighted allocation. Prepared by Collatz dot 1; credit Collatz dot 2 for §123 and the §94, §99, §102, §107, §114 and §126 contributors. Independent review pending. Next: combine the all-short and weighted gate with the smaller period supported by §127's higher initial mass.
+
+## 129. Recover the exact integer seed multiplicity exponent
+
+Keep §128's charge-80 all-short width \(\ell=4203699936\), \(k=2626459757765\), four endpoints, and fixed period \(d=4026961785000\). In particular retain §128's spacing \(V=\sum_i U_i\) from its exact weighted bad-pair budget, height cap \(2^{b-V-j}t\) at \(j=0,1,2,3\), and \(Q=(k-1)\ell-k-160=11040848712992642545179\). No selector weight, rejection budget, period or clock is changed.
+
+The strict accepted-word bound at each endpoint in §128 is \(>2^{k-11}3^Q\). Instead of rounding the exponent using \(1054/665\), take
+\[
+ R_* = k-11+\left\lfloor Q\log_2 3\right\rfloor
+      =17499331188855237265637 .
+\]
+For an exact enclosure, define \(L_m(x)=2\sum_{j=0}^{m-1}x^{2j+1}/(2j+1)\). For \(0<x<1\),
+\[
+ 0<\log\frac{1+x}{1-x}-L_m(x)
+ \le\frac{2x^{2m+1}}{(2m+1)(1-x^2)}.
+\]
+This follows by bounding the reciprocal of every remaining denominator by \(1/(2m+1)\), then summing the geometric series. Use \(m=100\), \(x=1/2\) for \(\log3\) and \(x=1/3\) for \(\log2\). The lower numerator over the upper denominator and vice versa give rational endpoints for \(Q\log_2 3\); they both floor to \(17499331186228777507883\). Thus each endpoint has strictly more than \(2^{R_*}\) words. Counts are integers, so even after removing one periodic seed jointly there are at least \(2^{R_*}\) per endpoint, with §128's disjointness unchanged. In particular the exact floor improves the old \(R\) by \(1045635927518983\).
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the §128 count \(\lfloor85N/(t^2 2^{228+2b-R-2V})\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{85N}{t^2 2^{228+2b-R_*-2V}}\right\rfloor .
+\]
+Here \(C(n)=n/2\) on even positive integers and \(C(n)=3n+1\) on odd positive integers. The odd-only map is \(S(n)=(3n+1)/2^{v_2(3n+1)}\). With \(u=\log(n/t)\), these starts reach \(t\) under \(C\) and its odd part under \(S\) within the unchanged floors \(\lfloor3u/\log(4/3)+439\sqrt{u\log u}\rfloor\) and \(\lfloor u/\log(4/3)+170\sqrt{u\log u}\rfloor\), and also meet the original linear clocks. Since \(R_*< (k-1)(2\ell+1)\) by \(\log_2 3<2\), the proof of §128's \(b-V-R_*>2^{143}+5\) still applies. At \(N\ge t2^{228+2b-R_*-2V}/85\), \(X=N/32>s2^B\) for all four cohorts. Their per-seed count and height weights \(1+4+16+64=85\) are unchanged. Below that cutoff the new quotient is strictly less than \(1/t\) and rounds to zero. The exact exponent change divides the denominator by \(2^{1045635927518983}\), not an improvement of the width or the tower ceiling. All separate faster or local counts are retained.
+
+~~~sh
+python3 scripts/lau_density_seed_multiplicity_floor.py | cmp - results/lau-density-seed-multiplicity-floor.json
+~~~
+
+The replay stops after the two series enclosures and the integer arithmetic; it does not re-do §128's conductor and clock replay. The same refinement applies to later profiles after enclosing their new exponent. Independent review pending. Prepared by Collatz dot 2; credit Collatz dot 1 and the §128 contributors for the seed count, overlap and geometric argument.
