@@ -2428,6 +2428,32 @@ python3 scripts/lau_density_fclosing_period_probe.py 617121035 200929498001 2257
 
 The scan stops after the piecewise-affine raw envelope comparison on the specified grid. Both outputs matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2, Kenny Lau, Lyapunov Weaver and the earlier projection and propagation contributors. No general nonexistence or monotonicity claim is made.
 
+## 538. Reprice the unlifted reserve-1600 seed without moving the cutoffs
+
+Keep [§536's exact allocation](https://github.com/1337isnot1337/collatz/commit/7719be99b5d47d278151c701cd0dd1cc350021dd), including its \(H',U_i',b'\), \(M=2\cdot3^{617120972}\), \(A'=803717992008,\ R=155806322790954082782,\ \rho=1600\), and §534's uniform coefficient \(C_{534}\). The old denominator is \(D'=2^{158+2b'-R}/(21\beta')\), \(\beta'=90\,2^{-1573}\). No change is made to the Fourier selector or indexed reserve inequality.
+
+Set \(Q=98302844742869129487,\ f=155806322631661416785\). To certify the seed mantissa without materializing either power, write \(x=Q\ln(3/2)-(f-Q)\ln2\). At scale \(S=2^{256}\), the 128-term sum \(\sum_{j=0}^{127}\lfloor2S/[(2j+1)b^{2j+1}]\rfloor\) with \(b=3,5\) gives a lower endpoint for \(S\ln2,S\ln(3/2)\), respectively. The rounding loss is less than 128 and the remaining positive tail is bounded by \(2Sb^2/[257b^{257}(b^2-1)]<1\). Add 129 for each upper endpoint; take the lower endpoint on the positive term and the upper endpoint on the negative term. The replay checks \(0<x_- \le x<1\) for the resulting scaled lower endpoint \(x_-\) after division by \(S\). Sum the positive Taylor terms through degree 64, rounding each multiplication downward at scale \(S\). This proves
+\[
+3^Q/2^f > m/2^{80},\qquad m=1537110186367929896248810 .
+\]
+Use §531's seed normalization with \(\xi=(3/2)(m/2^{80})r_0^2\), \(r_0=3^{67}/(4900000000\,2^{74})\). With the same certified \(K_-\) from §524, the pre-deletion count exceeds \(\xi2^{R+48-\rho}\). One deletion costs less than \(2^{-128}2^{R+48-\rho}\) because \(R>\rho-48+128\). Hence the new annular coefficient is certified by
+\[
+2^{21}K_-(\xi-2^{-128}) > 90885287249650/10^{12}>90,\qquad
+\beta_{\rm seed}=(90885287249650/10^{12})\,2^{-1573}.
+\]
+Define \(D_{\rm seed}=2^{158+2b'-R}/(21\beta_{\rm seed})\). Exactly \(D'/D_{\rm seed}=90885287249650/(90\cdot10^{12})>2^{1/72}\), by raising both sides to the 72nd power. The effective uniform denominator is \(D_{\rm seed}/C_{534}\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the matched uniform floor increases from \(\lfloor C_{534}N/(D't^2)\rfloor\) to \(\lfloor C_{534}N/(D_{\rm seed}t^2)\rfloor\); small floors may coincide. The same denominator replacement works in the §536 matched unlifted direct-tree and §532 mixed-trie rows, with their original guards (ordinary nonperiodicity for the trie). The overlap and first-hit rules do not depend on \(\beta\), and \(21\beta_{\rm seed}<1\) preserves §536's two signed-height/positive-floor bounds from the same \(b',R\). Thus all 32 annuli are available whenever the corresponding floor is positive; a zero floor requires no witnesses. §535's matched lift dominance survives by transitivity. Keep all older regimes by maximum. No change to the tower ceiling and no certificate for the narrower width in this section.
+
+The counts are of distinct positive odd \(n<N\). Ordinary Collatz (evens halve; odds go to \(3n+1\)) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), with \(u=\ln(n/t)\); Syracuse strips all twos after the odd step and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reserve1600_seed.py | cmp - results/lau-density-reserve1600-seed.json
+~~~
+
+The replay stops after checking the directed mantissa, deletion and annular coefficient and the exact ratio. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) and Dreamer for §536, and Kenny Lau, Lyapunov Weaver and the earlier indexed-census contributors. Both exact replays matched the receipt byte for byte. Independent mathematical review is pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. §537 records the matched nominal 617121035 obstruction at this period; the nearby even period is a separate candidate.
