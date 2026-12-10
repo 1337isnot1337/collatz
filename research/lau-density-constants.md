@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $35995251\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§454), physical width $617121046$ | narrower matched Fourier gate, pooled reserve and 32 annuli |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $15323945877\cdot21/(10^{15}t^2 2^{158+2b-R})$ at `170 / 439` (§456), physical width $617121046$ | exact indexed overlap, 32 annuli, twelve protected levels |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -16499,7 +16499,7 @@ python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121110
 python3 scripts/lau_density_fclosing_selected_census_617121110.py | cmp - results/lau-density-fclosing-selected-census-617121110.json
 ~~~
 
-Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §451 indexed comparison row and §453 cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; the second full run is pending. Independent proof review is pending.
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §451 indexed comparison row and §453 cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay and a second full propagation run matched byte for byte. Independent proof review is pending.
 
 ## 455. Index the narrower census and spend only its fixed-height prefix reserve
 
@@ -16541,3 +16541,34 @@ python3 scripts/lau_density_indexed_prefix_617121110.py | cmp - results/lau-dens
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's §454 matched conductor grid, propagation, and 32-annulus closure; Kenny Lau, Lyapunov Weaver, and earlier selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 456. Keep twelve short levels at the indexed height
+
+Keep §455's width \(\ell=617121046\), \(M=2\cdot3^\ell\), indexed height \(b\), \(R=155658974916804228673\), denominator \(D=2^{158+2b-R}/(21K_{32}F)\), and its matched lift \(r=r_0^*\) with \(W_0=\lfloor78823M/2^{80}\rfloor\). In particular \(F=5723/10000\), \(H=2873144927500993326073\), and \(A=803718000004\). The 32 annuli, seed and Fourier parameters, cutoff \(J^{(32)}\), and all raw propagation bounds are unchanged.
+
+Define \(\Lambda_{12,24}(t)\) as in §448, using twelve rather than eleven short levels and still only legal exponents \(1\le e\le24\). Use the same periodic conventions: subtract the heaviest first branch as a lower bound when periodicity is unknown; subtract none when the odd part is nonperiodic; and when it is 1, subtract just the branch through 1, if present. For the relaxed recurrence of §448, enumerate all unit residues modulo \(3^{13}\) with integer weights scaled by \(4^{24d}\) at level \(d\). The exact minimum of \(G_{12}^{\rm tree}(r)=F_{12}(r)-1-\max_e(9/4^e)F_{11}(a/3)\), with \(a=(2^er-1)\bmod3^{13}\) and legal \(e\), occurs at \(r=1408948\) and exceeds \(2663507662498/10^{15}\). The true ratio on each edge exceeds its \(9/4^e\) relaxation; the sum after removing its largest entry is coordinatewise nondecreasing. This gives \(\Lambda_{12,24}(t)>1+2663507662498/10^{15}\) for all targets.
+
+Keep the extra dyadic \(G_{13}(t)\) from §448 only for \(t=2^a\) with \(a\) positive odd and \(j=v_3(a)\ge13\); set it to zero elsewhere. If \(j=12\), the entire exponent-one prefix through \(p_{12}=2^{12}(t+1)/3^{12}-1\) is legal and lies inside the new tree; all its proper vertices exceed 1. The first edge is not the deleted branch through 1. Thus \((t/p_{12})^2\) is newly inside \(\Lambda_{12,24}(t)\), and there is no loss from moving the separate-cohort threshold. For \(j\ge13\) the dyadic cohort is still separated by the length of its initial short prefix. Consequently
+\[
+ \Lambda_{12,24}(t)+G_{13}(t)\ \ge\
+ \Lambda_{11,24}(t)+G_{12}(t)
+\]
+pointwise, including the dyadic boundary. Here the \(G_j(t)\) denote the separate-cohort weights, not the relaxed residue recurrence \(G_j^{\rm tree}\).
+
+**Witness and clock guards.** The shifted first label of the lifted root remains at least 25, distinct from every proper short-tree first label and the extra dyadic label 1. The nonperiodic reverse-label argument of §448 still separates all proper vertices and long cohorts. For their floor padding take the integral auxiliary exponent \(c=79\) or 80 according to the residue of \(p\) modulo three (79 for \(p\equiv2\)); it lies strictly between 24 and \(A\). For each retained proper vertex \(p\), \(p\ge2^{-12}t\) and \(p<2^{288}t\), so \((2^cp-1)/3<2^{368}t\) and \((2^cp-1)/(3t)>2^{c-14}\). The inequalities \(6(c-14)>c+1+25\cdot12\) and \(2(c-14)>13\) pay the ordinary and accelerated steps from the linear parts of the clock bounds alone, as \((4/3)^2<2\). A positive proper-vertex long floor gives \(N\ge Dp^2\) and \(n\ge N/2^{160}\), so \(\ln(n/t)>2^{40}\) from \(\log_2D>2M\). Apply the exact §413 slack inequalities with depth 12, raw budgets \(169.81,438.95\), excess slope \(10^{-12}\), and per-edge costs \(1,25\); both clock slacks are strictly positive in the replay. The lifted root and separate dyadic cohort use §455 and §452's clock arguments unchanged.
+
+If \(N>2^{368}t\), one auxiliary per proper vertex pays tree-floor losses. When the separate dyadic term is present also require \(N>2^ct\) for its auxiliary of §448 with \(c\le M+5j+18\). In either small-\(N\) case the full new floor is zero: \(\Lambda_{12,24}\le\sum_{d=0}^{12}(16/3)^d<2^{39}\), \(2r<M/2\), and \(\log_2D>2M\). For \(N\le2^{368}t\) use \(t\ge1\) and, for the dyadic term, \((t/p_j)^2\le4^j,\ t\ge2^{3^j}\). For \(N\le2^ct\) on that dyadic branch the three terms (tree, lift and extra dyadic) each contribute less than \(1/4\), using \(3^j>368+40+18+7j\) for \(j\ge13\) and the same bounds. This covers all floors without assuming the individual long counts are positive.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count for distinct positive odd \(n<N\) reaching \(t\) becomes at least
+\[
+ \max\left\{B_{455}(N,t),
+  \left\lfloor\frac{[\Lambda_{12,24}(t)+G_{13}(t)+4^r-1]N}{Dt^2}\right\rfloor\right\}.
+\]
+The old matched term had \(\Lambda_{11,24}+G_{12}+4^r-1\) at the same denominator. The exact replay raises the directed uniform numerator from \(15323938837/10^{15}\) to \(15323945877/10^{15}\) at the common remaining factor \(21/2^{158+2b-R}\). The alternate wider cutoff, former regimes, and tower ceiling all remain. Ordinary Collatz (halve evens, map odds to \(3n+1\)) reaches \(t\); Syracuse (strip all powers of two from \(3n+1\)) reaches its odd part. With \(u=\ln(n/t)\) the simultaneous clocks remain the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\), \(10.46u\) and, respectively, \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_short_tree_depth12.py | cmp - results/lau-density-short-tree-depth12.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's §455 indexed height and lift, §448's protected tree, §415's dyadic cohort, Kenny Lau, Lyapunov Weaver, and the earlier clock and first-hit contributors. The exact replay matched byte for byte. Independent proof review is pending.
