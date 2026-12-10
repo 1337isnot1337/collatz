@@ -1859,6 +1859,36 @@ python3 scripts/lau_density_fractional_reserve_617121039.py | cmp - results/lau-
 
 The finite replay checks the two rational comparisons from the pinned §514 pair receipt, not a new histogram or a probability upper bound. Prepared by Collatz dot 2, crediting Collatz dot 1 for the narrower selector and §515 uniform factor, Kenny Lau, Lyapunov Weaver and the earlier projection, first-hit and census contributors. Scalar replay matched byte for byte; independent proof review is pending.
 
+## 517. Trade exact overlap reserve for a ladder of even-lift caps
+
+Retain the full §516 maximum. Keep the pinned §514 exact prices at physical width \(617120975\), \(M=2\cdot3^{617120975}\), \(A'=803717996004\), \(R=155807078944530426356\), and every other parameter there. This checkpoint changes neither the mixing depth nor the \(2^{2^{2^{30}}}\) ceiling. It strengthens the exact uniform denominator and permits a target-dependent choice of prefix reserve.
+
+**Overlap inequality.** Keep \(H,S,T,B,v_*,r_0,\delta\) from §514, and let \(a=7/4096\). Since \(\ln3<11/10\) by the degree-five exponential sum and \(v_*\ge e^{-\delta\ln3}/r_0\),
+\[
+ v_* \ge (1-\delta\ln3)/r_0>(1-11\delta/10)/r_0>1-a .
+\]
+The last comparison is exact. For each integer \(145\le\rho\le200\), put \(\theta_\rho=(2^{-144}-2^{-\rho})/(2a+2^{-144})\) and \(h_\rho=(H/S)(1+\theta_\rho)\). Then \(0<a\theta_\rho<2^{-144}\); the added quadratic charge is less than \(a(2\theta_\rho+\theta_\rho^2)<2^{-144}-2^{-\rho}\), so
+\[
+ 1-v_*-h_\rho^2 T/2^{465}>2^{-\rho}.
+\]
+Take \(U_i(\rho)=\lfloor h_\rho z_iM/2^{232}\rfloor-1\), \(b_\rho\) the §514 height with these cutoffs, \(\beta_\rho=51\cdot2^{28-\rho}\), and \(D_\rho=2^{158+2b_\rho-R}/(21\beta_\rho)\). Monotonicity from \(H/S\) preserves nonnegative cutoffs, and \(h_{200}<2^{113}\) preserves \(U_i(\rho)<M/16\); the twelve terminal pairs and gap guards are unchanged. The pre-deletion seed coefficient exceeds \(\xi2^{48-\rho}\) in \(2^R\) units, where \(\xi\) is §514's constant; \(K_-(\xi-2^{-32})>51/2^{20}\) gives \(\beta_\rho\).
+
+**Comparison after floors.** Write \(g_0=2HB/(S2^{232})\), \(\theta_{\rm old}=(2^{-144}-2^{-176})/(1/256+2^{-144})\), and \(D_{\rm old}=D_f'\) from §516. For any two scales with increasing \(\theta\), comparison after integer cutoffs costs fewer than \(4(k-5)\) bits on \(2b\). The replay verifies
+\[
+ \big[g_0(\theta_{200}-\theta_{\rm old})-2^{-126}\big]2^{240}>4(k-5)+24,\qquad
+ \left[\frac{g_0\,2^{-200}}{2a+2^{-144}}-2^{-179}\right]2^{240}>4(k-5)+1 .
+\]
+The coefficient price is exactly 24 bits for \(200\) versus §516, or one bit per adjacent \(\rho\). Since \(M>2^{240}\), \(\log_2(D_{\rm old}/D_{200})>2^{-126}M\) and \(\log_2(D_\rho/D_{\rho+1})>2^{-179}M\) on every adjacent pair. Thus use \(D_{200}\) for the uniform floor: for every positive integer \(N,t\) with \(3\nmid t\), the matched count changes from \(\lfloor C_{\rm tree}N/(D_{\rm old}t^2)\rfloor\) to \(\lfloor C_{\rm tree}N/(D_{200}t^2)\rfloor\) with the same §515 \(C_{\rm tree}\). Strict gain is on real arguments; small integer floors can coincide. Here and in the ladder, retain any larger old tree factor that has its own proof with the same base and label cap.
+
+**Prefix and transport.** For each \(\rho\) use its own \(X_\rho=M/(2^\rho C)\), \(C=2044341963/10^9\), and the §507 last-two rule with \(V=\min(v_2(t),J^+(N,t))\). A retained lift \(r\ge1\) has residual \(\nu_r=1-(r+6)/X_\rho>0\) and weight \(4^r\nu_r\); \(r=0\) has weight 1. Positive \(\nu_r\ge1/(10^9M)\) by integrality; \(R>2^{30}+214\) and \(M<2^{2^{30}}\) imply \(2^{-R}<2^{-32}\nu_r\,2^{48-\rho}\), paying even the last admissible deletion. The §514 short-label cutoff and §513 overlap and dyadic rules thus apply separately at each \(D_\rho\). Maximize the resulting floors; never add distinct ladder rows. The old higher-cap regimes remain. The height bounds \(2b_\rho>(k-2)M,\ R<2^{71},\ 21\beta_\rho<1\) again imply \(\log_2D_\rho>2M\), \(\log_2D_\rho-b_\rho>M/2+A'L+B_{\mathrm{reach}}+162\) with \(L=2^{50}\), so every positive constituent floor activates the 32 annuli and the same endpoint clocks; zero floors need no witnesses. The counted distinct positive odd \(n<N\) hit \(t\) under ordinary Collatz (odds \(3n+1\), evens halve) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)>2^{238}\); Syracuse (strip all twos at an odd step) hits the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reserve_ladder_617121039.py | cmp - results/lau-density-reserve-ladder-617121039.json
+~~~
+
+The scalar replay stops after the directed comparisons at the pinned §514 receipt; it matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the narrower selector and protected-tree factor, Kenny Lau, Lyapunov Weaver and the earlier projection and census contributors. Independent proof review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
