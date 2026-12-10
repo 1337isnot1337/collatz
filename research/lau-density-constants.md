@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§459 matches exact indexed overlap and directed seed conversion to physical width 617121036, saving more than $199159M$ in the uniform denominator logarithm. The fixed-height even-target lift and larger alternative use the exact first-factor price rounded upward; no joint prefix-mixing estimate is assumed.
+
 §457 sharpens the directed seed-power conversion at the same indexed height and splits the saved reserve between a smaller denominator and wider fixed-height prefixes. The conditional prefix law and certified depth remain unchanged.
 
 §455 matches exact indexed overlap to physical width 617121046: the uniform denominator log saves more than $129775M$ versus §454, and the fixed-height seed reserve pays two explicit prefixes without moving the overlap geometry. Next tighten the arithmetically conditioned price or transfer to the next passing width.
@@ -16669,3 +16671,44 @@ python3 scripts/lau_density_fclosing_selected_census_617121100.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and §457's indexed comparison row, §456's protected tree and §453's cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; the second full run is pending. Independent proof review is pending.
+
+## 459. Match indexed overlap and exact seed conversion at width 617121036
+
+Use §458's nominal width \(617121100\), \(\ell=617121036,\ M=2\cdot3^\ell,\ D_0=200929500000,\ d=225708125940,\ k=159148620381,\ J_0=496011036,\ G_*=417698233,\ A=4D_0+4,\ R=155665445909896715710\). Keep its charged gate \(\delta=144373142459709960655055/2^{77}\), low-shell surplus \(>36\), 32 annuli and raw propagation bounds. The eligible-depth reconstruction of §451, now at §458's width, checks the exact assigned saving \(328231426488444339186003496382605418/2^{80}\), the last saving \(3516024019843274022750411/2^{80}\), and the first saving \(y_1=\) \(75641725847110863761811/1208925819614629174706176\). There are 1021 adjacent-pair keys and \(B=\sum_i z_i=\) \(16695207686983231269836\). Use the same degree-16 directed \(v\), directed \(C_i=1+vP(y_i+y_{i+1})\), \(z_i=\lfloor2^{40}/C_i\rfloor\) and \(\mathcal T=\sum_i C_i z_i^2\), for \(2\le i\le k-4\).
+
+As in §451, first take the strict integer root \(h_0\) of \(1-v-h_0^2\mathcal T/2^{209}>0\). Retain \(s\) equal to half its residual scaled by \(2^{48}\), rounded down at denominator \(10^{10}\). The dyadic root \(H=\) \(2864699696765087938067\) is the greatest integer with
+\[
+  1-v-H^2\mathcal T/2^{257}\ge s/2^{48}>0.
+\]
+Set \(U_i=\lfloor H z_i M/2^{128}\rfloor-1,\ \Omega=\sum_i U_i\), and \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252244595345\). The \(0\le U_i<M/16\) check retains §451's twelve-pair geometry and at most one periodic deletion. In particular \(2b>(k-2)M\) and \(A+(k-2)(M+2)-\Omega-1>4D_0+3k+1\). As in §451, the triangle debit is at most \(qH^2\mathcal T/2^{257}\) on the arithmetic-conditioned space. There is no independence claim.
+
+Write \(S=2^{48}(1-v-H^2\mathcal T/2^{257})\), \(\xi=(3/2)P_{\rm lo}r_0^2\), \(F=\) \(19743/10000\), where \(F=(\lfloor 10^4s\xi\rfloor-1)/10^4\), and \(r_0\) is §458's. The exact replay shows \(s\xi>F+2^{-14}\), using \(3^Q>P_{\rm lo}2^f\) and \(q>r_0^23^{-206}\) for the conversion to seeds per pair. Here \(Q=98213961327110572057,\ f=155665445750748095379\), and \(P_{\rm lo}=\) \(143827135370243599/72057594037927936\) follows by §457's 90-term directed logs, degree-32 exponential and \(2^{-60}\) rounding, improving §458's \(19958/10000\). Thus each pair retains at least \(F2^R\) seeds after deletion. Let \(K_{32}=85a_{32}2^{87}(9/28)(2867419999/10^{25})^2(10^6/3665609)^2\), \(a_{32}=\sum_{i=0}^{31}32^{-i}\), and \(D=2^{158+2b-R}/(21K_{32}F)\). Its directed uniform coefficient after the twelve-level minimum is 52863998508 over \(10^{15}\). Relative to §458's matched pooled row, the unrounded twice-overlap gain per \(M\) is
+\[
+ g=2(HB/2^{128}-(k-5)\cdot4748801355343/2^{64}).
+\]
+The replay checks \((g-\text{199159})2^{145}>4(k-5)+40\) and a prefactor loss of less than 40 bits for the uniform denominator (already against its relaxed 41175763 numerator). Thus \(\log_2D_A\) falls by more than \(\text{199159}M\) on the same physical width. The tower ceiling stays unchanged.
+
+**Spend reserve without repricing overlaps.** The fixed-first estimate of §423 now gives directed price \(C_{\rm hi}q\), with \(C_{\rm hi}=\) \(1374379567/1000000000\) obtained by rounding \(1+vP(y_1)\) strictly up at denominator \(10^9\). The replay checks \(C_{\rm hi}<17/8\); the linear atom argument itself is unchanged. For either seed requirement \(f_*=F\) or \(F/2\), let \(z(f_*)\) be the largest integer with
+\[
+ \xi\left[S-2^{48}C_{\rm hi}\bigl(z(f_*)/2^{80}+3\cdot2^{-145}\bigr)\right]>f_*+2^{-100}.
+\]
+The exact replay gives \(z(F)=\) \(106462\) and \(z(F/2)=\) \(1027099204\), both in \((0,2^{76})\). Each fails this sufficient inequality at the next grid integer; this is not an upper bound on the true conditional mass. Deleting the first \(W_i=\lfloor z(f_i)M/2^{80}\rfloor\), \(f_0=F,\ f_1=F/2\), thus retains \(f_i2^R\) legal words per pair at unchanged \(H,b\): the arithmetic-conditional debit is at most \(C_{\rm hi}q(W_i+3)/M\), and \(R>100\) pays one possible deletion. The respective denominators are \(D\) and \(2D\).
+
+Let \(r_0^*=\min(v_2(t),A+W_0-25,J^{(32)}(N,t))\), \(r_1^*=\min(v_2(t),A+W_1,J^{(32)}(N,t))\). At either positive lifted root floor the 32 annuli start above the height guard by \(21K_{32}F<2,\ 2b>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139}\). The §453 clock shift and its exact \(J^{(32)}\) apply since the first exponent is at least \(A+W_i\). Ordinary Collatz halves evens and sends odds to \(3n+1\); Syracuse strips all twos from \(3n+1\) and reaches the odd part of \(t\). With \(u=\ln(n/t)\), use the simultaneous floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\) for ordinary steps; \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\) for Syracuse.
+
+For the same-denominator lift, the first reverse exponent relative to \(t\) is at least 25, enough to separate the root cohort from every proper protected vertex or its auxiliary, since those cohorts all start with a short reverse edge of exponent \(\le24\) relative to \(t\); their auxiliary 79/80 label is **after** a nonempty short prefix. The extra dyadic branch starts with exponent 1. Thus §453's more conservative allowance 73 is unnecessary. The §456 floor-padding and small-\(N\) arguments apply verbatim since \(\log_2D>2M,\ 2(A+W_1)<M/2\). In particular zero floors do not require clock witnesses.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves from the full \(B_{458}(N,t)\) to at least
+\[
+ \max\left\{ B_{458}(N,t),\
+ \left\lfloor\frac{[\Lambda_{12,24}(t)+G_{13}(t)+4^{r_0^*}-1]N}{Dt^2}\right\rfloor,\
+ \left\lfloor\frac{4^{r_1^*}N}{2Dt^2}\right\rfloor\right\}.
+\]
+Old filtered, dyadic and faster regimes are retained by maximum. This is a matched narrower-row composition; it does not assert that its prefix lengths exceed the older-width ones.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_prefix_617121100.py | cmp - results/lau-density-indexed-prefix-617121100.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's §458 matched conductor grid, propagation, and 32-annulus closure; Kenny Lau, Lyapunov Weaver, and earlier selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
