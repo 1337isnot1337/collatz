@@ -2298,6 +2298,37 @@ over the new collections instead of the old capped collections. Every old choice
 
 The starts are distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §531's indexed bases and §522's effective clock, Kenny Lau, Lyapunov Weaver and the earlier first-hit and tree contributors. Written proof; independent review pending.
 
+## 533. Tighten the directed exponential prices at 320 bits
+
+Use the [pinned §531 allocation at 46793b4f](https://github.com/1337isnot1337/collatz/commit/46793b4f6478c43167a884642d9ec635a43ba782), width \(\ell=617120972\), \(M=2\cdot3^\ell\), \(k=159292666047,\ A'=803717992008,\ R=155806322790954082782\), and its 57 reserves. Keep the same selector, all 1055 exact pair arguments and their multiplicities, and the §532 uncapped mixed trie. Change only the directed upper prices \(C_i\) and common discrepancy multiplier.
+
+**Directed exponential bounds.** Let \(Q_*=2^{320}\), \(l_-=2\sum_{j=0}^{179}2^{-(2j+1)}/(2j+1)\), and \(l_+=l_-+8/(3\cdot361\cdot2^{361})\). The positive atanh tail bounds \(\ln3\) between \(l_-\) and \(l_+\); the latter rounds up to \(u_+/Q_*\). For an argument \(Y\) in the exact dyadic pair or first-coordinate table, take the integer \(a=\lceil Q_*Y(u_+/Q_*)\rceil\), and define \(t_0=Q_*,\ t_j=\lceil t_{j-1}a/(jQ_*)\rceil\). The replay checks \(0\le a/Q_*\le7\). Set
+\[
+ P_{320}(Y)=Q_*^{-1}\left(\sum_{j=0}^{192}t_j+2t_{193}\right)\ge 3^Y .
+\]
+Indeed all coefficients are rounded upward, and after term 193 the consecutive term ratio is at most \(7/194<1/2\). For the same positive margin \(\delta\), set
+\[
+ v_{320}=Q_*^{-1}\left\lceil Q_*/[r_0\sum_{j=0}^{24}(\delta l_-)^j/j!]\right\rceil .
+\]
+This still bounds \(3^{-\delta}/r_0\) from above, by the lower Taylor polynomial, and the existing \(q>r_0^2 3^{-206}\) makes it a valid conditional discrepancy upper multiplier. Exact replay verifies \(v_{320}\le v_*\) and \(C_i^{320}=1+v_{320}P_{320}(y_i+y_{i+1})\le C_i\) at every pair, with the first-atom price still covered by the old \(2044403335/10^9\). No new Fourier or independence assumption is needed.
+
+**Carry the gain through the count.** Repeat §531's direct \(\rho\) roots with \(z_i=\lfloor2^{192}/C_i^{320}\rfloor\), \(B=\sum z_i,\ T=\sum C_i^{320}z_i^2,\ S=2^{480}\) and the largest integer \(H_\rho\) satisfying \(H_\rho^2<(1-v_{320}-2^{-\rho})2^{649}S^2/T\). Then set \(U_i=\lfloor H_\rho z_iM/(2^{324}S)\rfloor-1\). The replay checks the strict roots and \(0\le U_i<M/16\) using \(M>2^{600}\). Writing \(X_{\rm new}=H_\rho B/(2^{324}S)\) and \(X_{\rm old}\) for the matched old scale, exact replay gives
+\[
+ [2(X_{\rm new}-X_{\rm old})-2^{-130}]\,2^{600}>4(k-5)
+\]
+at every \(\rho\). This pays the overlap floors, with no new seed or rounding fee, since the reserve and \(\beta_\rho=90\cdot2^{27-\rho}\) are held fixed. With the same signed height \(b_\rho\) using the new cutoffs, \(D_\rho^{320}=2^{158+2b_\rho-R}/(21\beta_\rho)\) gives \(\log_2(D_\rho^{\rm idx}/D_\rho^{320})>2^{-130}M\).
+
+For every positive integer \(N,t\) with \(3\nmid t\), the uniform floor becomes \(\lfloor C_{518}N/(D_{400}^{320}t^2)\rfloor\) in place of \(\lfloor C_{518}N/(D_{400}^{\rm idx}t^2)\rfloor\). Apply the same replacement at each \(\rho\) to all §532 matched target rows: the exact lift cap, expanding and contracting trie, dyadic subtraction and witnesses are unchanged. Keep all previous rows by maximum. The same cutoffs and \(R,\beta_\rho\) guards give \(\log_2D>2M\) and \(\log_2D-b_\rho>M/2+2A'L+B_{\rm reach}+162\), \(L=2^{50}\), as in §531; §532's bound on the full trie numerator supplies the same positive-floor onset. No witnesses are required on zero floors, and small floors can coincide.
+
+The distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (odds \(3n+1\), evens halve) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The width and tower ceiling stay fixed.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_price_320_617121036.py | cmp - results/lau-density-price-320-617121036.json
+~~~
+
+The replay stops after rebuilding the matched pair arguments, checking the price improvements and comparing both exact allocations across the 57 reserves; byte match confirmed. Prepared by Collatz dot 2, crediting Collatz dot 1 for the selector and uncapped trie, Kenny Lau, Lyapunov Weaver, and the earlier projection and census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
