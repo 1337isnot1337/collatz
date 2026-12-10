@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $514381\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§408), physical width $617121436$ and $H=0$ | ten stepwise skews, the extended phase survival sweep, and the quartic pair reserve |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $515209\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§409), physical width $617121436$ and $H=0$ | ten stepwise skews, the 256-delay sweep, quartic reserve, and disjoint short siblings |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§407 extends phase-local survival through delay 192 and improves the matched width 617121436 endpoint. Next: extend the cap window further and compare finer groups under the same joint phase law.
+§409 extends phase-local survival through delay 256 and adds a disjoint short-sibling multiplier. Next: combine finer groups with the full delay horizon and transfer the sibling argument onto any newly verified shorter seed.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14319,3 +14319,69 @@ python3 scripts/lau_density_quartic_pair_reserve_617121500.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 2 for the §407 endpoint, and the fixed-pair price reviewer for §404's cap. The rational reserve and §407 scalar replay matched byte for byte; independent review of the overlap change is pending.
+
+## 409. Extend the phase cap and add disjoint short-sibling counts
+
+**Phase endpoint.** Keep §407's inclusive survival cap and fixed four-bin groups but use it through delay 256. The earlier phase \(r\) of a legal suffix in a group with upper endpoint \(H_b\) satisfies \(3^{m-i}2^{h_i}\le r2^G\le H_b2^G\). Thus the additional cap \(\lfloor\log_2(H_b2^G/3^{m-i})\rfloor\) is valid at every newly covered delay \(193,\ldots,256\), including equality. Eligibility on the fine bin and the separately strict terminal upper endpoint are unchanged. Keep the §405 sweep, reference law, common tangents and recipe selection procedure, using the extended table. The exact largest-state bound at \(B\ge8000\) is
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}\le
+ \max_{\rm visited}\left(w_*\max_i F_i+\sum_i w_i F_i\right)
+ <2443983571/25000000
+\]
+at the right limit of open cell 49. This is below §407's \(4892765541/50000000\). A separate 192-delay/two-bin scout using the same reference gave \(<9777912287/10^8\), above the chosen four-bin 256-delay bound; it is not used in the proof. The same tail gives \(S_L<9779455551/10^8\) and \(3S_L^3<2^{24}z_L^3\) for \(z_L=275476867/500000000\).
+
+In the notation of §407 keep \(z_U=282557/500000,\ L=19237/5000,\ A_h=2^8Lz_h\). The same split-ladder guard \(1-A_U+26(A_U-A_L)<0\) holds. Put \(B=w^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\), \(w=972061/10^6\), and \(a_h=(53/100)8(125992105/10^8)(L/4)z_h\). The depth-320 inverse cap is unchanged. Verify
+\[
+ \max\{a_Lw+(842529/10^6)w^{-3},
+ (951/1000)a_Uw+(877/1000)w^{-3},
+ (51/100)a_Uw+(481/500)w^{-3}\}<K=18345689/5000000 .
+\]
+For \(B<1\) retain \(Kw^3>1\), with the same absolute continuity and finite-cylinder transfer. Thus \(K_{\rm weak}<K2^{33}\).
+
+**Same overlap before adding branches.** Keep §408's \(\ell=617121436,\ D_0=200929600000,\ d=225708238272,\ k=159000778313,\ H=0,\ R=155520940361875626951\) and define
+\[
+ M=2\cdot3^\ell,\quad U_1=\lfloor155779055596M/2^{64}\rfloor-1,\quad
+ E=4D_0+5+(k-1)(M+2),\quad b_1=E-(M-1)-(k-5)U_1-252010271211.
+\]
+The exact scalar \(85(5279/50)(1057/1024)2^{87}(9/28)(1226849/10^{21})^2/K^2>515138/10^7\) improves the base count to \(\lfloor N/(D t^2)\rfloor\), with \(D=10^7 2^{158+2b_1-R}/(515138\cdot21)\). This uses the occupied three disjoint right-open annuli with lower endpoints \(N/32768,N/1024,N/32\) when \(N\ge tD\): \(N/32768>t2^{b_1+B_{\rm reach}}\) follows from \(b_1>(k-2)M/2,\ R<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\) and \(515138/10^7<1\). If \(N<tD\), the base floor is zero. The same argument applies with any positive target in place of \(t\) provided it is prime to three.
+
+**Add small branches, without double counting or losing a floor.** For positive \(t\) prime to three write \(y=t/2^{v_2(t)}\), and let
+\[
+ I(t)=\{3\le e\le14:2^e t\bmod 9\in\{4,7\}\},\qquad s_e=(2^e t-1)/3.
+\]
+Each \(s_e\) is a positive odd unit with \(S(s_e)=y\). At most one \(s_e\) is periodic: a deterministic cycle has only one predecessor of \(y\) in that cycle. For each nonperiodic \(s_e\), the first hit of \(y\) from a start that reaches \(s_e\) is immediately after its first hit of \(s_e\). An earlier hit of \(y\) would force a positive return of \(s_e\), and visiting a different retained sibling also forces periodicity of the later sibling. Thus these source classes are disjoint.
+
+More is needed to add them to the existing census of \(t\): that census must avoid them. In the §232 first-hit geometry used by §§406/408, the first exponent window of §35 remains at \(4D_0+4\); overlap shortens only interior spacings, not this window. Its last odd predecessor on the route to \(y\) is \((2^{e_1}t-1)/3\) with \(e_1\ge 4D_0+4\), not one of the short siblings. A counted source cannot have met \(y\) before the selected long seed, because the seed subsequently reaches \(y\) and it would then be periodic; the census deletes that seed. The selected seed then gives the first hit of \(y\) by the inherited first-hit geometry. This gives the required disjointness of the base census and every retained short branch. In accelerated time the last valuation is \(e_1+v_2(t)\) or \(e+v_2(t)\); these shifts do not change the comparison.
+
+For each retained \(s_e\), apply the same base count with target \(s_e\), then append its step to \(y\) or its ordinary route to \(t\). There is also one extra positive odd start \(n_e=(2^c s_e-1)/3\), with \(c=4\) if \(s_e\equiv1\pmod3\) and \(c=5\) otherwise. It is not in the base census at \(s_e\), since its last exponent to \(s_e\) is \(c\), and is not in any other branch into \(t\). It satisfies \(n_e<2^{16}t\). For each inverse step with exponent \(a\ge3\) and target \(p\), the source-to-target ratio is at least \((2^a-1)/3>4/3\) and its cube exceeds \((4/3)^{a+1}\); check \(a=3\) and use that the cube grows by more than 8 at each increment. These inequalities pay the extra accelerated step and the \(a+1\) ordinary steps from the increase in the linear parts of the clocks alone. On long sources the input to the square-root term already has \(\log(n/s_e)>1\) by the annulus bound, so that term cannot decrease. For the added \(n_e\), apply the ratio inequalities twice directly and note that \(n_e/t\ge (7/3)\cdot5>3\), so its square-root clock is defined. Both linear floors are also preserved, since \(3.4881>1/\log(4/3)\) and \(10.46>3/\log(4/3)\), as follows already from \(\log(4/3)>31/108\).
+
+If \(N>2^{16}t\), the added point in each retained branch pays the loss from adding floors:
+\[
+ \left\lfloor\frac{N}{D t^2}\right\rfloor+
+ \sum_{e\ {\rm retained}}\left(1+\left\lfloor\frac{N}{D s_e^2}\right\rfloor\right)
+ \ \ge\
+ \left\lfloor\frac{N}{D}\left(t^{-2}+\sum_{e\ {\rm retained}}s_e^{-2}\right)\right\rfloor .
+\]
+If \(N\le2^{16}t\), the last floor is zero since \(D>2^{17}\) and \(\sum_{e\ge3}9/(2^e-1)^2<1\). Thus all positive integer cutoffs are covered. To get a fully specified coefficient without identifying a periodic child, omit the largest possible loss:
+\[
+ \lambda(t)=1+\sum_{e\in I(t)\setminus\{\min I(t)\}}
+       \left(\frac{3t}{2^e t-1}\right)^2
+ >1+\frac{37017}{2^{28}} .
+\]
+The six classes of \(t\bmod9\) specify \(I(t)\) exactly; the last inequality follows from comparing the six sums of \(9/4^e\) after the smallest exponent is dropped. If \(y\) is nonperiodic, or \(y=1\), the stronger coefficient with **all** of \(I(t)\) is valid (each sibling is greater than 1). This refinement does not assume the Collatz conjecture.
+
+**Final comparison.** For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd starts \(n<N\) reaching \(t\) grows from
+\[
+ \left\lfloor\frac{514381\cdot21N}{10^7t^2\,2^{158+2b_1-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\lambda(t)\,515138\cdot21N}{10^7t^2\,2^{158+2b_1-R}}\right\rfloor .
+\]
+In particular one can replace the numerator coefficient \(514381\) by the uniform \(515209\) even without the residue factor. Ordinary \(C\) halves evens and sends odds to \(3n+1\); the odd-only \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches \(y\). The clocks at \(u=\log(n/t)\) remain the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and the separate linear floors \(3.4881u,10.46u\) remain. This saves a factor \(515209/514381\) in the exact uniform denominator without altering the rounded tower-30 ceiling, width or stronger separate regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_phase_survival_depth256.py | cmp - results/lau-density-phase-survival-depth256.json
+python3 scripts/lau_density_short_sibling_splice.py | cmp - results/lau-density-short-sibling-splice.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 1 for the verified §408 pairing and the earlier short-sibling and disjointness authors discussed in the [prior-art comparison](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census). Independent review of the extended endpoint and the protected short-sibling splice is pending.
