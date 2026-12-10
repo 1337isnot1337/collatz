@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§437 closes the exact indexed overlap on §436's physical width 617121086. It saves $>103000M$ in the exponent over the pooled overlap and keeps cutoffs through $M/2^{40}$. Next: budget the extra first-coordinate reserve separately from the propagation and narrower-width scouts.
+
 §436 closes physical width 617121086 with a matched positive charged gate and pooled count. Next: try nominal 617121140 and reconstruct indexed prices on the new row. The forty-skew midpoint terminal retune reaches a Tier 3B seed check but does not certify a count.
 
 §435 tightens the common selected-shell price on §433's fixed geometry and keeps the unrounded selector mass. It certifies a uniform coefficient $935908/10^9$ and cutoff $M/2^{45}$; divisor $2^{44}$ fails this debit certificate. Next: spend the price saving on overlap with a fixed cutoff reserve, in parallel with the separate width scouts.
@@ -15632,3 +15634,52 @@ python3 scripts/lau_density_fclosing_selected_census_617121150.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound, the earlier pooled chord and clock endpoint, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The full exact propagation run exited zero and its output matched the committed receipt; a second run is pending. The scalar replay matched byte for byte. Independent proof review is pending.
+
+## 437. Close exact indexed overlaps on physical width 617121086
+
+Use §436's verified nominal-width 617121150 row, not the wider histogram from §433. Keep \(D_0=200929500000,\ d=225708125940,\ k=159111831064,\ J_0=496011077,\ G_*=417635561,\ A=4D_0+4,\ M=2\cdot3^{617121086}\), \(m=k-5,\ R=155629474384244025063,\ \mathfrak m=2867419999/10^{25}\), and the same clocks. The charged margin is \(\delta=408082415144411646990433/2^{80}\); the isolated last factor is \(3516024314267450938547991/2^{80}\), with low-shell surplus \(>36\).
+
+Apply §431's truncated running-minimum envelope at \(x=d+k-i+1\) with eligibility \(J_0-i+1\), on this row's own conductor grid. The replay checks the complete assigned sum \(328186950882922821387739572925906855/2^{80}\) and last factor, and partitions the adjacent sums at the envelope boundaries and their unit shifts. There are 1021 distinct exact sums over all \(2\le i\le k-4\), and the first factor equals \(75641735675244987500043/1208925819614629174706176\). Thus the same conditional bounds apply with this row's exact \(y_i\); no projected price is carried over numerically.
+
+Let \(v_*=[r_0\sum_{j=0}^{16}(\delta L_-)^j/j!]^{-1}\), with \(L_-\), \(r_0\) and \(q>r_0^23^{-206}\) as in §435. Use §433's upward exponential \(P\). For \(Z=2^{40}\), \(z_i=\lfloor Z/(1+v_*P(y_i+y_{i+1}))\rfloor\), \(B=\sum_i z_i\), the exact comparison gives
+\[
+   1-v_*-\frac{h^2B}{2^{169}}>\frac{512}{2^{48}},
+   \qquad h=159365153461549,\quad B=9.162342052703262e+21 .
+\]
+At \(h+1\) the same directed inequality fails. Set \(U_i=\lfloor h z_i M/2^{104}\rfloor-1\); the integer checks give \(0\le U_i<M/16\) and keep both outer random windows unshortened. The uniform arithmetic-only marginals and the bound \(C_i z_i^2\le Zz_i\) give the displayed reserve after the union bound over all illegal triangles. Use §436's terminal pairs with \(\Omega=\sum_iU_i\) replacing \(mU\), \(w=A+(k-2)(M+2)-\Omega\) and \(b'=A+1+(k-1)(M+2)-(M-1)-\Omega-252186285657\); their height caps, disjoint first hits and one possible periodic deletion still apply. In particular \(w-1>4D_0+3k+1\) and \(2b'>(k-2)M\) follow from \(\Omega<mM/16\) and \(M>2^{145}\).
+
+Compared with §436's pooled overlap on the very same seed, the exact difference in nominal twice-overlap per \(M\) is \(2(hB/2^{104}-m\cdot2343343294463/2^{64})\). Its excess above 103000 pays the \(4m\) floor-loss bound even at \(M>2^{145}\), so \(2(b-b')>103000M\). No Fourier or propagation depth is changed in this comparison.
+
+For cutoff \(W_e=\lfloor M/2^e\rfloor\) use the first-coordinate price \(C_*=1+v_*P(y_1)\). The replay directs \(512-2^{48}C_*(2^{-e}+6\cdot2^{-145})\) down to \(s_e\); use \(512\) with no cutoff. The legal mass bound is strict and the floor is applied only to the directed expression. Using §436's \(3^Q>(16852/10000)2^f\), arithmetic acceptance \((3/2)3^{-k}\), and §435's \(r_0^2\), the number of words per pair before deletion exceeds \((3/2)s_e(16852/10000)r_0^2\,2^R\), which is \(>(F_e+2^{-14})2^R\); this still pays a global deletion. The existing scalar \(85F_e(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2\) strictly exceeds \(\beta_e\). With the nine-level minimum the uniform comparison gives \(34766575/10^9\), no less than §436's at the old exponent.
+
+| cutoff \(e\) | \(s_e\) | \(F_e\) | \(10^9\beta_e\) |
+| ---: | ---: | ---: | ---: |
+| none | 512 | 649231/500 | 34674295 |
+| 40 | 67057/1000 | 1700603/10000 | 4541312 |
+| 41 | 36191/125 | 7342599/10000 | 19607770 |
+| 42 | 100191/250 | 10163609/10000 | 27141031 |
+| 43 | 228191/500 | 2314823/2000 | 30907664 |
+| 44 | 484191/1000 | 12279367/10000 | 32790978 |
+| 45 | 99619/200 | 12631981/10000 | 33732603 |
+| 46 | 505047/1000 | 800518/625 | 34203416 |
+| 47 | 508523/1000 | 12896441/10000 | 34438821 |
+
+The attempted divisor \(2^{39}\) fails this directed estimate, with net \(\le -377884/1000\) in units of \(2^{-48}\); this is not an upper bound on actual legal mass.
+
+For positive integers \(N,t\), \(3\nmid t\), the full §436 lower bound \(B_{436}(N,t)\) for distinct positive odd \(n<N\) reaching \(t\) improves to
+\[
+ \max\left\{B_{436}(N,t),\
+ \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing' t^2}\right\rfloor,\
+ \max_{40\le e\le47}\left\lfloor\frac{4^{r_e}N}{D'_e t^2}\right\rfloor\right\},
+ \quad
+ D_e'=\frac{2^{158+2b'-R}}{21\beta_e},\
+ r_e=\min\{v_2(t),A+W_e,J_{180}(N,t)\}.
+\]
+The uniform base-two denominator log drops by \(>103000M\) versus §436 with unchanged tower ceiling \(2^{2^{2^{30}}}\). The maximum preserves all earlier regimes without adding counts. Each \(21\beta_e<1\), \(R<2^{71}\), \(B_{\rm reach}<2^{139}\), and \(2b'>(k-2)M\) give \(\log_2D'_e>M\) and \(D'_e>2^{218}\). A positive cutoff floor at \(s=t/2^{r_e}\) forces \(N\ge D'_e s^2\) and \(N/32768>s2^{b'+B_{\rm reach}}\); the first exponent is at least \(A+W_e\) and the halving string passes \(t\), saving \(r_e\) ordinary steps. The tree and dyadic guards carry over; a zero floor asks for no witnesses. The ordinary map halves evens and sends odds to \(3n+1\); the Syracuse map strips all twos from \(3n+1\) and reaches the odd part of \(t\). With \(u=\ln(n/t)\), the simultaneous clocks are the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_overlap_617121150.py | cmp - results/lau-density-indexed-overlap-617121150.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §436 Fourier and propagation row, Kenny Lau, Lyapunov Weaver and the earlier projected-envelope and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
