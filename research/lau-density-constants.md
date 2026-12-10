@@ -2569,11 +2569,28 @@ python3 scripts/lau_density_continuous_cutoffs_617121035.py | cmp - results/lau-
 
 The replay pins the selector input, checks reconstruction against the old weight sum and strict root, and stops after the squared rational gain and per-coordinate bounds are certified. Two exact replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the matched selector, propagation and extended prefix composition, Kenny Lau, Lyapunov Weaver, and the earlier indexed-census contributors. Independent mathematical review is pending.
 
+## 543. At the preceding period the next-width raw gate is negative
+
+At \(D_0=200929497000,\ d=225708122570\), keep the selector, fine grid and twenty skews of §539. Reduce nominal width to \(617121034\) and physical width to \(617120970\). The exact piecewise-affine scan checks 848186 shell-legal pieces. The maximum **of the scanned raw certificate** is
+\[
+ \max_{\rm scanned}(J+P_J-k-d/2-103)
+ =-985582333980496499767401003/2^{80}
+\]
+at \(k=159412393314,\ J=610949765\). The last-factor charge and floor cannot increase this quantity. Thus omitting both would still not close the raw certificate on this grid. No uniform or target-specific count changes at this period; the live verified bound remains §542. This is not a nonexistence result for a different period, a different admissible projection depth, or a different Fourier envelope. The lower consistent even period \(225708121446\) is a separate trial.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121034 200929497000 225708122570 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121034-control.json
+~~~
+
+The full replays matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2, Kenny Lau, Lyapunov Weaver, and the earlier projection and propagation contributors. The obstruction is confined to the finite scanned certificate.
+
 ## Open steps
 
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
 
-§539 closes physical width 617120971 on the nearby even period. Transfer its indexed prices separately; nominal 617121034 remains the next scout.
+§539 closes physical width 617120971 on the nearby even period. Transfer its indexed prices separately; §543 rules out the fixed-period nominal 617121034 certificate on the finite grid; the lower-period trial is separate.
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. §537 records the matched nominal 617121035 obstruction at this period; the nearby even period is a separate candidate.
 
