@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $22419931\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§466), physical width $617121016$ | narrower charged gate, 32 annuli and deep tree with one floor |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§467), physical width $617121016$ | exact indexed reserve and deep tree; residue-dependent boost in §468 |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -17052,3 +17052,41 @@ python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121030
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and §463's indexed comparison row, §460's protected tree and §453's cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; second full runs are pending. Independent proof review is pending.
+
+## 468. Use a clock-capped exponent-one chain at general targets
+
+Keep §467's indexed base denominator \(D_*=2^{158+2b-R}/(21K_{32}F_*)\), physical width \(617121016\), \(M=2\cdot3^{617121016}\), \(k=159163342422\), \(H=10789277999806472027401593\), \(R=155679840694530444344\), and the 32-annulus real census at that height. Use it **unfiltered** at one shifted target. No wider prefix, improved propagation, or independence claim is needed.
+
+For positive integers \(N,t\) with \(3\nmid t\), write \(L=\lfloor\log_2(N/(2^{160}t))\rfloor\). Put \(J_1=0\) if \(L<2^{41}\); otherwise put \(m=\lfloor\log_2L\rfloor\),
+\[
+ K=(32m-17)L+32(L-2^m),\qquad
+ J_1=\left\lfloor\frac{\sqrt{K/32}}{15000}\right\rfloor
+     =\operatorname{isqrt}\!\left(\left\lfloor\frac{K}{32\cdot15000^2}\right\rfloor\right).
+\]
+Take \(j=\min(J_1,\max(0,v_3(t+1)-1))\) and
+\[
+ p_i=(2/3)^i(t+1)-1 \qquad(0\le i\le j),\quad p=p_j .
+\]
+For \(j=0\), \(p=t\). If \(j>0\), \(3^{j+1}\mid t+1\), so each \(p_i\) for \(1\le i\le j\) is an odd integer congruent to 2 modulo 3, and \(p_i\ge2^i3^{j+1-i}-1>1\). Also \(3p_i+1=2p_{i-1}\). Thus ordinary Collatz reaches \(t\) from \(p\) in \(2j\) steps and Syracuse reaches its odd part in \(j\); Syracuse combines the terminal halvings when \(t\) is even. Each unit edge satisfies \(p_i\ge p_{i-1}/2\), while \(p<(2/3)^jt\) if \(j>0\). In particular \(p\ge2^{-j}t\).
+
+**Count and clocks.** A positive floor \(\lfloor N/(D_*p^2)\rfloor\) implies \(N\ge D_*p^2\). By §467, \(\log_2D_*-b>B_{\rm reach}+160\), so all 32 annuli at \(p\) qualify, including the smallest \(X=N/2^{160}\). If the floor is zero, this row needs no starts. The census at \(p\) already counts distinct positive odd starts, and appending the path to \(t\) does not change the starts. No periodic branch is removed for this splice: it is a separate row, not a sum with another cohort.
+
+For \(j>0\) a counted start has \(u=\ln(n/t)\ge L\ln2\ge2^{40}\); the §464 mantissa inequality gives \(\sqrt{u\ln u}>\ln2\sqrt{K/32}\). Hence \(j<\sqrt{u\ln u}/10000\) because \(15000\ln2>10000\), and \(j<u/10000\) since \(\ln u<u\). Also \(v=\ln(n/p)\) obeys \(0\le v-u\le j\ln2<j\), and \(\sqrt{v\ln v}-\sqrt{u\ln u}\le j\) by the derivative bound for \(x\ge3\). As in §415, the raw slopes and the appended path are covered by the exact inequalities
+\[
+ 10000(C-C_0)>4q+C_0+\Delta,\qquad
+ 10000(c_{\rm lin}-108q/31-10^{-12})>4q+\Delta+10^{-12},
+\]
+for \((q,C,C_0,\Delta,c_{\rm lin})=(1,170,169.81,1,3.4881)\) and \((3,439,438.95,2,10.46)\). Here \(1/\ln(4/3)<108/31<4\), and the raw excess slope is at most \(10^{-12}\). These compare real clocks before flooring. If \(j=0\) there is no clock debit. Ordinary Collatz halves evens and sends odds to \(3n+1\); Syracuse strips all factors of two from \(3n+1\). With \(u=\ln(n/t)\), the same starts meet the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\) to \(t\), and \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\) to its odd part.
+
+Thus for all these \(N,t\) the old full bound \(B_{467}(N,t)\) on distinct positive odd starts \(n<N\) improves to
+\[
+ \max\left\{B_{467}(N,t),\ \left\lfloor\frac{(t/p)^2 N}{D_*t^2}\right\rfloor\right\},
+ \qquad (t/p)^2>(9/4)^j\quad(j>0).
+\]
+All stronger earlier regimes remain. This is a target-dependent improvement only; the uniform denominator and tower ceiling are unchanged. For instance, take even \(j\ge2^{54}\), \(t=3^{j+1}-1\), and \(N\ge\max(\lceil D_*t^2\rceil,\,2^{160+\max(2^{41},(15000j)^2)}t)\). Then the cap admits this full \(j\) because \(m-17/32>1\). Here \(v_2(t)=1\) from \(3^{j+1}\equiv3\bmod8\), and \(t>2\) is not a power of two. The old matching term's target factor is at most \(\Lambda_{2^{50},24}(t)+3<2^{3\cdot2^{50}+2}\); the new one exceeds \((9/4)^j>2^j\). Their two floors differ by at least one at the stated \(N\), with no comparison asserted against unrelated faster or local rows. On this family one can also write the new coefficient relative to \(N\) as
+\[
+ \frac{1}{D_*p^2}>\frac{4}{9D_*}\frac{(t+1)^{\log_3(9/4)}}{t^2},
+\]
+Here \(p=3\cdot2^j-1\) exactly, so the coefficient is of order \(t^{-\log_3 4}/D_*\) rather than \(t^{-2}/D_*\) for the saturated separate row.
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's §467 indexed census and §415 exponent-one chain and clock debit, the §464 cap, Kenny Lau, and Lyapunov Weaver. The comparisons are integer or rational inequalities; no unverified computational sample is needed. Independent review is pending.
