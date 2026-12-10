@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $(8189/500000)\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§388), with physical width $617154936$ and $H=0$ | six reverse suffix exponents, small-surplus spacing floors and restricted record tail |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $90143\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§389), with physical width $617153936$ and $H=0$ | skewed finite propagation knots, matched Fourier suffix and spacing-floor census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
 §387 composes the fine-price histogram and the finite-ladder endpoint on nominal 617155000. Next: preserve a positive discriminant with a shorter period before rebuilding the matching Fourier and overlap receipts.
 
@@ -13403,4 +13405,51 @@ python3 scripts/lau_density_overshoot_spacing_and_tail.py | cmp - results/lau-de
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched-period/Fourier and first-hit splice. The new replay and the pinned skew-seed scalar replay matched byte for byte; the full Fourier projection was not independently rerun here. Independent review of the spacing-floor transfer is pending.
+
+## 389. Skew the finite knots and retain the shorter positive seed
+
+Retune the initial propagation scale and selector period together to \(D_0=200944300000,\ \delta_1=24780451076,\ d=D_0+\delta_1=225724751076\). Use §378's 27 Fourier depths plus \(1283,1285,1287,1289\) over 1600 as in §385. In each finite histogram link calculation on \([m_0,Q_0]\), replace the equal-log fraction \(x_i=i/13\) by \(u_i=x_i-x_i(1-x_i)/64\), \(1\le i<13\). Endpoints are unchanged. The fraction is strictly increasing because its derivative is \(1-(1-2x)/64>0\). For reduced \(u_i=a_i/b_i\), a decimal candidate supplies a starting integer only; the replay certifies its floor \(z_i\) by
+\[
+ z_i^{b_i}\le m_0^{b_i-a_i}Q_0^{a_i}<(z_i+1)^{b_i}.
+\]
+Drop repeated knots. The common cutoff, Pythagorean and nested sums, and rank bounds apply to each resulting link independently as in §§339/343. All finite losses are reevaluated with that partition; the infinite phase is unchanged.
+
+At nominal \(617154000\) the matched propagation replay verifies \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z\ge3.34288\cdot10^{-12},\ T\le4.097\cdot10^{-26}\), and \(\mathfrak m=334287/10^{17}<Z-T\), with the same clocks and selector depth and residue. The matched Fourier witness at physical \(\ell=617153936\) gives \(k=158125378849,\ J=496037480,\ G_*=417252649\), and
+\[
+ D_{\rm last}=\frac{1758106258773069419157099}{2^{79}}<3,\qquad
+ \Sigma=\frac{840940705105036278691892305000228444}{2^{80}}>36,\qquad
+ \delta=\frac{2840134427035927897245}{2^{80}}>0 .
+\]
+The unskewed recurrence at this same \(D_0\) stops at the \(c>10^{-8}\) guard at \(r=104\), and lowering the two mass guards still fails the finite discriminant at \(r=106\) (§387). The opposite skew \(u_i=x_i+x_i(1-x_i)/64\) fails at \(r=65\). An unskewed intermediate witness at \(D_0=200944400000\), nominal \(617154850\), has \(Z\ge6.54224\cdot10^{-16}\) and a positive strict gate, but it is not needed in this smaller count.
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor7M/2^{30}\rfloor-1,\ H=0\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\) and \(v=[r(1+x+x^2/2)]^{-1}\). Under the same uniform accepted-only pair marginals, \(D_{\rm last}<3,\Sigma>36\) retain the \(730q\) fixed-pair selector cap of §368. With \(H=0\), there is no last-window gap rejection. The unchanged triangle bound gives
+\[
+ p_{\rm legal}>q(1-v-730m\cdot49/2^{61})>q/1024 .
+\]
+Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-250622795887\), with \(250622795887=\lfloor k\log_2 3\rfloor\). Keep \((w-j,w-j+g)\) for \(0\le j\le2\), \(1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve §§232/372 geometry, first hits, disjointness after joint periodic deletion, and height at most \(t2^{b-j+g-4}\).
+
+Arithmetic acceptance \((3/2)3^{-k}\) gives more than \((3/2)2^{a-10}3^Q\) words per pair, \(Q=a\ell-k-206=97587699778791812737\). The directed log floor is \(f=\lfloor Q\log_2 3\rfloor=154672844681019291424\), with remainder \(>49/100\). Since \((7/5)^{100}<2^{49}\), at \(R=a-14+f=154672844839144670257\) the pre-deletion count exceeds \((168/5)2^R\). The gap \((1/10)2^R>1\) pays the single periodic deletion, leaving at least \((67/2)2^R\) per pair.
+
+The pinned skew scalar replay establishes 88723 using §386. Now use the compatible §388 endpoint \(K_{\rm weak}<(212857/50000)2^{33}\), for which the §388 scalar gives
+\[
+ 85(67/2)(1057/1024)2^{87}(9/28)(50000/212857)^2\mathfrak m^2>90143 .
+\]
+No shell parameter from a different width is needed. For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{8189\cdot21N}{100000t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{90143\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where the old \(b_o,R_o\) are §388's. With \(D_A=2^{158+2b-R}/(90143\cdot21)\), \(N\ge tD_A\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, M>2^{145},90143<2^{17}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD_A\) the quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear clocks.
+
+As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{1000}>2^{1584}\), their ratio is \(<2\cdot3^{-1000}<2^{-1583}\). This preserves the rounded tower-30 ceiling and all separate stronger regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_skew_period.py 617154000 | cmp - results/lau-density-fclosing-skew-period-617154000.json
+python3 scripts/lau_density_fclosing_skew_census_617154000.py | cmp - results/lau-density-fclosing-skew-census-617154000.json
+python3 scripts/lau_density_overshoot_spacing_and_tail.py | cmp - results/lau-density-overshoot-spacing-and-tail.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and spacing-floor endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte. Independent review of the new splice is pending.
 
