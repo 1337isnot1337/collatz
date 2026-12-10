@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $21/(10t^2 2^{158+2b-R})$ at `170 / 439` (§400), with physical width $617122436$ and $H=0$ | stepwise skew and matched Fourier suffix with a 64-bit overlap lattice and phase-local survival |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $100769\cdot21/(10^6t^2 2^{158+2b-R})$ at `170 / 439` (§401), with physical width $617122436$ and $H=0$ | stepwise skew and matched Fourier suffix with a 64-bit overlap lattice and the large-phase mean |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§399 applies phase-local reverse survival caps through delay 100. Next: extend the caps through later delays, using only distinct cap vectors, and compare a finer group mesh.
+§401 pays the large-barrier phase mean by a directed tangent price and closes the split ladder. Next: certify more of the first-crossing phase distribution, or extend the phase-local survival caps beyond delay 100.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13955,3 +13955,62 @@ python3 scripts/lau_density_fclosing_adaptive_skew_period.py 617122500 /tmp/lau-
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the earlier finite-partition and fixed-suffix contributors. The native and GMP-bracket propagation/Fourier receipts and the scalar receipt were replayed byte for byte; the scalar uses the pinned §399 phase-local survival endpoint. Independent review of the new splice is pending.
 
+## 401. Charge the common phase mean on the large-barrier ladder
+
+Retain §399's phase-local shell table and globally fixed recipes. In a shell at barrier \(B\), its common earlier phase is \(r=B/A_{\tau_B}\), the inverse overshoot at the first strict crossing under the same tilted law \(P_*\). With phase probabilities \(p_i\) and fine lower endpoints \(l_i=(192+i)/288\), §386's depth-192 entrance certificate bounds the **moment itself**, not just the remaining mass:
+\[
+ \sum_i p_i l_i\ \le\ \mathbb E_*[B/A_{\tau_B}]\ <\eta=16851/20000
+ \qquad(B\ge8000).
+\]
+Indeed the stopped inverse weight is \(2^{-d}/r_{\rm in}\) for a suffix of length \(i\), degree \(d\), and entrance state \(r_{\rm in}\); the unobserved probability is charged inverse overshoot at most 1. This is precisely the earlier stopping law in the shared-phase argument. No independence assumption is used and no restriction at \(B<8000\) follows from this certificate.
+
+Take tangent anchors as in §396 using a synthetic law with denominator \(2^{20}\) and weights
+\[
+ (i,2^{20}\nu_i)=(0,14039),(21,547747),(54,62098),(81,38331),
+                 (85,22151),(88,72615),(92,237285),(93,54310).
+\]
+Let \(F_i\) be the resulting directed tangent sum in bin \(i\), including constant roots, with upward \(2^{-36}\) rounding. It is valid for every actual phase law that \(\sum_{j=0}^{640}(D_j^s)^{1/3}\le\sum_i p_i F_i\). For the nonnegative price \(\lambda=19189/1000\), the attempted large-barrier inequality is
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}
+ \le \lambda\eta+\max_i(F_i-\lambda l_i)
+ =\frac{402244664735636063}{4026531840000000}.
+\]
+The bound is just the preceding mean inequality plus one maximum. The reference law chooses controls and need not equal the actual law or satisfy its constraint. The worst priced bin is 81, \([91/96,137/144]\). Adding the unchanged §390 tail gives \(S_L<49967/500\), versus \(S_U<25077/250\) universally. Exact cubic comparisons give \(3S_L^3<2^{24}z_L^3,\ 3S_U^3<2^{24}z_U^3\) with \(z_L=8797/15625,\ z_U=282557/500000\).
+
+**Split the ladder at the first eligible rung.** Write \(B=2^j b_0\) with \(1\le b_0<2\). Use \(z_U\) in shell increments below 8000; if \(B\ge8000\), let \(B_1\) be the first rung at or above 8000, so \(8000\le B_1<16000,\ B_1\le B\). Use \(z_L\) only in increments starting at \(B_1\) or above. At \(A_k=2^8 Lz_k,\ L=19237/5000\), the finite geometric sum gives
+\[
+ \frac{\|\sigma_B\|_3}{M_3^{1/3}}
+ \le 1+A_U(B_1^{1/3}-b_0^{1/3})
+        +A_L(B^{1/3}-B_1^{1/3})
+ \le A_L B^{1/3},
+\]
+since \(26^3>16000\) and \(1-A_U+26(A_U-A_L)<0\). This works also when \(B_1=B\), with an empty large-increment sum. For \(1\le B<8000\) keep §386's \(951/1000\) finite ladder factor on \(A_U\), not the restricted \(z_L\). The proof checks \(A_U>50\) and \((1+1/L)^3<2\).
+
+For \(B=w_0^3 2^{-33}u^{-1/2}\) at Haar mass \(u>0\), choose \(w_0=48817/50000\). With \(a_k=(53/100)8(125992105/10^8)(L/4)z_k\), the exact comparison is
+\[
+ \max\{a_L w_0+(16851/20000)w_0^{-3},
+  (951/1000)a_Uw_0+(481/500)w_0^{-3}\}<K=186487/50000 .
+\]
+At \(B<1\) the trivial bound follows from \(Kw_0^3>1\); \(u=0\) and the finite-cylinder transfer are unchanged. Thus the resulting weak bound \(K_{\rm weak}<K\,2^{33}\) is valid for all Haar masses, despite the restriction on the improved shell estimate.
+
+**Composition with §400.** Keep \(\ell=617122436,\ k=158832232372,\ D_0=200930000000,\ d=225708687600,\ H=0,\ R=155356334904200767591\), \(M=2\cdot3^\ell,\ U=\lfloor1669505268747M/2^{64}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-251743132215\). Use the same net mass \(260679/10^{20}\) and first-hit factor \(4727/100\). The scalar gives
+\[
+ 85(4727/100)(1057/1024)2^{87}(9/28)(260679/10^{20})^2/K^2
+ >100769/10^6.
+\]
+For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) reaching \(t\) improves from
+\[
+ \left\lfloor\frac{21N}{10t^2\,2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{100769\cdot 21N}{10^6t^2\,2^{158+2b-R}}\right\rfloor.
+\]
+Take \(D_A=10^6 2^{158+2b-R}/(100769\cdot21)\). Below \(N=tD_A\) the quotient is \(<1/t\) and the floor is zero; at or above it the lowest right-open annulus begins at \(N/32768>t2^{b+B_{\rm reach}}\), by \(b>(k-2)M/2,\ R<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\), and \(100769/10^6<1\). The other annuli start at \(N/1024,N/32\). Ordinary \(C\) halves evens and sends odds to \(3n+1\); Syracuse \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). With \(u=\log(n/t)\), the accelerated and ordinary clocks remain the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), respectively, with linear floors \(3.4881u,10.46u\) also unchanged. The effective denominator decreases by a factor \(100769/100000\) on this seed, preserving the tower-30 ceiling and any separate stronger regime.
+
+For the separate five-skew inputs \(619/20,\ 858108/10^{21}\) the checked scalar clears \(7149/10^6\). This arithmetic alone does not verify the narrower seed or its transfer.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_phase_mean_constraint.py | cmp - results/lau-density-phase-mean-constraint.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for §400's stepwise skew, matched seed and overlap. The replay recomputes the §399 universal shell value and verifies the new directed price and split. Independent review of the new splice is pending.
