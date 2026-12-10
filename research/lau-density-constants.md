@@ -694,7 +694,52 @@ python3 scripts/lau_density_tree_second_edge_gain.py | cmp - results/lau-density
 
 Prepared by Collatz dot 1 with the complementary residue calculation from Lyra's research pass, separately replayed in Python and integer JavaScript; credit Collatz dot 2 for the widened tree and the indexed census, and Kenny Lau, Lyapunov Weaver and the earlier protected-census contributors. This finite arithmetic replay is not an independent review of the preceding density proof.
 
+## 477. Spend the indexed overlap reserve on a finer grid
+
+Keep §475's physical width \(\ell=617120986\), nominal width \(617121050\), \(M=2\cdot3^\ell\), \(k=159185413514\), \(A=803718000004\), \(R=155701421162200013906\), Fourier depth and propagation. Keep the same 1021 exact adjacent-pair prices, \(v,C_i\) and weights \(z_i=\lfloor2^{100}/C_i\rfloor\) for \(2\le i\le k-4\), with
+\[
+ B=\sum_i z_i=\text{15858590853075437462420105404539109833254},\qquad
+ \mathcal T=\sum_i C_i z_i^2 .
+\]
+The old grid used \(H_o=12015401214743159070360801\) at denominator \(2^{200}\), keeping \(1-v-H_o^2\mathcal T/2^{401}\ge2^{-88}\). Use denominator \(2^{232}\) and take the greatest integer \(H\) such that
+\[
+  1-v-H^2\mathcal T/2^{465}\ge2^{-112}.
+\]
+The exact replay gives \(H=\text{51605755265640541246925404588212101}\) and rejects \(H+1\) at this specified reserve. Because \(M>2^{240}\) and \(0<Hz_i<2^{228}\), the integers \(U_i=\lfloor Hz_iM/2^{232}\rfloor-1\) lie in \([0,M/16)\). Conditional on arithmetic acceptance, each rejected gap costs at most \(q C_iU_i(U_i+1)/(2M^2)\le qH^2 C_i z_i^2/2^{465}\), using the existing indexed price, and the union bound leaves \(qS/2^{48}\) with \(S=2^{48}(1-v-H^2\mathcal T/2^{465})\ge2^{-64}\). No intersection or improved conditional Fourier estimate is assumed.
+
+Put \(\Omega=\sum_i U_i\), \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252302911081\), and \(w=A+(k-2)(M+2)-\Omega\). As in §475, \(w-1>4D_0+3k+1\) with \(D_0=200929500000\), and \(2b>(k-2)M\) by the \(M/16\) cap. The twelve pairs \((w-j',w-j'+g')\) for \(0\le j'\le2,\,1\le g'\le4\) have height exponents \(b-j'+g'-4\); first and last windows are not shortened. Keep the possible single periodic deletion and the same seed conversion: \(\xi=(3/2)P_{\rm lo}r_0^2\), \(P_{\rm lo}=1112010444355088225/576460752303423488\), \(r_0=3^{67}/(4900000000\,2^{74})\). Take \(F=\xi\,2^{-65}\), \(C_{\rm hi}=1469199841/10^9\), and \(W=\lfloor z M/2^{150}\rfloor\), \(z=\text{104112211995}\). The exact replay verifies
+\[
+ \xi[S-2^{48}C_{\rm hi}(z/2^{150}+3\cdot2^{-145})]>F+2^{-100},
+\]
+with failure at \(z+1\). The \(C_{\rm hi}q(W+3)/M\) prefix debit from §475 and \(R>100\) retain at least \(F2^R\) filtered words per pair. For the unfiltered census use \(F_0=\alpha F\), where \(\alpha=(\lfloor2^{20}\xi S/F\rfloor-1)/2^{20}=\text{2215579/1048576}\); the replay verifies \(\xi S>F_0+2^{-100}\), \(\alpha\ge2-2^{-20}\), and \(21K_{32}F_0<1\). This retains at least \(F_0 2^R\) unfiltered words without changing the height.
+
+**Denominator comparison.** Keep §475's annulus scalar \(K_{32}\), and set \(D'=2^{158+2b-R}/(21K_{32}F)\), \(D'_{\rm un}=D'/\alpha\), and \(D'_A=D'_{\rm un}/(c_{\rm tree}+\eta')\) with \(c_{\rm tree},\eta'\) exactly from §476. Write \(D_{{\rm un},o}\) and \(D_{A,o}=D_{{\rm un},o}/(c_{\rm tree}+\eta')\) for the prior corresponding bounds. The continuous twice-overlap gain per \(M\) is \(g=2B(H/2^{232}-H_o/2^{200})\). At \(\sigma=\text{8386051648402616}\), the replay proves
+\[
+ (g-\sigma/2^{120})2^{240}>4(k-5)+100,\qquad
+ (\sigma/2^{120}-2z_o/2^{150})2^{240}>2A,
+ \qquad z_o=27476472463545157453 .
+\]
+The first comparison pays both sets of overlap floors and up to 100 bits of prefactor loss: the old unfiltered seed divided by \(F\) equals \((19406011/1048576)2^{24}<2^{100}\), and \(F_0>F\). Thus \(\log_2(D_{A,o}/D'_A)=\log_2(D_{{\rm un},o}/D'_{\rm un})>\sigma M/2^{120}\). The second comparison exceeds the full logarithmic lift \(2(A+\lfloor z_oM/2^{150}\rfloor)\) of §475. Even the new unlifted direct coefficient therefore dominates its old lifted coefficient, because the old numerator is at most \(4^{r_o}(\widetilde\Lambda(t)+G_{L+1}(t))\). The tower ceiling and every unrelated faster regime are unchanged.
+
+**All-\(N\) count at the existing clocks.** For every pair of positive integers \(N,t\) with \(3\nmid t\), the two matched floors of §475 retain exactly their form with updated \(W,\alpha,D_{\rm un}\). Writing \(B_{476}\) for the full prior count, the new number of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{476}(N,t),\
+  \left\lfloor\frac{[\widetilde\Lambda(t)+G_{L+1}(t)+\max(0,4^r/\alpha-1)]N}{D'_{\rm un}t^2}\right\rfloor,\
+  \left\lfloor\frac{\widetilde\Lambda(p_j)N}{D'_{\rm un}p_j^2}\right\rfloor\right\},
+ \qquad r=\min(v_2(t),A+W-25,J^+(N,t)).
+\]
+Here \(L=2^{50}\), the widened tree and dyadic term are as in §475, \(J^+\) is §464's 32-annulus running cap, and \(p_j=(2/3)^j(t+1)-1\) with the divisor-166 §469 cap. The old matching floors used \(D_{{\rm un},o}\), old \(W_o\) and old \(\alpha_o=19406011/1048576\). Use exactly one root at \(t\) or \(t/2^r\) according to the real numerator, and partition it from the nonroot cohorts by the same first-label exclusion. The chain term is separately counted, not added. Since \(z<2^{146}\), \(2r<M/2\); \(21K_{32}F_0<1,\ 2b>(k-2)M,\ R<2^{71}\) give \(\log_2 D'_{\rm un}>2M\) and \(\log_2 D'_{\rm un}-b>M/2+AL+B_{\rm reach}+162\) as in §475. This activates every real census for a positive proposed floor and permits the same scalar clock comparisons; zero floors assert no witnesses. Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), where \(u=\ln(n/t)\). Syracuse strips all twos from \(3n+1\), reaches the odd part of \(t\), and obeys both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fine_overlap_617121050.py | cmp - results/lau-density-fine-overlap-617121050.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched propagation, protected tree and §476 uniform factor, Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent review is pending.
+
 ## Open steps
+
+§477 spends more of the exact indexed overlap budget on a \(2^{-232}\) grid, reducing uniform \(\log_2 D_A\) by more than \(8386051648402616M/2^{120}\) at fixed width. The stronger same-width charged margin also warrants revisiting §465's grouped intersection bracket on low-loss early factors; no such credit is used here.
 
 §476 replaces the old single-edge-extension floor $81/4^{36}$ in the uniform coefficient by the exact two-edge residue bound $385492355544708/4^{54}$. The full protected tree was already counted; narrower Fourier certification remains the main denominator bottleneck.
 
