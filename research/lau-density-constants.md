@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§443 retunes the overlap per cutoff at physical width 617121076, reducing the uniform denominator log by more than $302407082M/2^{48}$ after the coefficient debit. The wider row obtained by relinquishing overlap is dominated; next, tighten the prefix debit itself or transfer the calculation to the narrower scout.
+
 §442 adds the fourth annulus on §441's fixed width and overlap. The nominal 617121130 scout was restarted from the pinned GitHub checkout after an executor reset.
 
 §441 reconstructs exact adjacent-pair charges on physical width 617121076; the same-width log denominator falls by more than $35000M$ and the uniform coefficient rises to $41592066/10^9$. Next: check whether the loss at larger cutoffs can be reduced without sacrificing overlap, separately from the width scout.
@@ -15925,3 +15927,45 @@ python3 scripts/lau_density_fourth_annulus_617121140.py | cmp - results/lau-dens
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's matched §441 census, §223's annular method, Kenny Lau, Lyapunov Weaver and the earlier protected tree, dyadic and clock contributors. The exact scalar replay matched byte for byte. Independent review is pending.
+
+## 443. Allocate overlap separately at each retained cutoff
+
+Use §441–442's matched width \(\ell=617121076,\ (D_0,d,k,J_0)=(200929500000,225708125940,159119933120,496011069)\), \(m=k-5,\ M=2\cdot3^\ell,\ A=4D_0+4,\ R=155637396594865631621\). Keep the exact conductor assignment, common price \(v\), exact first price \(C_*\), scale \(Z=2^{40}\), weights \(z_i=\lfloor Z/C_i\rfloor\), \(B=\sum_i z_i=6809602137603723032396\), and \(\mathcal T=\sum_i C_i z_i^2\) from §441; indices are \(2\le i\le k-4\). Let \(h_0=74174147321603\) be §442's old numerator. For \(W_w=\lfloor wM\rfloor\) use the same first debit \(d_w=C_*(w+6\cdot2^{-145})\); for the unfiltered row \(d_\varnothing=0\).
+
+For each row below, choose the greatest integer \(h_w\) for which
+\[
+  1-v-\frac{h_w^2\mathcal T}{2^{209}}-d_w>\frac{s_w}{2^{48}} .
+\]
+The exact directed comparison fails for \(h_w+1\) in every row. With \(U_i(w)=\lfloor h_w z_i M/2^{104}\rfloor-1\), all \(0\le U_i(w)<M/16\). The union bound of §441 has the displayed charge on the arithmetic-only marginals. As in §441 the seed factor \((3/2)s_w(15357/10000)r_0^2\) before deletion exceeds \(F_w+2^{-14}\), and \(R\ge14\) pays the possible single deletion. Use §442's four-annulus scalar, i.e. multiply the scalar of §441 by \(33825/33824\) before rounding down to \(\beta_w\).
+
+| cutoff \(w\) | \(s_w\) | \(h_w\) | \(F_w\) | \(10^9\beta_w\) | lower bound for \(2^{48}\cdot2(b'-b_w)/M\) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| none | 64 | 74174147323203 | 1479087/10000 | 3949889 | 302407083 |
+| \(2^{-42}\) | 64 | 74174147322863 | 1479087/10000 | 3949889 | 238145578 |
+| \(2^{-41}\) | 64 | 74174147322523 | 1479087/10000 | 3949889 | 173884072 |
+| \(2^{-40}\) | 64 | 74174147321844 | 1479087/10000 | 3949889 | 45550066 |
+| \(5/(4\cdot2^{40})\) | 8 | 74174147321651 | 36977/2000 | 493733 | 9072212 |
+| \(11/(8\cdot2^{40})\) | 8 | 74174147321481 | 36977/2000 | 493733 | -23058541 |
+
+Here \(\Omega_w=\sum_i U_i(w)\), \(b_w=A+1+(k-1)(M+2)-(M-1)-\Omega_w-252199127112\). The last column is from \(2(h_w-h_0)B/2^{104}\), with its directed slack covering \(4m/M\) even at \(M>2^{145}\). Keep the height caps \(t2^{b_w-j+g-4}\) for the same twelve disjoint pairs translated by \(\Omega_w\), \(0\le j\le2,\ 1\le g\le4\). The guards \(2b_w>(k-2)M\) and \(A+(k-2)(M+2)-\Omega_w-1>4D_0+3k+1\) follow from \(\Omega_w<mM/16\).
+
+**Why not widen by giving up overlap?** At fixed weights, compare the continuous geometry of \(h\le h_0\) to \(h_0\), holding the directed seed reserve fixed. For \(\Delta h=h_0-h>0\), the charge released is at most \(2h_0\Delta h\,\mathcal T/2^{209}\); hence it buys an increase at most \(2h_0\Delta h\,\mathcal T/(C_*2^{209})\) in \(w\). The nominal log denominator penalty is \(2\Delta h\,BM/2^{104}\) while the nominal exponent of the saturated target factor increases by at most twice the purchased cutoff length. The ratio is at least \(C_*B\,2^{104}/(h_0\mathcal T)>400000\) by exact replay. This concerns only the continuous reserve-preserving tradeoff at these fixed weights, not an impossibility for a better prefix estimate. The last table row illustrates the loss at a larger cutoff and is not needed for the improvement.
+
+**End-to-end.** For all positive integers \(N,t\) with \(3\nmid t\), let \(B_{442}(N,t)\) be the full earlier lower count of distinct positive odd \(n<N\) reaching \(t\). With \(D_w=2^{158+2b_w-R}/(21\beta_w)\) and \(r_w=\min(v_2(t),A+W_w,J^{(4)}(N,t))\), the new lower count is
+\[
+ \max\left\{B_{442}(N,t),\
+  \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing t^2}\right\rfloor,\
+  \max_{w\ {\rm retained\ filtered\ rows}}
+   \left\lfloor\frac{4^{r_w}N}{D_wt^2}\right\rfloor\right\}.
+\]
+Retain all rows except the last diagnostic. No sets are added across these alternatives, and no claim is made that the new rows have larger prefactors. The uniform coefficient after the nine-level minimum is \(3960401/10^9\), versus \(41593296/10^9\); the height saving, not the prefactor, decreases the uniform log denominator by \(>302407082M/2^{48}\), after allowing the exact comparison of coefficients described below. The tower ceiling is unchanged.
+The old/new uniform coefficient ratio is \(41593296/3960401<16\), costing less than 4 in base-two log. Subtracting a single unit of \(M/2^{48}\) from the certified geometric saving more than covers these 4 bits, since \(M>2^{145}\). For the last diagnostic, the nominal loss and the \(4m\) floor bound give \(2(b_w-b')>23058539M/2^{48}\); increasing \(w\) from \(5/(4\cdot2^{40})\) to \(11/(8\cdot2^{40})\) increases \(2r_w\) by at most \(M/2^{42}+2\), even at saturation, because the cap is a minimum with the same clock and valuation. The diagnostic coefficient is also smaller than the old \(5/(4\cdot2^{40})\) coefficient. Thus that particular wider row is dominated by §442 for every \(N,t\).
+
+Each row has \(21\beta_w<2,\ 2b_w>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139}\), so \(\log_2D_w>M,\ \log_2D_w>b_w+B_{\rm reach}+20\), and \(D_w>2^{218}\). A positive filtered floor at \(p=t/2^{r_w}\) gives \(N\ge D_wp^2\), whence \(N/2^{20}>p2^{b_w+B_{\rm reach}}\). The terminal halving segment reaches \(t\) exactly \(r_w\) ordinary steps before \(p\); the clocks, four-annulus guard, and protected-tree and dyadic onset are those of §442, and a zero floor makes no demand. The ordinary map halves evens and sends odds to \(3n+1\); the accelerated map strips all twos from \(3n+1\) and reaches the odd part of \(t\). At \(u=\ln(n/t)\) the simultaneous clocks remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_frontier_617121140.py | cmp - results/lau-density-frontier-617121140.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §440 width and §442 annuli and clocks, Kenny Lau, Lyapunov Weaver and the previous conductor and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
