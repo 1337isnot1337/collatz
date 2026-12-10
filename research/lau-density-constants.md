@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $72569\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§403), with physical width $617121811$ and $H=0$ | five stepwise skews at the shorter period, matched Fourier suffix and 64-bit overlap lattice, and the entrance phase law |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $72569\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§404), with physical width $617121811$ and $H=0$ | five stepwise skews, the entrance phase law, and the unrounded fixed-pair price |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§402 closes physical width 617121811 with five stepwise skews and the §401 phase endpoint. Next: bracket the positive Fourier witness below nominal 617121875 at this period and resolve the directed ODE failure at step 100 on the shorter period.
+§404 reprices the width 617121811 overlap with the §403 phase law. Next: reproduce the ten-skew width 617121436 witness and certify its own first-hit reserve.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14118,3 +14118,32 @@ python3 scripts/lau_density_phase_entrance_law.py | cmp - results/lau-density-ph
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched five-skew seed and 64-bit overlap. The replay derives the phase law and refitting weights directly by the integer recurrence. Independent review of this splice is pending.
+
+## 404. Reprice the fixed-pair overlap at width 617121811
+
+Keep §402's matched seed and §403 phase endpoint. In particular \(\ell=617121811,\ D_0=200929750000,\ d=225708406770,\ k=158902582196,\ J=496011659,\ G_*=417566254,\ H=0\), and \(\mathfrak m=858108/10^{21}\). Write \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(\delta=1519697352510373870661/2^{80},\ x=\delta(109861228/10^8)\), and \(v=(r(1+x+x^2/2))^{-1}\).
+
+**Replace only the directed fixed-pair price.** The assigned high-shell cap \(c=3516028454727715911565920/2^{80}\) bounds each removed factor by the monotonicity argument of §§238 and 362: all splits are eligible for the final factor at \(d+2\), and retained factors use subsets of the same splits at arguments at least \(d+2\). The low-shell charge \(9+27\) still fits under \(\Sigma>36\), and the zero frontier and accepted-only uniform marginals are unchanged. Thus a fixed internal pair has selector mass \(<q(1+v3^{2c})\) conditional on acceptance. With \(P=48831/2000\), the exact inequalities \(c<29084/10000\) and \(3^{29084}2000^{10000}<48831^{10000}\) replace the previous price 730 by \(1+vP^2<596\). There is no terminal rejection for \(H=0\). At \(h_1=147092481761,\ U_1=\lfloor h_1 M/2^{64}\rfloor-1\), the union bound charges at most \(mU_1(U_1+1)/(2M^2)\) times the new price. The surviving conditional selector mass satisfies
+\[
+ p_{\rm legal}>q\bigl[1-v-mh_1^2(1+vP^2)/2^{129}\bigr]>q/2^{47}.
+\]
+At \(h_1+1\) the directed expression is below \(2^{-47}\); this only rejects that reserve certificate. No independence after selection is used.
+
+**Keep the first hits and clocks.** Define \(w_1=4D_0+4+a(M+2)-mU_1\) and \(b_1=E-(M-1)-mU_1-251854634048\), where the subtraction uses the unchanged floor of \(k\log_2 3\). Since \(U_1<M/16\), we have \(w_1-1>4D_0+3k+1\); use the same first-hit pairs \((w_1-j,w_1-j+g)\), \(0\le j\le2,\ 1\le g\le4\). The §402 acceptance and reserve still give \((619/20)2^R\) nonperiodic seeds per pair, \(R=155424987777795688688\), after the joint deletion, with height at most \(t2^{b_1-j+g-4}\). The §403 annular factor \(72569/10^7\) is unchanged, since the endpoint constant and net mass are unchanged. For every positive integer pair \(N,t\) with \(3\nmid t\), the lower count improves from
+\[
+ \left\lfloor\frac{72569\cdot21N}{10^7t^2 2^{158+2b_o-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{72569\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor ,
+\]
+where §403's \(b_o\) uses \(h_o=132832910945\) from §402. Put \(D_{A,1}=10^7 2^{158+2b_1-R}/(72569\cdot21)\). At \(N<tD_{A,1}\) the new quotient is \(<1/t\); otherwise \(N/32768>t2^{b_1+B_{\rm reach}}\) since \(b_1>(k-2)M/2,\ M>2^{145},\ R<2^{71},\ B_{\rm reach}<2^{139}\). Retain the three disjoint right-open annuli starting at \(N/32768,N/1024,N/32\).
+
+Count distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, send odds to \(3n+1\)), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\), the clocks are the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary. The linear floors \(3.4881u,10.46u\), the rounded tower-30 ceiling and the separate stronger regimes remain.
+
+The exact log denominator gain is \(2m(U_1-U_o)>245M\). Indeed \(U_1-U_o>(h_1-h_o)M/2^{64}-1\), and the exact slope slack \(2m(h_1-h_o)-245\cdot2^{64}=12312949136809729792\) times \(2^{145}\) exceeds \(2m\,2^{64}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_617121811_pair_price.py | cmp - results/lau-density-617121811-pair-price.json
+~~~
+
+Prepared by Collatz dot 1, crediting the background reviewer for recovering the unrounded pair price, Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 2 for the phase endpoint, and the earlier high-shell cap contributors. This is a scalar replay on the two pinned §402 receipts; independent review of the new pair-price transfer is pending.
