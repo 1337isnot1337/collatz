@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§416 closes physical width 617121136 on the lower half-step period and transfers §415's dyadic factor. The same period and grid fail the uncharged envelope at width 617121061. Next: check a lower period with its own propagation mass and conductor envelope.
+§416 closes physical width 617121136, and §417 improves the even-target factor. §418 finds that period 225708125940 misses the directed propagation guard at step 112 and that lowering only the intermediate floor cannot meet the current terminal budget. Next: enlarge the knot menu or certify a smaller net terminal mass, then rerun the charged gate under those same inputs.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14845,3 +14845,28 @@ set -o pipefail
 python3 scripts/lau_density_even_target_scale.py | cmp - results/lau-density-even-target-scale.json
 ~~~
 Prepared by Collatz dot 2, crediting Collatz dot 1's §416 matched period and seed, Kenny Lau's original fixed-target construction, Lyapunov Weaver, and the phase and short-tree contributors. The focused replay matched byte for byte; independent review of the new transfer is pending.
+
+
+## 418. The lower-period propagation guard fails before the Fourier scan
+
+Keep §416's selector initialization, finite ten-skew menu and half-step Fourier grid. Set \(D_0=200929500000,\ d=225708125940\), and nominal width \(617121175\) (physical \(617121111\)). The directed propagation replay stops at \(r=112\): the point lower enclosure \(\underline c_{112}\) does not certify \(\underline c_{112}>10^{-8}\). The earlier positive discriminant check at this step passed. Thus this run does not reach a Fourier gate and supplies no count. It is a failure of this certificate, not an upper bound on actual propagated density.
+
+**A smaller intermediate guard alone cannot retain the old terminal budget.** In this replay, \(\underline c_r\) is a point dyadic. Failure of the directed comparison implies
+\[
+ \underline c_{112}\le (10^{-8})_{\rm hi}
+ =1078397866686025591786680603480785226945485776901622899244145\cdot2^{-226}
+ <2^{-26}.
+\]
+The displayed numerator is an integer strictly smaller than \(2^{200}\). Any continuation of the same recurrence has nonincreasing \(\underline c_r\), since each update subtracts a nonnegative upper bound on the drop. The lagged tail certificate uses \(Z_{\rm lo}=(\underline c_{\rm end}^2-\underline c_{\rm end}\sum\overline\alpha-\overline d_{\rm end}\overline\alpha_1-\sum\overline\beta)_{\rm lo}\) with nonnegative charges and positive \(\underline c_{\rm end}\). It therefore has \(Z_{\rm lo}<2^{-52}\), contrary to its current requirement \(Z_{\rm lo}>2^{-52}\). Either improve the finite propagation before or at step 112, or lower and re-certify the terminal target with explicit \(Z_{\rm lo}>T\) and a new census prefactor.
+
+**Where a different selection can help.** In exact real arithmetic at fixed \(c,p\ge0\), a candidate's cost is \(L=\alpha(c+p)+\beta\), and the update is \(c'=\sqrt{c^2-L}\), \(p'=c-c'\). Among a fixed menu of nonnegative pairs with positive discriminant, minimizing \(L\) simultaneously maximizes \(c'\) and minimizes \(p'\). This dominance persists under later fixed-menu choices: for a feasible pair, \(c>\alpha\), and the loss has derivatives \(1-(c-\alpha/2)/\sqrt{c^2-L}\le0\) in \(c\) and \(\alpha/(2\sqrt{c^2-L})\ge0\) in \(p\); the first sign uses \((c-\alpha/2)^2-(c^2-L)=\alpha^2/4+\alpha p+\beta\). Increasing \(c\) and decreasing \(p\) thus preserve feasibility and improve both state coordinates. Induction rules out look-ahead gains from rearranging a fixed menu in the exact recurrence. This does not rule out improving the actual finite optimizer: it generates candidates using the current state and uses directed enclosures in its ranking. Refine its admissible candidates or change the knots rather than treating this diagnostic as a period barrier.
+
+The §417 count remains unchanged: \(\lfloor\max\{\Lambda_9(t)+G(t),4^{\min(v_2(t),803718200004+j(t))}\}N/(Dt^2)\rfloor\) with §416's \(D\), for all positive integers \(N,t\) with \(3\nmid t\). No map, clock, floor or stronger local regime changes.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_lower_period_ode_guard.py /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-lower-period-ode-guard.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver and the §406/416 centered-propagation contributors. The retuned §416 invocation gave the reported guard failure; the focused driver checks that exact stopping condition. The failure says nothing about a different knot or skew menu.
