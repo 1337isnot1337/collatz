@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§487), physical width $617120979$ | extended-grid gate, indexed overlap, six-level factor and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§488), physical width $617120979$ | fully widened unlifted tree at the indexed height |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -1169,7 +1169,36 @@ python3 scripts/lau_density_indexed_overlap_617121043.py | cmp - results/lau-den
 
 The replay stops after reconstructing the extended assignment and verifying the binned quadratic and floor slack; the cutoff transfer above is a written scalar proof. Prepared by Collatz dot 2, crediting Collatz dot 1 for §486's extended-grid closure, §484's six-level factor and §464's cap, Kenny Lau, Lyapunov Weaver, and the earlier indexed and projected-envelope contributors. Independent proof review pending.
 
+## 488. Admit every short first label in the unlifted row
+
+Use §487's indexed census at physical width \(617120979\), \(M=2\cdot3^\ell\), \(A=803718000004\), \(L=2^{50}\), indexed height \(\widehat b\), and unfiltered base \(D=\widehat D_\varnothing=2^{158+2\widehat b-R}/(21\beta_\varnothing)\), with \(R=155788008341191026195\), \(\beta_\varnothing=31535394/10^9\). No seed, width, height, or cutoff changes. In an alternative with **no lift at the root**, use the §473 tree with \(1\le e<A\) even on the first edge. Denote its protected weight by \(\widehat\Lambda(t)\), with the same convention of subtracting the known branch through 1, or the heaviest branch if periodicity is unknown, and no deletion when nonperiodicity is known.
+
+Every unfiltered cohort's first long label is at least \(A\), at the root as well as at a proper vertex. This separates it from every short extension just as in §473. The disjoint extra dyadic cohort still has an exponent-one prefix longer than \(L\). The enlarged tree must not be added to a lifted root or another count at \(t\); the narrower first alphabet was what made that lift compatible. Keep all of §487's filtered, mixed and other rows by an outer maximum. At a transported root \(p_j\), use no lift and append only the already certified chain from \(p_j\) to \(t\), so this new tree is also available there.
+
+**Uniform weight increment.** For each unit root \(t\), sum the depth-one weights from the legal labels \(25\le e\le30\), which were absent from \(\widetilde\Lambda(t)\). In units \(4^{-30}\), their strict lower score is \(\sum_e9\cdot4^{30-e}\). For the six unit residues \(1,2,4,5,7,8\bmod9\) this score is respectively \(2448,9792,2313,612,153,9252\), using \(2^e t-1\equiv3\) or \(6\bmod9\). Set \(\zeta=153/4^{30}\). If the deleted first branch has old label, or there is no deletion, all this weight survives and the retained old tree is at least \(\widetilde\Lambda(t)\). When periodicity is unknown and a newly admitted branch is deleted, the entire old tree survives, including its previously subtracted heaviest branch. That branch has weight strictly greater than \(9/4^6>\zeta\): at least one legal first label lies in \([1,6]\). Finally a known branch through 1, if present, necessarily has first child 1, since the odd forward orbit of 1 is constant. Its first label solves \(2^e t=4\) and is old. Therefore in every case
+\[
+ \widehat\Lambda(t)>\widetilde\Lambda(t)+\frac{153}{4^{30}} .
+\]
+
+**Height, clocks and count.** Each edge still costs at most \(A\) ordinary steps and one Syracuse step, shrinks the parent by at most a factor two and increases it by less than \(2^A\); its squared weight is at most \(16/4^e\). Neither the §473 bounds \(\widehat\Lambda<2^{3L+1}\) and \(p<2^{AL}t\), nor the positive combined floor argument, changes. For the direct row with the same \(G_{L+1}\le t\), the numerator is still \(<t2^{M/2+2}\), and for the transported row the same weight bound at \(p_j\) applies. The §487 guards \(\log_2 D>2M\) and \(\log_2D-\widehat b>M/2+AL+B_{\rm reach}+162\) activate every real census for a positive combined floor. Sum the disjoint real terms before flooring; zero floors require no census. The direct tree uses §473's widened-edge debit, and the transported tree uses §§473 and 480 with the same \(AL\) debit, guarding \(u=\ln(n/t)>2^{238}\). The extra dyadic cohort keeps §460's separate clock comparison.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) becomes
+\[
+ \max\left\{B_{487}(N,t),\
+   \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{Dt^2}\right\rfloor,\
+   \max_{a\in\{166,8259/50\}}
+     \left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D p_{j_a}^2}\right\rfloor
+   \right\}.
+\]
+Here \(p_{j_a}=(2/3)^{j_a}(t+1)-1\) and \(j_a\) has the same §§469/480 mantissa and residue limits, and at \(j_a=0\) the separate term is subsumed by the direct one. The old matched unlifted and transported terms used \(\widetilde\Lambda\) in the same places. Thus the uniform count improves from \(\lfloor(c_{\rm tree}+\eta_6)N/(Dt^2)\rfloor\) to \(\lfloor(c_{\rm tree}+\eta_6+\zeta)N/(Dt^2)\rfloor\), where \(c_{\rm tree},\eta_6\) are §484's constants. In the uniform comparison the floors are strictly different once \(N\ge Dt^2/\zeta\). No claim of strict improvement over an unrelated earlier regime is needed.
+
+Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part of \(t\) within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling stays \(2^{2^{2^{30}}}\).
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's indexed height and widened tree, Kenny Lau, Lyapunov Weaver and the prior first-hit contributors. The six-residue arithmetic is written directly above; independent proof review is pending.
+
 ## Open steps
+
+§488 widens the first inverse label only for unlifted trees. All filtered rows remain in the maximum. The narrower Fourier scan and selected-overlap improvements remain separate.
 
 §487 reprices the passing extended-grid row at physical width 617120979, reducing the uniform log denominator by more than $6449M$ and extending the far prefix to $\lfloor250M/2^{48}\rfloor$. Next reprice any passing narrower row, or use the exact remaining reserve for a running prefix cutoff.
 
