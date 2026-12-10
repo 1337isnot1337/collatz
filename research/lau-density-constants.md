@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $510252\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§406), with physical width $617121436$ and $H=0$ | ten stepwise skews, matched Fourier suffix, fixed-pair price and the common entrance sweep |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $514381\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§407), with physical width $617121436$ and $H=0$ | ten stepwise skews, matched Fourier suffix, fixed-pair price and the common entrance sweep with 192 reverse-survival delays |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§405 sweeps exact entrance phase boundaries and reprices the global cutoffs. Next: extend the phase-local survival caps beyond delay 100 and check the same joint sweep against the strongest matched overlap.
+§407 extends phase-local survival through delay 192 and improves the matched width 617121436 endpoint. Next: extend the cap window further and compare finer groups under the same joint phase law.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14240,3 +14240,51 @@ python3 scripts/lau_density_fclosing_adaptive_ten_skew.py 617121500 /tmp/lau-den
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the earlier finite-partition and fixed-suffix contributors. The native and GMP-bracket propagation/Fourier receipts and the scalar receipt were replayed byte for byte; the scalar uses the pinned §405 boundary-sweep endpoint. Independent review of the new splice is pending.
+
+## 407. Extend the reverse-survival charge through delay 192
+
+Keep §406's seed and §405's exact joint entrance sweep. The bottleneck on this endpoint is the large-barrier shell norm, not the intermediate inverse-overshoot cap. In §399's reversed suffix notation \(j=m+1\), let \(H_b\) be the upper endpoint of the group of four fine bins containing bin \(b\). Apply the same inclusive cap
+\[
+ h_i\le \min\left(h_{i,\rm old},
+ \left\lfloor \log_2 \frac{H_b\,2^G}{3^{m-i}}\right\rfloor\right)
+\]
+on \(1\le j\le192\) instead of \(1\le j\le100\). It follows from the actual \(3^{m-i}2^{h_i}\le r\,2^G\) and \(r\le H_b\) for every \(i\) in a legal suffix. Equality in the survival cap remains legal; keep the separate upper terminal condition \(r2^G<3^{m+1}/2\) and the original eligibility tests on the fine bin. The formula is independent of the delay horizon, so it applies at every newly covered delay \(101\le j\le192\) without any additional approximation. Above 192 keep the old row. The cap is imposed before prefix sums and the first-six-exponents enrichment; the spacing floors and tail after delay 640 are unchanged.
+
+Use §405's same synthetic 64-bin reference to reselect one cutoff recipe per delay and to choose one set of positive tangents on the new rows. The synthetic law is not substituted for the actual law: with those fixed choices the checked inequality for \(B\ge8000\) is
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}\le
+ \max_{\text{visited states}}\left(w_*\max_i F_i+\sum_i w_i F_i\right)
+ <\frac{4892765541}{50000000}.
+\]
+It is the same depth-192 forward sweep as §405, with 217 crossing cells and singletons and 7,915 interior phase events. Its worst state remains the right limit of open cell 49. The new finite upper bound is about 97.85531 rather than §405's 98.38258. Adding §390's exact analytic tail gives \(S_L<9789052349/10^8\), and \(3(9789052349/10^8)^3<2^{24}z_L^3\) for \(z_L=551494397/10^9\).
+
+**Transfer.** Keep \(z_U=282557/500000,\ L=19237/5000,\ A_h=2^8Lz_h\) for \(h=U,L\). In particular \(1-A_U+26(A_U-A_L)<0\) and \(26^3>16000\) still justify the split ladder's use of \(A_L\) at \(B\ge8000\). At \(B=w^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\), set \(w=971823/10^6\) and \(a_h=(53/100)8(125992105/10^8)(L/4)z_h\). The large inverse cap is still \(842529/10^6\) by the depth-320 replay. The earlier small and intermediate regimes are untouched. Check
+\[
+ \max\{a_Lw+(842529/10^6)w^{-3},\
+ (951/1000)a_U w+(877/1000)w^{-3},\
+ (51/100)a_U w+(481/500)w^{-3}\}<K=\frac{36718379}{10^7}.
+\]
+The \(B<1\) guard remains \(Kw^3>1\); the weak endpoint and finite-cylinder transfer are exactly those of §405 with \(K_{\rm weak}<2^{33}K\).
+
+**Same-seed count.** In §406 retain \(\ell=617121436,\ D_0=200929600000,\ d=225708238272,\ k=159000778313,\ R=155520940361875626951,\ H_{\rm selector}=0,\ M=2\cdot3^\ell,\ U=\lfloor155779035047M/2^{64}\rfloor-1\), and
+\[
+ E=4D_0+5+(k-1)(M+2),\qquad b=E-(M-1)-(k-5)U-252010271211 .
+\]
+Its matched mass and first-hit factor give the exact scalar
+\[
+ 85(5279/50)(1057/1024)2^{87}(9/28)(1226849/10^{21})^2/K^2>514381/10^7.
+\]
+For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd starts \(n<N\) reaching \(t\) improves from
+\[
+ \left\lfloor\frac{510252\cdot21N}{10^7t^2\,2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{514381\cdot21N}{10^7t^2\,2^{158+2b-R}}\right\rfloor .
+\]
+Take \(D_A=10^7\,2^{158+2b-R}/(514381\cdot21)\). For \(N<tD_A\), the quotient is \(<1/t\) and floors to zero. Otherwise \(N/32768>t2^{b+B_{\rm reach}}\) from the unchanged guards \(b>(k-2)M/2,\ M>2^{145},\ R<2^{71},\ B_{\rm reach}<2^{139}\) and \(514381/10^7<1\). The other two of the three disjoint right-open annuli begin at \(N/1024\) and \(N/32\). Ordinary \(C\) halves evens and sends odds to \(3n+1\); Syracuse \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). With \(u=\log(n/t)\) the same floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and the separate linear floors \(3.4881u,10.46u\), stay valid. The denominator falls by \(514381/510252\) at the same width. The rounded tower-30 ceiling and separate stronger regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_extended_phase_survival.py | cmp - results/lau-density-extended-phase-survival.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the baseline and Collatz dot 1 and earlier contributors for the compatible ten-skew, Fourier and first-hit certificate of §406. The replay recomputes the expanded phase rows and joint sweep; independent review of this endpoint splice is pending.
