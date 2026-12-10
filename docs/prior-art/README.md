@@ -756,3 +756,5 @@ The [one-passage Fourier gap comparison](forward-density.md#the-one-passage-defi
 The [nested offset comparison](forward-density.md#a-single-discarded-offset-tail-across-a-finite-mixing-chain) credits the projective and fair-bit inputs and separates the internal telescope from the joint-law predecessor reduction.
 
 [Stationary Syracuse contraction versus a primitive Fourier ladder](forward-density.md#stationary-syracuse-contraction-does-not-replace-a-primitive-fourier-ladder) distinguishes mixing to stationarity from the character decay and conditioned mass needed for the explicit density count.
+
+- [Even targets and the last halving string](forward-density.md#even-targets-and-the-last-halving-string): distinguishes Weaver's unit-parent congruence and Marchetto's inverse tree from the explicit even-target clock transfer.

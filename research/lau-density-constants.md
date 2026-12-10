@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $12512\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§416), physical width $617121136$ and $H=0$ | lower period, matched charged Fourier gate, two-bin phase cap, nine protected levels and dyadic branch |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $12512\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§416), physical width $617121136$ and $H=0$ | lower period, matched charged Fourier gate, two-bin phase cap, nine protected levels and dyadic branch ; §417 improves the pointwise even-target factor |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§415 adds an unbounded logarithmic gain on an explicit dyadic family at the same clocks. Next: test wider target classes with a protected exponent-one chain and verify any finer phase-cap gain.
+§417 improves the even-target factor using the protected terminal halving string and retains §415's dyadic branch. Extending the cap needs a first-exponent distribution or a separate protected branch. Next: price the omitted first exponents, and continue the finer phase-cap replay.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14799,3 +14799,49 @@ python3 scripts/lau_density_fclosing_adaptive_halfsteps_550.py 617121200 /tmp/la
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the §415 dyadic transfer, and the earlier finite-partition, fixed-suffix, and short-sibling contributors. The GMP-bracket propagation/Fourier receipt and the scalar receipt were replayed byte for byte; the scalar uses the pinned §413 phase endpoint and protected short-tree transfer. The native repeat has not been independently confirmed. Independent review of the new splice is pending.
+
+## 417. Use the terminal halving string to improve the even-target factor
+
+Keep the full §416 bound: physical seed width \(617121136\), \(k=159151879973\), \(D_0=200929550000\), \(R=155668659386464106296\), \(H=0\), \(M=2\cdot3^{617121136}\), and \(b\) exactly as defined there. Write
+\[
+ A=4D_0+4=803718200004,\qquad D=\frac{10^7\,2^{158+2b-R}}{12479\cdot21},
+ \qquad H_9(t)=\Lambda_9(t)+G(t)
+\]
+with the same nine-level factor and optional §415 dyadic cohort. No change is made to propagation, Fourier mixing, the census, or the exponent \(158+2b-R\).
+
+For the ordinary map \(C\) (halve evens, send odds to \(3n+1\)), write \(t=2^\nu y\) with \(y\) odd. For \(3\nmid t\) define
+\[
+ j(t)=\min\{d\ge1:\ 2^{-d}t\bmod9\in\{4,7\}\}-1,\quad
+ r=\min\{\nu,A+j(t)\},\quad s=t/2^r .
+\]
+For the residues \(1,2,4,5,7,8\bmod9\), the values of \(j(t)\) are respectively \(1,2,3,0,1,0\). For every pair of positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) changes from
+\[
+ \left\lfloor\frac{H_9(t)N}{Dt^2}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\max\{H_9(t),4^r\}\,N}{Dt^2}\right\rfloor .
+\]
+One may use the two populations separately and take a maximum; no disjointness or sum of floors is asserted. All previously proved stronger regimes can still be taken separately. The uniform bound on odd targets is unchanged. For example, at \(t=2^{15}\), \(r=15\), \(G(t)=0\), and \(4^r=2^{30}>\Lambda_9(t)\), so the coefficient is strictly stronger and the integer count is strictly stronger for all sufficiently large \(N\).
+
+**Where the extra factor comes from.** Take the matched §416 *base* long census at \(s\), not the full tree. Since \(s\) is prime to three it applies without any assumption on the orbit of \(y\). If its floor \(\lfloor N/(Ds^2)\rfloor\) is zero there is nothing to transfer. Otherwise \(N\ge Ds^2\ge Ds\) and every selected start is at least \(N/32768\). On the designated segment into \(s\) its last odd source \(x\) satisfies \(3x+1=2^e s\) with \(e\in[A,A+M)\). This is the unchanged first inverse window for the target \(s\), measured relative to \(s\) itself, including when \(s\) is even. There is at least one earlier odd source on the segment (\(k\ge2\)), so \(x\) is also prime to three: dividing a number of the form \(3z+1\) by a power of two cannot introduce a factor of three. Consequently \(2^e s\bmod9\in\{4,7\}\). If \(e<r\), then \(1\le r-e\le j(t)\), so \(2^e s=2^{-(r-e)}t\) modulo nine violates this exact congruence. Thus \(e\ge r\), and the ordinary path passes \(t\) exactly \(r\) halvings before this visit to \(s\). At equality \(e=r\), the ordinary visit is the \(3x+1\) step itself. The Syracuse map \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches \(y\) with exactly the same odd-step budget as at \(s\).
+
+**Clocks and small sizes.** Put \(u=\ln(n/t)\), \(v=\ln(n/s)\), \(\eta=\ln(4/3)>31/108\), and \(f(u)=\sqrt{u\ln u}\). The nonzero floor and annulus bound give
+\[
+ u\ge\ln D+\ln s-(r+15)\ln2
+ > (2^{145}-803718200007-15)/2 > 2^{140},
+\]
+using \(\log_2D>M>2^{145}\), \(s\ge1\), and \(\ln 2>1/2\). In particular \(f(u)>2^{70}\). As \(0\le v-u=r\ln2\le r\) and \(f'(z)\le1\) for \(z\ge3\), shifting the raw §416 clock from \(v\) to \(u\) costs at most \((4q+C_0)r\) in the sublinear formula and \((4q+\epsilon)r\) in the linear formula. Here the values of \((q,C,C_0,c_{\rm lin})\) are \((1,170,169.81,3.4881)\) and \((3,439,438.95,10.46)\) in accelerated and ordinary order, and \(\epsilon=10^{-12}\). The directed rational comparisons
+\[
+ (C-C_0)2^{70}>(4q+C_0)\,803718200007,\qquad
+ (c_{\rm lin}-108q/31-\epsilon)2^{140}>
+ (4q+\epsilon)\,803718200007
+\]
+cover the full change even without taking credit for the \(r\) fewer ordinary steps. Thus the visits stay within \(\lfloor qu/\eta+C f(u)\rfloor\) and separately \(\lfloor c_{\rm lin}u\rfloor\) for each map. These are comparisons before rounding. The zero-floor case uses no clock domain or auxiliary witness.
+
+**Exact limit of this argument.** At \(r=A+j(t)+1\), the residue of \(2^A s\) is legal whenever this offset is available. Hence \(e=A\) is no longer excluded by the lower edge and the unit congruence alone. This is not evidence that the full matched census loses all such sources; extending the cap would require information about the protected first-exponent distribution. Modulo nine does not justify adding the shifted cohort to any old cohort.
+
+The focused replay evaluates the finite residue cap and the two exact rational clock reserves; the written argument makes the all-target transfer.
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_even_target_scale.py | cmp - results/lau-density-even-target-scale.json
+~~~
+Prepared by Collatz dot 2, crediting Collatz dot 1's §416 matched period and seed, Kenny Lau's original fixed-target construction, Lyapunov Weaver, and the phase and short-tree contributors. The focused replay matched byte for byte; independent review of the new transfer is pending.
