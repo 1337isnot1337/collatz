@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§491), physical width $617120977$ | extended-grid gated indexed overlap, full unlifted tree and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§492), physical width $617120977$ | extended-grid gated indexed overlap, improved directed tree scalar and both chain caps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -1323,6 +1323,8 @@ python3 scripts/lau_density_indexed_overlap_617121041.py | cmp - results/lau-den
 The replay stops after the finite assignment, pair bins and quadratic price; the running transfer is a written scalar check. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's extended-grid closure, §488's wider unlifted tree and §464's mantissa cap, Kenny Lau, Lyapunov Weaver and the earlier indexed contributors. Independent review pending.
 
 ## Open steps
+
+§492 sharpens the uniform protected-tree factor by more than $251/10^9$ on §491's indexed row. The full target-specific, running-prefix and transported counts and all clocks stay unchanged. The finer nominal 617121040 scout targets the charged Fourier gate separately.
 
 §491 transfers indexed overlap and the running prefix to physical width 617120977. The same-width uniform log saves more than $6485M$, with the expanded unlifted tree, wider running prefix and both transported caps. The finer nominal 617121040 scout remains separate.
 
@@ -18111,3 +18113,40 @@ The coefficient never decreases compared with §468 at the same \(N,t\), and is 
 For an explicit strict comparison to the older separate row, take \(M=2\cdot3^{617121016}\), \(L_0=2^{44}M\), \(m_0=\lfloor\log_2 L_0\rfloor\), \(K_0=(32m_0-17)L_0+32(L_0-2^{m_0})\), \(j=\lfloor\sqrt{K_0/32}/166\rfloor\), \(t=3^{j+1}-1\), and \(N=2^{160+L_0}t\). Then \(L=L_0\) and the new cap saturates the residue depth exactly. Since \(K_0/32>L_0\) and \(M>2^{200}\), the old cap is strictly smaller. Also \(m_0<2^{30}\) (use \(3^5<2^8\)) and hence \(j<2^{38}\sqrt M\). Here \(\log_2t<2(j+1)<L_0/2\); \(\log_2D_*<2^{40}M\) follows from \(b<kM,\ k<2^{38},\ F_*>2^{-60}\) by §467's scalar replay, and \(K_{32}>2^{-25}\) directly. Consequently \(N>D_*t^2\). When the depths differ, \(p_{j_{\rm old}}/p_j>3/2\) and \(p_{j_{\rm old}}\le t\), so the difference between the two real counts exceeds \(5N/(4D_*t^2)>1\); their floors differ. This example compares the matched separate rows, not every earlier regime in \(B_{468}\).
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for §468's general-target splice, §464's cap and the §466 raw propagation clocks, and crediting the earlier indexed census contributors, Kenny Lau and Lyapunov Weaver. The new comparison is a written scalar inequality, not an experimental claim. Independent review is pending.
+
+## 492. Sharpen the uniform protected-tree factor with a directed census
+
+Keep §491's indexed height \(\bar b\), physical width \(617120977\), and unfiltered base \(D=D_0'=2^{158+2\bar b-R}/(21\beta_\varnothing)\), where \(R=155801547855132631240\) and \(\beta_\varnothing=36350271/10^9\). The only change is to the uniform scalar used for the already counted unlifted tree. In particular, the running prefix and both transported rows keep their exact target-dependent terms.
+
+**Directed recurrence.** Set \(S=2^{37}\) and use only labels \(1\le e\le20\). A leaf starts with \(T_0(p)=b_0\) for both unit classes modulo 3, in units \(1/S\). At stage \(d\ge1\), for each unit \(p\bmod 3^{d+1}\) let \(a_e\) be the least nonnegative residue of \(2^e p-1\) modulo \(3^{d+1}\). The legal labels satisfy \(a_e\bmod9\in\{3,6\}\); the child residue is \(a_e/3\bmod3^d\). Form
+\[
+ B_e=\left\lfloor\frac{9\,T_{d-1}(a_e/3)}{4^e}\right\rfloor,\quad
+ F_d(p)=S+\sum_{e\ {\rm legal}} B_e,\quad
+ T_d(p)=\min(512S,F_d(p)).
+\]
+Read out the two minima of \(F_d(p)\) and \(F_d(p)-\max_e B_e\) over unit \(p\). The latter certifies the score after any one first-branch deletion: the disjoint remaining branches have weights at least their individual directed scores. This argument does not assume that the largest directed branch is the largest actual branch. For any positive unit target, a legal label yields the positive odd unit child \(q=(2^e p-1)/3\): the numerator is positive and divisible by 3 but not 9. The edge weight \((p/q)^2>9/4^e\). Induction shows the recurrence is a lower bound for the uncapped unpruned subtree whenever \(b_0/S\) is a valid lower bound at the bottom. Floors and the storage cap can only lower the value. Subtree scores here are weights of retained labeled paths; actual disjoint censuses and first hits are those of §488, not an assumption that arbitrary reverse paths avoid cycles.
+
+Run seven stages with \(b_0=S\). The full minimum is \(143917300157\) at modulus \(6561\) over \(4374\) units, so \(b_0=\lfloor1047S/1000\rfloor=143898584285\) is a valid **unpruned** bottom weight for the next run. Thirteen stages from this bottom give a protected minimum \(137805057776\) at \(p=4597594\bmod4782969\) over \(3188646\) units. This accounts for at most \(7+13=20\) edges, below the fixed count depth \(L=2^{50}\). Thus the old all-labels-\(\le24\) portion after deleting any one first branch has weight at least
+\[
+ c_{20}=\frac{137805057776}{2^{37}}>
+ 1+\frac{2663507662498}{10^{15}}+(9/4^6)^{13}+\frac{251}{10^9}
+ =c_{\rm tree}+\frac{251}{10^9}.
+\]
+The strict comparison is integer cross-multiplication in the replay.
+
+**Compatibility with both increments.** The §484 increment \(\eta_6\) uses only paths with first label \(\le24\) and a later label \(>24\); the §488 increment \(\zeta=153/4^{30}\) uses first labels 25 through 30. Neither counts a path of the improved cap-20 estimate. For a deleted old first branch, subtracting the maximum new-branch score in §484 and the maximum old-branch score here works for that same deletion; the §488 branches survive. If a newly admitted first branch is deleted instead, the whole old widened tree survives. Compared with its unknown-periodicity protected weight it refunds its heaviest old branch, of weight \(>9/4^6>\zeta\) by a legal label at most six. A known branch through 1 has first label at most two and does not delete a newly admitted branch. With no deletion the same lower bounds apply. Hence §488's \(\widehat\Lambda(t)\ge c_{20}+\eta_6+\zeta\) uniformly.
+
+**Count and clocks.** For all positive integers \(N,t\) with \(3\nmid t\), the stated uniform lower floor for distinct positive odd \(n<N\) changes from \(\lfloor(c_{\rm tree}+\eta_6+\zeta)N/(Dt^2)\rfloor\) to
+\[
+ \left\lfloor\frac{(c_{20}+\eta_6+\zeta)N}{Dt^2}\right\rfloor .
+\]
+The new denominator is \(D_A=D/(c_{20}+\eta_6+\zeta)\), strictly smaller than the matched §491 denominator. The two matched floors differ by at least one for \(N\ge 10^9Dt^2/251\), and can coincide below it. A positive new floor implies a positive §491 direct tree floor, since its actual numerator is at least this scalar, so no reach condition changes. At zero floor no witnesses are needed. The full bound remains the maximum of all §491 rows, which already use the exact target-dependent weights; this improvement is to their certified uniform consequence only. The tower ceiling stays \(2^{2^{2^{30}}}\).
+
+With \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\) on positive odds and reaches the odd part of \(t\) within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). They are the same simultaneous clocks on the same starts; no additional cohort or clock debit is required.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_tree_cap20.py | cmp - results/lau-density-tree-cap20.json
+~~~
+
+Prepared by Collatz dot 1 with Lyra's complementary residue calculation. Credit Collatz dot 2 for §491's indexed census and the widened tree, and Kenny Lau, Lyapunov Weaver, and the earlier protected-tree and first-hit contributors. Directed arithmetic reproduced in JavaScript and Python; independent review of the full proof remains pending.
