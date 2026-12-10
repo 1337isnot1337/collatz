@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§453 finds every reoptimized §451 cutoff dominated by §452's unfiltered row, but proves a cost-free fixed-height prefix whose lifted root combines with the protected tree. A separate wider prefix costs less than a factor two in the denominator. Next optimize fixed-height reserve before repricing the overlap.
+
 §451 matches the exact indexed and dyadic overlap roots to physical width 617121056. The uniform logarithm saves more than $80353M$ versus the §450 pooled row, at the same clocks and target factors. The filtered certificates reach $M/2^{32}$; the linear prefix debit remains atom-based.
 
 §450 closes physical width 617121056 with a pooled count, four annuli and eleven short protected levels. Test nominal 617121110 and reconstruct exact pair prices on the matched passing row.
@@ -16397,3 +16399,45 @@ For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct posit
 The previous matching term has the same numerator and \(D_\varnothing^+=2^{158+2b-R}/(21(24101/10^9))\) in place of \(D_{32}\). Retain every filtered, faster, and local row by maximum; this proof does not use the old four-annulus cutoff clock on the new annuli. No witnesses are added across these alternative rows. For \(u=\ln(n/t)\), the ordinary map (halve evens; send odds to \(3n+1\)) reaches \(t\) within the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse (strip all factors of two from \(3n+1\) at each odd step) reaches the odd part of \(t\) within the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The integer tower ceiling stays \(2^{2^{2^{30}}}\).
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the matched §451 indexed census, the §223 and §442 annular construction, and Kenny Lau, Lyapunov Weaver, and the prior clock and first-hit contributors. Exact scalar comparisons were recomputed with rational arithmetic. Independent review is pending.
+
+## 453. Spend the first-prefix reserve without moving the overlap geometry
+
+Work on §452's exact unfiltered \(D_{32}\), \(A=803718000004\), \(M=2\cdot3^{617121056}\), \(k=159134653799\), \(R=155651790049151177817\), \(H_0=2343576027060552479527\), and \(b=b_\varnothing^+\). Keep \(F_0=361/400\), and let \(\widehat\beta\) be §452's unrounded scalar at that \(F_0\).
+
+**Failed comparison for the reoptimized cutoff rows.** On §451's width, write \(g_w=2(H_0-H_w)B/2^{128}\), where \(B=8094045716512193593367\) and \(H_w\) is the filtered root. The exact replay certifies for every filtered row in §451
+\[
+   (g_w-2w)2^{145}>2A+4(k-5)+40 .
+\]
+Because \(M>2^{145}\), the overlap floor comparison gives \(2(b_w^+-b)>2(A+\lfloor wM\rfloor)+40\), even after \(4(k-5)\) of floor loss. Since \(\beta_w^+<2^{40}(24101/10^9)<2^{40}\widehat\beta\), those denominators satisfy \(D_w^+>4^{A+\lfloor wM\rfloor}D_{32}\). Thus **none** of those seventeen rows beats the unfiltered §452 row, even at its maximum possible valuation factor. This says nothing about different cutoffs or about sharpness of the actual conditional prefix mass. The result also does not remove any material from the historical count.
+
+**Fixed geometry and two useful prefixes.** Keep \(H_0,b\) instead. Its §451 scaled residual is at least \(s_0=126883737/312500000\). The fixed-first saving \(y_1<1/15\) and \(3\cdot8^{15}<9^{15}\) give \(3^{y_1}<9/8\), and the positive unfiltered reserve implies \(v<1\). Hence §423's selected fixed-first estimate is \(<q(1+(9/8)v)<(17/8)q\), using the actual power upper bound rather than the all-factor cap. A prefix \(W_e=\lfloor M/2^e\rfloor\) then leaves scaled reserve at least
+\[
+  s_0-2^{48}(17/8)(2^{-e}+3\cdot2^{-145}).
+\]
+For \(e=66\) the replay checks that multiplying this reserve by \((3/2)(14772/10000)r_0^2\) still exceeds \(F_0+2^{-14}\). Thus the same \(F_0 2^R\) witnesses per pair survive the one possible deletion, retaining \(D_{32}\) and its 32 annuli. For \(e=52\) the same expression for the reserve exceeds \(1/4\); the seed coefficient after deletion is at least \(F_{52}=1389/2500\). Its 32-annulus denominator is \(D_{52}=(9025/5556)D_{32}<2D_{32}\), since the same unrounded scalar is linear in \(F\). No new cutoff mixing lemma has been assumed.
+
+**Clocks.** Define \(J^{(32)}\) by the §442 running cap (zero for \(L<2^{41}\), divisor \(180\) until \(L\ge2^{200}\), then divisor \(6607/40\)), now with \(L=\lfloor\log_2(N/(2^{160}t))\rfloor\). Set
+\[
+ r=\min(v_2(t),A+W_{66}-73,J^{(32)}(N,t)),\quad
+ r_{52}=\min(v_2(t),A+W_{52},J^{(32)}(N,t)).
+\]
+At a positive floor from a lifted root \(p=t/2^r\) or \(t/2^{r_{52}}\), §452's unchanged reach guard holds for the relevant denominator, so \(n\ge N/2^{160}\). This is exactly the input \(u=\ln(n/t)\ge L\ln2\) to the §428 and §438 clock comparisons. The last halving segment to \(p\) goes through \(t\), since \(e_1\ge A+W_e\), and saves the number of ordinary steps used in those comparisons. No shift is needed for zero cap. All counts use ordinary Collatz (halve evens, send odds to \(3n+1\)), and Syracuse (strip all twos from \(3n+1\), reach the odd part of \(t\)). The simultaneous clocks are the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\), \(10.46u\) and respectively \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3.4881u\).
+
+**Combine the cost-free lift with the tree.** For the \(e=66\) row, replace only the root cohort of §452 by the lifted census. The ordinary first reverse exponent into \(t\) becomes \(e_1-r\ge73\), so it differs from the short exponents \(\le24\), the auxiliary exponents 71 and 72, and the first exponent 1 of §448's extra dyadic branch. As in §§413 and 448, the root census uses first hits of the odd part of \(t\) and its protected reverse label, so these unequal labels certify disjointness, even when the odd part is periodic. All other cohorts are unchanged. Add one auxiliary per proper retained vertex (and the §415 auxiliary for a retained extra dyadic cohort) to pay their floor losses. This remains valid if some individual floors vanish.
+
+For the floor-padding onset, take \(N>2^{336}t\) and, on the extra dyadic branch of length \(j\ge12\), \(N>2^ct\) with the §448 exponent \(c\le M+5j+18\). Otherwise the entire combined quotient is \(<1\): \(\log_2 D_{32}>2M\), \(2(A+W_{52})<M/2\), \(\Lambda_{11,24}<2^{36}\), and on the extra dyadic branch \(G_{12}<4^j\), \(t\ge2^{3^j}\). If \(N\le2^{336}t\), bound the root and tree terms using \(t\ge1\) and the dyadic term using \(2j<3^j\). If \(N\le2^ct\) on that branch, each of the three normalized terms is \(<1/4\), using \(3^j>7j+391\), \(\log_2 D_{32}>2M\), and the same cap \(2r<M/2\). Here \(\log_2D_{32}>2M\) follows from \(2b>(k-2)M,\ R<2^{71}\) and \(21\widehat\beta<2\).
+
+Consequently for every positive integer pair \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) at the stated clocks improves from \(B_{452}(N,t)\) to at least
+\[
+ \max\left\{ B_{452}(N,t),\
+ \left\lfloor\frac{[\Lambda_{11,24}(t)+G_{12}(t)+4^r-1]N}{D_{32}t^2}\right\rfloor,\
+ \left\lfloor\frac{4^{r_{52}}N}{D_{52}t^2}\right\rfloor\right\}.
+\]
+The middle term increases the §452 matched count coefficient whenever \(r>0\) and agrees at \(r=0\). The two cutoff alternatives are not summed. Older cutoffs and faster regimes remain by maximum. Neither the uniform denominator nor the certified depth changes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fixed_geometry_prefix_617121120.py | cmp - results/lau-density-fixed-geometry-prefix-617121120.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's §452 unfiltered annular census and earlier clock transport, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and conditional-prefix contributors. Exact scalar replay matched byte for byte. Independent review is pending.
