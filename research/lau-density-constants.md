@@ -1041,7 +1041,44 @@ python3 scripts/lau_density_tree_six_level_gain.py | cmp - results/lau-density-t
 
 Prepared by Collatz dot 1 with Lyra's complementary residue calculation, replayed separately; credit Collatz dot 2 for the widened protected tree and the indexed census, Kenny Lau, Lyapunov Weaver, and the earlier protected-census contributors. This is an exact finite replay, not independent review of the entire proof.
 
+## 485. Expand the even-target lift using the indexed first price
+
+Keep §483's indexed height \(b\) at physical width \(\ell=617120981\), \(M=2\cdot3^\ell\), \(A=803718000004\), \(R=155775786635719606086\), and §484's uniform factor \(c_{\rm tree}+\eta_6\). All 32 annuli, seed arithmetic, propagation and clock hypotheses are unchanged. Only the separately filtered rows change.
+
+The §483 first-bin certificate bounds the selected conditional mass of a fixed legal first exponent by \(Cq\), with \(C=2070380223/10^9\). The two legal residues per six and the arithmetic normalization in §§423 and 430 therefore charge at most \(qC(W+6)/M\) for excluding the first \(W\) choices below \(A+W\). This does not require independence from the gap failures. After charging both, the normalized reserve (in units of \(q/2^{48}\)) exceeds
+\[
+     512-2^{48}C(W+6)/M .
+\]
+For each \(e\in\{44,45,46,47\}\), replace the old \(W_e=\lfloor M/2^e\rfloor\) by \(\widehat W_e=\lfloor26M/(2^e C)\rfloor\). Then
+\[
+    C(\widehat W_e+6)/M < 26(2^{-e}+6/M).
+\]
+Consequently each new row retains the exact same §482 seed coefficient \(F_e\) and the same \(\beta_e\) and one-deletion allowance at the indexed height. In particular \(26/C>25/2\) since \(52\cdot10^9-25\cdot2070380223=240494425>0\). The lower bound on the integer cutoff is \(\widehat W_e>(25/2)W_e-1\); the floor cannot reverse the improvement.
+
+A farther row uses \(W_*=\lfloor247M/2^{48}\rfloor\). Integer arithmetic gives
+\[
+ 512\cdot10^9-247\cdot2070380223=616084919,\qquad
+ 6\cdot2070380223 <116084919\cdot2^{97}.
+\]
+Since \(M>2^{145}\), the remaining normalized reserve exceeds \(1/2\). The §482 seed conversion multiplies by \(\xi=(3/2)(15637/10000)r_0^2>46911/20000\); hence the resulting seed factor exceeds \(46911/40000>1+2^{-14}\) before the possible deletion. As \(R\ge14\), each pair still retains at least \(2^R\) words. With §482's same annular scalar \(K_{32}\), the coefficient \(\beta_*=\beta_{44}/256\) is conservative: \(\beta_{44}\le K_{32}F_{44}\) and \(F_{44}=2259083/10000<256\). By contrast the same directed bound with \(W=\lfloor M/2^{40}\rfloor\) cannot certify even positive reserve: \(256\cdot2070380223-512\cdot10^9=18017337088>0\), and the extra \(6/M\) only increases the charged debit. This is not a failure of the true seed mass.
+
+**Before and after.** For all positive integers \(N,t\) with \(3\nmid t\), let \(B_{484}(N,t)\) denote the full prior lower bound for distinct positive odd \(n<N\). Write \(r(W)=\min(v_2(t),A+W,J^+(N,t))\) with the exact §464 mantissa cap, and \(D_e'=2^{158+2b-R}/(21\beta_e)\). The old filtered row was \(\lfloor4^{r(W_e)}N/(D_e't^2)\rfloor\); the new full bound is
+\[
+  \max\left\{ B_{484}(N,t),\
+  \max_{44\le e\le47}\left\lfloor\frac{4^{r(\widehat W_e)}N}{D_e't^2}\right\rfloor,\
+   \left\lfloor\frac{4^{r(W_*)}N}{256D_{44}'t^2}\right\rfloor\right\}.
+\]
+The three target regimes (unfiltered, filtered, transported) are not added. The uniform denominator \(2^{158+2b-R}/[21\beta_\varnothing(c_{\rm tree}+\eta_6)]\), its tower ceiling, and both transported caps stay unchanged. All new \(W\) lie below \(M/16\) and only remove seed words, so the endpoint and height guards are unaltered. At a positive filtered floor with \(s=t/2^{r(W)}\), \(N\ge D's^2\) for the corresponding denominator \(D'\). The §483 proof of \(\log_2D'-b>M/2+A2^{50}+B_{\rm reach}+162\) applies (the farther row has a larger denominator); every required annulus activates. The filtered last halving string passes through \(t\) because its length into \(s\) is at least \(A+W\). The §482 cutoff proof uses the same \(J^+\), not a separate bound on \(W\), and the step comparison is before flooring. Zero floors need no witnesses.
+
+For a strict example in the matched cutoff family, let \(t=2^{A+\widehat W_{44}}\), \(L_0=2^{60}M^2\) and \(N=t\,2^{160+L_0}\). Then §464 has \(L=L_0\), \(K/32>L_0\) and \(a<200\), so \(J^+>M\). The new \(e=44\) row has \(r=v_2(t)\); the old rows have \(r\le A+W_{44}\), and \(\beta_e<5\beta_{44}\) for each old filtered row. The gap \(\widehat W_{44}-W_{44}\) exceeds three, so the new real count \(N/D'_{44}\) exceeds the maximum of the old real filtered counts by more than \(N/(2D'_{44})>1\). The last inequality follows from \(b<kM\), \(k<2^{38}\), \(21\beta_{44}>2^{-10}\), hence \(\log_2D'_{44}<2^{40}M\). This comparison is to the matched filtered family, not to every regime in \(B_{484}\).
+
+For \(u=\ln(n/t)\), the ordinary map halves even \(n\) and sends odd \(n\) to \(3n+1\); its two clocks to \(t\) remain the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). This is a written scalar comparison using the pinned §482 and §483 exact replay inputs, not a new enumeration or Fourier width certificate.
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the §482 closing row, §464 directed clock cap and §484 tree increment, Kenny Lau, Lyapunov Weaver, and the earlier selected-prefix contributors. Independent review pending.
+
 ## Open steps
+
+§485 turns the indexed first price into matched prefix cutoffs wider by a factor $26/C>12.5$ before flooring, plus a farther $247M/2^{48}$ cutoff with denominator $256D_{44}'$. Next carry the prefix law to a narrower certified passing seed, or replace the constant first-price cap by exact prefix averages.
 
 §484 increases the uniform coefficient at the §483 indexed height using six levels of already eligible protected labels. The full tree counts do not change. The nominal 617121043 extended Fourier scout remains the next width comparison.
 
