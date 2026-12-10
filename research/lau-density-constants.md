@@ -2329,6 +2329,33 @@ python3 scripts/lau_density_price_320_617121036.py | cmp - results/lau-density-p
 
 The replay stops after rebuilding the matched pair arguments, checking the price improvements and comparing both exact allocations across the 57 reserves; byte match confirmed. Prepared by Collatz dot 2, crediting Collatz dot 1 for the selector and uncapped trie, Kenny Lau, Lyapunov Weaver, and the earlier projection and census contributors. Independent mathematical review is pending.
 
+## 534. Increase the matched uniform factor with a deeper cap-24 tree
+
+On the unlifted §533 base \(D=D_{400}^{320}=2^{158+2b_{400}-R}/(21\beta_{400})\), keep physical width \(617120972\), \(A'=803717992008\), \(L=2^{50}\), \(R=155806322790954082782\), and \(\beta_{400}=90\cdot2^{-373}\). Change only the uniform lower bound for the same protected tree. Preserve the exact §532 target-dependent counts and all earlier rates.
+
+**Directed score.** Set \(S=2^{54}\) and use labels \(1\le e\le24\). Starting with score \(S\) on the two units modulo 3, run thirteen unpruned stages of §518's recurrence, now through modulus \(3^{14}\). At each legal child add \(\lfloor9T/4^e\rfloor\) to the root term \(S\), with the subtotal clipped at \(512S\) on nonroot rows. Then take the minimum score among all lifts of each unit modulo \(3^6\). This gives an all-target lower bound for that residue's depth-13 subtree. From these residue-conditioned leaves run eight more unpruned stages and one protected root stage mod \(3^{15}\). At the root subtract the largest directed first-branch score. Floors and nonroot clipping only decrease the scores, and removing any actual first branch costs no more than subtracting the largest **directed** score from this sum of directed scores. Each legal edge is recognized by \(2^ep-1\equiv3,6\bmod9\); its child modulo the next smaller power of three is the least nonnegative residue of \(2^ep-1\) divided by three. This is the §518 proof with a changed label cap, precision and bottom depth; it uses at most 22 edges, less than \(L\).
+
+The minimum is \(18062390360989027/S\), attained by the directed calculation at \(9380563\bmod 3^{15}\). The new label cap covers the paths that previously contributed §508's \(\epsilon\), so remove that summand. The exact comparison, with \(\epsilon\) as in §508, is
+\[
+ \Gamma=\frac{18062390360989027}{2^{54}}
+  -\frac{137805101109}{2^{37}}-\epsilon
+ >8239/10^{12}.
+\]
+The strict lower comparison follows from exact rational arithmetic (the scaled difference is nonintegral).
+
+**Keep the two disjoint increments.** The §484 paths with first label \(\le24\) and a later label \(25,\ldots,36\) are disjoint from the cap-24 score, so retain \(\eta_6\) with its own worst directed first-branch charge. The §488 depth-one paths with first label \(25,\ldots,30\) are also disjoint. If the deleted branch is inside cap 24, they all survive and add at least \(\zeta=153/4^{30}\). If the deletion is outside cap 24, the entire corresponding directed cap-24 sum survives, including its largest first-branch term. At least one legal first exponent is at most six, by the period of 2 modulo 9. Its term is at least \(9S/4^6\), an integer, because its subtree score is at least \(S\). The restored term therefore pays the entire \(\zeta\). At most one actual first branch is removed, as in §§473 and 488. Hence the new uniform lower coefficient is \(C_{518}+\Gamma\), with no double-counting of the missing-label paths. This also bounds the protected tree at periodic targets, since it only uses the existing one-branch deletion guarantee.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the uniform floor \(\lfloor C_{518}N/(Dt^2)\rfloor\) improves to \(\lfloor(C_{518}+\Gamma)N/(Dt^2)\rfloor\). The effective denominator \(D_A\) decreases by the multiplicative ratio \(1+\Gamma/C_{518}\). Floors differ by at least one when \(N\ge Dt^2/\Gamma\); smaller floors can coincide, and a zero floor requires no witnesses. All labels are at most 36, below \(A'\). The improved coefficient is a lower bound within the existing counted tree, so every positive-floor onset and annular step bound is unchanged. Keep all stronger rows by maximum.
+
+The distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (odds \(3n+1\), evens halve) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_protected_cap24_deep.py | cmp - results/lau-density-protected-cap24-deep.json
+~~~
+
+The replay stops at the full directed root minimum and checks the gain after removing \(\epsilon\). Both outputs matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the indexed §533 base, Kenny Lau, Lyapunov Weaver and the earlier protected-tree and first-hit contributors. Independent review is pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
