@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§451 matches the exact indexed and dyadic overlap roots to physical width 617121056. The uniform logarithm saves more than $80353M$ versus the §450 pooled row, at the same clocks and target factors. The filtered certificates reach $M/2^{32}$; the linear prefix debit remains atom-based.
+
 §450 closes physical width 617121056 with a pooled count, four annuli and eleven short protected levels. Test nominal 617121110 and reconstruct exact pair prices on the matched passing row.
 
 §449 refines each matched §447 overlap on a $2^{-24}$ grid, saving more than $662993202M/2^{64}$ in the uniform denominator log, with cutoff, width and clocks unchanged. The linear prefix debit still needs a genuinely conditional estimate.
@@ -16293,3 +16295,63 @@ python3 scripts/lau_density_fclosing_selected_census_617121120.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §449 comparison row, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; the second full run is pending. Independent proof review is pending.
+
+## 451. Index the exact pair prices at physical width 617121056
+
+Use §450's nominal width \(617121120\), \(\ell=617121056,\ M=2\cdot3^\ell,\ D_0=200929500000,\ d=225708125940,\ k=159134653799,\ J_0=496011052,\ G_*=417674440,\ A=4D_0+4,\ R=155651790049151177817\). In particular the charged gate is \(\delta=1012032574777772472331/2^{72}\), the low-shell surplus exceeds 36, and the propagation net mass remains \(>2867419999/10^{25}\). Reconstruct the shortened running-minimum envelopes at \(x=d+k-i+1\) with eligible depth at least \(J_0-i+1\), not the envelopes at §449's older widths. The exact total saving is \(328214541906613003233240449675894869/2^{80}\), the last factor \(3516024107702271860291387/2^{80}\), and the first saving \(75641772033841192907551/1208925819614629174706176\). For \(2\le i\le k-4\), there are 1021 distinct exact keys for \(y_i+y_{i+1}\).
+
+Write \(v=[r_0\sum_{j=0}^{16}(\delta L_-)^j/j!]^{-1}\), with \(r_0,L_-\) as in §450, \(C_i=1+vP(y_i+y_{i+1})\) with the upward exponential from §433, \(z_i=\lfloor2^{40}/C_i\rfloor\), \(B=\sum z_i=\) \(8094045716512193593367\), \(\mathcal T=\sum C_i z_i^2\). The prefix cutoff \(W_w=\lfloor wM\rfloor\) costs at most \(qd_w\), \(d_w=[1+vP(y_1)](w+3\cdot2^{-145})\), by §445's legal arithmetic atoms. The unfiltered row charges \(d_\varnothing=0\). There is no truncated-prefix cancellation in this argument.
+
+Take the strict integer root \(h_w\) of \(1-v-d_w-h_w^2\mathcal T/2^{209}>0\), round \(s_w=\lfloor10^{10}2^{47}(1-v-d_w-h_w^2\mathcal T/2^{209})\rfloor/10^{10}\), and then take the largest integer \(H_w\) with
+\[
+  1-v-d_w-H_w^2\mathcal T/2^{257}\ge s_w/2^{48}>0.
+\]
+The replay checks that \(H_w+1\) fails at this reserve. For \(U_i^+=\lfloor H_wz_i M/2^{128}\rfloor-1\) one has \(0\le U_i^+<M/16\): the lower bound uses \(M>2^{145}\) and positive \(H_w,z_i\), and the upper bound follows from \(H_w\max_i z_i<2^{124}\). The exact bound for the conditional triangle charge is \(qC_iU_i^+(U_i^++1)/(2M^2)\le q H_w^2 C_i z_i^2/2^{257}\). The arithmetic-conditioned union bound therefore leaves at least \(qs_w/2^{48}\) eligible selected mass. It does not require independence.
+
+With \(\Omega_w=\sum_i U_i^+\), the terminal center and height exponent are
+\[
+ w_{\rm term}=A+(k-2)(M+2)-\Omega_w,\qquad
+ b_w^+=A+1+(k-1)(M+2)-(M-1)-\Omega_w-252222458836 .
+\]
+Keep the same §450 twelve pairs and one possible deletion. The upper bound on every overlap keeps \(w_{\rm term}-1>4D_0+3k+1\) and \(2b_w^+>(k-2)M\). The arithmetic acceptance \((3/2)3^{-k}\), \(q>r_0^23^{-206}\), and §450's power lower bound \(3^Q>(14772/10000)2^f\) give coefficient \(>(3/2)s_w(14772/10000)r_0^2>F_w+2^{-14}\). Here \(F_w\) is the coefficient rounded down at denominator \(10^4\) and then reduced by another \(10^{-4}\) in the replay. As \(R\ge14\), this pays one deletion. The §450 four-annulus scalar on \(F_w\) then exceeds \(\beta_w^+\), the coefficient in the table.
+
+| cutoff \(w\) | \(H_w\) | \(10^9\beta_w^+\) | lower log savings in units \(M\), versus §450 pooled geometry |
+| --- | ---: | ---: | ---: |
+| none | 2343576027060552479527 | 24101 | 80353 |
+| \(2^{-32}\) | 2343576024675553273896 | 22562 | 80353 |
+| \(2^{-33}\) | 2343576025868057071167 | 10708 | 80353 |
+| \(2^{-34}\) | 2343576026464304775385 | 17403 | 80353 |
+| \(2^{-35}\) | 2343576026762432821770 | 8128 | 80353 |
+| \(2^{-36}\) | 2343576026911496844955 | 3490 | 80353 |
+| \(2^{-37}\) | 2343576026986024662242 | 13795 | 80353 |
+| \(2^{-38}\) | 2343576027023288570885 | 18947 | 80353 |
+| \(2^{-39}\) | 2343576027041924719510 | 8900 | 80353 |
+| \(2^{-40}\) | 2343576027051238599519 | 16500 | 80353 |
+| \(2^{-41}\) | 2343576027055899733827 | 7674 | 80353 |
+| \(2^{-42}\) | 2343576027058230300981 | 3263 | 80353 |
+| \(2^{-43}\) | 2343576027059391390254 | 13680 | 80353 |
+| \(2^{-44}\) | 2343576027059976129195 | 6267 | 80353 |
+| \(2^{-45}\) | 2343576027060264304361 | 15184 | 80353 |
+| \(2^{-46}\) | 2343576027060412586248 | 7018 | 80353 |
+| \(2^{-47}\) | 2343576027060482532888 | 15558 | 80353 |
+| \(5/(4\cdot2^{40})\) | 2343576027048908032364 | 20912 | 80353 |
+
+The continuous twice-overlap gain divided by \(M\) is \(g_w=2(H_w B/2^{128}-(k-5)\cdot1804569025028/2^{64})\). For each last-column integer \(a_w\), the certificate verifies \((g_w-a_w)2^{145}>4(k-5)+40\). The first term pays twice the two sets of overlap floors and the second covers the coefficient cost: \(2^{40}\,10^9\beta_w^+>30476376\), at least every old coefficient including the old uniform one. Thus the matching rows improve by more than the indicated number of units \(M\) in \(\log_2 D\). For cutoffs that have no old §450 counterpart, this is a comparison of denominator sizes only, not a comparison of count formulas with differing target factors. The eleven-level directed uniform numerator is 24165182095 over \(10^{15}\), with the same height exponent as the unfiltered row.
+
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves from the full bound \(B_{450}(N,t)\) to at least
+\[
+ \max\left\{B_{450}(N,t),\
+ \left\lfloor\frac{(\Lambda_{11,24}(t)+G_{12}(t))N}{D_\varnothing^+t^2}\right\rfloor,\
+ \max_{w\ {\rm filtered}}\left\lfloor\frac{4^{r_w}N}{D_w^+t^2}\right\rfloor\right\},
+ \quad
+ D_w^+=\frac{2^{158+2b_w^+-R}}{21\beta_w^+},\quad
+ r_w=\min(v_2(t),A+W_w,J^{(4)}(N,t)).
+\]
+No witness counts are added across independent rows. The guard \(21\beta_w^+<2,\ 2b_w^+>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\) gives \(\log_2D_w^+>M\), \(D_w^+>2^{218}\), and \(\log_2D_w^+>b_w^++B_{\rm reach}+20\). When a filtered floor is positive, \(N\ge D_w^+(t/2^{r_w})^2\) and the four annuli apply at \(t/2^{r_w}\). Its first exponent is at least \(A+W_w\), so its final halving segment passes \(t\) and saves \(r_w\) ordinary steps. The §448 protected-tree and dyadic guards use the same inequalities and the same raw clock coefficients. Zero floors require no witnesses. The ordinary map halves evens and sends odds to \(3n+1\); Syracuse strips all powers of two from \(3n+1\) and reaches the odd part of \(t\). With \(u=\ln(n/t)\), the simultaneous clocks remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and respectively \(3.4881u,10.46u\). The tower ceiling is unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_617121120.py | cmp - results/lau-density-indexed-617121120.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched §450 propagation and quarter-step conductor row, and the protected tree; also Kenny Lau, Lyapunov Weaver, and the earlier conductor, selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
