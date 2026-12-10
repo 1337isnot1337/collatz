@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§444 spends the remaining unfiltered overlap reserve at the matched width. Continue the separate nominal 617121130 gate scout; the filtered frontier retains its own coefficient tradeoff.
+
 §443 retunes the overlap per cutoff at physical width 617121076, reducing the uniform denominator log by more than $302407082M/2^{48}$ after the coefficient debit. The wider row obtained by relinquishing overlap is dominated; next, tighten the prefix debit itself or transfer the calculation to the narrower scout.
 
 §442 adds the fourth annulus on §441's fixed width and overlap. The nominal 617121130 scout was restarted from the pinned GitHub checkout after an executor reset.
@@ -15969,3 +15971,32 @@ python3 scripts/lau_density_frontier_617121140.py | cmp - results/lau-density-fr
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §440 width and §442 annuli and clocks, Kenny Lau, Lyapunov Weaver and the previous conductor and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 444. Maximize the unfiltered indexed overlap at a positive reserve
+
+Keep the physical width \(617121076\), \(M=2\cdot3^{617121076}\), \(k=159119933120,\ A=803718000004,\ R=155637396594865631621\), §441's matched indexed prices \(C_i\), and §443's inverse weights \(z_i=\lfloor2^{40}/C_i\rfloor\) for \(2\le i\le k-4\). Thus \(B=\sum_i z_i=6809602137603723032396\), \(\mathcal T=\sum_i C_i z_i^2\), and we use the same directed common price \(v\). Only the unfiltered row is changed. Instead of setting a threshold of \(64/2^{48}\) for the reserve, use the greatest integer \(h\) with \(1-v-h^2\mathcal T/2^{209}>0\). The exact reconstruction gives
+\[
+ h=74174147323371,\quad
+ 2^{48}\left(1-v-\frac{h^2\mathcal T}{2^{209}}\right)>\frac{320409}{10^6},\quad
+ 1-v-\frac{(h+1)^2\mathcal T}{2^{209}}\le0 .
+\]
+This is the largest \(h\) for this directed estimate, not an upper bound on the true legal count. It exceeds §443's unfiltered \(h_{\rm old}=74174147323203\) by 168.
+
+Set \(U_i=\lfloor h z_i M/2^{104}\rfloor-1\), \(\Omega=\sum_i U_i\) and \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252199127112\). The same exact checks give \(0\le U_i<M/16\); the twelve terminal pairs, their disjoint first hits, and the height caps \(t2^{b-j+g-4}\) for \(0\le j\le2,1\le g\le4\) follow as in §443. The seed multiplier before the single possible periodic deletion is greater than \((3/2)(320409/10^6)(15357/10000)r_0^2\), with \(r_0\) as in §435. It exceeds \(92561/125000+2^{-20}\) by exact comparison; \(R\ge20\) pays the deletion. The §442 four-annulus scalar with \(F=92561/125000\), propagation net mass \(>2867419999/10^{25}\), and the same phase constant gives base \(\beta=19774/10^9\) and uniform \(19826/10^9\) after the nine-level minimum.
+
+**End-to-end.** For positive integers \(N,t\) with \(3\nmid t\), the distinct positive odd starts \(n<N\) reaching \(t\) have lower count
+\[
+ \max\left\{B_{443}(N,t),\,
+   \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{Dt^2}\right\rfloor\right\},
+ \qquad D=2^{158+2b-R}/(21\beta),
+\]
+where \(B_{443}\) denotes the full preceding bound, including every filtered and faster regime. The uniform denominator uses \(19826/10^9\) in place of \(\beta\); its prefactor is smaller than §443's, but the geometric exponent drops. The exact slack above \(31752743M/2^{48}\) in \(2(h-h_{\rm old})BM/2^{104}\) pays the possible \(4(k-5)\) overlap floor loss at \(M>2^{145}\). The uniform coefficient ratio \(3960401/19826<2^{20}\) costs fewer than 20 bits of this gain, less than one unit of \(M/2^{48}\). Consequently the new uniform log denominator drops by more than \(31752742M/2^{48}\) versus §443, and the tower ceiling is unchanged.
+
+Here \(21\beta<2,\ 2b>(k-2)M,\ R<2^{71}\), and \(B_{\rm reach}<2^{139}\) imply \(\log_2 D>M,\ \log_2 D>b+B_{\rm reach}+20\), and \(D>2^{218}\). A positive base floor at \(p\) gives \(N\ge Dp^2\) and \(N/2^{20}>p2^{b+B_{\rm reach}}\), so the four half-open annuli apply; zero floors need no witnesses. The protected short tree and dyadic witness padding and clocks are exactly the §442 comparisons with this height guard. The ordinary map halves evens and sends odds to \(3n+1\); the Syracuse map strips all twos from \(3n+1\) and reaches the odd part of \(t\). At \(u=\ln(n/t)\) the simultaneous clocks remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_positive_reserve_617121140.py | cmp - results/lau-density-positive-reserve-617121140.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §443's exact reserve frontier and §441's matched indexed geometry, Kenny Lau, Lyapunov Weaver, and the earlier clock and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
