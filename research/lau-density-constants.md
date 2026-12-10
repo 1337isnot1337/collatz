@@ -1666,7 +1666,13 @@ Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2's indexed baseline, th
  R_{\max}=-1119070112636049929185812941/2^{80},\qquad
  (k,J)=(159412392878,610949769).
 \]
-The charged gate cannot exceed this raw gate, so this trial supplies no narrower count. The duplicate is running. The next trial at the same narrower width lowers the period to \(225708123692\) with \(D_0=200929498000\); no monotonicity in period is assumed.
+The charged gate cannot exceed this raw gate, so this trial supplies no narrower count. The duplicate exits 0 and matches the [committed negative receipt](../results/lau-density-fclosing-period-probe-617121038-old-period.json) byte for byte. Replay with `set -o pipefail` and the same GMP library:
+
+~~~sh
+python3 scripts/lau_density_fclosing_period_probe.py 617121038 200929499000 225708124816 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121038-old-period.json
+~~~
+
+The next trial at the same narrower width lowers the period to \(225708123692\) with \(D_0=200929498000\); no monotonicity in period is assumed.
 
 
 ## 511. Pay for arbitrary contracting short words by exponent deficit
