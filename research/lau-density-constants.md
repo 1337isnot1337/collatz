@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $3855\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§422), physical width $617121111$ and $H=0$ | twenty-skew finite propagation saves the lower period; matched half-step Fourier gate, short tree and §421 running cutoff |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $3855\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§424), physical width $617121111$ and $H=0$ | degree-twelve overlap charge, retained short tree and §423 running cutoff |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§422 closes width 617121111 at the lower period with twenty skews, restores the old terminal budget and composes the running cutoff of §421. Next: use the wider skew menu and a quarter-step grid at the next shorter period.
+§424 raises the overlap at width 617121111 and retains the selected first-exponent debit of §423. The twenty-skew menu fails the finite guard at period 225708069774. Next: test a broader menu at that period and the twenty-skew menu at the midpoint.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -15093,3 +15093,45 @@ python3 scripts/lau_density_selected_first_exponent.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §422 seed, Kenny Lau, Lyapunov Weaver, and the projected-conductor and short-tree contributors. The targeted replay matched byte for byte; independent review of the selected marginal and its splice is pending.
+
+
+## 424. Increase the overlap with a degree-twelve reserve
+
+Keep §422's physical width \(\ell=617121111,\ k=159095110455,\ D_0=200929500000,\ d=225708125940,\ H=0,\ R=155613126030180293691\), its propagation mass and exact projected debit, and §423's selected first-coordinate argument. Write \(M=2\cdot3^\ell,\ m=k-5,\ A=4D_0+4,\ E=4D_0+5+(k-1)(M+2)\). The only geometry change is from \(h_o=2651437225441\) to \(h=2653327500773\), with
+\[
+ U_i=\lfloor h_i M/2^{64}\rfloor-1,\qquad
+ b_i=E-(M-1)-mU_i-252159784119\quad(i=o,\ {\rm new}).
+\]
+In particular \(h<2^{60}\) still gives \(U<M/16\); the two-window and end-pair geometry is unchanged. The first inverse window is still \([A,A+M)\). Each translated complete random window retains its conductor periods, including in the §423 proof with the first exponent fixed. Changing interior translations therefore does not change the absolute Fourier bounds or the §423 atom comparison, apart from the tighter prices below.
+
+**Exact reserve.** Let \(\delta=752269779348315706935511/2^{80}\), \(z=1098612288668/10^{12}<\log 3\), \(x=\delta z\) and \(r_0=3^{67}/(4900000000\,2^{74})\). Use
+\[
+ P=244148111/10^7,\qquad
+ v=\left[r_0\sum_{j=0}^{12}x^j/j!\right]^{-1}.
+\]
+Directed logarithms prove \(3^{D_{\rm last}}<P\) by comparing \(\log(P/16)+4\log 2\) to \(D_{\rm last}\log 3\). The positive Taylor tail makes this \(v\) an upper price as in §414 and smaller than the quartic one. The exact checks give
+\[
+ 1-v-\frac{m h^2}{2^{129}}(1+vP^2)>9/2^{48},
+ \qquad
+ 1+vP<27/2 .
+\]
+At \(h+1\) the first comparison fails for the same prices; this does not bound the actual legal probability from above. With \(q>3^{-206}\), the first inequality retains the §422 legal mass \(>9q/2^{48}\), and the second keeps the §423 selected first-atom bound \(<(27/2)q\). Its debit at \(W=\lfloor M/2^{57}\rfloor\) is still below \((9q/2^{48})/335\). The same pre-deletion multiplicity exceeds \((72/5)2^R+1\) per terminal pair, so the base numerator \(3845\), uniform numerator \(3855\), and all rounding payments survive. The lower height cap only helps the annulus guards: \(2b>(k-2)M\), \(R<2^{71}\), \(M>2^{145}\) and \(B_{\rm reach}<2^{139}\) still give \(N/32768>s\,2^{b+B_{\rm reach}}\) at \(N\ge sD\) for \(D=10^7 2^{158+2b-R}/(3845\cdot21)\), and the base floor is zero for \(N<sD\). Also \(\log_2D>M>2^{145}\) as required by the protected tree and dyadic witnesses.
+
+**Counts.** Define \(r=\min\{v_2(t),A+W,J(N,t)\}\) with §421's integer running cap \(J\). The §423 cutoff cohort still saves \(r\) ordinary steps and preserves the accelerated step count relative to \(s=t/2^r\). Its annulus and raw clocks are unchanged, so the same comparisons apply before rounding. For all positive integers \(N,t\) with \(3\nmid t\), let \(B_{423}\) be the full old count. The new bound on distinct positive odd \(n<N\) is
+\[
+ B_{423}(N,t)\quad\longrightarrow\quad
+ \max\left\{ B_{423}(N,t),\
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor\right\}.
+\]
+This is a maximum, not a sum. A zero cutoff floor needs no witnesses; no accelerated clock is asserted at a start not actually counted. The map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part. For \(u=\log(n/t)\), keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\) and the simultaneous linear floors \(3.4881u,10.46u\). All stronger local regimes remain.
+
+For the uniform count the denominator is \(10^7 2^{158+2b-R}/(3855\cdot21)\), with the old expression using \(b_o\). The decrease in its base-two logarithm is \(2m(U-U_o)>32M\): the loss from the floor comparison is less than \(2m\), and \(2m(h-h_o)-32\cdot2^{64}=11171315092195187088\), whose product with \(M>2^{145}\) exceeds \(2m\,2^{64}\). The same exponent decrease applies to the base denominator. The rounded tower-30 ceiling is unchanged.
+
+**Separate lower-period diagnostic.** The twenty-skew quarter-step scout at \(D_0=200929450000,\ d=225708069774\), nominal \(617121125\), does not certify \(\underline c_{108}>10^{-8}\). This failure precedes the Fourier scan and is not a lower-period impossibility. It is reproduced by taking §422's twenty-skew driver, replacing its two period constants with this pair, and running it at \(617121125\) (the Fourier grid does not affect the propagation guard).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_degree12_overlap_617121175.py | cmp - results/lau-density-degree12-overlap-617121175.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for §423's selected first-coordinate debit, and earlier centered-propagation and overlap contributors. The degree-twelve scalar and the §422 GMP receipt both matched independently repeated exact replays. Independent proof review of the splice is pending.
