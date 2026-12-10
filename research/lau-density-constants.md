@@ -2050,9 +2050,35 @@ python3 scripts/lau_density_fclosing_selected_census_617121038.py | cmp - result
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full first output and fresh replay match byte for byte; the pooled scalar replay also matches. Independent mathematical review is pending.
 
+## 524. Transfer exact overlap and transport to physical width 617120974
+
+Use the byte-matched [038 selector receipt at 1b57d34f](https://github.com/1337isnot1337/collatz/blob/1b57d34f685e006323248fb276239b0deab1cb1a/results/lau-density-fclosing-period-probe-617121038.json) and the verified §523 propagation and pooled census. In particular \(D_0=200929498001,\ d=225708123694,\ (k,J,G)=(159278832761,496059199,417763804)\), \(\ell=617120974,\ M=2\cdot3^\ell,\ A'=803717992008,\ R=155792792770708277083\), and the charged margin is \(\delta=31198983008580727003/2^{79}>0\). Net propagation is \(>2640709999/10^{25}\); raw clock bounds are \(169.8074,438.9456\) and raw linear excess \(<10^{-12}\).
+
+**Indexed reserve.** Reconstruct the exact 1055 distinct adjacent-pair arguments with multiplicity from the pinned grid using §514's geometry and §494's empty-middle correction. The top sum and last debit check exactly at \(328388784013529391265398860073546506/2^{80}\) and \(3516023654016423121087339/2^{80}\). Use §514's directed multiplier \(v_*\) and price \(P_*\) with the new \(\delta\). With \(C_i=1+v_*P_*(2^{80}(y_i+y_{i+1}))\), \(z_i=\lfloor2^{100}/C_i\rfloor\), \(T=\sum_i C_i z_i^2\), the weighted sum is \(B=\sum_i z_i=7514305914254591748546260261601359151240\). The replay certifies
+\[
+ 1-v_*-(H/S)^2 T/2^{465}>2^{-144},\quad
+ S=2^{80},\quad H=4964623424865938326338233359780748140233768276812934267488,
+\]
+with failure at \(H+1\). As in §517, \(1-v_*<a=7/4096\); for \(145\le\rho\le200\) put \(\theta_\rho=(2^{-144}-2^{-\rho})/(2a+2^{-144})\), \(h_\rho=(H/S)(1+\theta_\rho)\), and \(U_i=\lfloor h_\rho z_i M/2^{232}\rfloor-1\). The quadratic charge leaves reserve \(>2^{-\rho}\). The endpoint guards in the replay imply \(0\le U_i<M/16\). Thus the twelve terminal pairs, first-hit guard, gap count and one possible deletion are exactly as in §523 after replacing \((k-5)U\) by \(\sum_i U_i\); denote the resulting height by \(b_\rho\).
+
+**Seed and comparison.** The receipt gives the same §523 arithmetic acceptance and \(q>r_0^2 3^{-206}\). Its power remainder \(3^Q/2^f>11671/10000\) gives pre-deletion coefficient \(>\xi2^{48-\rho}\) in \(2^R\) units, \(\xi=(3/2)(11671/10000)r_0^2\). Even \(2^{-32}\) of these scaled units pays one deletion because \(R>2^{30}+214\). Use \(K_-\) from the §523 annular coefficient per seed unit: \(85(\sum_{i=0}^{31}32^{-i})2^{87}(9/28)(2640709999/10^{25})^2/(3665609/10^6)^2\). The replay gives \(2^{16}K_-(\xi-2^{-32})>83/32\), so \(\beta_\rho=83\cdot2^{27-\rho}\) and \(D_\rho^{\rm new}=2^{158+2b_\rho-R}/(21\beta_\rho)\) suffice.
+
+At \(\rho=200\), let \(g=2(h_{200}B/2^{232}-(k-5)143403234638/2^{64})\). The exact comparison \((g-6464)2^{240}>4(k-5)+170\) pays all cutoff floors and the prefactor fee \(\log_2(\beta_{\rm pooled}/\beta_{200})<170\). Thus \(\log_2(D_{\rm pooled}/D_{200}^{\rm new})>6464M\). The sharper comparison with §517 uses \(x=k-2-h_{200}B/2^{232}\) and the analogous \(x_o\) formed from §517's exact old weighted sum. For \(m=k-5\) and \(c=A'+2k-\lfloor k\log_2 3\rfloor>0\), the cutoff floors give \(xM+c+m\le b_{200}<xM+c+2m\), and likewise on the old row. Both have \(R<2^{71}\), \(21\beta<1\), \(-\log_2(21\beta)<200\), \(1<C_{518}<2\) (the fixed §518 scalar), and \(c+2m+180<2^{240}<M\). Therefore \(2(x-1)M<\log_2(D_{200}^{\rm new}/C_{518})<2(x+1)M\) and similarly on the old row. Since \(M_o=3M\), the replay's exact \((x+1)/(3(x_o-1))<333302771/10^9\) bounds the ratio of the new normalized log denominator to the old one.
+
+**Counts at the same clocks.** For every positive integer \(N,t\) with \(3\nmid t\), the §523 matched uniform floor \(\lfloor C_{518}N/(D_{\rm pooled}t^2)\rfloor\) improves to \(\lfloor C_{518}N/(D_{200}^{\rm new}t^2)\rfloor\); keep all older rows. The tree witnesses use labels at most 36, below \(A'\). The first-coordinate price ceiling is \(C_{\rm lift}=2044360084/10^9\). Use §519's exact legal-atom debit \(3qC_{\rm lift}B_t(r)/M\) at each reserve, with \(A'\) and this new price. For positive \(\nu_r=1-3C_{\rm lift}2^\rho B_t(r)/M\) its rational lower bound is \(1/(10^9M)\). Thus \(R>2^{30}+214\) and \(M<2^{2^{30}}\) pay the deletion out of \(2^{-32}\nu_r2^{48-\rho}\), giving annular coefficient \(\nu_r\beta_\rho\) and the same last-two-level maximization. Retain the §522 contracting-word unions with exact lifts and dyadic subtraction, using short labels \(<A'\), and the separate unlifted §521 growing-word unions, which may use the §522 contracting words in the same trie. Each word uses its own clock proof; the overlap geometry is independent of that choice. No addition across these or earlier bases; in particular keep every older wider-label or larger-cap case.
+
+As in §§514 and 523, \(2b_\rho>(k-2)M,\ R<2^{71}\) and \(21\beta_\rho<1\) imply \(\log_2 D_\rho^{\rm new}>2M\) and \(\log_2 D_\rho^{\rm new}-b_\rho>M/2+2A'L+B_{\rm reach}+162\) with \(L=2^{50}\). This larger reach allowance covers the second short path in §521. Positive floors activate each annulus and give \(u=\ln(n/t)>2^{238}\); zero floors need no witnesses and small positive floors may coincide. Ordinary Collatz (odds \(3n+1\), evens halve) reaches \(t\) from the counted distinct positive odd \(n<N\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling \(2^{2^{2^{30}}}\) remains.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reprice_617121038.py | cmp - results/lau-density-reprice-617121038.json
+~~~
+
+The replay pins the selector receipt by SHA-256 and stops after reconstructing the indexed prices, strict scale, seed and comparisons. It matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched selector, propagation, pooled composition and protected-tree factor, Kenny Lau, Lyapunov Weaver, and the earlier projection and first-hit contributors. Independent mathematical proof review is pending.
+
 ## Open steps
 
-The matched nominal 617121038 row now closes physical width 617120974. Transfer its exact indexed prices only against the pinned full receipt; the next width trial is nominal 617121037 at the same period.
+The matched nominal 617121038 row now closes physical width 617120974. §524 transfers the indexed prices against the pinned full receipt; the next width trial is nominal 617121037 at the same period.
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
 
