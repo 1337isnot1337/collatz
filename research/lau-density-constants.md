@@ -1822,7 +1822,40 @@ python3 scripts/lau_density_protected_residue_bootstrap.py | cmp - results/lau-d
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §514 and the earlier directed tree, clock and first-hit contributors, Kenny Lau and Lyapunov Weaver. Both exact replays matched byte for byte; independent mathematical review is pending.
 
+
+## 516. Rule out the fixed-four credit on this row and spend the remaining reserve
+
+Use §§514–515 at physical width \(\ell=617120975\), \(M=2\cdot3^\ell,\ A'=803717996004,\ R=155807078944530426356\), with the same \(k=159293438346,\ \delta=40693114797717903359/2^{79}\), propagation, exact pair prices and overlap scale \(H/S\) from §514. Let \(C_{\rm tree}=c_{\rm new}+16444/2^{37}\) be §515's uniform factor. Neither comparison below changes the width.
+
+**An obstruction to the old grouped credit.** The directed assigned savings \(y_i\) used by §514 are nondecreasing in \(i\). In its exact reconstruction, at fixed candidate depth the table is a running minimum in its conductor index, and that index \(\lfloor(D+k-i)/\mathrm{depth}\rfloor\) decreases as \(i\) increases. The set of allowed depths expands as \(J-i+1\) decreases. Taking the maximum of the available lower bounds thus preserves monotonicity. The published §514 receipt satisfies \(1+v_*P_*(2^{80}y_1)\ge2044341962/10^9\) by the definition of its rounded first price. Yet \(v_*<1\) (already \(r_0>626/625\) pays the \(2^{-160}\) upward rounding), and the §501 Taylor recurrence at input exponent \(1/32\), with log upper bound \(11/10\), gives \(P_*<26/25\) there. The latter is a scalar integer replay; monotonicity of its ceiling recurrence gives the same bound at smaller inputs. Therefore \(y_1>1/32\). In particular every four distinct assigned factors eligible for the §465 arithmetic marginal have sum \(Y>1/8\), even if the two pairs are selected anywhere in its admissible early window and not only in consecutive quartets. Since \(Y-\delta>1/9\), \(\ln3>1\) and \(r_0<1+1/9\), one has
+\[
+ 1-\frac{3^{Y-\delta}}{r_0}<0 .
+\]
+Thus even exact exponential evaluation cannot certify positive intersection credit by §465's four-frozen discrepancy bound with the current lower bound \(3^{103}\sqrt q>r_0\). This is not a bound on the actual intersection probability or on an improved selector estimate.
+
+**Fractional overlap and seed conversion.** Put \(a_0=1/512\). We have \(1-v_*<a_0\): \(r_0<100164/100000\), \(\delta\ln3<1/13000\), and \((1-1/13000)/(100164/100000)>1-1/512\), as checked by exact multiplication. A lower bound on \(v_*\) follows from \(e^{-x}\ge1-x\) and the positivity of the terms omitted from the truncated exponential. Set
+\[
+ \theta=\frac{2^{-144}-2^{-176}}{2a_0+2^{-144}},\qquad
+ h_f=(H/S)(1+\theta).
+\]
+Since \((H/S)^2 T/2^{465}<1-v_*<a_0\), the increase in charge is less than \(a_0(2\theta+\theta^2)<\theta(2a_0+2^{-144})\) by \(a_0\theta<2^{-144}\). Thus \(1-v_*-h_f^2T/2^{465}>2^{-176}\). No intersection credit is used. Set \(U_i^f=\lfloor h_f z_i M/2^{232}\rfloor-1\), and let \(b_f'\) be §514's height with these cutoffs. All \(U_i^f\) are nonnegative by monotonicity; \(h_f<2^{113}\) and \(z_i\le2^{100}\) give \(U_i^f<M/16\). The twelve terminal pairs and first-hit bounds are unchanged.
+
+With the same \(\xi,K_-\) as §514, a pre-deletion coefficient \(>\xi2^{-128}\) in \(2^R\) units leaves more than \((\xi-2^{-32})2^{-128}\), since \(R>160\). The replay verifies \(2^{16}K_-(\xi-2^{-32})>51/16\), so the new annular coefficient is \(\beta_f'=51/2^{148}\). Define \(D_f'=2^{158+2b_f'-R}/(21\beta_f')\). Put \(g=2(H/S)B\theta/2^{232}\); comparing the floor-minus-one terms gives \(2(b_i-b_f')>gM-4(k-5)\). The replay checks \((g-2^{-123})2^{240}>4(k-5)+32\), and the old-to-new coefficient ratio \((3/2^{112})/\beta_f'<2^{32}\). Hence \(\log_2(D_i/D_f')>2^{-123}M\), including both fees. Width and tower ceiling stay fixed.
+
+**Count and clocks.** For every positive integer \(N,t\) with \(3\nmid t\), keep the entire old maximum and improve the matched uniform floor \(\lfloor C_{\rm tree}N/(D_i t^2)\rfloor\) to \(\lfloor C_{\rm tree}N/(D_f' t^2)\rfloor\). The exact real improvement need not separate floors at small \(N\). Use the same §514 tree and transport numerators at \(D_f'\): for a lift use \(C=2044341963/10^9\) and the §507 last-two rule with \(X=M/(2^{176}C)\) in place of \(M/(2^{144}C)\). A positive retained reserve \(\nu_r=1-2^{176}C(r+6)/M\) is at least \(1/(10^9M)\); \(R>2^{30}+190\) then pays the periodic deletion out of \(2^{-32}\nu_r 2^{-128}\) in the same units. Thus each retained lift has annular coefficient \(\nu_r\beta_f'\). This is a smaller lift cap and does not replace older higher-cap rows. For the ordinary-nonperiodic unions, apply the same subtree and dyadic overlaps, with the new lift weights. Do not sum across bases.
+
+The same \(2b_f'>(k-2)M,\ 21\beta_f'<1,\ R<2^{71}\) and \(M>2^{240}\) give \(\log_2D_f'>2M\) and \(\log_2D_f'-b_f'>M/2+A'L+B_{\rm reach}+162\) with \(L=2^{50}\). These activate all cohorts as in §§514 and 513 and retain the clock input \(u=\ln(n/t)>2^{238}\) at each positive floor; zero floors need no witnesses. The distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (odds \(3n+1\), evens \(n/2\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\) and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fractional_reserve_617121039.py | cmp - results/lau-density-fractional-reserve-617121039.json
+~~~
+
+The finite replay checks the two rational comparisons from the pinned §514 pair receipt, not a new histogram or a probability upper bound. Prepared by Collatz dot 2, crediting Collatz dot 1 for the narrower selector and §515 uniform factor, Kenny Lau, Lyapunov Weaver and the earlier projection, first-hit and census contributors. Scalar replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
+
+§516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
 
 §514 transfers the exact indexed census to the fully replayed width 617120975 and carries the optimized lift and transport unions with the new short-label limit. Nominal 617121038 is a separate width trial.
 
