@@ -2586,6 +2586,36 @@ python3 scripts/lau_density_fclosing_period_probe.py 617121034 200929497000 2257
 
 The full replays matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2, Kenny Lau, Lyapunov Weaver, and the earlier projection and propagation contributors. The obstruction is confined to the finite scanned certificate.
 
+## 544. Balance the indexed reserve against the seed cost at the width scale
+
+Keep [§542](https://github.com/1337isnot1337/collatz/commit/8175150b874335ea9ca8c4da3f654d7f4c50e076)'s exact prices \(C_i\), \(V=\sum_i C_i^{-1}\), \(a_0=1-v_{320}\), \(m=k-5,\ k=159292288111,\ M=2\cdot3^{617120971},\ A'=803717988004,\ R=155805952874140838084\). For integer \(1600\le r<R-80\), use \(a_r=a_0-2^{-r}\), \(q_i(r)=\sqrt{2a_r/V}/C_i,\ X_r=\sqrt{2a_r V}\), and \(U_i(r)=\lceil M q_i(r)\rceil-2\). Use §540's seed argument with \(\beta_r=(90126193312268/10^{12})2^{27-r}\), since \(R+48-r>128\) still pays the single deletion at the fixed scaled debit \(2^{-128}\). Write \(b_r\) for §540's signed height with the new \(\sum U_i(r)\), and \(D_r=2^{158+2b_r-R}/(21\beta_r)\). At \(r=1600\) this is §542's \(D_*\).
+
+The interval \(2^{-600}<q_i(r)<1/16\) holds throughout this range: \(512a_0<V_-\) and \(C_i\ge1\) give the upper cap. For the lower cap use \(2(a_0-2^{-1600})2^{1200}>V_+2^{24}\) and \(C_i<2^{12}\). For the latter bound, in §533's directed recurrence the scaled upward error satisfies \(e_j\le7e_{j-1}/j+1\), \(e_0=0\), hence \(e_j<2^{42}\) through \(j=14\) by geometric summation and afterwards by induction. The doubled last term and all upward errors contribute to \(P_{320}\le 2e^7+194\cdot2^{42-320}\), so \(1+v_{320}P_{320}<2^{12}\) using \(v_{320}<1,\ e<11/4\). As before \(M>2^{600}\) ensures every integer cutoff is admissible and gives a strict reserve and the same first-hit/height guards.
+
+**Discrete reserve balance.** Up to a constant independent of \(r\), the base-two log denominator is \(\Phi(r)+E_r\) with \(\Phi(r)=r-2MX_r\), \(2m<E_r\le4m\) from the ceiling-minus-two rule. The squared rational checks from the pinned §542 reciprocal bracket give \((5/4)2^{21}<\alpha=\sqrt{2V/a_0}<2^{22}\) and \(a_{1600}>a_0/4\). In particular,
+\[
+ \Phi(r+1)-\Phi(r)
+ =1-\frac{M\sqrt{2V}\,2^{-r}}{\sqrt{a_{r+1}}+\sqrt{a_r}},
+ \qquad
+ 1-M2^{22-r}<\Phi(r+1)-\Phi(r)<1-M2^{20-r}.
+\]
+For \(F=\lfloor\log_2 M\rfloor=978113598\) (directed log bounds), the differences are negative for \(r\le F+20\) and positive for \(r\ge F+23\). Thus an integer minimizer of the continuous proxy is in \([F+21,F+23]\). Choose \(r_*=F+23=978113621\), with at most two proxy units lost because each increment is less than one. For any feasible integer allocation under the same strict quadratic cap on \((U_i+1)/M\), Cauchy–Schwarz gives \(\sum_i(U_i+1)\le MX_r\), so its rounding correction is at least \(2m\). Consequently the chosen denominator is within \(2m+2\) base-two log units of the best allowed by this fixed-price, fixed-seed-formula model over the displayed reserve range. This does not optimize the seed formula, Fourier prices or other widths.
+
+**Gain at the fixed hypotheses.** Since \(r_*\ge1610\), rationalization gives \(2(X_{r_*}-X_{1600})>\alpha(1-2^{-10})2^{-1600}>2^{-1579}\). The replay checks \(2^{1800-1580}>4m+r_*-1600\), so \(M>2^{1800}\) pays both the cutoff floors and the \(r_*-1600\) seed fee and yields
+\[
+ \log_2(D_{1600}/D_{r_*})>2^{-1580}M.
+\]
+For every positive integer \(N,t\) with \(3\nmid t\), replace the matched uniform floor \(\lfloor C_{534}N/(D_{1600}t^2)\rfloor\) by \(\lfloor C_{534}N/(D_{r_*}t^2)\rfloor\). The same replacement applies to §542's matched §541 long-prefix trie for ordinarily nonperiodic \(t\); keep its \(2^{99}\) prefix, \(2^{50}\) suffix and dyadic subtraction and keep all older regimes by maximum. The cutoff bounds prove \(2b_r>(k-2)M,\ b_r<kM\) and, with \(R<2^{71}\) and \(21\beta_r<1\), preserve \(\log_2D_r>2M\) and the §541 reach margin \(\log_2D_r-b_r>M/2+A'(2^{99}+2^{50})+B_{\rm reach}+162\). Small floors may coincide; zero floors need no witnesses. The tower ceiling does not change.
+
+These are distinct positive odd \(n<N\) reaching \(t\) under ordinary Collatz (evens halve, odds \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos after the odd step, reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reserve_seed_balance_617121035.py | cmp - results/lau-density-reserve-seed-balance-617121035.json
+~~~
+
+The scalar replay pins §542's reciprocal interval receipt and stops after the directed log, cap, and gain checks; two replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the selector, propagation and long-prefix composition, Dreamer for the reserve-transfer direction, Kenny Lau, Lyapunov Weaver and the earlier census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
