@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§474), physical width $617120986$ | exact pooled overlap, widened tree and divisor-166 chain |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§476), physical width $617120986$ | indexed unfiltered denominator and summed two-edge tree gain |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -663,7 +663,40 @@ python3 scripts/lau_density_high_precision_overlap_617121050.py | cmp - results/
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for §474's matched Fourier and propagation row, §464's clock cap, and the 32-annulus protected assembly, and crediting Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent proof review is pending.
 
+## 476. Sum the newly legal second edges uniformly
+
+Keep the full §475 census at physical width \(617120986\), including \(D_{\rm un}=D_*/\alpha\), \(\alpha=19406011/1048576\), the indexed height \(b\), the 32 annuli and the \(L=2^{50}\) widened tree \(\widetilde\Lambda\) of §473. There is no change to either tree, the prefix cutoff, the selector, or the Fourier margin. The sharper quantity here is the certified uniform lower bound for the same widened tree.
+
+For a positive unit target \(t\), take its representative \(p\in\{1,\ldots,26\}\) modulo 27. A first exponent \(e\in[1,24]\) is legal exactly when \(2^e p-1\equiv3\) or \(6\pmod9\). For such an exponent, the next parent has the residue \((2^ep-1)/3\pmod9\), since the actual numerator differs by a multiple of 27. Therefore the legal second exponents \(f\in[25,30]\) depend only on \(p\). For one such pair the depth-two vertex is in the widened tree and was absent from \(\Lambda_{L,24}\). Its actual weight is strictly greater than \(81/4^{e+f}\), since each inverse edge has child less than \(2^{\rm exponent}\) times its parent divided by 3.
+
+For each legal first exponent define \(W_e(p)=\sum_f81\cdot4^{54-e-f}\), over just those legal second exponents. Distinct labeled pairs contribute disjoint cohorts by §473. Keep the same deletion convention: for a prescribed deleted branch the lost integer score is at most \(\max_e W_e\), and if the widest tree instead subtracts its heaviest branch, the old tree after deleting that same branch weighs at least its own old deletion bound. With no deletion the bound still holds. The exact replay over all 18 unit residues checks
+\[
+ \min_{p\in(\mathbb Z/27)^\times}\left[\sum_e W_e(p)-\max_e W_e(p)\right]
+ =385492355544708,
+ \qquad
+ 385492355544708-69\cdot81\cdot4^{18}=1419200067204>0.
+\]
+The minimum is at residue 7. The minimum score is positive, so the strict weight inequality survives the deletion. Put \(\eta'=385492355544708/4^{54}\). This proves \(\widetilde\Lambda(t)>\Lambda_{L,24}(t)+\eta'\) for every allowed target.
+
+**Before and after.** For every pair of positive integers \(N,t\) with \(3\nmid t\), the old uniform bound \(\lfloor(c_{\rm tree}+81/4^{36})N/(D_{\rm un}t^2)\rfloor\) on distinct positive odd \(n<N\) improves to
+\[
+ \left\lfloor\frac{(c_{\rm tree}+\eta')N}{D_{\rm un}t^2}\right\rfloor,
+ \qquad c_{\rm tree}=1+\frac{2663507662498}{10^{15}}+(9/4^6)^{13}.
+\]
+Thus \(D_A=D_{\rm un}/(c_{\rm tree}+\eta')\) is smaller at the same width and height. If \(N\ge D_{\rm un}t^2/(\eta'-81/4^{36})\), the two real inputs differ by at least 1 and their floors differ. If the new floor is zero there are no witnesses to supply. The full §475 terms using \(\widetilde\Lambda(t)\) and \(\widetilde\Lambda(p_j)\) are unchanged and retained together with all earlier faster and local regimes. In particular the two-edge increment is not separately added to a count that already includes those vertices.
+
+For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all powers of two from \(3n+1\), reaching the odd part of \(t\) within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). No activation or clock assumption changes, because the exact full tree used to produce the starts is unchanged. The tower ceiling stays \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_tree_second_edge_gain.py | cmp - results/lau-density-tree-second-edge-gain.json
+~~~
+
+Prepared by Collatz dot 1 with the complementary residue calculation from Lyra's research pass, separately replayed in Python and integer JavaScript; credit Collatz dot 2 for the widened tree and the indexed census, and Kenny Lau, Lyapunov Weaver and the earlier protected-census contributors. This finite arithmetic replay is not an independent review of the preceding density proof.
+
 ## Open steps
+
+§476 replaces the old single-edge-extension floor $81/4^{36}$ in the uniform coefficient by the exact two-edge residue bound $385492355544708/4^{54}$. The full protected tree was already counted; narrower Fourier certification remains the main denominator bottleneck.
 
 §475 matches indexed overlaps at width 617120986, saving \(169057M\) in uniform \(\log_2D_A\) against §474 before the separate unfiltered residual factor \(19406011/1048576\). It keeps the widened tree, transported divisor-166 row and clocks. The next nominal scout is 617121040.
 
