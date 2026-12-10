@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $3443\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§375), with physical width $617162871$ and $H=0$ | inserted upper interior depths, strict suffix and tighter quadratic stopped-record census |
+| Exact uniform quartic count (H24) | — | $t^{-25/11}/D_A$ | $3640\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§376), with physical width $617162871$ and $H=0$ | inserted upper interior depths, strict suffix and quartic stopped-record census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -345,7 +345,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§373 improves the same-seed denominator by $15816/9839$ on §372's narrower width. Next, test whether cubic or piecewise polynomial occupation supersolutions improve the certified moment grid.
+§376 lowers the exact denominator further on §375's narrow witness. Next, retain the terminal overshoot in the moment bound rather than charging its minimum.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -12815,4 +12815,41 @@ python3 scripts/lau_density_fclosing_inner_census_617162935.py | cmp - results/l
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for centered propagation and the quadratic endpoint, and earlier fixed-suffix contributors. Both targeted replays matched byte for byte. Independent review of the splice remains pending.
+
+## 376. Certify a quartic barrier bound and raise the narrow-suffix count
+
+On the tilted walk of §§370/373, a fresh multiplier is \(A=3/2^e\) with \(\Pr_*(e)=3/4^e\), \(e\ge1\). Start \(r\in(0,1]\), stop at the first state strictly above 1, and let \(Q\) sum the states before stopping. For moment parameter \(t_0>0\) use \(x=t_0/3\), a polynomial \(P(r)=\sum_{i=0}^4 a_i r^i\), and the lower Taylor polynomial \(T_7(z)=\sum_{i=0}^7(-z)^i/i!\). Set \(f=P\) at and below 1, and \(f=1\) above. The exact certificate requires \(P\ge1\) on \([0,1]\) and
+\[
+ \frac{P(r)T_7(xr)-\sum_{i=0}^4 a_i\mu_i r^i}{r}\ge0\quad (0\le r\le 2/3),\qquad
+ P(r)T_7(xr)-\sum_{i=0}^4 a_i\nu_i r^i\ge3/4\quad (2/3\le r\le1),
+\]
+where the first expression is its polynomial extension at zero,
+\(\mu_i=3^{i+1}/(4\cdot2^i-1)\), and \(\nu_i=\mu_i-(3/4)(3/2)^i\). These are the full and truncated geometric moments; only \(e=1\) can cross, and it crosses only for \(r>2/3\). At equality use the lower branch, not the upper one. Hence \(f(r)e^{-xr}\ge\mathbb E_*f(rA)\). For the walk stopped by time \(m\), multiplying the inequalities shows \(\mathbb E_*[\exp(xQ_{\tau\wedge m}) f(r_{\tau\wedge m})]\le f(r)\); \(f\ge1\) and monotone convergence give the occupation bound. With \(V\le(1+Q)/3\) as in §370, the record moment is at most \(e^x\sup_{[0,1]}P\).
+
+**Exact witness and delay sum.** The 121 stored rows at \(100t_0=15,\ldots,135\) have coefficients with denominator \(10^{10}\). A floating search proposed coefficients only; the proof checks signs with rational Bernstein coefficients on all twelve intervals \([k/12,(k+1)/12]\) at degrees 4 for \(P\), 10 for the divided lower expression and 11 for the upper one. The largest Bernstein coefficient of \(P\) bounds its supremum; \(1+x+x^2/(2(1-x/3))\) bounds \(e^x\) by term ratios. At \(t_0=27/20\), this gives \(\mathbb E_*e^{t_0V}<1063\); it extends §373's certified grid, not the proven optimal radius. Take the minimum with §373 where available. Run the same exact reverse counts and shifted-square layer cake of §§365/373, with 640 finite delays, 128 cutoffs, upward rounding at \(2^{-60}\) and cube-root rounding at \(2^{-20}\). The probability grid is \(100s_0=5,\ldots,135\); the direct-split grid is \(100a=4,\ldots,134\), \(100t_1=\max(15,100a+1),\ldots,135\). The finite sum is \(141657163/1048576\); with the \(9/8\)-weighted inherited analytic tail the sum is \(<3408/25\). Thus the shell cubic factor is \(<(9/2)(3408/25)^3<2^{24}(43957/50000)^3\).
+
+For Haar mass \(u>0\) take \(B=(90259/100000)^3 2^{-33}u^{-1/2}\) in the relative ladder of §355, with the fixed-cap input of §349. For \(w_0=90259/100000,\ c=125992105/10^8>2^{1/3}\), the directed bound is
+\[
+ (53/100)8c(77/80)(43957/50000)w_0+w_0^{-3}<135999/25000.
+\]
+Therefore \(K_{\rm weak}<(135999/25000)2^{33}\); \(B<1\), \(u=0\) and the finite-level transfer are unchanged. With the narrower §375 seed pinned at [3dfce24](https://github.com/1337isnot1337/collatz/commit/3dfce24e05609381934aae61c023031ba1813c35), only its census factor is replaced:
+\[
+ 85(55/2)(1057/1024)2^{87}(9/28)(25000/135999)^2(947473/10^{18})^2>3640.
+\]
+On §374's wider seed the same inequality with \(158/5\) in place of \(55/2\) clears 4183, but this does not alter the stronger narrower regime.
+
+**Count under identical hypotheses.** For all positive integers \(N,t\) with \(3\nmid t\), the number of distinct positive odd \(n<N\) reaching \(t\) under ordinary \(C\) (even \(n/2\), odd \(3n+1\)), and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\), is bounded below as follows:
+\[
+ \left\lfloor\frac{3443\cdot21N}{t^2\,2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{3640\cdot21N}{t^2\,2^{158+2b-R}}\right\rfloor.
+\]
+Here \(\ell=617162871,\ k=159262841572,\ D_0=200950000000,\ M=2\cdot3^\ell,\ U=\lfloor4M/2^{30}\rfloor-1,\ E=4D_0+5+(k-1)(M+2),\ b=E-(M-1)-(k-5)U-252425631649,\ R=155787727447930507738\). All Fourier/overlap and first-hit conditions stay at §375, including \(q/2048\) and \(H=0\), so \(V_H=21\). For \(D_A=2^{158+2b-R}/(3640\cdot21)\), the smallest annulus still starts at \(N/32768>t2^{b+B_{\rm reach}}\) when \(N\ge tD_A\), using \(3640<2^{12}\) and §375's other bounds; below onset the quotient is \(<1/t\) and the new floor vanishes. The other annuli start at \(N/1024,N/32\), right-open. At \(u=\log(n/t)\), retain the floors \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and the original linear clocks. The exact denominator falls by \(3640/3443\); the tower-30 ceiling and stronger separate regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_quartic_record.py | cmp - results/lau-density-quartic-record.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 1 for the narrow Fourier witness and first-hit splice, and the earlier stopped-shell contributors. The quartic replay and an independent replay of the pinned §375 scalar receipt matched byte for byte; the full Fourier scan was not independently rerun here. Independent review of the new quartic transfer is pending.
 
