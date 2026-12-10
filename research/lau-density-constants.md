@@ -1397,7 +1397,38 @@ python3 scripts/lau_density_unfiltered_reserve_617121041.py | cmp - results/lau-
 
 This scalar replay reads the matched §493 receipt and checks the reserve, floor and prefactor inequalities; it does not redo the Fourier scan. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's closure and §492's tree factor, Kenny Lau, Lyapunov Weaver and the earlier directed-price contributors. Independent review pending.
 
+## 497. Tighten the unfiltered root while retaining the nonperiodic union
+
+Use §493's exact \(2^{-80}\)-argument prices and §495/496's physical width \(\ell=617120977\), nominal \(617121041\), \(M=2\cdot3^\ell\), \(k=159287782976\), \(A=803718000004\), \(L=2^{50}\), and \(R=155801547855132631240\). Keep \(v,C_i,z_i,B,\mathcal T\) from §493. The old index \(H_1=4120757258974878931856604996485520\) retains \(>60q/2^{48}\) in §495. For an unfiltered row with a smaller prescribed reserve pick the largest integer \(H_2\) satisfying
+\[
+           1-v-H_2^2\mathcal T/2^{465}>2^{-112}.
+\]
+The replay reconstructs the same exact prices and finds \(H_2=\text{4120757259263051736055850939045436}\), with failure at \(H_2+1\) for this reserve and estimate. It verifies \(0<H_2z_i<2^{228}\), so \(U_i=\lfloor H_2z_i M/2^{232}\rfloor-1\) remains in \([0,M/16)\). With the same selected triangle charge and no first-prefix filter, the twelve pairs keep their geometry, first-hit guarantee and one possible periodic deletion. The signed height becomes \(b_2=A+1+(k-1)(M+2)-(M-1)-\sum_i U_i-252465162839\). This is the maximum integer for the stated directed margin, not a claim of an optimal density bound over different reserves or geometry.
+
+**Census and denominator.** The arithmetic acceptance \((3/2)3^{-k}\), §490's \(q>r_0^2 3^{-206}\) and \(3^Q/2^f>17666/10000\) convert \(q2^{-112}\) to a pre-deletion seed coefficient exceeding \(\xi 2^{-64}\) in units of \(2^R\), where \(\xi=(3/2)(17666/10000)r_0^2>2\). Hence the loss of one word per pair is covered by \(2^{R-64}>1\), leaving at least \(2^{R-64}\) words. The matched annular scalar satisfies \(K_{32}\ge(36350271/10^9)/(6805907/5000)>(36350271/10^9)/1400>2^{-16}\) by §490's rounded receipt. Thus take \(\beta_2=2^{-80}\), \(D_2=2^{158+2b_2-R}/(21\beta_2)\), and \(D_{A,2}=D_2/(c_{20}+\eta_6+153/4^{30})\) with §492's factor \(c_{20}=137805057776/2^{37}\). With \(D_1\) and \(\beta_1=2^{-8}\) as in §495, the reduction of the twice-height pays exactly \(72\) log bits of prefactor cost. In fact \(B=7515526312005329209473844226688683854347\) and for \(g=2(H_2-H_1)B/2^{232}\) the replay checks
+\[
+ (g-627599/10^{12})2^{240}>4(k-5)+72.
+\]
+Floor-minus-one losses are bounded by \(4(k-5)\) in the twice-height, so \(\log_2(D_1/D_2)>627599\,M/10^{12}\). This is also the uniform-log saving with the same \(c_{20}+\eta_6+153/4^{30}\): the lower floor changes from \(\lfloor N/(D_{A,1}t^2)\rfloor\) to \(\lfloor N/(D_{A,2}t^2)\rfloor\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+**Matched rows and clocks.** For all positive integers \(N,t\) with \(3\nmid t\), take the maximum of \(B_{496}(N,t)\) and
+\[
+ \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{D_2t^2}\right\rfloor,\qquad
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D_2p_{j_a}^2}\right\rfloor .
+\]
+If the odd part of \(t\) is nonperiodic under Syracuse, also include \(\max_{a\in\{166,8259/50\}}\lfloor F_{j_a}(t)N/(D_2t^2)\rfloor\), where \(p_j=(2/3)^j(t+1)-1\) and \(F_j(t)=\Lambda_L(t)+(t/p_j)^2[\Lambda_L(p_j)-\mathbf1_{j\le L}\Lambda_{L-j}(p_j)]\) is exactly §496's nonperiodic union. Here the indicator term is zero if \(j>L\). All old matched terms used \(D_1\) instead, with the same \(N,t\), the same §480 caps \(j_a\), and the identical tree/cohort definitions. Keep all other regimes by maximum; the new tiny reserve is not used for a filtered row.
+
+The inequalities \(21\beta_2<1,\ 2b_2>(k-2)M,\ R<2^{71},\ M>2^{240}\) imply \(\log_2D_2>2M\) and \(\log_2D_2-b_2>M/2+AL+B_{\rm reach}+162\). For the union a positive floor gives \(N>D_2t2^{-3L-2}\), from the unchanged \(F_j(t)<t2^{3L+2}\), so every census activates by §496. All positive matched floors retain the same 32 annuli, incoming \(u>2^{238}\), and widened-tree slack including the tighter chain cap; zero floors need no witnesses and a lower real denominator cannot reverse the integer comparison. For \(u=\ln(n/t)\), the distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (halve evens, send odds to \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_small_reserve_617121041.py | cmp - results/lau-density-small-reserve-617121041.json
+~~~
+
+The replay stops at the exact assignment and new quadratic root, checking its height gain against the prefactor debit. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's Fourier row, §492's tree factor and §496's nonperiodic splice, Kenny Lau, Lyapunov Weaver, and earlier directed-price contributors. Independent review pending.
+
 ## Open steps
+
+§497 tightens the unfiltered overlap root with a $2^{-112}$ reserve and the same exact pair costs, saving more than $627599M/10^{12}$ after the prefactor loss. Both transports and the nonperiodic union compose. The repaired nominal 617121040 gate remains a separate comparison.
 
 §496 combines the direct and transported trees for targets with nonperiodic odd part, subtracting the exact shared subtree. The new target factor keeps both clocks; it does not change the uniform denominator. The repaired nominal 617121040 gate remains a separate comparison.
 
