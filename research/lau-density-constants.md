@@ -339,7 +339,53 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ---
 
+## 467. Index the overlap at physical width 617121016
+
+Use the matched §466 row throughout: nominal width \(617121080\), physical \(\ell=617121016\), \(M=2\cdot3^\ell,\ D_0=200929500000,\ d=225708125940,\ A=4D_0+4=803718000004\), and \((k,J_0,G_*)=(159163342422,496011020,417723311)\). Keep the twenty-skew propagation, selector \((36,11747609622379394)\), charged margin \(\delta=24059717007836779946195/2^{76}\), low-shell surplus \(>36\), and \(B_{\rm reach}<2^{139}\). The width does not fall below §466. It is the priced overlap, not the Fourier gate or selector lower bound, that changes here.
+
+Reconstruct the eligible-depth assignment from §466's pinned propagation receipt using §459's running minima and adjacent breakpoints. The exact assigned sum is \(328249224362497940855996881735138836/2^{80}\), the last factor is \(3516023893494249902694912/2^{80}\), and there are 1021 adjacent-pair keys. With \(r_0=3^{67}/(4900000000\,2^{74})\) and \(L_-=2\sum_{j=0}^{23}2^{-(2j+1)}/(2j+1)<\ln3\), use
+\[
+  v=\left[r_0\sum_{j=0}^{16}(\delta L_-)^j/j!\right]^{-1},\qquad
+  C_i=1+vP(y_i+y_{i+1}),\quad z_i=\lfloor2^{100}/C_i\rfloor ,
+\]
+where \(P\) is §463's directed exponential on the \(2^{-80}\) argument grid. Set \(B=\sum_{i=2}^{k-4}z_i=\text{10371312517736154644524730630551241742382}\), \(\mathcal T=\sum_{i=2}^{k-4}C_i z_i^2\). The replay verifies that \(H=\text{10789277999806472027401593}\) is the greatest nonnegative integer with
+\[
+  1-v-H^2\mathcal T/2^{401}\ge2^{-88}.
+\]
+For \(U_i=\lfloor Hz_i M/2^{200}\rfloor-1\), the checks \(M>2^{200}\) and \(0<H z_i<2^{196}\) give \(0\le U_i<M/16\). Conditioned on arithmetic acceptance, the triangle debit is at most \(q C_i U_i(U_i+1)/(2M^2)\le q H^2 C_i z_i^2/2^{401}\). Subtract their union bound, without any independence assumption, to retain \(qS_*/2^{48}\) with \(S_*=2^{48}(1-v-H^2\mathcal T/2^{401})\ge2^{-40}\). This replaces the single price of §466's pooled chord; §465's intersection estimate is not used.
+
+Let \(\Omega=\sum_i U_i\) and \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252267929228\), with the last integer \(\lfloor k\log_2 3\rfloor\) as in §466. The twelve terminal pairs have \(w=A+(k-2)(M+2)-\Omega\), pair \((w-j,w-j+g)\) for \(0\le j\le2,\ 1\le g\le4\), and height exponents \(b-j+g-4\). The \(M/16\) bound gives \(2b>(k-2)M\) and \(w-1>4D_0+3k+1\) as in §466; the first and last windows are unshortened, and §430's one possible periodic deletion still applies.
+
+Use \(Q=(k-2)\ell-k-206=98223043425022956092,\ f=155679840535367101972,\ R=k-2-48+f=155679840694530444344\). Directed logs and the lower degree-32 exponential give \(3^Q>P_{\rm lo}2^f\) with \(P_{\rm lo}=\text{1253688681501529837/1152921504606846976}>10867/10000\). The arithmetic acceptance is \((3/2)3^{-k}\), and \(q>r_0^2 3^{-206}\). Put \(\xi=(3/2)P_{\rm lo}r_0^2,\ F_*=\xi\,2^{-41}\). The fixed-first price is \(qC_{\rm hi}\), where \(C_{\rm hi}=\text{109608171/62500000}\) is the strict upward \(10^{-9}\) approximation to \(1+vP(y_1)\) (if reduced, use the displayed rational). Two legal residues per six and §423's arithmetic normalization give a debit at most \(qC_{\rm hi}(W+3)/M\). Taking \(W=\lfloor zM/2^{150}\rfloor,\ z=\text{2936754334157966501}\), the replay verifies
+\[
+  \xi\left[S_*-2^{48}C_{\rm hi}\bigl(z/2^{150}+3\cdot2^{-145}\bigr)\right]>F_*+2^{-100},
+\]
+and the directed comparison fails at \(z+1\). The \(R>100\) surplus pays one deletion in each conservative census, giving at least \(F_*2^R\) words per pair, both filtered and unfiltered.
+
+**Denominator.** Put \(a_{32}=\sum_{j=0}^{31}32^{-j}\), \(K_{32}=85a_{32}2^{87}(9/28)(2867419999/10^{25})^2(10^6/3665609)^2\), and \(D_*=2^{158+2b-R}/(21K_{32}F_*)\). The uniform denominator is \(D_{A,*}=D_*/c_{\rm tree}\) with the same §460 factor \(c_{\rm tree}=1+2663507662498/10^{15}+(9/4^6)^{13}\). For \(m=k-5\), the gain against the §466 twice-height exponent before rounding is \(gM\), where
+\[
+  g=2\left(HB/2^{200}-m\cdot2263509632441/2^{64}\right).
+\]
+At \(\sigma=\text{1848538931295975078752739}\), the exact comparisons are \((g-\sigma/2^{64})2^{145}>4m+60\) and \(2^{60}F_*>4186561/5000\). These pay both sets of overlap floors and the prefactor loss, because the old rounded coefficients are at most \(K_{32}(4186561/5000)\), and the two uniform coefficients are bounded against the same tree factor (the old published uniform coefficient was rounded down). Thus \(\log_2(D_{\varnothing,466}/D_*)>\sigma M/2^{64}\) and \(\log_2(D_{A,466}/D_{A,*})>\sigma M/2^{64}\). The exact inequality \((\sigma/2^{64}-2\cdot2^{-44})2^{145}>2A\) pays even the whole \(4^r\) of any §466 filtered lift: its \(r\le A+\lfloor M/2^{44}\rfloor\), and none of its denominators is smaller than \(D_{\varnothing,466}\). No comparison against unrelated faster regimes is needed.
+
+**Before and after, with the same clocks.** For every pair of positive integers \(N,t\) with \(3\nmid t\), §466's matching unfiltered bound is \(\lfloor(\Lambda_{L,24}(t)+G_{L+1}(t))N/(D_{\varnothing,466}t^2)\rfloor\). Replace it, preserving all preceding terms by the outer maximum, with
+\[
+ \max\left(B_{466}(N,t),\
+ \left\lfloor\frac{[\Lambda_{L,24}(t)+G_{L+1}(t)+4^r-1]N}{D_*t^2}\right\rfloor\right),
+ \qquad r=\min(v_2(t),A+W-25,J^+(N,t)),
+\]
+where \(L=2^{50}\), the protected tree and disjoint dyadic correction are §460's, and \(J^+\) is the integer running cap in §464. Count distinct positive odd \(n<N\). The min enforces the first-label exclusion of §460, so the lift, tree and dyadic correction are counted before a single floor. Since \(z<2^{146}\), \(2r<M/2\); using \(21K_{32}F_*<2,\ R<2^{71},\ 2b>(k-2)M\) gives \(\log_2D_*>2M\) and \(\log_2D_*-b>M/2+24L+B_{\rm reach}+162\). For a positive combined floor these inequalities activate every required real annulus census as in §460, including \(t=1\); zero floors need no witnesses. With \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaches the odd part of \(t\), and obeys both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The raw propagation clocks are unchanged and the even-lift clock shift uses §464 unchanged. The uniform tower ceiling is still \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_high_precision_overlap_617121080.py | cmp - results/lau-density-high-precision-overlap-617121080.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for §466's matched Fourier and propagation row, §464's clock cap, and the 32-annulus protected assembly, and crediting Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
+
+§467 matches indexed overlap to physical width 617121016, lowering the uniform denominator log by more than \(100209M\) versus §466 and paying the full §466 filtered caps. It keeps §464's running cap, 32 annuli and the protected deep tree. A narrower directed Fourier gate or better conditional rejection law remains open.
 
 §465 proves a uniform fixed-four arithmetic marginal for disjoint early gaps, but the direct selected-intersection lower price is nonpositive at the current certified selector floor. Need more than a five-percent mass gain even for the relaxed bracket, or nontrivial restricted-window decay. The count is unchanged.
 
