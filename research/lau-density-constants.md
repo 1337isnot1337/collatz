@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§449 refines each matched §447 overlap on a $2^{-24}$ grid, saving more than $662993202M/2^{64}$ in the uniform denominator log, with cutoff, width and clocks unchanged. The linear prefix debit still needs a genuinely conditional estimate.
+
 §448 certifies the protected eleven-level tree on §447's matched indexed row. The same dyadic extension composes only at branch length at least twelve; the older rows remain by maximum. Continue the nominal 617121120 Fourier scout.
 
 §447 closes strict indexed overlap on physical width 617121066. The matched uniform denominator logarithm falls by more than $40999M$ versus the pooled row, and filtered cutoffs are certified through $M/2^{38}$. Continue the narrower scout; the linear prefix loss is still charged by atom conditioning.
@@ -16181,3 +16183,54 @@ python3 scripts/lau_density_short_tree_depth11.py | cmp - results/lau-density-sh
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the matched §447 census and §413 and §415 protected constructions, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and clock contributors. Exact replay matched byte for byte; independent review is pending.
+
+## 449. Refine the matched overlap roots on a dyadic grid
+
+Keep §447's width \(617121066\), \(M=2\cdot3^{617121066}\), \(D_0=200929500000,\ k=159126550944,\ A=803718000004,\ R=155643867057506833403\), indexed prices \(v,C_i,z_i,\mathcal T\), \(B=\sum z_i=6926225590669229236529\), cutoff fractions \(w\), and prefix charges \(d_w\) (zero when unfiltered). No new mixing estimate is used. Write \(h_w\) for §447's strict integer root and let
+\[
+ a_w=2^{48}\bigl(1-v-d_w-h_w^2\mathcal T/2^{209}\bigr),
+ \qquad s_w=\lfloor10^{10}a_w/2\rfloor/10^{10}.
+\]
+Choose the largest nonnegative integer \(H_w\) satisfying
+\[
+ 1-v-d_w-H_w^2\mathcal T/2^{257}\ge s_w/2^{48}.
+\]
+Thus \(H_w\) is the dyadic refinement of the overlap multiplier, with denominator \(2^{24}\) relative to \(h_w\); the seed price retains about half the old residual. The exact reconstruction uses the same 1021 eligible adjacent-pair keys as §447. It checks \(s_w>0,\ H_w>2^{24}h_w,\ H_w\max_i z_i<2^{124}\) in every row. The integer-square-root inequality fails at \(H_w+1\) **at this reserve**, not necessarily at a smaller reserve.
+
+Take \(U_i^+=\lfloor H_w z_i M/2^{128}\rfloor-1\). Since \(M>2^{145}\) and \(H_w,z_i\) are positive integers, \(0\le U_i^+<M/16\). Under the same arithmetic conditioning as §447 the triangle charge is at most \(qC_i U_i^+(U_i^++1)/(2M^2)\le qH_w^2C_i z_i^2/2^{257}\). The same union bound leaves selected mass at least \(qs_w/2^{48}\). No independence or prefix cancellation is assumed. Replace \(\Omega_w\) by \(\Omega_w^+=\sum_i U_i^+\) in the terminal indices and in \(b_w\) of §447 to obtain \(b_w^+\). The unchanged upper bound per overlap gives \(2b_w^+>(k-2)M\) and \(w_{\rm term}-1>4D_0+3k+1\), so the twelve pairs, heights, and at most one periodic deletion apply without change.
+
+Define \(F_w^+=(\lfloor10^4(3/2)s_w(17665/10000)r_0^2\rfloor-1)/10^4\), with \(r_0=3^{67}/(4900000000\cdot2^{74})\), and let \(\beta_w^+\) be the §447 four-annulus scalar rounded down at denominator \(10^9\) using \(F_w^+\). The replay verifies positive \(F_w^+,\beta_w^+\) and \(21\beta_w^+<2\). The strict selector and power bounds of §447 give coefficient \(>F_w^++2^{-14}\) before deletion, which pays the deletion since \(R\ge14\). Put \(D_w^+=2^{158+2b_w^+-R}/(21\beta_w^+)\).
+
+| cutoff \(w\) | \(H_w\) | \(10^9\beta_w^+\) | lower bound on \(\log_2(D_w'/D_w^+)/(M/2^{64})\) |
+| --- | ---: | ---: | ---: |
+| none | 1428086948617993943233 | 1653 | 662993202 |
+| \(2^{-38}\) | 1428086948540551695230 | 4246 | 1700085124 |
+| \(2^{-39}\) | 1428086948579272819232 | 2948 | 1181539539 |
+| \(2^{-40}\) | 1428086948598633381233 | 2301 | 922266746 |
+| \(2^{-41}\) | 1428086948608313662233 | 1976 | 792629974 |
+| \(2^{-42}\) | 1428086948613149608429 | 9685 | 3877494327 |
+| \(2^{-43}\) | 1428086948615567581527 | 13542 | 5419926504 |
+| \(2^{-44}\) | 1428086948616776568076 | 15470 | 6191142592 |
+| \(2^{-45}\) | 1428086948617389449959 | 688 | 277385534 |
+| \(2^{-46}\) | 1428086948617691696596 | 1172 | 470189368 |
+| \(2^{-47}\) | 1428086948617842819914 | 1412 | 566590910 |
+| \(5/(4\cdot2^{40})\) | 1428086948593789046428 | 10334 | 4136767120 |
+
+In the comparison with the corresponding §447 denominator, the unrounded gain per \(M\) is \(g_w=2(H_w-2^{24}h_w)B/2^{128}\). The replay verifies \((g_w-\sigma_w/2^{64})2^{145}>4(k-5)+40\), where \(\sigma_w\) is the last column. The first term pays both sets of overlap floors and the second exceeds the coefficient-ratio cost: \(2^{40}\,10^9\beta_w^+>36444915\), already larger than any §447 row numerator. The same log saving holds for the uniform denominator after the eleven-level factor, with directed numerator 1657402016 over \(10^{15}\). This changes the explicit denominator, not the tower ceiling or Fourier depth.
+
+**Counts and clocks.** For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{448}(N,t),\
+ \left\lfloor \frac{(\Lambda_{11,24}(t)+G_{12}(t))N}{D_\varnothing^+ t^2}\right\rfloor,\
+ \max_{w\ {\rm filtered}}\left\lfloor\frac{4^{r_w}N}{D_w^+t^2}\right\rfloor
+ \right\},
+ \qquad r_w=\min(v_2(t),A+\lfloor wM\rfloor,J^{(4)}(N,t)).
+\]
+The old matched denominators are \(D_w'\), at the same target factors and the same cap. In particular the old short dyadic regimes from §§447–448 remain by maximum, not by adding witnesses across rows. The bounds \(2b_w^+>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139},\ 21\beta_w^+<2\) imply \(\log_2D_w^+>M,\ D_w^+>2^{218}\) and \(\log_2D_w^+>b_w^++B_{\rm reach}+20\). Therefore the four annuli start above the required height whenever the filtered floor is positive, with \(N\ge D_w^+(t/2^{r_w})^2\); the first exponent is still at least \(A+\lfloor wM\rfloor\). The §448 protected-tree and dyadic onset bounds use these same inequalities and unchanged raw margins and continue to hold. Zero floors need no witnesses. Use ordinary Collatz (halve evens, \(3n+1\) on odds) and Syracuse (strip all twos from \(3n+1\), reach the odd part of \(t\)). For \(u=\ln(n/t)\), the simultaneous step bounds remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fractional_overlap_617121130.py | cmp - results/lau-density-fractional-overlap-617121130.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for §§446 and 448's matched seed, propagation and eleven-level tree; also Kenny Lau, Lyapunov Weaver, and the earlier conductor and endpoint contributors. Exact replay matched byte for byte; independent review is pending.
