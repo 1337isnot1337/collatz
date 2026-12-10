@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§465 proves a uniform fixed-four arithmetic marginal for disjoint early gaps, but the direct selected-intersection lower price is nonpositive at the current certified selector floor. Need more than a five-percent mass gain even for the relaxed bracket, or nontrivial restricted-window decay. The count is unchanged.
+
 §463 matches high-precision indexed overlap to physical width 617121026. The uniform denominator log drops by more than $80417M$ versus §462, enough also to beat the §462 filtered counts at their full caps. No improved conditional prefix law or narrower Fourier width is assumed.
 
 §461 uses finer reciprocal weights and spends more of the indexed budget on overlap. Its denominator log saves more than $9307588149M/2^{64}$ and the new single-floor term dominates the old matching deep-tree lift even when the old cutoff cap is larger.
@@ -16916,3 +16918,31 @@ The old matching term uses exactly the same \(D_*\) and first two terms in the n
 **A strict matching example.** Choose \(L_0=2^{44}M\), evaluate both uncapped integers at \(L=L_0\), and write \(j=J^+(L_0)\). Then \(m<2^{30}\) by \(3^5<2^8\), and both square roots after division by \(a\) are \(<2^{16}\sqrt{L_0}\). Their squared difference exceeds \(15L_0/(32\cdot40000)\) since \(a<200\), so the roots differ by more than one (divide by at most \(2^{17}\sqrt{L_0}\) and use \(M>2^{200}\)). Thus \(j>J^{(32)}(L_0)\). Also \(j<2^{38}\sqrt M<W-25\): the latter follows from \(W-25>M/2^{87}\) and \(M>2^{251}\), which holds at this width. Put \(t=2^j\), \(N=2^{160+L_0}t\). Both caps now use their respective uncapped integers. The difference between the two matching real counts is \(N(4^j-4^{r_{\rm old}})/(D_*t^2)>1\), since \(4^j-4^{r_{\rm old}}\ge 2^j\) and \(\log_2D_*<2^{40}M<L_0\). For the last upper bound use \(b_*<kM,\ k<2^{38},\ F_*>2^{-41}\), and \(K_{32}>2^{-25}\) directly from §463's scalar. The matching floors differ; no dominance is asserted against other previously retained regimes.
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's §463 indexed fixed prefix, the §428 and §438 clock transports, Kenny Lau and Lyapunov Weaver. This is a directed scalar inequality, not a trajectory enumeration. Independent review is pending.
+
+## 465. Fixed-four arithmetic marginals do not yet buy a rejection intersection
+
+On §§463–464's physical width \(\ell=617121026\), keep \(M=2\cdot3^\ell,\ k=159156723264,\ J_0=496011028,\ \delta=259347227080579347266187/2^{80}\), and the exact indexed assignment. Write \(E_j=\{3^j\mid B_{\rm num}\}\) for the arithmetic event before rejecting bad gaps, \(G\) for the selected endpoints, and \(q\) for the selector's Haar mass. Let \(A_i\) denote the bad gap triangle in coordinates \(i,i+1\); its raw fraction is \(a_i=U_i(U_i+1)/(2M^2)\).
+
+**A joint arithmetic marginal.** Take disjoint blocks \(i,i+1\) and \(j,j+1\) with all four coordinates in \([3,J_0]\). Freeze their exponents at any four values in the full windows. The remaining windows still kill every primitive conductor \(3^h\) for \(2\le h\le k+\ell-2\): window 1 covers \(2,\ldots,\ell+1\), window 2 covers \(3,\ldots,\ell+2\), and windows \(J_0+1,\ldots,k-2\) cover \(J_0+2,\ldots,k+\ell-2\) without gaps. These intervals join since \(J_0<\ell\). The conductor-3 distribution comes only from \(e_1\)'s parity, still exactly balanced. Hence \(\Pr(E_j\mid\text{fixed four})=(3/2)3^{-j}\) for \(1\le j\le k\), exactly the original unconditional probability. In particular the four atoms are jointly uniform after arithmetic acceptance, with \(\Pr(A_i\cap A_j\mid E_k)=a_i a_j\); this is not independence after selection.
+
+**What the projected estimate buys.** Apply the §63/423 cell proof with those four coordinates fixed. The exact \(E_{J_0}\) and \(E_k\) factors just established give the same lift normalization. The nonzero-lift zeros survive by the coverage above, and within each projected cell the remaining coordinate windows are still independent and have the same phase-independent bounds. The four removed factors are entirely in the early shell; no additional low-shell summand is removed. For \(Y=y_i+y_{i+1}+y_j+y_{j+1}\), the deletion of these factors gives the analogue of §423 with discrepancy at most \(3^{-103-\delta+Y}\). In particular the best lower expression from this direct discrepancy charge and Cauchy–Schwarz is
+\[
+ \Pr(G\mid E_k,\text{fixed four})\ge
+ q\left(1-\frac{3^{Y-\delta}}{3^{103}\sqrt q}\right).
+\]
+If a positive uniform bracket \(\gamma\) were available for such a pair, grouped inclusion-exclusion would permit the deduction \(q\gamma a_i a_j\) from its two-event union charge. For a collection of disjoint two-event groups, apply a union bound across the groups, and keep the ordinary upper charge for all ungrouped events. This avoids an unjustified subtraction of *all* pair intersections.
+
+**Exact obstruction at the current selector floor.** Put \(q_{\rm lo}=r_0^23^{-206}\) with §435's \(r_0\). The eligible set expands and the running-minimum envelope arguments decrease with increasing index, so the exact assigned \(y_i\) are nondecreasing. The replay computes just \(y_1=\) \(18910425688436424797235/302231454903657293676544\), which exceeds \(1/16\), so \(Y>1/4\) even in this early block. Even if one discards all arithmetic rounding in the common discrepancy coefficient, the replay checks \(v_{\rm ideal}=3^{-\delta}/r_0>39/50\), using \(\delta<43/200,\ \ln3<11/10\) and a rational exponential upper tail. Thus
+\[
+ v_{\rm ideal}3^Y>(39/50)\,3^{1/4}>1 .
+\]
+Substituting the certified \(q_{\rm lo}\) yields no positive intersection deduction. The sharper selector certificate required by this argument would have to give \(q/q_{\rm lo}>v_{\rm ideal}^2\,3^{2Y}>21/20\); this threshold is necessary for this particular bracket, not sufficient to control all pairs. Another way around the obstruction is a joint estimate that retains some decay from the four triangularly restricted coordinates instead of fully freezing them. No claim is made that the true selected intersections are zero or that sharper estimates cannot work.
+
+**Density consequence.** This partial step leaves \(B_{464}(N,t)\) unchanged for every positive integer pair \(N,t\) with \(3\nmid t\): the same floor bound counts distinct positive odd \(n<N\), at both ordinary floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\) and both Syracuse floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\), where \(u=\ln(n/t)\). Ordinary Collatz halves evens and sends odds to \(3n+1\); Syracuse strips all twos and reaches the odd part. The denominator and cap do not change. Do not treat arithmetic-only intersection masses as selected rejection savings.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fixed_four_obstruction_617121090.py | cmp - results/lau-density-fixed-four-obstruction-617121090.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §462 conductor row, §§63 and 423's projected normalization argument, Kenny Lau, Lyapunov Weaver, and the earlier exact overlap contributors. Exact replay matched byte for byte; independent review is pending.
