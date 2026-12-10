@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§441 reconstructs exact adjacent-pair charges on physical width 617121076; the same-width log denominator falls by more than $35000M$ and the uniform coefficient rises to $41592066/10^9$. Next: check whether the loss at larger cutoffs can be reduced without sacrificing overlap, separately from the width scout.
+
 §440 closes physical width 617121076 with a matched pooled count and §438’s running cap. Test nominal 617121130 and reconstruct exact pair prices on the new passing row.
 
 §439 retains the exact quadratic overlap cost at 617121086. The uniform coefficient is $84933458/10^9$ with the same exponent, and the widest matched cutoff uses $11M/(4\cdot2^{40})$ before the floor. Next: try a smaller overlap only on the wider-cutoff branch, and keep the maximal overlap for the uniform count.
@@ -15836,3 +15838,59 @@ python3 scripts/lau_density_fclosing_selected_census_617121140.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and §439's comparison row, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The full exact propagation run exited zero and its output matches the committed receipt; a second run is pending. The scalar replay matched byte for byte. Independent proof review is pending.
+
+## 441. Match the exact quadratic overlap to physical width 617121076
+
+Use the §440 nominal-width 617121140 conductor grid and its matched propagation, not §439's wider histogram. Keep \(D_0=200929500000,\ d=225708125940,\ k=159119933120,\ J_0=496011069,\ G_*=417649363,\ A=4D_0+4,\ \ell=617121076,\ M=2\cdot3^\ell,\ m=k-5,\ R=155637396594865631621,\ \mathfrak m=2867419999/10^{25}\). The directed gate is \(\delta=13681863638498501453353/2^{78}>0\) with the isolated last factor \(3516024234051295980346885/2^{80}\), and low-shell surplus \(>36\).
+
+The replay uses §431's eligible-depth envelope at \(d+k-i+1\) and its two neighboring integer breakpoint sweeps. It checks the §440 full top sum \(328196745676931796556599100543679305/2^{80}\) and last factor, yielding 1021 distinct actual pair keys over \(2\le i\le k-4\), with first factor \(75641712581879822927173/1208925819614629174706176\). Thus the same fixed-pair and fixed-first arithmetic marginals and low-shell bound apply. Write \(v\) for §440's degree-16 common price. With \(Z=2^{40}\), take \(C_i=1+vP(y_i+y_{i+1}),\ z_i=\lfloor Z/C_i\rfloor,\ B=\sum_i z_i=6.809602137603723e+21\) and \(\mathcal T=\sum_i C_i z_i^2\), using §433's directed exponential \(P\). The new numerator \(h=74174147321603\) is the largest integer satisfying
+\[
+  1-v-h^2B/2^{169}>512/2^{48}.
+\]
+For \(U_i=\lfloor h z_i M/2^{104}\rfloor-1\), the bounds \(0\le U_i<M/16\) preserve the twelve terminal pairs and their first-hit disjointness as in §437. The exact triangle bound is \(C_i U_i(U_i+1)/(2M^2)\le h^2 C_i z_i^2/2^{209}\); there is no independence assumption. With \(\Omega=\sum_i U_i\), set
+\[
+ b'=A+1+(k-1)(M+2)-(M-1)-\Omega-252199127112 .
+\]
+The bounds \(2b'>(k-2)M\) and \(w_{\rm term}-1>4D_0+3k+1\) for \(w_{\rm term}=A+(k-2)(M+2)-\Omega\) follow as in §440. The exact comparison \(2(hB/2^{104}-m\cdot801242696984/2^{64})>35000\) has surplus enough to pay \(4m\) in twice the overlap floors, since \(M>2^{145}\). Therefore \(2(b-b')>35000M\) against §440's pooled geometry at this same width.
+
+Summing the exact triangle charges as in §439 gives
+\[
+  2^{48}\!\left(1-v-\frac{h^2\mathcal T}{2^{209}}\right)
+   \ge \frac{672146}{1000},\qquad
+  \frac{h^2(ZB-\mathcal T)}{2^{161}}\ge\frac{159883}{1000}.
+\]
+For cutoff fraction \(w\), set \(W_w=\lfloor wM\rfloor\) and subtract \(2^{48}C_*(w+6\cdot2^{-145})\), with \(C_*=1+vP(y_1)\) on the new assignment. The unfiltered row has zero cutoff charge. The directed comparison at \(w=11/(8\cdot2^{40})\) is \(\le -38022/1000\), so this calculation does not certify that fraction; it does not give an upper bound on actual legal mass.
+
+| fraction \(w\) | retained scaled reserve \(s_w\) | seed factor \(F_w\) | \(10^9\beta_w\) |
+| --- | ---: | ---: | ---: |
+| none | 336073/500 | 3883451/2500 | 41481669 |
+| \(9/(8\cdot2^{40})\) | 91099/1000 | 1052683/5000 | 5622196 |
+| \(5/(4\cdot2^{40})\) | 13269/500 | 38332/625 | 1637796 |
+| \(2^{-40}\) | 155659/1000 | 3597397/10000 | 9606534 |
+| \(2^{-41}\) | 413903/1000 | 2391403/2500 | 25544132 |
+| \(2^{-42}\) | 21721/40 | 313743/250 | 33512932 |
+| \(2^{-43}\) | 121517/200 | 14041751/10000 | 37497271 |
+| \(2^{-44}\) | 319933/500 | 14787789/10000 | 39489501 |
+| \(2^{-45}\) | 328003/500 | 15160797/10000 | 40485586 |
+| \(2^{-46}\) | 166019/250 | 15347301/10000 | 40983629 |
+| \(2^{-47}\) | 668111/1000 | 15440553/10000 | 41232650 |
+
+As in §437 the seed coefficient before deletion is strictly greater than \((3/2)s_w(15357/10000)r_0^2\), using \(q>r_0^23^{-206}\), the accepted arithmetic proportion and §440's directed power rounding. For each row the replay checks this last expression exceeds \(F_w+2^{-14}\). With \(R\ge14\) the same \(F_w2^R\) seed count, twelve height caps and first-hit disjointness survive the single possible periodic deletion. The scalar with \(\mathfrak m=2867419999/10^{25}\) is again \(85F_w(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2>\beta_w\).
+
+For all positive integers \(N,t\), \(3\nmid t\), let \(B_{440}(N,t)\) be the full previous lower count of distinct positive odd \(n<N\) reaching \(t\). The new lower count is
+\[
+ \max\left\{ B_{440}(N,t),\
+    \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing^*t^2}\right\rfloor,\
+    \max_{w\ {\rm in\ filtered\ table}}
+      \left\lfloor\frac{4^{r_w}N}{D_w^*t^2}\right\rfloor\right\},
+ \quad D_w^*=\frac{2^{158+2b'-R}}{21\beta_w},\
+ r_w=\min(v_2(t),A+W_w,J_*(N,t)).
+\]
+This preserves all §440 and earlier regimes, without summing their witnesses. The uniform coefficient rises from \(31682308/10^9\) to \(41592066/10^9\), and the smaller height exponent cuts \(\log_2 D_A\) by \(>35000M\) at this same width; the tower ceiling is unchanged. The replay checks every \(21\beta_w\) is below two (including after the uniform nine-level factor). Hence \(\log_2D_w^*>157+2b'-R\); losing at most one bit in that guard preserves \(\log_2D_w^*>M\), \(D_w^*>2^{218}\) and \(\log_2 D_w^*>b'+B_{\rm reach}+15\) by \(2b'>(k-2)M\), \(k>10\), \(M>2^{145}\), \(R<2^{71}\) and \(B_{\rm reach}<2^{139}\). At a positive filtered floor take \(s=t/2^{r_w}\); then \(N\ge D_w^*s^2\) implies \(N/32768>s2^{b'+B_{\rm reach}}\). The cutoff enforces \(r_w\le A+W_w\), so the final halving string into \(s\) passes \(t\) and saves \(r_w\) ordinary steps. The proof of §438's \(J_*\) uses this cap and the lower annulus, not the fact that \(w\) is dyadic. A zero floor makes no demand. Ordinary steps halve evens and send odds to \(3n+1\), and the Syracuse map removes all twos from \(3n+1\) and reaches the odd part of \(t\). At \(u=\ln(n/t)\) the clocks stay the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), simultaneously with the floors of \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_overlap_budget_617121140.py | cmp - results/lau-density-exact-overlap-budget-617121140.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §440 width and §438 running clock, Kenny Lau, Lyapunov Weaver, and earlier conductor, selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
