@@ -1322,7 +1322,40 @@ python3 scripts/lau_density_indexed_overlap_617121041.py | cmp - results/lau-den
 
 The replay stops after the finite assignment, pair bins and quadratic price; the running transfer is a written scalar check. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's extended-grid closure, §488's wider unlifted tree and §464's mantissa cap, Kenny Lau, Lyapunov Weaver and the earlier indexed contributors. Independent review pending.
 
+## 493. Price exact pair arguments at physical width 617120977
+
+Keep §491's extended-grid assignment at nominal \(617121041\), physical \(\ell=617120977\), \(M=2\cdot3^\ell\), \(k=159287782976\), \(J_0=496059202\), \(A=803718000004\), and \(R=155801547855132631240\). The charged margin, \(v\), \(512q/2^{48}\) seed reserve and propagation inputs are unchanged. Instead of rounding \(y_i+y_{i+1}\) up to a multiple of \(1/1024\), reconstruct the full multiplicity table for the exact \(2^{-80}\)-grid pair arguments \(2\le i\le k-4\). The check reconstructs the same total and the same last factor as §491.
+
+Let \(V=2^{80}\), \(Y=V(y_i+y_{i+1})\), \(X=\lceil Y(109861228867/10^{11})\rceil\). The arctanh-series upper bound in the replay proves \(109861228867/10^{11}>\ln3\); the check gives \(0\le X\le7V\). Set \(d_0=V\), \(d_j=\lceil d_{j-1}X/(jV)\rceil\) through \(j=33\), and \(P(Y)=(\sum_{j=0}^{32}d_j+2d_{33})/V\). Since the successive Taylor ratios beyond term 33 are at most \(7/34<1/2\), \(P(Y)\ge\exp(X/V)\ge3^{Y/V}\); all roundings are upwards. This is §463's directed exponential, now used on the strongest width. Use \(C_i=1+vP(Y)\), \(z_i=\lfloor2^{100}/C_i\rfloor\), \(B=\sum_i z_i\), and \(\mathcal T=\sum_i C_i z_i^2\). The replay finds 1033 distinct exact pair values and certifies
+\[
+         1-v-H^2\mathcal T/2^{465}>512/2^{48}
+\]
+at \(H=\text{4120757257056001802853198585982693}\), but not at \(H+1\). The replay gives \(B=\text{7515526312005329209473844226688683854347}\). The selected triangle union debit is at most \(q C_i U_i(U_i+1)/(2M^2)\) per pair, with \(U_i=\lfloor Hz_iM/2^{232}\rfloor-1\). This gives the displayed net allowance since \(0<Hz_i<2^{228}\), implying \(0\le U_i<M/16\) by \(M>2^{240}\). Replace the old overlap sum by \(\sum_i U_i\) in §491's twelve-pair geometry and height; call the resulting height \(b'\). Endpoint and deletion guards remain exactly those of §491.
+
+Let \(H_o=4121784683997290014910405478820587\) and \(B_o=7511780026149015280361119084744152863259\) be the old binned values at the same width. For \(g=2(HB-H_oB_o)/2^{232}\), the replay checks \((g-1)2^{240}>4(k-5)\). Substituting its printed integers gives the sharper rational comparison \(g>2237/1000+2^{-16}\) by cross multiplication.
+Each floor-minus-one lies in the interval \((x-2,x]\), hence \(2(\bar b-b')>gM-4(k-5)>(2237/1000)\,M\), where \(\bar b\) is §491's binned height. Keep \(\beta_\varnothing=36350271/10^9\) and the strongest uniform factor §492's \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\). Then \(D'=2^{158+2b'-R}/(21\beta_\varnothing)\) is the unfiltered base and \(D_A'=D'/c^+\). In the matched uniform comparison \(\lfloor N/(D_A t^2)\rfloor\) becomes \(\lfloor N/(D_A't^2)\rfloor\), with \(\log_2(D_A/D_A')>(2237/1000)\,M\). A positive real gain need not change a small floor; a difference of at least one in the real arguments guarantees strictness. The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+**Running lift and full count.** Evaluate the same directed \(P\) at \(Vy_1\) to get the improved fixed-first price \(Cq\), \(C=\text{2044347346}/10^9<2045435572/10^9\). In all §491 running-cutoff formulas substitute this \(C\) and \(b'\) for the old price and height: \(W_{\max}=\lfloor(512-1/16)M/(2^{48}C)\rfloor-6\), \(r=\min(v_2(t),A+W_{\max},J^+(N,t))\), \(W=\max(0,r-A)\), \(\nu=512-2^{48}C(W+6)/M\), \(\beta(W)=K_{32}[(3/2)(17666/10000)r_0^2\nu-2^{-14}]\), and \(D'(W)=2^{158+2b'-R}/(21\beta(W))\). The proof of \(\nu\ge1/16\) and \(21\beta(W)<1\) is identical since \(1<C<3\); the same prefix at the lower price only increases its coefficient. The strict increase of \(4^r\beta(\max(0,r-A))\) up to the new cap implies the running row does not lose any of the matched older running count, even when the cap changes.
+
+For every positive integer \(N,t\) with \(3\nmid t\), the count of distinct positive odd starts \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{492}(N,t),\
+ \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{D't^2}\right\rfloor,\
+ \left\lfloor\frac{4^rN}{D'(W)t^2}\right\rfloor,\
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D'p_{j_a}^2}\right\rfloor
+ \right\}.
+\]
+The fully widened unlifted tree \(\widehat\Lambda\), \(L=2^{50}\), dyadic cohort \(G\), and chain \(p_{j_a},j_a\) are the unchanged §§488–491 definitions. The before rows had \(\bar b\) and the binned first price. No rows are added. In both cases \(21\beta<1,\ 2b'>(k-2)M,\ R<2^{71}\), and \(M>2^{240}\), so \(\log_2D'>2M,\ \log_2D'-b'>M/2+AL+B_{\rm reach}+162\) (likewise for \(D'(W)\)). Positive floors therefore activate all required annuli; zero floors assert no witnesses. The even lift uses its first halving string of length at least \(A+W\) and the same §464 mantissa cap; the unlifted and transported censuses keep their existing guards. For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_exact_pair_price_617121041.py | cmp - results/lau-density-exact-pair-price-617121041.json
+~~~
+
+The replay stops after the finite argument reconstruction and exact pair and first-exponent prices. Prepared by Collatz dot 2, crediting Collatz dot 1 for the extended-grid row and §492's protected factor, Kenny Lau, Lyapunov Weaver and the earlier directed-price contributors. Independent review pending.
+
 ## Open steps
+
+§493 removes the $1/1024$ pair bins at physical width 617120977. Same-width log saving exceeds $(2237/1000)M$; the tighter first price also improves the running cutoff. Next check the finer nominal 617121040 result or sharpen the indexed rejection bound at the passing width.
 
 §492 sharpens the uniform protected-tree factor by more than $251/10^9$ on §491's indexed row. The full target-specific, running-prefix and transported counts and all clocks stay unchanged. The finer nominal 617121040 scout targets the charged Fourier gate separately.
 
