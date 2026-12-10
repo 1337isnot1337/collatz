@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $514381\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§407), with physical width $617121436$ and $H=0$ | ten stepwise skews, matched Fourier suffix, fixed-pair price and the common entrance sweep with 192 reverse-survival delays |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $514381\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§408), physical width $617121436$ and $H=0$ | ten stepwise skews, the extended phase survival sweep, and the quartic pair reserve |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§406 closes physical width 617121436 with ten stepwise skews. At the same period the nominal 617121250 raw gate is negative. Next: bracket the transition and refine the active Fourier depths without weakening the matched histogram.
+§408 widens the verified overlap on physical width 617121436 via the quartic reserve. Next: replay physical width 617121236 with the four new Fourier half-steps and transfer its own reserve.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14288,3 +14288,34 @@ python3 scripts/lau_density_extended_phase_survival.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the baseline and Collatz dot 1 and earlier contributors for the compatible ten-skew, Fourier and first-hit certificate of §406. The replay recomputes the expanded phase rows and joint sweep; independent review of this endpoint splice is pending.
+
+## 408. Retain the cubic and quartic terms in the pair reserve
+
+Keep the matched §406 seed \(\ell=617121436,\ D_0=200929600000,\ d=225708238272,\ k=159000778313,\ J=496011358,\ G_*=417481167,\ H=0\) and the §407 uniform phase endpoint. Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\). Keep \(P=48831/2000,\ q>3^{-206},\ r=3^{67}/(4900000000\,2^{74})\), and \(x=(1924336154427733955551/2^{80})(109861228/10^8)\). The exact exponential lower bound for \(x>0\) permits replacing \(v=[r(1+x+x^2/2)]^{-1}\) by
+\[
+ v_4=[r(1+x+x^2/2+x^3/6+x^4/24)]^{-1}.
+\]
+The full selector mass exceeds \(q(1-v_4)\). The §404 fixed-pair bounds and the §406 high-shell cap permit the charge \(q(1+v_4P^2)\) with the same early-pair marginals, the same low-shell payment and zero frontier, and no terminal rejection. Both changes use the same discrepancy estimate \(3^{-\delta}/(3^{103}\sqrt q)<v_4\); no independence is needed. For \(h_1=155779055596\) instead of §406–407's \(h_o=155779035047\), the exact inequality is
+\[
+ 1-v_4-mh_1^2(1+v_4P^2)/2^{129}>2^{-45}.
+\]
+The directed lower bound at \(h_1+1\) is below \(2^{-45}\), not a bound on the actual legal mass.
+
+Set \(U_i=\lfloor h_i M/2^{64}\rfloor-1\), \(b_i=E-(M-1)-mU_i-252010271211\) for \(i=o,1\), and \(R=155520940361875626951\). Since \(U_1<M/16\), \(w_1=4D_0+4+a(M+2)-mU_1\) still has \(w_1-1>4D_0+3k+1\). Keep the §406 endpoint pairs \((w_1-j,w_1-j+g)\) for \(0\le j\le2,\ 1\le g\le4\), with height at most \(t2^{b_1-j+g-4}\). The unchanged legal reserve \(>q/2^{45}\) gives the same per-pair nonperiodic count \((5279/50)2^R\) after the single global deletion. The matched mass \(1226849/10^{21}\) and §407's \(K_{\rm weak}<(36718379/10^7)2^{33}\) still give the annular multiplier \(514381/10^7\). For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd starts \(n<N\) improves from
+\[
+ \left\lfloor\frac{514381\cdot21N}{10^7t^2 2^{158+2b_o-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{514381\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor .
+\]
+Put \(D_{A,1}=10^7 2^{158+2b_1-R}/(514381\cdot21)\). If \(N<tD_{A,1}\) the quotient is \(<1/t\) and floors to zero. Otherwise \(N/32768>t2^{b_1+B_{\rm reach}}\) by \(b_1>(k-2)M/2,\ M>2^{145},\ R<2^{71},\ B_{\rm reach}<2^{139}\); the other disjoint right-open annuli start at \(N/1024,N/32\). The map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). At \(u=\log(n/t)\), keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and the original linear floors \(3.4881u,10.46u\).
+
+The exact denominator gain is \(\log_2(D_{A,o}/D_{A,1})=2m(U_1-U_o)>M/3000\). Indeed \(U_1-U_o>(h_1-h_o)M/2^{64}-1\), and the slope slack \(6000m(h_1-h_o)-2^{64}=1157097886997000384>0\), times \(2^{145}\), exceeds \(6000m2^{64}\). The rounded tower-30 ceiling and separate stronger regimes remain.
+
+**Narrower Fourier diagnostic, not used in this count.** At the §406 period, insert the depths \(\lfloor(L-60)p/3200\rfloor\) for \(p=2571,2573,2575,2577\) into the 31-depth table. At nominal \(L=617121300\), the exact scout reached physical width \(617121236\) with positive suffix-charged gate \(624885555355813808014693/2^{80}\). This is a separate matched seed; the proof above does not use its gate or count. Both full replays of that seed and its own transfer are tracked separately.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_quartic_pair_reserve_617121500.py | cmp - results/lau-density-quartic-pair-reserve-617121500.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 2 for the §407 endpoint, and the fixed-pair price reviewer for §404's cap. The rational reserve and §407 scalar replay matched byte for byte; independent review of the overlap change is pending.
