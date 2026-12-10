@@ -737,7 +737,31 @@ python3 scripts/lau_density_fine_overlap_617121050.py | cmp - results/lau-densit
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched propagation, protected tree and §476 uniform factor, Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent review is pending.
 
+## 478. The quarter-step grid does not certify physical width 617120976
+
+Start from §477, which is the strongest matched uniform bound on this branch. Keep \(D_0=200929500000\), selector period \(d=225708125940\), the twenty skews, and the adaptive quarter-step replay used by §474. Lower only the nominal width to \(617121040\), giving physical width \(617120976\). The replay checks \(277086\) shell-legal pieces. Over its scanned directed envelope the largest computed raw gate is
+\[
+ \max_{\rm scan}(\operatorname{raw\_gate})
+   =-\frac{3858187333162280693281212077}{2^{80}}<0
+\]
+at \(k=159350681464,\ J=549237673\). The certificate requires a positive raw gate before the last-factor suffix charge or any positive pooled legal reserve. Thus this scan cannot supply a new seed or a denominator; finer projection depths, or other length or propagation choices, are not ruled out. In particular this is not an upper bound for the true Fourier margin and makes no monotonicity assertion as width changes.
+
+The full duplicate replay at nominal \(617121050\) matched §474's receipt byte for byte, including \(\delta=453278803719454439912047/2^{79}>0\) after charge. For every pair of positive integers \(N,t\) with \(3\nmid t\), the before and after uniform lower count of distinct positive odd \(n<N\) remains \(\lfloor N/(D_{A,477}t^2)\rfloor\), with §477's explicit indexed denominator, §476's tree factor, and all stronger target-specific, faster, and local rows retained. For ordinary Collatz (halve even inputs, \(3n+1\) on odd ones) use the two floor clocks with \(439\sqrt{u\ln u}\) and \(10.46u\); for its odd-to-odd Syracuse map use \(170\sqrt{u\ln u}\) and \(3.4881u\), with the respective main terms \(3u/\ln(4/3)\) and \(u/\ln(4/3)\) in the sublinear clocks and \(u=\ln(n/t)\). No floors or activation guards change.
+
+Next compare nominal \(617121045\) on the existing grid, and retry nominal \(617121040\) with the old grid retained and added midpoints near \(5140/6400\) through \(5150/6400\), plus projection depths above \(0.89(617121040-60)\). Screen the raw gate first, then check the charged reserve and full census separately if it is positive. These are pending scouts, not claimed outcomes.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121040 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-quartersteps-500-wide-617121040.json
+python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121050 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-quartersteps-500-wide-617121050.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's indexed closure, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor and propagation contributors. Exact diagnostic and duplicate replay only; not an independent review of the density proof.
+
 ## Open steps
+
+§478: physical 617120976 fails on the quarter-step directed envelope; nominal 617121045 and an extended projection grid at nominal 617121040 are the next scans. §477 remains the strongest uniform row.
 
 §477 spends more of the exact indexed overlap budget on a \(2^{-232}\) grid, reducing uniform \(\log_2 D_A\) by more than \(8386051648402616M/2^{120}\) at fixed width. The stronger same-width charged margin also warrants revisiting §465's grouped intersection bracket on low-loss early factors; no such credit is used here.
 
