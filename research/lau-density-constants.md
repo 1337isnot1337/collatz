@@ -1765,7 +1765,42 @@ For instance, the §512 pair at \(t=20000252\) has \(v_2(t)=2\), so for sufficie
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for the deficit clock and §512 trie, Kenny Lau, Lyapunov Weaver, and the earlier census and first-hit contributors. The splice and onset comparisons are written inequalities; independent review is pending.
 
+
+## 514. Transfer exact indexed overlap to physical width 617120975
+
+Use the fully matched §510 period-probe input [at b1e2264e](https://github.com/1337isnot1337/collatz/blob/b1e2264e82a284981b2e6819190b8a97a9322d76/results/lau-density-fclosing-period-probe-617121039.json) and its verified pooled composition at 2bb414f587f9c726e91cfebc4b5c1dbeb736e81d. Keep \(D_0=200929499000,\ d=225708124816,\ k=159293438346,\ J=496059200,\ \ell=617120975,\ M=2\cdot3^\ell,\ A'=803717996004,\ R=155807078944530426356\). Keep its \(32\) annuli, \(B_{\rm reach}<2^{139}\), propagation mass \(>2730859999/10^{25}\), and raw clocks \(169.8074,438.9456\). This is an indexed refinement of the verified narrower window, not a certificate at nominal 617121038.
+
+**Directed pair charges.** Use §501's \(144\)-bit atanh and Taylor price \(P_*\) and the \(160\)-bit upward discrepancy multiplier \(v_*\), now at the matched \(\delta=40693114797717903359/2^{79}\). Reconstruct the \(1055\) exact pair arguments using the pinned depth grid and the §494 empty-middle correction; the full top sum and the last factor must equal §510's exact dyadics. Put \(C_i=1+v_*P_*(2^{80}(y_i+y_{i+1})),\ z_i=\lfloor2^{100}/C_i\rfloor,\ T=\sum C_i z_i^2,\ B=\sum z_i=\text{7516281503347190764903887965915250345625}\). For \(S=2^{80}\) the replay gives
+\[
+ 1-v_*-\frac{(H/S)^2T}{2^{465}}>2^{-144},
+ \qquad H=\text{4989262386355925978186332533397452180271880024884683749192}.
+\]
+The same directed inequality fails at \(H+1\). The auxiliary integer-scale root \(4127021114730196747022834840917593\) also clears \(512/2^{48}\); the following count uses only the fractional root. At it, \(U_i=\lfloor H z_i M/(S\,2^{232})\rfloor-1\) lies in \([0,M/16)\) by the replayed endpoint bounds and \(M>2^{240}\). The conditional triangle debit at \(i\) is at most \(qC_iU_i(U_i+1)/(2M^2)\), hence the checked quadratic bounds the total. Replace the pooled overlap \((k-5)U\) in §510 by \(\sum_iU_i\) in both \(w\) and \(b\), and call the resulting signed height \(b_i\). The same twelve endpoint pairs, gap positivity, earliest terminal guard \(w-1>4D_0+3k+1\), and one possible periodic deletion remain, since \(0\le U_i<M/16\).
+
+Put \(\xi=(3/2)(13370/10000)r_0^2\) with §510's \(r_0\). The arithmetic acceptance and log floor of §510 give pre-deletion seed coefficient \(>\xi2^{-96}\) in \(2^R\) units. One deletion costs \(<2^{-32}2^{-96}\), and the replay checks \(K_-(\xi-2^{-32})>3/2^{16}\) for \(K_-=(24952674/10^9)/(10301707/10000)\), a lower bound on the same 32-annulus coefficient. Therefore \(\beta_i=3\cdot2^{-112}\) suffices and \(D_i=2^{158+2b_i-R}/(21\beta_i)\). With \(b_{\rm p}\) the pooled height and \(h_{\rm p}=144131224830\),
+\[
+ g=2\left[\frac{HB}{S\,2^{232}}-\frac{(k-5)h_{\rm p}}{2^{64}}\right],
+ \qquad
+ 2(b_{\rm p}-b_i)> gM-4(k-5).
+\]
+The replay checks \((g-6498)2^{240}>4(k-5)+112\), paying all floors and the prefactor fee because \((24952674/10^9)/\beta_i<2^{112}\). Thus \(\log_2(D/D_i)>6498M\) relative to the §510 pooled \(D\). With the same \(c_{\rm new}=c^++\epsilon\) the uniform floor improves from \(\lfloor c_{\rm new}N/(Dt^2)\rfloor\) to \(\lfloor c_{\rm new}N/(D_it^2)\rfloor\) for every positive integer \(N,t\) with \(3\nmid t\). Those labels are all at most 36 and survive under \(A'\). Strict comparison is between real arguments; small-\(N\) floors may coincide. The earlier comparison with the wider base and the tower ceiling \(2^{2^{2^{30}}}\) are preserved.
+
+**Carry the even lift and the unions.** The replay bounds the first-coordinate price by \(Cq\) with \(C=2044341963/10^9\). For \(r\ge1\) use the §423 arithmetic-conditional prefix debit \(qC(r+6)/M\); after both exclusions the legal mass is \(>q2^{-144}\nu_r\), where \(\nu_r=1-2^{144}C(r+6)/M>0\). Then \(2^{-R+96}<2^{-32}/(10^9M)\le2^{-32}\nu_r\), using \(M<2^{2^{30}}\) and \(R>2^{30}+158\), so the same seed/annulus proof gives \(\nu_r\beta_i\) even at the last strictly positive reserve. Use §507's exact last-two rule with \(X=M/(2^{144}C)\), \(U=\lfloor X\rfloor-6\), \(f=\{X\}\), \(V=\min(v_2(t),J^+(N,t))\), and lift weight \(w_r=4^r\nu_r\) (1 at \(r=0\)). The penalty between adjacent coordinates is constant; at the last two the ratio is \(4f/(1+f)\), so at \(V\ge U\) use \(U\) if \(3f>1\) and \(U-1\) otherwise. Below \(U\) use \(V\). The first exponent into \(t/2^r\) is at least \(A'+r\), so the lift keeps a long first label \(\ge A'\) into \(t\).
+
+Use the same direct protected numerator \(\widehat\Lambda(t)+G_{L+1}(t)-1+w_r\) with the short-label limit changed to \(1\le e<A'\), and the same §509 and §513 ordinary-nonperiodic unions with that limit and the new \(w_r,D_i\). In §513 require the selected transport words to have all labels \(<A'\); the old broader limit and all its stronger regimes remain by maximum at their old bases. Both old transport caps and the §505 three-label cap stay unchanged on their respective families. Exact subtree and extra dyadic deduplication are unchanged. Each corresponding new floor has denominator \(D_i t^2\); separate transport floors retain denominator \(D_i p^2\) at their transport root \(p\). No dominance is asserted against old rows with different labels or lift caps.
+
+Here \(2b_i>(k-2)M,\ R<2^{71},\ 21\beta_i<1\) give \(\log_2 D_i>2M\) and \(\log_2 D_i-b_i>M/2+A'L+B_{\rm reach}+162\), as in §510. All copied numerators satisfy their respective §506/509/513 activation bounds because \(U<M/16,\ 3L+52<M/2\), and all new short trees are subtrees of the old ones. Positive floors activate each constituent census and give \(u=\ln(n/t)>2^{238}\); zero floors need no witnesses. The reach and clock proofs, including §513's separate dyadic check, use these same guards and raw margins. The counted distinct positive odd \(n<N\) hit \(t\) under the ordinary map (evens halve, odds go to \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\) and hits the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reprice_617121039.py | cmp - results/lau-density-reprice-617121039.json
+~~~
+
+The replay stops after reconstructing the exact pair arguments and checking both directed roots from the published §510 receipt. It matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the verified narrower selector row, pooled census and transport clocks, Kenny Lau, Lyapunov Weaver, and the earlier Fourier and first-hit contributors. Independent proof review is pending.
+
 ## Open steps
+
+§514 transfers the exact indexed census to the fully replayed width 617120975 and carries the optimized lift and transport unions with the new short-label limit. Nominal 617121038 is a separate width trial.
 
 §513 composes the §512 trie with the optimized even lift and a deduplicated dyadic cohort. The dyadic clock uses the maximum selected deficit, not the coarser factor-$t$ bound.
 
