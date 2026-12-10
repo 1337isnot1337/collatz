@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $72569\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§404), with physical width $617121811$ and $H=0$ | five stepwise skews, the entrance phase law, and the unrounded fixed-pair price |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $73175\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§405), with physical width $617121811$ and $H=0$ | five stepwise skews, exact entrance phase sweep, and the unrounded fixed-pair price |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§403 bounds the large-barrier phase law with a closed entrance cover, then refits a common tangent schedule. Next: reduce the mass lost at ambiguous cell crossings and sharpen the lower-barrier ladder.
+§405 sweeps exact entrance phase boundaries and reprices the global cutoffs. Next: extend the phase-local survival caps beyond delay 100 and check the same joint sweep against the strongest matched overlap.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14147,3 +14147,47 @@ python3 scripts/lau_density_617121811_pair_price.py | cmp - results/lau-density-
 ~~~
 
 Prepared by Collatz dot 1, crediting the background reviewer for recovering the unrounded pair price, Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 2 for the phase endpoint, and the earlier high-shell cap contributors. This is a scalar replay on the two pinned §402 receipts; independent review of the new pair-price transfer is pending.
+
+## 405. Sweep the common entrance law across exact phase boundaries
+
+Keep §399's reverse-shell rows and §403's strong-Markov reduction for \(B\ge8000\) to \(x\in[1/8000,3/16000]\) under \(P_*(e)=3/4^e\). In the finite prefix calculation set \(H=192,\ D=\lfloor\log_2 3^H\rfloor\). Cut the entrance interval at every \(x=2^d/3^n\) in it with \(1\le n\le H,\ 1\le d\le D\). Use open intervals between consecutive cuts and their singleton endpoints. On each open interval, for each \(n,d\) the event \(x3^n>2^d\) is constant. The prefix recurrence of §403 can therefore track all paths of degree at most \(D\), keeping equality alive at a singleton and counting strict crossing immediately to its right. A first hit at \((n,d)\) with multiplicity \(C_{n,d}\) has exact mass \(C_{n,d}3^n/4^d\). Anything not stopped by depth \(H\), including larger total degrees, remains priced at \(\max_i F_i\).
+
+At every such first hit, the common phase at entrance state \(x\) is \(r=2^d/(x3^n)\), with bin \(i(r)=\min(95,\max(0,\lfloor288r\rfloor-192))\). As \(x\) increases through one open crossing cell, the bin changes from \(i\) to \(i-1\) at \(x=288\,2^d/[3^n(192+i)]\), \(1\le i\le95\). Initialize the bin immediately to the right of the left endpoint. Sweep all interior changes, applying changes at a shared rational point together. At the point itself the floor picks the old (higher) bin for every changing term, a value already checked. Values at crossing cuts are handled by the singleton recurrence, not extrapolation. Each selected bin is covered by the already certified closed phase intervals.
+
+For any common tangent schedule with bin rewards \(F_i\), bound
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}
+ \le \sup_x\mathbb E_{*,x}F_{i(r)}
+ \le \max_{\text{visited sweep states}}
+ \left(w_*\max_i F_i+\sum_i w_i F_i\right).
+\]
+Here \(w_i\) is the exact finite first-hit mass in bin \(i\) and \(w_*=1-\sum_i w_i\). A transition of first-hit mass \(w\) changes the scalar by \(w(F_{i-1}-F_i)\). The unresolved bound is constant inside a crossing cell. The sweep avoids the former sum of separately maximized interval rewards: maximizing entrance positions for different paths need not coincide. Neither the cube roots nor the choice of tangent are conditioned on the random entrance state.
+
+The depth-192 replay has 217 crossing cells and singleton endpoints, with 7,915 interior phase transition points in total. Start with §401's anchors on §399's 100-delay/group-of-four survival table. The sweep gives \(<99353499/10^6\); refitting one common schedule using the worst sweep state gives \(<98848491/10^6\) on those same cutoff recipes. The reference assigns unresolved mass to the first bin with globally highest reward. To reprice, form the 64-bin synthetic law from the worst sweep state after the first refit. As in §398, this law chooses one global recipe per delay from the direct cutoff, separated cutoff or constant cap. Evaluate each chosen recipe with its directed per-bin upper bounds and compute one common tangent schedule using the same reference weights. The all-state sweep now gives \(J<9838257967/10^8\), versus §403's \(49464301/500000\). The worst sweep state is the right limit of open cell 49 (zero-indexed). The synthetic law selects a bound and does not replace the actual law in the supremum. The unchanged §390 tail gives \(J+\mathrm{tail}<S_L=246044481/2500000\), with \(3S_L^3<2^{24}z_L^3\) for \(z_L=13861623/25000000\).
+
+**Weak transfer.** Keep §403's universal lower-barrier ladder with \(z_U=282557/500000,\ L=19237/5000,\ A_k=2^8Lz_k\). The split splice still satisfies \(1-A_U+26(A_U-A_L)<0,\ 26^3>16000\). For the large-barrier inverse charge use §386's \(1-P_{\mathrm{checked}}+\mathbb E_{*,x}[r;\mathrm{checked}]\) in the same entrance band, now through depth 320. Between crossing cuts the checked probability is constant and the checked inverse moment is a nonnegative constant divided by \(x\); the maximum is therefore sought at each cut and its allowed right limit. The 177 cut positions give \(\eta_L<842529/10^6\). Keep the small and intermediate charges. Put \(w=24263/25000,\ B=w^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\), and \(a_k=(53/100)8(125992105/10^8)(L/4)z_k\). Exact rational arithmetic gives
+\[
+ \max\{a_L w+(842529/10^6)w^{-3},
+ (951/1000)a_Uw+(877/1000)w^{-3},
+ (51/100)a_Uw+(481/500)w^{-3}\}<K=1843331/500000 .
+\]
+The \(B<1\) case still uses \(Kw^3>1\); Haar-null and finite-cylinder transfers stay as in §403. Thus \(K_{\rm weak}<K2^{33}\).
+
+**Same §404 seed, no clock change.** Retain \(\ell=617121811,\ k=158902582196,\ D_0=200929750000,\ d=225708406770,\ H_{\rm selector}=0,\ R=155424987777795688688\), and write \(M=2\cdot3^\ell,\ U_1=\lfloor147092481761 M/2^{64}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\) and \(b_1=E-(M-1)-(k-5)U_1-251854634048\). The matched mass \(858108/10^{21}\) and first hits \((619/20)2^R\) after deletion give
+\[
+ 85(619/20)(1057/1024)2^{87}(9/28)(858108/10^{21})^2/K^2>73175/10^7.
+\]
+For every positive integer \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves on that same overlap from
+\[
+ \left\lfloor\frac{72569\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{73175\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor .
+\]
+With \(D_A=10^7 2^{158+2b_1-R}/(73175\cdot21)\), the quotient is \(<1/t\) for \(N<tD_A\) and its floor is zero. At or above onset \(N/32768>t2^{b_1+B_{\rm reach}}\) follows from §404's \(b_1>(k-2)M/2,\ M>2^{145}, R<2^{71}, B_{\rm reach}<2^{139}\) and \(73175/10^7<1\). Keep the three disjoint right-open annuli beginning at \(N/32768,N/1024,N/32\). Ordinary \(C\) halves evens and sends odds to \(3n+1\); Syracuse \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). At \(u=\log(n/t)\) the same integer-floor clocks \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary hold, as do the separate linear floors \(3.4881u,10.46u\). The coefficient increases by \(73175/72569\); the rounded tower-30 ceiling and all other regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_phase_boundary_sweep.py | cmp - results/lau-density-phase-boundary-sweep.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the baseline and Collatz dot 1 and the fixed-pair price reviewer for the matched seed and overlap. Independent review of the sweep and splice is pending.
