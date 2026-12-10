@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351096\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§413), physical width $617121186$ and $H=0$ | half-step Fourier grid, strengthened quartic reserve, and two-bin 384-delay cap and nine protected short levels |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351096\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§414), physical width $617121186$ and $H=0$ | directed logarithms for the pair price, two-bin 384-delay phase cap and nine protected short levels |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§412 closes physical width 617121186 on the half-step Fourier grid with the §411 short-branch clocks. Next: check the new quarter-step grid and alternate period below this width.
+§414 tightens the pair price on physical width 617121186 and retains the §413 nine-level tree. Next: finish the replay and transfer at physical width 617121136 on the shorter period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14648,3 +14648,37 @@ python3 scripts/lau_density_short_tree_depth9.py | cmp - results/lau-density-sho
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the density framework, Collatz dot 1 for the matched seed and raw-clock input, and the earlier first-hit and disjointness authors discussed in the [prior-art comparison](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census). The short-tree replay consumes the pinned raw-clock and census receipts and recomputes all residue minima and guards. The narrower seed's published census script was also replayed byte for byte against its receipt; the full Fourier projection was not rerun here. Independent review of the new splice is pending.
+
+## 414. Price the fixed-pair cap by directed logarithms
+
+Keep §413's matched seed and its two-bin 384-delay endpoint and protected nine-level short-tree census. Thus \(\ell=617121186,\ D_0=200929600000,\ \delta_1=24778638272,\ d=225708238272,\ k=159282923118,\ J=496011157,\ G_*=417758729,\ H=0\). Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ E=4D_0+5+(k-1)(M+2)\). Use \(q>3^{-206}\), \(\delta=104428505405499527133/2^{80}\), \(x=\delta(109861228/10^8)\), \(r=3^{67}/(4900000000\,2^{74})\), and \(v=[r(1+x+x^2/2+x^3/6+x^4/24)]^{-1}\).
+
+Keep the §404 discrepancy bound but use the actual assigned high-shell cap \(c=1758012432312889243814315/2^{79}\). Take \(P=24414821/10^6\). Directed rational logarithms certify
+\[
+ (\log(P/16))_{\mathrm{lo}}+4(\log 2)_{\mathrm{lo}}>c(\log 3)_{\mathrm{hi}} ,
+\]
+so \(3^c<P\). The verifier uses the positive terms of the logarithm series in \(z=(s-1)/(s+1)\), with tail at most \(2z^{2n+1}/((2n+1)(1-z^2))\) after \(n\) terms. The chosen arguments \(P/16,2,3\) are greater than one. Thus the fixed-pair selector price is below \(q(1+vP^2)\) with this smaller \(P\), replacing \(48831/2000\) and keeping the uniform marginals, low-shell charge \(36\) and zero frontier of §412. There is no last-window rejection. The directed reserve satisfies
+\[
+ 1-v-mh_1^2(1+vP^2)/2^{129}>3/2^{50},
+ \qquad h_1=111178092336 .
+\]
+The next numerator misses this reserve in the directed estimate. The triangle count therefore still gives legal selector mass \(>3q/2^{50}\), without any independence assumption.
+
+For \(i=o,1\) set \(h_o=111175005638,\ U_i=\lfloor h_iM/2^{64}\rfloor-1\), and \(b_i=E-(M-1)-mU_i-252457460147\), using the unchanged logarithm floor. Since \(U_1<M/16\), the height guard \(b_1>(k-2)M/2\) and the first-hit guard \(w_1-1>4D_0+3k+1\) with \(w_1=4D_0+4+a(M+2)-mU_1\) still hold. Keep \((w_1-j,w_1-j+g)\) for \(0\le j\le2,1\le g\le4\). The same arithmetic acceptance and legal reserve give \((7163/100)2^R\) retained nonperiodic seeds per pair at \(R=155796847125506982837\), with height at most \(t2^{b_1-j+g-4}\). The first long exponent is still at least \(4D_0+4\); the raw clock bounds for §413's protected short tree are unchanged. With \(\mathfrak m=1226849/10^{21}\) and \(K_{\rm weak}<(3665609/10^6)2^{33}\), the base coefficient remains \(350165/10^7\). So for every positive integer \(N,t\) with \(3\nmid t\), the exact target-dependent count improves from
+\[
+ \left\lfloor\frac{350165\Lambda_9(t)\cdot21N}{10^7t^2 2^{158+2b_o-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{350165\Lambda_9(t)\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor .
+\]
+Here \(\Lambda_9(t)\) is exactly §413's protected coefficient, including its stronger nonperiodic and fixed-point variants. The uniform coefficient \(351096\) in place of \(350165\Lambda_9(t)\) holds on both sides. At any positive unit target \(p\), the base denominator \(D=10^7 2^{158+2b_1-R}/(350165\cdot21)\) gives zero floor below \(N=pD\). At or above onset \(N/32768>p2^{b_1+B_{\rm reach}}\) by \(b_1>(k-2)M/2,\ R<2^{71},\ M>2^{145},\ B_{\rm reach}<2^{139}\); the other disjoint right-open annuli start at \(N/1024,N/32\). In particular \(D>2^{218}\), so §413's fixed small-\(N\) zero-floor case at \(N\le2^{188}t\) and witness-per-cohort floor payment above that cutoff both transfer.
+
+The exact base-two denominator decrease is \(2m(U_1-U_o)>M/19\). Indeed \(U_1-U_o>(h_1-h_o)M/2^{64}-1\); the slope slack \(38m(h_1-h_o)-2^{64}=236270574158381596>0\), times \(2^{145}\), exceeds \(38m2^{64}\). The counts are on distinct positive odd starts \(n<N\) reaching \(t\) under \(C\) (halve evens, \(3n+1\) on odds) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). At \(u=\log(n/t)\) the floors of \(u/\log(4/3)+170\sqrt{u\log u}\), \(3u/\log(4/3)+439\sqrt{u\log u}\), \(3.4881u\) and \(10.46u\) all remain valid. Keep the rounded tower-30 ceiling and separate stronger regimes.
+
+**Narrower scouts, not used in this count.** At \(D_0=200929600000\), a 39-depth grid with four more quarter-steps at \(p=5141,5143,5145,5147\) over 6400 has maximum directed raw gate \(-58716657506179979243293994641/2^{78}\) at nominal \(617121100\). This rejects only the checked grid and period. At \(D_0=200929550000,\ d=225708182106\), keeping the half-step grid instead gives the strictly positive charged gate \(7820990853492726340165/2^{74}\) at nominal \(617121200\), physical \(617121136\). Its exact scout is not a transfer of this section's count.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_log_pair_price_617121250.py | cmp - results/lau-density-log-pair-price-617121250.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, the §404 fixed-pair price reviewer, and Collatz dot 2 for §413's extended phase and protected tree. The exact scalar replay on the pinned §412/413 inputs matched byte for byte. Independent review is pending.
