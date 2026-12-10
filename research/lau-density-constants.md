@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§495), physical width $617120977$ | extended-grid gated indexed overlap, improved directed tree scalar and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§498), physical width $617120976$ | finer-grid gate and matched overlap, improved directed tree scalar and both chain caps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -1427,6 +1427,8 @@ python3 scripts/lau_density_small_reserve_617121041.py | cmp - results/lau-densi
 The replay stops at the exact assignment and new quadratic root, checking its height gain against the prefactor debit. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's Fourier row, §492's tree factor and §496's nonperiodic splice, Kenny Lau, Lyapunov Weaver, and earlier directed-price contributors. Independent review pending.
 
 ## Open steps
+
+§498 closes physical width 617120976 on the finer interior grid, matching the selected row on the repaired deeper grid. The pooled overlap, running-prefix comparison and nonperiodic tree union compose end to end, with uniform log denominator below half of §497's. Next reprice exact overlaps at nominal 617121040 and check nominal 617121039.
 
 §497 tightens the unfiltered overlap root with a $2^{-112}$ reserve and the same exact pair costs, saving more than $627599M/10^{12}$ after the prefactor loss. Both transports and the nonperiodic union compose. The repaired nominal 617121040 gate remains a separate comparison.
 
@@ -18319,3 +18321,60 @@ The preceding matching alternatives were the separate floors of \(\Lambda_L(t)N/
 For all \(N,t\) the full bound still counts distinct positive odd \(n<N\): ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). If nonperiodicity is unknown, use the preceding bound, with no sum across roots asserted. The uniform denominator and tower ceiling \(2^{2^{2^{30}}}\) are unchanged.
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §495's indexed base and the widened tree, the previous clock and first-hit contributors, Kenny Lau and Lyapunov Weaver. The splice and height comparisons are written inequalities. Independent review is pending.
+
+## 498. Close physical width 617120976 on the finer projection grid
+
+Use §490's \(D_0=200929500000,\ d=225708125940,\ \delta_1=24778625940\), selector \((36,11747609622379394)\), twenty-skew propagation and nominal width \(617121040\). The actual long-window width is \(\ell=617120976\). The extra interior depths use denominator \(25600\) and odd numerators 20557 through 20579 in addition to all §490 depths. They certify
+\[
+ (k,J_0,G_*)=(159293816134,496059201,417763801),\quad
+ \delta=S-k-d/2-103+G_*-9=\frac{22147585825185729441}{2^{79}}>0,
+ \quad c=\frac{1758011841846484215633123}{2^{79}}.
+\]
+Here \(G_*=\lfloor J_0+P_{J_0}-S\rfloor\) is the projected floor credit, \(S\) the ordinary assigned sum, and \(P_{J_0}\) the projected sum. The directed low-shell surplus is \(847806552702063815453817641282350434/2^{80}>36\). The interior scan covers \(739126\) shell-legal pieces. A separate replay with §494's corrected empty-middle formula and eight further depths toward \(0.99\) covers \(847619\) pieces and returns the same chosen row and exact savings. The positive witness needs only the interior grid; no monotonicity in width or assumption about the extra deep options is used.
+
+With \(J_c=1431\), the propagation keeps \(Z_{\rm lo}\ge2.86742\cdot10^{-16}\), \(T_{\rm hi}\le4.098\cdot10^{-26}\), \(B_{\rm reach}<2^{139}\), raw accelerated and ordinary coefficients \(169.8074,438.9456\), and raw linear excess at most \(6.936\cdot10^{-18}\). Put \(M=2\cdot3^\ell,\ m=k-5,\ A=4D_0+4,\ r_0=3^{67}/(4900000000\,2^{74})\). The assigned top savings before charge are
+\[
+ p_*=\operatorname{raw\_gate}+k+d/2+103-J_0
+ =328406899154469361387122012024252753/2^{80}.
+\]
+Take \(P=244148111/10^7>3^c\), \(x=\delta L_-\) with §435's lower log bound, \(v=[r_0\sum_{i=0}^{16}x^i/i!]^{-1}\), and the §430 pooled price \(T=m(1+v)+v(P^2-1)p_*/c\). The scalar replay gives
+\[
+ 1-v-h^2T/2^{129}>512/2^{48},\qquad h=142698049956,
+\]
+with the inequality failing at \(h+1\) for this directed pooled price. Take \(U=\lfloor hM/2^{64}\rfloor-1\), so \(0\le U<M/16\). The twelve endpoint pairs, first-hit guards and one possible periodic deletion from §490 carry over at \(w=A+(k-2)(M+2)-mU\). In particular \(w-1>4D_0+3k+1\), \(2b>(k-2)M\), \(b<kM\), with
+\[
+ b=A+1+(k-1)(M+2)-(M-1)-mU-252474725169,
+\]
+using the exact last integer \(\lfloor k\log_2 3\rfloor\).
+
+For \(W_e=\lfloor M/2^e\rfloor\), \(e=44,\ldots,47\), charge \(26q(W_e+6)/M\) by the fixed-first price \(1+vP<26\). The unfiltered row charges zero. Keep \(q>r_0^2 3^{-206}\), arithmetic acceptance \((3/2)3^{-k}\) and \(Q=(k-2)\ell-k-206=98303555122850568492\). The replay gives \(f=\lfloor Q\log_2 3\rfloor=155807448557293260599\), \(Q\log_2 3-f>223/1000\), \((11671/10000)^{1000}<2^{223}\). Thus \(3^Q>(11671/10000)2^f\). With \(R=k-2-48+f=155807448716587076683\), each pre-deletion coefficient exceeds \(F_e+2^{-14}\) in units \(2^R\), so \(R\ge14\) pays one deletion and leaves \(F_e2^R\) seeds per pair. Round down §490's identical 32-annulus coefficient \(K_{32}F_e\), using net mass \(>2867419999/10^{25}\), to \(\beta_e\):
+
+| cutoff exponent \(e\) | \(F_e\) | \(10^9\beta_e\) |
+| --- | ---: | ---: |
+| none | \(8992611/10000\) | 24014716 |
+| 47 | \(8079299/10000\) | 21575721 |
+| 46 | \(7165987/10000\) | 19136727 |
+| 45 | \(2669681/5000\) | 14258735 |
+| 44 | \(1686113/10000\) | 4502755 |
+
+**Counts and clocks.** Set \(D_e=2^{158+2b-R}/(21\beta_e)\). For every pair of positive integers \(N,t\) with \(3\nmid t\), take the maximum of the entire preceding bound and
+\[
+ \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{D_\varnothing t^2}\right\rfloor,\quad
+ \max_{44\le e\le47}\left\lfloor\frac{4^{r_e}N}{D_e t^2}\right\rfloor,\quad
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D_\varnothing p_{j_a}^2}\right\rfloor.
+\]
+Here \(L=2^{50}\), \(\widehat\Lambda\) is §488's full unlifted tree, \(G_{L+1}\) is §460's disjoint dyadic cohort and \(r_e=\min(v_2(t),A+W_e,J^+(N,t))\) with §464's mantissa cap. Keep the same \(p_{j_a}=(2/3)^{j_a}(t+1)-1\) and §496 cap definitions. For odd part nonperiodic under Syracuse also include both \(\lfloor F_{j_a}(t)N/(D_\varnothing t^2)\rfloor\) with §496's exact union numerator, since the shared-subtree argument uses only the same long-label bound and reach guards. Different rows are alternatives by maximum, not added.
+
+For every \(e\), \(21\beta_e<1,\ R<2^{71},\ M>2^{240}\) and the height bounds above give \(\log_2D_e>2M,\ \log_2D_e-b>M/2+AL+B_{\rm reach}+162\), with \(AL<2^{90}\). Positive floors activate all required annuli by §§490 and 496, including constituent censuses whose own floors would vanish. At zero floor no witnesses are needed. The prefix row has a first exponent at least \(A+W_e\), meeting its cap and the unchanged ordinary lift argument. The direct and transported trees use the same §§473, 480 and 496 slack; the union uses the same bound \(F_{j_a}(t)<t2^{3L+2}\). The count is of distinct positive odd \(n<N\). For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\) and reaches the odd part within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+**Uniform denominator comparison.** With \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\) from §§484, 488 and 492, the uniform floor goes from \(\lfloor N/(D_{A,2}t^2)\rfloor\) in §497 to \(\lfloor N/(D_A t^2)\rfloor\), where \(D_A=D_\varnothing/c^+\). The new \(\log_2D_A\le\log_2D_\varnothing<(4k+1)3^\ell\) uses \(b<kM\) and \(21\beta_\varnothing>2^{-10}\). The §497 signed height at \(\ell+1\), with all \(U_i<M_o/16\) and \(M_o=2\cdot3^{\ell+1}\), satisfies \(b_2>(7/8)(k_o-2)M_o\) by its height formula. Thus the logs of both \(D_2\) and \(D_{A,2}\) exceed \(3(k_o-2)3^{\ell+1}\), since \(k_o=159287782976,\ R_o<2^{71}\), and \(21\beta_2c^+<2\). The scalar replay gives \(2(4k+1)<9(k_o-2)\), proving the new uniform log is less than half the previous one. Likewise \(9(k_o-2)-3>4k+1\) gives \(\log_2(D_2/D_\varnothing)>M_o/2\). The old §493 running lift is already paid by the §495 unlifted base (and hence §497's smaller one); the new unlifted root continues to dominate it. The direct, transported and nonperiodic-union matched floors use the same numerators with smaller base denominator. Integer floors can coincide at small \(N\); strictness holds whenever the real arguments differ by at least one. All older and stronger regimes stay in the maximum. The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_fine_grid.py 617121040 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-fine-grid-617121040.json
+python3 scripts/lau_density_fclosing_fine_empty_interval.py 617121040 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-fine-empty-interval-617121040.json
+python3 scripts/lau_density_fclosing_selected_census_617121040.py | cmp - results/lau-density-fclosing-selected-census-617121040.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the §497 baseline, §435's selector and the indexed and running census, and Kenny Lau, Lyapunov Weaver and the earlier projection, first-hit and clock contributors. The two full scans agree on the selected row but not on the number of checked pieces. The scalar replay matched byte for byte. Independent proof review is pending. Next reprice the exact pairs at this width and compare the next narrower width on the same grid.
