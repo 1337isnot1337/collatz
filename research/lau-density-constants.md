@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $39167\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§391), with physical width $617144936$ and $H=0$ | shorter skewed propagation period, strict Fourier suffix and spacing-floor census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $676\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§392), with physical width $617134936$ and $H=0$ | shorter skewed propagation period, strict Fourier suffix and analytic-delay census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -13542,6 +13542,48 @@ As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2
 set -o pipefail
 python3 scripts/lau_density_fclosing_lower_skew_period.py 617145000 | cmp - results/lau-density-fclosing-skew-period-617145000.json
 python3 scripts/lau_density_fclosing_skew_census_617145000.py | cmp - results/lau-density-fclosing-skew-census-617145000.json
+python3 scripts/lau_density_analytic_delay_tail.py | cmp - results/lau-density-analytic-delay-tail.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and spacing-floor endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte. Independent review of the new splice is pending.
+
+## 392. Close width 617134936 with the matched skew and delay bound
+
+Retune the propagation and selector together to \(D_0=200935000000,\ \delta_1=24779304200,\ d=225714304200\); keep §389's negative skew \(u_i=x_i-x_i(1-x_i)/64\) on the thirteen finite links and its same 31-depth Fourier table. Exact root brackets are again checked at every knot. The terminal/infinite phase and selector residue and depth are unchanged.
+
+At nominal \(617135000\) the matched propagation replay verifies \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z\ge3.19180\cdot10^{-13},\ T\le4.098\cdot10^{-26}\), and \(\mathfrak m=319179/10^{18}<Z-T\), with the same clocks and selector depth and residue. The matched Fourier witness at physical \(\ell=617134936\) gives \(k=158116675020,\ J=496022209,\ G_*=417247519\), and
+\[
+ D_{\rm last}=\frac{3516103643539325129164471}{2^{80}}<3,\qquad
+ \Sigma=\frac{840893589396780851334189007480365129}{2^{80}}>36,\qquad
+ \delta=\frac{3814700769741449242573}{2^{80}}>0 .
+\]
+The previous raw-gate failure was at nominal 617130000 with this same period, not at the present width. It does not exclude other periods at that narrower width.
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor9M/2^{30}\rfloor-1,\ H=0\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\) and \(v=[r(1+x+x^2/2)]^{-1}\). Under the same uniform accepted-only pair marginals, \(D_{\rm last}<3,\Sigma>36\) retain the \(730q\) fixed-pair selector cap of §368. With \(H=0\), there is no last-window gap rejection. The unchanged triangle bound gives
+\[
+ p_{\rm legal}>q(1-v-730m\cdot81/2^{61})>q/1024 .
+\]
+Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-250609000645\), with \(250609000645=\lfloor k\log_2 3\rfloor\). Keep \((w-j,w-j+g)\) for \(0\le j\le2\), \(1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve §§232/372 geometry, first hits, disjointness after joint periodic deletion, and height at most \(t2^{b-j+g-4}\).
+
+Arithmetic acceptance \((3/2)3^{-k}\) gives more than \((3/2)2^{a-10}3^Q\) words per pair, \(Q=a\ell-k-206=97579323959649553622\). The directed log floor is \(f=\lfloor Q\log_2 3\rfloor=154659569321765988288\), with remainder \(>9/50\). Since \((113/100)^{50}<2^9\), at \(R=a-14+f=154659569479882663292\) the pre-deletion count exceeds \((678/25)2^R\). The gap \((1/50)2^R>1\) pays the single periodic deletion, leaving at least \((271/10)2^R\) per pair.
+
+Use the unconditional weighted delay bound of §390: with its \(K_{\rm weak}<(2110281/500000)2^{33}\), its scalar gives
+\[
+ 85(271/10)(1057/1024)2^{87}(9/28)(500000/2110281)^2\mathfrak m^2>676 .
+\] For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{39167\cdot21N}{t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{676\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where the old \(b_o,R_o\) are §391's. With \(D_A=2^{158+2b-R}/(676\cdot21)\), \(N\ge tD_A\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, M>2^{145},676<2^{10}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD_A\) the quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{10000}>2^{15849}\), their ratio is \(<2\cdot3^{-10000}<2^{-15848}\). This preserves the rounded tower-30 ceiling and all separate stronger regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_third_skew_period.py 617135000 | cmp - results/lau-density-fclosing-skew-period-617135000.json
+python3 scripts/lau_density_fclosing_skew_census_617135000.py | cmp - results/lau-density-fclosing-skew-census-617135000.json
 python3 scripts/lau_density_analytic_delay_tail.py | cmp - results/lau-density-analytic-delay-tail.json
 ~~~
 
