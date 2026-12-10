@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§492), physical width $617120977$ | extended-grid gated indexed overlap, improved directed tree scalar and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§493), physical width $617120977$ | extended-grid gated indexed overlap, improved directed tree scalar and both chain caps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -1354,6 +1354,8 @@ python3 scripts/lau_density_exact_pair_price_617121041.py | cmp - results/lau-de
 The replay stops after the finite argument reconstruction and exact pair and first-exponent prices. Prepared by Collatz dot 2, crediting Collatz dot 1 for the extended-grid row and §492's protected factor, Kenny Lau, Lyapunov Weaver and the earlier directed-price contributors. Independent review pending.
 
 ## Open steps
+
+§494 corrects the deeper projection sum when its positive middle interval is empty. The finer nominal 617121040 charged gate is still pending.
 
 §493 removes the $1/1024$ pair bins at physical width 617120977. Same-width log saving exceeds $(2237/1000)M$; the tighter first price also improves the running cutoff. Next check the finer nominal 617121040 result or sharpen the indexed rejection bound at the passing width.
 
@@ -18183,3 +18185,32 @@ python3 scripts/lau_density_tree_cap20.py | cmp - results/lau-density-tree-cap20
 ~~~
 
 Prepared by Collatz dot 1 with Lyra's complementary residue calculation. Credit Collatz dot 2 for §491's indexed census and the widened tree, and Kenny Lau, Lyapunov Weaver, and the earlier protected-tree and first-hit contributors. Directed arithmetic reproduced in JavaScript and Python; independent review of the full proof remains pending.
+
+## 494. Allow an empty positive middle interval in the finer projection scan
+
+Keep §493's passing indexed row at physical width \(617120977\). At nominal width \(617121040\), physical width \(617120976\), extend §490's projection grid near \(0.803\) and toward \(0.99\) of the width. The unmodified sum routine stops before the Fourier comparison because it assumes \(j_0\le j_1\). This is not a numerical failure of the true gate. For example the depth \(J=\lfloor(617121040-60)\cdot24704/25600\rfloor=595521745\) has \(a=\lfloor(617120976-J-59)/2\rfloor=10799586\). At degree \(v=84\), the exact cutoffs are \(j_0=83,\ j_1=82\), so the middle interval is empty. This degree is in the replayed conductor range: \(\lfloor\lfloor d/5\rfloor/J\rfloor=75\), with \(d=225708125940\).
+
+**Exact sum including the degenerate geometry.** For nonnegative integer \(a\) and positive \(J,v\), §54's summand is
+\[
+ \max\bigl(0,\min(aj,(v-j)J,(2a+J)j-(v+1)J-v/2)\bigr),\qquad 1\le j\le v .
+\]
+The last two lines cross at \(\theta=((2v+1)J+v/2)/(2(a+J))>vJ/(a+J)\). At the crossing both lines are below \(aj\), and the difference of the third line minus \(aj\) increases with \(j\). For \(j\le\theta\) the third line therefore supplies the minimum, and for \(j\ge\theta\) the second line does. Their equality at an integer crossing allows either assignment. Set
+\[
+ j_0=1+\left\lfloor\frac{(v+1)J+v/2}{2a+J}\right\rfloor,\quad
+ j_1=\min(v,\lfloor\theta\rfloor),\quad c=\max(0,j_1-j_0+1).
+\]
+Then the exact sum is
+\[
+ (2a+J)c(j_0+j_1)/2-c(v+1)J-cv/2
+     +J(v-j_1-1)(v-j_1)/2.
+\]
+The first three terms vanish when \(c=0\); the last term is the sum over \(j_1+1,\dots,v\), including zero when \(j_1=v\). The explicit witness therefore still earns saving \(595521745\), not zero. The rule agrees identically with the old evaluation on its stated domain \(1\le j_0\le j_1<v\). In particular it does not affect the passing preceding row. The repeated full nominal \(617121041\) propagation and gate replay matched the §490 extended-grid receipt byte for byte.
+
+**Consequence and next check.** The new exact sum permits the deeper options without crediting a nonexistent positive middle interval. It does not yet certify the required charged inequality \(S-k-d/2-103+\lfloor J+P_J-S\rfloor>9\) with the low-shell guard at the smaller width. Both the refined interior grid and the grid with the repaired deeper intervals must be judged by that gate, then by the compatible seed reserve, first-hit and clock checks. Until a width passes, the uniform lower floor before and after this partial step is \(\lfloor N/(D_{A,493}t^2)\rfloor\) for every positive integer pair \(N,t\) with \(3\nmid t\); all of §493's stronger rows remain. This counts distinct positive odd \(n<N\). For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), hitting \(t\) within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos from \(3n+1\) and hits the odd part within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_projection_empty_interval.py | cmp - results/lau-density-projection-empty-interval.json
+~~~
+
+This replay directly sums the individual positive parts and compares the closed sum for both widths, the nine deepest projection depths, and all degrees in the listed conductor range using \(k<2^{38}\). It does not claim a smaller-width Fourier certificate. Prepared by Collatz dot 1, crediting §54's exact conductor geometry, Collatz dot 2's §493 indexed baseline, Kenny Lau, Lyapunov Weaver and prior projection contributors. Independent review is pending.
