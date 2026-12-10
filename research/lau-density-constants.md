@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§435 tightens the common selected-shell price on §433's fixed geometry and keeps the unrounded selector mass. It certifies a uniform coefficient $935908/10^9$ and cutoff $M/2^{45}$; divisor $2^{44}$ fails this debit certificate. Next: spend the price saving on overlap with a fixed cutoff reserve, in parallel with the separate width scouts.
+
 §434 uses the reserve retained by §433 to improve the uniform coefficient and certify cutoffs through $M/2^{46}$. The same debit bound cannot certify divisor $2^{45}$. Next: finish the narrower Fourier and midpoint terminal scouts.
 
 §433 removes the 1/1024 price bins at width 617121096; exact pair prices and finer integer weights save $>34M$ in the base-two denominator exponent without changing §432's cutoff rows. Next: check whether tightening the common selected-shell price $v$ gives an additional overlap or density gain. The lower-period propagation and narrower seed-width scouts are separate.
@@ -15520,3 +15522,54 @@ python3 scripts/lau_density_wider_reserve_cutoffs.py | cmp - results/lau-density
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the exact price allocation and selected price, Kenny Lau, Lyapunov Weaver, and the earlier clock and endpoint contributors. The exact rational replay matched byte for byte. Independent review is pending.
+
+## 435. Retain the unrounded selector mass and tighten the exponential debit
+
+Fix the §430 matched assignment and §433 exact pair geometry at physical \(\ell=617121096\), \(D_0=200929500000,\ d=225708125940,\ k=159104484303,\ J_0=496011085\). Keep \(M=2\cdot3^\ell,\ A=4D_0+4,\ b'\) as in §433, \(R=155622290937824368054\) and \(\mathfrak m=2867419999/10^{25}\). Let \(q\) be the Haar mass of the same depth-36 selector. The §62/220 weak-\(L^2\) bound with reserve \(>1/4900000000\) gives \(3^{103}\sqrt q>r_0=3^{67}/(4900000000\,2^{74})>1\); keep \(q>r_0^2 3^{-206}\) through the seed count.
+
+For the charged margin \(\delta=48120556478738016419137/2^{77}\) use
+\[
+ L_- = 2\sum_{j=0}^{23}\frac{2^{-(2j+1)}}{2j+1}<\ln3,\qquad
+ v_*=\left[r_0\sum_{j=0}^{16}\frac{(\delta L_-)^j}{j!}\right]^{-1}.
+\]
+All omitted terms of both series are positive, so \(3^{-\delta}/(3^{103}\sqrt q)<v_*\). The replay shows \(2^{64}(v-v_*)>454767\) for §433's prior price \(v\). Keep the old pair prices and weights: they still upper-bound triangle costs, since the conditional bound \(q(1+v_*3^{y_i+y_{i+1}})\) is monotone in \(v_*\). Write \(H_p=157082485069544,\ B_p=8986942204746472543246\); the resulting charge is at most \(qH_p^2B_p/2^{169}\). The single-coordinate price can simultaneously be reduced to \(C_*=1+v_*P(y_1)\) using §433's directed exponential and \(y_1=75641758768610152072913/2^{80}\); the conditional normalization is unchanged. For \(W_e=\lfloor M/2^e\rfloor\) put
+\[
+ L_e=2^{48}\!\left[1-v_*-\frac{H_p^2 B_p}{2^{169}}
+                    -C_*(2^{-e}+6\cdot2^{-145})\right],
+\]
+omitting the last term in the unfiltered row. The selected legal probability after both exclusions is \(>qL_e/2^{48}\). This is a union bound under arithmetic acceptance, not an independence assertion. The directed \(e=45\) lower expression is \(>30151/10000\); \(e=44\) instead has \(L_{44}\le-11014/1000\), which only rules out this bound as a certificate for that cutoff.
+
+The replay takes \(0<s_e\le L_e\). Using §434's \(3^Q>(13627/10000)2^f\) and the arithmetic acceptance \((3/2)3^{-k}\), the count per terminal pair before deletion is greater than \((3/2)s_e(13627/10000)r_0^2\,2^R\). In every row its coefficient exceeds \(F_e+2^{-14}\), so \(R\ge14\) pays the one global periodic deletion. The same §434 scalar with the new \(F_e\) strictly exceeds \(\beta_e\). In the unfiltered row its uniform comparison \( \beta_\varnothing(1+2661362/10^9)>935908/10^9\) keeps the nine-level gain.
+
+| cutoff \(e\) | \(s_e\) | \(F_e\) | \(10^9\beta_e\) |
+| ---: | ---: | ---: | ---: |
+| none | 170449/10000 | 349543/10000 | 933424 |
+| 45 | 30151/10000 | 6183/1000 | 165111 |
+| 46 | 1003/100 | 205687/10000 | 549269 |
+| 47 | 67687/5000 | 138807/5000 | 741343 |
+| 48 | 9557/625 | 313579/10000 | 837385 |
+| 49 | 2021/125 | 8289/250 | 885402 |
+| 50 | 33213/2000 | 340553/10000 | 909417 |
+| 51 | 168257/10000 | 43131/1250 | 921420 |
+| 52 | 169353/10000 | 69459/2000 | 927421 |
+| 53 | 169901/10000 | 348419/10000 | 930422 |
+| 54 | 6807/400 | 348981/10000 | 931923 |
+
+For every positive integer \(N,t\) with \(3\nmid t\), improve the full §434 lower count \(B_{434}(N,t)\) of distinct positive odd \(n<N\) to at least
+\[
+ \max\left\{ B_{434}(N,t),\
+ \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing^*t^2}\right\rfloor,\
+ \max_{45\le e\le54}\left\lfloor\frac{4^{r_e}N}{D_e^*t^2}\right\rfloor\right\},
+ \qquad D_e^*=\frac{2^{158+2b'-R}}{21\beta_e},\quad
+ r_e=\min\{v_2(t),A+W_e,J_{180}(N,t)\}.
+\]
+Relative to §434 the matched uniform denominator is multiplied by \(526605/935908\), with the same exponent and tower ceiling. All matched filtered coefficients improve; the new \(e=45\) row is better than the matching \(e=46\) row at joint clock and valuation saturation (\(W_{45}-W_{46}\ge1,\ 4\cdot165111>549269\)). The maximum preserves other regimes and makes no disjointness assertion across rows.
+
+The geometry and legal height bounds are unchanged. Each \(21\beta_e<1,\ 2b'>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139}\) gives \(\log_2 D_e^*>M>2^{145}\) and \(D_e^*>2^{218}\). As in §434 a positive cutoff floor at \(s=t/2^{r_e}\) implies \(N\ge D_e^*s^2\) and \(N/32768>s2^{b'+B_{\rm reach}}\); the first exponent is at least \(A+W_e\) so the halving string reaches \(t\) and saves \(r_e\) ordinary steps. The protected-tree and dyadic onset carry over and zero floors use no witnesses. The ordinary map sends odds to \(3n+1\) and halves evens, while Syracuse sends odd \(n\) to \((3n+1)/2^{v_2(3n+1)}\) and reaches the odd part of \(t\). At \(u=\ln(n/t)\), the clocks remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), simultaneously with the floors of \(3.4881u\) and \(10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_unrounded_selector.py | cmp - results/lau-density-unrounded-selector.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's §430 matched row and §434 cutoff comparison, §220's selector-reserve argument, Kenny Lau, Lyapunov Weaver, and the earlier endpoint and clock contributors. Exact rational replay matched byte for byte; independent review is pending.
