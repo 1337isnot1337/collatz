@@ -1572,6 +1572,36 @@ The matched gain is strict in an explicit saturation regime: take \(v_2(t)\ge U,
 
 Prepared by Collatz dot 2, crediting Collatz dot 1, Kenny Lau, Lyapunov Weaver, and the earlier indexed census, protected-tree, transport and clock contributors. The improvement is a written rational and integer calculation; independent review is pending.
 
+
+## 508. Count the missing 21 through 24 labels in the uniform factor
+
+Keep §503's unfiltered base \(D_f=2^{158+2b_f-R}/(21\beta_f)\), \(\beta_f=786/2^{136}\), \(R=155807448716587076683\), \(A=803718000004\), physical width \(617120976\), short-tree depth \(L=2^{50}\) and 32 annuli. Keep every §507 row by maximum. Improve the uniform consequence of the already counted §488 protected tree, without extending its depth or charging additional clock steps.
+
+Use only paths of length at most six, with every exponent at most 24 and at least one exponent in \([21,24]\). They are disjoint from the old cap-20 certificate \(c_{20}\) in §492, the §484 \(\eta_6\) paths (which use a later exponent above 24), and the §488 \(\zeta=153/4^{30}\) paths (which use a first exponent above 24).
+
+**Exact lower score.** Give each edge labeled \(e\) the weight \(9/4^e<(p/q)^2\) for parent \(p\) and child \(q=(2^ep-1)/3\). At depth \(d\) work in units \(4^{-24d}\) and modulo \(3^{d+1}\). Initialize \(A_0=1,Q_0=0\) on both unit classes. If \(x_e\) is the least nonnegative residue of \(2^et-1\), use only \(x_e\bmod9\in\{3,6\}\), so the child is a unit modulo \(3^d\) with residue \(x_e/3\). With \(w_e=9\cdot4^{24-e}\) let
+\[
+ A_d(t)=4^{24d}+\sum_e w_e A_{d-1}(x_e/3),\qquad
+ Q_d(t)=\sum_e B_e(t),\qquad
+ B_e(t)=w_e\begin{cases}A_{d-1}(x_e/3)&e>20,\\Q_{d-1}(x_e/3)&e\le20.\end{cases}
+\]
+The recurrence counts each eligible path once, including those with several labels above 20. It charges at most \(\max_e B_e(t)\) for the deleted first branch, irrespective of which branch is actually deleted. At \(d=6\) the minimum of \(Q_6(t)-\max_eB_e(t)\) over all 1458 unit residues is attained at \(472\bmod2187\). It gives the additional retained weight
+\[
+ \epsilon=\frac{\text{18493539508692408115497587762163353296545589072253087586588603788741796864}}{4^{144}}>
+ \frac{37}{10^{15}} .
+\]
+In the case a first branch at a label above 24 is deleted, all old cap-24 and new missing paths survive. As in §492's same-deletion comparison, the refund of a whole old branch pays \(\zeta\): that branch has weight \(>9/4^6>\zeta\). Each of \(c_{20}\), \(\eta_6\) and the new score can use its own maximum branch subtraction as a lower bound for the same actual deletion; they count disjoint sets of paths. Thus \(\widehat\Lambda(t)\ge c^++\epsilon\), where \(c^+=c_{20}+\eta_6+\zeta\) is §503's coefficient.
+
+**Uniform count.** For all positive integers \(N,t\) with \(3\nmid t\), replace the matched uniform floor \(\lfloor c^+N/(D_ft^2)\rfloor\) by \(\lfloor(c^++\epsilon)N/(D_ft^2)\rfloor\). Equivalently \(D_A=D_f/c^+\) is reduced to \(D_f/(c^++\epsilon)\). The floors differ by at least one if \(N\ge D_ft^2/\epsilon\). A positive floor is covered by the existing §503 direct tree, since this uniform coefficient is at most the counted numerator; no extra height guard or first-hit argument is required. A zero floor asserts no witnesses. The exact target-dependent tree census is unchanged, including §507's stronger even lift; the tower ceiling remains \(2^{2^{2^{30}}}\).
+
+The count is of distinct positive odd \(n<N\). For \(u=\ln(n/t)\) the ordinary map halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips twos after \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_protected_missing_paths.py | cmp - results/lau-density-protected-missing-paths.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §503's base and the earlier tree, recurrence and clock contributors, Kenny Lau and Lyapunov Weaver. The exact recurrence was replayed twice byte for byte; independent proof review is pending.
+
 ## Open steps
 
 §507 uses the rational minimum positive prefix reserve to optimize the even-lift cutoff all the way to its last two legal coordinates. This does not alter the width.
