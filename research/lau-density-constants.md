@@ -759,7 +759,62 @@ python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121050
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's indexed closure, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor and propagation contributors. Exact diagnostic and duplicate replay only; not an independent review of the density proof.
 
+## 479. Recover one selected gap intersection at physical width 617120986
+
+Keep the §477 row at nominal width \(617121050\), physical \(\ell=617120986\), \(M=2\cdot3^\ell\), \(k=159185413514\), \(J_0=496010996\), \(A=803718000004\), \(R=155701421162200013906\) and charged margin \(\delta=453278803719454439912047/2^{79}\). Keep its selector, directed coefficient \(v\), exact adjacent-pair prices \(C_i=1+vP(y_i+y_{i+1})\), weights \(z_i=\lfloor 2^{100}/C_i\rfloor\), sum \(B=\sum_i z_i\) and quadratic price \(\mathcal T=\sum_i C_iz_i^2\) on \(2\le i\le k-4\). Let \(H_o=51605755265640541246925404588212101\) be the §477 index. No Fourier width, histogram, selector mass lower bound or clock changes.
+
+**Selected intersection.** For the two gap-rejection triangles \(A_3,A_5\) the relevant atoms are respectively exponent coordinates \((3,4)\) and \((5,6)\). With these four fixed, the conductor zeros still come from windows 1 and 2 and windows \(J_0+1,\ldots,k-2\): their intervals join since \(6\le J_0<\ell\). The first exponent's mod-3 balance is unchanged. Thus the §465 proof of the joint uniform marginal under arithmetic acceptance \(E_k\) applies here, with both the \(E_{J_0}\) and \(E_k\) normalizations unchanged. As in §465, the §63/423 projected cell argument can be bounded by omitting the assigned factors at the four frozen coordinates (the low-shell estimate uses none of these factors). This gives, with \(Y=y_3+y_4+y_5+y_6\) and selector event \(G\) of Haar mass \(q\),
+\[
+ \Pr(G\mid E_k,\text{fixed atoms})\ \ge\
+ q\left(1-\frac{3^{Y-\delta}}{3^{103}\sqrt q}\right)
+ \ \ge\ q\gamma,\qquad \gamma=1-vP(Y).
+\]
+Use \(q>r_0^23^{-206}\) and the directed §475 \(v\ge 3^{-\delta}/r_0\) and \(P(Y)\ge3^Y\) for the last inequality. This is the same bracket that failed at §465's earlier charged margin; the new result does not assume independence after selection. Reconstruction at the new row gives the four \(2^{80}y_i\) numerators \(\text{75641610380285040897460, 75641610380285040897460, 75641610380285040897460, 75641610380285040897460}\), and verifies \(\gamma\ge\text{465471020648}/2^{40}>1/4\).
+
+For \(H\ge H_o\), use \(U_i=\lfloor H z_i M/2^{232}\rfloor-1\) and \(a_i=U_i(U_i+1)/(2M^2)\). The arithmetic-conditional intersection mass is \(a_3 a_5\) by the fixed-four marginal. With \(\lambda_i=H_o z_i/2^{232}\) on \(i=3,5\), the replay verifies \(\lambda_i>2^{-239}\), and \(M>2^{240}\) gives \(U_i/M\ge\lambda_i-2/M>\lambda_i-2^{-239}\). Hence the selected intersection saves at least \(q\beta\), where
+\[
+ \beta=\frac{\gamma}{4}\big[(\lambda_3-2^{-239})(\lambda_5-2^{-239})\big]^2,
+ \qquad \beta\ge\text{57025481919845656}/2^{128}.
+\]
+Use exact inclusion-exclusion only within \(A_3\cup A_5\), then the ordinary union bound on that group and all other triangles. In particular other triangles can overlap these four coordinates; they are not assumed independent or used for additional intersection deductions.
+
+**Spend the group credit at fixed seed mass.** Choose the largest integer \(H\ge H_o\) with
+\[
+ (H^2-H_o^2)\mathcal T/2^{465}\le \beta.
+\]
+The exact replay gives \(H=\text{51605755265640541246933099173323190}>H_o\) and failure at \(H+1\) for this directed credit. After paying all triangles by their existing upper prices and deducting the one group credit, the selected mass before first-prefix filtering is at least
+\[
+ q(1-v-H^2\mathcal T/2^{465}+\beta)
+ \ \ge\ q(1-v-H_o^2\mathcal T/2^{465}).
+\]
+Thus we retain §477's *actual* reserve, not just its lower envelope: the same filtered seed \(F=\xi 2^{-65}\), multiplier \(\alpha=2215579/1048576\), unfiltered seed \(F_0=\alpha F\), first price \(1469199841/10^9\), cutoff \(W=\lfloor104112211995M/2^{150}\rfloor\) and one deletion all still fit. The replay checks \(0<Hz_i<2^{228}\), so \(0\le U_i<M/16\) and the twelve terminal pairs, first and last unshortened windows, and same height guards follow as in §477. The new \(b=A+1+(k-1)(M+2)-(M-1)-\sum_i U_i-252302911081\) keeps \(2b>(k-2)M\).
+
+Set \(D=2^{158+2b-R}/(21K_{32}F)\) and \(D_{\rm un}=D/\alpha\) with the same \(K_{32}\) as §477. Let \(D_{{\rm un},o}\) be the old base. The twice-height gain before rounding is \(gM\), where \(g=2(H-H_o)B/2^{232}\); the replay proves \((g-\sigma/2^{120})2^{240}>4(k-5)\) for \(\sigma=\text{47002427012757430424}\), paying all overlap floors in both rows. The seeds and the §476 factor \(c_{\rm tree}+\eta'\) are identical. Consequently
+\[
+ \log_2(D_{A,o}/D_A)=\log_2(D_{{\rm un},o}/D_{\rm un})>\sigma M/2^{120},\qquad
+ D_A=D_{\rm un}/(c_{\rm tree}+\eta').
+\]
+There is no cutoff or prefactor loss to compare. This proves a same-width denominator improvement, not a narrower raw Fourier certificate.
+
+**Count at the same clocks.** For all positive integers \(N,t\) with \(3\nmid t\), use the full previous bound \(B_{478}(N,t)\) and replace the two matched §477 floors, which used \(D_{{\rm un},o}\), by the corresponding floors at \(D_{\rm un}\):
+\[
+ \max\left\{B_{478}(N,t),\
+ \left\lfloor\frac{[\widetilde\Lambda(t)+G_{L+1}(t)+\max(0,4^r/\alpha-1)]N}
+                       {D_{\rm un}t^2}\right\rfloor,\
+ \left\lfloor\frac{\widetilde\Lambda(p_j)N}{D_{\rm un}p_j^2}\right\rfloor\right\}.
+\]
+Here \(L=2^{50}\), \(\widetilde\Lambda\) is the §473 widened tree, \(G_{L+1}\) the §460 dyadic term, \(r=\min(v_2(t),A+W-25,J^+(N,t))\) with §464's running cap, and \(p_j=(2/3)^j(t+1)-1\) with §469's divisor-166 cap. Count distinct positive odd \(n<N\); no witnesses are added across rows. Choose one root as in §475 and sum real census terms before a single floor. The new height satisfies \(\log_2D_{\rm un}>2M\) and \(\log_2D_{\rm un}-b>M/2+AL+B_{\rm reach}+162\) by the same \(M/16\) and seed guards as §477, so all required annuli activate at positive floors. Zero floors need no witnesses. The ordinary map halves evens and sends odds to \(3n+1\); its clocks to \(t\) are the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\) with \(u=\ln(n/t)\). Syracuse strips all twos from \(3n+1\); its clocks to the odd part are the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Both clock transports, earlier regimes, and the tower ceiling are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_grouped_gap_617121050.py | cmp - results/lau-density-grouped-gap-617121050.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched Fourier row, propagation and uniform tree factor, and crediting Kenny Lau, Lyapunov Weaver and the earlier projected cell and overlap contributors. Exact compact replay matched byte for byte. Independent proof review is pending.
+
 ## Open steps
+
+§479 recovers a positive selected gap intersection for coordinates \((3,4),(5,6)\), reversing §465's low-margin obstruction on the matched row. It lowers uniform \(\log_2D_A\) by more than \(47002427012757430424M/2^{120}\) with identical seed and lift parameters. Next aggregate nonoverlapping low-loss groups; narrower Fourier scouts remain separate.
 
 §478: physical 617120976 fails on the quarter-step directed envelope; nominal 617121045 and an extended projection grid at nominal 617121040 are the next scans. §477 remains the strongest uniform row.
 
