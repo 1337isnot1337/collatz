@@ -18554,3 +18554,33 @@ For \(2m>L\) on the nonperiodic family and \(N\ge Dt^2\), the new union exceeds 
 All counts are of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) within both floors \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170S(u)\) and \(3.4881u\). The uniform denominator and tower ceiling are unchanged.
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §501's indexed base, the earlier clock and first-hit contributors, Kenny Lau and Lyapunov Weaver. The congruence and clock checks are written inequalities; independent review is pending.
+
+## 504. The repaired projection grid misses physical width 617120975
+
+Keep §498's \(D_0=200929500000,\ d=225708125940\), twenty skews and fixed selector \((36,11747609622379394)\). Use §494's empty-middle correction and §498's deeper grid, but decrease the nominal width from \(617121040\) to \(617121039\), so the physical width is \(617120975\). The directed scan visits 848062 shell-legal pieces on its stated finite depth grid. The largest raw gate over those pieces is
+\[
+ R_{\max}=-2801498357615065465261570491/2^{80},
+ \quad (k,J)=(159412392658,610949770).
+\]
+Here the raw gate is \(R=J+P_J-k-d/2-103\), where \(P_J\) is the directed projected saving before subtracting the last-factor debit \(B\). The piece scan already restricts the low-shell surplus to be nonnegative; requiring the stronger \(>36\) guard can only shrink the set.
+
+The actual charged gate is
+\[
+ S-k-d/2-103+\lfloor J+P_J-S-B\rfloor
+ =R-B-\{J+P_J-S-B\}\le R
+\]
+with \(B\ge0\) and braces denoting fractional part. Thus adjusting the removal debit or integer rounding alone cannot make this fixed table close. Even removing the entire \(103\) charge, and then granting perfect rounding and zero last debit, leaves this raw maximum negative. With \(k,J,d\) and the other charges fixed at any scanned piece, a new saving must exceed \(-R\ge2801498357615065465261570491/2^{80}\) before any rounding. At a particular point with fixed \(S,B\), the exact minimum increment for the strict charged inequality is
+\[
+ \Delta P=\lfloor k+d/2+103-S\rfloor+1-(J+P_J-S-B).
+\]
+It is attained as an algebraic threshold for that point, not guaranteed by a new Fourier bound. The observed peak uses the deepest sampled depth, \(J=1+\lfloor(617121039-60)\cdot25344/25600\rfloor\). New depths or a different projection profile were not ruled out; this is an obstruction for the recorded directed table, not an upper bound on true Fourier savings or on predecessor density.
+
+No count changes. For every positive integer \(N,t\) with \(3\nmid t\), the verified uniform floor remains §503's \(\lfloor N/(D_A^f t^2)\rfloor\), with \(D_A^f=D_f/c^+\), and the full stronger target-dependent maximum remains in force. The maps and both ordinary and Syracuse clocks are unchanged. Next probe depths between the observed peak and the physical width and compare the exact projected saving against the threshold above.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_fine_empty_interval.py 617121039 /tmp/lau-density-exact-skew-root.so
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier projection and propagation contributors, Kenny Lau and Lyapunov Weaver. This is a finite directed calculation from the first successful replay. The repeat replay and independent mathematical review are pending.
