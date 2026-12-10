@@ -2356,6 +2356,34 @@ python3 scripts/lau_density_protected_cap24_deep.py | cmp - results/lau-density-
 
 The replay stops at the full directed root minimum and checks the gain after removing \(\epsilon\). Both outputs matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the indexed §533 base, Kenny Lau, Lyapunov Weaver and the earlier protected-tree and first-hit contributors. Independent review is pending.
 
+## 535. The smaller denominator dominates the matched lift ladder
+
+Keep §533's 320-bit prices and §534's uniform factor \(C_{534}\). Use \(\ell=617120972,\ M=2\cdot3^\ell,\ k=159292666047,\ A'=803717992008,\ R=155806322790954082782,\ L=2^{50}\). No change to Fourier width or raw clock inputs. The comparison here is against the exact **matched** §533/534 rows at this width, not arbitrary older constructions with different labels or target factors.
+
+**An unlifted row at reserve \(2^{-800}\).** Use the §533 multiplier \(v_{320}\) and weights \(z_i=\lfloor2^{192}/C_i^{320}\rfloor,\ B=\sum_i z_i,\ T=\sum_i C_i^{320}z_i^2\). With \(S=2^{960}\), take the largest integer \(H\) with \(H^2<(1-v_{320}-2^{-800})2^{649}S^2/T\). Let \(U_i=\lfloor H z_iM/(2^{324}S)\rfloor-1\). The exact replay checks \(0\le U_i<M/16\) using \(M>2^{1200}\); the strict root gives the stated reserve and the endpoint pairs, first-hit guard and overlap geometry remain valid. In the §531 seed argument \(R>800\) pays the deletion out of \(2^{-32}2^{48-800}\) in the \(2^R\) units. The same \(\xi,K_-\) give \(\beta_{800}=90\cdot2^{-773}\). At the resulting signed height \(b_{800}\), use \(D_{800}=2^{158+2b_{800}-R}/(21\beta_{800})\), taking only the unlifted root.
+
+Let \(D_\rho\) be any of the 57 §533 denominators and \(X_\rho\) its exact weighted cutoff scale, so \(X=HB/(2^{324}S)\) at 800. The replay verifies
+\[
+ \big[2(X-X_\rho)-2^{20-\rho}\big]\,2^{1200}>4(k-5)+800-\rho
+ \quad(\rho=145,\dots,200,400).
+\]
+This pays the cutoff floors and the exact seed price \(\log_2(\beta_\rho/\beta_{800})=800-\rho\). Therefore \(\log_2(D_\rho/D_{800})>2^{20-\rho}M\) on every matched row. At \(\rho=400\) this improves the uniform floor \(\lfloor C_{534} N/(D_{400}t^2)\rfloor\) to \(\lfloor C_{534} N/(D_{800}t^2)\rfloor\), with log gain \(>2^{-380}M\).
+
+**Why even the optimal matched lift loses.** A §519 retained lift has \(r<M/(2^\rho C_{\rm lift})+3<2^{-\rho}M+3\), since \(C_{\rm lift}=2044403335/10^9>1\). Its weight satisfies \(w_r\le4^r\), including \(w_0=1\). Thus \(\max(1,w_r)<2^{2^{1-\rho}M+6}\), and the replay compares \(2^{20-\rho}M>2^{1-\rho}M+6\) from \(M>2^{1200}\). For any fixed admissible §532 mixed trie, put \(P=F+G'\ge1\) with the deduplicated dyadic term. Then \(P-1+w_r\le P\max(1,w_r)\), so
+\[
+ \frac{P-1+w_r}{D_\rho}<\frac{P}{D_{800}}.
+\]
+The time and target caps defining the trie and \(G'\) do not depend on the reserve. This replaces the denominator **and** removes the lift in the matched floor, for every positive integer \(N,t\), \(3\nmid t\), with ordinarily nonperiodic \(t\) for the trie row. The same comparison works for a matched direct-tree numerator \(P\ge1\); no nonperiodicity requirement is added to the existing protected direct-tree row. All independent older counts remain by maximum. This does not assert any advantage over an older numerator that is not admissible at this base.
+
+The same \(2b_{800}>(k-2)M,\ R<2^{71},\ 21\beta_{800}<1\) give \(\log_2D_{800}>2M\) and \(\log_2D_{800}-b_{800}>M/2+2A'L+B_{\rm reach}+162\). The §532 positive-floor onset therefore activates all 32 annuli and preserves the individualized word clocks and dyadic check. Floors can coincide for small \(N\); a zero floor needs no witnesses. The counts are of distinct positive odd \(n<N\): ordinary Collatz (odds \(3n+1\), evens halve) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\); Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling stays fixed.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_uniform_dominates_lifts_617121036.py | cmp - results/lau-density-uniform-dominates-lifts-617121036.json
+~~~
+
+The replay stops after rebuilding the pinned 320-bit prices, verifying the exact reserve-800 root, and comparing the 57 matched scales. Two outputs matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the selector, uncapped trie and uniform tree factor, Kenny Lau, Lyapunov Weaver, and earlier indexed-census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
