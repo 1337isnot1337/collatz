@@ -1798,6 +1798,30 @@ python3 scripts/lau_density_reprice_617121039.py | cmp - results/lau-density-rep
 
 The replay stops after reconstructing the exact pair arguments and checking both directed roots from the published §510 receipt. It matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the verified narrower selector row, pooled census and transport clocks, Kenny Lau, Lyapunov Weaver, and the earlier Fourier and first-hit contributors. Independent proof review is pending.
 
+
+## 515. Bootstrap the protected-tree score separately by residue class
+
+Use §514's paired, replay-matched \(D_i=2^{158+2b_i-R}/(21\beta_i)\), \(\beta_i=3\cdot2^{-112}\), \(R=155807078944530426356\), width \(617120975\), and short-label limit \(A'=803717996004\). This improves only the uniform consequence of the same protected tree, with no additional clocks or annulus requirements. Keep every earlier target-dependent row by maximum.
+
+Let \(S=2^{37}\). Run §492's directed cap-20 recurrence seven stages from the constant leaf \(S\), producing the unpruned score \(T_7(x)\) over unit classes modulo \(3^8\). For \(m=3,9,27,81,243\) set
+\[
+ b_m(p)=\min_{\substack{x\bmod 3^8\\x\equiv p\bmod m}}T_7(x)
+ \qquad(3\nmid p).
+\]
+This uses finite minima over all representatives, so \(b_m(t\bmod m)/S\) bounds from below the real unpruned weight at any bottom target \(t\), not just the least positive representative. Run the same recurrence from those leaves until the root modulus is \(3^{14}\), multiplying the modulus by 3 per stage. At each branch use \(B_e=\lfloor9T(a_e/3)/4^e\rfloor\) for legal labels, as in §492. Round only downward and retain its \(512S\) cap at nonroot stages. At the root subtract the largest directed first-branch score, so the result applies after any one deletion without assuming which branch was deleted.
+
+The corresponding protected minima are \(137805060248,\ 137805064206,\ 137805072973,\ 137805074138,\ 137805074220\), all at residue \(4597594\bmod 3^{14}\). In particular \(m=243\) uses nine further stages above its seven-stage leaves, hence at most 16 edges, below \(L=2^{50}\). It replaces \(c_{20}=137805057776/S\) by \(137805074220/S\), an increase \(16444/S>119/10^9\). All witnesses use only labels \(\le20\), so the previous disjoint increments \(\eta_6,\ \zeta,\ \epsilon\) remain valid, with the same branch-deletion reasoning as §§492 and 508.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the matched uniform floor goes from \(\lfloor c_{\rm new}N/(D_it^2)\rfloor\) to \(\lfloor(c_{\rm new}+16444/S)N/(D_it^2)\rfloor\), where \(c_{\rm new}=c_{20}+\eta_6+\zeta+\epsilon\). Equivalently the uniform denominator becomes \(D_i/(c_{\rm new}+16444/S)\). The floors differ by at least one if \(N\ge SD_it^2/16444\). A positive floor already lies in the §514 direct protected-tree regime, and a zero floor demands no witnesses. The stronger even lift, dyadic cohorts, and prefix-tree unions are retained without change. The tower ceiling stays \(2^{2^{2^{30}}}\).
+
+These are distinct positive odd \(n<N\). For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), hitting \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos from \(3n+1\), hitting the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_protected_residue_bootstrap.py | cmp - results/lau-density-protected-residue-bootstrap.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §514 and the earlier directed tree, clock and first-hit contributors, Kenny Lau and Lyapunov Weaver. Both exact replays matched byte for byte; independent mathematical review is pending.
+
 ## Open steps
 
 §514 transfers the exact indexed census to the fully replayed width 617120975 and carries the optimized lift and transport unions with the new short-label limit. Nominal 617121038 is a separate width trial.
