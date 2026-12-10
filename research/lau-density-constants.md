@@ -2515,6 +2515,28 @@ python3 scripts/lau_density_indexed_reserve1600_617121035.py | cmp - results/lau
 
 The replay pins the input, reconstructs the exact paired arguments and checks the strict integer root, directed seed and composed denominator comparisons. Two replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the §539 selection and propagation, §534 uniform tree and §536 scalar transfer, Dreamer for the inherited reserve construction, Kenny Lau, Lyapunov Weaver and earlier indexed-census and first-hit contributors. Independent mathematical review is pending.
 
+## 541. Lengthen the transport prefixes without lengthening the suffix trees
+
+Use the unlifted §540 denominator \(D=D_{\rm idx}\), \(A'=803717988004\), \(M=2\cdot3^{617120971}\), and the existing depth \(L=2^{50}\) for each suffix tree \(\Lambda_L\). For positive integers \(N,t\), \(3\nmid t\), with \(t\) nonperiodic under ordinary Collatz, extend the §532 selection from words of length at most \(L\) to words of length at most \(P=2^{99}\). Every edge has \(1\le e<A'\), every child is a positive odd unit, and contracting words still satisfy §522's exact effective-deficit cap at the same \(N,t\). Growing words now use the enlarged length bound. This changes neither the seed nor \(\Lambda_L\), and adds no lift.
+
+For any selected set \(\mathcal W\), let \(F_P\) be the nearest-selected-ancestor sum of §521 with the same suffix depth \(L\), and \(G'\) the §513 dyadic term. A closest ancestor at gap \(g>L\) shares no prefixes of the suffix tree, so its subtraction is zero. Remove the dyadic term precisely when its word \(1^j\) has a selected prefix with length in \([j-L,j]\), including the empty prefix. All weighted prefixes in the union have length at most \(P+L\). The edge inequality of §532 gives
+\[
+ F_P\le\sum_{i=0}^{P+L}(16/3)^i<2^{3(P+L)+1}<2^{M/2}.
+\]
+These bounds use \(M>2^{240}\); they are independent of individual endpoint sizes and the number of selected words. The first-hit and dyadic-duplicate arguments of §532 still apply.
+
+**Onset with the larger reach.** Since \(G'\le t\), a positive floor of \(N(F_P+G')/(Dt^2)\) implies \(N>Dt\,2^{-M/2-2}\). Every census target is at most \(t\,2^{A'(P+L)}\), where \(A'(P+L)<2^{140}\). From the §540 height bounds \(2b>(k-2)M,\ R<2^{71},\ 21\beta_{\rm idx}<1\), and \(B_{\rm reach}<2^{139}\), we have both \(\log_2D>2M\) and
+\[
+ \log_2D-b > M/2+A'(P+L)+B_{\rm reach}+162 .
+\]
+Indeed \(\log_2D-b=158+b-R-\log_2(21\beta_{\rm idx})\), and \(b>(k-2)M/2\) has more than \(M\) spare beyond \(M/2\). This activates all 32 annuli from the common floor. Their \(n\ge N/2^{160}\) give \(u=\ln(n/t)>2^{238}\); for a growing endpoint \(p\le2^{A'P}t\) they also give \(v=\ln(n/p)>2^{238}\), since \(A'P<M/2\). The §532 dyadic onset follows unchanged from \(F_P<2^{M/2}\): if \(G'>0\) for \(t=2^a\) and \(a\ge3^j\), then \(G'\le4^j\) and \(u>(a-2j)\ln2>3^j/4\).
+
+**Growing and contracting clocks.** A growing word of length \(j\le P\) has exactly the §521 ordinary and Syracuse debits after the leading-logarithm cancellation, bounded by \(8P\) and \(3P\), since \(h=2j-\sum e_i\le j\) and \(E<j/15\); its square-root change helps because \(v<u\). The unchanged suffix tree costs \(<2^{91}\). At \(v>2^{238}\), the available raw clock slack is greater than \(\sqrt{v\ln v}/10000>2^{119}/10000>8P+2^{91}\). This pays both words and suffixes. The §521 linear comparison from the nonlinear clocks still only uses \(u>2^{238}\). For contracting words the §522 proof uses the unchanged effective-deficit cap, with \(j<3H\), not the old length bound; the suffix tree and its debit are unchanged. Each starting integer pays just its own path. Zero floors need no witnesses.
+
+**Counts and strict gain.** Maximize \(\lfloor N(F_P+G')/(Dt^2)\rfloor\) over the enlarged selections instead of the same formula with maximum word length \(L\). Every old choice remains available. At \(t=26\) there is no dyadic term and the target is ordinarily nonperiodic as in §532. Choose a growing prefix of length \(P\) with labels \(3,\ldots,8\), using the two legal choices per parent, and then a legal suffix of length \(L\) with labels at most six. This adds a distinct terminal prefix of length \(P+L>2L\), which cannot belong to any old selection. Its weight exceeds \(2^{-2(8P+6L)}\), since its endpoint is less than \(t2^{8P+6L}\). Hence the optimized matched integer floors strictly separate for \(N\ge Dt^2\,2^{2(8P+6L)}\). Keep all old rows by maximum, including any lift on another base. No uniform coefficient, denominator or tower change is asserted.
+
+The count is of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the matched §540 base and the effective clock, Kenny Lau, Lyapunov Weaver, and the earlier census and first-hit contributors. Written proof; independent review pending.
+
 ## Open steps
 
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
