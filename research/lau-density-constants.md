@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§429 recovers the full assigned pair histogram at width 617121111 and allocates overlap inversely to the directed price. It saves more than $149000M$ in the §428 denominator exponent and grows its selected cutoff to $\lfloor M/2^{54}\rfloor$. Next: reprice the indexed bins at the next passing narrower seed and test the rounding loss within bins.
+§431 matches the indexed inverse-price allocation to §430's narrower width 617121096, saving more than $100000M$ and enlarging its cutoff to $\lfloor M/2^{54}\rfloor$. Next: measure the price-grid losses and see whether sharper selected and overlap debits enlarge the count at the same width.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -15369,3 +15369,42 @@ python3 scripts/lau_density_fclosing_selected_census_617121160.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the pooled chord, selected debit and phase endpoint, Kenny Lau, Lyapunov Weaver and earlier projected-conductor contributors. Both the full exact GMP replay and the scalar replay matched byte for byte. Independent proof review of the matched composition is pending.
+
+## 431. Reallocate overlaps on width 617121096
+
+Keep the verified §430 twenty-skew and quarter-step row: physical \(\ell=617121096,\ k=159104484303,\ J_0=496011085,\ D_0=200929500000,\ d=225708125940,\ H=0,\ R=155622290937824368054\), with its \(M=2\cdot3^\ell,\ A=4D_0+4,\ m=k-5,\ \delta,\ v\) and \(\mathfrak m=2867419999/10^{25}\). This section changes the overlap and cutoff only; propagation, Fourier width, projected margin and clocks are unchanged.
+
+**Matched indexed prices.** Reconstruct the shortened, running-minimum conductor tables directly at the pinned \((k,J_0)\), using the pinned receipt's exact eligible-depth rule and grid. As in §429 the complete sum equals \(164089034592082499245858335290240989/2^{79}\), including the finally fixed suffix for this comparison, whose exact isolated cap is §430's \(D_{\rm last}\). The line \(d+k-i+1\) and eligibility cut \(J_0-i+1\) give the assigned top saving \(y_i\). For \(2\le i\le k-4\) set \(j_i=\lceil1024(y_i+y_{i+1})\rceil\). By the same conditional arithmetic normalization, zero frontiers and \(\Sigma>36\), conditioning on a pair costs at most its two assigned top savings in the high shell and keeps the low-shell bound. Hence the selected mass conditional on the pair and arithmetic acceptance is at most \(q C_{j_i}\), where
+\[
+ T_0=2^{50},\qquad T_{j+1}=\lceil1001073440\,T_j/10^9\rceil,\qquad
+ C_j=1+vT_j/2^{50}.
+\]
+The rational power check \((1001073440/10^9)^{1024}>3\) directs these prices upwards. The interval replay partitions by each change of eligible depth or envelope value, and its neighbor shift for the adjacent factor. It accounts for all \(m\) pairs in 1020 bins and needs no propagation rerun.
+
+**Inverse-price allocation.** With \(n_j=\#\{i:j_i=j\}\), let \(z_j=\lfloor2^{22}/C_j\rfloor\), \(B=\sum_j n_j z_j=\text{34265704477712624}\), \(h=\text{157120894943412}\). Shorten the pair spacing by \(U_i=\lfloor h z_{j_i}M/2^{86}\rfloor-1\); all \(U_i\) are nonnegative and less than \(M/16\). The exact quadratic budget is
+\[
+ p_{\rm legal}>q\left(1-v-\frac{h^2B}{2^{151}}\right)>9q/2^{48},
+\]
+because \(C_jz_j^2\le2^{22}z_j\) and each illegal triangle has \(U_i(U_i+1)/2\) points out of \(M^2\) in its arithmetic-only marginal. The next numerator \(h+1\) misses this directed reserve. If all overlaps are kept equal, the same histogram certifies numerator 4473611736540 versus §430's \(2263787477279\), before the inverse allocation. The first and last random windows remain out of the shortened pairs, and translated complete periods preserve the absolute Fourier and zero bounds. For total \(\Omega=\sum_i U_i\) keep the twelve §430 pairs with \(w=A+(k-2)(M+2)-\Omega\). As in §429 the legal geometry and height/disjointness arguments apply since \(\Omega<mM/16\), with \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252174641316\).
+
+**First-coordinate cutoff and exact rounding.** The actual first assigned top factor is \(y_1=\text{75641758768610152072913/1208925819614629174706176}\), so \(j_0=\lceil1024y_1\rceil=\text{65}\). Under §423's fixed-first projection normalization, the selected cutoff debit is at most \(q C_{j_0}(W+6)/M\). At \(W=\lfloor M/2^{54}\rfloor\), the directed comparison \(C_{j_0}(2^{-54}+6\cdot2^{-145})<9/(220\cdot2^{48})\) holds. Replacing 54 by 53 does not pass this debit check. This uses more of the valid rounding reserve than §430; still
+\[
+ (219/220)(27/2)(681/500)-183/10>2^{-9}.
+\]
+Consequently the same \((183/10)2^R\) seeds per terminal pair survive after one periodic deletion, and the same matched scalar and its rounding apply.
+
+**Counts and clocks.** Define \(D=10^9\,2^{158+2b-R}/(488685\cdot21)\), and \(r=\min(v_2(t),A+W,J_{180}(N,t))\) with §428's running cap. For every pair of positive integers \(N,t\) with \(3\nmid t\), the distinct positive odd starts \(n<N\) reaching \(t\) number at least
+\[
+ \max\left\{B_{430}(N,t),\,\left\lfloor
+       \frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor\right\},
+\]
+where \(B_{430}\) is the full previous count, whose same-width term uses base \(D_o\) from \(\Omega_o=m(\lfloor2263787477279M/2^{64}\rfloor-1)\) and the same formula with \(W_o=\lfloor M/2^{58}\rfloor\). Keep all separate stronger regimes. The uniform denominator uses \(489985\) in place of \(488685\); its base-two log and that of \(D\) both fall by more than \(100000M\) versus §430. Indeed \(2(hB/2^{86}-m\cdot2263787477279/2^{64})\) exceeds 100000 by an amount that covers the \(4m\) overlap floor loss even at \(M>2^{145}\). The tower-30 ceiling is unchanged.
+
+The ordinary map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part. The same annuli, \(2b>(k-2)M,\ R<2^{71}\), and \(\log_2D>M>2^{145}\) preserve the base, protected short-tree and dyadic onset guards. On the cutoff branch at \(s=t/2^r\), a positive floor implies \(N\ge Ds^2\); the annulus begins at \(N/32768\) and the terminal halving string saves exactly \(r\) ordinary steps relative to \(s\). With \(u=\ln(n/t)\), the §428 comparisons give the simultaneous floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and \(3.4881u,10.46u\) in accelerated and ordinary order. A zero floor asserts no witnesses or clock.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_overlap_617121160.py | cmp - results/lau-density-indexed-overlap-617121160.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §430 width, census, and §428 clock refinement, Kenny Lau, Lyapunov Weaver and the earlier projected-envelope and inverse-overlap contributors. The compact matched reconstruction and output replay were exact; independent review is pending.
