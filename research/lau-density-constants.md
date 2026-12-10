@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351097\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§415), physical width $617121186$ and $H=0$ | directed logarithms for the pair price, two-bin 384-delay phase cap and nine protected short levels and the dyadic branch refinement |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $12512\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§416), physical width $617121136$ and $H=0$ | lower period, matched charged Fourier gate, two-bin phase cap, nine protected levels and dyadic branch |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§414 tightens the pair price on physical width 617121186 and retains the §413 nine-level tree. Next: finish the replay and transfer at physical width 617121136 on the shorter period.
+§416 closes physical width 617121136 on the lower half-step period and transfers §415's dyadic factor. The same period and grid fail the uncharged envelope at width 617121061. Next: check a lower period with its own propagation mass and conductor envelope.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14740,3 +14740,62 @@ python3 scripts/lau_density_dyadic_exponent_one.py | cmp - results/lau-density-d
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the explicit census framework, Collatz dot 1 and the earlier overlap contributors for §414, and the [inverse-tree antecedents](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census) for the classical inverse map. The replay checks exact scalar and clock guards and only illustrates two finite dyadic instances; the written calculation handles every allowed exponent. Independent review of the added long branch is pending.
+
+## 416. Close width 617121136 at the lower half-step period
+
+Retune §406's propagation to \(D_0=200929550000,\ \delta_1=24778632106,\ d=225708182106\), including the ten-skew menu, same single-exponent grids, selector residue and depth, and unchanged infinite phase. Thus \(J_c=1431,\ B_{\rm reach}<2^{139},\ Z\ge3.66860\cdot10^{-16},\ T\le4.098\cdot10^{-26}\), and \(\mathfrak m=366859/10^{21}<Z-T\) with the same clocks. Retain §410's four actual half-step depths \(\lfloor(L-60)p/3200\rfloor\), \(p=2571,2573,2575,2577\). These refine the assigned conductor envelopes rather than just providing additional projection cutoffs. At nominal \(L=617121200\), the exact charged gate passes at physical \(\ell=617121136\) with \(k=159151879973,\ J=496011117,\ G_*=417702177\), and
+\[
+ D_{\rm last}=\frac{1758012285100800785915525}{2^{79}}<29084/10000,\qquad
+ \Sigma=\frac{846979416710847154619402802408976820}{2^{80}}>36,\qquad
+ \delta=\frac{7820990853492726340165}{2^{74}}>0 .
+\]
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ h=2034237588716,\ U=\lfloor hM/2^{64}\rfloor-1,\ H=0\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\) and \(v=[r(1+x+x^2/2+x^3/6+x^4/24)]^{-1}\). Under the same uniform accepted-only pair marginals, \(D_{\rm last}<3,\Sigma>36\) retain the \(\bigl(1+vP^2\bigr)q\) fixed-pair selector cap of §404, with \(P=24414821/10^6\) and \(3^{D_{\rm last}}<P\). With \(H=0\), there is no last-window gap rejection. The unchanged triangle bound gives
+\[
+ p_{\rm legal}>q(1-v-m h^2(1+vP^2)/2^{129})>17q/2^{46} .
+\]
+At \(h+1\) the directed lower bound is negative, which does not show the legal mass vanishes. Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-252249761676\), with \(252249761676=\lfloor k\log_2 3\rfloor\). Keep \((w-j,w-j+g)\) for \(0\le j\le2\), \(1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve §§232/372 geometry, first hits, disjointness after joint periodic deletion, and height at most \(t2^{b-j+g-4}\).
+
+Arithmetic acceptance \((3/2)3^{-k}\) and the legal reserve yield more than \((51/2)2^{a-46}3^Q\) words per pair, \(Q=a\ell-k-206=98215988805087286877\). The directed log floor \(f=\lfloor Q\log_2 3\rfloor=155668659227312226371\) has remainder \(>1/6\); \((28/25)^6<2\). Thus at \(R=a-46+f=155668659386464106296\) the pre-deletion count exceeds \((51/2)(28/25)2^R\). The gap over \((571/20)2^R\) exceeds one, so the global periodic deletion leaves at least \((571/20)2^R\) per pair.
+
+Use §413's two-bin 384-delay bound, \(K_{\rm weak}<(3665609/10^6)2^{33}\). It uses the same Haar endpoint; only the constant changes. Its scalar gives
+\[
+ 85(571/20)(1057/1024)2^{87}(9/28)(10^6/3665609)^2\mathfrak m^2>12479/10^7 .
+\] For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{351097\cdot21N}{10^7t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{12512\cdot21N}{10^7t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where the old \(b_o,R_o\) are §415's \(b_1,R\). First use the base density with \(D=10^7 2^{158+2b-R}/(12479\cdot21)\). For the base density \(N\ge tD\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD\) the base quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+**Retain the protected nine-level tree.** This retune keeps the first exponent window in \([4D_0+4,4D_0+4+M)\), whose lower edge \(4D_0+4>14\) keeps the §413 short cohorts disjoint from the long census. The new receipt verifies raw sublinear coefficients at most \(169.8074,\ 438.9456\) and positive linear excess at most \(6.936\cdot10^{-18}\), within §413's padded clock budgets. The same height guard gives \(\log_2D>2^{145}-2^{71}\), so all clock, branch-deletion, and witness-per-cohort floor arguments of §413 still apply, with zero combined floor at \(N\le2^{188}t\) since \(D>2^{218}\). In particular use the full factor \(\Lambda_9(t)\) with base \(12479/10^7\), preserving the fixed-point and nonperiodic variants. The uniform integer coefficient \(12512\) follows from \(12479(1+2661362/10^9)>12512\). 
+
+**Keep §415's extra dyadic cohort.** The raw-clock bounds above fit exactly the padded constants of §415. Its branch \(p=2^j(t+1)/3^j-1\), where \(t=2^a\), \(a\) is positive and odd, and \(j=v_3(a)\ge10\), does not depend on the period. In its auxiliary witness take the same smallest legal \(c\ge5j+16\) outside the new \([4D_0+4,4D_0+4+M)\). This preserves \(c\le5j+18+M\), all word separations, and the step bounds. In the small-\(N\) guard, \(\log_2 D>M\) follows from \(2b>(k-2)M,\ k\ge5,\ R<2^{71}<M,\ 21(12479/10^7)<1\). Thus §415's quotient bound \(2^{M+7j+219-3^j}/D<1\) still holds; its large-\(N\) witness pays the additional floor. Consequently the pointwise bound, with \(G(t)=(t/p)^2\) on this family and zero otherwise, changes from
+\[
+ \left\lfloor\frac{(35016518/10^9)(\Lambda_9(t)+G(t))\,21N}{t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{(12479/10^7)(\Lambda_9(t)+G(t))\,21N}{t^2 2^{158+2b-R}}\right\rfloor .
+\]
+
+For the uniform comparison put \(D_A=10^7 2^{158+2b-R}/(12512\cdot21)\). As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{50}>2^{79}\), their ratio is \(<2\cdot3^{-50}<2^{-78}\). The uniform log ratio also gives a drop of more than 5 in the base-two log: the old log is \(>2^{145}\). Passing from each uniform denominator to its own base denominator multiplies it by a factor in \([1,2)\), so the exact pointwise coefficient increases too, before taking floors. This preserves the rounded tower-30 ceiling and all separate stronger regimes.
+
+**Failed narrower replay.** On this same period and depth grid, nominal \(617121125\) (physical \(617121061\)) has directed raw envelope peak \(-16650770821672522811254634377/2^{79}\) at \(k=159350677747,\ J=549237748\); the raw gate fails before suffix debit. This rules out only the checked envelope on this period and grid. The same replay command with width \(617121125\) returns the diagnostic instead of a positive witness.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_adaptive_halfsteps_550.py 617121200 | cmp - results/lau-density-fclosing-adaptive-halfsteps-550-617121200.json
+python3 scripts/lau_density_fclosing_skew_census_617121200.py | cmp - results/lau-density-fclosing-skew-census-617121200.json
+python3 scripts/lau_density_phase_survival_pairs384.py | cmp - results/lau-density-phase-survival-pairs384.json
+python3 scripts/lau_density_short_tree_depth9.py | cmp - results/lau-density-short-tree-depth9.json
+~~~
+
+For a faster replay, compile the optional exact-integer GMP backend and pass its absolute path as the second argument. This changes only how the same integer root is found; both paths check the inequalities \(z^b\le m^{b-a}Q^a<(z+1)^b\) for every knot.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_halfsteps_550.py 617121200 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-halfsteps-550-617121200.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the §415 dyadic transfer, and the earlier finite-partition, fixed-suffix, and short-sibling contributors. The GMP-bracket propagation/Fourier receipt and the scalar receipt were replayed byte for byte; the scalar uses the pinned §413 phase endpoint and protected short-tree transfer. The native repeat has not been independently confirmed. Independent review of the new splice is pending.
