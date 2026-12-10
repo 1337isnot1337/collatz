@@ -10,7 +10,23 @@ from lau_density_quadratic_record import powers, ceilcbrt, overshoot_certificate
 SCALE = 4
 
 
-def phase_data():
+def phase_rows(pm, rows, l, h):
+    out=[]
+    for g,row in rows:
+        a=1<<g
+        if l*a>=F(3*pm,2) or h*a<pm:
+            continue
+        v=F(3*pm,2*a)
+        scale=min(F(1),v/l/min(F(3,2),F(3,2)*v))
+        out.append((row,scale.numerator,scale.denominator))
+    return out
+
+
+def row_value(rows,k):
+    return max(((row[k]*a+b-1)//b for row,a,b in rows),default=0)
+
+
+def phase_data(recipe_mix=None):
     beta, cut_count, maximum=overshoot_certificate()
     Q,J,Kmax=2**60,640,128*SCALE
     pmax=(71*Q+49)//50
@@ -71,6 +87,7 @@ def phase_data():
     unphased=phased[0]>>(36-20)
     table=[]
     constants=phased[0]
+    changed=0
     for m in range(J):
         pm=P3[m]
         G=lo2[m]
@@ -93,7 +110,33 @@ def phase_data():
             else:
                 choices.append(((pmax*W[j0]+denom-1)//denom+area[j0],0,1,0))
         upper,k,num,H=min(choices)
+        if recipe_mix is not None:
+            # Upward rounded bin charge, evaluated on every cutoff at the
+            # support of the reference law. Its role is only recipe selection.
+            support=[(w,phase_rows(pm,rows,lo[i],hi[i]))
+                     for i,w in recipe_mix]
+            volume=[0]*(Kmax+1)
+            for s in range(SCALE,Kmax+1):
+                volume[s]=sum(w*row_value(rr,s) for w,rr in support)
+            Qmix=sum(w for _,w in recipe_mix)
+            def pick(numer):
+                return -(-numer//Qmix)
+            old_recipe=(k,num,H)
+            best=(min(record_charge(pmax),upper_w[0]),0,1,0)
+            for s in range(SCALE,Kmax+1):
+                score=pick(((volume[s]*W[s]+denom-1)//denom)+Qmix*upper_w[s])
+                best=min(best,(score,s,W[s],upper_w[s]))
+            _,cut=min((volume[s]+Qmix*prob[s],s) for s in range(SCALE,Kmax+1))
+            for j0 in range(Kmax+1):
+                H0=(prob[cut]*W[j0]+denom-1)//denom+area[j0]
+                score=pick((volume[cut]*W[j0]+denom-1)//denom+Qmix*H0)
+                best=min(best,(score,cut,W[j0],H0))
+            upper,k,num,H=best
+            changed+=(k,num,H)!=old_recipe
+
         T=ceilcbrt(upper)
+        if recipe_mix is not None and k:
+            T=max(1,T)
         unphased+=T
         if k==0:
             constants+=T<<(36-20)
@@ -121,6 +164,8 @@ def phase_data():
             term=(((C+Y)<<(36-20))+common-1)//common
             phased[i]+=term
         table.append(line)
+    if recipe_mix is not None:
+        return table, constants, phased, unphased, lo, hi, changed
     return table, constants, phased, unphased, lo, hi
 
 
