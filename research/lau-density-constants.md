@@ -1889,6 +1889,25 @@ python3 scripts/lau_density_reserve_ladder_617121039.py | cmp - results/lau-dens
 
 The scalar replay stops after the directed comparisons at the pinned §514 receipt; it matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the narrower selector and protected-tree factor, Kenny Lau, Lyapunov Weaver and the earlier projection and census contributors. Independent proof review is pending.
 
+## 518. Deepen the protected-tree certificate at the reserve-ladder denominator
+
+Use §517's uniform row at \(\rho=200\), with physical width \(617120975\), \(D=D_{200}=2^{158+2b_{200}-R}/(21\beta_{200})\), \(R=155807078944530426356\), \(\beta_{200}=51\cdot2^{-172}\), \(A'=803717996004\) and \(L=2^{50}\). Change only the uniform bound on the same protected-tree numerator.
+
+With \(S=2^{37}\), run nine stages of §492's cap-20 recurrence from \(S\) on the two unit classes mod 3. For each unit \(p\bmod 3^6\), take the minimum of those directed scores over all its lifts mod \(3^{10}\). This is a lower bound for the unpruned subtree at any bottom target in the class. From these leaves run eight more unpruned stages, then the protected root stage mod \(3^{15}\). At each legal branch use \(\lfloor9T/4^e\rfloor\) and clip only nonroot values at \(512S\). The protected sum subtracts the largest directed first-branch contribution, valid whatever branch is actually deleted. Thus the score uses at most 18 edges. Its witnesses have labels at most 20, so they remain disjoint from the three increments \(\eta_6,\zeta,\epsilon\) by §§492, 508. The refund for a deletion of a newly admitted branch is unchanged.
+
+The replay gives minimum \(137805101109\) at \(9380563\bmod 3^{15}\), improving the integer minimum in §515 from \(137805074220\). Thus \(g=26889\), and the additive coefficient gain \(26889/2^{37}>195/10^9\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the matched uniform floor changes from \(\lfloor C_{\rm tree}N/(Dt^2)\rfloor\) to \(\lfloor(C_{\rm tree}+g/S)N/(Dt^2)\rfloor\), with \(C_{\rm tree}\) as in §517 and \(g\) the gain over §515's integer minimum. A positive floor comes from §517's same already-counted direct tree, whose numerator bounds the new coefficient, and a zero floor needs no witnesses. The floors differ by at least one if \(N\ge SDt^2/g\). The exact target factors and all earlier rows stay in the maximum; the tower ceiling stays \(2^{2^{2^{30}}}\).
+
+Count distinct positive odd \(n<N\). At \(u=\ln(n/t)\), ordinary Collatz (evens halve, odds go to \(3n+1\)) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse (strip all powers of two from \(3n+1\)) reaches the odd part of \(t\) within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). No seed, annulus, lift cap, or clock debit changes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_protected_residue_bootstrap_deep.py | cmp - results/lau-density-protected-residue-bootstrap-deep.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the §517 base, Kenny Lau, Lyapunov Weaver and the earlier protected-tree, first-hit and clock contributors. The two directed replays matched byte for byte. Independent mathematical review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
