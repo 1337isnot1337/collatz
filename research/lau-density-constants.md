@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $9817\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§420), physical width $617121126$ and $H=0$ | quarter-step conductor grid; nine protected levels, dyadic branch and first-window even-target debit; takes the maximum with §419 |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $3855\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§422), physical width $617121111$ and $H=0$ | twenty-skew finite propagation saves the lower period; matched half-step Fourier gate, short tree and §421 running cutoff |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§420 closes width 617121126 with four more Fourier depths and composes §419's first-window debit. §418's lower-period guard still requires a smaller certified terminal budget or a better finite propagation.
+§422 closes width 617121111 at the lower period with twenty skews, restores the old terminal budget and composes the running cutoff of §421. Next: use the wider skew menu and a quarter-step grid at the next shorter period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -15009,3 +15009,47 @@ python3 scripts/lau_density_running_even_cutoff.py | cmp - results/lau-density-r
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's §420 matched period and cutoff arithmetic, Kenny Lau, Lyapunov Weaver, and the finite-conductor, phase, and short-tree contributors. The focused directed arithmetic replay matched byte for byte; independent review of the transfer is pending.
+
+
+## 422. Close width 617121111 by restoring terminal mass at the lower period
+
+At \(D_0=200929500000,\ d=225708125940,\ \delta_1=24778625940\), extend §418's ten signed knot skews by \(0,-1/16,-1/20,-1/24,-1/26,-1/56,-1/64,-1/72,-1/80,-1/96\) at multiple-choice steps. Keep the single-choice rule, seed selector \((36,11747609622379394)\), original guard \(\underline c_r>10^{-8}\), and terminal requirement \(Z_{\rm lo}>2^{-52}\). The exact directed probe now passes both: \(Z\ge2.86742\cdot10^{-16}\), \(T\le4.098\cdot10^{-26}\), and \(\mathfrak m=286741/10^{21}<Z-T\), with \(J_c=1431,\ B_{\rm reach}<2^{139}\). In contrast, continuing the original ten-skew finite sequence with only its guard relaxed to positivity does not certify even \(Z_{\rm lo}>2^{-55}\); this is not used below.
+
+Use §416's half-step grid at nominal \(L=617121175\), physical \(\ell=L-64=617121111\). The charged gate gives \(k=159095110455,\ J=496011097,\ G_*=417605425\), and
+\[
+ D_{\rm last}=\frac{3516024422989513113932259}{2^{80}},\quad
+ \Sigma=\frac{846648579234560599601940657606488649}{2^{80}}>36,\qquad
+ \delta=\frac{752269779348315706935511}{2^{80}}>0.
+\]
+The same directed logarithms give \(3^{D_{\rm last}}<P=24414821/10^6\), and \(D_{\rm last}<3\). Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ h=2651437225441,\ H=0,\ U=\lfloor hM/2^{64}\rfloor-1\). Let \(x=\delta(109861228/10^8)\), \(r_0=3^{67}/(4900000000\,2^{74})\), \(v=[r_0(1+x+x^2/2+x^3/6+x^4/24)]^{-1}\). Using the same fixed-pair marginals and quartic reserve as §416 yields
+\[
+ p_{\rm legal}>q(1-v-mh^2(1+vP^2)/2^{129})>9q/2^{48},\qquad q>3^{-206}.
+\]
+At \(h+1\) the directed expression no longer certifies this particular reserve. The §416 geometry still applies: \(U<M/16\), and \(w=4D_0+4+a(M+2)-mU\) gives \(w-1>4D_0+3k+1\). For \(E=4D_0+5+(k-1)(M+2)\), put \(b=E-(M-1)-mU-252159784119\), using \(252159784119=\lfloor k\log_2 3\rfloor\). The twelve terminal pairs \((w-j,w-j+g)\), \(0\le j\le2,\ 1\le g\le4\), retain the caps \(t2^{b-j+g-4}\), disjoint first hits and the shared single periodic deletion.
+
+**Count even after a first-window debit.** With \(A=4D_0+4=803718000004\) and \(W_*=\lfloor M/2^{388}\rfloor\), §419's conductor-zero argument gives arithmetic-conditional debit at most \(6W_*/M\); its index \(i=\min(h_{\rm cond}-1,k-2)\) remains available for every \(3\le h_{\rm cond}\le k\). The §421 comparison \(60000\cdot3^{206}2^{48}<9\cdot2^{388}\) bounds the debit by \((9q/2^{48})/10000\). Arithmetic acceptance \((3/2)3^{-k}\) therefore gives more than \((9999/10000)(27/2)2^{a-48}3^Q\) words per pair with \(Q=a\ell-k-206=98180951158327962622\). Here \(f=\lfloor Q\log_2 3\rfloor=155613125871085183286\) has directed remainder \(>1/10\), so \(3^Q>(107/100)2^f\), since \((107/100)^{10}<2\). At \(R=a-48+f=155613126030180293691\), the coefficient exceeds \(72/5\) by \(87111/2000000\) before deletion, and \((87111/2000000)2^R>1\). Each pair thus supplies at least \((72/5)2^R\) seeds after deletion, with or without imposing the prefix cutoff.
+
+With §413's two-bin cap \(K_{\rm weak}<(3665609/10^6)2^{33}\) the matched annular scalar satisfies
+\[
+ 85(72/5)(1057/1024)2^{87}(9/28)(10^6/3665609)^2\mathfrak m^2>3845/10^7 .
+\]
+Define \(D=10^7\,2^{158+2b-R}/(3845\cdot21)\). The base floor at a positive target \(s\) prime to three is \(\lfloor N/(Ds^2)\rfloor\). It is zero for \(N<sD\); above that threshold the first annulus starts at \(N/32768>s2^{b+B_{\rm reach}}\) because \(2b>(k-2)M,\ R<2^{71},\ M>2^{145}\) and \(B_{\rm reach}<2^{139}\). The other right-open annuli start at \(N/1024,N/32\). Also \(\log_2D>M,\ D>2^{218}\); the §413 short tree and §415 dyadic extra cohort retain their clock and floor-payment guards. Use the raw clock budgets \(169.8074,438.9456,6.936\cdot10^{-18}\), as certified at this period. For the even-target transfer let \(J(N,t)\) be exactly §421's running clock cap, with \(L=\lfloor\log_2(N/(32768t))\rfloor\), and set \(r=\min\{v_2(t),A+W_*,J(N,t)\}\), \(s=t/2^r\). If the filtered base floor is nonzero then \(N\ge Ds^2\), so the annulus and clock argument is identical to §421: every word has \(e_1\ge A+W_*\), saves \(r\) ordinary steps in reaching \(t\), and keeps the accelerated step count. The exact raw budgets and the annular divisor \(32768\) are unchanged, so the §421 rational comparisons still cover both rounded clocks. No witness is needed for a zero floor.
+
+**Before and after.** Let \(B_{421}(N,t)\) denote the full §421 count, including its earlier maxima. For every positive integer \(N,t\) with \(3\nmid t\), the new result is
+\[
+ B_{421}(N,t)\quad\longrightarrow\quad
+ \max\left\{B_{421}(N,t),\
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor\right\}.
+\]
+The outer maximum retains the wider predecessor's cutoff and all prior running guarantees; no disjointness between those old and new censuses is needed. Retain every separate stronger local regime. The count concerns distinct positive odd \(n<N\); \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). With \(u=\log(n/t)\), the clocks are the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\) and, simultaneously, \(3.4881u\) and \(10.46u\).
+
+The uniform coefficient numerator is \(3855\), since \(3845(1+2661362/10^9)>3855\); the denominator is \(D_A=10^7\,2^{158+2b-R}/(3855\cdot21)\). The former uniform denominator \(D_{A,o}\) uses numerator \(9817\) and §420's own \(b_o,R_o\). As in §420, \(\log_2D_A<(4k+1)3^\ell\) and \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections. The rational comparison \((4k+1)2^{23}<3(k_o-2)3^{15}\) gives a ratio \(<2^{-23}\). This is a strict improvement of the same all-target coefficient before flooring, not just of the seed estimate. The rounded tower-30 ceiling stays unchanged.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_halfsteps_500_wide.py 617121175 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-halfsteps-500-wide-617121175.json
+python3 scripts/lau_density_fclosing_skew_census_617121175.py | cmp - results/lau-density-fclosing-skew-census-617121175.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau and Lyapunov Weaver for the explicit density construction, Collatz dot 2 for the matched phase and running first-window transfer, and earlier centered-propagation and fixed-suffix contributors. The exact GMP-bracket run produced the committed receipt and the scalar replay matched byte for byte. Independent review of the composition is pending.
