@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $403\cdot21/(5000t^2 2^{158+2b-R})$ at `170 / 439` (§386), with physical width $617154936$ and $H=0$ | near-boundary propagation, strict Fourier suffix and finite-ladder and inverse-overshoot census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $(40301/500000)\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§387), with physical width $617154936$ and $H=0$ | fine near-boundary overlaps and retuned finite-ladder census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§387 composes the fine-price histogram and the finite-ladder endpoint on nominal 617155000. Next: preserve a positive discriminant with a shorter period before rebuilding the matching Fourier and overlap receipts.
 
 §385 closes nominal 617155000 with small but positive propagation mass. Next: locate the exact recurrence bottleneck at still shorter periods, and retry the Fourier table only on compatible rows.
 
@@ -13302,4 +13304,54 @@ python3 scripts/lau_density_finite_ladder_tail.py | cmp - results/lau-density-fi
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the retuned seed, first-hit splice and suggestion to restrict the entrance phase. The finite-ladder splice is what makes the more restrictive entrance phase usable across the weak estimate. The new replay and pinned §385 scalar replay matched byte for byte; full Fourier projection was not independently rerun here. Independent review is pending.
+
+## 387. Price near-boundary overlaps with the finite-ladder census
+
+Keep the §385 strict witness at nominal \(617155000\), physical \(\ell=617154936\), \(k=157995836940,\ J=496038284,\ G_*=417237586,\ \delta=6758708462488503688865/2^{80}\), with \(D_{\rm last}<3,\Sigma>36\). The propagation stays \(D_0=200944500000,\ d=225724975740,\ \delta_1=24780475740,\ J_c=1431,\ B_{\rm reach}<2^{139},\ \mathfrak m=316734/10^{20}<Z-T\). Write \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\), and \(v=[r(1+x+x^2/2)]^{-1}\), with \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\), and \(q>3^{-206}\) the selector Haar mass.
+
+**Overlap allocation on the new Fourier assignment.** For \(2\le i\le a-2\), \(B_i=y_i+y_{i+1}\) is the assigned high-shell debit of fixing the pair. Redo §371's reconstruction at resolution \(j(i)=\lceil512B_i\rceil\) with the 31-depth table of §385. The replay checks 1002 nonempty bins \(65\le j\le2979\), with \(\sum n_j=m\) and the §366 sum identity. Put \(p=1002149/10^6\), so \(p^{512}>3\). The conditional selector price at a fixed pair, given arithmetic acceptance, is at most \(q C_{j(i)}\), where \(C_j=1+vp^j\). Form \(z_j=\lfloor2^{20}/C_j\rfloor\), \(Z_{\rm bin}=\sum n_j z_j=6102097836089347\), and set
+\[
+ \lambda=448397/256,\qquad
+ U_i=\left\lfloor \lambda z_{j(i)}M/2^{50}\right\rfloor-1,\qquad
+ \Omega=\sum_{i=2}^{a-2}U_i.
+\]
+Translate each random window by minus the sum of earlier shortenings exactly as in §371. Full periods and the pivot indices are unchanged, so the uniform accepted-only marginals, zero frontiers and projected envelope bounds retain their hypotheses. The fixed-pair triangle contains \(U_i(U_i+1)/2\) points, and \(C_jz_j^2\le 2^{20}z_j\). Set \(H=0\) (thus \(j=0,1,2\) in the endpoint strip); the last window ends at \(w-3\) and all last gaps are at least one, so there is no terminal rejection. The union bound gives
+\[
+ p_{\rm legal}>q\left(1-v-\lambda^2 Z_{\rm bin}/2^{81}\right)>q/2^{30}.
+\]
+The next value \(\lambda+1/256\) falls below this reserve. Neither conclusion uses selector independence.
+
+Let \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-\Omega\), \(b=E-(M-1)-\Omega-250417476819\), with the last integer equal to \(\lfloor k\log_2 3\rfloor\). Keep endpoints \((w-j,w-j+g)\), \(0\le j\le2,\ 1\le g\le4\). Since \(0\le U_i<M/16,\ \Omega\le mM/16\), one has \(w-1>4D_0+3k+1,\ b>(k-2)M/2\). The §371 nonuniform transfer and §§232/385 geometry preserve first hits, height at most \(t2^{b-j+g-4}\) and joint disjointness after deleting at most one periodic seed. The arithmetic acceptance \((3/2)3^{-k}\) gives \(>(3/2)2^{a-30}3^Q\) words per pair with \(Q=97507910475741988822\). Use the unchanged logarithm enclosure of §385; the same post-deletion factor \(339/10\) holds at \(R=R_o-21=154546381785722481242\), where \(R_o=154546381785722481263\). The rounding margin \((1/25)2^R>1\) still pays the periodic deletion.
+
+**Tighten the compatible finite-ladder endpoint.** Retain §386's inverse charges \(\eta_{\rm large}=16851/20000\) for \(B\ge8000\) and \(\eta_{\rm mid}=481/500\) for \(1\le B\le8000\). With \(s=60/61\), the exact weighted sum is bounded by
+\[
+ L_{\rm sum}=\frac{62442119}{524288}+\frac98\frac{1144715}{10^6}s^{641}
+ \left(\frac{651}{1-s}+\frac{s}{(1-s)^2}\right),\qquad
+ 3L_{\rm sum}^3<2^{24}z^3,\quad z=8485689/12500000 .
+\]
+Keep the finite-ladder subtraction with \(L=19237/5000\), \((1+1/L)^3<2\) and \(2^8 zL>50\); the ratio for \(1\le B\le8000\) is still \(<951/1000\). Put \(w_0=922637/10^6,\ c=125992105/10^8>2^{1/3}\), \(A=(53/100)8c(L/4)z\), and use \(B=w_0^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\). The larger of
+\[
+ A w_0+\eta_{\rm large}w_0^{-3},\qquad (951/1000)A w_0+\eta_{\rm mid}w_0^{-3}
+\]
+is an exact rational upper coefficient \(K\) for \(K_{\rm weak}/2^{33}\). The replay checks \(Kw_0^3>1\), so for \(B<1\) use the trivial bound; \(u=0\) and finite-level transfer stay unchanged. With \(P=85(339/10)(1057/1024)2^{87}(9/28)\mathfrak m^2\), the rational check gives \(P/K^2>40301/500000\) at addend 158.
+
+**End-to-end count.** Put \(V_H=(4^{H+3}-1)/3=21\). The old \(U_o=\lfloor10M/2^{30}\rfloor-1,\ b_o=E-(M-1)-mU_o-250417476819,\ R_o=154546381785722481263\) are as in §386; both have \(H=0\). For all positive integers \(N,t\) with \(3\nmid t\), the lower count improves from
+\[
+ \left\lfloor\frac{403 V_HN}{5000t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{40301 V_H N}{500000t^2 2^{158+2b-R}}\right\rfloor .
+\]
+At \(N\ge tD_A\), \(D_A=500000\,2^{158+2b-R}/(40301V_H)\), the first annulus begins at \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2\), \(V_H=21,\ R<2^{71}, M>2^{145}, 40301/500000<1\). The other two start at \(N/1024,N/32\). Below onset the floor is zero since its quotient is \(<1/t\). This counts distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, \(3n+1\) on odds), and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\) keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear clocks.
+
+The base-two logarithm of the denominator gain is \(>2(\Omega-mU_o)-21>16043M\): use \(\Omega>\lambda Z_{\rm bin}M/2^{50}-2m\), \(mU_o\le10mM/2^{30}\), \(2(\lambda Z_{\rm bin}/2^{50}-10m/2^{30})>16043+1/32\), and \(M/32>4m+21\). This comparison includes the smaller legal reserve. The rounded tower-30 ceiling and stronger separate regimes remain unchanged.
+
+For the propagation lane, at \(D_0=200944300000\) lowering the intermediate guard to \(c_{\rm cur}>10^{-12}\) and the final guard to \(Z>2^{-80}\) still stops at the finite discriminant at \(r=106\). At \(D_0=200943500000\), replacing 13 equal-log links by 11 and 12 stops at \(r=32\) and \(r=41\). At \(D_0=200946500000\), reducing \(\delta_1/D_0\) from \(12332/100000\) to \(12331/100000\) or \(12330/100000\) stops at \(r=82\) or \(r=73\). These are directed recurrence failures for those choices, not a propagation lower bound.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_mass_edge_histogram.py 617155000 | cmp - results/lau-density-mass-edge-histogram-617155000.json
+python3 scripts/lau_density_fine_overlap_617155000.py | cmp - results/lau-density-fine-overlap-617155000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and finite-ladder endpoint, and earlier histogram and nonuniform overlap contributors. Both targeted replays and the pinned §386 scalar matched byte for byte. The splice inherits the finite-ladder record-to-census estimates; independent review of this new splice is pending.
 
