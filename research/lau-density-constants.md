@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $515209\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§409), physical width $617121436$ and $H=0$ | ten stepwise skews, the 256-delay sweep, quartic reserve, and disjoint short siblings |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $168352\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§410), physical width $617121236$ and $H=0$ | four added Fourier depths, quartic pair reserve, 256-delay phase cap and short siblings |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§408 widens the verified overlap on physical width 617121436 via the quartic reserve. Next: replay physical width 617121236 with the four new Fourier half-steps and transfer its own reserve.
+§410 closes physical width 617121236 with four Fourier half-steps, the quartic reserve and the §409 phase and sibling transfer. Next: reproduce the physical 617121186 scout and certify its own overlap.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14385,3 +14385,55 @@ python3 scripts/lau_density_short_sibling_splice.py | cmp - results/lau-density-
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the seed and census framework, Collatz dot 1 for the verified §408 pairing and the earlier short-sibling and disjointness authors discussed in the [prior-art comparison](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census). Independent review of the extended endpoint and the protected short-sibling splice is pending.
+
+## 410. Close width 617121236 with four Fourier half-steps
+
+Keep §406's propagation at \(D_0=200929600000,\ \delta_1=24778638272,\ d=225708238272\), including the ten-skew menu, same single-exponent grids, selector residue and depth, and unchanged infinite phase. Thus \(J_c=1431,\ B_{\rm reach}<2^{139},\ Z\ge1.22685\cdot10^{-15},\ T\le4.098\cdot10^{-26}\), and \(\mathfrak m=1226849/10^{21}<Z-T\) with the same clocks. Refine the 31-depth Fourier table by four actual half-step depths \(\lfloor(L-60)p/3200\rfloor\), \(p=2571,2573,2575,2577\). These refine the assigned conductor envelopes rather than just providing additional projection cutoffs. At nominal \(L=617121300\), the exact charged gate passes at physical \(\ell=617121236\) with \(k=159152736600,\ J=496011197,\ G_*=417703680\), and
+\[
+ D_{\rm last}=\frac{3516025154643214917258403}{2^{80}}<29084/10000,\qquad
+ \Sigma=\frac{846984389167070825723687625062571401}{2^{80}}>36,\qquad
+ \delta=\frac{624885555355813808014693}{2^{80}}>0 .
+\]
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ h=2341907404118,\ U=\lfloor hM/2^{64}\rfloor-1,\ H=0\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\) and \(v=[r(1+x+x^2/2+x^3/6+x^4/24)]^{-1}\). Under the same uniform accepted-only pair marginals, \(D_{\rm last}<3,\Sigma>36\) retain the \(\bigl(1+vP^2\bigr)q\) fixed-pair selector cap of §404, with \(P=48831/2000\) and \(3^{D_{\rm last}}<P\). With \(H=0\), there is no last-window gap rejection. The unchanged triangle bound gives
+\[
+ p_{\rm legal}>q(1-v-m h^2(1+vP^2)/2^{129})>9q/2^{45} .
+\]
+At \(h+1\) the directed lower bound is negative, which does not show the legal mass vanishes. Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-252251119398\), with \(252251119398=\lfloor k\log_2 3\rfloor\). Keep \((w-j,w-j+g)\) for \(0\le j\le2\), \(1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve §§232/372 geometry, first hits, disjointness after joint periodic deletion, and height at most \(t2^{b-j+g-4}\).
+
+Arithmetic acceptance \((3/2)3^{-k}\) and the legal reserve yield more than \((27/2)2^{a-45}3^Q\) words per pair, \(Q=a\ell-k-206=98216533362987458322\). The directed log floor \(f=\lfloor Q\log_2 3\rfloor=155669522331163469566\) has remainder \(>5/14\); \((32/25)^{14}<2^5\). Thus at \(R=a-46+f=155669522490316206118\) the pre-deletion count exceeds \(27(32/25)2^R\). The gap over \((69/2)2^R\) exceeds one, so the global periodic deletion leaves at least \((69/2)2^R\) per pair.
+
+Use §409's 256-delay bound, \(K_{\rm weak}<(18345689/5000000)2^{33}\). It uses the same Haar endpoint; only the constant changes. Its scalar gives
+\[
+ 85(69/2)(1057/1024)2^{87}(9/28)(5000000/18345689)^2\mathfrak m^2>168329/10^7 .
+\] For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{515209\cdot21N}{10^7t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{168352\cdot21N}{10^7t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where the old \(b_o,R_o\) are §409's. First use the base density with \(D=10^7 2^{158+2b-R}/(168329\cdot21)\). For the base density \(N\ge tD\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD\) the base quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+**Retain §409's residue-dependent improvement.** Its short-sibling argument applies to this base count: the first exponent still begins at \(4D_0+4\), since only internal gaps are shortened; all long seeds are nonperiodic and retain the same first-hit geometry. Thus the census is disjoint from the nonperiodic short siblings \(s_e=(2^e t-1)/3\) with \(e\in I(t)=\{3\le e\le14:2^e t\bmod9\in\{4,7\}\}\). As in §409, one added start per retained branch absorbs the floor losses at \(N>2^{16}t\); for \(N\le2^{16}t\), the combined floor is zero by \(D>2^{17}\). Appending the short branch is paid by the same linear clock increments and the old annulus guard. Consequently the new count is at least \(\lfloor \lambda(t)N/(Dt^2)\rfloor\), with \(\lambda(t)=1+\sum_{e\in I(t)\setminus\{\min I(t)\}}(3t/(2^e t-1))^2\), and with all of \(I(t)\) if the odd part of \(t\) is nonperiodic or equals 1. The uniform integer coefficient \(168352\) above follows from \(168329(1+37017/2^{28})>168352\). For the old residue-dependent count use the same \(\lambda(t)\) with §409's \(515138\) base coefficient and its own \(b_o,R_o\), so both residue-dependent and uniform comparisons improve under the same hypotheses.
+
+For the uniform comparison put \(D_A=10^7 2^{158+2b-R}/(168352\cdot21)\). As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{200}>2^{316}\), their ratio is \(<2\cdot3^{-200}<2^{-315}\). This preserves the rounded tower-30 ceiling and all separate stronger regimes.
+
+**Next narrower diagnostic, not used here.** The same period and half-step grid at nominal \(617121250\) give a strictly positive charged gate \(104428505405499527133/2^{80}\) at physical width \(617121186\). This exact scout does not replace the matched replay or its own count transfer.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_adaptive_halfsteps.py 617121300 | cmp - results/lau-density-fclosing-adaptive-halfsteps-617121300.json
+python3 scripts/lau_density_fclosing_skew_census_617121300.py | cmp - results/lau-density-fclosing-skew-census-617121300.json
+python3 scripts/lau_density_phase_survival_depth256.py | cmp - results/lau-density-phase-survival-depth256.json
+python3 scripts/lau_density_short_sibling_splice.py | cmp - results/lau-density-short-sibling-splice.json
+~~~
+
+For a faster replay, compile the optional exact-integer GMP backend and pass its absolute path as the second argument. This changes only how the same integer root is found; both paths check the inequalities \(z^b\le m^{b-a}Q^a<(z+1)^b\) for every knot.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_halfsteps.py 617121300 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-halfsteps-617121300.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the earlier finite-partition, fixed-suffix, and short-sibling contributors. The GMP-bracket propagation/Fourier receipt and the scalar receipt were replayed byte for byte; the scalar uses the pinned §409 phase endpoint and short-sibling transfer. The native repeat has not been independently confirmed. Independent review of the new splice is pending.
