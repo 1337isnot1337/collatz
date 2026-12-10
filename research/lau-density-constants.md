@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $319\cdot21/(250t^2 2^{158+2b-R})$ at `170 / 439` (§396), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with refitted shared-phase tangents |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $319\cdot21/(250t^2 2^{158+2b-R})$ at `170 / 439` (§397), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with a 64-bit overlap lattice and refitted shared-phase tangents |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§395 closes nominal 617125000 with a −1/40 skew on the smaller period and retains §394's shared-phase endpoint. Next: see whether a retuned finite histogram can pass at a smaller period, then narrow the matched Fourier row.
+§397 improves the 617125000 seed using a 64-bit overlap lattice. Next: reproduce the strict Fourier gate at nominal 617122500 after per-step skew selection passes the smaller period; use its own propagation mass and applicable delay bound.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -13763,3 +13763,33 @@ python3 scripts/lau_density_refit_phase_tangents.py | cmp - results/lau-density-
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched propagation, Fourier and first-hit inputs of §395. The phase-table refactor preserves §394’s original receipt byte for byte. Independent review of this refit and splice is pending.
+
+## 397. Spend fifteen first-hit bits to widen the verified overlap
+
+Keep §396's matched inputs: \(\ell=617124936,\ k=158659905395,\ D_0=200931000000,\ d=225709810920,\ M=2\cdot3^\ell,\ H=0\), and net propagation mass \(107960/10^{19}\), \(B_{\rm reach}<2^{139}\). Write \(m=k-5\), \(a=k-2\), and \(E=4D_0+5+(k-1)(M+2)\). Replace only \(U_0=\lfloor 2046548M/2^{48}\rfloor-1\) by \(U_1=\lfloor hM/2^{64}\rfloor-1\) with \(h=134122592130\). Let \(q=q_{\rm sel}>3^{-206}\), \(x=(1579299966865381905677/2^{80})(109861228/10^8)\) and \(v=[(3^{67}/(4900000000\,2^{74}))(1+x+x^2/2)]^{-1}\), as in §395. Its strict Fourier witness and accepted-only pair pricing are unchanged. The pair triangle union bound, with \(H=0\), gives
+\[
+ p_{\rm legal}>q\bigl(1-v-730m h^2/2^{129}\bigr)>q/2^{45}.
+\]
+The directed lower bound is negative at \(h+1\); this does not show the actual legal mass there vanishes.
+
+The arithmetic acceptance \((3/2)3^{-k}\) gives more than \((3/2)2^{a-45}3^Q\) words per pair with the same \(Q=97912983802761274247\) and directed log floor \(f=155188407661094569647\) as §395. Since \(Q\log_2 3-f>13/20\) and \((39/25)^{20}<2^{13}\), use \(R_1=a-49+f=155188407819754474991\), exactly 15 less than \(R_0\). The same factor \(24(39/25)\) exceeds \(374/10\) by enough to pay the single periodic deletion. The guards \(U_1<M/16\) and \(w_1-1>4D_0+3k+1\), with \(w_1=4D_0+4+a(M+2)-mU_1\), preserve the first-hit geometry and pair disjointness. Write \(b_i=E-(M-1)-mU_i-251470000419\) for \(i=0,1\), with that last term the floor of \(k\log_2 3\). The endpoint heights for \(0\le j\le2,\ 1\le g\le4\) are at most \(t2^{b_1-j+g-4}\). The same shared-phase \(K_{\rm weak}<(96523/25000)2^{33}\) and the same mass and word prefactor give the unchanged annular coefficient \(319/250\).
+
+For all positive integers \(N,t\) with \(3\nmid t\), the lower bound for the number of distinct positive odd \(n<N\) reaching \(t\) improves from
+\[
+ \left\lfloor\frac{319\cdot21N}{250t^2\,2^{158+2b_0-R_0}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{319\cdot21N}{250t^2\,2^{158+2b_1-R_1}}\right\rfloor.
+\]
+The exact saving in the base-two denominator exponent is
+\[
+ 2m(U_1-U_0)-15 \ \ge\
+ 2mM(h/2^{64}-2046548/2^{48})-2m-15 \ >\ M/2600 ;
+\]
+the last comparison is checked at \(M=2^{145}\), with positive slope after subtracting \(M/2600\). Thus \(D_A=250\,2^{158+2b_1-R_1}/(319\cdot21)\) is smaller by more than \(2^{M/2600}\). If \(N<tD_A\), the floor is zero because the quotient is \(<1/t\); otherwise (using \(b_1>(k-2)M/2,\ R_1<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}\)) the first right-open annulus starts at \(N/32768>t2^{b_1+B_{\rm reach}}\). The other two begin at \(N/1024,N/32\). In ordinary Collatz, evens halve and odds go to \(3n+1\); in Syracuse \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on positive odds, the counted starts reach the odd part of \(t\). At \(u=\log(n/t)\), keep the floors \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\) for the accelerated and ordinary clocks, as well as the linear floors \(3.4881u,10.46u\). The tower-30 ceiling and the separate stronger regimes are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_refine_skew_overlap_617125000.py | cmp - results/lau-density-refine-skew-overlap-617125000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the shared-phase refit, and the background same-grid overlap calculation for the exact lattice trade. The new scalar replay matched byte for byte; it consumes the pinned Fourier witness and is not a new projection replay. Independent review of this trade is pending.
