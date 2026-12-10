@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $372\cdot21/(25t^2 2^{158+2b-R})$ at `170 / 439` (§393), with physical width $617129936$ and $H=0$ | shorter skewed propagation period, strict Fourier suffix and fine-overlap and analytic-delay census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $8621\cdot21/(500t^2 2^{158+2b-R})$ at `170 / 439` (§394), with physical width $617129936$ and $H=0$ | matched skew and Fourier suffix with a shared overshoot phase |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§390 replaces the analytic tail after delay 640 by a weighted lattice estimate. Next, check the lower finite-delay complement and the earliest-support count without losing the same seed.
+§394 shares the earlier overshoot phase across finite delays. Next, optimize the tangent anchors at a common phase mixture and tighten the bin-local survival envelope.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13630,4 +13630,52 @@ python3 scripts/lau_density_analytic_delay_tail.py | cmp - results/lau-density-a
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and spacing-floor endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte. Independent review of the new splice is pending.
+
+## 394. Pay the finite delay sum at a common earlier overshoot phase
+
+Keep [Weaver 146/v1, (13)–(15)](https://rstation.ai/problems/collatz/papers/146/v1), §§382/388's weighted cubic shell and finite-cutoff estimates, and §390's analytic tail after delay 640. Previously the finite low-record estimate maximized over the earlier phase separately for every delay before taking cube roots. Within one shell and earlier crossing length \(n\), the phase \(r_n=B/a_n\in[2/3,1)\) and mass \(p_n=P_*(\tau_B=n)\) are common to every delay, with \(\sum_n p_n=1\). No distribution of the phases (or independence from \(V\)) is assumed.
+
+**Use bin-local low-record bounds.** Cover \([2/3,1]\) by 96 closed intervals \(I_i=[(192+i)/288,(193+i)/288]\), \(0\le i<96\). Within one bin \([l,h]\), a §363 terminal total \(G\) can be omitted when \(l2^G\ge 3^{m+1}/2\) or \(h2^G<3^m\), where \(m=j-1\). This follows from \(3^m\le r_n2^G<3^{m+1}/2\) and preserves the strict upper endpoint. On an eligible \(G\), write \(v_G=3^{m+1}/2^{G+1}\). The §388 envelope for low weighted mass carries \(s\le\min(3/2,3v_G/2)\); within the bin one may instead use the minimum of that cap and \(v_G/l\), because \(s=v_G/r_n\). Multiply the old directed low-mass envelope for that \(G\) by the ratio of the two caps and round upward again. Keep the §388 survival caps and spacing floors unchanged. The maximum over eligible \(G\)'s is a bin-local bound \(L_{ji}(K)\) on the contribution per unit of earlier mass, at fixed cutoff \(K\). An empty eligible set contributes zero. If a phase lies on a bin boundary, assign it to either containing bin.
+
+**Move the phase average through a tangent, not through a cube root.** Choose each delay's recipe and cutoff globally from the prior §388 choices: the direct split, the separate mass/layer-cake split, or a full-moment cap. A chosen nonconstant recipe has the form
+\[
+ D_j^s\le H_j+c_j\sum_n p_n L_{j,i(n)}(K_j).
+\]
+For the direct split \(c_j=W(K_j)\) and \(H_j\) is its directed weighted complement; for the separated split \(c_j=W(J'_j)\), with \(H_j\) the layer-cake integral plus weighted high-record probability times \(W(J'_j)\). If the full-mass cap wins the separated split, it is constant. The cutoff never depends on the earlier length or phase, so all inherited high-record complements still count each stopped word at most once per delay. Let \(Y_{ji}\) be the directed upper bound on \(H_j+c_jL_{ji}\). Constant recipes, including delay zero, are simply charged with their directed cube root. For a positive tangent anchor \(\tau_j\) equal to the prior unphased directed cube root, use
+\[
+ \sum_{\text{nonconstant }j}(D_j^s)^{1/3}
+ \le
+ \max_i\sum_{\text{nonconstant }j}
+ \left(\frac{2\tau_j}{3}+\frac{Y_{ji}}{3\tau_j^2}\right).
+\]
+Indeed \(x^{1/3}\le 2\tau/3+x/(3\tau^2)\) for \(x\ge0,\tau>0\). Apply this to the bound averaged over \(n\); the linear right-hand side can then be summed before taking the worst phase. A zero prior upper bound needs no term. Unlike taking cube roots before averaging on the right, this direction is valid for arbitrary mixtures of phases.
+
+The replay recomputes the §388 unphased finite bound \(123553687/1048576\), then chooses the same recipes using the prior roundings and rounds each bin's tangent charge upward to \(2^{-36}\). The maximum is in bin \(26\), \([109/144,73/96]\), and the new finite sum bound is \(917456867993/8589934592\). Adding §390's analytic tail gives \(<53421/500\), with \(3(53421/500)^3<2^{24}(300963/500000)^3\).
+
+**Weak endpoint.** Keep §386's finite-ladder ratio \(951/1000\), \(L=19237/5000\), \(B_*=8000\), inverse charges \(16851/20000,481/500\), and \(z=300963/500000\), with \(2^8zL>50\). For \(w_0=2377/2500\), \(B=w_0^3 2^{-33}u^{-1/2}\), Haar mass \(u>0\), and \(a=(53/100)8(125992105/10^8)(L/4)z\), check
+\[
+ \max\{a w_0+(16851/20000)w_0^{-3},\ (951/1000)a w_0+(481/500)w_0^{-3}\}
+ <1960459/500000 .
+\]
+Thus \(K_{\rm weak}<(1960459/500000)2^{33}\). The \(B<1\) trivial bound is valid by \((1960459/500000)w_0^3>1\); \(u=0\) and the finite-cylinder transfer are unchanged.
+
+Use §393's strengthened first-hit factor \(261/10\), not the earlier \(191/10\) scout. The exact scalar with the same net mass \(482424/10^{19}\) gives
+\[
+ 85(261/10)(1057/1024)2^{87}(9/28)(500000/1960459)^2(482424/10^{19})^2
+ > (261/191)(6309/500)>8621/500 .
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\), the number of distinct positive odd \(n<N\) reaching \(t\) has the improved lower bound
+\[
+ \left\lfloor\frac{372\cdot21N}{25t^2 2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{8621\cdot21N}{500t^2 2^{158+2b-R}}\right\rfloor.
+\]
+Keep \(\ell=617129936,\ k=158339766305,\ D_0=200933000000,\ d=225712057560,\ M=2\cdot3^\ell,\ U=\lfloor(72691/6250)M/2^{30}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-250962591966,\ R=154876528224024816158,\ H=0\), and selector reserve \(>q_{\rm sel}/2^{29}\). For \(D_A=500\,2^{158+2b-R}/(8621\cdot21)\), \(N\ge tD_A\) gives \(N/32768>t2^{b+B_{\rm reach}}\) using \(b>(k-2)M/2,\ R<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}\), and \(8621/500<2^5\). The other right-open annuli start at \(N/1024,N/32\); below onset the quotient is \(<1/t\) so the floor is zero. Ordinary \(C\) halves evens and sends odds to \(3n+1\); accelerated \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of the target. With \(u=\log(n/t)\), keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and the original linear clocks. The exact denominator decreases by \(8621/7440\) on the same seed; the tower-30 ceiling and all separate stronger regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_shared_overshoot_phase.py | cmp - results/lau-density-shared-overshoot-phase.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched skew propagation, Fourier and first-hit witness. The new replay matched byte for byte and recomputes the earlier unphased finite value. The pinned §393 scalar was independently replayed, but not the whole Fourier projection. Independent review of the common-phase tangent is pending.
 
