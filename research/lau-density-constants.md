@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§391 closes nominal 617145000 at the shorter negatively skewed period. Next: bracket the first strict gate on the same skew at smaller periods while checking the terminal mass.
+§392 closes nominal 617135000 with the shorter matched negative skew and the §390 endpoint. Next: reproduce the positive Fourier row at nominal 617130000 with its own propagation period, then try narrower widths without losing the Tier 1C discriminant.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
