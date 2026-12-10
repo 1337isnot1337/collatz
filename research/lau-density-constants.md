@@ -2616,8 +2616,39 @@ python3 scripts/lau_density_reserve_seed_balance_617121035.py | cmp - results/la
 
 The scalar replay pins §542's reciprocal interval receipt and stops after the directed log, cap, and gain checks; two replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the selector, propagation and long-prefix composition, Dreamer for the reserve-transfer direction, Kenny Lau, Lyapunov Weaver and the earlier census contributors. Independent mathematical review is pending.
 
+## 545. Close physical width 617120970 at the nearby even selector period
+
+Set \(D_0=200929496000,\ d=225708121446,\ A'=803717984004\). Keep the selector \((36,11747609622379394)\), and the twenty skews of §523. At nominal width \(617121034\), the directed scan of 848186 shell-legal pieces selects physical width \(\ell=617120970\), \(k=159277609870,\ J=496059196,\ G=417763804\). The same width failed at the preceding period in §543. In §523 notation, the raw gate is \(1865131794536699251420977/2^{79}\), the last debit is \(B=3516023628746618297076239/2^{80}\), and the low-shell surplus is \(847712075044892613015332723066171916/2^{80}>36\). In particular
+\[
+ S-k-d/2-103+\lfloor J+P_J-S-B\rfloor
+ =411145436454754045/2^{78}>0.
+\]
+The matched propagation has \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z_{\rm lo}\ge2.38160\cdot10^{-16},\ T_{\rm hi}\le4.098\cdot10^{-26}\), net mass \(>2381599999/10^{25}\), raw clocks \(169.8074,438.9456\), and linear excess \(<10^{-12}\).
+
+**Matched pooled census.** Set \(M=2\cdot3^\ell,\ m=k-5\), and use §523's \(r_0,v,P=24415/1000\) with \(p_*=164193652136444376903062924544732977/2^{79}\). For \(T=m(1+v)+v(P^2-1)p_*/B\), the strict inequality \(1-v-h^2T/2^{129}>512/2^{48}\) holds at \(h=141035372022\), and fails at \(h+1\). Put \(U=\lfloor hM/2^{64}\rfloor-1\) and \(b=A'+1+(k-1)(M+2)-(M-1)-mU-252449038848\). Here \(M>2^{240}\) and \(1\le h<2^{60}\) ensure \(0\le U<M/16\); the displayed height then gives \(2b>(k-2)M,\ b<kM\), and the first-hit guard \(A'+(k-2)(M+2)-mU-1>4D_0+3k+1\). The fixed height term \(A'+2k-252449038848\) is positive and less than \(M\), which gives the upper bound on \(b\) even at \(U=0\).
+
+Use the same arithmetic acceptance, twelve terminal pairs, and one possible periodic deletion as §523. The exact logarithm calculation gives \(Q=(k-2)\ell-k-206=98293552941744121884,\ f=\lfloor Q\log_2 3\rfloor=155791595475314121082,\ R=k-50+f=155791595634591730902\). The fractional remainder exceeds \(558/1000\), giving \(3^Q/2^f>14722/10000\). The pre-deletion seed coefficient exceeds \(2268687/2000+2^{-14}\) in \(2^R\) units, and \(R\ge14\) pays the deletion. The 32-annulus formula of §523 gives \(\beta=20897352/10^9\). Set \(D=2^{158+2b-R}/(21\beta)\).
+
+**End to end.** For every positive integer \(N,t\) with \(3\nmid t\), the uniform count improves from \(\lfloor C_{534}N/(D_*t^2)\rfloor\) in §544 (here \(D_*=D_{978113621}\) in §544 notation) to \(\lfloor C_{534}N/(Dt^2)\rfloor\). The coefficient's witnesses have labels at most 36 and depth at most 22, admissible under the new \(A'\). Put \(x=k-2-mh/2^{64}\) and, for §544, \(x_o=k_o-2-\sqrt{2a_o V_o}\), \(k_o=159292288111,\ M_o=3M\), with \(a_o=1-v_{320}-2^{-978113621}\) and \(V_o\) from that pinned row. In the new row the height lies in \([xM+c+m,xM+c+2m)\), where \(c=A'+2k-\lfloor k\log_2 3\rfloor\). In the old row the cutoff is \(\lceil M_o q_i(978113621)\rceil-2\), so its height lies in \((x_oM_o+c_o+m_o,x_oM_o+c_o+2m_o]\). The respective corrections of \(\log_2(D/C_{534})\) and \(\log_2(D_*/C_{534})\) to \(2xM\) and \(2x_oM_o\) have absolute value \(<2^{74}\), since \(R,R_o<2^{71}\), \(c+2m,c_o+2m_o<2^{42}\), \(1<C_{534}<2\), and \(0<-\log_2(21\beta)<2^{31}\) on each base. Since \(M>2^{600}\), the ratio lies between \((x-2^{-500})/[3(x_o+2^{-500})]\) and \((x+2^{-500})/[3(x_o-2^{-500})]\). The scalar replay bounds the reserve-1600 square root using §542's reciprocal lattice receipt and outward integer square roots at scale \(2^{600}\). To extend this bracket to §544, write \(a_0=1-v_{320}\). The scalar checks \(1-v_{320}-2^{-1600}>a_0/4\) and \(\sqrt{2V_o/a_0}<2^{22}\). Rationalizing the square-root increase from reserve 1600 to reserve 978113621 then gives an increase \(<2^{-1578}\), since the sum of the two square roots of the budgets exceeds \(\sqrt{a_0}\). It adds \(2^{-1578}\) only to the upper end of the square-root bracket. The resulting rigorous interval for the log ratio is
+\[
+ \left(\frac{33330262448266714147}{10^{20}},\frac{33330262448266714148}{10^{20}}\right)\subset(0,1/3).
+\]
+Only the uniform row is transferred. Keep every previous target-specific count by maximum, including the longer-prefix trie. The ratio and §544's \(\log_2 D_*>2M_o\) give \(D<D_*/4\) (use \(C_{534}<2\)). Thus the new floor is at least four times the old one whenever the old floor is positive, and is never smaller otherwise. The matched indexed transfer is separate.
+
+The same height bound and \(R<2^{71}\) imply \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162\) with \(L=2^{50}\). By §510 these activate every annulus for a positive floor, with \(u=\ln(n/t)>2^{238}\) and short-tree debit \((A'+13)L<2^{91}\). Zero floors need no witnesses. The count is of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Tower ceiling \(2^{2^{2^{30}}}\) remains.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121034 200929496000 225708121446 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121034-lower.json
+python3 scripts/lau_density_fclosing_selected_census_617121034.py | cmp - results/lau-density-fclosing-selected-census-617121034.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full directed replay and scalar replay each matched byte for byte. The full receipt SHA-256 is `95b27f2918d7803fb5b71bedca6c66ccf71bd7320ae0c0246104386029343769`. Independent mathematical review is pending.
+
 ## Open steps
 
+§545 closes physical width 617120970 at the lower even period. Transfer the indexed allocation and reserve separately. Nominal 617121033 is a separate width trial.
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
 
 §539 closes physical width 617120971 on the nearby even period. Transfer its indexed prices separately; §543 rules out the fixed-period nominal 617121034 certificate on the finite grid; the lower-period trial is separate.
