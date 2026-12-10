@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quartic count (H24) | — | $t^{-25/11}/D_A$ | $3640\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§376), with physical width $617162871$ and $H=0$ | inserted upper interior depths, strict suffix and quartic stopped-record census |
+| Exact uniform quartic count (H24) | — | $t^{-25/11}/D_A$ | $(36406/10)\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§377), with physical width $617162871$ and $H=0$ | fine inverse-price overlaps, strict suffix and quartic stopped-record census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§377 reprices the overlap on nominal 617162935 and keeps the quartic endpoint. Next: check nominal rows 617162931–934 and shift the Fourier depths if the raw gate still fails.
 
 §375 closes nominal 617162935. Next: check nominal widths 617162925 and 617162930 and reprice the actual pair histogram of the narrowest passing witness.
 
@@ -12852,4 +12854,53 @@ python3 scripts/lau_density_quartic_record.py | cmp - results/lau-density-quarti
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 1 for the narrow Fourier witness and first-hit splice, and the earlier stopped-shell contributors. The quartic replay and an independent replay of the pinned §375 scalar receipt matched byte for byte; the full Fourier scan was not independently rerun here. Independent review of the new quartic transfer is pending.
+
+## 377. Reprice the narrow witness and retain the quartic census
+
+Keep the §375 strict witness at nominal \(617162935\), physical \(\ell=617162871\), \(k=159262841572,\ J=496044661,\ G_*=417770002,\ \delta=12134953101479718813/2^{79}\), with \(D_{\rm last}<3,\Sigma>36\). The propagation stays \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139},\ \mathfrak m=947473/10^{18}<Z-T\). Write \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\), and \(v=[r(1+x+x^2/2)]^{-1}\), with \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\), and \(q>3^{-206}\) the selector Haar mass.
+
+**Overlap allocation on the new Fourier assignment.** For \(2\le i\le a-2\), \(B_i=y_i+y_{i+1}\) is the assigned high-shell debit of fixing the pair. Redo §371's reconstruction at resolution \(j(i)=\lceil512B_i\rceil\) with the 27-depth table of §375. The replay checks 1005 nonempty bins \(65\le j\le2979\), with \(\sum n_j=m\) and the §366 sum identity. Put \(p=1002149/10^6\), so \(p^{512}>3\). The conditional selector price at a fixed pair, given arithmetic acceptance, is at most \(q C_{j(i)}\), where \(C_j=1+vp^j\). Form \(z_j=\lfloor2^{20}/C_j\rfloor\), \(Z_{\rm bin}=\sum n_j z_j=6199160813799620\), and set
+\[
+ \lambda=205464/256,\qquad
+ U_i=\left\lfloor \lambda z_{j(i)}M/2^{50}\right\rfloor-1,\qquad
+ \Omega=\sum_{i=2}^{a-2}U_i.
+\]
+Translate each random window by minus the sum of earlier shortenings exactly as in §371. Full periods and the pivot indices are unchanged, so the uniform accepted-only marginals, zero frontiers and projected envelope bounds retain their hypotheses. The fixed-pair triangle contains \(U_i(U_i+1)/2\) points, and \(C_jz_j^2\le 2^{20}z_j\). Set \(H=0\) (thus \(j=0,1,2\) in the endpoint strip); the last window ends at \(w-3\) and all last gaps are at least one, so there is no terminal rejection. The union bound gives
+\[
+ p_{\rm legal}>q\left(1-v-\lambda^2 Z_{\rm bin}/2^{81}\right)>q/2^{24}.
+\]
+The next value \(\lambda+1/256\) falls below this reserve. Neither conclusion uses selector independence.
+
+Let \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-\Omega\), \(b=E-(M-1)-\Omega-252425631649\), with the last integer equal to \(\lfloor k\log_2 3\rfloor\). Keep endpoints \((w-j,w-j+g)\), \(0\le j\le2,\ 1\le g\le4\). Since \(0\le U_i<M/16,\ \Omega\le mM/16\), one has \(w-1>4D_0+3k+1,\ b>(k-2)M/2\). The §371 nonuniform transfer and §§232/375 geometry preserve first hits, height at most \(t2^{b-j+g-4}\) and joint disjointness after deleting at most one periodic seed. The arithmetic acceptance \((3/2)3^{-k}\) gives \(>(3/2)2^{a-24}3^Q\) words per pair with \(Q=98291112387696505692\). Use the unchanged logarithm enclosure of §375; the same post-deletion factor \(55/2\) holds at \(R=R_o-13=155787727447930507725\), where \(R_o=155787727447930507738\). The rounding margin \((7/250)2^R>1\) still pays the periodic deletion.
+
+**Retain the quartic endpoint with the exact tail.** With \(s=60/61\), let
+\[
+ L_{\rm sum}=\frac{141657163}{1048576}+\frac98s^{641}
+   \left(\frac{651}{1-s}+\frac{s}{(1-s)^2}\right).
+\]
+At the same 640-delay cutoff and with §376's quartic input, the exact rational check gives
+\[
+ \frac92 L_{\rm sum}^3<2^{24}(439557/500000)^3.
+\]
+Use §376's relative ladder with \(B=w_0^3 2^{-33}u^{-1/2}\), \(w_0=14103/15625,\ c=125992105/10^8>2^{1/3}\). For \(K=(53/100)8c(77/80)(439557/500000)w_0+w_0^{-3}\) the weak constant is below \(K\,2^{33}\). The cases \(B<1\) (the final tail term alone bounds 1), \(u=0\), and finite-level transfer are unchanged. With \(P=85(55/2)(1057/1024)2^{87}(9/28)\mathfrak m^2\), scalar arithmetic gives \(P/K^2>36406/10\) at addend 158. This retunes only the scalar estimate, inheriting the quartic record proof and delay bounds.
+
+**End-to-end count.** Put \(V_H=(4^{H+3}-1)/3=21\). The old \(U_o=\lfloor4M/2^{30}\rfloor-1,\ b_o=E-(M-1)-mU_o-252425631649,\ R_o=155787727447930507738\) are as in §376; both have \(H=0\). For all positive integers \(N,t\) with \(3\nmid t\), the lower count improves from
+\[
+ \left\lfloor\frac{3640 V_HN}{t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{36406 V_H N}{10t^2 2^{158+2b-R}}\right\rfloor .
+\]
+At \(N\ge tD_A\), \(D_A=10\,2^{158+2b-R}/(36406V_H)\), the first annulus begins at \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2\), \(V_H=21,\ R<2^{71}, M>2^{145}, 36406/10<2^{12}\). The other two start at \(N/1024,N/32\). Below onset the floor is zero since its quotient is \(<1/t\). This counts distinct positive odd \(n<N\) reaching \(t\) under \(C\) (halve evens, \(3n+1\) on odds), and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. For \(u=\log(n/t)\) keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear clocks.
+
+The base-two logarithm of the denominator gain is \(>2(\Omega-mU_o)-13>7651M\): use \(\Omega>\lambda Z_{\rm bin}M/2^{50}-2m\), \(mU_o\le4mM/2^{30}\), \(2(\lambda Z_{\rm bin}/2^{50}-4m/2^{30})>7651+1/4\), and \(M/4>4m+13\). This comparison includes the smaller legal reserve. The rounded tower-30 ceiling and stronger separate regimes remain unchanged.
+
+The 27-depth table failed at nominal \(617162925\) and \(617162930\) with respective checked raw maxima \(-5085200398269576641733695313/2^{79}\) and \(-532867748728035613599656531/2^{80}\). This does not exclude other assignments or periods.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_inserted_pair_histogram.py 617162935 | cmp - results/lau-density-inserted-pair-histogram-617162935.json
+python3 scripts/lau_density_fine_overlap_617162935.py | cmp - results/lau-density-fine-overlap-617162935.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and quartic endpoint, and earlier histogram and nonuniform overlap contributors. Both targeted replays and the pinned §376 scalar matched byte for byte. The splice inherits the quadratic record-to-census estimates; independent review of this new splice is pending.
 
