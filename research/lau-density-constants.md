@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $489985\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§430), physical width $617121096$ and $H=0$ | twenty-skew quarter-step witness, pooled overlap, selected cutoff and running clocks; keeps §429 by maximum |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $524792\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§432), physical width $617121096$ and $H=0$ | exact reserve slack on the indexed overlaps, with first-exponent cutoff rows through $M/2^{50}$ |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§430 closes physical width 617121096 with the quarter-step grid and transfers the selected running cutoff. The midpoint now reaches the terminal stage with forty skews but misses the old terminal budget; next certify a smaller compatible terminal mass and rerun the matching gate.
+§432 uses the full directed legal reserve at §431's indexed overlap to improve the coefficient and the cutoff. Next: finish the midpoint terminal-mass retune and the quarter-step scout at the last passing period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -15381,7 +15381,7 @@ Keep the verified §430 twenty-skew and quarter-step row: physical \(\ell=617121
 \]
 The rational power check \((1001073440/10^9)^{1024}>3\) directs these prices upwards. The interval replay partitions by each change of eligible depth or envelope value, and its neighbor shift for the adjacent factor. It accounts for all \(m\) pairs in 1020 bins and needs no propagation rerun.
 
-**Inverse-price allocation.** With \(n_j=\#\{i:j_i=j\}\), let \(z_j=\lfloor2^{22}/C_j\rfloor\), \(B=\sum_j n_j z_j=\text{34265704477712624}\), \(h=\text{157120894943412}\). Shorten the pair spacing by \(U_i=\lfloor h z_{j_i}M/2^{86}\rfloor-1\); all \(U_i\) are nonnegative and less than \(M/16\). The exact quadratic budget is
+**Inverse-price allocation.** With \(n_j=\#\{i:j_i=j\}\), let \(z_j=\lfloor2^{22}/C_j\rfloor\), \(B=\sum_j n_j z_j=\text{34265704477712623}\), \(h=\text{157120894943412}\). Shorten the pair spacing by \(U_i=\lfloor h z_{j_i}M/2^{86}\rfloor-1\); all \(U_i\) are nonnegative and less than \(M/16\). The exact quadratic budget is
 \[
  p_{\rm legal}>q\left(1-v-\frac{h^2B}{2^{151}}\right)>9q/2^{48},
 \]
@@ -15408,3 +15408,40 @@ python3 scripts/lau_density_indexed_overlap_617121160.py | cmp - results/lau-den
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §430 width, census, and §428 clock refinement, Kenny Lau, Lyapunov Weaver and the earlier projected-envelope and inverse-overlap contributors. The compact matched reconstruction and output replay were exact; independent review is pending.
+
+
+## 432. Spend the indexed overlap's unused legal mass on density and cutoff length
+
+Keep §431's nonuniform overlap on the physical width \(617121096\), including \(k=159104484303,\ h=157120894943412,\ M=2\cdot3^{617121096}\), its \(b\), \(A=803718000004\), and \(R=155622290937824368054\). The exact weighted sum is \(B=34265704477712623\) from that section's receipt. The same directed \(v\) and first bin \(65\) with price \(C_{65}\) give
+\[
+ \rho:=1-v-h^2B/2^{151}>(48114/5000)2^{-48}.
+\]
+Do not round this down to \(9\cdot2^{-48}\) before charging the cutoff. In the selected pool the prefix of length \(W_e=\lfloor M/2^e\rfloor\) has debit at most \(qC_{65}(W_e+6)/M\). For each row below, the exact replay gives \(2^{48}[\rho-C_{65}(2^{-e}+6\cdot2^{-145})]>s_e\). That implies a filtered legal mass \(>s_eq/2^{48}\) without assuming independence from the gap exclusions.
+
+| \(e\) | \(s_e\) | seed multiplier \(F_e\) | \(10^9\beta_e\) |
+| ---: | ---: | ---: | ---: |
+| 54 | \(1919/200\) | \(98/5\) | 523400 |
+| 53 | \(1196/125\) | \(977/50\) | 521798 |
+| 52 | \(9513/1000\) | \(1943/100\) | 518861 |
+| 51 | \(9403/1000\) | \(1921/100\) | 512986 |
+| 50 | \(1148/125\) | \(469/25\) | 500969 |
+
+Use §430's arithmetic acceptance, \(q>3^{-206}\), and \(3^Q>(681/500)2^f\). Before deleting the one possible periodic seed, each pair contains more than \((3/2)s_e(681/500)2^R\) words. The gap above \(F_e2^R\) exceeds one in every row already at \(R=13\). In particular at \(e=54\), \((3/2)(1919/200)(681/500)-98/5=517/200000>2^{-13}\). Retain all twelve pairs; the height, disjointness and clocks are not changed. With \(\mathfrak m=2867419999/10^{25}\), the scalar \(85F_e(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2>\beta_e\) keeps the base count. The unfiltered count also meets \(\beta_{54}\), since its legal set contains the \(e=54\) subset. The same uniform comparison with the nine-level minimum gives \(\beta_{54}(1+2661362/10^9)>524792/10^9>489985/10^9\).
+
+**Same-width end-to-end change.** Put \(D_e=2^{158+2b-R}/(21\beta_e)\), \(r_e=\min(v_2(t),A+W_e,J_{180}(N,t))\); \(J_{180}\) is §428's integer running clock cap. For all positive integers \(N,t\) with \(3\nmid t\), the full §431 lower count \(B_{431}(N,t)\) for distinct positive odd \(n<N\) improves to
+\[
+ \max\left\{ B_{431}(N,t),\
+  \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_{54}t^2}\right\rfloor,\
+  \max_{50\le e\le54}\left\lfloor\frac{4^{r_e}N}{D_et^2}\right\rfloor
+ \right\}.
+\]
+For comparison the §431 same-width term uses \(W_{54}\) and the base coefficient \(488685/10^9\) for both populations. Each new coefficient exceeds that value, and the widest certified cutoff is \(\lfloor M/2^{50}\rfloor\) instead of \(\lfloor M/2^{54}\rfloor\) when the running clock permits. The rounded uniform denominator is multiplied by \(489985/524792\) at the same exponent. The maximum makes no disjointness claim between different rows and retains all separate stronger regimes.
+
+For every \(e\), \(21\beta_e<1,\ 2b>(k-2)M,\ R<2^{71},\ B_{\rm reach}<2^{139}\), hence \(\log_2D_e>M\). A positive cutoff floor at \(s=t/2^{r_e}\) requires \(N\ge D_e s^2\); in particular \(N/32768>s2^{b+B_{\rm reach}}\). Its first exponent is at least \(A+W_e\), so the halving string reaches \(t\) and saves \(r_e\) ordinary steps. The nine-level and dyadic onset and floor guards use the same height inequality and \(D_{54}>2^{218}\). Zero floors require no witnesses. The ordinary map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part. With \(u=\ln(n/t)\), the §428 argument with unchanged raw clocks keeps the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and simultaneously \(3.4881u,10.46u\), before any integer rounding of the census.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_reserve_cutoff_tradeoff.py | cmp - results/lau-density-indexed-reserve-cutoff-tradeoff.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §431's indexed allocation and selected price, Kenny Lau, Lyapunov Weaver and the earlier clock and endpoint contributors. The exact rational replay uses the committed §430–431 receipts and matched byte for byte. Independent review is pending.
