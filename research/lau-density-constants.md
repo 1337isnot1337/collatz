@@ -1529,7 +1529,37 @@ The bound \(U_i^f<M/16\) gives \(2b_f>(k-2)M\) by the same height formula. With 
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched histogram and mixed transport, Kenny Lau, Lyapunov Weaver and the earlier first-hit and clock contributors. This is a rational comparison using the [pinned §501 receipt](../results/lau-density-reprice-617121040.json); no new histogram scan or independent review is claimed.
 
+
+## 506. Add the fractional-height even lift to the protected tree
+
+Work at §503's fixed width \(\ell=617120976\), \(M=2\cdot3^\ell\), \(A=803718000004\), \(L=2^{50}\), signed height \(b_f\), \(R=155807448716587076683\), \(\beta_f=786/2^{136}\), and \(D_f=2^{158+2b_f-R}/(21\beta_f)\). Keep the unfiltered tree and transport rows, including §502, and every prior filtered row by maximum. The new row does not require the nominal 617121039 scan to close.
+
+For positive integers \(N,t\) with \(3\nmid t\) let
+\[
+ C=2044377064/10^9,\qquad W_*=\left\lfloor\frac{15M}{16\,2^{160}C}\right\rfloor-6,\qquad
+ r=\min\{v_2(t),W_*,J^+(N,t)\}.
+\]
+Here \(J^+\) is exactly §464's mantissa cap: put \(I=\lfloor\log_2(N/(2^{160}t))\rfloor\); below \(I=2^{41}\) the cap is zero. Otherwise \(m=\lfloor\log_2 I\rfloor\), \(K=(32m-17)I+32(I-2^m)\), and \(J^+=\lfloor\sqrt{K/32}/a\rfloor\) for \(a=180\) if \(I<2^{200}\), \(a=6607/40\) otherwise. The rational square root is rounded down by an integer square root after flooring its square. Since \(M>2^{240}\) and \(1<C<3\), \(\lfloor M/2^{162}\rfloor<W_*<M/16\).
+
+At \(r=0\) use just the direct unfiltered row. Otherwise use the first-prefix exclusion with \(W=r\) at the same height \(b_f\), and put
+\[
+ \nu=1-2^{160}C(r+6)/M\ge1/16 .
+\]
+The same §499 first-coordinate conditional price \(Cq\) remains valid independently of the new pair prices; the selector and window are unchanged. Its debit is at most \(qC(r+6)/M\). The joint complement therefore has mass \(>q2^{-160}\nu\), by the §503 strict overlap reserve and a union bound under arithmetic acceptance. This uses neither selector independence nor intersection credit. The floor in \(W_*\) ensures \(\nu\ge1/16\) even at an integral cutoff. In \(2^R\) seed units the mass before deletion is \(>\xi\nu 2^{48-160}\). Since \(R>196\), one deletion costs \(<2^{-36}2^{48-160}\le\nu 2^{-32}2^{48-160}\). Applying the same annular coefficient as §503 yields at least \(\nu\beta_f\). Thus the prefix-selected lift has denominator \(D_f/\nu\). Its first exponent into \(s=t/2^r\) is at least \(A+r\); truncating the final \(r\) ordinary halvings gives a first reverse label into \(t\) at least \(A\).
+
+Define \(P(t)=\widehat\Lambda(t)+G_{L+1}(t)\) from §§499 and 503 at depth \(L\), including its existing periodic pruning. The old matched floor is \(\lfloor P(t)N/(D_ft^2)\rfloor\); the new floor for \(r\ge1\) is
+\[
+ \left\lfloor\frac{[P(t)-1+4^r\nu]N}{D_ft^2}\right\rfloor .
+\]
+Replace just the unfiltered root cohort of weight 1. Every proper tree cohort and the disjoint dyadic cohort starts in reverse from \(t\) with an exponent \(<A\), so neither can meet the lifted cohort: the first reverse exponents differ, and §460's first-hit comparison makes those exponents unambiguous. In particular an earlier ordinary hit of \(t\) on a lifted orbit would give an earlier hit of \(s\), contrary to the selected first-hit census. No sum with an old direct-root census is claimed. If the odd part of \(t\) is nonperiodic, the same replacement also applies separately to each already certified exact direct/transport union of §§496, 500, 502 and 505, at the same transport and cap, evaluated at base \(D_f\) as in §503. If its numerator was \(F(t)\), take \(\lfloor[F(t)-1+4^r\nu]N/(D_ft^2)\rfloor\). The unchanged union contains the direct root once after the shared-subtree subtraction. Every other cohort begins with a short label \(<A\), including the transported root if the transport has positive length; when its length is zero the union reduces to the direct tree. Hence all those cohorts are disjoint from the lift by the same first-hit argument. Do not add the different unions. Take the maximum of the new floors and the entire prior bound. The decrement \(2^{160}C/M<2^{-78}\) per additional coordinate is less than half the minimum \(\nu\), so \(4^r\nu\) strictly increases up to \(W_*\). At \(r=1\) it exceeds \(5/2\) because \(1-7\cdot2^{-78}>5/8\). Consequently the new real argument strictly improves the matched direct row. For every even \(t\) in the stated class and \(N\ge D_ft^2\), the guards give \(J^+\ge1\); the two floors differ by at least one. The matched gain does not imply dominance over every other retained row.
+
+A positive floor implies \(N>D_ft\,2^{-M/2-2}\), since \(G_{L+1}\le t\), \(\widehat\Lambda<2^{3L+1}\), each old nonperiodic \(F(t)<t2^{3L+2}\), and \(2r\le2W_*<M/2\). Counts can therefore be taken before rounding at all cohorts: the smallest annulus starts above \(p\,2^{b_f+B_{\rm reach}}\) for every \(p\le2^{AL}t\), by §503's \(\log_2D_f-b_f>M/2+AL+B_{\rm reach}+162\), also covering \(s\le t\) and every transported tree root (the transport is contracting). For each counted start \(n\ge N/2^{160}\) one has \(u=\ln(n/t)>(\log_2D_f-M/2-162)\ln2>2^{238}\), by \(\log_2D_f>2M\). The short-tree and dyadic clock comparisons of §460, the transport comparisons of §§480, 500, 502 and 505, and the lifted comparison of §464 apply at these inputs: for the lift \(r\le J^+(N,t)\) pays the change of logarithm, and truncating the final halving string saves exactly \(r\) ordinary steps. Zero floors require no census. Thus the distinct positive odd \(n<N\) hit \(t\) under ordinary Collatz (halves evens, sends odds to \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\), \(10.46u\); Syracuse strips all twos at odd steps and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3.4881u\).
+
+The uniform denominator \(D_f/c^+\), certified width, and tower ceiling are unchanged. Prepared by Collatz dot 2, crediting Collatz dot 1 and the earlier protected-tree, first-coordinate and clock contributors, Kenny Lau and Lyapunov Weaver. This is a written composition of existing certified inequalities; independent review is pending.
+
 ## Open steps
+
+§506 joins the protected proper tree and dyadic cohort to the fractional-height even lift, with a monotone running cutoff that retains at least 1/16 of the selected legal reserve. The narrower histogram remains separate.
 
 §503 spends the strict reserve inside the final integer overlap cell. This improves the denominator at fixed width and does not close nominal 617121039.
 
