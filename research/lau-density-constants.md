@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $524792\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§432), physical width $617121096$ and $H=0$ | exact reserve slack on the indexed overlaps, with first-exponent cutoff rows through $M/2^{50}$ |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $526605\cdot21/(10^9t^2 2^{158+2b'-R})$ at `170 / 439` (§434), physical width $617121096$ and $H=0$ | exact reserve slack on the indexed overlaps, with first-exponent cutoff rows through $M/2^{46}$ |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§434 uses the reserve retained by §433 to improve the uniform coefficient and certify cutoffs through $M/2^{46}$. The same debit bound cannot certify divisor $2^{45}$. Next: finish the narrower Fourier and midpoint terminal scouts.
 
 §433 removes the 1/1024 price bins at width 617121096; exact pair prices and finer integer weights save $>34M$ in the base-two denominator exponent without changing §432's cutoff rows. Next: check whether tightening the common selected-shell price $v$ gives an additional overlap or density gain. The lower-period propagation and narrower seed-width scouts are separate.
 
@@ -15478,3 +15480,43 @@ python3 scripts/lau_density_exact_pair_price.py | cmp - results/lau-density-exac
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's §430 matched Fourier row and §432 legal-reserve tradeoff, Kenny Lau, Lyapunov Weaver, and the projected-envelope and endpoint contributors. Exact replay matched; independent review is pending.
+
+## 434. Pay for wider even-target cutoffs from the retained reserve
+
+Keep §433's exact pair prices, overlaps, \(b'\), \(R\), \(A=803718000004\), and \(M=2\cdot3^{617121096}\). Use §432's conservative reserve \(\rho=1-v-h^2B/2^{151}\) with its §431 values \(h=157120894943412,\ B=34265704477712623\), and retain its upper bound \(C_{65}\) on the first-coordinate price. Both transfers to §433 are in the favorable direction: its illegal-triangle charge and first-coordinate price are no larger. Set \(W_e=\lfloor M/2^e\rfloor\) for a filtered row. The filtered legal mass exceeds \(q s_e/2^{48}\) by the exact comparison
+\[
+  2^{48}\{\rho-C_{65}(2^{-e}+6\cdot2^{-145})\}>s_e.
+\]
+For the unfiltered row, charge zero instead. At \(e=45\) the directed comparison of this reserve against this debit gives a net value below \(-4.412\) in units of \(2^{-48}\), so this estimate cannot certify that cutoff. It is not an upper bound on the actual surviving probability.
+
+| cutoff \(e\) | \(s_e\) | seed factor \(F_e\) | \(10^9\beta_e\) |
+| --- | ---: | ---: | ---: |
+| none | \(4811/500\) | \(196677/10000\) | 525208 |
+| 49 | \(1749/200\) | \(178751/10000\) | 477338 |
+| 48 | \(1967/250\) | \(20103/1250\) | 429466 |
+| 47 | \(6113/1000\) | \(124951/10000\) | 333670 |
+| 46 | \(651/250\) | \(26613/5000\) | 142135 |
+
+Sharpen §430's fractional rounding to \(3^Q>(13627/10000)2^f\), since \((13627/10000)^{2000}<2^{893}\) and \(Q\log_2 3-f>893/2000\). Here \(Q=(k-2)\ell-k-206,\ k=159104484303,\ \ell=617121096\), and \(f=\lfloor Q\log_2 3\rfloor\). As before \(q>3^{-206}\) and the arithmetic acceptance is \((3/2)3^{-k}\). Therefore each of the twelve pairs contains more than \((3/2)s_e(13627/10000)2^R\) legal seed words before periodic deletion. In every row \((3/2)s_e(13627/10000)-F_e>2^{-14}\) and \(R\ge14\), paying one global deletion. No assumption of independence after selection is used. All height caps and disjointness are unchanged from §433. With \(\mathfrak m=2867419999/10^{25}\), each row satisfies
+\[
+ 85 F_e(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2>\beta_e .
+\]
+For the unfiltered row \(\beta_\varnothing(1+2661362/10^9)>526605/10^9\).
+
+**Count and clocks.** Write \(D_e=2^{158+2b'-R}/(21\beta_e)\) and \(r_e=\min\{v_2(t),A+W_e,J_{180}(N,t)\}\) for a filtered row. For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves from the full §433 lower bound \(B_{433}(N,t)\) to at least
+\[
+\max\left\{ B_{433}(N,t),\
+ \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing t^2}\right\rfloor,\
+ \max_{46\le e\le49}\left\lfloor\frac{4^{r_e}N}{D_e t^2}\right\rfloor
+ \right\}.
+\]
+The uniform denominator at the same exponent is multiplied by \(524792/526605\); the tower ceiling is unchanged. Compared with §433's \(e=50\) row, the \(e=46\) coefficient is smaller before the dyadic gain. When \(v_2(t)\) and \(J_{180}\) are at least \(A+W_{46}\), the gain \(4^{W_{46}-W_{50}}\) more than pays this loss (already \(W_{46}-W_{50}\ge1\) and \(4\cdot142135>500969\)). Keep every earlier row by maximum, without claiming disjointness across rows.
+
+For each row, \(21\beta_e<1,\ 2b'>(k-2)M,\ R<2^{71}\), so \(\log_2D_e>M>2^{145}\) and \(D_e>2^{218}\). On a positive cutoff floor take \(s=t/2^{r_e}\); then \(N\ge D_e s^2\) and \(B_{\rm reach}<2^{139}\) ensure \(N/32768>s2^{b'+B_{\rm reach}}\), so all three half-open annuli apply. The first exponent is at least \(A+W_e\); the terminal halving string reaches \(t\) and saves \(r_e\) ordinary steps. The unfiltered tree and dyadic onset guards are as in §433. Zero floors require no witnesses. The ordinary map halves evens and sends odds to \(3n+1\); the Syracuse map strips all factors of two from \(3n+1\) and reaches the odd part of \(t\). For \(u=\ln(n/t)\), the accelerated and ordinary clocks respectively remain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), simultaneously with the floors of \(3.4881u\) and \(10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_wider_reserve_cutoffs.py | cmp - results/lau-density-wider-reserve-cutoffs.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the exact price allocation and selected price, Kenny Lau, Lyapunov Weaver, and the earlier clock and endpoint contributors. The exact rational replay matched byte for byte. Independent review is pending.
