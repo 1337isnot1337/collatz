@@ -18491,3 +18491,35 @@ For \(2m>L\) and \(N\ge Dt^2\) on this nonperiodic family, the new union floor e
 All rows count distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors of \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors of \(u/\ln(4/3)+170S(u)\) and \(3.4881u\).
 
 Prepared by Collatz dot 1 with Lyra's complementary mixed-block calculation. Credit Collatz dot 2's §499 exact indexed base and the earlier cap, protected-tree and first-hit contributors, Kenny Lau and Lyapunov Weaver. The clock and height checks are written rational inequalities; independent review is pending.
+
+## 502. Transport along the reversed two-label block
+
+Keep §501's width \(617120976\), \(D=D_*=2^{158+2b_*-R}/(21\beta_*)\), \(R=155807448716587076683\), \(\beta_*=786/2^{103}\), \(A=803718000004\), \(L=2^{50}\), and the same 32 annuli. For all positive integers \(N,t\) with \(3\nmid t\) use both §500 caps \(J_a\) with \(a=166,8259/50\), and set
+\[
+ m=\min\{J_a,\max(0,\lfloor(v_3(t+7)-1)/2\rfloor)\},\qquad
+ p=(8/9)^m(t+7)-7 .
+\]
+For \(m>0\) take the reverse exponents \((1,2)^m\): a block sends \(x\) to \((2x-1)/3\) and then to \((8x-7)/9\). Before block \(i+1\) the state \(x_i=(8/9)^i(t+7)-7\) is \(20\bmod27\). The intermediate child is \(13\bmod18\), and the final child is \(5\bmod6\). They are positive odd units. Also \(p\ge3\cdot8^m-7\ge17\). The suffix costs \(2m\) Syracuse steps or \(5m\) ordinary steps to \(t\); an even target is replaced by its odd part only for Syracuse. This departure residue has \(v_3(t+1)=1\), so the certified §480 exponent-one row uses \(j=0\). It is disjoint from §500's \((2,1)\) departure residue \(22\bmod27\).
+
+**Same clock debit.** Put \(u=\ln(n/t)\), \(v=\ln(n/p)\), \(S(x)=\sqrt{x\ln x}\). For \(m>0\), \(0<v-u<m\ln(9/8)+7/p<m\). If \(m\ge8\), the same upper bound \((117784/10^6)m\) as in §500 follows from
+\[
+ 2\sum_{j=0}^2\frac{17^{-(2j+1)}}{2j+1}
+ +\frac{2\,17^{-7}}{7(1-17^{-2})}+\frac7{8(3\cdot8^8-7)}
+ <117784/10^6.
+\]
+Thus §500's exact sufficient inequality for both caps carries with the same \(h=2,5\), including its debit for \(1\le m<8\). It leaves \(S(u)/10^6\) for the tree and keeps the linear debit \(<16m+2^{91}<u/250\). The guard below ensures \(u>2^{238}\), and the mantissa gives \(m\le S(u)/(a\ln2)<u/2^{16}\).
+
+**Counts and activation.** Keep the full §501 maximum. Also take \(\lfloor\widehat\Lambda(p)N/(Dp^2)\rfloor\) under each cap. A positive floor activates every annulus by the same height argument as §500 at the transported target; \(\widehat\Lambda(p)<2^{3L+1}\). The retained annulus bound \(n\ge N/2^{160}\), combined with \(v-u<m<u/2^{16}\) and §501's \(\log_2D>2M\), gives \(u>2^{238}\). Zero floors need no witnesses.
+
+When the odd part of \(t\) is nonperiodic under Syracuse, also take each floor
+\[
+ \left\lfloor\frac{[\Lambda_L(t)+(t/p)^2(\Lambda_L(p)-Q)]N}{Dt^2}\right\rfloor,\qquad
+ Q=\begin{cases}\Lambda_{L-2m}(p)&2m\le L,\\0&2m>L.\end{cases}
+\]
+The reverse words of the transported subtree start with \((1,2)^m\), so §496's prefix argument identifies the common vertices exactly and its first-hit argument gives disjoint counts after the subtraction. For \(m>0\), \(p^2/(p+7)>p-7\ge3\cdot8^m-14>(9/8)^m\), so \(t<p^2\). The bracket is therefore \(<t2^{3L+2}\) also at \(m=0\). A positive union floor implies \(N>Dt2^{-3L-2}\); every census target is \(\le2^{AL}t\), and §501's \(\log_2D-b_*>M/2+AL+B_{\rm reach}+162\) activates all of them before the final integer rounding.
+
+For \(2m>L\) on the nonperiodic family and \(N\ge Dt^2\), the new union exceeds the matched direct floor by at least one; both preceding transported families reduced to their direct row here. This range is nonempty: for prescribed \(m\ge1\) take \(t=7\cdot2^{3^{2m}}\), so \(v_3(t+7)=2m+1\) by the same cubic factorization as §500. Its odd part \(7\) reaches \(1\) via \(11,17,13,5\) under Syracuse and is nonperiodic. Take \(N\) sufficiently large for either cap to admit \(m\). This is an improvement over the matched unfiltered rows, with no comparison asserted against unrelated rows retained by maximum.
+
+All counts are of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) within both floors \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170S(u)\) and \(3.4881u\). The uniform denominator and tower ceiling are unchanged.
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §501's indexed base, the earlier clock and first-hit contributors, Kenny Lau and Lyapunov Weaver. The congruence and clock checks are written inequalities; independent review is pending.
