@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§417 improves the even-target factor using the protected terminal halving string and retains §415's dyadic branch. Extending the cap needs a first-exponent distribution or a separate protected branch. Next: price the omitted first exponents, and continue the finer phase-cap replay.
+§419 retains §416's census after deleting a first-coordinate prefix of size $2^{18}\lfloor\sqrt M\rfloor$, improving the even-target transfer past §417's residue cap at the same clocks. The next restriction is the shift in the accelerated clock; check whether a running cutoff can exploit larger $u$ without lowering the coefficient.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14870,3 +14870,52 @@ python3 scripts/lau_density_lower_period_ode_guard.py /tmp/lau-density-exact-ske
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver and the §406/416 centered-propagation contributors. The retuned §416 invocation gave the reported guard failure; the focused driver checks that exact stopping condition. The failure says nothing about a different knot or skew menu.
+
+## 419. Delete a clock-sized square-root prefix of the first exponent window
+
+On §416's passing period, keep its \(\ell=617121136,\ k=159151879973,\ D_0=200929550000,\ M=2\cdot3^\ell,\ R=155668659386464106296,\ H=0\) and its \(b\) unchanged. Use \(A=4D_0+4\), \(D=10^7\,2^{158+2b-R}/(12479\cdot21)\), and \(H_9(t)=\Lambda_9(t)+G(t)\) as in §§416–417. The stronger even-target cutoff is
+\[
+ W=2^{18}\lfloor\sqrt{M}\rfloor,\qquad r=\min\{v_2(t),A+W\},\qquad s=t/2^r .
+\]
+For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) at the same clocks changes from
+\[
+ \left\lfloor\frac{\max\{H_9(t),4^{\min(v_2(t),A+j(t))}\}N}{Dt^2}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\max\{H_9(t),4^r\}N}{Dt^2}\right\rfloor .
+\]
+Here \(j(t)\) is the §417 correction, at most three. Since \(W>3\), this keeps every prior guarantee; it improves the even coefficient when the new scaling beats the other terms. For instance, for \(t=2^{A+4}\) the exponent \(A+4\) is even, so \(G(t)=0\), and \(\Lambda_9(t)<2^{30}\); the new coefficient is strictly greater and the floors differ for sufficiently large \(N\). The uniform bound on odd targets is unchanged. The map \(C\) halves evens and sends odds to \(3n+1\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\).
+
+**The first-coordinate debit.** For each fixed §416 terminal pair, before selector and gap rejection, the numerator modulo \(3^k\) has the §102 form
+\[
+ B=2^{e_k}\left(s-\sum_{i<k}3^{i-1}2^{-e_i}\right)-3^{k-1}.
+\]
+On fixing \(e_1\) at any one of the \(M\) possible values, independent complete windows at \(2\le i\le k-2\) still annihilate every exact character conductor \(3^h\), \(3\le h\le k\): take \(i=\min(h-1,k-2)\), so \(i+1\le h\le i+\ell\). The overlap translations preserve the full periods; phases from fixed coordinates do not affect the zeros. Hence, by finite Fourier inversion, the numerator distribution is constant on lifts of any residue modulo nine and \(\Pr(\{3^k\mid B\}\mid e_1)\le 3^{2-k}\). The full arithmetic acceptance is \((3/2)3^{-k}\), so
+\[
+ \Pr(e_1\in[A,A+W)\mid \{3^k\mid B\})\le 6W/M\le6\cdot2^{18}/\sqrt M .
+\]
+In these conditional probabilities \(3^k\mid B\) denotes the divisibility event. We have *not* assumed a uniform first-window marginal: fixing \(e_1\) loses the conductor-two zero and uniform parity, unlike freezing interior coordinates. Nor do we require independence from the selector. Subtract this debit directly from §416's legal mass \(>17q/2^{46}\). Indeed \(M>3^{1000}\), \(q>3^{-206}\), and \(60000\,2^{64}<17\,3^{294}\) imply
+\[
+ 6\cdot2^{18}/\sqrt M < (17q/2^{46})/10000 .
+\]
+All surviving words have \(e_1\ge A+W\); the same pre-periodic-deletion word count per terminal pair is now \(>(9999/10000)(51/2)(28/25)\,2^R\). It still gives \((571/20)2^R\) seeds per pair after removing at most one periodic seed, since the coefficient gap multiplied by \(2^R\) is \(>1\) (already \(R\ge8\) suffices). The affine height, protected words and annulus disjointness are inherited by a subset. The scalar and all its roundings in §416 therefore apply unchanged, giving \(\lfloor N/(Ds^2)\rfloor\) from the cutoff census at \(s\).
+
+**Transfer with the same clocks.** This floor is either zero, requiring no witnesses or clock domain, or \(N\ge Ds^2\) and all chosen sources satisfy \(n\ge N/32768\). The designated ordinary segment passes \(t\) because its last halving exponent into \(s\) (relative to \(s\)) is at least \(A+W\ge r\). The accelerated steps to the odd part are unchanged. For \(u=\ln(n/t)\), use \(r\le A+2^{18}\sqrt M<2^{19}\sqrt M\), \(R<2^{71}\), \(M>2^{145}\), \(2b>(k-2)M\), and \(21(12479/10^7)<1\). Then \(R+r+15<2M\), so
+\[
+ u\ \ge\ \ln D+\ln s-(r+15)\ln2
+ \ >\ (k-4)M/2\ >\ 2^{36}M .
+\]
+Since \(\ln u>\ln M>\ell>2^{29}\) (using \(\ln 3>1\)), it follows that \(f(u)=\sqrt{u\ln u}>5\cdot2^{30}\sqrt M\), as \(25<32\). With \(v=\ln(n/s)\), \(v-u\le r\), and \(f'\le1\) on \([3,\infty)\), the §417 inequalities follow from
+\[
+ (C-C_0)5\cdot2^{30}>2^{19}(4q_c+C_0),\qquad
+ (c_{\rm lin}-108q_c/31-\epsilon)2^{36}>2^{19}(4q_c+\epsilon).
+\]
+Here \((q_c,C,C_0,c_{\rm lin})\) equals \((1,170,169.81,3.4881)\) or \((3,439,438.95,10.46)\), \(\epsilon=10^{-12}\), and \(q_c\) is unrelated to selector mass \(q\). Thus both floors \(\lfloor q_c u/\ln(4/3)+C f(u)\rfloor\) and \(\lfloor c_{\rm lin}u\rfloor\) still apply, even without claiming credit for the \(r\) saved ordinary steps. The cutoff count and the old count are combined by maximum, not addition. This proof only charges a square-root prefix; the larger arithmetic-only deletion budget does not imply the 170/439 clocks at a cutoff of order \(M\).
+
+The focused exact replay checks the rational debit comparison, the periodic-deletion rounding and the directed clock reserves (not a rerun of §416's Fourier receipt):
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_first_window_prefix.py | cmp - results/lau-density-first-window-prefix.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §416 seed and the conductor-zero argument of §§102/230, Kenny Lau, Lyapunov Weaver and the phase and short-tree contributors. Independent review of the first-coordinate splice is pending.
