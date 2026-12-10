@@ -2213,7 +2213,40 @@ python3 scripts/lau_density_direct_indexed_617121037.py | cmp - results/lau-dens
 
 The replay pins the full selector receipt by SHA-256, reconstructs the prices, and stops after checking the direct roots, seed and log comparisons. Two outputs matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched selector, pooled composition and mixed trie, Kenny Lau, Lyapunov Weaver, and earlier projection and census contributors. Independent mathematical review is pending.
 
+## 530. Close physical width 617120972 at the same even selector period
+
+Keep \(D_0=200929498001,\ d=225708123694,\ A'=803717992008\), the selector \((36,11747609622379394)\), and the twenty skews of §523. At nominal width \(617121036\), the directed scan of 848186 shell-legal pieces selects physical width \(\ell=617120972\), \(k=159292666047,\ J=496059198,\ G=417763799\). Relative to §528, \(J\) is unchanged, \(k\) increases by 13833286 and \(G\) drops by five. In §523 notation, the raw gate is \(3855709880468094546710567/2^{80}\), the last debit is \(B=1758011829211581803627573/2^{79}\), and the low-shell surplus is \(847799848729373889449416350844923516/2^{80}>36\). In particular
+\[
+ S-k-d/2-103+\lfloor J+P_J-S-B\rfloor
+ =2007994806381607699/2^{77}>0.
+\]
+The propagation inputs and outputs are unchanged: \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z_{\rm lo}\ge2.64071\cdot10^{-16},\ T_{\rm hi}\le4.098\cdot10^{-26}\), net mass \(>2640709999/10^{25}\), raw clocks \(169.8074,438.9456\), and linear excess \(<10^{-12}\).
+
+**Matched pooled census.** Set \(M=2\cdot3^\ell,\ m=k-5\), and use §523's \(r_0,v,P=244148112/10^7\) with \(p_*=328405507430548957633778219262513191/2^{80}\). For \(T=m(1+v)+v(P^2-1)p_*/B\), the strict inequality \(1-v-h^2T/2^{129}>512/2^{48}\) holds at \(h=141597902255\), and fails at \(h+1\). Put \(U=\lfloor hM/2^{64}\rfloor-1\) and \(b=A'+1+(k-1)(M+2)-(M-1)-mU-252472902324\). Here \(M>2^{240}\) and \(1\le h<2^{60}\) ensure \(0\le U<M/16\); the displayed height then gives \(2b>(k-2)M,\ b<kM\), and the first-hit guard \(A'+(k-2)(M+2)-mU-1>4D_0+3k+1\). The fixed height term \(A'+2k-252472902324\) is positive and less than \(M\), which gives the upper bound on \(b\) even at \(U=0\).
+
+Use the same arithmetic acceptance, twelve terminal pairs, and one possible periodic deletion as §523. The exact logarithm calculation gives \(Q=(k-2)\ell-k-206=98302844742869129487,\ f=\lfloor Q\log_2 3\rfloor=155806322631661416785,\ R=k-50+f=155806322790954082782\). The fractional remainder exceeds \(346/1000\), giving \(3^Q/2^f>12710/10000\). The pre-deletion seed coefficient exceeds \(9793171/10000+2^{-14}\) in \(2^R\) units, and \(R\ge14\) pays the deletion. The 32-annulus formula of §523 gives \(\beta=22180625/10^9\). Set \(D=2^{158+2b-R}/(21\beta)\).
+
+**End to end.** For every positive integer \(N,t\) with \(3\nmid t\), the uniform count improves from \(\lfloor C_{518}N/(D_{400}^{\rm idx}t^2)\rfloor\) in §529 to \(\lfloor C_{518}N/(Dt^2)\rfloor\). The witnesses for \(1<C_{518}<2\) have labels at most 36, below the unchanged \(A'\). Set \(x=k-2-mh/2^{64}\). On §529's wider row use its \(x_o=k_o-2-H^{(o)}_{400} B_o/2^{804}\), \(k_o=159278832761\) and \(M_o=3M\). On each row write \(c=A'+2k-\lfloor k\log_2 3\rfloor\) with the row's own \(k\); cutoff floors put the new height in \([xM+c+m,xM+c+2m)\), with the corresponding interval on the old row. On both rows the absolute log correction to \(2xM\) or \(2x_oM_o\) is \(<2^{74}\), using \(R<2^{71},\ c+2m<2^{42},\ 1<C_{518}<2,\ 0<-\log_2(21\beta)<400\) and the corresponding old bounds. Thus for \(M>2^{600}\), the log ratio lies between \((x-2^{-500})/[3(x_o+2^{-500})]\) and \((x+2^{-500})/[3(x_o-2^{-500})]\). The replay pins §529's indexed receipt and places both rational endpoints in
+\[
+ \left(\frac{33336228996352789106}{10^{20}},
+       \frac{33336228996352789107}{10^{20}}\right).
+\]
+The increase in \(k\) makes this ratio farther above one third than in §529, but it still gives a strict reduction. Keep every previous target regime by maximum, including §§525–529 at the original bases. Do not add across bases. The floors can coincide until the real arguments separate by at least one; only the unlifted protected-tree row is transferred here. The exact indexed reserve and lift at this width remain separate.
+
+The same height bound and \(R<2^{71}\) imply \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162\) with \(L=2^{50}\). By §510 these activate every annulus for a positive floor, with \(u=\ln(n/t)>2^{238}\) and short-tree debit \((A'+13)L<2^{91}\). Zero floors need no witnesses. The count is of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Tower ceiling \(2^{2^{2^{30}}}\) remains.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121036 200929498001 225708123694 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121036.json
+python3 scripts/lau_density_fclosing_selected_census_617121036.py | cmp - results/lau-density-fclosing-selected-census-617121036.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full directed replay and scalar replay each matched byte for byte. Independent mathematical review is pending.
+
 ## Open steps
+
+§530 closes physical width 617120972. Reprice the narrower row's indexed overlap before transferring the exact lift. Nominal 617121035 is the next separate width trial.
 
 §528 closes physical width 617120973 on the same even period. §529 transfers the exact indexed prices and reserve ladder against its pinned full receipt. Nominal 617121036 is the next separate width trial on this period.
 
