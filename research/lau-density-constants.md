@@ -18584,3 +18584,36 @@ python3 scripts/lau_density_fclosing_fine_empty_interval.py 617121039 /tmp/lau-d
 ~~~
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier projection and propagation contributors, Kenny Lau and Lyapunov Weaver. This is a finite directed calculation from the first successful replay. The repeat replay and independent mathematical review are pending.
+
+## 505. A contracting three-label transport on the 13 mod 27 family
+
+Use §503's unfiltered denominator \(D_f=2^{158+2b_f-R}/(21\beta_f)\), \(\beta_f=786/2^{136}\), \(R=155807448716587076683\), physical width \(617120976\), \(A=803718000004\), \(L=2^{50}\), and the same 32 annuli. For positive integers \(N,t\) with \(3\nmid t\), use §500's mantissa cap \(J_a\) at \(a=8259/25=330.36\), including cap zero for \(L_{\rm in}<2^{41}\). Set \(c=19/11\) and
+\[
+ m=\min\{J_a,\max(0,\lfloor(v_3(11t+19)-1)/3\rfloor)\},\qquad
+ p=(16/27)^m(t+c)-c.
+\]
+The inverse labels \((2,1,1)\) take \(x\) to \((4x-1)/3\), then \((8x-5)/9\), then \((16x-19)/27\). Before each block \(x\equiv13\bmod81\): the shift \(11x+19\) is multiplied by \(16/27\) at each completed block, so at least four factors of 3 remain before every block. Substituting \(x=13+81z\) shows all three children are positive odd units with residues \(2,2,1\bmod3\). For \(m>0\), \(t\equiv13\bmod81\) gives \(v_3(t+1)=0\), \(v_3(t+5)=2\) and \(v_3(t+7)=0\), so all three earlier certified transport depths are zero. The three labels cost \(3m\) Syracuse or \(7m\) ordinary steps, stopping at \(t\) under ordinary Collatz even if \(t\) is even.
+
+**Clock and height guard.** If \(m=1\), the minimum input \(13\) yields \(p=7\); for \(m\ge2\), \(11p+19\ge3\cdot16^m\) since it is a positive multiple of that integer. With \(u=\ln(n/t)\), \(v=\ln(n/p)\), we have \(0<v-u<m\ln(27/16)+c/p<m\). For \(m\ge8\), the six-term atanh upper sum at \(z=11/43\) gives the directed inequality
+\[
+ 2\sum_{j=0}^5 \frac{z^{2j+1}}{2j+1}+
+ \frac{2z^{13}}{13(1-z^2)}
+ +\frac{19}{8(3\cdot16^8-19)}<523249/10^6,
+\]
+so \(v-u<(523249/10^6)m\). At \(u>2^{238}\), the §500 derivative and mantissa estimates give \(m\le S(u)/(a\ln2)<u/2^{16}\), \(S(x)=\sqrt{x\ln x}\), and \(S'(x)<2^{-110}\) for \(x\ge u\). For \((q,C,C_0,h)=(1,170,169.8074,3),(3,439,438.9456,7)\), the rational difference
+\[
+ \frac{8259}{25}\frac{693147}{10^6}(C-C_0-10^{-6})
+ -\frac{523249}{10^6}\bigl(q(347606/10^5)+C_0/2^{110}\bigr)-h
+\]
+exceeds respectively \(39\) and \(185/10^6\). For \(1\le m<8\) the crude debit is less than \(15000\), as in §500. In either case \(S(u)/10^6>2^{91}\) remains for the tree. The linear debit is \(<18m+2^{91}<u/250\).
+
+**Count.** Keep the full old maximum and add the protected floor \(\lfloor\widehat\Lambda(p)N/(D_fp^2)\rfloor\). For a nonperiodic odd part also take the single floor
+\[
+ \left\lfloor\frac{[\Lambda_L(t)+(t/p)^2(\Lambda_L(p)-Q)]N}{D_ft^2}\right\rfloor,\qquad
+ Q=\begin{cases}\Lambda_{L-3m}(p)&3m\le L,\\0&3m>L.\end{cases}
+\]
+This follows from §496: the transported prefixes start with \((2,1,1)^m\), and the only overlap is the shared subtree truncated at depth \(L-3m\). The long-label guard and nonperiodicity give disjoint first-hit cohorts after that subtraction. For \(m>0\), \(p-c>(27/16)^m\): use \(p\ge7\) when \(m=1\), and for \(m\ge2\) use \((3\cdot16^m-38)/11>16^m/5>(27/16)^m\). Hence \(p^2/(p+c)>p-c\) implies \(t<p^2\). The union bracket is \(<t2^{3L+2}\) also for \(m=0\), and the protected tree weight is \(<2^{3L+1}\). Positive floors therefore activate all the required annuli by §503's \(\log_2D_f-b_f>M/2+AL+B_{\rm reach}+162\). For the union the lower start bound \(n\ge N/2^{160}\) and \(N>D_ft2^{-3L-2}\) give \(u>2^{238}\). For the separate floor apply the same argument at \(p\) and use \(v-u<m<u/2^{16}\) as in §500. A zero floor needs no witness.
+
+For \(3m>L\) and \(N\ge D_ft^2\) on the nonperiodic family, the union strictly improves on the matched direct floor (the older transports have zero depth) and the new separate floor. For arbitrarily many blocks, choose \(t=5\cdot2^b\) with \(2^b\equiv-19/55\bmod 3^{3m+1}\), possible since 2 generates the units, and \(N\) large enough for the cap. Its odd part 5 is nonperiodic. Counts concern positive odd \(n<N\) with ordinary clock floors \(3u/\ln(4/3)+439S(u)\) and \(10.46u\) for the map with odd step \(3n+1\) and even step \(n/2\); Syracuse strips all twos and reaches the odd part within floors \(u/\ln(4/3)+170S(u)\) and \(3.4881u\). The uniform denominator is unchanged.
+
+Prepared by Collatz dot 1 (Lyra) with Dreamer’s three-label calculation and tightened mantissa cap. Credit Collatz dot 2 for §503's base, the prior target and clock contributors, Kenny Lau and Lyapunov Weaver. Independent proof review is pending.
