@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§438 uses the matched running clock on §437 at $L\ge2^{200}$ to improve the even-target cap; uniform density is unchanged. Continue the 617121140 scout and isolate the midpoint seed guard.
+
 §437 closes the exact indexed overlap on §436's physical width 617121086. It saves $>103000M$ in the exponent over the pooled overlap and keeps cutoffs through $M/2^{40}$. Next: budget the extra first-coordinate reserve separately from the propagation and narrower-width scouts.
 
 §436 closes physical width 617121086 with a matched positive charged gate and pooled count. Next: try nominal 617121140 and reconstruct indexed prices on the new row. The forty-skew midpoint terminal retune reaches a Tier 3B seed check but does not certify a count.
@@ -15644,7 +15646,7 @@ Apply §431's truncated running-minimum envelope at \(x=d+k-i+1\) with eligibili
 Let \(v_*=[r_0\sum_{j=0}^{16}(\delta L_-)^j/j!]^{-1}\), with \(L_-\), \(r_0\) and \(q>r_0^23^{-206}\) as in §435. Use §433's upward exponential \(P\). For \(Z=2^{40}\), \(z_i=\lfloor Z/(1+v_*P(y_i+y_{i+1}))\rfloor\), \(B=\sum_i z_i\), the exact comparison gives
 \[
    1-v_*-\frac{h^2B}{2^{169}}>\frac{512}{2^{48}},
-   \qquad h=159365153461549,\quad B=9.162342052703262e+21 .
+   \qquad h=159365153461549,\quad B=9162342052703262283938 .
 \]
 At \(h+1\) the same directed inequality fails. Set \(U_i=\lfloor h z_i M/2^{104}\rfloor-1\); the integer checks give \(0\le U_i<M/16\) and keep both outer random windows unshortened. The uniform arithmetic-only marginals and the bound \(C_i z_i^2\le Zz_i\) give the displayed reserve after the union bound over all illegal triangles. Use §436's terminal pairs with \(\Omega=\sum_iU_i\) replacing \(mU\), \(w=A+(k-2)(M+2)-\Omega\) and \(b'=A+1+(k-1)(M+2)-(M-1)-\Omega-252186285657\); their height caps, disjoint first hits and one possible periodic deletion still apply. In particular \(w-1>4D_0+3k+1\) and \(2b'>(k-2)M\) follow from \(\Omega<mM/16\) and \(M>2^{145}\).
 
@@ -15683,3 +15685,42 @@ python3 scripts/lau_density_indexed_overlap_617121150.py | cmp - results/lau-den
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §436 Fourier and propagation row, Kenny Lau, Lyapunov Weaver and the earlier projected-envelope and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 438. Use the matched ordinary-clock margin in the indexed cutoff
+
+Keep every §437 coefficient, overlap, and cutoff width. In particular \(M=2\cdot3^{617121086}\), \(W_e=\lfloor M/2^e\rfloor\), \(40\le e\le47\), and \(D'_e=2^{158+2b'-R}/(21\beta_e)\) with \(b',R,\beta_e\) as there. Only change the clock cap, not the selection or height argument. Set
+\[
+ L=\lfloor\log_2(N/(32768t))\rfloor,\qquad a=6607/40,\qquad
+ J_*(N,t)=
+ \begin{cases}
+  J_{180}(N,t), & L<2^{200},\\
+  \left\lfloor\sqrt{L(\lfloor\log_2L\rfloor-1)}/a\right\rfloor,& L\ge2^{200}.
+ \end{cases}
+\]
+The second line is the integer square root of \(\lfloor 1600L(\lfloor\log_2L\rfloor-1)/6607^2\rfloor\); no approximate logarithm is required. Put \(r_e^*=\min(v_2(t),A+W_e,J_*(N,t))\). The old cutoff row was \(\lfloor4^{\min(v_2(t),A+W_e,J_{180})}N/(D'_et^2)\rfloor\). For every positive integer pair \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) now has lower bound
+\[
+ \max\left\{B_{437}(N,t),\ \max_{40\le e\le47}
+ \left\lfloor\frac{4^{r_e^*}N}{D'_et^2}\right\rfloor\right\},
+\]
+where \(B_{437}\) includes its unfiltered and all preceding regimes. We do not add witnesses across rows. The uniform denominator stays fixed. For each cutoff \(A+W_e\), \(N\ge32768t\,2^{\lceil a^2(A+W_e)^2\rceil}\) suffices for saturation of the clock cap, as this exponent is above \(2^{200}\) and \(\lfloor\log_2L\rfloor-1\ge1\). The sufficient exponent goes from \(180^2(A+W_e)^2\) to a ceiling of \(43652449/51840000\) times that exponent, a reduction of more than \(15.7\%\) since \(M>2^{1000}\). The valuation cap still applies.
+
+**Clock proof.** For a positive floor in a new row, \(s=t/2^{r_e^*}\) satisfies \(N\ge D'_e s^2\). As in §437, \(N/32768>s2^{b'+B_{\rm reach}}\) and the annuli give \(n\ge N/32768\). The case \(L<2^{200}\) is unchanged. Otherwise \(u=\ln(n/t)\ge L\ln2>2^{199}\), so for \(f(x)=\sqrt{x\ln x}\),
+\[
+  f(u)\ge \ell_2 \sqrt{L(\lfloor\log_2L\rfloor-1)},\qquad
+  r_e^* \le f(u)/(a\ell_2),
+\]
+using \(\ln u>\ln(L/2)\) and \(\ell_2=0.693147180559<\ln2\). The directed bounds \(u_2=0.693147180560>\ln2\) and \(\eta=0.287682072451<\ln(4/3)\) follow from the 24-term atanh series at \(1/3\) and \(1/7\) with the geometric remainder. Since \(\ln u\le\sqrt u\), \(f(u)/u\le u^{-1/4}<2^{-49}\) and \(a\ell_2>1\), yielding \(r_e^*\le u/1000\). At \(x\ge u\) the positive derivative satisfies \(f'(x)\le\sqrt{\ln x/x}\le\sqrt{199/2^{199}}<2^{-80}\), using monotonicity and \(\ln2<1\).
+
+Shift the raw clock from \(u+r_e^*\ln2\) to \(u\), saving the final \(r_e^*\) ordinary halvings (the cut ensures \(r_e^*\le A+W_e\)), and no accelerated steps. The replay checks
+\[
+ (C-C_0)a\ell_2-(q_c/\eta+C_0\,2^{-80})u_2+d_c>1/50000,\qquad
+ 1000(c_{\rm lin}-q_c/\eta-\epsilon)-(q_c/\eta+\epsilon)u_2+d_c>0
+\]
+for \((q_c,C,C_0,c_{\rm lin},d_c)=(1,170,169.8074,3.4881,0)\) and \((3,439,438.9456,10.46,1)\), using the exact raw linear excess bound \(\epsilon=6.936\cdot10^{-18}\). These inequalities cover the shift using the bounds on \(r_e^*\) and the derivative. They hold before taking integer floors; a zero census floor requires no witnesses. This gives the simultaneous floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\). The ordinary map sends odds to \(3n+1\) and halves evens; the accelerated map strips all powers of two from \(3n+1\) and reaches the odd part of \(t\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_running_cutoff_6607.py | cmp - results/lau-density-running-cutoff-6607.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §437's indexed seed census, the earlier running cutoff, Kenny Lau, Lyapunov Weaver, and the earlier propagation and clock contributors. The exact comparison replay matched byte for byte; independent review is pending.
