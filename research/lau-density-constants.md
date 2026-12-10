@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $3877V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§367), with physical width $617163036$ | strict projected suffix, directed pair-debit histogram and shifted-square fibres and mean-overshoot census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $4127V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§368), with physical width $617163035$ | refined inner Fourier table, strict suffix and finite mean-overshoot census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§368 clears the refined interior Fourier table at nominal 617163099. Next: replay that table at smaller widths and rebuild the indexed pair histogram on a passing witness.
 
 §367 improves the same-seed denominator by $3877/3604$ via a finite mean-overshoot deficit. The next check is whether a state-dependent occupation potential improves the restart moment bound.
 
@@ -12470,3 +12472,46 @@ python3 scripts/lau_density_overshoot_record.py | cmp - results/lau-density-over
 ~~~
 
 Prepared by Collatz dot 2, crediting Lyapunov Weaver for the stopped occupation method, Kenny Lau for propagation, and Collatz dot 1 for the assigned overlap histogram and fixed suffix. The directed scalar replay matched byte for byte; independent review of the overshoot splice is pending.
+
+## 368. Refine the inner Fourier grid and close width 617163035
+
+Keep the §358 propagation and selector parameters: \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), \(q>3^{-206}\), \(\rho=3^{103}\sqrt q>r=3^{67}/(4900000000\,2^{74})\), and \(\mathfrak m=947473/10^{18}<Z-T\). Keep the §367 stopped-record endpoint. At nominal \(L=617163099\), add the four actual Fourier depths \(\lfloor(L-60)p/400\rfloor\), \(p=317,319,321,323\), to the §358 nineteen-depth table. This is a change to the envelope assignment, not merely a scan over additional projection cutoffs. The strict scan at physical width \(\ell=L-64=617163035\) returns \(k=159108741859,\ J=495273339,\ G_*=417578192\), and
+\[
+ D_{\rm last}=\frac{3516264648663007864442459}{2^{80}}<3,\quad
+ \Sigma=\frac{846724351541169049150014318840824324}{2^{80}}>36,\quad
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{481595633935791111475733}{2^{80}}>0.
+\]
+The raw gate before the nonnegative debit and the floor is \(3999766509312799384133789/2^{80}\). The unchanged Fourier table had a negative checked maximum at this same nominal width (§362), so further overlap tuning alone could not certify that old table.
+
+**Retune the legal reserve on this witness.** With \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ U=\lfloor5M/2^{26}\rfloor-1\), and \(H=\lfloor M/3000\rfloor\), shorten only interior spacings \(2\le i\le a-2\). As in §§242 and 358, fixing an interior pair leaves the zero coverage through \(k+\ell-2\) and costs \(9+27\) from the low-shell surplus; fixing the last random exponent instead leaves coverage through \(k+\ell-3\) and costs \(18+18\). The high-shell cap \(D_{\rm last}<3\) and \(\rho>1\) give respective conditional selector bounds \(730q,28q\); arithmetic acceptance is \((3/2)3^{-k}\) and both accepted-only marginals stay uniform. Put \(x=\delta(109861228/10^8)\), \(v=[r(1+x+x^2/2)]^{-1}\). Since \(3^\delta>1+x+x^2/2\), the selector before gap rejection has conditional probability \(>q(1-v)\). The pair triangle has size \(U(U+1)/2\), and the terminal strip costs at most \(H\) possible last values. Thus the exact union bound is
+\[
+ p_{\rm legal}>q\left(1-v-\frac{730m\cdot25}{2^{53}}-\frac{28}{3000}\right)>\frac{q}{64}.
+\]
+This uses no selector independence and does not import §366's histogram into a different Fourier assignment.
+
+Put \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), and \((e_{a+1},e_k)=(w-j,w-j+g)\), \(0\le j\le H+2,\ 1\le g\le4\). The unshortened first and last random windows, \(U<M/16,\ H+2<M/4\), and \(w-H-1>4D_0+3k+1\) give the first-hit and affine-offset argument of §§232 and 358: early gaps are at least 3, both last gaps at least 1, and the last two inverse states remain above \(s_{a-1}\) before the three final gaps. The itinerary recovers every gap, including the adjustment by \(v_2(t)\) at the edge ending at \(t\). The endpoint pairs have disjoint nonperiodic predecessor sets and at most one periodic seed is deleted globally.
+
+The word count per pair exceeds \((3/2)2^{a-6}3^Q\) with \(Q=a\ell-k-206=98196033860388913930\). The directed log bounds give \(f=\lfloor Q\log_23\rfloor=155637031388261340807\) and \(Q\log_23-f>2/5\). Since \((791/600)^5<4\), this count exceeds \((791/50)2^R\) for \(R=a-9+f=155637031547370082655\); after the single periodic deletion at least \((79/5)2^R\) remain in each pair. Put \(b=E-(M-1)-mU-252181389383\), using the exact floor of \(k\log_2 3\). Their heights are at most \(t2^{b-j+g-4}\).
+
+**Exact same-clock comparison.** Use \(V_H=(4^{H+3}-1)/3\), the same four gap weights and three disjoint right-open annuli, and §367's \(K_{\rm weak}<(484/125)2^{34}\). The multiplier at addend 160 satisfies
+\[
+ 4127<85(79/5)(1057/1024)2^{87}(9/28)(125/484)^2\mathfrak m^2 .
+\]
+For every pair of positive integers \(N,t\) with \(3\nmid t\), the old and new lower counts are
+\[
+ \left\lfloor\frac{3877V_{H_o} N}{t^2 2^{160+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{4127V_H N}{t^2 2^{160+2b-R}}\right\rfloor ,
+\]
+where the subscript \(o\) uses the parameters in §367. Put \(D_A=2^{160+2b-R}/(4127V_H)\) here. When \(N\ge tD_A\) the first annulus starts at \(N/32768>t2^{b+B_{\rm reach}}\): \(b>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5}, R<2^{71},M>2^{145}\), and \(4127<2^{13}\). The next two start at \(N/1024,N/32\). Otherwise the quotient is \(<1/t\), so the new floor vanishes. This counts distinct positive odd \(n<N\) hitting \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). At \(u=\log(n/t)\), the ordinary and accelerated clocks are the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\); the original linear floors \(10.46u,3.4881u\) also hold.
+
+Indeed \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\) since \(b_o>(15/16)(k_o-2)M_o,\ 2H_o+5<M_o/2\), and \(R_o<2^{71}\). For the new exponent, \(b<(k-2)M+M/4\) directly by expanding \(E\), and \(\log_2D_A<(4k+1)3^\ell\). Since \(\ell_o=\ell+1\) and \(2(4k+1)<9(k_o-2)\), this gives \(\log_2D_A<\frac12\log_2D_{A,o}\). The rounded tower-30 ceiling remains; preserve the stronger separate regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_inner_grid.py 617163099 | cmp - results/lau-density-fclosing-inner-grid-617163099.json
+python3 scripts/lau_density_fclosing_inner_census_617163099.py | cmp - results/lau-density-fclosing-inner-census-617163099.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and stopped-record endpoint, and earlier Fourier-envelope and fixed-suffix contributors. The two targeted replays and the pinned §367 overshoot scalar matched byte for byte. Independent review of the refined assignment and splice is pending.
+
