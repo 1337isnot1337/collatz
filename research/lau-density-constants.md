@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351096\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§414), physical width $617121186$ and $H=0$ | directed logarithms for the pair price, two-bin 384-delay phase cap and nine protected short levels |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351097\cdot21/(10^7t^2 2^{158+2b_1-R})$ at `170 / 439` (§415), physical width $617121186$ and $H=0$ | directed logarithms for the pair price, two-bin 384-delay phase cap and nine protected short levels and the dyadic branch refinement |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§413 adds nine disjoint short levels and extends the phase cap through delay 384 on the verified width 617121186 seed. Next: check targeted higher phase resolution and stronger tree weights or a longer branch on selected targets.
+§415 adds an unbounded logarithmic gain on an explicit dyadic family at the same clocks. Next: test wider target classes with a protected exponent-one chain and verify any finer phase-cap gain.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14682,3 +14682,61 @@ python3 scripts/lau_density_log_pair_price_617121250.py | cmp - results/lau-dens
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, the §404 fixed-pair price reviewer, and Collatz dot 2 for §413's extended phase and protected tree. The exact scalar replay on the pinned §412/413 inputs matched byte for byte. Independent review is pending.
+
+## 415. Add a growing exponent-one branch on dyadic targets
+
+Keep the §414 directed-log pair reserve and §413 endpoint and nine-level tree. In particular
+\[
+ \ell=617121186,\quad k=159282923118,\quad D_0=200929600000,\quad
+ \delta_1=24778638272,\quad d=225708238272,\quad R=155796847125506982837,\quad H=0 .
+\]
+Put \(M=2\cdot3^\ell,\ A=4D_0+4,\ U_1=\lfloor111178092336M/2^{64}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\) and \(b_1=E-(M-1)-(k-5)U_1-252457460147\). The long census has first cumulative exponent in the untouched integer window \([A,A+M)\): it is the first width-\(M\) window of §§35/232, and §414 changes only the interior overlap. The first-hit geometry, joint periodic deletion and retained clock bounds are unchanged.
+
+First use one more directed decimal in the same scalar, with \(K=3665609/10^6\):
+\[
+ 85(7163/100)(1057/1024)2^{87}(9/28)(1226849/10^{21})^2/K^2
+ >\beta=35016518/10^9 .
+\]
+Define \(D'=2^{158+2b_1-R}/(21\beta)\). The base count at any positive target \(p\) prime to three is \(\lfloor N/(D'p^2)\rfloor\), with the same three right-open annuli beginning at \(N/32768,N/1024,N/32\) whenever \(N\ge pD'\). Indeed \(b_1>(k-2)M/2,\ M>2^{145},\ R<2^{71},\ B_{\rm reach}<2^{139}\) and \(21\beta<1\) give \(\log_2 D'>2^{145}-2^{71}\), \(\log_2 D'>M\), and \(N/32768>p2^{b_1+B_{\rm reach}}\) at onset. Below onset the base floor is zero. Wholly unchanged §413 tree arguments therefore give \(\lfloor \Lambda_9(t)N/(D't^2)\rfloor\). In particular \(\beta(1+2661362/10^9)>351097/10^7\) improves the old uniform coefficient \(351096/10^7\).
+
+**An explicit long branch.** Now take \(t=2^a\) for a positive **odd** integer \(a\), and \(j=v_3(a)\ge10\). One has \(v_3(t+1)=j+1\): for \(3\nmid m\) with \(m\) odd, \(2^m\bmod9\) is \(2\) or \(5\), so \(v_3(2^m+1)=1\); each subsequent cubing adds exactly one by \(x^3+1=(x+1)(x^2-x+1)\) with \(v_3(x^2-x+1)=1\) when \(x\equiv-1\bmod3\). Let
+\[
+ p_i=2^i(t+1)/3^i-1\qquad(0\le i\le j),\qquad p=p_j .
+\]
+Each \(p_i\) for \(i\ge1\) is a positive odd unit congruent to \(2\bmod3\), and \(3p_i+1=2p_{i-1}\). Positivity follows also from \(a\ge3^j\); all \(p_i>1\). The ordinary path from \(p\) reaches \(t\) in \(2j\) steps. The accelerated path reaches \(1=t_{\rm odd}\) in \(j\) steps, with the first inverse edge at the root having accelerated valuation \(a+1\). All proper vertices on this branch are nonperiodic since they reach the fixed point \(1\) and are not \(1\). If \(a\) is even the starting exponent-one inverse is not integral; if \(j\le9\) in the stated odd-exponent construction the terminal branch is already inside the nine-level count, so the additional cohort is not used.
+
+The terminal ratio satisfies \(2^{-j}t\le p<(2/3)^j t\). The lower bound follows from \(p_i\ge p_{i-1}/2\) at each legal step; the upper bound follows directly from the formula for \(p\). Consequently
+\[
+ (t/p)^2>\left(\frac94\right)^j .
+\]
+In particular on the subfamily \(a=3^j\) this lower gain is exactly \((\log_2 t)^{\log_3(9/4)}\). It is a same-clock correction to the quadratic target factor, not an inverse-linear bound for all targets.
+
+**Protected extra cohort and clocks.** Apply the long census at \(p\). These starts are disjoint from all of §413's protected cohorts at \(t\): their first-hit inverse word begins with \(j>9\) short edges, whereas every nine-level cohort has a huge long exponent or its protected exponent \(61,62\) immediately after at most nine short edges. At the root compare accelerated valuations with the common \(a\) shift. This word comparison is valid up to the first hit of \(1\), since \(p>1\) and is nonperiodic. The added floor is paid by one auxiliary odd start \(n_0=(2^c p-1)/3\), where \(c\) is the smallest integer of the parity making it integral, with \(c\ge5j+16\) and \(c\notin[A,A+M)\). It obeys \(5j+16\le c\le5j+18+M\). Its first-hit inverse word has the same \(j\) short edges and then \(c\) outside the long window, so it is distinct from the added long cohort as well. The height bounds \(n_0<2^c t\) and \(n_0/t>2^{c-j-2}\) hold. Since \(2>(4/3)^2\), \(2(c-j-2)>j+1\), and \(6(c-j-2)>c+1+2j\), both linear parts of the clocks alone cover its \(j+1\) accelerated and \(c+1+2j\) ordinary steps. Its square-root terms are defined and nonnegative, and the separate linear floors have greater slopes.
+
+For a long source in the added cohort, choose none if its base floor is zero. If positive, \(N\ge D'p^2\), and the annular bound gives \(n\ge N/32768\ge D't^2/2^{2j+15}\). Thus with \(u=\log(n/t)\) and \(v=\log(n/p)>1\),
+\[
+ u\ge\log D'+(3^j-2j-15)\log 2,\qquad v-u<j.
+\]
+In particular \(u>2^{40}\) for \(10\le j\le31\), and \(u>3^j/4>(10000j)^2\) for \(j\ge32\). The latter compares the exact integers at \(j=32\) and uses \(3j^2>(j+1)^2\) thereafter; likewise \(3^j>4j+30\). Write \(\eta=\log(4/3)>31/108\), \(f(u)=\sqrt{u\log u}\). As in §411, \(f(v)-f(u)<j\) since \(f'(x)\le1\) on \(x\ge3\). Keep the matched raw budgets \(C_0=169.81,438.95\) and \(\epsilon=10^{-12}\) excess linear slope. With \((q,C,C_0,\Delta,c_{\rm lin})=(1,170,169.81,1,3.4881)\) or \((3,439,438.95,2,10.46)\) in accelerated and ordinary order, all exponent shifts and appended steps are paid by
+\[
+ (C-C_0)f(u)>j(4q+C_0+\Delta),\qquad
+ (c_{\rm lin}-108q/31-\epsilon)u>j(4q+\epsilon+\Delta).
+\]
+For the first inequality use \(f(u)>2^{20}\) and \(j\le31\) in the small-index case, \(f(u)>10000j\) otherwise; for the second use \(u>10000j\) in both. These are real upper bounds before taking the integer floors.
+
+If \(N>\max(2^{188},2^c)t\), the extra witness and all the old protected witnesses fit, so \(\lfloor x\rfloor+\lfloor z\rfloor+1\ge\lfloor x+z\rfloor\) combines the old tree count and the new cohort. Otherwise the combined floor is zero: \(\Lambda_9(t)<2^{30}\) and \((t/p)^2\le4^j\) give quotient at most \(2^{M+7j+219-3^j}/D'<1\), using \(3^j>7j+219\) for \(j\ge10\) and \(\log_2 D'>M\).
+
+**Counts.** Define \(G(t)=(t/p)^2\) on the stated odd-exponent dyadic family with \(v_3(a)\ge10\), and \(G(t)=0\) elsewhere. For all positive integers \(N,t\) with \(3\nmid t\), the exact lower count of distinct positive odd \(n<N\) reaching \(t\) improves from
+\[
+ \left\lfloor\frac{350165\,\Lambda_9(t)\cdot21N}{10^7t^2 2^{158+2b_1-R}}\right\rfloor
+ \ \longrightarrow\
+ \left\lfloor\frac{\beta\,(\Lambda_9(t)+G(t))\cdot21N}{t^2 2^{158+2b_1-R}}\right\rfloor .
+\]
+Here \(\Lambda_9(t)\) retains §413's stronger nonperiodic and \(t_{\rm odd}=1\) conventions, including on the stated dyadic targets. The uniform floor also improves from coefficient \(351096/10^7\) to \(351097/10^7\) on this same seed and exponent. The ordinary \(C\) halves evens and maps odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of the target. With \(u=\log(n/t)\) the same clocks remain the floors of \(u/\eta+170f(u)\) accelerated and \(3u/\eta+439f(u)\) ordinary, and the linear floors \(3.4881u,10.46u\). The tower-30 ceiling and all separate stronger regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_dyadic_exponent_one.py | cmp - results/lau-density-dyadic-exponent-one.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the explicit census framework, Collatz dot 1 and the earlier overlap contributors for §414, and the [inverse-tree antecedents](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census) for the classical inverse map. The replay checks exact scalar and clock guards and only illustrates two finite dyadic instances; the written calculation handles every allowed exponent. Independent review of the added long branch is pending.
