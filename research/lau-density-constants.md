@@ -2537,6 +2537,38 @@ Indeed \(\log_2D-b=158+b-R-\log_2(21\beta_{\rm idx})\), and \(b>(k-2)M/2\) has m
 
 The count is of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the matched §540 base and the effective clock, Kenny Lau, Lyapunov Weaver, and the earlier census and first-hit contributors. Written proof; independent review pending.
 
+## 542. Remove reciprocal quantization from the indexed reserve-1600 cutoffs
+
+Use [§540's pinned width-617120971 indexed row](https://github.com/1337isnot1337/collatz/commit/c6e3f10d99696b4a1734c550821c21e492240d09), with \(k=159292288111,\ m=k-5,\ M=2\cdot3^{617120971},\ A'=803717988004,\ R=155805952874140838084\), the same 1055 directed price types \(C_i\) repeated with their multiplicities, and \(a=1-v_{320}-2^{-1600}>0\). Do not change the selector, reserve, terminal acceptance, seed \(\beta_{\rm idx}=(90126193312268/10^{12})2^{-1573}\), or the protected-tree coefficient \(C_{534}\).
+
+**The continuous maximum and exact floors.** In the §540 quadratic comparison, normalized positive cutoffs \(q_i\) cost \(\frac12\sum_i C_i q_i^2\). The old sufficient choice was \(q_i^{\rm old}=Hz_i/(2^{324}S)\) where \(z_i=\lfloor2^{192}/C_i\rfloor,\ S=2^{1920}\) and \(H\) is the strict root. Write \(V=\sum_i C_i^{-1}\). Cauchy–Schwarz gives \((\sum_i q_i)^2\le V\sum_i C_i q_i^2\), with equality at
+\[
+ q_i^*=\frac{1}{C_i}\sqrt{\frac{2a}{V}},\qquad X_*=\sum_i q_i^*=\sqrt{2aV}.
+\]
+Thus \(X_*\) is the continuous maximum for this fixed quadratic budget, not an optimum over the Fourier prices, overlap model, seed or reserve. A floor-minus-one rule would hit the reserve boundary if every coordinate were integral. To ensure strict reserve without a nonintegrality assumption, use
+\[
+ U_i^*=\lceil Mq_i^*\rceil-2.
+\]
+Now \((U_i^*+1)/M<q_i^*\), and \(Mq_i^*-2\le U_i^*<Mq_i^*-1\). The replay checks \(2^{-600}\le q_i^*<1/16\) using \(V_- \le V<V_+\) from \(1024\)-bit downward rounding of each reciprocal, then adding \(m2^{-1024}\) for the upper bound. Since \(M>2^{600}\), \(0\le U_i^*<M/16\), and the charged reserve strictly exceeds \(2^{-1600}\). The integer objective is within \(2m\) of the continuous upper bound \(MX_*\). The exact cutoff can be defined without evaluating a radical: this is the largest integer \(U_i^*\) with \((U_i^*+1)^2<M^2\,2a/(VC_i^2)\) and \(U_i^*\ge0\).
+
+**End-to-end comparison.** Write \(X=HB/(2^{324}S)\) with \(B=\sum_i z_i\) from §540. The squared rational screen is
+\[
+ 2aV_->(X+2^{-(363+1)}+2^{-550})^2,
+ \qquad 2^{1-550}2^{600}>4m .
+\]
+Therefore \(2(X_*-X)M>2^{-363}M+4m\), paying for both schedules' integer rounding. Replace only \(\sum_i U_i\) by \(\sum_iU_i^*\) in §540's signed height \(b\) to get \(b_*\), and put \(D_*=2^{158+2b_*-R}/(21\beta_{\rm idx})\). The seed cancels in the ratio and \(\log_2(D_{\rm idx}/D_*)>2^{-363}M\). In particular even a theoretically optimal admissible integer allocation can save at most another \(4m\) log units at these fixed prices and seed; a larger subsequent gain requires changing more than this rounding.
+
+For every positive integer \(N,t\) with \(3\nmid t\), the uniform floor changes from \(\lfloor C_{534}N/(D_{\rm idx}t^2)\rfloor\) to \(\lfloor C_{534}N/(D_*t^2)\rfloor\). Also replace the denominator in the matched §541 floor with the same \(2^{99}\) prefix, \(2^{50}\) suffix, dyadic rule and ordinary nonperiodicity hypothesis. The first-hit guard and \(2b_*>(k-2)M,\ b_*<kM\) use only \(0\le U_i^*<M/16\). They still imply \(\log_2D_*>2M\) and \(\log_2D_*-b_*>M/2+A'(2^{99}+2^{50})+B_{\rm reach}+162\), so the same positive-floor onset supplies all 32 annuli, including the larger reach in §541. Zero floors need no witnesses; small floors may coincide. Keep every earlier row by maximum, with no new lift claim.
+
+The distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (evens halve, odds \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos from \(3n+1\) and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_continuous_cutoffs_617121035.py | cmp - results/lau-density-continuous-cutoffs-617121035.json
+~~~
+
+The replay pins the selector input, checks reconstruction against the old weight sum and strict root, and stops after the squared rational gain and per-coordinate bounds are certified. Two exact replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the matched selector, propagation and extended prefix composition, Kenny Lau, Lyapunov Weaver, and the earlier indexed-census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
