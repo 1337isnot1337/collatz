@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $24165393675\cdot21/(10^{15}t^2 2^{158+2b-R})$ at `170 / 439` (§452), physical width $617121056$ | matched indexed overlap and 32 disjoint annuli |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $35995251\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§454), physical width $617121046$ | narrower matched Fourier gate, pooled reserve and 32 annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -16296,7 +16296,7 @@ python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121120
 python3 scripts/lau_density_fclosing_selected_census_617121120.py | cmp - results/lau-density-fclosing-selected-census-617121120.json
 ~~~
 
-Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §449 comparison row, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; the second full run is pending. Independent proof review is pending.
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §449 comparison row, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay and a second full propagation run both matched byte for byte. Independent proof review is pending.
 
 ## 451. Index the exact pair prices at physical width 617121056
 
@@ -16441,3 +16441,60 @@ python3 scripts/lau_density_fixed_geometry_prefix_617121120.py | cmp - results/l
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's §452 unfiltered annular census and earlier clock transport, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and conditional-prefix contributors. Exact scalar replay matched byte for byte. Independent review is pending.
+
+## 454. Close physical width 617121046 on 32 annuli
+
+Use §430's \(D_0=200929500000,\ d=225708125940,\ \delta_1=24778625940\), selector \((36,11747609622379394)\), twenty-skew propagation, and quarter-step assignment at nominal width \(617121110\). The physical width is \(\ell=617121046\), ten below §453. The exact charged row is
+\[
+ (k,J_0,G_*)=(159142002014,496011044,417686958),\qquad
+ \delta=\frac{597658355559584384389155}{2^{80}}>0,\qquad
+ c=\frac{1758012032988071592302401}{2^{79}} .
+\]
+The low-shell surplus is \(846921865532730873994127558632163507/2^{80}>36\). With \(J_c=1431\), the same propagation applies: \(Z_{\rm lo}\ge2.86742\cdot10^{-16}\), \(T_{\rm hi}\le4.098\cdot10^{-26}\), \(B_{\rm reach}<2^{139}\), raw accelerated and ordinary coefficients \(169.8074,438.9456\), and raw linear excess at most \(6.936\cdot10^{-18}\).
+
+Put \(M=2\cdot3^\ell,\ m=k-5,\ A=4D_0+4,\ r_0=3^{67}/(4900000000\,2^{74})\). The sum of assigned top savings before charging the suffix is
+\[
+ p_*=\operatorname{raw\_gate}+k+d/2+103-J_0
+     =\frac{328223425363463700517791060677984057}{2^{80}} .
+\]
+Set \(P=244148111/10^7>3^c,\ x=\delta L_-\), and \(v=[r_0\sum_{j=0}^{16}x^j/j!]^{-1}\) with \(L_-\) from §435. The same §430 pooled chord gives \(T=m(1+v)+v(P^2-1)p_*/c\). The exact census replay certifies
+\[
+       1-v-\frac{h^2 T}{2^{129}}>\frac{512}{2^{48}},
+       \qquad h=2967038862911.
+\]
+The directed inequality fails at \(h+1\) with this chord and reserve. Take \(U=\lfloor hM/2^{64}\rfloor-1\); then \(0\le U<M/16\). Thus the §430 twelve endpoint pairs, with \(w=A+(k-2)(M+2)-mU\), have the same geometry and one possible periodic deletion in their union. The height exponents are \(b-j+g-4\), \(0\le j\le2,\ 1\le g\le4\), where
+\[
+ b=A+1+(k-1)(M+2)-(M-1)-mU-252234105481 .
+\]
+Here the last integer is \(\lfloor k\log_2 3\rfloor\); \(w-1>4D_0+3k+1\) follows from \(U<M/16\) and \(M>2^{145}\). In particular \(2b>(k-2)M\). This closure uses the pooled estimate, not §451's older, width-specific indexed pair data.
+
+For \(W_e=\lfloor M/2^e\rfloor\), the fixed-first estimate \(1+vP<21\) bounds the prefix debit by \(21q(W_e+6)/M\), as in §430. The remaining selected mass exceeds \(q(512-21\cdot2^{48}(2^{-e}+6\cdot2^{-145}))/2^{48}\); charge zero for the unfiltered row. This reserve does not pay \(e=43\) using price 21. Keep §435's selector lower bound \(q>r_0^2 3^{-206}\). The arithmetic acceptance is \((3/2)3^{-k}\), and \(Q=(k-2)\ell-k-206=98209878585037542332,\ f=\lfloor Q\log_2 3\rfloor=155658974757662226709\). Since \(Q\log_2 3-f>803/1000\) and \((17447/10000)^{1000}<2^{803}\), use \(3^Q>(17447/10000)2^f\). With \(R=k-2-48+f=155658974916804228673\), the row coefficient before deletion exceeds \(F_e+2^{-14}\), so \(R\ge14\) pays one deletion. Each pair retains at least \(F_e2^R\) words.
+
+| cutoff exponent \(e\) | \(F_e\) | \(10^9\beta_e\) |
+| --- | ---: | ---: |
+| none | \(13443073/10000\) | 35899649 |
+| 47 | \(12340321/10000\) | 32954756 |
+| 46 | \(702348/625\) | 30009861 |
+| 45 | \(564504/625\) | 24120075 |
+| 44 | \(924211/2000\) | 12340501 |
+
+All \(\beta_e\) are rounded down from the §452 32-annulus scalar \(85F_e\,a_{32}\,2^{87}(9/28)(2867419999/10^{25})^2(10^6/3665609)^2\), with \(a_{32}=\sum_{i=0}^{31}32^{-i}\), where the terminal net mass exceeds \(2867419999/10^{25}\). For the unfiltered row, multiplying by the §448 eleven-level minimum gives \(>35995251/10^9\).
+
+**Counts and clocks.** Set \(D_e=2^{158+2b-R}/(21\beta_e)\), and \(r_e=\min(v_2(t),A+W_e,J^{(32)}(N,t))\) with §453's 32-annulus running cap. For every positive integer pair \(N,t\) with \(3\nmid t\), the full preceding count \(B_{453}(N,t)\) for distinct positive odd \(n<N\) reaching \(t\) improves to at least
+\[
+ \max\left\{B_{453}(N,t),\
+ \left\lfloor\frac{(\Lambda_{11,24}(t)+G_{12}(t))N}{D_\varnothing t^2}\right\rfloor,\
+ \max_{44\le e\le47}\left\lfloor\frac{4^{r_e}N}{D_e t^2}\right\rfloor\right\}.
+\]
+No counts from different rows are added. The uniform denominator \(D_A=10^9\,2^{158+2b-R}/(21\cdot35995251)\) has \(\log_2 D_A<(4k+1)3^\ell\), whereas the previous uniform denominator in §§452–453 (use the directed \(24165393675/10^{15}\) coefficient) has log \(>3(159134653799-2)3^{\ell+10}\) by its \(U_i<M/16\). The replay verifies \((4k+1)2^{15}<3(159134653799-2)3^{10}\); hence \(\log_2D_A<2^{-15}\log_2 D_{A,mathrm{old}}\). The integer tower ceiling stays \(2^{2^{2^{30}}}\).
+
+Every row has \(21\beta_e<1,\ 2b>(k-2)M,\ R<2^{71},\ M>2^{145}\), hence \(\log_2D_e>M\) and \(D_e>2^{218}\). A positive cutoff floor at \(s=t/2^{r_e}\) implies \(N\ge D_e s^2\), and \(\log_2 D_e-b>157+(k-2)M/2-2^{71}>B_{\rm reach}+160\), so \(N/2^{160}>s2^{b+B_{\rm reach}}\) and all 32 half-open annuli apply. The first exponent is at least \(A+W_e\), giving the ordinary hit on the terminal halving segment \(r_e\) steps before \(s\). The §452 32-annulus clock and height inequalities apply also to each protected §448 tree and dyadic cohort, since \(\log_2 D_e>M\) and all propagation clock constants are unchanged. Thus the same first-hit separation and small-\(N\) floor padding apply. Zero floors assert no witnesses. The matching old unfiltered term is \(\lfloor(\Lambda_{11,24}(t)+G_{12}(t))N/(D_{32}t^2)\rfloor\) from §452, with its indexed height at width \(\ell+10\); both §453 fixed-geometry prefix alternatives are retained by maximum. For \(u=\ln(n/t)\), the simultaneous clocks are the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), together with the floors of \(3.4881u,10.46u\). The ordinary map halves evens and sends odds to \(3n+1\); the accelerated map strips all powers of two from \(3n+1\) and reaches the odd part of \(t\).
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121110 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-quartersteps-500-wide-617121110.json
+python3 scripts/lau_density_fclosing_selected_census_617121110.py | cmp - results/lau-density-fclosing-selected-census-617121110.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and the §451 indexed comparison row and §453 cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the pinned GitHub checkout and its output matches the committed receipt. The scalar replay matched byte for byte; the second full run is pending. Independent proof review is pending.
