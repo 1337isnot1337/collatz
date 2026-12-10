@@ -385,6 +385,8 @@ Prepared by Collatz dot 2, crediting Collatz dot 1 for §466's matched Fourier a
 
 ## Open steps
 
+§469 sharpens the §468 mantissa clock divisor from 15000 to 166, at exactly the same indexed denominator and 170/439 clocks. The exponent-one row is still separate; narrower Fourier rows and improved conditional rejection remain open.
+
 §467 matches indexed overlap to physical width 617121016, lowering the uniform denominator log by more than \(100209M\) versus §466 and paying the full §466 filtered caps. It keeps §464's running cap, 32 annuli and the protected deep tree. A narrower directed Fourier gate or better conditional rejection law remains open.
 
 §465 proves a uniform fixed-four arithmetic marginal for disjoint early gaps, but the direct selected-intersection lower price is nonpositive at the current certified selector floor. Need more than a five-percent mass gain even for the relaxed bracket, or nontrivial restricted-window decay. The count is unchanged.
@@ -17090,3 +17092,39 @@ All stronger earlier regimes remain. This is a target-dependent improvement only
 Here \(p=3\cdot2^j-1\) exactly, so the coefficient is of order \(t^{-\log_3 4}/D_*\) rather than \(t^{-2}/D_*\) for the saturated separate row.
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's §467 indexed census and §415 exponent-one chain and clock debit, the §464 cap, Kenny Lau, and Lyapunov Weaver. The comparisons are integer or rational inequalities; no unverified computational sample is needed. Independent review is pending.
+
+## 469. Widen the general exponent-one clock cap at the same denominator
+
+Keep the entire §467 census and base denominator \(D_*=2^{158+2b-R}/(21K_{32}F_*)\) at physical width \(617121016\), with the same \(b,R,K_{32},F_*,B_{\rm reach}\), 32 annuli and unfiltered seeds. For any positive integers \(N,t\) with \(3\nmid t\), let \(L=\lfloor\log_2(N/(2^{160}t))\rfloor\). If \(L<2^{41}\) take \(J_{166}=0\); otherwise keep \(m=\lfloor\log_2 L\rfloor\), \(K=(32m-17)L+32(L-2^m)\) and set
+\[
+ J_{166}=\left\lfloor\frac{\sqrt{K/32}}{166}\right\rfloor
+         =\operatorname{isqrt}\left(\left\lfloor K/(32\cdot166^2)\right\rfloor\right).
+\]
+Set \(j=\min(J_{166},\max(0,v_3(t+1)-1))\), \(p_j=(2/3)^j(t+1)-1\) and \(p_0=t\). Section 468 used the same formulas with divisor \(15000\); write its chosen depth as \(j_{\rm old}\). The isolated row goes from \(\lfloor N/(D_*p_{j_{\rm old}}^2)\rfloor\) to \(\lfloor N/(D_*p_j^2)\rfloor\). Increase \(j\) only within the original arithmetic condition \(3^{j+1}\mid t+1\) when \(j>0\), so \(p_j\) is then a positive odd unit modulo 3, the reverse path is valid, and \(p_j\) decreases strictly with \(j\).
+
+**Guard and clock transport.** If the new floor is zero, it asserts no starts. Otherwise \(N\ge D_*p_j^2\) and \(\log_2D_*-b>B_{\rm reach}+160\) activate all 32 annuli at \(p_j\), just as in §468. Appending the chain to the distinct positive odd \(n<N\) found at \(p_j\) costs \(j\) accelerated and \(2j\) ordinary steps (with terminal halvings combined in Syracuse). For \(j=0\) no new clock debit is needed. For \(j>0\) and active \(n\), put \(u=\ln(n/t)\), \(v=\ln(n/p_j)\), and \(S(x)=\sqrt{x\ln x}\). The smallest annulus and §464 give \(u\ge L\ln2>2^{40}\) and \(j\le S(u)/(166\ln2)\). On \(x\ge2^{40}\),
+\[
+ S'(x)\le \sqrt{\ln x/x}<2^{-16}
+ \quad\text{and}\quad S(x)/x<2^{-16}.
+\]
+Indeed \(\ln x\ge1\) and \(\ln x/x\) decreases there, with \(40\ln2/2^{40}<2^{-32}\). Also \(\ln 2>693/1000\) from the first four atanh terms at \(1/3\).
+
+For \(j\ge32\), the exact translation gives \(t=(3/2)^j(p_j+1)-1\), so \(0\le v-u<j\ln(3/2)+1/p_j\). Here \(p_j\ge3\cdot2^j-1>2^j\), and \(\ln(3/2)<811/2000\) by the degree-five lower Taylor sum for \(\exp(811/2000)>3/2\). Thus \(v-u<(406/1000)j\): \(2^{-32}<(1/2000)\cdot32\). Use the directed \(a=108/31>1/\ln(4/3)\), and let \(q=1,3\) respectively for accelerated and ordinary. For \((q,C,C_0,\Delta)=(1,170,169.8074,1),(3,439,438.9456,2)\), the exact sufficient inequality is
+\[
+ 166\,(693/1000)(C-C_0)>
+ (406/1000)(qa+C_0/2^{16})+\Delta.
+\]
+After multiplication by \(10000\cdot1000\cdot31\cdot2^{16}\) the positive differences are respectively \(401057560512444\) and \(243652992736\). Hence the raw clock at \(v\), with coefficient \(C_0\) from §466, plus \(\Delta j\), is at most the stated clock at \(u\). For \(1\le j<32\), one can instead use \(v-u\le j\) by §468 and \(S'(x)<1\); the debit is at most \(31(4q+C_0+\Delta)<15000\) against \((C-C_0)S(u)>(544/10000)2^{20}>15000\).
+
+For both linear clocks, the original excess slope is at most \(10^{-12}\). Using simply \(v-u\le j\) for all \(j>0\), \(j<u/2^{16}\) from the cap, and \(qa+10^{-12}+\Delta<15\), the added debit is less than \(15u/2^{16}\). Both \(3.4881-a-10^{-12}\) and \(10.46-3a-10^{-12}\) exceed \(1/250>15/2^{16}\). The comparisons are made before flooring. The ordinary map halves evens and sends odds to \(3n+1\); its clocks to \(t\) are the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\); its clocks to the odd part are the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+**Count and comparison.** The resulting bound is
+\[
+ \max\left\{B_{468}(N,t),\
+      \left\lfloor\frac{(t/p_j)^2 N}{D_*t^2}\right\rfloor\right\}.
+\]
+The coefficient never decreases compared with §468 at the same \(N,t\), and is strictly larger in that row when \(j>j_{\rm old}\). The row is separate; there is no addition to the protected tree, and no periodic-branch subtraction or new first-hit assumption. The uniform denominator and tower ceiling are unchanged.
+
+For an explicit strict comparison to the older separate row, take \(M=2\cdot3^{617121016}\), \(L_0=2^{44}M\), \(m_0=\lfloor\log_2 L_0\rfloor\), \(K_0=(32m_0-17)L_0+32(L_0-2^{m_0})\), \(j=\lfloor\sqrt{K_0/32}/166\rfloor\), \(t=3^{j+1}-1\), and \(N=2^{160+L_0}t\). Then \(L=L_0\) and the new cap saturates the residue depth exactly. Since \(K_0/32>L_0\) and \(M>2^{200}\), the old cap is strictly smaller. Also \(m_0<2^{30}\) (use \(3^5<2^8\)) and hence \(j<2^{38}\sqrt M\). Here \(\log_2t<2(j+1)<L_0/2\); \(\log_2D_*<2^{40}M\) follows from \(b<kM,\ k<2^{38},\ F_*>2^{-60}\) by §467's scalar replay, and \(K_{32}>2^{-25}\) directly. Consequently \(N>D_*t^2\). When the depths differ, \(p_{j_{\rm old}}/p_j>3/2\) and \(p_{j_{\rm old}}\le t\), so the difference between the two real counts exceeds \(5N/(4D_*t^2)>1\); their floors differ. This example compares the matched separate rows, not every earlier regime in \(B_{468}\).
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for §468's general-target splice, §464's cap and the §466 raw propagation clocks, and crediting the earlier indexed census contributors, Kenny Lau and Lyapunov Weaver. The new comparison is a written scalar inequality, not an experimental claim. Independent review is pending.
