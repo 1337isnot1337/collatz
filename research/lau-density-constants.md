@@ -2024,7 +2024,35 @@ python3 scripts/lau_density_effective_word_deficit.py | cmp - results/lau-densit
 
 The replay checks both rational log comparisons and stops after verifying the exact finite example; it matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 and Dreamer for §511's cancellation, Kenny Lau, Lyapunov Weaver, and the earlier first-hit, trie and clock contributors. Independent proof review is pending.
 
+## 523. Close physical width 617120974 at the lower even selector period
+
+With \(D_0=200929498001,\ \delta_1=\lfloor 12332D_0/100000\rfloor=24778625693,\ d=D_0+\delta_1=225708123694\), use the same selector \((36,11747609622379394)\), twenty skews and corrected fine grid as §510. At nominal width \(617121038\), the physical width is \(\ell=617120974\) and the selected \((k,J,G)\) is \((159278832761,496059199,417763804)\). In §510 notation,
+\[
+ J+P_J-k-d/2-103=\frac{2330291453430509515512197}{2^{79}},\quad
+ B=\frac{3516023654016423121087339}{2^{80}},\quad
+ S-k-d/2-103+\lfloor J+P_J-S-B\rfloor
+ =\frac{31198983008580727003}{2^{79}}>0 .
+\]
+There are 848186 shell-legal pieces and low-shell surplus \(847719203465109138263371495612987266/2^{80}>36\). Propagation retains \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z_{\rm lo}\ge 2.64071\cdot10^{-16}\), \(T_{\rm hi}\le4.098\cdot10^{-26}\), and net mass \(>2640709999/10^{25}\). Raw clock bounds are \(169.8074,438.9456\), with linear excess \(<10^{-12}\).
+
+**Pooled seed and denominator.** Put \(M=2\cdot3^\ell,\ m=k-5,\ A'=4D_0+4=803717992008\). Use §510's \(r_0,v\) on this margin, \(P=244148112/10^7>3^B,\ p_*=164194392006764695632699430036773253/2^{79}\) and \(T=m(1+v)+v(P^2-1)p_*/B\). Then \(1-v-h^2T/2^{129}>512/2^{48}\) at \(h=143403234638\) and fails at \(h+1\). Put \(U=\lfloor hM/2^{64}\rfloor-1\) and \(b=A'+1+(k-1)(M+2)-(M-1)-mU-252450977084\), where the last integer is \(\lfloor k\log_2 3\rfloor\). As in §510, \(0\le U<M/16,\ b<kM,\ 2b>(k-2)M\) and the first-hit guard \(A'+(k-2)(M+2)-mU-1>4D_0+3k+1\) follow. Keep the same arithmetic acceptance, twelve endpoint pairs and one possible deletion. With \(Q=(k-2)\ell-k-206=98294308250538354299,\ f=\lfloor Q\log_2 3\rfloor=155792792611429444372\) and \(Q\log_2 3-f>223/1000\), the fourth-decimal power lower bound is \(11671/10000\). The seed coefficient after deletion is at least \(8992611/10000\) in units \(2^R\), \(R=k-2-48+f=155792792770708277083\). The same 32 annuli give \(\beta=20367431/10^9\) and \(D=2^{158+2b-R}/(21\beta)\).
+
+**Comparison on the same footing.** Let \(C\) be the §518 uniform coefficient; its witness labels are at most 36, hence below this \(A'\). The old uniform floor \(\lfloor CN/(D_{200}t^2)\rfloor\) becomes \(\lfloor CN/(Dt^2)\rfloor\) for every positive integer \(N,t\) with \(3\nmid t\). Keep every stronger previous regime, including §§519–521 on their old bases; do not sum across bases. On the old row \(M_o=3M,\ k_o=159293438346\). From §517's \(h_{200}<2^{113},z_i\le2^{100}\) it follows that \(U_i(200)<M_o/2^{19}\). The exact height gives \(b_{200}>(1-2^{-19})(k_o-2)M_o\) since the \((k_o-5)\) cutoffs subtract less than \((k_o-2)M_o/2^{19}\) and the fixed height term is positive. Because \(R_o<2^{71}\), \(21\beta_{200}C<2\), and \((k_o-2)M_o/2^{19}>2^{71}+1\), we get \(\log_2(D_{200}/C)>2(1-2^{-18})(k_o-2)M_o\). On the new row \(b<kM,\ 21\beta>2^{-10},\ C>1,\ M>2^{240}\) give \(\log_2(D/C)<(2k+1)M\). The exact comparison \((2k+1)2^{18}=83507980670861312<83515319615622384=2(2^{18}-1)(k_o-2)\) proves \(\log_2(D/C)<\frac13\log_2(D_{200}/C)\). Integer floors can coincide until the real arguments separate by at least one. Tower ceiling remains \(2^{2^{2^{30}}}\).
+
+**Clocks and onset.** The same \(2b>(k-2)M,\ R<2^{71}\) and \(21\beta<1\) give \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162,\ L=2^{50}\). These are §510's positive-floor activation guards; zero floors need no witnesses. The widened-tree debit \((A'+13)L<2^{91}\) and \(u=\ln(n/t)>2^{238}\) preserve the raw margins. The count consists of distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121038 200929498001 225708123694 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121038.json
+python3 scripts/lau_density_fclosing_selected_census_617121038.py | cmp - results/lau-density-fclosing-selected-census-617121038.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full first output and fresh replay match byte for byte; the pooled scalar replay also matches. Independent mathematical review is pending.
+
 ## Open steps
+
+The matched nominal 617121038 row now closes physical width 617120974. Transfer its exact indexed prices only against the pinned full receipt; the next width trial is nominal 617121037 at the same period.
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
 
