@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1323\cdot21/(1000t^2 2^{158+2b-R})$ at `170 / 439` (§398), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with a 64-bit overlap lattice and phase-repriced cutoffs |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $34\cdot21/(25t^2 2^{158+2b-R})$ at `170 / 439` (§399), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with a 64-bit overlap lattice and phase-local survival |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§398 reprices the globally fixed cutoff recipes and reoptimizes the common-phase tangents. Next: add bin-local reverse survival caps or combine multiple valid affine bounds at individual delays.
+§399 applies phase-local reverse survival caps through delay 100. Next: extend the caps through later delays, using only distinct cap vectors, and compare a finer group mesh.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13846,3 +13846,61 @@ python3 scripts/lau_density_phase_cutoff_recipes.py | cmp - results/lau-density-
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the construction and weak endpoint, and Collatz dot 1 for the matched propagation, first-hit seed and 64-bit overlap. The exact recipe replay consumes the same shell-envelope code and the old refit is reproduced without recipe reselection. Independent review of the new splice is pending.
+
+## 399. Charge phase-local reverse survival on the early delays
+
+Retain §§363/388/394's reversed suffix notation \(j=m+1\), \(G=d+\Delta\), and \(h_i\) the reversed partial degree after \(i\) letters. At actual earlier phase \(r_n=B/a_n\) the required survival inequality is
+\[
+ 3^{m-i}2^{h_i}\le r_n2^G,\qquad
+ 3^m\le r_n2^G<3^{m+1}/2.
+\]
+For the original fine bin \(I_b=[(192+b)/288,(193+b)/288]\), take the upper endpoint \(H_b\) of its containing group of four consecutive fine bins. On \(1\le j\le 100\) replace the original §363 cap on \(h_i\) by its minimum with
+\[
+  \left\lfloor \log_2\!\left(H_b2^G/3^{m-i}\right)\right\rfloor.
+\]
+This is an **inclusive** upper bound, not a strict version of the coarse endpoint. For example, \(m=2,G=4,i=1,h_i=2,r_n=3/4\) has \(3^{m-i}2^{h_i}=r_n2^G=12\) in the allowed terminal window \([9,27/2)\); the prefix of reversed degrees \(2,3\) satisfies both inclusive survival constraints. A strict cap at \(H_b=3/4\) would drop this case. Keep the separately strict \(r_n2^G<3^{m+1}/2\) and eligibility tests on the **fine** bin. Above delay 100 the old cap remains in force.
+
+In the reverse counting recurrence, trim each row to the new integer cap before building its prefix sums and before enumerating the first six reverse exponents. The ordinary counts, powers-of-two weights and packed small-surplus counts therefore cover every legal suffix as before. Their formulae, §388 spacing floors and \(\min(3/2,3v_G/2,v_G/l_b)\) overshoot factor are unchanged. Compute the new cap using \((\lfloor H_b2^G/3^{m-i}\rfloor).\mathrm{bit\_length}()-1\), where a zero quotient has cap \(-1\). Cache identical cap vectors at each fixed \((m,G)\); use the old row when the cap does not change. For \(m=0\) the cap vector is empty.
+
+**Finite and infinite charges.** Select the globally fixed cutoffs by the §398 recipe law and the new directed bin rows. Refit the positive tangents using weights with denominator \(2^{20}\):
+\[
+ (i,2^{20}\nu_i)=(21,411370),(54,53726),(81,42068),(85,48311),
+ (88,6310),(92,293623),(93,193168).
+\]
+Only the anchor parameters use \(\nu\); the actual phase mixture is unrestricted. The same affine tangent certificate gives the exact inequality
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}
+ \le \max_b\left(A+\sum_{\mathrm{nonconstant}\ j}
+            \frac{2T_j^3+y_{jb}}{3T_j^2 2^{20}}\right)
+ \le \frac{6890683568773}{68719476736}.
+\]
+Here \(A\) is the directed sum of constant roots and the replay rounds tangents upward on the \(2^{-36}\) mesh. The previous finite upper was \(3509463792785/34359738368\); reusing §398's anchors on the new rows gives \(1737688682743/17179869184\), so both survival and the refit contribute. The new worst bin is 88, \([35/36,281/288]\). Adding §390's \(j\ge641\) tail gives \(S<25077/250\) and \(3S^3<2^{24}z^3\) for \(z=282557/500000\).
+
+Retain §386's ladder and §394's weak transfer. With \(w_0=6037/6250,\ L=19237/5000,\ a=(53/100)8(125992105/10^8)(L/4)z\), the exact replay checks \(2^8zL>50,\ (1+1/L)^3<2\) and
+\[
+ \max\{a w_0+(16851/20000)w_0^{-3},(951/1000)a w_0+
+ (481/500)w_0^{-3}\}<K=233729/62500 .
+\]
+The small-barrier check is \(Kw_0^3>1\). Thus \(K_{\rm weak}<K\,2^{33}\).
+
+**Composition at the 64-bit overlap.** Keep §397/398's exact parameters \(\ell=617124936,\ k=158659905395,\ D_0=200931000000,\ d=225709810920,\ H=0,\ R_1=155188407819754474991\), and \(M=2\cdot3^\ell,\ U=\lfloor134122592130M/2^{64}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b_1=E-(M-1)-(k-5)U-251470000419\). The post-deletion first-hit factor \(374/10\) and net mass \(107960/10^{19}\) stay unchanged. The exact scalar
+\[
+ 85(374/10)(1057/1024)2^{87}(9/28)(107960/10^{19})^2/K^2>34/25
+\]
+gives the following before-and-after lower count of distinct positive odd \(n<N\) reaching \(t\), for all positive integers \(N,t\) with \(3\nmid t\):
+\[
+ \left\lfloor\frac{1323\cdot21N}{1000t^2 2^{158+2b_1-R_1}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{34\cdot21N}{25t^2 2^{158+2b_1-R_1}}\right\rfloor.
+\]
+With \(D_A=25\,2^{158+2b_1-R_1}/(34\cdot21)\), below \(N=tD_A\) the new quotient is \(<1/t\), so the floor is zero. At or above it, \(N/32768>t2^{b_1+B_{\rm reach}}\) by \(b_1>(k-2)M/2,\ R_1<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\) and \(34/25<2^2\). The other disjoint right-open annuli begin at \(N/1024,N/32\). Ordinary \(C\) halves evens and sends odds to \(3n+1\), and Syracuse \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). In terms of \(u=\log(n/t)\), the accelerated and ordinary clocks remain the floors of \(u/\log(4/3)+170\sqrt{u\log u}\) and \(3u/\log(4/3)+439\sqrt{u\log u}\), and retain the linear floors \(3.4881u,10.46u\). On the same seed \(D_A\) decreases by the factor \(1360/1323\); the tower-30 ceiling and any narrower-width or separate stronger regime are unchanged.
+
+**Conditional input comparison.** With first-hit factor \(4727/100\) and net mass \(260679/10^{20}\), the same exact scalar clears \(1/10\), versus the checked \(39/400\) using §398's \(K\). This statement is only arithmetic unless those inputs, the strict Fourier witness, and the height/clock transfer are verified together on the narrower candidate; it is not another count claimed here.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_phase_cutoff_recipes.py | cmp - results/lau-density-phase-cutoff-recipes.json
+python3 scripts/lau_density_phase_survival_caps.py | cmp - results/lau-density-phase-survival-caps.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for matched seed inputs and the 64-bit overlap. The older recipe certificate is regenerated unchanged. Independent review of the new survival splice is pending.

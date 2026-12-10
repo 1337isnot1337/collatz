@@ -10,9 +10,11 @@ from lau_density_quadratic_record import powers, ceilcbrt, overshoot_certificate
 SCALE = 4
 
 
-def suffix_envelope(m,G,P3,caps,lo2,Q,Kmax):
+def suffix_envelope(m,G,P3,caps,lo2,Q,Kmax,live_cap=None):
     stop=min(6,max(0,m-1))
     cap=[0]+[min(caps[i],G-lo2[m-i]) for i in range(1,m+1)]
+    if live_cap is not None:
+        cap=[min(a,b) for a,b in zip(cap,live_cap)]
     last=min(cap[m],G-1) if m else 0
     if last<m:
         return [0]*(Kmax+1)

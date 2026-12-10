@@ -26,7 +26,9 @@ def row_value(rows,k):
     return max(((row[k]*a+b-1)//b for row,a,b in rows),default=0)
 
 
-def phase_data(recipe_mix=None):
+def phase_data(recipe_mix=None,survival=None):
+    limit,bins_per_cap=survival if survival is not None else (0,1)
+    assert 0<=limit<=640 and 1<=bins_per_cap<=96
     beta, cut_count, maximum=overshoot_certificate()
     Q,J,Kmax=2**60,640,128*SCALE
     pmax=(71*Q+49)//50
@@ -98,6 +100,34 @@ def phase_data(recipe_mix=None):
             local=list(map(max,zip(local,row)))
             rows.append((G,row))
             G+=1
+        local_bins={}
+        by_caps={}
+        original={g:row for g,row in rows}
+        def window(i):
+            hs=hi[i]
+            if m>=limit:
+                return phase_rows(pm,rows,lo[i],hs)
+            idx=i//bins_per_cap
+            ch=hi[min((idx+1)*bins_per_cap,bins)-1]
+            named=[]
+            for g in original:
+                a=1<<g
+                if lo[i]*a>=F(3*pm,2) or hs*a<pm:
+                    continue
+                if (g,idx) not in local_bins:
+                    b=ch.numerator*a
+                    d=ch.denominator
+                    base=tuple(min(caps[j],g-lo2[m-j]) for j in range(1,m+1))
+                    cap=tuple(min(v,(b//(d*P3[m-j])).bit_length()-1)
+                              for j,v in enumerate(base,1))
+                    key=g,cap
+                    if cap==base:
+                        by_caps[key]=original[g]
+                    elif key not in by_caps:
+                        by_caps[key]=suffix_envelope(m,g,P3,caps,lo2,Q,Kmax,(0,)+cap)
+                    local_bins[g,idx]=by_caps[key]
+                named.append((g,local_bins[g,idx]))
+            return phase_rows(pm,named,lo[i],hs)
         p=min((pmax,0),*((local[k]+prob[k],k) for k in range(SCALE,Kmax+1)))
         # Every recipe has form H + num/den times local(K).
         choices=[(upper_w[0],0,1,0)]
@@ -113,7 +143,7 @@ def phase_data(recipe_mix=None):
         if recipe_mix is not None:
             # Upward rounded bin charge, evaluated on every cutoff at the
             # support of the reference law. Its role is only recipe selection.
-            support=[(w,phase_rows(pm,rows,lo[i],hi[i]))
+            support=[(w,window(i))
                      for i,w in recipe_mix]
             volume=[0]*(Kmax+1)
             for s in range(SCALE,Kmax+1):
@@ -150,15 +180,7 @@ def phase_data(recipe_mix=None):
         common=3*T*T
         C=2*T**3
         for i,(l,h) in enumerate(zip(lo,hi)):
-            best=0
-            for g,row in rows:
-                if l*(1<<g)>=F(3*pm,2) or h*(1<<g)<pm:
-                    continue
-                ratio=F(3*pm,2**(g+1))
-                old=min(F(3,2),F(3,2)*ratio)
-                new=min(old,ratio/l)
-                z=row[k]*new/old
-                best=max(best,-((-z.numerator)//z.denominator))
+            best=row_value(window(i),k)
             Y=H+(num*best+denom-1)//denom
             line.append(Y)
             term=(((C+Y)<<(36-20))+common-1)//common
