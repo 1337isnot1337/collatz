@@ -1719,7 +1719,41 @@ The uniform denominator does not change. Distinct positive odd \(n<N\) hit \(t\)
 
 Prepared by Collatz dot 1 (Lyra), crediting the §511 and §509 clock and first-hit arguments, Kenny Lau and Lyapunov Weaver. The finite overlap argument is written; independent review is pending.
 
+
+## 513. Add the optimized lift and dyadic cohort to the exact multiword union
+
+Use the stable §§503 and 512 base \(D_f=2^{158+2b_f-R}/(21\beta_f)\), \(\beta_f=786/2^{136}\), \(R=155807448716587076683\), physical width \(617120976\), \(M=2\cdot3^{617120976}\), \(A=803718000004\), \(L=2^{50}\), and the same 32 annuli. This does not depend on the provisional §510 width. Keep all older bounds by maximum, including the §508 uniform factor and §509's separate fixed-pattern unions.
+
+For positive integers \(N,t\) with \(3\nmid t\), the new row assumes ordinary nonperiodicity of \(t\). Take any collection \(\mathcal W\) permitted in §512: at most \(L\) distinct nonempty §511 words with labels \(1\le e_i<A\), legal positive odd unit children at least \(2^{22}\), endpoint \(p_w\le t<p_w^2\), and deficit \(h_w=2|w|-\sum_i e_i\) within either §511 mantissa cap at \(N,t\); include the empty word as reference. Define \(F(t)\) as §512's exact total with the nearest-selected-ancestor overlaps removed. This sum includes the direct root once. Let \(w_r\) be §507's exactly optimized lift weight (1 at \(r=0\)), with its §464 mantissa cap and first-prefix price. The lift's first exponent into \(t/2^r\) is at least \(A+r\); after stopping \(r\) ordinary halvings earlier at \(t\), its first reverse label is at least \(A\). Every nonroot cohort in \(F(t)\) begins with a short label \(<A\). Ordinary first-hit uniqueness therefore permits replacing the direct root by the lifted root, without counting any nonroot cohort twice.
+
+As in §509, when \(G=G_{L+1}(t)>0\), \(t=2^a\) for positive odd \(a\), \(j=v_3(a)>L\), and the extra dyadic cohort has word \(1^j\). It is not in the direct depth-\(L\) tree. It is in the multiword union if and only if a selected nonempty \(w\) prefixes \(1^j\) and \(|w|\le j\le|w|+L\). If there is such a \(w\), set \(G'=0\); otherwise set \(G'=G\) (including the case \(G=0\)). In an overlap the endpoint is the same and the long census needs to be counted only once. Otherwise the §509 reverse-label distinction proves disjointness from the trie. The first label of \(1^j\) is 1, so this extra cohort also cannot meet the lifted cohort.
+
+The old matched floor was \(\lfloor F(t)N/(D_f t^2)\rfloor\). Use
+\[
+ P(t,N)=F(t)+w_r-1+G',\qquad
+ \left\lfloor\frac{P(t,N)N}{D_f t^2}\right\rfloor
+\]
+by maximum, before flooring any constituent. No sum with unrelated rows is used. This improves the matched real argument whenever \(r>0\) or \(G'>0\). It leaves the denominator unchanged.
+
+**Uniform onset and the extra dyadic clock.** Since \(F(t)<t2^{3L+52}\), \(w_r\le4^U<2^{M/2}\) by §507 and \(G'\le t\), a positive floor forces \(N>D_ft2^{-M/2-2}\). This is the §506 threshold: every census target is \(\le2^{AL}t\), \(\log_2D_f-b_f>M/2+AL+B_{\rm reach}+162\), and the smallest annular start is at least \(N/2^{160}\). Thus \(u=\ln(n/t)>2^{238}\) by \(\log_2D_f>2M\). This proves all the lift, direct-tree and transport clock prerequisites, but the dyadic path needs a separate check if \(G'>0\).
+
+Let \(H=\max(\{h_w:w\in\mathcal W\}\cup\{0\})\). For every counted \(n\) the §511 mantissa comparison at \(u=\ln(n/t)\) gives \(H<u/2^{16}\). This comparison uses only \(n\ge N/2^{160}\) and the stated cap, so it holds even for starts in the dyadic cohort, which do not themselves take a §511 word. By §511, \(\ln(t/p_w)<0.694h_w<2h_w\ln2\) for nonempty words. Consequently \(F(t)<2^{3L+52+4H}\), now without a factor \(t\). Together with \(G'\le4^j\) and the lift upper bound this gives
+\[
+ P(t,N)<2^{M/2+2+2j+4H}.
+\]
+The positive floor, \(n\ge N/2^{160}\), and \(t=2^a\) give \(u>(\log_2D_f-M/2-162+a-2j-4H)\ln2\). Since \(a\ge3^j\), \(H<u/2^{16}\), \(\log_2 D_f>2M\) and \(j>L\), it follows that
+\[
+ (1+2^{-14})u > (3^j-2j)\ln 2 > (1+2^{-14})3^j/4 .
+\]
+This is enough for the §460 dyadic clock. When \(G'=0\) there is no extra path to pay. Zero floors need no witnesses.
+
+For instance, the §512 pair at \(t=20000252\) has \(v_2(t)=2\), so for sufficiently large \(N\) both words are admitted and the lift takes \(r=2\). Since \(w_2-1>1\), the matched new floor strictly exceeds the old two-word floor for \(N\ge D_ft^2\) in that regime. The extra row counts distinct positive odd \(n<N\). For \(u=\ln(n/t)\), ordinary Collatz (even \(n/2\), odd \(3n+1\)) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u\!}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u\!}\) and \(3.4881u\). The uniform denominator and tower ceiling are unchanged.
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the deficit clock and §512 trie, Kenny Lau, Lyapunov Weaver, and the earlier census and first-hit contributors. The splice and onset comparisons are written inequalities; independent review is pending.
+
 ## Open steps
+
+§513 composes the §512 trie with the optimized even lift and a deduplicated dyadic cohort. The dyadic clock uses the maximum selected deficit, not the coarser factor-$t$ bound.
 
 §509 extends the target union by using ordinary first-hit uniqueness and deduplicating the long dyadic cohort. The uniform denominator and clocks are unchanged.
 
