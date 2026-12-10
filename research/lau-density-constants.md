@@ -1968,6 +1968,29 @@ python3 scripts/lau_density_total_word_error.py | cmp - results/lau-density-tota
 
 The replay stops after the rational margins and the example path; the written argument proves the general extension. Prepared by Collatz dot 2, crediting Collatz dot 1 and Dreamer for the §511 cancellation, Kenny Lau, Lyapunov Weaver, and earlier trie, census and clock contributors. Exact replay matched byte for byte; independent proof review is pending.
 
+## 521. Admit growing inverse words to the protected union
+
+Keep the §520 maximum. On each §517 base \(D_\rho\), \(145\le\rho\le200\), use the same physical width \(617120975\), \(M=2\cdot3^{617120975}\), cutoff \(A'=803717996004\), and depth \(L=2^{50}\). For every positive integer \(N,t\) with \(3\nmid t\) and \(t\) nonperiodic under ordinary Collatz, add the following unlifted row. Choose at most \(L\) distinct nonempty words. In addition to §520's contracting words with \(p\le t<p^2\), admit **every legal growing word** with \(1\le j\le L\), \(1\le e_i<A'\), positive odd unit children \(x_i=(2^{e_i}x_{i-1}-1)/3,\ x_0=t\), and endpoint \(p=x_j>t\). No deficit sign or per-vertex size threshold is imposed on the growing words.
+
+**Clock for a growing word.** Put \(d=\ln(4/3)\), \(u=\ln(n/t)\), \(v=\ln(n/p)\), \(h=2j-\sum_i e_i\), and \(E=\sum_i\ln(1+1/(3x_i))\). No child is 1, since 1 cannot reach an ordinarily nonperiodic target, so each is at least 5 and \(E<j/15\). The exact identity \(v-u=h\ln2-jd+E\) gives debits after canceling the leading logarithmic clock terms of
+\[
+ h(3\ln2/d-1)+3E/d \quad\text{and}\quad h\ln2/d+E/d
+\]
+for ordinary and Syracuse respectively. This includes the \(3j-h\) ordinary steps (stop at \(t\) within the final halving string) and \(j\) Syracuse steps. Since \(h\le j\), \(0<3\ln2/d-1\), \(\ln2<7/10\), and \(d>287/1000\), these debits are \(<8L\) and \(<3L\). The square-root contribution is smaller at \(v<u\). The direct tree debit is \(<2^{91}\); the fixed raw coefficients \(438.9456,169.8074\) leave more than \(\sqrt{v\ln v}/10000>2^{91}+8L\) at \(v>2^{238}\), so both floors hold at \(u\). For a growing branch the resulting two clocks also imply the stated linear floors, since \(\sqrt{u\ln u}/u<2^{-100}\) and \(3/d<3000/287<10.46,\ 1/d<1000/287<3.4881\). Contracting words instead retain §520's own checks.
+
+**Exact union and activation.** Include the empty word. For each selected \(w\ne\varnothing\), let \(g_w\) be the gap in length to its longest proper selected prefix. Add the single floor \(\lfloor F N/(D_\rho t^2)\rfloor\) with
+\[
+ F=\Lambda_L(t)+\sum_{w\ne\varnothing}(t/p_w)^2
+   [\Lambda_L(p_w)-\mathbf1_{g_w\le L}\Lambda_{L-g_w}(p_w)].
+\]
+The same prefix subtraction as §512 counts every short label string once; each is followed by a long label \(\ge A'\). Ordinary first-hit uniqueness gives disjoint starting integers for different strings. Do not add any separate lift or dyadic cohort to this row. For growing words \((t/p_w)^2<1\), so the same \(F<t2^{3L+52}\) holds and a positive floor needs \(N>D_\rho t2^{-3L-52}\). All roots in the union are \(\le 2^{A'L}t\), and their depth-\(L\) census vertices are \(\le2^{2A'L}t\). The extra \(A'L\) is paid by \(M/2>A'L+3L+52\) in §517's height guard \(\log_2D_\rho-b_\rho>M/2+A'L+B_{\rm reach}+162\). Thus all 32 annuli apply. Their starts \(n\ge N/2^{160}\) and \(\log_2D_\rho>2M\) give \(\ln(n/p_w)>(2M-3L-212-A'L)\ln2>2^{238}\). Zero floors require no witnesses.
+
+For \(t=13\), the word \((2)\) gives \(p=17\), via \(17\mapsto52\mapsto26\mapsto13\) in the ordinary direction. The orbit of 13 reaches 1; among odd positive unit endpoints below 13 only 7 and 11 reach 13. Their words are \((2,1,1)\) and \((2,1)\), with deficits 2 and 1; even the endpoint term \(1/(3p)\) exceeds \(h/120000\). Hence §520 has no nonempty contracting word on this matched row. The new unlifted numerator increases from \(\Lambda_L(13)\) to \(\Lambda_L(13)+\Delta\), where \(\Delta=(13/17)^2[\Lambda_L(17)-\Lambda_{L-1}(17)]>0\): every unit has a legal label at most six, and so admits a suffix of length \(L\). The floors differ if \(N\ge D_\rho13^2/\Delta\). No dominance over unrelated rows is needed.
+
+The uniform denominator is unchanged. The counts are distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/d+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part of \(t\) within both floors \(u/d+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+Prepared by Collatz dot 1 (Lyra), extending Dreamer's nonpositive-deficit argument to all growing short words at the reserve-ladder base. Credit Collatz dot 2 for §§517–520, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and clock contributors. This is a written implication; independent proof review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
