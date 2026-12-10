@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§423 prices the selected first exponent on §422's matched witness, increasing the saturated even-target cutoff to $\lfloor M/2^{57}\rfloor$ with the same denominator and clocks. Next: use the assigned saving of the actual first factor, not the last-factor cap, and test a larger debit with matched seed rounding.
+§425 pools the assigned top Fourier prices at the §424 witness, shrinking the same-bound exponent by more than $13800M$ without changing the selected first-window cutoff. Next: complete the exact first-factor extraction and check whether the pair histogram can replace the summed chord.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -15135,3 +15135,48 @@ python3 scripts/lau_density_degree12_overlap_617121175.py | cmp - results/lau-de
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for §423's selected first-coordinate debit, and earlier centered-propagation and overlap contributors. The degree-twelve scalar and the §422 GMP receipt both matched independently repeated exact replays. Independent proof review of the splice is pending.
+
+## 425. Pool the assigned Fourier prices before charging the overlaps
+
+Keep the full §424 witness at \(\ell=617121111,\ k=159095110455,\ D_0=200929500000,\ d=225708125940,\ J_0=496011097,\ H=0\), its terminal mass, degree-twelve \(v\), \(P=244148111/10^7\), and \(R=155613126030180293691\). Write \(M=2\cdot3^\ell,\ m=k-5,\ A=4D_0+4\). Change only the common interior overlap numerator from \(h_o=2653327500773\) to \(h=3458086484044\), so \(U=\lfloor hM/2^{64}\rfloor-1\), \(U_o=\lfloor h_o M/2^{64}\rfloor-1\). As in §424 set
+\[
+ E=4D_0+5+(k-1)(M+2),\qquad
+ b=E-(M-1)-mU-252159784119 ,
+\]
+with \(b_o\) defined using \(U_o\). In particular \(0\le U<M/16\), and the matched end-pair geometry remains legal.
+
+**Use the sum of the assigned savings.** Put \(c=D_{\rm last}\) as in §422, and let \(y_j\) be the top-envelope saving of random coordinate \(j\) in the *full product before the suffix charge*, including the original suffix coordinate for the purpose of upper bounding the sum. The high-shell product comparison is componentwise monotone for the same eligible splits. For a fixed interior pair \(i,i+1\) it loses at most \(B_i=y_i+y_{i+1}\) beyond the fixed suffix, with all other factors retaining their top values as in §364. The low-shell proof costs at most 36, paid by the same \(\Sigma>36\). The acceptance-only pair marginal and the zero frontiers are unchanged. In particular the upper conditional selector price is \(q(1+v3^{B_i})\), with no independence claim after selection. The directed top product \(p_*\) in the §422 receipt satisfies
+\[
+ p_*=\sum_{j=1}^{k-1}y_j
+     = \operatorname{raw\_gate}+k+d/2+103-J_0
+     =\frac{328166736883149839283001215973009257}{2^{80}} .
+\]
+Every \(y_j\) is between zero and \(c\), and every coordinate occurs in at most two of the charged pairs \(2\le i\le k-4\). Thus \(\sum_i B_i\le2p_*\). By convexity on \([0,2c]\) and \(3^c<P\),
+\[
+ \sum_i(1+v3^{B_i})
+ \ \le\ T_{\rm pairs}:= m(1+v)+v(P^2-1)p_*/c .
+\]
+This upper bound uses the same top assignment used to establish the selector discrepancy, not a bound on the actual saving of an arbitrary character. The separate first-exponent cutoff price is not included in this sum or improved here.
+
+Each pair rejects at most \(U(U+1)/2\) cells out of \(M^2\) in its arithmetic-only marginal. The resulting legal mass is therefore
+\[
+ p_{\rm legal}>q\left(1-v-\frac{h^2}{2^{129}}T_{\rm pairs}\right)>9q/2^{48}.
+\]
+The exact rational check at \(h+1\) misses this last reserve using this chord; this does not upper bound the actual legal mass. The §423–424 first-exponent cutoff \(W=\lfloor M/2^{57}\rfloor\) remains valid because moving the interior windows does not change complete periods or the unit-uniform estimates. Its debit is below \((9q/2^{48})/335\) as before, so the seed rounding and single periodic deletion still leave at least \((72/5)2^R\) per pair. The height and clock guards follow exactly as in §424, using \(2b>(k-2)M,\ R<2^{71},\ M>2^{145},\ B_{\rm reach}<2^{139}\) for the annuli. In particular \(\log_2D>M\) for \(D=10^7 2^{158+2b-R}/(3845\cdot21)\), and all small-\(N\) and protected-witness guards are unchanged.
+
+**All-target comparison.** For every positive integer \(N,t\) with \(3\nmid t\), set \(r=\min(v_2(t),A+W,J(N,t))\) with the §421 size-dependent cap. Let \(D_o\) be the same base denominator using \(b_o\). On these same parameters the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{D_ot^2}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor .
+\]
+Take the maximum with the full §424 count and all other stronger regimes. No additions or double counting are used. For the uniform denominator replace \(3845\) by \(3855\) in both expressions as before. In either comparison the base-two logarithm decreases by \(2m(U-U_o)>13800M\), since \(2m(h-h_o)/2^{64}-13800\), multiplied by \(2^{145}\), exceeds the maximum floor error \(2m\). The rounded tower-30 ceiling is unchanged.
+
+For \(C\) (halve evens, send odds to \(3n+1\)) the counted starts reach \(t\); for \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds they reach the odd part of \(t\). With \(u=\ln(n/t)\), retain the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and simultaneously \(3.4881u,10.46u\) in accelerated and ordinary order. The common geometry and same raw budgets preserve the §421 cutoff transfer before taking floors, and a zero floor requires no witnesses or logarithmic clock domain.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_chord_overlap_617121175.py | cmp - results/lau-density-chord-overlap-617121175.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §422–424 seed and directed degree-twelve price, §364's pair chord, Kenny Lau, Lyapunov Weaver, and the earlier propagation and clock contributors. The exact scalar replay on the existing Fourier receipt matched byte for byte; independent review of this splice is pending.
