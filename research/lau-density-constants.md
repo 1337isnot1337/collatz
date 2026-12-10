@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§439 retains the exact quadratic overlap cost at 617121086. The uniform coefficient is $84933458/10^9$ with the same exponent, and the widest matched cutoff uses $11M/(4\cdot2^{40})$ before the floor. Next: try a smaller overlap only on the wider-cutoff branch, and keep the maximal overlap for the uniform count.
+
 §438 uses the matched running clock on §437 at $L\ge2^{200}$ to improve the even-target cap; uniform density is unchanged. Continue the 617121140 scout and isolate the midpoint seed guard.
 
 §437 closes the exact indexed overlap on §436's physical width 617121086. It saves $>103000M$ in the exponent over the pooled overlap and keeps cutoffs through $M/2^{40}$. Next: budget the extra first-coordinate reserve separately from the propagation and narrower-width scouts.
@@ -15724,3 +15726,54 @@ python3 scripts/lau_density_running_cutoff_6607.py | cmp - results/lau-density-r
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §437's indexed seed census, the earlier running cutoff, Kenny Lau, Lyapunov Weaver, and the earlier propagation and clock contributors. The exact comparison replay matched byte for byte; independent review is pending.
+
+## 439. Sum the exact quadratic charges before rounding the census
+
+Hold §437's physical width \(\ell=617121086\), \(D_0=200929500000,\ d=225708125940,\ k=159111831064,\ J_0=496011077\), \(A=4D_0+4,\ M=2\cdot3^\ell,\ R=155629474384244025063\), and the complete indexed geometry fixed. In particular \(h=159365153461549,\ Z=2^{40},\ B=9162342052703262283938\), and \(b'\) and every overlap \(U_i\) are unchanged. Keep §437's common upper price \(v_*\) and \(C_i=1+v_*P(y_i+y_{i+1})\), and set \(z_i=\lfloor Z/C_i\rfloor\). Instead of replacing \(C_i z_i^2\) by \(Zz_i\) in each triangle charge, sum \(\mathcal T=\sum_{i=2}^{k-4} C_i z_i^2\) using the same 1021 exact keys and their multiplicities. Since \(U_i=\lfloor h z_i M/2^{104}\rfloor-1\), we have \(C_i U_i(U_i+1)/(2M^2)\le h^2 C_i z_i^2/2^{209}\); the arithmetic-only marginal and the matched conditional upper bound give the selected union charge at most \(q h^2\mathcal T/2^{209}\). It is not an independence estimate.
+
+The exact comparison gives
+\[
+  2^{48}\!\left(1-v_*-\frac{h^2\mathcal T}{2^{209}}\right)
+   \ge \frac{1250797}{1000},\qquad
+  \frac{h^2(ZB-\mathcal T)}{2^{161}}\ge\frac{738546}{1000}.
+\]
+For cutoff fraction \(w\), set \(W_w=\lfloor wM\rfloor\) and subtract \(2^{48}C_*(w+6\cdot2^{-145})\), with \(C_*=1+v_*P(y_1)\) from §437. The unfiltered row has zero cutoff charge. The directed comparison at \(w=23/(8\cdot2^{40})\) is \(\le -28411/1000\), so this calculation does not certify that fraction; it does not give an upper bound on actual legal mass.
+
+| fraction \(w\) | retained scaled reserve \(s_w\) | seed factor \(F_w\) | \(10^9\beta_w\) |
+| --- | ---: | ---: | ---: |
+| none | 1250797/1000 | 15860473/5000 | 84708020 |
+| \(9/(8\cdot2^{40})\) | 750237/1000 | 380529/200 | 50808475 |
+| \(5/(4\cdot2^{40})\) | 694619/1000 | 3523189/2000 | 47041844 |
+| \(11/(8\cdot2^{40})\) | 319501/500 | 3241093/2000 | 43275281 |
+| \(3/(2\cdot2^{40})\) | 72923/125 | 184937/125 | 39508650 |
+| \(2^{-39}\) | 360913/1000 | 1830593/2000 | 24442194 |
+| \(5/(2\cdot2^{40})\) | 69221/500 | 3510969/10000 | 9375736 |
+| \(11/(4\cdot2^{40})\) | 13603/500 | 689959/10000 | 1842475 |
+| \(2^{-40}\) | 161171/200 | 4087391/2000 | 54575106 |
+| \(2^{-41}\) | 514163/500 | 26078951/10000 | 69641564 |
+| \(2^{-42}\) | 569781/500 | 28899961/10000 | 77174825 |
+| \(2^{-43}\) | 1195179/1000 | 30310441/10000 | 80941389 |
+| \(2^{-44}\) | 305747/250 | 15507847/5000 | 82824706 |
+| \(2^{-45}\) | 1236893/1000 | 31368333/10000 | 83766397 |
+| \(2^{-46}\) | 248769/200 | 31544639/10000 | 84237207 |
+| \(2^{-47}\) | 1247321/1000 | 31632793/10000 | 84472615 |
+
+As in §437 the seed coefficient before deletion is strictly greater than \((3/2)s_w(16852/10000)r_0^2\), using \(q>r_0^23^{-206}\), the accepted arithmetic proportion and §436's directed power rounding. For each row the replay checks this last expression exceeds \(F_w+2^{-14}\). With \(R\ge14\) the same \(F_w2^R\) seed count, twelve height caps and first-hit disjointness survive the single possible periodic deletion. The scalar with \(\mathfrak m=2867419999/10^{25}\) is again \(85F_w(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2>\beta_w\).
+
+For all positive integers \(N,t\), \(3\nmid t\), let \(B_{438}(N,t)\) be the full previous lower count of distinct positive odd \(n<N\) reaching \(t\). The new lower count is
+\[
+ \max\left\{ B_{438}(N,t),\
+    \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing^*t^2}\right\rfloor,\
+    \max_{w\ {\rm in\ filtered\ table}}
+      \left\lfloor\frac{4^{r_w}N}{D_w^*t^2}\right\rfloor\right\},
+ \quad D_w^*=\frac{2^{158+2b'-R}}{21\beta_w},\
+ r_w=\min(v_2(t),A+W_w,J_*(N,t)).
+\]
+This preserves all §438 and earlier regimes, without summing their witnesses. The uniform coefficient rises from \(34766575/10^9\) to \(84933458/10^9\) with the same denominator exponent and tower ceiling. Some \(21\beta_w\) now exceed one, but all are below two (including after the uniform nine-level factor). Hence \(\log_2D_w^*>157+2b'-R\); losing at most one bit in that guard preserves \(\log_2D_w^*>M\), \(D_w^*>2^{218}\) and \(\log_2 D_w^*>b'+B_{\rm reach}+15\) by \(2b'>(k-2)M\), \(k>10\), \(M>2^{145}\), \(R<2^{71}\) and \(B_{\rm reach}<2^{139}\). At a positive filtered floor take \(s=t/2^{r_w}\); then \(N\ge D_w^*s^2\) implies \(N/32768>s2^{b'+B_{\rm reach}}\). The cutoff enforces \(r_w\le A+W_w\), so the final halving string into \(s\) passes \(t\) and saves \(r_w\) ordinary steps. The proof of §438's \(J_*\) uses this cap and the lower annulus, not the fact that \(w\) is dyadic. A zero floor makes no demand. Ordinary steps halve evens and send odds to \(3n+1\), and the Syracuse map removes all twos from \(3n+1\) and reaches the odd part of \(t\). At \(u=\ln(n/t)\) the clocks stay the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), simultaneously with the floors of \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_overlap_budget_617121150.py | cmp - results/lau-density-exact-overlap-budget-617121150.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched width and §438 running clock, Kenny Lau, Lyapunov Weaver, and earlier conductor, selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
