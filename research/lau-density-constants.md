@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $350700\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§412), physical width $617121186$ and $H=0$ | half-step Fourier grid, strengthened quartic reserve, and two-bin phase and sibling clock transfer |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $351096\cdot21/(10^7t^2 2^{158+2b-R})$ at `170 / 439` (§413), physical width $617121186$ and $H=0$ | half-step Fourier grid, strengthened quartic reserve, and two-bin 384-delay cap and nine protected short levels |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§411 uses two-bin phase caps and the matched raw clock reserve to include sibling exponents 1 and 2. Next: test a second short-branch level with protected landing exponents and propagate the finer endpoint onto any newly verified seed.
+§413 adds nine disjoint short levels and extends the phase cap through delay 384 on the verified width 617121186 seed. Next: check targeted higher phase resolution and stronger tree weights or a longer branch on selected targets.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14567,3 +14567,84 @@ python3 scripts/lau_density_fclosing_adaptive_halfsteps.py 617121250 /tmp/lau-de
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the earlier finite-partition, fixed-suffix, and short-sibling contributors. The GMP-bracket propagation/Fourier receipt and the scalar receipt were replayed byte for byte; the scalar uses the pinned §411 phase endpoint and short-sibling transfer. The native repeat has not been independently confirmed. The pinned §411 sibling-clock replay also matched on its original receipt; the new scalar additionally checks the raw budgets on this row. Independent review of the new splice is pending.
+
+## 413. Add nine protected short levels to the two-bin phase census
+
+**Extend the verified endpoint.** Apply §411's inclusive two-bin survival cap
+\[
+ h_i\le \left\lfloor\log_2(H_b2^G/3^{m-i})\right\rfloor
+\]
+through delay 384 instead of 256. The newly covered delays obey the same necessary inequality \(3^{m-i}2^{h_i}\le r2^G\le H_b2^G\); equality remains legal and the separate strict terminal upper bound is unchanged. Keep the exact forward sweep, fixed reference and common tangent procedure of §§405/411. For \(B\ge8000\) the maximum finite shell sum now satisfies
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}\le
+ \max_{\rm visited}(w_*\max_i F_i+\sum_i w_iF_i)
+ <9763395907/10^8 .
+\]
+The worst state is still the right limit of open cell 49. The old bound was \(976780267/10^7\); the unchanged tail gives \(S_L<4883458587/50000000\) with \(3(4883458587/50000000)^3<2^{24}z_L^3\) at \(z_L=137561837/250000000\). Keep \(z_U=282557/500000,\ L=19237/5000,\ A_h=2^8Lz_h,\ a_h=(53/100)8(125992105/10^8)(L/4)z_h\) and the \(1-A_U+26(A_U-A_L)<0\) splice. With \(w=972373/10^6\) at Haar mass \(u>0\), \(B=w^3 2^{-33}u^{-1/2}\), the exact inequality
+\[
+ \max\{a_Lw+(842529/10^6)w^{-3},\
+ (951/1000)a_Uw+(877/1000)w^{-3},\
+ (51/100)a_Uw+(481/500)w^{-3}\}<K=3665609/10^6
+\]
+and \(Kw^3>1\) yield the same weak estimate with \(K_{\rm weak}<K2^{33}\). The inverse cap, Haar-null and finite-cylinder transfers remain.
+
+**Transfer on the same §412 seed.** Use its [Fourier and propagation receipt](../results/lau-density-fclosing-adaptive-halfsteps-617121250.json) and [matched census receipt](../results/lau-density-fclosing-skew-census-617121250.json) on main at [6d30a2d](https://github.com/1337isnot1337/collatz/commit/6d30a2d097865db2b477af230f2248796b5ddb17). They retain \(D_0=200929600000,\ \delta_1=24778638272,\ d=225708238272\), with \(\ell=617121186,\ k=159282923118,\ J=496011157,\ G_*=417758729,\ H=0\). The strict charged Fourier margin is \(\delta=104428505405499527133/2^{80}\), with directed \(D_{\rm last}<29084/10000,\ \Sigma>36\). Use the §408 price with \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74}),\ x=\delta(109861228/10^8),\ P=48831/2000\) and \(v=[r(1+x+x^2/2+x^3/6+x^4/24)]^{-1}\). Its exact reserve \(1-v-(k-5)h^2(1+vP^2)/2^{129}>3/2^{50}\) uses \(h=111175005638\). The overlap only shortens internal spacings. Write
+\[
+ M=2\cdot3^\ell,\quad U=\lfloor h M/2^{64}\rfloor-1,\quad
+ E=4D_0+5+(k-1)(M+2),\quad b=E-(M-1)-(k-5)U-252457460147,\quad R=155796847125506982837 .
+\]
+The exponent \(252457460147\) is the directed floor of \(k\log_2 3\). With \(a=k-2\), the same first-hit pairs are \((w-j,w-j+g)\), \(w=4D_0+4+a(M+2)-(k-5)U,\ 0\le j\le2,\ 1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve the §232 geometry. Here \(Q=a\ell-k-206=98296866263609812252\), and the arithmetic acceptance and reserve give more than \((9/2)2^{a-50}3^Q\) words per pair. The directed remainder in \(Q\log_2 3\) is \(>993/1000\) and \((199/100)^{1000}<2^{993}\). With \(R=a-53+\lfloor Q\log_2 3\rfloor\), the pre-deletion factor exceeds \(36(199/100)=71.64\); \((71.64-71.63)2^R>1\) pays the single periodic deletion. The retained per-pair count is at least \((7163/100)2^R\) of height at most \(t2^{b-j+g-4}\).
+
+On mass \(1226849/10^{21}\), the new scalar is \(85(7163/100)(1057/1024)2^{87}(9/28)(1226849/10^{21})^2/K^2>350165/10^7\). Put \(D=10^7 2^{158+2b-R}/(350165\cdot21)\). For any positive unit target \(p\), the base count is \(\lfloor N/(Dp^2)\rfloor\). Below \(N=pD\) this floor is zero, and above or at onset §410's same type of guards \(b>(k-2)M/2,\ R<2^{71},\ M>2^{145},\ B_{\rm reach}<2^{139}\) give the three disjoint right-open annuli beginning at \(N/32768,N/1024,N/32\), with the first exceeding \(p2^{b+B_{\rm reach}}\). In particular \(\log_2D>2^{145}-2^{71}\). The propagation data are unchanged and the two raw clock coefficients and excess slope in the narrower receipt match §411.
+
+**Tree and protected sources.** Write \(y=t_{\rm odd}\). From \(t\) allow all edges with exponent \(1\le e\le14\) to \(q=(2^ep-1)/3\) whenever the parent is \(p\) and \((2^ep-1)\bmod9\in\{3,6\}\). All children are positive odd units, with \(q\ge p/2\). Away from the root the parent is odd; the first edge maps to \(y\) in Syracuse and visits the ordinary target \(t\) after \(e+1\) ordinary steps. Use depth at most \(L_*=9\). Remove the whole branch through the at most one periodic first child. All retained proper vertices are nonperiodic; if an incoming orbit had visited \(y\) before one of them, continuing through the vertex and returning to \(y\) would make it periodic. Thus their reverse words describe first hits of \(y\), so there are no repeated retained vertices. At the root an accelerated first-edge valuation is shifted by \(v_2(t)\); comparisons of valuations at that position are all shifted equally.
+
+At every retained vertex \(p\), root included, use the long census at \(p\). Reverse its source's itinerary from the first hit of \(y\): the prefix to \(p\) consists entirely of short edges, and the very next edge is long, with exponent at least \(4D_0+4\) before the root adjustment. Long census sources at a nonroot \(p\) cannot have visited \(y\) earlier because \(p\) is nonperiodic; for the root the same property follows from the nonperiodic long seed as in §409. Different vertices give distinct source sets: where short prefixes diverge they specify incompatible exponents, and where one is a proper prefix of another the immediately following edge is long for one and short for the other.
+
+For every proper vertex append one extra odd witness \(n_p=(2^cp-1)/3\), with \(c=61\) for \(p\equiv2\pmod3\) and \(c=62\) otherwise. These intermediate exponents are neither short nor long, so the same first-hit argument separates all added witnesses and all long sources. The witness height satisfies \(n_p<2^{188}t\), since \(p<2^{14L_*}t\), and \(n_p/t>2^{c-L_*-2}\), since \(p\ge2^{-L_*}t\). Using \((4/3)^2<2\), \(2(c-L_*-2)>L_*+1\) and \(6(c-L_*-2)>c+1+15L_*\), the linear clock parts alone pay the at most \(L_*+1\) accelerated and \(c+1+15L_*\) ordinary steps. Here \(\log(n_p/t)>1\).
+
+For a long branch count with positive floor, \(N\ge Dp^2\) and \(n\ge N/32768\ge Dt^2/2^{2L_*+15}\), so \(u=\log(n/t)>2^{40}\) by the bound on \(\log_2D\) and \(\log 2>1/2\). Write \(v=\log(n/p)>1\), \(\eta=\log(4/3)\), \(f(x)=\sqrt{x\log x}\). Then \(v-u<L_*\), and \(f(v)-f(u)\le L_*\) by monotonicity and the derivative bound of §411. The same raw coefficients \(C_0=169.81,438.95\) and excess slope \(\epsilon=10^{-12}\) apply before appending the short path. With \((j,C,C_0,\Delta,c_{\rm lin})\) respectively \((1,170,169.81,1,3.4881)\) and \((3,439,438.95,15,10.46)\), the exact slack checks are
+\[
+ (C-C_0)2^{20}>L_*(4j+C_0+\Delta),\qquad
+ (c_{\rm lin}-108j/31-\epsilon)2^{40}>L_*(4j+\epsilon+\Delta).
+\]
+These pay the full added path under both sublinear and linear clocks using \(\eta>31/108\). The matched raw clock receipt and negative bridge correction are still exactly those of §411.
+
+**Weights, integer cutoffs and worst residue.** Every edge \(p\gets q\) has \((p/q)^2>9/4^e\). For a subtree with depth budget \(i\) let
+\[
+ F_0(r)=1,\qquad F_i(r)=1+\sum_{\substack{1\le e\le14\\a\bmod9\in\{3,6\}}}
+                 (9/4^e)F_{i-1}(a/3),\quad
+ a=(2^e r-1)\bmod3^{i+1},
+\]
+for unit residues \(r\bmod3^{i+1}\); \(F_{i-1}\) uses residues modulo \(3^i\). Thus \(G_i(r)=F_i(r)-1-\max_e (9/4^e)F_{i-1}(a/3)\) is a lower gain after any one periodic first branch is removed. The maximum is of the lower weights of whole branches, not just the first edge. Enumerating all unit residues gives, at \(i=9\),
+\[
+ \min_r G_9(r)=
+ \frac{18368048430708211556559233336645258045709402688822133865284089427751}
+ {6901746346790563787434755862277025452451108972170386555162524223799296}
+ >2661362/10^9 ,
+\]
+at \(r=50821\bmod59049\). At depth one the minimum is \(37017/2^{24}\).
+
+For a specified \(t\), one may use the stronger exact factor \(\Lambda_9(t)\): start at 1, add all first-branch sums \(\sum_p(t/p)^2\) through depth 9, and subtract the largest branch sum. These sums are defined on formal valid words, allowing repetitions before the possible periodic branch is removed. Thus the sum after subtracting any one retained-in-the-definition branch is pointwise at least the relaxed \(1+G_9(t\bmod3^{10})\); after actual periodic deletion all retained words are distinct. If \(y\) is nonperiodic, subtract nothing; if \(y=1\), subtract just the branch through \(1\), if present. These conventions preserve §411's better nonperiodic and fixed-point regimes. Including the extra levels cannot reduce the gain: the sum minus its largest term is coordinatewise nondecreasing in the branch weights. Therefore the previous exact depth-one factor is preserved, not just its uniform relaxation.
+
+If \(N>2^{188}t\), all protected witnesses lie below \(N\); one per nonroot cohort pays the loss when combining its floor with the others. If \(N\le2^{188}t\), the entire new floor is zero. Indeed the normalized total through depth 9 is bounded by \(\sum_{i=0}^9(16/3)^i<2^{30}\) using \((p/q)^2\le16/4^e\) on each edge, while \(D>2^{218}\). These arguments require no bound on a real-valued remainder of the prior census.
+
+For every positive integer \(N,t\) with \(3\nmid t\), compare the uniform bound from the matched narrow receipt (with the §411 depth-one multiplier) to its new count:
+\[
+ \left\lfloor\frac{350700\cdot21N}{10^7t^2 2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{350165\,\Lambda_9(t)\cdot21N}{10^7t^2 2^{158+2b-R}}\right\rfloor
+ \ \ge\
+ \left\lfloor\frac{351096\cdot21N}{10^7t^2 2^{158+2b-R}}\right\rfloor .
+\]
+The old residue-dependent coefficient on the same seed is \(349928\lambda_*(t)\); the new one is at least \(350165\lambda_*(t)\). For comparison to the previous wider written theorem, use §411's \(168911\) with its own \(b_o,R_o\). Its denominator satisfies \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\), as in §410, while the new \(\log_2D_A<(4k+1)3^\ell\). The exact \(4k+1<6(k_o-2)\) and \(3^{50}>2^{79}\) give \(\log_2D_A/\log_2D_{A,o}<2^{-78}\). Applying the sharper endpoint and the tree to §410's own unchanged seed also gives the separate same-seed coefficient \(169102/10^7\), using its base scalar \(168654/10^7\).
+
+The ordinary map \(C\) halves evens and sends odds to \(3n+1\); the odd-only map \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches \(y\). At \(u=\log(n/t)\) retain the floors of \(u/\eta+170f(u)\), \(3u/\eta+439f(u)\), \(3.4881u\) and \(10.46u\). The rounded tower-30 ceiling and the separate stronger regimes are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_phase_survival_pairs384.py | cmp - results/lau-density-phase-survival-pairs384.json
+python3 scripts/lau_density_short_tree_depth9.py | cmp - results/lau-density-short-tree-depth9.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau and Lyapunov Weaver for the density framework, Collatz dot 1 for the matched seed and raw-clock input, and the earlier first-hit and disjointness authors discussed in the [prior-art comparison](../docs/prior-art/forward-density.md#disjoint-seed-families-and-the-explicit-census). The short-tree replay consumes the pinned raw-clock and census receipts and recomputes all residue minima and guards. The narrower seed's published census script was also replayed byte for byte against its receipt; the full Fourier projection was not rerun here. Independent review of the new splice is pending.
