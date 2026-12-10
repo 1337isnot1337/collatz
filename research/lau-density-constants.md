@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§448 certifies the protected eleven-level tree on §447's matched indexed row. The same dyadic extension composes only at branch length at least twelve; the older rows remain by maximum. Continue the nominal 617121120 Fourier scout.
+
 §447 closes strict indexed overlap on physical width 617121066. The matched uniform denominator logarithm falls by more than $40999M$ versus the pooled row, and filtered cutoffs are certified through $M/2^{38}$. Continue the narrower scout; the linear prefix loss is still charged by atom conditioning.
 
 §446 closes physical width 617121066 with a matched pooled count and §442's four annuli. Test nominal 617121120 and reconstruct exact pair prices on the new passing row.
@@ -16150,3 +16152,32 @@ python3 scripts/lau_density_strict_indexed_617121130.py | cmp - results/lau-dens
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §446 seed, clocks, annuli and positive-reserve root, Kenny Lau, Lyapunov Weaver, and the earlier conductor and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 448. Use eleven protected short levels in the matched indexed count
+
+Keep §447's unfiltered row at physical width \(617121066\), \(M=2\cdot3^{617121066}\), \(D_0=200929500000,\ k=159126550944,\ A=803718000004,\ R=155643867057506833403,\ h=85120615280747\), its \(b_\varnothing\) and net propagation, and \(D=2^{158+2b_\varnothing-R}/(21\beta)\), \(\beta=3308/10^9\). Neither the overlap nor the four annuli change. Enlarge §413's protected tree to depth \(L_*=11\) and legal short exponents \(1\le e\le24\). From a parent \(p\), the child \(q=(2^ep-1)/3\) is included exactly when \(2^ep-1\bmod9\) is 3 or 6. Use the same periodic-branch conventions as §413: allow the formal labels before removal, take the sum of squared \(t/p\) weights after removing the heaviest first branch as a lower bound when periodicity is unknown, remove nothing for a nonperiodic odd part, and remove only the branch through 1 when the odd part is 1. Call the resulting factor \(\Lambda_{11,24}(t)\).
+
+For \(d\) free short levels the relaxed recurrence is \(F_0=1,\ F_d(r)=1+\sum_e (9/4^e)F_{d-1}(a/3)\), where \(a=(2^er-1)\bmod3^{d+1}\) and the sum is over the legal exponents. The relative weight on an edge is \((p/q)^2>9/4^e\). Subtract the largest relaxed branch to get \(G_d=F_d-1-\max_e(9/4^e)F_{d-1}(a/3)\). The sum minus the largest is coordinatewise nondecreasing, so these relaxed values lower-bound the true gain even if the heaviest branch differs. The integer replay, multiplying by \(4^{24d}\) at each level, gives
+\[
+ \min_{3\nmid r\bmod3^{12}}G_{11}(r)>\frac{2663046990501}{10^{15}},
+ \quad\text{attained at }r=168919\text{ in the exact table}.
+\]
+The exact minimum, rather than the rounded value on the right, is attained there. In particular \(\Lambda_{11,24}(t)>1+2663046990501/10^{15}\), and \(\Lambda_{11,24}(t)\ge\Lambda_9(t)\) pointwise by inclusion and the same monotonicity.
+
+**Protected witnesses and clocks.** Along every legal short edge \(p/2\le q<2^{24}p\). The reverse first-hit labels remain disjoint as in §413; short exponents are at most 24, the next long exponent is at least \(A\), and each proper vertex has the auxiliary edge of exponent 71 or 72 chosen to make \((2^cp-1)/3\) integral. Those intermediate edges distinguish the auxiliary starts from all long and other auxiliary starts. Root accelerated valuations get the same shift \(v_2(t)\). The auxiliary starts are below \(2^{336}t\) and satisfy \(n_p/t>2^{c-11-2}\). Since \(2>(4/3)^2\), the inequalities \(2(c-11-2)>12\) and \(6(c-11-2)>c+1+25\cdot11\) cover their accelerated and ordinary clocks by the linear parts alone. At each long census with a positive floor, \(N\ge Dp^2\), \(n\ge N/2^{20}\), and \(p\ge2^{-11}t\) give \(u=\ln(n/t)>2^{40}\). Its four annuli are reachable because \(\log_2D>b_\varnothing+B_{\rm reach}+20\). The shift from \(\ln(n/p)\) to \(u\) is at most 11 and \(f'(x)\le1\) for \(x\ge2^{40}\), where \(f(x)=\sqrt{x\ln x}\). With raw \(C_0\le169.81,438.95\), raw excess \(\epsilon\le10^{-12}\), and step cost at most 11 accelerated or \(25\cdot11\) ordinary, the two §413 slack inequalities with \(L_*=11\) and per-edge costs \(1,25\) hold by exact replay. These give the same clock floors after the short paths. If \(N>2^{336}t\), one auxiliary start per proper retained vertex pays the floor loss in summing the cohorts. Otherwise the tree-weighted floor is zero, because \(\Lambda_{11,24}\le\sum_{d=0}^{11}(16/3)^d<2^{36}\) and \(\log_2D>M>2^{145}>336+36\).
+
+**Dyadic compatibility.** Define \(G_{12}(t)\) to equal §415's \(G(t)\) only for its branch length \(j=v_3(a)\ge12\) on \(t=2^a\) with \(a\) positive odd; put \(G_{12}=0\) elsewhere. A branch of length \(j>11\) is disjoint from the expanded protected tree: all its first \(j\) reverse exponents are 1, whereas every tree cohort has its next exponent either at least \(A\) or in \(\{71,72\}\) after at most eleven short edges. Use the same auxiliary witness \(n_0\) of §415, with \(5j+16\le c\le5j+18+M\) and \(c\notin[A,A+M)\). The four-annulus clocks for this cohort are §442's. When \(N>\max(2^{336},2^c)t\), the same witness floor padding combines the cohorts. Otherwise the normalized target sum is at most \(2^{37+2j}\), so the combined quotient is \(<2^{M+7j+391-3^j}/D<1\). Here \(3^{12}>7\cdot12+391\) and the inequality extends to \(j\ge12\) by induction using \(3(7j+391)>7(j+1)+391\). The older protected dyadic rows at \(j=10,11\) remain by maximum.
+
+**Counts.** For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{447}(N,t),\
+ \left\lfloor \frac{(\Lambda_{11,24}(t)+G_{12}(t))N}{Dt^2}\right\rfloor\right\}.
+\]
+The old matching row uses \(\Lambda_9(t)+G(t)\) at this \(D\); all old rows, including every cutoff, are preserved. In the uniform comparison the numerator over \(10^{15}\) grows from \(3316803785\) (using the §447 base and old directed nine-level minimum at that precision) to \(3316809359\). The tower ceiling and height exponent are unchanged. The ordinary map halves evens and sends odds to \(3n+1\); the accelerated map strips all factors of two from \(3n+1\) and reaches the odd part of \(t\). With \(u=\ln(n/t)\), all used witnesses meet the simultaneous floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and respectively \(3.4881u,10.46u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_short_tree_depth11.py | cmp - results/lau-density-short-tree-depth11.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the matched §447 census and §413 and §415 protected constructions, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and clock contributors. Exact replay matched byte for byte; independent review is pending.
