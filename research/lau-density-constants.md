@@ -2273,6 +2273,31 @@ python3 scripts/lau_density_direct_indexed_617121036.py | cmp - results/lau-dens
 
 The replay pins the full selector receipt by SHA-256, reconstructs the prices, and stops after checking the direct roots, seed and log comparisons. Two outputs matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched selector, pooled composition and mixed trie, Kenny Lau, Lyapunov Weaver, and earlier projection and census contributors. Independent mathematical review is pending.
 
+## 532. Remove the word-count and contracting size caps from the mixed trie
+
+Use the same §531 indexed base \(D_\rho^{\rm idx}\) and exact lift \(w_r\), with \(145\le\rho\le200\) or \(\rho=400\), \(A'=803717992008\), \(L=2^{50}\), and \(M=2\cdot3^{617120972}\). For positive integers \(N,t\), \(3\nmid t\), and \(t\) nonperiodic under ordinary Collatz, keep the §525 mixed-trie row on this base, but permit **any subset** \(\mathcal W\) of the legal nonempty short words of length at most \(L\) whose clocks are admissible under §521 for \(p_w>t\) or §522 for \(p_w\le t\). Here every label satisfies \(1\le e<A'\). Neither \(|\mathcal W|\le L\) nor \(t<p_w^2\) is needed. The set of legal words is finite since lengths and labels are bounded. Keep the same nearest-selected-ancestor formula \(F(\mathcal W,t)\), the exact lift, and the §513 dyadic term \(G'(\mathcal W,t)\) after its usual duplicate removal.
+
+**Bound the weighted union itself.** If \(x\) is a parent, the inverse child \(y=(2^e x-1)/3\) gives
+\[
+ (x/y)^2\le 16/4^e,\qquad
+ \sum_{e\ {\rm legal},\,e<A'}(x/y)^2\le16/3<8.
+\]
+Indeed \(2^e x\ge4\): \(t\) is an ordinary nonperiodic unit, so it is at least 5, and no child can reach it from the periodic orbit of 1. The bound also follows directly from \(2^e x-1\ge(3/4)2^e x\). Every census prefix arises as one selected word followed by at most \(L\) suffix edges. The root and all descendants are ordinarily nonperiodic, so their direct tree has no deleted periodic branch. The nearest-selected-ancestor subtraction counts each distinct terminal prefix once with its weight \((t/y)^2\): overlap with an ancestor's tree consists exactly of suffixes of length at most \(L\) minus the gap to that ancestor, and the closest ancestor has the largest such range. Thus \(F\) is bounded by the entire short inverse tree of depth \(2L\), and induction on the layer gives
+\[
+ F(\mathcal W,t)\le \sum_{j=0}^{2L}(16/3)^j <2^{6L+1}<2^{M/2}.
+\]
+This uses neither a count of selected prefixes nor a separate upper estimate for the weight of any one contracting word. Ordinary first-hit uniqueness, the long-label separation for the lifted root and the dyadic prefix rule are exactly as in §525.
+
+**Onset and clocks.** With \(w_r<2^{M/2}\) and \(G'\le t\), the positive combined floor still forces \(N>D_\rho^{\rm idx}t\,2^{-M/2-2}\). The longest short path has at most \(2L\) edges, so its target is at most \(t2^{2A'L}\), and the §531 reach margin \(\log_2 D_\rho^{\rm idx}-b_\rho>M/2+2A'L+B_{\rm reach}+162\) is sufficient. All annuli are available. From \(n\ge N/2^{160}\) and \(\log_2 D_\rho^{\rm idx}>2M\), the original bounds \(u=\ln(n/t)>2^{238}\) and \(\ln(n/p_w)>2^{238}\) for growing words follow, as in §525. Contracting words each satisfy their own effective-deficit condition \(H\le J_a(N,t)\); the clock proof in §522 has no \(t<p_w^2\) requirement. For a retained dyadic term with word \(1^j\), the stronger weighted-union estimate removes the global contracting deficit from its onset: \(F+w_r-1+G'<2^{M/2+2+2j}\), since \(G'\le4^j\). For \(t=2^a,\ a\ge3^j,\ j>L\), nonzero floor and \(n\ge N/2^{160}\) give \(u>(a-2j)\ln 2>3^j/4\); the positive spare \(\log_2D_\rho^{\rm idx}-M/2-162\) was dropped. This is the same §460 dyadic clock condition. Zero floors need no witnesses.
+
+**Before and after.** On a fixed reserve and lift, maximize the single floor
+\[
+ \left\lfloor\frac{N[ F(\mathcal W,t)+w_r-1+G'(\mathcal W,t)]}{D_\rho^{\rm idx}t^2}\right\rfloor
+\]
+over the new collections instead of the old capped collections. Every old choice is still legal. In particular, adding words need not be mandatory when doing so would remove a more valuable dyadic term. All other old regimes remain separate and are retained by maximum. Strict matched improvement occurs at \(t=26\), which reaches 1 via \(26,13,40,20,10,5,16,8,4,2,1\) and has no dyadic term. Among \(e=3,\ldots,8\) there are exactly two legal unit labels at every unit parent, since powers of two modulo 9 have period six and \(2^e x\bmod9\) must be 4 or 7. Each child exceeds its parent there. Hence there are at least \(2^L>L\) growing words of length \(L\). Any old optimizing collection misses one such word. It cannot be a proper ancestor of another selected word. Appending it adds a positive weight from at least one legal suffix of length \(L\), using labels at most 6, available by the same mod-nine argument. With terminal vertex \(y<t\,2^{(A'+6)L}\), the added contribution exceeds \(2^{-2(A'+6)L}\). The old and new floors differ by at least one once \(N\ge D_\rho^{\rm idx}t^2\,2^{2(A'+6)L}\), at any fixed admissible lift. No larger uniform coefficient or smaller uniform denominator is asserted.
+
+The starts are distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for §531's indexed bases and §522's effective clock, Kenny Lau, Lyapunov Weaver and the earlier first-hit and tree contributors. Written proof; independent review pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
