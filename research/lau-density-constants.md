@@ -1353,7 +1353,53 @@ python3 scripts/lau_density_exact_pair_price_617121041.py | cmp - results/lau-de
 
 The replay stops after the finite argument reconstruction and exact pair and first-exponent prices. Prepared by Collatz dot 2, crediting Collatz dot 1 for the extended-grid row and §492's protected factor, Kenny Lau, Lyapunov Weaver and the earlier directed-price contributors. Independent review pending.
 
+## 495. Spend the unfiltered reserve on overlap at physical width 617120977
+
+Keep the §493 exact prices \(C_i,z_i,\mathcal T,B\), nominal width \(617121041\), physical \(\ell=617120977\), \(M=2\cdot3^\ell\), \(k=159287782976\), \(A=803718000004\), \(L=2^{50}\), and \(R=155801547855132631240\). The old index is \(H_o=4120757257056001802853198585982693\), \(B=7515526312005329209473844226688683854347\). The gate, selector, arithmetic acceptance, raw clock and weighted-shell inputs are unchanged. Use a separate unfiltered row, with no lift, and trade down from \(512q/2^{48}\) to \(60q/2^{48}\) reserve.
+
+Write \(x=\delta L_-\), \(\delta=75502694538608716809/2^{80}\), \(r_0=3^{67}/(4900000000\,2^{74})\), and \(v=[r_0\sum_{j=0}^{16}x^j/j!]^{-1}\) as in §490. The exact inequalities \(1<r_0<100164/100000\), \(0<x<7/100000\) (use \(L_-<11/10\)), and \(100164/99993<580/579\) give
+\[
+      r_0\sum_{j=0}^{16}x^j/j!
+      \ \le\ r_0/(1-x)<580/579,\qquad 0<1-v<1/580 .
+\]
+Choose \(H=H_o+\lfloor H_o/2^{31}\rfloor=4120757258974878931856604996485520\). By §493's directed \(H_o\) price, the extra overlap charge is
+\[
+ (H^2-H_o^2)\mathcal T/2^{465}
+ \le (2^{-30}+2^{-62})H_o^2\mathcal T/2^{465}
+ < (2^{-30}+2^{-62})/580 < 452/2^{48}.
+\]
+It follows that \(1-v-H^2\mathcal T/2^{465}>60/2^{48}\). No additional assumption about joint rejection or in-cell mixing is used. With \(U_i=\lfloor H z_i M/2^{232}\rfloor-1\), \(0<z_i\le2^{100}\), \(H<2^{128}\), and \(M>2^{240}\), each \(0\le U_i<M/16\). Thus the same twelve terminal pairs, first-hit separation and one possible periodic deletion remain valid. Replace the overlap sum in §493's height by \(\Omega=\sum_i U_i\) to obtain \(b_1=A+1+(k-1)(M+2)-(M-1)-\Omega-252465162839\).
+
+**Mass and denominator.** Charge no first-prefix filter. Using §490's \(3^Q/2^f>17666/10000\), pre-deletion mass has coefficient greater than \(60(3/2)(17666/10000)r_0^2>158+2^{-14}\) in units of \(2^R\). Since \(R\ge14\), at least \(158\cdot2^R\) words remain per pair. The 32-annulus coefficient may be taken as \(\beta_1=1/256\): the previous exact scalar receipt gives \(K_{32}(6805907/5000)\ge36350271/10^9=\beta_o\), and \(158\beta_o/(6805907/5000)>1/256\). Put \(D_1=2^{158+2b_1-R}/(21\beta_1)\); the preceding §493 unfiltered base was \(D_o=2^{158+2b_o-R}/(21\beta_o)\) with its exact-priced height \(b_o\). Put \(g=2(H-H_o)B/2^{232}\). The exact check
+\[
+       (g-1/250000)2^{240}>4(k-5)+4
+\]
+pays both floor-minus-one allowances and the change of annular prefactor, since \(\beta_o/\beta_1<16\). Thus
+\[
+ \log_2(D_o/D_1)>M/250000,\qquad
+ D_{A,1}=\frac{D_1}{137805057776/2^{37}+\eta_6+153/4^{30}} .
+\]
+The same log gain holds for the uniform denominators with the unchanged §492 factor. In particular the uniform floor goes from \(\lfloor N/(D_{A,o}t^2)\rfloor\) to \(\lfloor N/(D_{A,1}t^2)\rfloor\), strictly when the two real arguments differ by at least one. The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+**Full count and clocks.** For all positive integers \(N,t\) with \(3\nmid t\), the new count of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{494}(N,t),\
+ \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{D_1t^2}\right\rfloor,\
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D_1p_{j_a}^2}\right\rfloor\right\},
+\]
+where the unlifted tree and dyadic cohort \(\widehat\Lambda,G\), and \(p_{j_a},j_a\), are unchanged from §493. The previous matched rows used \(D_o\) for \(D_1\). Keep all filtered and other rows by maximum; do not splice a lifted root onto the wider unlifted tree. In fact the new unlifted root alone pays §493's running lift: that row has \(W_{\max}<M/2^{39}\) by \(C>1\), and \(2r+1\le2(A+W_{\max})+1<M/2^{37}<M/250000\). Its \(\beta(W)<2\beta_o\) by the §491 bound \(K_{32}F(W)<(36350272/10^9)1664/1360\), so its real count is no more than \(2^{2r+1}N/(D_o t^2)\). A zero floor needs no witnesses. Positive unlifted and transported floors again activate every census because \(21\beta_1<1,\ 2b_1>(k-2)M,\ R<2^{71},\ M>2^{240}\) imply \(\log_2D_1>2M\) and \(\log_2D_1-b_1>M/2+AL+B_{\rm reach}+162\). Both transported caps and the widened-tree cost fit the same slack.
+
+With \(u=\ln(n/t)\), the ordinary map halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_unfiltered_reserve_617121041.py | cmp - results/lau-density-unfiltered-reserve-617121041.json
+~~~
+
+This scalar replay reads the matched §493 receipt and checks the reserve, floor and prefactor inequalities; it does not redo the Fourier scan. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's closure and §492's tree factor, Kenny Lau, Lyapunov Weaver and the earlier directed-price contributors. Independent review pending.
+
 ## Open steps
+
+§495 spends unfiltered reserve from 512 down to 60 units at physical width 617120977, saving more than $M/250000$ in uniform $\log_2D_A$ after the coefficient loss. Next check the narrower repaired grid independently and derive the optimal reserve-to-height trade on any passing row.
 
 §494 corrects the deeper projection sum when its positive middle interval is empty. The finer nominal 617121040 charged gate is still pending.
 
