@@ -2119,6 +2119,39 @@ python3 scripts/lau_density_direct_reserve_617121038.py | cmp - results/lau-dens
 
 The replay stops after reconstructing the §524 matched prices and checking all 57 exact roots and the two denominator comparisons. It matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched selector and §525 mixed-trie composition, Kenny Lau, Lyapunov Weaver, and the earlier Fourier and census contributors. Independent mathematical review is pending.
 
+## 527. Round the indexed reciprocal allocation at 192 bits
+
+Work on the pinned §526 row (physically \(617120974\), nominal \(617121038\)) and all its reserves \(\rho=145,\ldots,200,400\). Keep \(M=2\cdot3^{617120974}\), \(k=159278832761,\ A'=803717992008,\ R=155792792770708277083,\ L=2^{50}\), \(v_*, C_i\), and every selector and annular input. This changes only the indexed allocation, not the directed prices \(C_i\).
+
+**Normalized allocation.** For \(b\in\{100,192\}\), define \(z_{i,b}=\lfloor2^b/C_i\rfloor,\ B_b=\sum_i z_{i,b}\), and \(T_b=\sum_i C_i z_{i,b}^2\). By Cauchy–Schwarz the real maximizer of \(\sum_i u_i\) under a prescribed \(\sum_i C_i u_i^2\) has \(u_i\propto 1/C_i\). But positivity and the exact monotonic improvement from rounding that vector more finely must still be checked on this row. For \(S=2^{480}\), take the largest integer \(H_{b,\rho}\) such that
+\[
+ H_{b,\rho}^2 < (1-v_*-2^{-\rho})\,2^{265+2b}S^2/T_b.
+\]
+Take \(U_{i,b,\rho}=\lfloor H_{b,\rho} z_{i,b}M/(2^{132+b}S)\rfloor-1\). This reduces to the §526 cutoff at \(b=100\). The more precise weights use the original price and give strictly positive specified reserve, since
+\[
+ \sum_i C_i U_{i,b,\rho}(U_{i,b,\rho}+1)/(2M^2)
+ < H_{b,\rho}^2 T_b/(2^{265+2b}S^2)
+ < 1-v_*-2^{-\rho}.
+\]
+The replay verifies \(0\le U_i<M/16\) via \(M>2^{600}\), and the same integer-height, twelve-pair and single-deletion guards hold.
+
+**Comparison after cutoff floors.** Set \(X_{b,\rho}=H_{b,\rho}B_b/(2^{132+b}S)\). The replay checks
+\[
+ \big[2(X_{192,\rho}-X_{100,\rho})-2^{-179}\big]\,2^{600}>4(k-5)
+\]
+on all 57 rows. Thus, with \(b_\rho^{192}=A'+1+(k-1)(M+2)-(M-1)-\sum_i U_{i,192,\rho}-252450977084\), \(\beta_\rho=83\cdot2^{27-\rho}\), and \(D_\rho^{192}=2^{158+2b_\rho^{192}-R}/(21\beta_\rho)\), one has \(\log_2(D_\rho'/D_\rho^{192})>2^{-179}M\), where \(D_\rho'\) is §526's 100-bit denominator. The floors on the individual overlaps are accounted for. There is no prefactor fee because the seed, reserve and coefficient are identical.
+
+For every positive integer \(N,t\) with \(3\nmid t\), the uniform floor improves from \(\lfloor C_{518} N/(D_{400}'t^2)\rfloor\) to \(\lfloor C_{518} N/(D_{400}^{192}t^2)\rfloor\). Replace the denominator similarly in every matched §526 target row: the lift cap and exact §519 debit, §525 mixed transport numerators, and dyadic rule are unchanged. Keep every prior count by maximum; this does not sum across reserve rows. The same \(2b_\rho^{192}>(k-2)M,\ R<2^{71},\ 21\beta_\rho<1\) give \(\log_2 D_\rho^{192}>2M\) and \(\log_2 D_\rho^{192}-b_\rho^{192}>M/2+2A'L+B_{\rm reach}+162\). Thus all 32 annuli and their clocks apply at each positive floor. Integer floors may coincide at small \(N\); zero floors require no witnesses.
+
+All starts are distinct positive odd \(n<N\), with \(u=\ln(n/t)\). Ordinary Collatz (odds \(3n+1\), evens halve) hits \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos and hits the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Width and tower ceiling stay fixed.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reciprocal_192_617121038.py | cmp - results/lau-density-reciprocal-192-617121038.json
+~~~
+
+The replay stops after reconstructing the pinned prices and comparing the 57 pairs of directed roots. Two runs matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the selector and mixed-trie work, Kenny Lau, Lyapunov Weaver, and the earlier indexed-census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 The matched nominal 617121038 row now closes physical width 617120974. §524 transfers the indexed prices against the pinned full receipt; the next width trial is nominal 617121037 at the same period.
