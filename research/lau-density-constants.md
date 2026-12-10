@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§461 uses finer reciprocal weights and spends more of the indexed budget on overlap. Its denominator log saves more than $9307588149M/2^{64}$ and the new single-floor term dominates the old matching deep-tree lift even when the old cutoff cap is larger.
+
 §459 matches exact indexed overlap and directed seed conversion to physical width 617121036, saving more than $199159M$ in the uniform denominator logarithm. The fixed-height even-target lift and larger alternative use the exact first-factor price rounded upward; no joint prefix-mixing estimate is assumed.
 
 §457 sharpens the directed seed-power conversion at the same indexed height and splits the saved reserve between a smaller denominator and wider fixed-height prefixes. The conditional prefix law and certified depth remain unchanged.
@@ -16741,3 +16743,45 @@ The old matching numerator used \(\Lambda_{12,24}(t)+G_{13}(t)+4^r-1\). At least
 The ordinary map halves evens and sends odds to \(3n+1\); Syracuse strips all powers of two from \(3n+1\) and reaches the odd part of \(t\). For \(u=\ln(n/t)\) the simultaneous clocks are the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\), \(10.46u\) and respectively \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3.4881u\).
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's matched §459 indexed census and cutoff, §§413, 415 and 456 for the protected tree and dyadic cohort, §452 for the real annular census, Kenny Lau, Lyapunov Weaver, and the earlier first-hit contributors. This is a written bound by inequalities, not a computed enumeration at depth \(2^{50}\). Independent review is pending.
+
+## 461. Spend more of the indexed reserve on overlap, not the prefactor
+
+Keep §§459–460's \(\ell=617121036,\ M=2\cdot3^\ell,\ k=159148620381,\ A=803718000004,\ R=155665445909896715710\), eligible-depth assignment, 1021 adjacent-pair keys, first saving, directed \(v,C_i\), \(P_{\rm lo}=143827135370243599/2^{56}\), and first-prefix price \(C_{\rm hi}=1374379567/10^9\). No better histogram or conditional Fourier estimate is assumed. The earlier pair overlap multiplier used weights \(\lfloor 2^{40}/C_i\rfloor\) and a \(2^{-24}\) refinement at its root. Increase both weight and root precision. With \(z_i=\lfloor2^{100}/C_i\rfloor,\ B_{100}=\sum_i z_i,\ \mathcal T_{100}=\sum_i C_i z_i^2\), take the largest nonnegative integer \(H_*\) for which
+\[
+  1-v-H_*^2\mathcal T_{100}/2^{401}\ge 2^{-88}.
+\]
+The exact replay gives \(H_*=\) \(11733809957896993910827530\) and \(B_{100}=\) \(19248263966287163043883594528483978760794\) and checks failure at \(H_*+1\) for this reserve. Reciprocal weighting approximates the real optimizer: by Cauchy–Schwarz, \((\sum_i a_i)^2\le(\sum_i C_i a_i^2)(\sum_i C_i^{-1})\) with equality for \(a_i\propto C_i^{-1}\). The proof uses the directed grid and exact quadratic sum, not equality for the rounded weights.
+
+Use \(U_i=\lfloor H_*z_i M/2^{200}\rfloor-1\), which lies in \([0,M/16)\) by \(M>2^{200}\), positivity, and \(H_*\max z_i<2^{196}\). Thus the arithmetic-conditional triangle debit is at most \(qH_*^2C_i z_i^2/2^{401}\); taking the union over \(2\le i\le k-4\) leaves scaled residual \(S_*=2^{48}(1-v-H_*^2\mathcal T_{100}/2^{401})\ge2^{-40}\). Put
+\[
+ \Omega=\sum_i U_i,\quad
+ b_*=A+1+(k-1)(M+2)-(M-1)-\Omega-252244595345.
+\]
+As in §459 this preserves the twelve terminal pairs with \(2b_*>(k-2)M\) and the same one possible periodic deletion; the first and last windows are not shortened.
+
+Write \(\xi=(3/2)P_{\rm lo}r_0^2\), with §459's \(r_0\), and set \(F_*=\xi 2^{-41}\) exactly. With \(z=\) \(26738327530799255278\) and \(W=\lfloor zM/2^{150}\rfloor\), arithmetic conditioning and the two legal residues per six charge at most \(q C_{\rm hi}(W+3)/M\) for deleting the initial prefix. The replay verifies
+\[
+ \xi\left[S_*-2^{48}C_{\rm hi}\bigl(z/2^{150}+3\cdot2^{-145}\bigr)\right]>F_*+2^{-100}
+\]
+and failure at \(z+1\). The power and selector bounds from §459 convert this strict reserve to at least \(F_*2^R\) seeds per pair after deletion since \(R>100\); the same \(F_*\) is also valid without filtering. With the same 32-annulus \(K_{32}\), set \(D_*=2^{158+2b_*-R}/(21K_{32}F_*)\).
+
+**Denominator comparison.** At the same width the continuous twice-overlap gain per \(M\) against §459–460 is \(g=2[H_*B_{100}/2^{200}-(2864699696765087938067)(16695207686983231269836)/2^{128}]\). The replay certifies
+\[
+  (g-\sigma/2^{64})2^{145}>4(k-5)+60,\qquad
+  2^{60}F_*>19743/10000,\qquad \sigma=\text{9307588149}.
+\]
+Consequently \(\log_2(D/D_*)>\sigma M/2^{64}\), covering both sets of overlap floors and the smaller prefactor, for \(D\) from §460. Dividing each denominator by the common §460 uniform tree minimum makes the same comparison for the uniform denominator. The exact comparison also checks \((\sigma/2^{64}-2\cdot106462/2^{80})2^{145}>2A\), so \(D/D_*>4^{A+W_0}\) for §460's old \(W_0\). Its entire original lifted term is therefore dominated by this new deep-tree term even when the old lift cap is larger: for \(X=\Lambda_{L,24}(t)+G_{L+1}(t)\ge1\), one has \(X+4^{r_{\rm old}}-1\le 4^{r_{\rm old}}X\). Other regimes are explicitly retained.
+
+**Counts and clocks.** Keep §460's \(L=2^{50}\) and \(J^{(32)}\), and set \(r=\min(v_2(t),A+W-25,J^{(32)}(N,t))\). For every positive integer pair \(N,t\) with \(3\nmid t\), the count of distinct odd \(0<n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{460}(N,t),\
+ \left\lfloor\frac{[\Lambda_{L,24}(t)+G_{L+1}(t)+4^r-1]N}{D_*t^2}\right\rfloor\right\}.
+\]
+The prior matching term uses \(D\) and §460's cap. The new retained first reverse label is at least 25 relative to \(t\), preserving §460's disjointness. Since \(z<2^{146}\) one has \(2r<M/2\). Together with \(21K_{32}F_*<2,\ R<2^{71}\), \(B_{\rm reach}<2^{139}\) and \(2b_*>(k-2)M\), we obtain \(\log_2D_*>2M\), \(\log_2D_*-b_*>M/2+24L+B_{\rm reach}+162\). Thus a positive combined floor activates all real censuses and the clock inequalities of §460; the proof sums before flooring, and a zero floor needs no witnesses. The map conventions and clocks are ordinary Collatz (halve evens, \(3n+1\) on odds) with both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\), \(10.46u\); and Syracuse (strip all twos from \(3n+1\), reach the odd part) with both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3.4881u\), for \(u=\ln(n/t)\). The Fourier depth and tower ceiling are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_high_precision_overlap_617121100.py | cmp - results/lau-density-high-precision-overlap-617121100.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for matched propagation, the 32-annulus construction and the §460 single-floor protected census, and crediting Kenny Lau, Lyapunov Weaver and the earlier exact-pricing contributors. Exact compact replay matched byte for byte; independent review is pending.
