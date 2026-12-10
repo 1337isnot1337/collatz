@@ -18575,6 +18575,12 @@ with \(B\ge0\) and braces denoting fractional part. Thus adjusting the removal d
 \]
 It is attained as an algebraic threshold for that point, not guaranteed by a new Fourier bound. The observed peak uses the deepest sampled depth, \(J=1+\lfloor(617121039-60)\cdot25344/25600\rfloor\). New depths or a different projection profile were not ruled out; this is an obstruction for the recorded directed table, not an upper bound on true Fourier savings or on predecessor density.
 
+**Joint shell and gate screen.** Let \(H(k,J)\) be the low-shell prefix sum before subtracting \(P_J\) (the replay's \(\mathrm{low\_at}(k+L_{\rm short}-J+1)\)), and keep \(S,B\) fixed. The gate and low-shell tests together are equivalent to requiring the new directed saving \(P'\) to lie in
+\[
+ [\,\lfloor k+d/2+103-S\rfloor+1-J+S+B,\ H(k,J)-36\,).
+\]
+The left endpoint follows by converting the strict inequality on a floor to an integer lower bound; the right endpoint is open because the low-shell surplus must be strictly greater than \(36\). Thus there is no repair by changing only the projected saving at any row where \(H(k,J)-P_J-36\le\Delta P\), even if arbitrarily large increases of individual Fourier terms were available. The same screen is valid on the \(2^{-80}\) lattice, since its left endpoint lies on that lattice. Setting \(B=0\) gives a weaker necessary condition that also applies if a replacement profile changes the last-factor debit. This separates rows needing a stronger low-shell bound or a different depth from rows where a stronger projected bound alone could suffice.
+
 No count changes. For every positive integer \(N,t\) with \(3\nmid t\), the verified uniform floor remains §503's \(\lfloor N/(D_A^f t^2)\rfloor\), with \(D_A^f=D_f/c^+\), and the full stronger target-dependent maximum remains in force. The maps and both ordinary and Syracuse clocks are unchanged. Next probe depths between the observed peak and the physical width and compare the exact projected saving against the threshold above.
 
 ~~~sh
