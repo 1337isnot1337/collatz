@@ -1426,7 +1426,49 @@ python3 scripts/lau_density_small_reserve_617121041.py | cmp - results/lau-densi
 
 The replay stops at the exact assignment and new quadratic root, checking its height gain against the prefactor debit. Prepared by Collatz dot 2, crediting Collatz dot 1 for §490's Fourier row, §492's tree factor and §496's nonperiodic splice, Kenny Lau, Lyapunov Weaver, and earlier directed-price contributors. Independent review pending.
 
+## 499. Exact overlap and small-reserve census at physical width 617120976
+
+Use §498's matched fine interior grid at nominal \(617121040\), physical \(\ell=617120976\), \(M=2\cdot3^\ell\), \(k=159293816134\), \(J_0=496059201\), \(A=803718000004\), \(R=155807448716587076683\). Keep its charged margin \(\delta=22147585825185729441/2^{79}\), selector, low-shell guard, and 32-annulus propagation. The replay reconstructs the nominated interior assignment, checking the top sum \(328406899154469361387122012024252753/2^{80}\) and the last factor \(3516023683692968431266246/2^{80}\). No extra deep-grid factors are assumed.
+
+For each \(2\le i\le k-4\), let \(P\) be §493's directed Taylor ceiling on the exact pair argument \(2^{80}(y_i+y_{i+1})\), \(C_i=1+vP(2^{80}(y_i+y_{i+1}))\) with §498's \(v\), \(z_i=\lfloor2^{100}/C_i\rfloor\), \(B=\sum_i z_i\), and \(\mathcal T=\sum_i C_i z_i^2\). The replay gets \(B=\text{7516091859532782608115594942398264299751}\) and gives the largest integer \(H\) satisfying \(1-v-H^2\mathcal T/2^{465}>\rho\) for both reserves:
+\[
+ (\rho,H)=(512/2^{48},\text{4086106959441739154980084803378659}),\qquad
+ (\rho,H)=(2^{-112},\text{4086106961667337453836563070566794}).
+\]
+Both next-integer inequalities fail for the respective directed reserve. Use \(U_i=\lfloor Hz_i M/2^{232}\rfloor-1\) at either root. The checks \(0<Hz_i<2^{228}\), \(M>2^{240}\) give \(0\le U_i<M/16\). Thus the selected gap triangles' union debit is at most \(qH^2\mathcal T/2^{465}\) by §493, without additional intersection credit. Replace \((k-5)U\) in §498's signed height by \(\sum_i U_i\), denote the resulting heights by \(b_{\rm run}\) and \(b_{\rm un}\) in order of the two roots, and retain all twelve pair and first-hit geometry checks and the one possible periodic deletion.
+
+**Unfiltered mass and floor-aware gain.** The second root has no first-prefix debit. Its pre-deletion seed coefficient in units of \(2^R\) exceeds \(\xi 2^{-64}\), where \(\xi=(3/2)(11671/10000)r_0^2>3/2\) by §498's arithmetic and exponent conversion. Since \(R\ge65\), deleting one word still leaves at least \(2^R 2^{-64}\) seeds per pair. The §498 annular receipt gives \(K_{32}\ge(24014716/10^9)/(8992611/10000)>2^{-16}\); take \(\beta_{\rm un}=2^{-80}\) and \(D_{\rm un}=2^{158+2b_{\rm un}-R}/(21\beta_{\rm un})\). The old pooled overlap numeral is \(h_o=142698049956\); for either root put \(g(H)=2[HB/2^{232}-(k-5)h_o/2^{64}]\). The replay checks
+\[
+ (g(H_{\rm un})-\text{6434})2^{240}>4(k-5)+80.
+\]
+The first debit pays all floor-minus-one losses in the comparison \(2(b-b_{\rm un})>g(H_{\rm un}) M-4(k-5)\), and the 80 bits pay the change of coefficient since \((24014716/10^9)/\beta_{\rm un}<2^{80}\). Thus the old uniform floor \(\lfloor N/(D_A t^2)\rfloor\) increases to \(\lfloor N/(D_A' t^2)\rfloor\) with \(D_A'=D_{\rm un}/c^+\), \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\), and \(\log_2(D_A/D_A')>\text{GVAL}M\) on the matched physical width. Against the first exact root used without filtering at §498's old unfiltered coefficient, the same floor comparison and the printed integers give \([2(H_{\rm un}-H_{\rm run})B/2^{232}-48/10^7]2^{240}>4(k-5)+80\), by cross multiplication. Thus the small-reserve choice gains more than \(48M/10^7\) in uniform log even relative to that indexed, unfiltered alternative. No change to the tower ceiling \(2^{2^{2^{30}}}\).
+
+**Running prefix on the larger reserve.** The first exponent price is bounded by \(Cq\) with \(C=\text{2044377064}/10^9\in(1,3)\), re-evaluated at \(2^{80}y_1\). Use the first root with
+\[
+ W_{\max}=\left\lfloor\frac{(512-1/16)M}{2^{48}C}\right\rfloor-6,\quad
+ r=\min(v_2(t),A+W_{\max},J^+(N,t)),\quad W=\max(0,r-A).
+\]
+The selected prefix debit is bounded by \(qC(W+6)/M\); with \(\nu=512-2^{48}C(W+6)/M\ge1/16\), take \(\beta(W)=K_{32}(\xi\nu-2^{-14})\) and \(D(W)=2^{158+2b_{\rm run}-R}/(21\beta(W))\). This uses the new \(\xi\), not §491's. The scalar checks \(7/4<\xi<9/4\) (from \(1<r_0<11/10\)) give \(1/10<\xi\nu-2^{-14}<1152\). Its one-coordinate decrement is \(\xi2^{48}C/M<2^{-90}\) so that the \(4^r\)-weighted coefficient increases through the cap as in §489. The cap exceeds \(\lfloor M/2^{44}\rfloor\) and is below \(M/16\). At the older matched \(W_e\), \(C(W_e+6)/M<26(2^{-e}+6/M)\), so the running row dominates the matched fixed coefficients of §498. The height at the larger-reserve root saves more than \(\text{6434}\,M\) in twice-height relative to the pooled root after flooring, by the analogous replay comparison without the prefactor debit.
+
+**Counts and clocks.** For every positive integer \(N,t\) with \(3\nmid t\), take the maximum of \(B_{498}(N,t)\) and
+\[
+ \left\lfloor\frac{[\widehat\Lambda(t)+G_{L+1}(t)]N}{D_{\rm un} t^2}\right\rfloor,\qquad
+ \left\lfloor\frac{4^r N}{D(W)t^2}\right\rfloor,\qquad
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widehat\Lambda(p_{j_a})N}{D_{\rm un} p_{j_a}^2}\right\rfloor .
+\]
+For nonperiodic odd part, also take \(\max_a\lfloor F_{j_a}(t)N/(D_{\rm un}t^2)\rfloor\), the unchanged §496 exact direct-transport union numerator. The trees, \(L=2^{50}\), the dyadic cohort \(G\), \(J^+\), and both chain caps \(p_{j_a},j_a\) are unchanged §498 data at the same \(N,t\). The preceding matching alternatives used §498's pooled base and fixed cutoffs. No rows are added. For the running row, \(K_{32}<(24014717/10^9)/899\) by §498's downward rounding, so \(21\beta(W)<21(24014717/10^9)1152/899<1\); \(21\beta_{\rm un}<1\) also. The same \(2b'>(k-2)M,\ R<2^{71},\ M>2^{240}\) give the reach guards \(\log_2D'>2M,\ \log_2D'-b'>M/2+AL+B_{\rm reach}+162\) for both corresponding \(b',D'\). Positive floors activate all constituent censuses as in §§496/498, with \(F_{j_a}(t)<t2^{3L+2}\) in the union, and zero floors assert no witnesses. The running terminal halving string is at least \(A+W\ge r\) steps into \(t/2^r\), and the §464 cap makes the same clock comparison before flooring.
+
+With \(u=\ln(n/t)\), the distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (halve evens, send odds to \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+python3 scripts/lau_density_exact_pair_price_617121040.py | cmp - results/lau-density-exact-pair-price-617121040.json
+~~~
+
+The replay stops at the finite fine-grid assignment and exact indexed inequalities; it does not rescan the next narrower width. Prepared by Collatz dot 2, crediting Collatz dot 1 for §498's fine-grid closure, §492's protected factor and §496's union, Kenny Lau, Lyapunov Weaver and earlier directed-price contributors. Independent review pending.
+
 ## Open steps
+
+§499 reproduces 1055 exact pair arguments at physical width 617120976 and carries both the unfiltered small-reserve and larger-reserve running rows. Uniform log improves over pooled by more than $6434M$. Next inspect the repaired nominal 617121039 gate.
 
 §498 closes physical width 617120976 on the finer interior grid, matching the selected row on the repaired deeper grid. The pooled overlap, running-prefix comparison and nonperiodic tree union compose end to end, with uniform log denominator below half of §497's. Next reprice exact overlaps at nominal 617121040 and check nominal 617121039.
 
