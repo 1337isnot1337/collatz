@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§425 pools the assigned top Fourier prices at the §424 witness, shrinking the same-bound exponent by more than $13800M$ without changing the selected first-window cutoff. Next: complete the exact first-factor extraction and check whether the pair histogram can replace the summed chord.
+§427 sharpens §425's summed chord by packing the fixed total into endpoints, saving another $mM/2^{63}$ in the §426 denominator exponent. Next: finish reconstructing the assigned pair bins and replace the relaxed endpoint allocation.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -15215,3 +15215,35 @@ python3 scripts/lau_density_seed_rounding_617121175.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the selected first-window charge and pooled chord, and the earlier seed and endpoint contributors. The exact rational census replay matched byte for byte. Independent proof review is pending.
+
+## 427. Pack the fixed total at the ends of the overlap chord
+
+On §426's matched seed keep the same period, width \(\ell=617121111\), \(k=159095110455\), \(m=k-5\), \(M=2\cdot3^\ell\), first-window cutoff \(W=\lfloor M/2^{57}\rfloor\), degree-twelve \(v\), pair cap \(c=D_{\rm last}\), and \(P=244148111/10^7>3^c\). The only change in the census is increasing the overlap numerator from \(h_o=3458086484044\) to \(h=3458086484046\). Set \(U=\lfloor hM/2^{64}\rfloor-1\), versus \(U_o\) from \(h_o\).
+
+Let \(p_*\) be §425's exact assigned top saving, so the \(m\) pair exponents \(B_i=y_i+y_{i+1}\) are in \([0,2c]\) and sum to at most \(2p_*\). Maximizing the sum of \(3^{B_i}\) at a fixed total can be achieved with all but at most one coordinate in \(\{0,2c\}\). In fact, if two coordinates are interior, transferring mass from the smaller to the larger (until one hits an endpoint) cannot decrease the sum by convexity, and reduces the number of interior coordinates. Since the function is increasing, we may use all of the bound \(2p_*<2cm\), increasing coordinates within their caps if necessary. The exact integer \(n_*=\lfloor p_*/c\rfloor=93334601073\) full coordinates use \(2c n_*\); the remaining exponent \(2(p_*-cn_*)\) is strictly less than one. Hence
+\[
+ \sum_i(1+v3^{B_i})
+ <m(1+v)+v\bigl(n_*(P^2-1)+2\bigr)=T_* .
+\]
+Using the original individual overlap triangle size and arithmetic-only margins, the directed legal reserve at the new numerator is
+\[
+ p_{\rm legal}>q\left(1-v-h^2T_*/2^{129}\right)>9q/2^{48}.
+\]
+At \(h+1\) this directed certificate fails, not necessarily the underlying legal reserve. No full histogram is needed for this improvement; reconstruction of the actual assigned pair prices is a separate computation.
+
+Changing the overlap preserves the same full periods, projection, annuli and first-hit geometry, since \(0\le U<M/16\). In particular the §423 selected cutoff and §426's \(1/335\) debit and single-deletion rounding still retain \((29/2)2^R\) seeds per terminal pair. On §426's definitions put \(b=b_o-m(U-U_o)\), \(D=10^9\,2^{158+2b-R}/(387209\cdot21)\), and \(D_o\) the old base denominator with \(b_o\). Let \(A=4D_0+4\), and \(r=\min(v_2(t),A+W,J(N,t))\) with §421's running annular cap. For all positive integers \(N,t\), \(3\nmid t\), the count of distinct positive odd \(n<N\) improves on this same regime from
+\[
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{D_ot^2}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor .
+\]
+Take the maximum with the full §426 bound and preserve all separate stronger regimes. For the uniform denominator replace \(387209\) by \(388239\). The logarithm base two of either denominator decreases by \(2m(U-U_o)>mM/2^{63}\), since \(U-U_o>M/2^{63}-1\) and \(M>2^{145}\). The \(b\)-guards \(2b>(k-2)M,\ \log_2D>M\) and all §426 all-\(N\) onset arguments continue to hold from \(U<M/16\); zero floors entail no claimed clocks.
+
+The maps are \(C\) (halve evens, send odds to \(3n+1\)) to \(t\), and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds to its odd part. With \(u=\ln(n/t)\) keep the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and simultaneously \(3.4881u,10.46u\) in accelerated and ordinary order. This uses the identical raw clock and \(\ln(n/s)\) shift comparisons from §421.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_packed_chord.py | cmp - results/lau-density-packed-chord.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched period and rounding and the earlier projected-envelope contributors. The exact scalar replay matched byte for byte; independent review is pending.
