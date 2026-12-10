@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quartic count (H24) | — | $t^{-25/11}/D_A$ | $(36406/10)\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§378), with physical width $617162867$ and $H=0$ | inserted upper interior depths, strict suffix and retuned quartic stopped-record census |
+| Exact uniform overshoot count (H24) | — | $t^{-25/11}/D_A$ | $4404\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§379), with physical width $617162867$ and $H=0$ | inserted upper interior depths, strict suffix and overshoot-secant stopped-record census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -349,7 +349,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§376 lowers the exact denominator further on §375's narrow witness. Next, retain the terminal overshoot in the moment bound rather than charging its minimum.
+§379 retains the actual terminal overshoot in the stopped-record moment on §378's narrower seed. Next, use its phase also in the cubic shell prefactor rather than uniformly charging its maximum.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -12942,4 +12942,47 @@ python3 scripts/lau_density_fclosing_inner_census_617162931.py | cmp - results/l
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for centered propagation and the quartic endpoint, and earlier fixed-suffix contributors. Both targeted replays matched byte for byte. Independent review of the splice remains pending.
+
+## 379. Retain the terminal overshoot by a secant bound
+
+Use the tilted barrier walk of §§370/376, with state \(r_i\), initial state \(r=r_0=1/B\) for \(B\ge1\), and first strict crossing time \(\tau\). Write \(Q=\sum_{i<\tau}r_i,\ s=r_\tau\in(1,3/2]\). The identity underlying [Weaver 146/v1, (7)](https://rstation.ai/problems/collatz/papers/146/v1) is \(3V=1+(Q-r)/s\). For \(x=t_0/3\ge0\), convexity in \(1/s\in[2/3,1)\) gives the pointwise inequality
+\[
+ e^{t_0 V}\le e^x\left[(3/s-2)e^{xQ}+(3-3/s)e^{(2x/3)Q}\right].
+\]
+Indeed \(Q-r\le Q\); the two nonnegative weights sum to one and interpolate the reciprocal \(1/s\). The two weighted expectations refer to the same crossing path; there is no independence premise.
+
+For \(j=0,1\), use \(\lambda_0=x,\lambda_1=2x/3\) and \(g_0(s)=3/s-2,\ g_1(s)=3-3/s\). Set \(f_j(r)=P_j(r)\) below and at 1 with \(P_j\) a quartic, and \(f_j(s)=g_j(s)\) above 1 up through \(3/2\). Denote the full/truncated moments of the multiplier by \(\mu_i,\nu_i\) as in §376. With \(T_7(z)=\sum_{i=0}^7(-z)^i/i!\) and \(P_j(r)=\sum_{i=0}^4a_{ji}r^i\), require \(P_j\ge0\) on \([0,1]\) and certify
+\[
+ \begin{array}{ll}
+ [P_j(r)T_7(\lambda_jr)-\sum_i a_{ji}\mu_i r^i]/r\ge0,&0\le r\le2/3,\\
+ r[P_j(r)T_7(\lambda_jr)-\sum_i a_{ji}\nu_i r^i]\ge L_j(r),&2/3\le r\le1,
+ \end{array}
+\]
+where \(L_0(r)=(3/2)(1-r),\quad L_1(r)=(9/4)r-3/2\). The lower expression uses its polynomial extension at zero. At \(r=2/3\) use only the lower branch because landing at 1 is not a strict crossing. For \(r>2/3\) exactly the \(e=1\) jump crosses; \(L_j(r)=(3/4)r g_j(3r/2)\). Thus \(f_j(r)e^{-\lambda_jr}\ge\mathbb E_*f_j(rA)\). Iterate to \(\tau\wedge n\). The tilted log drift is positive, so \(\tau\) is almost surely finite. Fatou applied to the nonnegative stopped variables gives \(\mathbb E_*[e^{\lambda_j Q}g_j(s)]\le P_j(r)\). In particular one must not drop the terminal factor as in the unweighted case. Combining first and only then maximizing yields \(\mathbb E_*e^{t_0 V}\le e^x\sup_{0\le r\le1}(P_0(r)+P_1(r))\).
+
+**Directed replay and splice.** At each \(100t_0=15,\ldots,135\), store two rational witness quartics on denominator \(10^{10}\). Check Bernstein coefficients of the nonnegativity, divided lower, and multiplied upper polynomials at respective degrees 4, 10 and 12 on the corresponding pieces of the twelve intervals of length \(1/12\). The largest coefficient of the sum gives the supremum bound. Use \(1+x+x^2/[2(1-x/3)]\ge e^x\) and the minimum with §376. This certifies \(\mathbb E_* e^{(27/20)V}<1171/50\), compared with 1063 from the earlier directed witness on that grid point. No optimal moment radius is claimed.
+
+The exact replay leaves §376's reverse counts, record cutoffs \(0\ldots128\), moment grids, 640 finite delays, directed units and analytic tail unchanged. The finite sum bound is \(124612921/1048576\). After the same weighted tail the delay sum is \(<60031/500\); the shell cubic factor is \(<(9/2)(60031/500)^3<2^{24}(77429/100000)^3\). The relative ladder of §355 with fixed-cap input §349 and \(B=w_0^3 2^{-33}u^{-1/2}\), \(w_0=9317/10000\) for Haar mass \(u>0\), gives \(K_{\rm weak}<(123643/25000)2^{33}\): the exact check is
+\[
+ (53/100)8(125992105/10^8)(77/80)(77429/100000)w_0+w_0^{-3}<123643/25000.
+\]
+The \(B<1\) bound from the final tail alone, \(u=0\), and finite-level passage are as in §376. In the census keep the first-hit factor \(55/2\) from §378, so the multiplier is verified by
+\[
+ 85(55/2)(1057/1024)2^{87}(9/28)(25000/123643)^2(947473/10^{18})^2>4404.
+\]
+
+**Count at fixed narrower seed.** For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{36406\cdot21 N}{10t^2\,2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{4404\cdot21 N}{t^2\,2^{158+2b-R}}\right\rfloor .
+\]
+Use §378's \(\ell=617162867,\ k=159295245521,\ D_0=200950000000,\ M=2\cdot3^\ell,\ U=\lfloor4M/2^{30}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-252476990693,\ R=155819423333075305024\), with \(H=0,\ V_H=21\) and reserve greater than \(q/1024\). No seed changes. For \(D_A=2^{158+2b-R}/(4404\cdot21)\) the quotient is \(<1/t\) below \(N=tD_A\); above or at onset the three disjoint right-open annuli begin at \(N/32768,N/1024,N/32\). The first passes the propagation cutoff \(t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\), now using \(4404<2^{13}\). The count reaches \(t\) under ordinary \(C\) (odd \(3n+1\), even \(n/2\)), and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. With \(u=\log(n/t)\), keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\), \(3u/\log(4/3)+439\sqrt{u\log u}\) and the original linear clocks. The denominator decreases by \(44040/36406\) on the same seed, without changing the tower-30 ceiling or separate stronger regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_overshoot_secant_record.py | cmp - results/lau-density-overshoot-secant-record.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver and Collatz dot 1 for the narrow Fourier witness and first-hit splice. The new exact replay and the pinned §378 scalar replay matched byte for byte. The full Fourier scan was not independently rerun here. Independent review of the new transfer is pending.
 
