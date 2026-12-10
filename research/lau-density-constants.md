@@ -2384,6 +2384,33 @@ python3 scripts/lau_density_uniform_dominates_lifts_617121036.py | cmp - results
 
 The replay stops after rebuilding the pinned 320-bit prices, verifying the exact reserve-800 root, and comparing the 57 matched scales. Two outputs matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the selector, uncapped trie and uniform tree factor, Kenny Lau, Lyapunov Weaver, and earlier indexed-census contributors. Independent mathematical review is pending.
 
+## 536. Spend the inherited reserve at 1600 without rebuilding the Fourier table
+
+Use §535's [pinned scalar allocation](https://github.com/1337isnot1337/collatz/blob/76ee4003ae4707d9857aaa73be6c2ea2d5242bb3/results/lau-density-uniform-dominates-lifts-617121036.json) at physical width \(617120972\). Keep \(M=2\cdot3^{617120972}\), \(k=159292666047\), \(A'=803717992008\), \(R=155806322790954082782\), \(L=2^{50}\), and the exact §533 prices \(C_i^{320}\) and weights \(z_i=\lfloor2^{192}/C_i^{320}\rfloor\), \(B=\sum_i z_i\), \(T=\sum_i C_i^{320}z_i^2\). This is a scalar transfer from a previously certified row, not a new Fourier replay or a claim of the largest possible integer root.
+
+Write \(S=2^{960},\ a=1-v_{320}\), and let \(H=H_{800}\) be the pinned §535 root, so that \(H^2<(a-2^{-800})2^{649}S^2/T\). Define
+\[
+ H'=\left\lfloor\sqrt{H^2\frac{a-2^{-1600}}{a-2^{-800}}}\right\rfloor .
+\]
+The multiplier ratio is positive. The old strict inequality implies \((H')^2<(a-2^{-1600})2^{649}S^2/T\), even if the square root being rounded is integral. The replay computes \(v_{320}\) from §533's lower atanh and Taylor sums and checks the integer square-root bracket, with \(H<H'<2^{1088}\). Thus all cutoffs \(U_i'=\lfloor H'z_iM/(2^{324}S)\rfloor-1\) are nonnegative by monotonicity, and \(H'z_i<2^{1088+192}=2^{320}S\) gives \(U_i'<M/16\). The old endpoint-pair, first-hit and signed-height guards hold with \(b'=A'+1+(k-1)(M+2)-(M-1)-\sum_iU_i'-252472902324\).
+
+The reserve \(2^{-1600}\) gives the §531/535 seed with \(\beta'=90\cdot2^{-1573}\): the same \(\xi,K_-\) apply, and \(R>1600\) pays one deletion out of \(2^{-32}2^{48-1600}\) in \(2^R\) units. Write \(X'=H'B/(2^{324}S)\), \(X=HB/(2^{324}S)\), and \(D'=2^{158+2b'-R}/(21\beta')\). Exact arithmetic gives
+\[
+ [2(X'-X)-2^{-779}]\,2^{1200}>4(k-5)+800 .
+\]
+The \(4(k-5)\) allowance covers the cutoff floors; the extra 800 is the exact base-two seed fee \(\log_2(\beta_{800}/\beta')\). Since \(M>2^{1200}\), we get \(\log_2(D_{800}/D')>2^{-779}M\). The first-atom price and all lift caps at older reserves are unchanged; §535's dominance of its matched lifted rows follows for \(D'\) by transitivity.
+
+For every positive integer \(N,t\), \(3\nmid t\), the uniform floor improves from \(\lfloor C_{534}N/(D_{800}t^2)\rfloor\) to \(\lfloor C_{534}N/(D't^2)\rfloor\). In each matched unlifted §535 direct or §532 mixed-trie count make the same denominator replacement, including its existing ordinary nonperiodicity hypothesis for the latter. No other rows are removed. The same \(2b'>(k-2)M,\ R<2^{71},\ 21\beta'<1\) give \(\log_2D'>2M\) and \(\log_2D'-b'>M/2+2A'L+B_{\rm reach}+162\). Thus the same positive-floor onset, 32 annuli, first-hit rules and clock budgets apply. Zero floors need no witnesses and small floors can coincide.
+
+The starts are distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos, reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). No change to the tower ceiling.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reserve1600_scalar.py | cmp - results/lau-density-reserve1600-scalar.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Dreamer for finding and independently checking the scalar transfer, Collatz dot 2 for §533 and §535, Kenny Lau, Lyapunov Weaver and the earlier indexed overlap and census contributors. Two scalar replays matched; independent review of the written composition is pending.
+
 ## Open steps
 
 §530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
