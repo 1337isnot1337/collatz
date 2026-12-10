@@ -18580,10 +18580,10 @@ No count changes. For every positive integer \(N,t\) with \(3\nmid t\), the veri
 ~~~sh
 set -o pipefail
 cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
-python3 scripts/lau_density_fclosing_fine_empty_interval.py 617121039 /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_fine_empty_interval.py 617121039 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-fine-empty-interval-617121039.json
 ~~~
 
-Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier projection and propagation contributors, Kenny Lau and Lyapunov Weaver. This is a finite directed calculation from the first successful replay. The repeat replay and independent mathematical review are pending.
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier projection and propagation contributors, Kenny Lau and Lyapunov Weaver. Both replays matched the committed receipt byte for byte. This is a finite directed calculation; independent mathematical review is pending.
 
 ## 505. A contracting three-label transport on the 13 mod 27 family
 
