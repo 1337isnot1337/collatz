@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $38497\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§391), with physical width $617144936$ and $H=0$ | shorter skewed propagation period, strict Fourier suffix and spacing-floor census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $39167\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§391), with physical width $617144936$ and $H=0$ | shorter skewed propagation period, strict Fourier suffix and spacing-floor census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -13525,16 +13525,16 @@ Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-251736254173
 
 Arithmetic acceptance \((3/2)3^{-k}\) gives more than \((3/2)2^{a-10}3^Q\) words per pair, \(Q=a\ell-k-206=98019829583797272207\). The directed log floor is \(f=\lfloor Q\log_2 3\rfloor=155357754217396890059\), with remainder \(>3/4\). Since \((42/25)^4<8\), at \(R=a-14+f=155357754376224782854\) the pre-deletion count exceeds \((1008/25)2^R\). The gap \((1/50)2^R>1\) pays the single periodic deletion, leaving at least \((403/10)2^R\) per pair.
 
-Keep the compatible §388 endpoint \(K_{\rm weak}<(212857/50000)2^{33}\), so the exact directed scalar gives
+The pinned seed scalar gives 38497 with §388. Close the conditional transfer of §390 instead: with its \(K_{\rm weak}<(2110281/500000)2^{33}\), its scalar gives
 \[
- 85(403/10)(1057/1024)2^{87}(9/28)(50000/212857)^2\mathfrak m^2>38497 .
+ 85(403/10)(1057/1024)2^{87}(9/28)(500000/2110281)^2\mathfrak m^2>39167 .
 \] For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
 \[
- \left\lfloor\frac{90143\cdot21N}{t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \left\lfloor\frac{91713\cdot21N}{t^2 2^{158+2b_o-R_o}}\right\rfloor
  \quad\longrightarrow\quad
- \left\lfloor\frac{38497\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor ,
+ \left\lfloor\frac{39167\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor ,
 \]
-where the old \(b_o,R_o\) are the preceding section's. With \(D_A=2^{158+2b-R}/(38497\cdot21)\), \(N\ge tD_A\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, M>2^{145},38497<2^{16}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD_A\) the quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear clocks.
+where the old \(b_o,R_o\) are §390's. With \(D_A=2^{158+2b-R}/(39167\cdot21)\), \(N\ge tD_A\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, M>2^{145},39167<2^{16}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD_A\) the quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear clocks.
 
 As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{9000}>2^{14264}\), their ratio is \(<2\cdot3^{-9000}<2^{-14263}\). This preserves the rounded tower-30 ceiling and all separate stronger regimes.
 
@@ -13542,6 +13542,7 @@ As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2
 set -o pipefail
 python3 scripts/lau_density_fclosing_lower_skew_period.py 617145000 | cmp - results/lau-density-fclosing-skew-period-617145000.json
 python3 scripts/lau_density_fclosing_skew_census_617145000.py | cmp - results/lau-density-fclosing-skew-census-617145000.json
+python3 scripts/lau_density_analytic_delay_tail.py | cmp - results/lau-density-analytic-delay-tail.json
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and spacing-floor endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte. Independent review of the new splice is pending.
