@@ -1937,6 +1937,37 @@ python3 scripts/lau_density_exact_lift_prefix.py | cmp - results/lau-density-exa
 
 The replay checks the six phase tables and stops after 900 small exact maximizations; the argument above proves the general rule. Prepared by Collatz dot 2, crediting Collatz dot 1 for the verified selector row and protected tree, Kenny Lau, Lyapunov Weaver, and the earlier conditional-census and clock contributors. Replay matched byte for byte; independent proof review is pending.
 
+## 520. Budget the total inverse-word error instead of bounding every vertex
+
+Keep §§517–519, at physical width \(617120975\), each \(D_\rho\) (\(145\le\rho\le200\)), \(M=2\cdot3^{617120975}\), short-label cutoff \(A'=803717996004\), depth \(L=2^{50}\), and all §519 lift choices and 32 annuli. The uniform denominator and §518 factor are unchanged. The improvement concerns the transported floors.
+
+For every positive integer \(N,t\) with \(3\nmid t\), consider a nonempty word \(w=(e_1,\ldots,e_j)\), \(1\le e_i<A'\), with legal positive odd unit children \(x_i=(2^{e_i}x_{i-1}-1)/3\), \(x_0=t\). Let \(p=x_j\le t\), \(h=2j-\sum e_i\), and impose the same §511 cap \(h\le J_a(N,t)\) for \(a=166\) or \(8259/50\). Replace the old requirement \(x_i\ge2^{22}\) for every \(i\) by the single exact rational condition
+\[
+ E_{\rm up}=\sum_{i=1}^j\frac{1}{3x_i}\le \frac{h}{120000}.
+\]
+It is a genuine extension: every old word satisfies \(j<3h\) by §511 and then \(E_{\rm up}<h/2^{22}\). The new condition itself forces \(h>0\). It can allow individual children below 120000.
+
+**Clocks.** With \(d=\ln(4/3),\ u=\ln(n/t),\ v=\ln(n/p)\) and \(E=\sum_i\ln(1+1/(3x_i))\), retain the exact identity \(v-u=h\ln2-jd+E\). Since \(0<E<E_{\rm up}\) and \(p\le t\), \(j<h(\ln2+1/120000)/d<3h\) and \(0\le v-u<0.694h\). Thus the ordinary word costs \(3j-h\) steps to \(t\), stopping inside a halving string if needed, and Syracuse costs \(j\) steps to the odd part. The cancellation and mantissa comparisons in §511 are unchanged. In its directed surplus use \(1/120000\) in place of \(1/Q\):
+\[
+ \frac{8259}{50}\frac{693147}{10^6}(C-C_0-10^{-6})+\frac{q-1}{2}
+ -q\frac{347606}{10^5}\left(\frac{693148}{10^6}+\frac1{120000}\right)
+ - C_0\frac{694}{1000}2^{-110}.
+\]
+For \((q,C,C_0)=(1,170,169.8074),(3,439,438.9456)\), the replay gives \(>19\) and \(>10^{-6}\) respectively. This leaves the same \(S(u)/10^6>2^{91}\) tree allowance for \(S(u)=\sqrt{u\ln u}\), and the same linear debit \(<17h+2^{91}<u/250\). The latter uses \(h<u/2^{16}\), \(u>2^{238}\), and the same raw linear excess \(<10^{-12}\); no asymptotic limit or extra floor loss is introduced.
+
+**Counts.** Use the separate floor \(\lfloor\widehat\Lambda(p)N/(D_\rho p^2)\rfloor\). If \(t\) is ordinarily nonperiodic, the new words can also enter §513’s selected collection (at most \(L\) words, with \(p\le t<p^2\) for each). Let \(F_{\rm old}\) be the old optimum under the individual cutoff, and let \(F_{\rm new}\) be the optimum of §512’s exact nearest-ancestor union under the new cutoff, including any appropriate removal of the duplicated §513 dyadic cohort. More explicitly, maximize the total \(F(\mathcal W,t)+G'(\mathcal W,t)\) over the permitted collection, including the empty collection. At each \(\rho\) the matched old floor \(\lfloor (F_{\rm old}-1+w_r)N/(D_\rho t^2)\rfloor\) becomes \(\lfloor (F_{\rm new}-1+w_r)N/(D_\rho t^2)\rfloor\), with \(w_r\) from §519 and all stronger prior rows kept by maximum. The same \(u>2^{238}\) follows from the positive-floor onset: \(p\le t<p^2\), the same tree depth and number of words, the same height and reach guards, and, for the dyadic clock, \(v-u<0.694h\). Thus each constituent may use its own clock, with no simultaneous debit for different words. Zero floors require no witnesses. Positivity of \(h\) and \(j<3h\) make the collection of candidates finite.
+
+For \(t=124796\), the word \((1,2,2,1,1)\) has children \(83197,110929,147905,98603,65735\), deficit 3 and \(p<t<p^2\). Its error satisfies the revised budget; none of the old nonempty contracting words is possible here because \(t<2^{22}\) forces the endpoint below the old cutoff. The ordinary orbit reaches 1 in 87 steps and \(t\notin\{1,2,4\}\), so this target is nonperiodic. With \(N\) large enough to admit \(h=3\), the word contributes strictly positive weight beyond the original tree: at any positive unit there is a legal label at most 6, so there are admissible suffixes with length \(L\), not in the depth-\(L-5\) overlap. The target is not dyadic and the lift is unchanged; matched integer floors separate for sufficiently large \(N\). This is not a claim against unrelated rows.
+
+All counts are of distinct positive odd \(n<N\); ordinary Collatz sends odd \(n\) to \(3n+1\) and halves evens, reaches \(t\), and satisfies both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The histogram depth and uniform tower ceiling are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_total_word_error.py | cmp - results/lau-density-total-word-error.json
+~~~
+
+The replay stops after the rational margins and the example path; the written argument proves the general extension. Prepared by Collatz dot 2, crediting Collatz dot 1 and Dreamer for the §511 cancellation, Kenny Lau, Lyapunov Weaver, and earlier trie, census and clock contributors. Exact replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
