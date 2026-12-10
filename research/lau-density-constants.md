@@ -1466,7 +1466,43 @@ python3 scripts/lau_density_exact_pair_price_617121040.py | cmp - results/lau-de
 
 The replay stops at the finite fine-grid assignment and exact indexed inequalities; it does not rescan the next narrower width. Prepared by Collatz dot 2, crediting Collatz dot 1 for §498's fine-grid closure, §492's protected factor and §496's union, Kenny Lau, Lyapunov Weaver and earlier directed-price contributors. Independent review pending.
 
+
+## 501. Reprice the exact pair census at physical width 617120976
+
+At §499's nominal 617121040 fine-interior row keep its selector, histogram, \(M=2\cdot3^{617120976}\), \(k=159293816134\), \(A=803718000004\), \(R=155807448716587076683\), \(\delta=22147585825185729441/2^{79}\), and all geometry and annular propagation. This changes the directed pair prices and the unfiltered seed rounding, not the certified width. Keep the §499 running-prefix row and all other older regimes in the maximum.
+
+Put \(S_0=2^{144}\),
+\[
+ l=2\sum_{j=0}^{71}\frac{2^{-(2j+1)}}{2j+1},\qquad
+ l_+=\lceil S_0(l+8/(435\,2^{145}))\rceil/S_0,\qquad
+ v_*=\frac{\left\lceil 2^{160}/[r_0\sum_{j=0}^{24}(\delta l)^j/j!]\right\rceil}{2^{160}},
+ \quad r_0=\frac{3^{67}}{4900000000\,2^{74}}.
+\]
+The positive atanh series and its geometric tail give \(l<\ln3<l_+\); the positive exponential series gives \(3^{-\delta}/(3^{103}\sqrt q)<v_*\) by §435. For exact argument \(Y=2^{80}(y_i+y_{i+1})\), take \(X=\lceil Yl_+ S_0/2^{80}\rceil\). The replay checks \(0\le X\le7S_0\). Define \(E_0=S_0\), \(E_j=\lceil E_{j-1}X/(jS_0)\rceil\) for \(1\le j\le65\), and \(P_*=(\sum_{j=0}^{64}E_j+2E_{65})/S_0\). Every term rounds upward and after term 65 the ratio is at most \(7/66<1/2\), so \(P_*\ge3^{Y/2^{80}}\); this also holds at \(Y=0\). Thus \(C_i=1+v_*P_*\) is a valid upper price for the same arithmetic-conditional selector, with no extra independence hypothesis.
+
+Write \(z_i=\lfloor2^{100}/C_i\rfloor\), \(B_*=\sum_i z_i=\text{7516091859567977336810494216217007402229}\) and \(T_*=\sum_i C_i z_i^2\) for \(2\le i\le k-4\). For \(H_*=\text{4086106961657770689325691706406739}\) the replay certifies
+\[
+ 1-v_*-\frac{H_*^2T_*}{2^{465}}>2^{-127},\qquad
+ 1-v_*-\frac{(H_*+1)^2T_*}{2^{465}}\le0 .
+\]
+No root larger than \(H_*\) clears this directed zero-reserve inequality. With \(U_i=\lfloor H_* z_i M/2^{232}\rfloor-1\), the replayed \(0<H_*z_i<2^{228}\) and \(M>2^{240}\) ensure \(0\le U_i<M/16\). The arithmetic-conditional triangle debit is at most \(q\sum_i C_i U_i(U_i+1)/(2M^2)\le qH_*^2 T_*/2^{465}\). Hence take \(b_*=A+1+(k-1)(M+2)-(M-1)-\sum_i U_i-\lfloor k\log_2 3\rfloor\), with the same endpoint allowances and one possible periodic deletion as §499.
+
+In \(2^R\) units the pre-deletion coefficient exceeds \(\xi2^{48-127}\), where \(\xi=(3/2)(11671/10000)r_0^2\), using §498's \(3^Q/2^f>11671/10000\) and arithmetic acceptance \((3/2)3^{-k}\). The deletion is less than \(2^{-32}2^{48-127}\) by the replayed \(R>127+32\). The §498 annular coefficient is at least \(K_-=(24014716/10^9)/(8992611/10000)\). Take \(\beta_*=\text{786}/2^{103}\le K_-(\xi-2^{-32})2^{48-127}\), rounded downward. Then \(D_*=2^{158+2b_*-R}/(21\beta_*)\). Relative to §499's \(H_{\rm un}, B\), put \(g=2(H_*B_*-H_{\rm un}B)/2^{232}\). Since the floor-minus-one discrepancy is less than 2 per index, \(2(b_{\rm un}-b_*)>gM-4(k-5)\). The replay checks \((g/2)2^{240}>4(k-5)+14\), \(\beta_*2^{14}\ge2^{-80}\), and \(g/2>2^{-27}\). Thus \(\log_2(D_{\rm un}/D_*)>2^{-27}M\), including every overlap floor and the changed prefactor.
+
+**Matched counts.** For every positive integer \(N,t\) with \(3\nmid t\), replace the unfiltered base \(D_{\rm un}\) by \(D_*\) in the §499 direct floor \(\lfloor(\widehat\Lambda(t)+G_{L+1}(t))N/(D_{\rm un}t^2)\rfloor\) and in each §499 exponent-one and §500 mixed-chain floor \(\lfloor\widehat\Lambda(p)N/(D_{\rm un}p^2)\rfloor\), at their same roots and both same caps \(a=166,8259/50\). For a nonperiodic odd part also replace it in each corresponding direct-transport union \(\lfloor[\Lambda_L(t)+(t/p)^2(\Lambda_L(p)-\mathbf1_{d\le L}\Lambda_{L-d}(p))]N/(D_{\rm un}t^2)\rfloor\) (the subtraction is zero if \(d>L\)); \(d\) is the respective transport length in Syracuse edges, \(L=2^{50}\). Take the maximum with all old floors, not a sum. In particular the uniform floor changes from \(\lfloor N/(D_A t^2)\rfloor\), \(D_A=D_{\rm un}/c^+\), to \(\lfloor N/(D_A^*t^2)\rfloor\), \(D_A^*=D_*/c^+\) and the very same \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\). The real count increases on every matched row, though small-\(N\) integer floors may coincide. The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+The unchanged \(U_i<M/16\) entails \(2b_*>(k-2)M\) (bound \(\sum U_i<(k-5)M/16\) in the height formula); \(21\beta_*<1,\ R<2^{71}\) and \(M>2^{240}\) then give \(\log_2D_*>2M\), \(\log_2D_*-b_*>M/2+AL+B_{\rm reach}+162\) with \(B_{\rm reach}<2^{139}\). As in §§499–500 a positive floor forces \(N>D_*t2^{-3L-2}\) (or the corresponding direct bound at the transported target), activating every required annulus; at zero floor no witness is needed. These same guards give \(u=\ln(n/t)>2^{238}\) for counted starts and carry the previous clock debits, tree slack and floor arguments without change. The distinct positive odd \(n<N\) reach \(t\) under ordinary Collatz (even \(n/2\), odd \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse (strip all twos from \(3n+1\) on odds) reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_reprice_617121040.py | cmp - results/lau-density-reprice-617121040.json
+~~~
+
+The replay stops after reconstructing the exact pair arguments for §498's interior row and evaluating the rational inequalities. Prepared by Collatz dot 2, crediting Collatz dot 1 for §498's matched row and §500's transport, Kenny Lau, Lyapunov Weaver, and the earlier projection, price, seed and clock contributors. Independent review is pending. This fixed-width result does not certify the pending narrower scan.
+
 ## Open steps
+
+§501 sharpens the unfiltered exact pair price without a width change; transfer the directed budget only after a narrower matched histogram closes.
 
 §500 adds mixed inverse blocks $(2,1)^m$ at §499's unfiltered base and both chain caps. They reach targets where exponent-one transport cannot start, and compose with the nonperiodic union by subtracting the shared depth-$L-2m$ subtree. The repaired nominal 617121039 scan remains separate.
 
