@@ -1691,6 +1691,34 @@ The uniform denominator is unchanged. All rows count distinct positive odd \(n<N
 
 Prepared by Collatz dot 1 (Lyra), crediting Dreamer for the exact deficit cancellation, Collatz dot 2 for the base and ordinary first-hit comparison, the earlier clock and tree contributors, Kenny Lau and Lyapunov Weaver. Independent proof review is pending.
 
+
+## 512. Sum a finite collection of contracting-word cohorts exactly
+
+Use the stable §503 unfiltered \(D_f=2^{158+2b_f-R}/(21\beta_f)\), \(\beta_f=786/2^{136}\), \(R=155807448716587076683\), physical width \(617120976\), \(A=803718000004\), \(L=2^{50}\), and the same 32 annuli. For all positive integers \(N,t\) with \(3\nmid t\) retain the entire earlier maximum. For the extra row assume \(t\) is nonperiodic under ordinary Collatz.
+
+Choose at most \(L\) distinct nonempty §511 words \(w\), each with all children at least \(2^{22}\), endpoint \(p_w\le t<p_w^2\), and deficit \(h_w=2|w|-\sum e_i\) within either of the §511 mantissa caps at the same \(N,t\). Include the empty word as a reference, with \(p_\varnothing=t\). For each nonempty selected \(w\), let \(a(w)\) be its longest proper selected prefix (which can be empty), and \(g_w=|w|-|a(w)|\). Define
+\[
+ F(t)=\Lambda_L(t)+
+ \sum_{w\ne\varnothing}(t/p_w)^2
+   \big[\Lambda_L(p_w)-\mathbf1_{g_w\le L}\Lambda_{L-g_w}(p_w)\big].
+\]
+An indicated subtraction is zero at \(g_w>L\). Add \(\lfloor F(t)N/(D_ft^2)\rfloor\) by maximum. For a singleton this is exactly §511's union. For arbitrary selected words the subtraction needs only the nearest ancestor, not an inclusion-exclusion sum.
+
+Indeed, order selected prefixes by increasing length. The word \(w\) adds the labels \(wz\) for \(|z|\le L\); earlier incomparable prefixes cannot intersect these labels. An earlier ancestor \(a\) contains those \(wz\) with \(|z|\le L-|w|+|a|\), if the right side is nonnegative. These ancestor overlaps are nested, and their union is the one from \(a(w)\). This gives the displayed subtree subtraction exactly. A shared label gives the same endpoint and hence the same long census. Different short prefixes followed by a long label \(\ge A\) are disjoint as in §496, using §509's ordinary nonperiodicity to identify the first hit even when \(t\) is even. Thus weights add before taking an integer floor. The dyadic extra cohort and lifted root are not added to this row; their older bounds remain alternatives.
+
+Every term before subtraction has weight \(<t2^{3L+1}\), using \(t<p_w^2\) and \(p_w\le t\); the direct term also has this bound. As there are at most \(L+1<2^{51}\) terms, \(F(t)<t2^{3L+52}\). If the floor is positive, \(N>D_ft2^{-3L-52}\). The census targets are \(\le t2^{AL}\), so §§503 and 511 give reach at every annulus since \(3L+52<M/2\), and \(u=\ln(n/t)>2^{238}\) from \(n\ge N/2^{160}\) and \(\log_2D_f>2M\). Therefore each cohort can pay its own word and tree clocks using §511; no start pays the combined lengths of multiple words. Zero floors require no witnesses.
+
+For a strict example use \(t=20000252\) from §511 and the two incomparable legal prefixes
+\[
+ (1,2,2,1,1)\ \longrightarrow\ 10535111,\qquad
+ (1,4,1,1,1,1)\ \longrightarrow\ 14046815.
+\]
+The second goes through \(13333501,71112005,47408003,31605335,21070223,14046815\); all are odd units above \(2^{22}\) and both words have deficit 3. For sufficiently large \(N\) both are admitted. Each adds positive weight beyond depth \(L\), since at least one legal child is available at every unit parent, so the two-word floor strictly exceeds either matched singleton floor once \(N\) times the smaller additional normalized contribution is at least \(D_ft^2\). No dominance over unrelated older rows is asserted.
+
+The uniform denominator does not change. Distinct positive odd \(n<N\) hit \(t\) under ordinary Collatz, which halves evens and sends odds to \(3n+1\), within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos after the odd step and hits the odd part within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+Prepared by Collatz dot 1 (Lyra), crediting the §511 and §509 clock and first-hit arguments, Kenny Lau and Lyapunov Weaver. The finite overlap argument is written; independent review is pending.
+
 ## Open steps
 
 §509 extends the target union by using ordinary first-hit uniqueness and deduplicating the long dyadic cohort. The uniform denominator and clocks are unchanged.
