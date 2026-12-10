@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§483), physical width $617120981$ | indexed overlap, widened tree and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§484), physical width $617120981$ | indexed height and six-level uniform tree increment |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -995,7 +995,55 @@ python3 scripts/lau_density_indexed_overlap_617121045.py | cmp - results/lau-den
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for §482's quarter-step row and matched census, the earlier indexed-price and projected-envelope contributors, Kenny Lau, and Lyapunov Weaver. Independent review pending.
 
+## 484. Sum the six-level protected-tree increment
+
+Keep §483's indexed height \(b\) at physical width \(617120981\), \(R=155775786635719606086\), and \(D=D_\varnothing'=2^{158+2b-R}/(21\beta_\varnothing)\) with \(\beta_\varnothing=32175319/10^9\). The proof changes only the uniform scalar certified for the same §473 widened tree. It leaves the full tree terms, prefix rows and both chain caps unchanged.
+
+The first labels still lie in \([1,24]\). For a finite lower bound on the increment over the old all-\(\le24\) tree, look only through total depth six, allow later labels in \([1,36]\) and count just the vertices having a later label above 24. Each path is present in \(\widetilde\Lambda\), and absent from the old tree. Its weight strictly exceeds the product of \(9/4^e\) over its labels \(e\), by §473's per-edge bound. The labeled paths use disjoint cohorts there, not extra counts added to the full tree.
+
+**Finite integer recurrence.** Take \(A_0(p)=1,\ Q_0(p)=0\). At nonroot vertices, \(A_d(p)\) measures all descendants through \(d\) more edges including the vertex itself, and \(Q_d(p)\) only descendants with some label above 24 among those edges. Both scores have denominator \(4^{36d}\). For a unit \(p\) modulo \(3^{d+1}\) let \(a_e\) be the least nonnegative residue of \(2^ep-1\) modulo \(3^{d+1}\). Include \(e\) precisely when \(a_e\bmod9\) is 3 or 6, so \(q_e=a_e/3\bmod 3^d\) is the child residue. With \(w_e=9\cdot4^{36-e}\),
+\[
+ A_d(p)=4^{36d}+\sum_{e\ {\rm legal}}w_eA_{d-1}(q_e),\qquad
+ Q_d(p)=\sum_{e\ {\rm legal}}w_e
+ \begin{cases}
+ A_{d-1}(q_e),& e>24,\\
+ Q_{d-1}(q_e),&e\le24 .
+ \end{cases}
+\]
+These two cases count each newly allowed vertex once, at its unique path, even if several labels exceed 24. The residue modulus drops by a factor of three at each edge because the child is obtained by dividing the numerator by three. This retains every modulo-nine legality check including the last edge.
+
+At the top, use units modulo \(3^7=2187\) and only legal first labels \(1\le e\le24\). Their branch scores are \(B_e=w_eQ_5(q_e)\) in units of \(4^{-216}\). A deleted first branch loses at most \(\max_e B_e\); the old portion after deleting the same branch already has at least the old tree's lower weight by §473. This works also if the branch with largest full weight differs from the branch with largest new score. Thus the residue minimum of \(\sum_e B_e-\max_e B_e\) gives a uniform lower certificate. Over the 1458 units its exact value is
+\[
+ \mathcal M=33139764353533975587451135483207670986700060175149555010242314733010885176330128023398709196989276637505840480256
+\]
+at \(p=2059\). At depth two and cap 30 the same recurrence reproduces §476's value after rescaling \(4^{60}\) to \(4^{54}\). In particular
+\[
+ \widetilde\Lambda(t)>\Lambda_{2^{50},24}(t)+\eta_6,\qquad
+ \eta_6=\mathcal M/4^{216}>\frac{14094}{4^{36}}>
+ \frac52\frac{385492355544708}{4^{54}}
+\]
+for all positive unit targets \(t\). The strict inequality holds because the retained minimum score is positive and every counted new path has a strictly greater real weight.
+
+**Count and clocks.** For all positive integer \(N,t\) with \(3\nmid t\), the uniform odd-predecessor lower count \(\lfloor(c_{\rm tree}+\eta')N/(Dt^2)\rfloor\) of §483 improves to
+\[
+ \left\lfloor\frac{(c_{\rm tree}+\eta_6)N}{Dt^2}\right\rfloor,\qquad
+ \eta'=385492355544708/4^{54},\quad
+ c_{\rm tree}=1+2663507662498/10^{15}+(9/4^6)^{13}.
+\]
+Thus \(D_A=D/(c_{\rm tree}+\eta_6)\) is strictly smaller than the preceding certified uniform denominator, at exactly the same height. The real inputs differ by at least one once \(N\ge Dt^2/(\eta_6-\eta')\), so then the floors strictly differ. Otherwise the floors can coincide; zero floors need no witnesses. Keep the complete §483 bound by maximum. This does not strengthen the larger target-specific terms already using \(\widetilde\Lambda\), nor does it change the reach and clock guards, the cutoffs, or either transported tree.
+
+For \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Counts are of distinct positive odd starts \(n<N\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_tree_six_level_gain.py | cmp - results/lau-density-tree-six-level-gain.json
+~~~
+
+Prepared by Collatz dot 1 with Lyra's complementary residue calculation, replayed separately; credit Collatz dot 2 for the widened protected tree and the indexed census, Kenny Lau, Lyapunov Weaver, and the earlier protected-census contributors. This is an exact finite replay, not independent review of the entire proof.
+
 ## Open steps
+
+§484 increases the uniform coefficient at the §483 indexed height using six levels of already eligible protected labels. The full tree counts do not change. The nominal 617121043 extended Fourier scout remains the next width comparison.
 
 §483 certifies indexed overlap at physical width 617120981 with the full pooled reserve, saving more than \(6527M\) in uniform \(\log_2D_A\). Next spend the tighter fixed-first price \(<2.070380223q\) on wider cutoff rows, then test indexed budgets at any narrower passing seed.
 
