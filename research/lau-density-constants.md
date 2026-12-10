@@ -1500,7 +1500,38 @@ python3 scripts/lau_density_reprice_617121040.py | cmp - results/lau-density-rep
 
 The replay stops after reconstructing the exact pair arguments for §498's interior row and evaluating the rational inequalities. Prepared by Collatz dot 2, crediting Collatz dot 1 for §498's matched row and §500's transport, Kenny Lau, Lyapunov Weaver, and the earlier projection, price, seed and clock contributors. Independent review is pending. This fixed-width result does not certify the pending narrower scan.
 
+
+## 503. Spend the strict overlap reserve on a fractional common scale
+
+Fix §501's 1055 directed pair prices \(C_i\), the same \(z_i=\lfloor2^{100}/C_i\rfloor\), \(T_*=\sum_i C_i z_i^2\), \(B_*=\sum_i z_i=7516091859567977336810494216217007402229\) and \(H_*=4086106961657770689325691706406739\). Keep its width \(\ell=617120976\), \(M=2\cdot3^\ell\), \(k=159293816134\), \(A=803718000004\), \(R=155807448716587076683\), and 32 annuli. The failed inequality at \(H_*+1\) in §501 only bounds the *integer* common scale. The pair debit and signed height require integer \(U_i\), not integer \(H\).
+
+Here \(1-v_*<a_0=7/4096\). Indeed \(r_0<100164/100000\) follows by cross multiplication, and \(0\le\delta l<(37/10^6)(11/10)<1/24000\) by the §501 log series. Comparing the exponential Taylor sum with a geometric series gives \(v_* > (23999/24000)(100000/100164)>1-7/4096\). Set
+\[
+ \theta=\frac{2^{-127}-2^{-160}}{2a_0+2^{-127}},
+ \qquad H_f=H_*(1+\theta).
+\]
+By §501's positive reserve, \(H_*^2T_*/2^{465}<1-v_*<a_0\). Since \(a_0\theta<2^{-127}\), the quadratic increase is less than \(a_0(2\theta+\theta^2)<\theta(2a_0+2^{-127})\). Consequently
+\[
+ 1-v_*-\frac{H_f^2T_*}{2^{465}}>2^{-160}.
+\]
+This is the same directed union bound under arithmetic acceptance, not an intersection credit. Each \(U_i^f=\lfloor H_fz_iM/2^{232}\rfloor-1\) is nonnegative by \(H_f\ge H_*\) and §501; also \(H_f<2^{113}\) and \(z_i\le2^{100}\), so \(U_i^f<M/16\). The height \(b_f\) is precisely §501's \(b_*\) with \(\sum U_i^f\) in place of \(\sum U_i\). Thus all twelve endpoint pairs, first-hit geometry, and the single possible periodic deletion carry over.
+
+In units of \(2^R\) the seed coefficient exceeds \(\xi2^{48-160}\) before deletion, with \(\xi\) as in §501. Since \(R>160+32\), the deletion costs less than \(2^{-32}2^{48-160}\). Use \(\beta_f=2^{-33}\beta_*=786/2^{136}\), obtained from the same \(K_-(\xi-2^{-32})\) lower bound, and \(D_f=2^{158+2b_f-R}/(21\beta_f)\). In particular the new prefactor costs exactly 33 bits. To see the improvement including floors, put \(p=2^{33}-1,\ q=(14\cdot2^{115}+1)2^{33}\), so \(\theta=p/q\). The integer comparison
+\[
+ \big(2^{107}H_*B_*p-2^{232}q\big)\,2^{240}
+ >\big(4(k-5)+33\big)\,2^{338}q
+\]
+follows by multiplication of the displayed integers. It says that \((g-2^{-106})2^{240}>4(k-5)+33\), where \(g=2H_*B_*\theta/2^{232}\). For each index the two floors differ by more than the difference of their real arguments minus one. Thus \(2(b_*-b_f)>gM-4(k-5)\), even with the conservative floor fee of four per index. Using \(M>2^{240}\) gives \(\log_2(D_*/D_f)>2^{-106}M\).
+
+**End-to-end count.** For every positive integer \(N,t\) with \(3\nmid t\), the previous uniform floor \(\lfloor N/(D_A^*t^2)\rfloor\) improves to \(\lfloor N/(D_A^f t^2)\rfloor\), where \(D_A^*=D_*/c^+\), \(D_A^f=D_f/c^+\), and \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\) is unchanged. More generally take the full old maximum and each copy of a §501 or §502 floor with unfiltered base \(D_*\) replaced by \(D_f\). This includes the direct protected/dyadic numerator, the exponent-one and both mixed-block transports at their respective unchanged roots and both caps \(166,8259/50\), and all three nonperiodic unions with the same shared-subtree subtractions. In the union the copies use \(\lfloor F(t)N/(D_ft^2)\rfloor\) with \(F(t)\) exactly as before. The real arguments increase, though integer floors can coincide; no counts across rows are added. Leave the §499 running prefix and all other filtered rows unchanged.
+
+The bound \(U_i^f<M/16\) gives \(2b_f>(k-2)M\) by the same height formula. With \(21\beta_f<1,\ R<2^{71},\ L=2^{50},\ B_{\rm reach}<2^{139}\) it gives \(\log_2D_f>2M\) and \(\log_2D_f-b_f>M/2+AL+B_{\rm reach}+162\). Thus every positive floor activates its required annuli by §§501–502, using \(N>D_ft2^{-3L-2}\) for the unions and the corresponding direct thresholds at their census roots. Zero floors need no witnesses. These guards retain the very same reach, retargeting, and tree clock debits. The distinct positive odd \(n<N\) reach \(t\) for ordinary Collatz (halve evens, send odds to \(3n+1\)) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), \(u=\ln(n/t)\). Syracuse strips all twos from \(3n+1\) on odds and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). Width and tower ceiling do not change; the narrower grid remains a separate question.
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched histogram and mixed transport, Kenny Lau, Lyapunov Weaver and the earlier first-hit and clock contributors. This is a rational comparison using the [pinned §501 receipt](../results/lau-density-reprice-617121040.json); no new histogram scan or independent review is claimed.
+
 ## Open steps
+
+§503 spends the strict reserve inside the final integer overlap cell. This improves the denominator at fixed width and does not close nominal 617121039.
 
 §501 sharpens the unfiltered exact pair price without a width change; transfer the directed budget only after a narrower matched histogram closes.
 
