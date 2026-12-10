@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§482), physical width $617120981$ | exact pooled overlap, widened tree and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§483), physical width $617120981$ | indexed overlap, widened tree and both chain caps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -961,7 +961,43 @@ python3 scripts/lau_density_fclosing_adaptive_extended_grid.py 617121040 /tmp/la
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound, §481's indexed comparison row, §§469 and 480's chain clocks and §473's wider tree, §460's protected tree and §453's cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the existing checkout of the unchanged generator and is preserved in the receipt. The scalar replay matched byte for byte; a second full run is pending. Independent proof review is pending.
 
 
+## 483. Index the overlap at physical width 617120981
+
+Keep §482's nominal width \(617121045\), physical \(\ell=617120981\), \(k=159261444288\), \(J_0=496010992\), \(M=2\cdot3^\ell\), \(D_0=200929500000\), \(d=225708125940\), \(A=4D_0+4\), and \(R=155775786635719606086\). All selector, projected-surplus, terminal-mass, and raw-clock inputs are those of §482. The problem here is the pooled overlap price, not a new depth certificate.
+
+For the assigned directed top savings \(y_i\), apply the per-conductor reconstruction of §431 to §482's pinned seed (including its own depth grid). The script checks the exact totals \(\sum_{i=1}^{k-1}y_i=328367822274738076132392631740453408/2^{80}\) and \(y_{k-1}=3516023704556032769109538/2^{80}\), and compresses all \(k-5\) pairs \(i=2,\ldots,k-4\) into \(b_i=\lceil1024(y_i+y_{i+1})\rceil\) bins. For \(p=1001073440/10^9\), \(p^{1024}>3\). Let \(a_0=2^{50}\), \(a_{j+1}=\lceil p a_j\rceil\); then \(a_{b_i}/2^{50}\ge 3^{y_i+y_{i+1}}\). With §482's \(v\), use \(C_i=1+v a_{b_i}/2^{50}\), \(z_i=\lfloor2^{100}/C_i\rfloor\), \(B=\sum_i z_i\) and \(\mathcal T=\sum_i C_i z_i^2\). If the first bin uses \(\lceil1024y_1\rceil\) in place of \(b_i\), its fixed-first price is also below \(26q\).
+
+On the \(2^{232}\) grid the largest integer \(H\) satisfying
+\[
+        1-v-\frac{H^2\mathcal T}{2^{465}}>\frac{512}{2^{48}}
+\]
+is \(H=4150074184998000464757844414736637\). Here \(B=\text{7508576340014393194823501482078746309089}\). Take \(U_i=\lfloor Hz_i M/2^{232}\rfloor-1\). The checks \(0<Hz_i<2^{228}\) and \(M>2^{240}\) give \(0\le U_i<M/16\). By the fixed-pair marginal and projection inequality used in §475, each arithmetic-conditional rejected triangle costs at most \(q C_i U_i(U_i+1)/(2M^2)\). This is at most \(qH^2C_i z_i^2/2^{465}\). A union bound (no independence or grouped intersection credit) proves the full §482 reserve. Thus retain the same \(F_e,\beta_e,W_e\) for the unfiltered row and all \(44\le e\le47\), with the exact same one-deletion guard. Replace \(mU\) by \(\Omega=\sum_i U_i\) in §482's \(w,b\). The twelve pairs, height offsets, and \(2b>(k-2)M\) still hold by the same \(M/16\) bound.
+
+Write \(b_o,h_o=144871824047\) for §482's height and pooled overlap numerator, respectively, and \(g=2[HB/2^{232}-(k-5)h_o/2^{64}]\). Each floor-minus-one lies between its unrounded input minus two and its unrounded input. Thus \(2(b_o-b)>gM-4(k-5)\). The replay verifies
+\[
+       (g-\text{6527})2^{240}>4(k-5),\qquad
+       \log_2(D_{A,o}/D_A)>\text{6527}\,M .
+\]
+The second inequality uses the same unfiltered scalar and the same \(c^+\) as §482. In every matched filtered or unfiltered row the denominator shrinks by the exact factor \(2^{2(b_o-b)}\).
+
+**Count, checks, and scope.** For all positive integers \(N,t\) with \(3\nmid t\), let \(B_{482}(N,t)\) be the full previous lower bound on distinct positive odd starts \(n<N\). Set \(D_e'=2^{158+2b-R}/(21\beta_e)\). The improved count is at least the maximum of \(B_{482}(N,t)\) and
+\[
+ \left\lfloor\frac{[\widetilde\Lambda(t)+G_{L+1}(t)]N}{D_\varnothing't^2}\right\rfloor,\qquad
+ \max_{44\le e\le47}\left\lfloor\frac{4^{r_e}N}{D_e't^2}\right\rfloor,\qquad
+ \max_{a\in\{166,8259/50\}}\left\lfloor\frac{\widetilde\Lambda(p_{j_a})N}{D_\varnothing' p_{j_a}^2}\right\rfloor .
+\]
+Here \(L=2^{50}\) in the tree cutoff, \(r_e=\min(v_2(t),A+W_e,J^+(N,t))\), \(W_e=\lfloor M/2^e\rfloor\), and the §464 even cap and §§469/480 chain caps \(j_a,p_{j_a}\) are identical to §482 (they depend on the actual \(N,t\), not on \(b\)). The before row uses \(D_e=2^{158+2b_o-R}/(21\beta_e)\) in all three places. No rows are added. Every matched positive floor activates the previous guard argument because \(21\beta_e<1,\ 2b>(k-2)M,\ R<2^{71}\), so \(\log_2D_e'>2M\) and \(\log_2D_e'-b>M/2+AL+B_{\rm reach}+162\); zero floors assert nothing. The protected tree uses the same \(AL\) guard and both chain rows still pay the widened-tree debit. With \(u=\ln(n/t)\), the ordinary map halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The uniform denominator \(D_A=D_\varnothing'/c^+\) retains tower ceiling \(2^{2^{2^{30}}}\).
+
+Replay terminates after reconstructing the finite conductor assignment and evaluating the exact binned quadratic price:
+~~~sh
+python3 scripts/lau_density_indexed_overlap_617121045.py | cmp - results/lau-density-indexed-overlap-617121045.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for §482's quarter-step row and matched census, the earlier indexed-price and projected-envelope contributors, Kenny Lau, and Lyapunov Weaver. Independent review pending.
+
 ## Open steps
+
+§483 certifies indexed overlap at physical width 617120981 with the full pooled reserve, saving more than \(6527M\) in uniform \(\log_2D_A\). Next spend the tighter fixed-first price \(<2.070380223q\) on wider cutoff rows, then test indexed budgets at any narrower passing seed.
 
 §482 closes physical width 617120981, using the thin positive charged margin through the full overlap and widened-tree census. The extended scan at physical 617120976 still has a negative raw peak. Check nominal 617121043 on the extended grid and reprice indexed overlap at 617120981.
 
