@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§433 removes the 1/1024 price bins at width 617121096; exact pair prices and finer integer weights save $>34M$ in the base-two denominator exponent without changing §432's cutoff rows. Next: check whether tightening the common selected-shell price $v$ gives an additional overlap or density gain. The lower-period propagation and narrower seed-width scouts are separate.
+
 §432 uses the full directed legal reserve at §431's indexed overlap to improve the coefficient and the cutoff. Next: finish the midpoint terminal-mass retune and the quarter-step scout at the last passing period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
@@ -15445,3 +15447,34 @@ python3 scripts/lau_density_indexed_reserve_cutoff_tradeoff.py | cmp - results/l
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §431's indexed allocation and selected price, Kenny Lau, Lyapunov Weaver and the earlier clock and endpoint contributors. The exact rational replay uses the committed §430–431 receipts and matched byte for byte. Independent review is pending.
+
+## 433. Price each adjacent pair before rounding its overlap
+
+Keep §430's physical width \(617121096\), \((D_0,d,k,J_0)=(200929500000,225708125940,159104484303,496011085)\), and §431–432's \(M=2\cdot3^{617121096}\), \(A=4D_0+4\), \(R=155622290937824368054\), \(m=k-5\), \(v\), and propagation mass. The same proof uses more total overlap at the same clocks, not a smaller Fourier width. In §431's partition sweep, retain the exact key \(y=y_i+y_{i+1}\) rather than \(\lceil1024y\rceil\). Both the isolated final factor and the full top sum are checked against the pinned Fourier row (`55f4b70ea446a73dfbffe71b919d6a0c51fd443d`); the two shifted boundary sets cover the sum for every interior adjacent pair.
+
+Let \(P(y)\) be the directed fixed-point upper bound for \(3^y\) used in the replay. With \(Q=2^{80}\), round \(Qy(109861228867/10^{11})\) up to the integer \(x\); the 24-term \(\operatorname{atanh}(1/2)\) series with geometric tail proves \(\ln 3<109861228867/10^{11}\). The replay checks \(0\le x\le 7Q\). The initially tried \(x\le 2Q\) is false: the largest exact pair equals \(7032048711987159228469150/Q\), and its scaled log exceeds 2. Start \(T_0=Q\), \(T_j=\lceil T_{j-1}x/(jQ)\rceil\); induction makes \(T_j/Q\) an upper bound for the corresponding exponential term. After term 33 consecutive exact term ratios are at most \(7/34\), so \(P(y)=(\sum_{j=0}^{32} T_j+2T_{33})/Q\) is an upper bound. This also applies to the first factor \(y_1\), and \(P(y_1)\le T_{65}^{\rm old}/2^{50}\), where \(T_{65}^{\rm old}\) is §431's old bin price numerator.
+
+As in §431, the pair-conditional selected mass is at most \(q C_i\) with \(C_i=1+vP(y_i+y_{i+1})\). For \(Z=2^{40}\) let \(z_i=\lfloor Z/C_i\rfloor,\ B=\sum_i z_i\), and set \(U_i=\lfloor h z_i M/(2^{64}Z)\rfloor-1\). The exact receipt gives 1021 distinct pair prices over \(m=159104484298\) pairs, \(B=8986942204746472543246\), and \(h=157082485069544\). The inequality
+\[
+ \frac{h^2B}{2^{129}Z}\ \le\
+ \frac{157120894943412^2\cdot34265704477712623}{2^{151}}
+\]
+holds and fails for \(h+1\) with the same weights. As \(C_i z_i^2\le Z z_i\), the union bound for the arithmetic-marginal bad triangles does not reduce §432's directed legal reserve. The first-coordinate debit does not increase, so every seed multiplier and scalar \(\beta_e\) of §432 is retained, including \(524792/10^9\) for the uniform comparison. Holding \(Z=2^{22}\) instead isolates the price change alone and saves \(>33M\) in the base-two denominator logarithm; raising \(Z\) gives \(>34M\) in total. The exact saving comparison is \(2(hB/(2^{64}Z)-h_{\rm old}B_{\rm old}/2^{86})\), with slack for \(4m\) in twice the overlap floors since \(M>2^{145}\).
+
+All \(U_i\) are nonnegative, each \(<M/16\), and the first and last random windows stay unshortened. The twelve §431 pairs, with \(\Omega=\sum_i U_i\), have new \(b'=A+1+(k-1)(M+2)-(M-1)-\Omega-252174641316\); the same legal geometry, first-hit disjointness and at most one periodic deletion apply. In particular \(2b'>(k-2)M\). With \(D'_e=2^{158+2b'-R}/(21\beta_e)\), \(\log_2 D'_e>M\) follows as before from \(21\beta_e<1\) and \(R<2^{71}\). Thus on a positive cutoff floor at \(s=t/2^{r_e}\), \(N\ge D'_e s^2\) gives \(N/32768>s2^{b'+B_{\rm reach}}\); the first exponent is still at least \(A+W_e\), saving \(r_e\) ordinary steps to \(t\). The protected-tree and dyadic onset guards use the same inequalities; zero floors assert no witnesses.
+
+For every positive integer \(N,t\) with \(3\nmid t\) the count of distinct positive odd \(n<N\) reaching \(t\) changes from the full §432 bound \(B_{432}(N,t)\) to at least
+\[
+ \max\left\{B_{432}(N,t),
+  \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D'_{54}t^2}\right\rfloor,\
+  \max_{50\le e\le54}\left\lfloor\frac{4^{r_e}N}{D'_et^2}\right\rfloor\right\},
+ \quad r_e=\min\{v_2(t),A+\lfloor M/2^e\rfloor,J_{180}(N,t)\}.
+\]
+The old denominators have the same formula with §431's \(b\), so \(\log_2(D_e/D'_e)>34M\) on each matching row, also for the uniform denominator with coefficient \(524792/10^9\). The tower ceiling remains \(2^{2^{2^{30}}}\). No sets of different rows are added. For \(u=\ln(n/t)\), the simultaneous clocks stay the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and respectively \(3.4881u,10.46u\). Here the ordinary map sends odd \(n\) to \(3n+1\) and halves evens; the odd-only map sends \(n\) to \((3n+1)/2^{v_2(3n+1)}\) and lands on the odd part of \(t\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_pair_price.py | cmp - results/lau-density-exact-pair-price.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's §430 matched Fourier row and §432 legal-reserve tradeoff, Kenny Lau, Lyapunov Weaver, and the projected-envelope and endpoint contributors. Exact replay matched; independent review is pending.
