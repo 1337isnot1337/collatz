@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $90143\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§389), with physical width $617153936$ and $H=0$ | skewed finite propagation knots, matched Fourier suffix and spacing-floor census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $91713\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§390), with physical width $617153936$ and $H=0$ | skewed finite propagation knots, matched Fourier suffix and weighted lattice-tail census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -361,7 +361,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§388 retains six reverse exponents and exact floors on the first four surpluses. Next, tighten the analytic tail beyond delay 640 using the weighted record moment.
+§390 replaces the analytic tail after delay 640 by a weighted lattice estimate. Next, check the lower finite-delay complement and the earliest-support count without losing the same seed.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13452,4 +13452,54 @@ python3 scripts/lau_density_overshoot_spacing_and_tail.py | cmp - results/lau-de
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and spacing-floor endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte. Independent review of the new splice is pending.
+
+## 390. Replace the long-delay tail by a weighted lattice estimate
+
+Retain §388's finite weighted delay sum and its record cutoff, §382's cubic shell estimate, and [Weaver 146/v1, (13)–(14)](https://rstation.ai/problems/collatz/papers/146/v1). In the notation of §382 set \(D_j^s=\mathbb E_*[sW(V)\mathbf1_{E_j}]\), where \(s\in(1,3/2]\) is the terminal overshoot, \(W(v)=v^2+v/3+1/9\), and \(E_j\) is the delayed support event. For \(j\ge641\) use the real cutoff \(K=j/24\). No arithmetic count is rounded to an integer cutoff in this tail.
+
+For \(r=9473/10000\), §359 bounds the unweighted small-record mass by \((3/4)A_{j-1}r^j(383K+58)/100\), where \(A_{j-1}\le1\) is the maximum atom under the auxiliary tilt. To audit the constants, \(\eta^2=(27+12\sqrt2)/49<r^2\) for that tilt, and the two §359 spacing coefficients divided by \(r\) are bounded above by \(58/100\) and \(383/100\), using \(140/99<\sqrt2<99/70\). The averaging over the earlier length is already included in this mass bound. As \(s\le3/2\) and \(W(K)\le(13/9)K^2\) for \(K\ge1\),
+\[
+ \mathbb E_*[sW(V)\mathbf1_{E_j,V\le K}]<8K^3r^j.
+\]
+For the complement, §382 certifies \(\mathbb E_*[s e^{(27/20)V}]<168/5\). With \(t_0=27/20\), \(t_0K\ge2\) and \(vW'(v)\le2W(v)\) imply \(W(v)e^{-t_0v}\) is nonincreasing on \(v\ge K\). The same stopped word can enter the upper bound at most once for a given delay, so
+\[
+ \mathbb E_*[sW(V)\mathbf1_{E_j,V>K}]
+ <(168/5) W(K)e^{-(27/20)K}
+ <49K^2r^j .
+\]
+For the last comparison, \(r(1+9/160+(9/160)^2/2)>1\) bounds \(e^{-9/160}<r\) and \(t_0K=9j/160\). These low and high charges do not assume overshoot and record independence. Since \(8+49/K<10\), with \(q=4911/5000\) we have \(q^3>r,\ (54/25)^3>10\), and therefore
+\[
+ (D_j^s)^{1/3} <(9/100)\,j q^j,\qquad
+ \sum_{j\ge641}(D_j^s)^{1/3}
+ < \frac9{100}q^{641}\left(\frac{641}{1-q}+\frac{q}{(1-q)^2}\right)<\frac{353}{10000}.
+\]
+This replaces, rather than adds to, the inherited tail. The pinned §388 finite bound \(123553687/1048576\), including delay zero, stays unchanged. Their sum is \(<294663/2500\) and \(3(294663/2500)^3<2^{24}(166007/250000)^3\).
+
+**Through the weak ladder.** In §386 keep \(B_*=8000,\ L=19237/5000\), the finite-ladder ratio \(951/1000\) at \(1\le B\le8000\), and the inverse charges \(16851/20000,\ 481/500\). Put \(z=166007/250000,\ w_0=185549/200000\), and \(a=(53/100)8(125992105/10^8)(L/4)z\). The rational replay verifies \(2^8zL>50\) and
+\[
+ \max\left\{aw_0+(16851/20000)w_0^{-3},\ (951/1000)aw_0+(481/500)w_0^{-3}\right\}
+ <2110281/500000 .
+\]
+Use \(B=w_0^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\), giving \(K_{\rm weak}<(2110281/500000)2^{33}\). At \(B<1\) the trivial bound is enough because \((2110281/500000)w_0^3>1\); \(u=0\) and the finite-cylinder transfer are unchanged.
+
+With §389's first-hit factor \(67/2\) and mass \(334287/10^{17}\), the directed multiplier
+\[
+ 85(67/2)(1057/1024)2^{87}(9/28)(500000/2110281)^2(334287/10^{17})^2>91713 .
+\]
+For every positive integer pair \(N,t\) with \(3\nmid t\), the guaranteed number of distinct positive odd \(n<N\) reaching \(t\) improves from
+\[
+ \left\lfloor\frac{90143\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{91713\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor.
+\]
+Here \(\ell=617153936,\ k=158125378849,\ D_0=200944300000,\ d=225724751076,\ M=2\cdot3^\ell,\ U=\lfloor7M/2^{30}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-250622795887,\ R=154672844839144670257,\ H=0\), with unchanged legal reserve \(>q_{\rm sel}/1024\). At \(N\ge t D_A\), for \(D_A=2^{158+2b-R}/(91713\cdot21)\), the first right-open annulus begins at \(N/32768>t2^{b+B_{\rm reach}}\) using \(b>(k-2)M/2,\ R<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}, 91713<2^{17}\); the other starts are \(N/1024,N/32\). Below onset the quotient is \(<1/t\) and floors to zero. The ordinary map \(C\) sends even \(n\) to \(n/2\) and odd \(n\) to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\) keep the floors of \(u/\log(4/3)+170\sqrt{u\log u}\), \(3u/\log(4/3)+439\sqrt{u\log u}\), and the original linear clocks. The same-seed denominator falls by \(91713/90143\); tower 30 and stronger separate regimes are unchanged.
+
+The scalar is also \(>39167\) for first-hit factor \(403/10\) and mass \(199177/10^{17}\); this narrower-width composition requires its own matched seed proof and is not used in the preceding count.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_analytic_delay_tail.py | cmp - results/lau-density-analytic-delay-tail.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched skew propagation, Fourier and first-hit witness. The new exact scalar replay matched byte for byte and consumes the pinned §388 finite receipt; it does not rerun the full Fourier projection. Independent review of this tail transfer is pending.
 
