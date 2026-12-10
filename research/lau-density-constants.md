@@ -513,7 +513,45 @@ For the linear clocks use \(c_{\rm lin}-qa-10^{-12}>1/250\). Both paths and the 
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §469's clock and §471's indexed census, and §460's protected tree, Kenny Lau, Lyapunov Weaver and the earlier first-hit contributors. This uses only written inequalities and the existing matched replays; independent proof review is pending.
 
+## 473. Widen protected labels below the first inverse edge
+
+Use the §471 indexed row, with physical width \(\ell=617120996\), \(M=2\cdot3^\ell\), \(A=803718000004\), \(L=2^{50}\), base denominators \(D_*\) (filtered), \(D_{\rm un}=D_*/\alpha\) (unfiltered), \(\alpha=2-2^{-20}\), and \(B_{\rm reach}<2^{139}\). Keep its \(b,W\), the 32 annuli, \(\log_2D_{\rm un}>2M\), and the guard
+\[
+ \log_2D_{\rm un}-b>156+(k-2)M/2-2^{71}
+       >M/2+AL+B_{\rm reach}+162 ,
+ \qquad k=159178793746.
+\]
+The last inequality uses \(AL<2^{90}\), \(M>2^{240}\) and \(k>6\). No new seed, selector estimate or Fourier row is assumed.
+
+**Protected tree.** Define \(\widetilde\Lambda(t)\) by the weighted tree of §460 through depth \(L\) with first exponent \(1\le e\le24\), but with \(1\le e<A\) at every later short edge. A child of a parent \(p\) is \(q=(2^ep-1)/3\) precisely when \(2^ep-1\) is \(3\) or \(6\bmod 9\); the weight of the resulting vertex is \((t/q)^2\). Keep the old periodic conventions: no branch removed when the odd part is nonperiodic, delete the actual branch through 1 if the odd part is 1, and subtract the largest first branch as a lower bound if periodicity is unknown. The first-exponent cutoff, hence the set of first branches and the identity of the branch through 1 when present, stays fixed.
+
+The labeled first-hit argument of §§413, 448 and 460 only needs the strict distinction between every retained short exponent and the first census exponent. At any unfiltered vertex the next reverse label is at least \(A\), so no vertex's long cohort can share the reverse label of a proper extension of that vertex. At the root, the shifted first long exponent of §471's filtered lift is at least 25, which separates it from the unchanged first-exponent alphabet. The extra dyadic cohort continues to have more than \(L\) initial exponent-one labels; it cannot agree with a continuation that already takes a long label after at most \(L\) short edges. The widened tree contains the previous tree, including its short dyadic boundary vertices. After removing the excluded branch, the remaining cohorts are disjoint as before. No floor padding or intermediate auxiliary exponent is used.
+
+For a uniform increment, two legal exponents lie in any six consecutive exponents, since 2 has order six modulo 9 and the unit parent permutes its powers. For any deletion of at most one first branch choose a retained first edge \(e_1\le6\), then a legal second edge \(25\le e_2\le30<A\). This second vertex was absent from the old tree, and its weight strictly exceeds \((9/4^{6})(9/4^{30})\), using \((p/q)^2>9/4^e\) per edge. If a new heaviest branch is subtracted, the old tree after that deletion was already at least its own old lower bound. Therefore for every unit target \(t\)
+\[
+ \widetilde\Lambda(t)>\Lambda_{L,24}(t)+\eta,\qquad
+ \eta=\frac{81}{4^{36}}.
+\]
+
+**Height, clocks and floors.** Each short edge still has \(p/2\le q<2^A p\) and \((p/q)^2\le16/4^e\). The sum of outgoing edge weights stays below \(\sum_{e\ge1}16/4^e=16/3\), hence the tree weight remains \(<2^{3L+1}\), and every tree target is now at most \(2^{AL}t\). For the direct mixed-root row the full numerator, with the same dyadic \(G_{L+1}\) and same \(r=\min(v_2(t),A+W-25,J^+(N,t))\) from §471, stays \(<t\,2^{M/2+2}\) by the same \(2r<M/2\) and \(G_{L+1}\le t\) as before. Thus a positive combined floor implies \(N>D_{\rm un}t\,2^{-M/2-2}\). The height guard displayed above makes every annular census active at its own target, even if its individual floor is zero. When the combined floor vanishes, there is nothing to count. For the separate §472 transported tree at \(p_j\) (\(j>0\), divisor-166 cap of §469), use \(\widetilde\Lambda(p_j)<2^{3L+1}\) to get \(N>D_{\rm un}p_j\,2^{-3L-1}\) from a positive floor; the same guard, using \(M/2>3L\), activates the censuses at every target at most \(2^{AL}p_j\).
+
+In the direct case, for counted \(n\), \(u=\ln(n/t)>(\log_2 D_{\rm un}-M/2-162)\ln2>2^{238}\); in the transported case \(v=\ln(n/p_j)>(\log_2D_{\rm un}-3L-161)\ln2\) and \(u>v/2>2^{238}\), by \(v-u\le j<u/2^{16}\) from §469. Thus \(S(u)=\sqrt{u\ln u}>2^{119}\) in both cases. The tree's increase of the logarithmic argument is at most \(L\) since each short edge shrinks by at most a factor two. Its ordinary step debit is at most \(AL\) and its accelerated debit at most \(L\). At such arguments \(S'\le2^{-16}\) by §469. With \(a=108/31\), the total tree debit in either sublinear or linear comparison is less than \((A+13)L<2^{91}\), using \(3a+438.9456/2^{16}<13\) and \(3a+10^{-12}<13\). For the direct tree the available sublinear slack exceeds \(S(u)/10000\); for the transported tree that same amount remains after the chain debit by §472. It exceeds \(2^{91}\). The linear clocks also hold: total debit \(<15j+2^{91}<(15/2^{16}+2^{-147})u<u/250\) with \(j=0\) for the untransported tree. The even-lift and extra dyadic cohorts, when present, use the unchanged clock comparisons of §§460, 464 and 471 because the same numerator upper bound activates those arguments. Sum real cohort lower bounds before flooring.
+
+**Before and after.** For every pair of positive integers \(N,t\) with \(3\nmid t\), substitute \(\widetilde\Lambda\) for \(\Lambda_{L,24}\) in the two matching terms of §§471–472. With \(B_{472}(N,t)\) the full old lower bound, the count of distinct positive odd \(n<N\) is at least
+\[
+ \max\left\{B_{472}(N,t),\
+  \left\lfloor\frac{[\widetilde\Lambda(t)+G_{L+1}(t)+\max(0,4^r/\alpha-1)]\,N}
+                      {D_{\rm un}t^2}\right\rfloor,\
+  \left\lfloor\frac{\widetilde\Lambda(p_j)\,N}
+                      {D_{\rm un}p_j^2}\right\rfloor\right\},
+\]
+where the final term at \(j=0\) is subsumed by the direct term. Here \(p_j=(2/3)^j(t+1)-1\) and \(j\) is the minimum of \(\max(0,v_3(t+1)-1)\) and the §469 divisor-166 mantissa cap. No counts across the two rows are added. Thus \(D_{A,\mathrm{old}}=D_{\rm un}/c_{\rm tree}\) improves uniformly to \(D_{A,\mathrm{new}}=D_{\rm un}/(c_{\rm tree}+\eta)\) with \(c_{\rm tree}=1+2663507662498/10^{15}+(9/4^6)^{13}\). The matching real coefficients improve pointwise; floors may coincide, but differ when \(N\ge2D_{\rm un}t^2/\eta\) in the direct comparison. Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within the two floors of \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part of \(t\) within the floors of \(u/\ln(4/3)+170S(u)\) and \(3.4881u\). The Fourier width, indexed height, tower ceiling \(2^{2^{2^{30}}}\), and earlier regimes are preserved.
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's protected assembly and §472's transported-clock argument, Kenny Lau, Lyapunov Weaver and the earlier first-hit and indexed census contributors. Written scalar inequalities only; independent proof review is pending.
+
 ## Open steps
+
+§473 permits every sub-long label below the first tree edge. It gains at least $81/4^{36}$ in the uniform tree factor at the same height and clocks; the nominal 617121050 scout and joint rejection control remain separate.
 
 §472 transports the protected tree through the divisor-166 chain at the §471 unfiltered denominator. The narrower nominal 617121050 Fourier replay remains separate.
 
