@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $4127V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§368), with physical width $617163035$ | refined inner Fourier table, strict suffix and finite mean-overshoot census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $7445V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§369), with physical width $617162936$ | refined inner Fourier table, strict suffix and finite mean-overshoot census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§369 closes nominal 617163000. Next: bisect down toward the failed 617160000 row and reprice the indexed overlaps on the best passing witness.
 
 §368 clears the refined interior Fourier table at nominal 617163099. Next: replay that table at smaller widths and rebuild the indexed pair histogram on a passing witness.
 
@@ -12514,4 +12516,38 @@ python3 scripts/lau_density_fclosing_inner_census_617163099.py | cmp - results/l
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and stopped-record endpoint, and earlier Fourier-envelope and fixed-suffix contributors. The two targeted replays and the pinned §367 overshoot scalar matched byte for byte. Independent review of the refined assignment and splice is pending.
+
+## 369. Close width 617162936 on the refined interior Fourier grid
+
+Keep §368's 23-depth Fourier grid, §367's stopped-record endpoint and the same propagation: \(D_0=200950000000,\ d=225731154000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), net mass \(\mathfrak m=947473/10^{18}<Z-T\), and selector \(q>3^{-206}\), with \(\rho=3^{103}\sqrt q>r=3^{67}/(4900000000\,2^{74})\). At nominal width \(617163000\) the strict replay gives physical \(\ell=617162936\), \(k=159179614225\), \(J=495273260,\ G_*=417698936\), and
+\[
+ D_{\rm last}=\frac{3516264059814654032847297}{2^{80}}<3,\quad
+ \Sigma=\frac{847137430734399418368766755160190720}{2^{80}}>36,\quad
+ \delta=\mathcal S-k-d/2-103+G_*=\frac{34344076351329934042809}{2^{75}}>0.
+\]
+At nominal \(617160000\) the same refined table gave raw maximum \(-4763578157810608809402690750887/2^{80}\) before suffix debit and floor. This is an observation about the checked table, not an exclusion of every grid or period.
+
+Let \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\), \(x=\delta(109861228/10^8)\), and \(v=[r(1+x+x^2/2)]^{-1}\). The §368 proof of prices \(730q,28q\) uses only \(D_{\rm last}<3,\Sigma>36\), the same unchanged zero coverage, and uniform accepted-only marginals. Set \(U=\lfloor6M/2^{26}\rfloor-1,\ H=\lfloor M/3000\rfloor\). The same pair triangles and terminal strip, with no post-selector independence, give
+\[
+ p_{\rm legal}>q(1-v-730m\cdot36/2^{53}-28/3000)>q/8.
+\]
+Keep \(E=4D_0+5+(k-1)(M+2),\ w=4D_0+4+a(M+2)-mU\) and endpoint pairs \((w-j,w-j+g)\), \(0\le j\le H+2,\ 1\le g\le4\). Here \(U<M/16,\ H+2<M/4,\ w-H-1>4D_0+3k+1\), so the first-hit, height and joint disjointness proofs of §368 apply with these parameters. The arithmetic acceptance \((3/2)3^{-k}\) and reserve yield \(>(3/2)2^{a-3}3^Q\) words per pair, \(Q=a\ell-k-206=98239757906034424297\). The directed floor \(f=\lfloor Q\log_23\rfloor=155706332360989294898\) has fractional remainder \(>1/4\). Using \((713/600)^4<2\), this exceeds \((713/25)2^R\) at \(R=a-7+f=155706332520168909112\). Since \(2^R/50>1\), the single joint periodic deletion leaves at least \((57/2)2^R\) per pair. The height bound is \(t2^{b-j+g-4}\) with \(b=E-(M-1)-mU-252293719425\), using the exact floor of \(k\log_2 3\).
+
+With \(V_H=(4^{H+3}-1)/3\), the same gap and annulus weights as §368 and the §367 endpoint give \(85(57/2)(1057/1024)2^{87}(9/28)(125/484)^2\mathfrak m^2>7445\). For all positive integers \(N,t\) with \(3\nmid t\) the count improves from
+\[
+ \left\lfloor\frac{4127V_{H_o}N}{t^2 2^{160+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{7445V_HN}{t^2 2^{160+2b-R}}\right\rfloor ,
+\]
+where the old parameters are those of §368. At \(N\ge tD_A\), \(D_A=2^{160+2b-R}/(7445V_H)\), the same \(7445<2^{13}\), \(b>(k-2)M/2\), \(H+2<M/4\), \(V_H<2^{2H+5}\), \(R<2^{71}\), and \(M>2^{145}\) put \(N/32768>t2^{b+B_{\rm reach}}\). The next two annuli start at \(N/1024,N/32\). Below onset the quotient is \(<1/t\) and the floor vanishes. These are distinct positive odd \(n<N\) hitting \(t\) under \(C(n)=n/2\) for evens, \(3n+1\) for odds, and the odd part of \(t\) under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). Put \(u=\log(n/t)\). The floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\) and the original linear floors are unchanged.
+
+As in §368, \(b_o>(15/16)(k_o-2)M_o\) by \(U_o<M_o/16\) and the positive constant term in the expansion of \(b_o\); the additive corrections give \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\). For the new bound \(\log_2D_A<(4k+1)3^\ell\). The width difference is 99, and \(4k+1<6(k_o-2)\), \(3^{53}>2^{84}\), \(3^{46}>2^{72}\). Hence \(\log_2D_A/\log_2D_{A,o}<2\cdot3^{-99}<2^{-155}\). The rounded tower-30 ceiling and independent stronger regimes are unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_inner_grid.py 617163000 | cmp - results/lau-density-fclosing-inner-grid-617163000.json
+python3 scripts/lau_density_fclosing_inner_census_617163000.py | cmp - results/lau-density-fclosing-inner-census-617163000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and stopped-record endpoint, and earlier Fourier-envelope and fixed-suffix contributors. Both targeted replays matched byte for byte. Independent review is pending.
 
