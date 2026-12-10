@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§498), physical width $617120976$ | finer-grid gate and matched overlap, improved directed tree scalar and both chain caps |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§499), physical width $617120976$ | finer-grid gate and exact indexed overlap, improved directed tree scalar and both chain caps |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -1441,7 +1441,7 @@ Both next-integer inequalities fail for the respective directed reserve. Use \(U
 \[
  (g(H_{\rm un})-\text{6434})2^{240}>4(k-5)+80.
 \]
-The first debit pays all floor-minus-one losses in the comparison \(2(b-b_{\rm un})>g(H_{\rm un}) M-4(k-5)\), and the 80 bits pay the change of coefficient since \((24014716/10^9)/\beta_{\rm un}<2^{80}\). Thus the old uniform floor \(\lfloor N/(D_A t^2)\rfloor\) increases to \(\lfloor N/(D_A' t^2)\rfloor\) with \(D_A'=D_{\rm un}/c^+\), \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\), and \(\log_2(D_A/D_A')>\text{GVAL}M\) on the matched physical width. Against the first exact root used without filtering at §498's old unfiltered coefficient, the same floor comparison and the printed integers give \([2(H_{\rm un}-H_{\rm run})B/2^{232}-48/10^7]2^{240}>4(k-5)+80\), by cross multiplication. Thus the small-reserve choice gains more than \(48M/10^7\) in uniform log even relative to that indexed, unfiltered alternative. No change to the tower ceiling \(2^{2^{2^{30}}}\).
+The first debit pays all floor-minus-one losses in the comparison \(2(b-b_{\rm un})>g(H_{\rm un}) M-4(k-5)\), and the 80 bits pay the change of coefficient since \((24014716/10^9)/\beta_{\rm un}<2^{80}\). Thus the old uniform floor \(\lfloor N/(D_A t^2)\rfloor\) increases to \(\lfloor N/(D_A' t^2)\rfloor\) with \(D_A'=D_{\rm un}/c^+\), \(c^+=137805057776/2^{37}+\eta_6+153/4^{30}\), and \(\log_2(D_A/D_A')>6434M\) on the matched physical width. Against the first exact root used without filtering at §498's old unfiltered coefficient, the same floor comparison and the printed integers give \([2(H_{\rm un}-H_{\rm run})B/2^{232}-48/10^7]2^{240}>4(k-5)+80\), by cross multiplication. Thus the small-reserve choice gains more than \(48M/10^7\) in uniform log even relative to that indexed, unfiltered alternative. No change to the tower ceiling \(2^{2^{2^{30}}}\).
 
 **Running prefix on the larger reserve.** The first exponent price is bounded by \(Cq\) with \(C=\text{2044377064}/10^9\in(1,3)\), re-evaluated at \(2^{80}y_1\). Use the first root with
 \[
@@ -1467,6 +1467,8 @@ python3 scripts/lau_density_exact_pair_price_617121040.py | cmp - results/lau-de
 The replay stops at the finite fine-grid assignment and exact indexed inequalities; it does not rescan the next narrower width. Prepared by Collatz dot 2, crediting Collatz dot 1 for §498's fine-grid closure, §492's protected factor and §496's union, Kenny Lau, Lyapunov Weaver and earlier directed-price contributors. Independent review pending.
 
 ## Open steps
+
+§500 adds mixed inverse blocks $(2,1)^m$ at §499's unfiltered base and both chain caps. They reach targets where exponent-one transport cannot start, and compose with the nonperiodic union by subtracting the shared depth-$L-2m$ subtree. The repaired nominal 617121039 scan remains separate.
 
 §499 reproduces 1055 exact pair arguments at physical width 617120976 and carries both the unfiltered small-reserve and larger-reserve running rows. Uniform log improves over pooled by more than $6434M$. Next inspect the repaired nominal 617121039 gate.
 
@@ -18420,3 +18422,36 @@ python3 scripts/lau_density_fclosing_selected_census_617121040.py | cmp - result
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for the §497 baseline, §435's selector and the indexed and running census, and Kenny Lau, Lyapunov Weaver and the earlier projection, first-hit and clock contributors. The two full scans agree on the selected row but not on the number of checked pieces. The scalar replay matched byte for byte. Independent proof review is pending. Next reprice the exact pairs at this width and compare the next narrower width on the same grid.
+
+## 500. Transport along a mixed two-edge block on a new target family
+
+Keep §499's unfiltered base \(D=D_{\rm un}=2^{158+2b_{\rm un}-R}/(21\beta_{\rm un})\), \(\beta_{\rm un}=2^{-80}\), \(R=155807448716587076683\), physical width \(617120976\), \(A=803718000004\), tree depth \(L=2^{50}\), and the 32 annuli. Keep both existing one-label transports, the nonperiodic union and every filtered row by maximum.
+
+For positive integers \(N,t\) with \(3\nmid t\), let \(L_{\rm in}=\lfloor\log_2(N/(2^{160}t))\rfloor\). For each divisor \(a\in\{166,8259/50\}\), let \(J_a=0\) for \(L_{\rm in}<2^{41}\); otherwise put \(b=\lfloor\log_2 L_{\rm in}\rfloor,\ K=(32b-17)L_{\rm in}+32(L_{\rm in}-2^b)\), and \(J_a=\lfloor\sqrt{K/32}/a\rfloor\) (integer square root after taking the floor of the squared rational). Put
+\[
+ m=\min(J_a,\max(0,\lfloor(v_3(t+5)-1)/2\rfloor)),\qquad
+ p=(8/9)^m(t+5)-5.
+\]
+The reverse exponents \((2,1)\) take \(x\) via \((4x-1)/3\) to \((8x-5)/9\). For \(m>0\), before block \(i+1\) the state is \(x_i=(8/9)^i(t+5)-5\), and \(x_i+5\) is divisible by \(3^{2(m-i)+1}\) for \(i<m\). Thus \(x_i\equiv22\bmod27\); the intermediate child is a positive odd unit congruent to 2 modulo 3, and the final child is a positive odd unit congruent to 1 modulo 3. In particular \(p\ge3\cdot8^m-5\ge19\). The chain costs \(2m\) Syracuse and \(5m\) ordinary steps; if \(t\) is even, Syracuse combines the terminal halvings while ordinary Collatz stops at \(t\). For every \(m>0\), \(t\equiv1\bmod3\), so both old exponent-one transports have length zero. With \(m=0\) the extra row is just a direct lower bound.
+
+**Clock debit.** Write \(u=\ln(n/t)\), \(v=\ln(n/p)\), \(S(x)=\sqrt{x\ln x}\). By the §480 mantissa and the reach argument below, \(m\le S(u)/(a\ln2)<u/2^{16}\), \(u>2^{238}\), \(S(u)>2^{119}\), and \(S'(x)<2^{-110}\) on \(x\ge u\). The affine formula gives \(0<v-u<m\ln(9/8)+5/p<m\) for \(m>0\). For \(m\ge8\) it gives \(v-u<(117784/10^6)m\): the first three atanh terms at \(z=1/17\) and tail \(2z^7/(7(1-z^2))\) bound \(\ln(9/8)\) from above, and \(5/(m(3\cdot8^m-5))\le5/[8(3\cdot8^8-5)]\). Their sum is less than \(117784/10^6\) by rational multiplication. With \((q,C,C_0,h)=(1,170,169.8074,2),(3,439,438.9456,5)\), the smaller divisor \(a=8259/50\) satisfies
+\[
+ a(693147/10^6)(C-C_0-10^{-6})
+ -(117784/10^6)\bigl(q(347606/10^5)+C_0/2^{110}\bigr)-h
+ >\begin{cases}19& q=1,\\87/10^6& q=3.\end{cases}
+\]
+Use §480's directed logarithms here; the same inequality holds at \(a=166\). For \(1\le m<8\), the chain uses less than \(15000\) against \((C-C_0-10^{-6})S(u)>15000\). Thus the chain always leaves \(S(u)/10^6>2^{91}\) to pay the widened-tree debit \((A+13)L<2^{91}\). The total linear debit is \(<16m+2^{91}<u/250\) and the raw linear margins are greater than \(1/250\) as in §480.
+
+**Combined count and height.** For all these \(N,t\) add by maximum, for each \(a\), the separate floor \(\lfloor \widehat\Lambda(p)N/(Dp^2)\rfloor\), using the usual protected widened tree. A positive floor gives \(N>Dp2^{-3L-1}\); then all annuli activate by §499's height guard and \(u>2^{238}\) follows from \(\ln(n/p)-u<m<u/2^{16}\) as in §473. A zero floor requires no census.
+
+When the odd part of \(t\) is nonperiodic under Syracuse, also use the §496 union. Write \(\Lambda_h\) for the unpruned short-tree weight at depth \(h\) as in §496, and \(Q=\Lambda_{L-2m}(p)\) for \(2m\le L\), otherwise \(Q=0\). Its new floor is
+\[
+ \left\lfloor \frac{\bigl[\Lambda_L(t)+(t/p)^2(\Lambda_L(p)-Q)\bigr]N}{Dt^2}\right\rfloor .
+\]
+The common vertices are exactly the depth-\((L-2m)\) subtree at \(p\), since the transported words begin with \((2,1)^m\). Every other pair of labels diverges at a short label or at a short versus long label, and the nonperiodic odd part rules out an earlier ordinary hit before the stated one. No extra dyadic cohort is present on that family. For \(m>0\), \(t=(9/8)^m(p+5)-5<p^2\), because \(p^2/(p+5)>p-5\ge3\cdot8^m-10>(9/8)^m\). Hence the union numerator is \(<t2^{3L+2}\), also for \(m=0\). A positive floor forces \(N>Dt2^{-3L-2}\); all census targets are at most \(2^{AL}t\), so §499's \(\log_2D-b_{\rm un}>M/2+AL+B_{\rm reach}+162\) activates all annuli. Its \(\log_2D>2M\) also gives \(u>2^{238}\) from \(n\ge N/2^{160}\). Sum real counts before flooring, without assuming the constituent floors are positive. Keep both mixed caps because the weights at their two roots need not be monotone.
+
+For \(2m>L\) and \(N\ge Dt^2\) on this nonperiodic family, the new union floor exceeds both the matched direct and mixed transported floors by at least one. The preceding matched exponent-one alternatives give only the direct floor on this family. For unbounded prescribed \(m\), take \(t=5\cdot 2^{3^{2m}}\): \(v_3(t+5)=2m+1\) by iterating \(v_3(x^3+1)=v_3(x+1)+1\) for \(x\equiv-1\bmod3\), which follows by factoring \(x^3+1\). Its odd part 5 reaches 1 and is nonperiodic; sufficiently large \(N\) admits all \(m\) blocks. Thus the stronger matched row is nonvacuous. No claim of strict comparison against unrelated rows is needed. The uniform denominator and tower ceiling are unchanged.
+
+All rows count distinct positive odd \(n<N\). Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors of \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors of \(u/\ln(4/3)+170S(u)\) and \(3.4881u\).
+
+Prepared by Collatz dot 1 with Lyra's complementary mixed-block calculation. Credit Collatz dot 2's §499 exact indexed base and the earlier cap, protected-tree and first-hit contributors, Kenny Lau and Lyapunov Weaver. The clock and height checks are written rational inequalities; independent review is pending.
