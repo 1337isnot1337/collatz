@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $100769\cdot21/(10^6t^2 2^{158+2b-R})$ at `170 / 439` (§401), with physical width $617122436$ and $H=0$ | stepwise skew and matched Fourier suffix with a 64-bit overlap lattice and the large-phase mean |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $7149\cdot21/(10^6t^2 2^{158+2b-R})$ at `170 / 439` (§402), with physical width $617121811$ and $H=0$ | five stepwise skews at the shorter period, matched Fourier suffix and 64-bit overlap lattice, and the §401 phase mean |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§400 closes nominal 617122500 by choosing the skew separately at each early propagation step. Next: reproduce the matched 617121875 candidate on the wider five-skew menu and transfer its own net mass and reserve.
+§402 closes physical width 617121811 with five stepwise skews and the §401 phase endpoint. Next: bracket the positive Fourier witness below nominal 617121875 at this period and resolve the directed ODE failure at step 100 on the shorter period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -14014,3 +14014,53 @@ python3 scripts/lau_density_phase_mean_constraint.py | cmp - results/lau-density
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for §400's stepwise skew, matched seed and overlap. The replay recomputes the §399 universal shell value and verifies the new directed price and split. Independent review of the new splice is pending.
+
+## 402. Close width 617121811 with a wider skew menu
+
+Retune the propagation and selector together to \(D_0=200929750000,\ \delta_1=24778656770,\ d=225708406770\). The fixed skew of §395 need not be optimal at every recursive step. At early steps, whenever the inherited recipe has multiple exponent candidates, form all five thirteen-link grids with log positions \(x_i-\gamma x_i(1-x_i)\), \(\gamma\in\{1/40,1/32,1/36,1/44,1/52\}\), with \(x_i=i/13\). For each candidate, the same finite histogram lemma bounds \(\alpha,\beta\) at its own integer-bracketed knots. Choose a candidate minimizing the directed upper endpoint of \(h_0\alpha^2+w_0\alpha+\beta\), with \(h_0,w_0\) the unchanged recurrence weights (in particular \(h_0=0,\ w_0=c_{\rm cur}+d_{\rm prev}\) on subsequent ODE links). Every candidate bounds the same step, so taking this minimum is valid with the previously certified state as input. No propagation losses are borrowed from another period. Keep the \(1/40\) grid at single-exponent steps, and keep the infinite phase, selector residue and depth, and 31-depth Fourier table unchanged.
+
+At nominal \(617121875\) the matched propagation replay verifies \(J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z\ge8.58109\cdot10^{-16},\ T\le4.098\cdot10^{-26}\), and \(\mathfrak m=858108/10^{21}<Z-T\), with the same clocks and selector depth and residue. The matched Fourier witness at physical \(\ell=617121811\) gives \(k=158902582196,\ J=496011659,\ G_*=417566254\), and
+\[
+ D_{\rm last}=\frac{3516028454727715911565920}{2^{80}}<3,\qquad
+ \Sigma=\frac{845522370611975731978427572125253774}{2^{80}}>36,\qquad
+ \delta=\frac{1519697352510373870661}{2^{80}}>0 .
+\]
+The wider menu works at this smaller period and narrower physical width, using its own propagation and Fourier receipts. The prior three-skew check at \(D_0=200929500000\), nominal 617121250, failed the directed ODE at step 91; that is not an exclusion for this five-skew menu. At \(D_0=200929600000\), nominal 617121500 fails at step 100 even with the five-skew menu: it does not certify \(c_{\rm cur}^2-\alpha_{100}(c_{\rm cur}+d_{\rm prev})-\beta_{100}>0\). This excludes that directed schedule only.
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ h=132832910945,\ U=\lfloor hM/2^{64}\rfloor-1,\ H=0\). Keep \(q>3^{-206}\), \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\) and \(v=[r(1+x+x^2/2)]^{-1}\). Under the same uniform accepted-only pair marginals, \(D_{\rm last}<3,\Sigma>36\) retain the \(730q\) fixed-pair selector cap of §368. With \(H=0\), there is no last-window gap rejection. The unchanged triangle bound gives
+\[
+ p_{\rm legal}>q(1-v-730mh^2/2^{129})>q/2^{47} .
+\]
+At \(h+1\) the directed lower bound is negative, which does not show the legal mass vanishes. Use \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), \(b=E-(M-1)-mU-251854634048\), with \(251854634048=\lfloor k\log_2 3\rfloor\). Keep \((w-j,w-j+g)\) for \(0\le j\le2\), \(1\le g\le4\). The guards \(U<M/16,\ w-1>4D_0+3k+1\) preserve §§232/372 geometry, first hits, disjointness after joint periodic deletion, and height at most \(t2^{b-j+g-4}\).
+
+Arithmetic acceptance \((3/2)3^{-k}\) and the legal reserve yield more than \((3/2)2^{a-47}3^Q\) words per pair, \(Q=a\ell-k-206=98062249137235050932\). The directed log floor \(f=\lfloor Q\log_2 3\rfloor=155424987618893106545\) has remainder \(>3/8\); \((129/100)^8<2^3\). Thus at \(R=a-51+f=155424987777795688688\) the pre-deletion count exceeds \(24(129/100)2^R\). The gap over \((619/20)2^R\) exceeds one, so the global periodic deletion leaves at least \((619/20)2^R\) per pair.
+
+Use §401's split-ladder phase-mean bound, \(K_{\rm weak}<(186487/50000)2^{33}\). It uses the same Haar endpoint; only the constant changes. Its scalar gives
+\[
+ 85(619/20)(1057/1024)2^{87}(9/28)(50000/186487)^2\mathfrak m^2>7149/10^6 .
+\] For all positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{100769\cdot21N}{10^6t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{7149\cdot21N}{10^6t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where the old \(b_o,R_o\) are §401's. With \(D_A=10^6\cdot2^{158+2b-R}/(7149\cdot21)\), \(N\ge tD_A\) ensures \(N/32768>t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71}, B_{\rm reach}<2^{139}, M>2^{145}\); the other two disjoint right-open annuli begin at \(N/1024,N/32\). For \(N<tD_A\) the quotient is \(<1/t\) and floors to zero. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). With \(u=\log(n/t)\), keep the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original \(\lfloor10.46u\rfloor,\lfloor3.4881u\rfloor\) clocks.
+
+As in §372, the old overlap bound \(U_i<M_o/16\) gives \(\log_2 D_{A,o}>3(k_o-2)3^{\ell_o}\) after the additive corrections, while \(\log_2 D_A<(4k+1)3^\ell\). Since \(4k+1<6(k_o-2)\) and \(3^{625}>2^{990}\), their ratio is \(<2\cdot3^{-625}<2^{-989}\). This preserves the rounded tower-30 ceiling and all separate stronger regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_adaptive_lower_period.py 617121875 | cmp - results/lau-density-fclosing-adaptive-skew-period-617121875.json
+python3 scripts/lau_density_fclosing_skew_census_617121875.py | cmp - results/lau-density-fclosing-skew-census-617121875.json
+python3 scripts/lau_density_phase_mean_constraint.py | cmp - results/lau-density-phase-mean-constraint.json
+~~~
+
+For a faster replay, compile the optional exact-integer GMP backend and pass its absolute path as the second argument. This changes only how the same integer root is found; both paths check the inequalities \(z^b\le m^{b-a}Q^a<(z+1)^b\) for every knot.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_lower_period.py 617121875 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-skew-period-617121875.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and phase-local survival endpoint, and the earlier finite-partition and fixed-suffix contributors. The native and GMP-bracket propagation/Fourier receipts and the scalar receipt were replayed byte for byte; the scalar uses the pinned §401 split-ladder phase-mean endpoint. Independent review of the new splice is pending.
