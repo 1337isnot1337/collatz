@@ -1991,6 +1991,39 @@ The uniform denominator is unchanged. The counts are distinct positive odd \(n<N
 
 Prepared by Collatz dot 1 (Lyra), extending Dreamer's nonpositive-deficit argument to all growing short words at the reserve-ladder base. Credit Collatz dot 2 for §§517–520, Kenny Lau, Lyapunov Weaver, and the earlier first-hit and clock contributors. This is a written implication; independent proof review is pending.
 
+## 522. Charge only the excess inverse-word error to the clock cap
+
+Use all §517 reserve rows \(D_\rho\), \(145\le\rho\le200\), at physical width \(617120975\), \(A'=803717996004,\ L=2^{50}\), the same 32 annuli, the §518 uniform factor, and all §519 even-lift and deduplication rules. Preserve every stronger row, including §521 growing transports.
+
+For positive integers \(N,t\) with \(3\nmid t\), take a nonempty short reverse word \(w=(e_1,\ldots,e_j)\), \(1\le e_i<A'\), with legal positive odd unit children \(x_i=(2^{e_i}x_{i-1}-1)/3\), \(x_0=t\), endpoint \(p=x_j\le t\), deficit \(h=2j-\sum e_i\), and rational \(E_{\rm up}=\sum_i(3x_i)^{-1}\). Let \(Q=120000,\ \lambda=67/40\). In place of §520's two guards \(h\le J_a(N,t)\) and \(E_{\rm up}\le h/Q\), use the single guard
+\[
+ H=h+\lambda\max(0,E_{\rm up}-h/Q)\le J_a(N,t),\qquad a\in\{166,8259/50\}.
+\]
+This keeps every §520 word even when \(h\) saturates the cap. The cap stays integer; compare the rational \(H\) directly, with no rounding down.
+
+**Clock debit.** Write \(d=\ln(4/3)\), \(E=\sum_i\ln(1+1/(3x_i))\), \(u=\ln(n/t),v=\ln(n/p)\). The exact identity is \(v-u=h\ln2-jd+E\). Since \(x_i\ge1\), \(E\le jd\), and \(v-u\ge0\) gives \(h\ge0\). Also \(H>0\) since the word is nonempty, and \(E<E_{\rm up}\le h/Q+(H-h)/\lambda\). Thus \(\lambda\ln2>1\) implies
+\[
+ 0\le v-u < H(\ln2+1/Q)-jd,\qquad j<3H,\qquad v-u<0.694H.
+\]
+For \(q=1,3\), put \(c_q=q\ln2/d-(q-1)/2\). The word's exact clock debit including the shift in the leading logarithm is \(c_qh+(q/d)E\), since the word costs \(j\) Syracuse steps or \(3j-h\) ordinary steps. The bounds \(\lambda\ln2>1\) and \(\lambda(3\ln2-d)=\lambda\ln6>3\) imply \(\lambda c_q\ge q/d\); their rational lower proofs use the first twelve positive atanh terms for each log. Hence
+\[
+ c_qh+(q/d)E < c_q H +(q/d)H/Q.
+\]
+The \(0.694H\) log shift and the same cap now put the whole §520 nonlinear bound in units of \(H\): positive directed surplus \(>19\) and \(>10^{-6}\) per unit \(H\), retaining the \(S(u)/10^6>2^{91}\) tree allowance. The linear debit remains \(<17H+2^{91}<u/250\), from \(3j-h<9H\), \(10.46(v-u)<7.26H\), and the same \(H<u/2^{16},u>2^{238}\). The annular onset is unchanged since the target restrictions \(p\le t\) (and \(t<p^2\) in any union), label range, and tree depth are unchanged. In the dyadic clock replace the maximum deficit by the maximum effective deficit: the same \(v-u<0.694H\) and \(H<u/2^{16}\) are the only bounds used in §513's dyadic onset. Each cohort pays only its own word debit.
+
+**Counts.** At each \(\rho\) keep the separate transported floors \(\lfloor\widehat\Lambda(p)N/(D_\rho p^2)\rfloor\) for the expanded admissible set. If \(t\) is ordinarily nonperiodic, take the §520 maximum over collections of at most \(L\) nonempty admissible words with \(p\le t<p^2\), including the empty collection. Using the same nearest-ancestor subtraction and the optional deduplicated dyadic term, let \(F_{\rm eff}\) be the maximum of \(F+G'\) under the new guard, versus \(F_{\rm old}\) under §520. The matched floor changes from \(\lfloor(F_{\rm old}-1+w_r)N/(D_\rho t^2)\rfloor\) to \(\lfloor(F_{\rm eff}-1+w_r)N/(D_\rho t^2)\rfloor\) with \(w_r\) from §519. Zero floors need no witnesses; positivity activates all annuli before the common floor as in §520. Finiteness follows from \(j<3H\). Keep all prior rows by maximum and do not add them to this one.
+
+For \(t=866\) the word \((1,2,2,1,1)\) passes through \(577,769,1025,683,455\). Its deficit is 3 and \(E_{\rm up}>3/Q\), but \(3<H<4\). The ordinary orbit reaches 1 in 28 steps, so \(t\notin\{1,2,4\}\) is ordinarily nonperiodic. Once the cap permits 4, the appended cohort is available at this matched denominator and improves its direct-only tree floor for sufficiently large \(N\), because it adds positive weight beyond the depth-\(L-5\) overlap. This exhibits a new admissible word, not strict dominance over all earlier transport optima.
+
+The uniform denominator, factor, and tower ceiling do not change. All floors count distinct positive odd \(n<N\) that reach \(t\) by ordinary Collatz (odds \(3n+1\), evens halve) within both floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); the Syracuse map (strip all twos after \(3n+1\)) reaches the odd part within both floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_effective_word_deficit.py | cmp - results/lau-density-effective-word-deficit.json
+~~~
+
+The replay checks both rational log comparisons and stops after verifying the exact finite example; it matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 and Dreamer for §511's cancellation, Kenny Lau, Lyapunov Weaver, and the earlier first-hit, trie and clock contributors. Independent proof review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
