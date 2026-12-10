@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§426 improves the coefficient on §425's pooled overlap by tightening the log remainder and net terminal mass. Midpoint propagation with twenty skews and the lower period with forty still fail before Fourier; next compare forty at the midpoint with the quarter-step grid at §422's passing period.
+§428 sharpens the running clock cutoff on §427’s packed overlap without changing the uniform coefficient. The matched propagation and narrower Fourier searches remain separate: compare forty skews at the midpoint with the quarter-step grid at §422’s passing period.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -15247,3 +15247,35 @@ python3 scripts/lau_density_packed_chord.py | cmp - results/lau-density-packed-c
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched period and rounding and the earlier projected-envelope contributors. The exact scalar replay matched byte for byte; independent review is pending.
+
+
+## 428. Spend the actual clock derivative in the running even-target cutoff
+
+Keep the §427 packed-chord construction at physical width \(617121111\), with its \(h=3458086484046\), \(D,M,A,W=\lfloor M/2^{57}\rfloor,\Lambda_9,G\), annuli, seed multiplicity and raw clock bounds. Change only the clock cap. For \(L=\lfloor\log_2(N/(32768t))\rfloor\), set \(J_{180}=0\) when \(L<2^{41}\) and otherwise set
+\[
+ J_{180}(N,t)=\left\lfloor\frac{\sqrt{L(\lfloor\log_2 L\rfloor-1)}}{180}\right\rfloor,\qquad
+ r=\min(v_2(t),A+W,J_{180}(N,t)).
+\]
+In the same expression with divisor \(280\), write \(J_{280}\) and \(r_o\). For all positive integers \(N,t\) with \(3\nmid t\), the same-regime lower count of distinct positive odd \(n<N\) changes from
+\[
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^{r_o}\}N}{Dt^2}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor .
+\]
+Take the maximum with the full §427 count and all stronger separate regimes. The uniform denominator is unchanged. This increases the unsaturated running factor and reduces the sufficient saturation exponent \(180^2(A+W)^2\) to \(81/196\) of §421's exponent at the same cutoff, i.e. \(N\ge32768t\,2^{180^2(A+W)^2}\) suffices. The saturation threshold here is sufficient, not necessary.
+
+**Clocks.** A new positive cutoff floor with \(r>0\) implies \(N\ge D(t/2^r)^2\), so the original annulus gives \(u=\ln(n/t)\ge L\ln 2\). The \(r=0\) and zero-floor cases are already covered. Set \(\ell_2=6931/10000<\ln2<1733/2500=u_2\), \(\eta_0=899/3125<\ln(4/3)\), and \(f(x)=\sqrt{x\ln x}\). Since \(\ln2>1/2\), \(u\ge L/2\ge2^{40}\) and \(\ln u>(\lfloor\log_2 L\rfloor-1)\ln 2\), giving \(r\le f(u)/(180\ell_2)\). Also \(\ln u\le\sqrt u\) implies \(f(u)/u\le2^{-10}\), hence \(r\le u/1000\). For all \(x\ge u\), \(f'(x)\le\sqrt{\ln x/x}\); the latter is decreasing there and is \(<\sqrt{28/2^{40}}<1/170000\), since \(40u_2<28\). Thus moving the raw clock from \(v=\ln(n/(t/2^r))=u+r\ln2\) to \(u\) costs at most \((q_c/\eta_0+C_0/170000)u_2r\) in the sublinear clock and \((q_c/\eta_0+\epsilon)u_2r\) in the linear clock. Deduct \(r\) ordinary steps and no accelerated steps, as in §421. For \((q_c,C,C_0,c_{\rm lin},d_c)=(1,170,169.81,3.4881,0),(3,439,438.95,10.46,1)\) and \(\epsilon=10^{-12}\), the rational inequalities
+\[
+ (C-C_0)180\ell_2>(q_c/\eta_0+C_0/170000)u_2-d_c,\quad
+ 1000(c_{\rm lin}-q_c/\eta_0-\epsilon)>(q_c/\eta_0+\epsilon)u_2-d_c
+\]
+give the original clock floors, with positive margins before rounding. Here \(C(n)\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part. The sublinear floors are those of \(q_c u/\ln(4/3)+C f(u)\), and the linear floors those of \(c_{\rm lin}u\), simultaneously. The terminal first-exponent debit and the word count are exactly §427's, so this does not trade density for clock slack.
+
+For a strict example within the tracked quadratic and cutoff regimes, take \(L=2^{44}M\), \(a=2\lfloor J_{180}/2\rfloor\), \(t=2^a\), and \(N=32768t\,2^L\), evaluating \(J_{180}\) from this chosen \(L\). Here \(2^{29}<\lfloor\log_2 L\rfloor-1<2^{30}\) from \(3^{15601}<2^{24727}\) and the width. Thus the previous square-root cutoff \(W_o\le2^{26}\sqrt M\) is below \(J_{280}-A-200000\), and \(J_{280}<a\le J_{180}\le2^{37}\sqrt M<W\). These inequalities follow directly from the square-root bounds and \(M>2^{1000}\). The earlier \(A\)'s differ by at most \(200000\) on §§419–426. The even exponent gives \(G(t)=0\), and \(\Lambda_9(t)<2^{30}\). The new cutoff gives \(\lfloor N/D\rfloor\); the earlier quadratic and cutoff floors are bounded by \(\lfloor N/(4D)\rfloor\) since their running cap is at most \(a-1\), and their denominators are no smaller. These floors differ by \(N>4D\), using \(L=2^{44}M\) and \(\log_2 D<2^{40}M\). No comparison is claimed here against separate faster or local bounds, which remain available.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_running_cutoff_180.py | cmp - results/lau-density-running-cutoff-180.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's §421 clock-sized cutoff and §423 selected first-window debit, Kenny Lau and Lyapunov Weaver, and the earlier clock contributors. The exact rational replay matched byte for byte. Independent proof review is pending.
