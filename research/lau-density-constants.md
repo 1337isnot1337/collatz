@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $388239\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§426), physical width $617121111$ and $H=0$ | pooled overlap, tighter seed rounding and terminal mass, retained short tree and §423 running cutoff |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $489985\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§430), physical width $617121096$ and $H=0$ | twenty-skew quarter-step witness, pooled overlap, selected cutoff and running clocks; keeps §429 by maximum |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§428 sharpens the running clock cutoff on §427’s packed overlap without changing the uniform coefficient. The matched propagation and narrower Fourier searches remain separate: compare forty skews at the midpoint with the quarter-step grid at §422’s passing period.
+§430 closes physical width 617121096 with the quarter-step grid and transfers the selected running cutoff. The midpoint now reaches the terminal stage with forty skews but misses the old terminal budget; next certify a smaller compatible terminal mass and rerun the matching gate.
 
 §389 closes nominal 617154000 with negative skew of the 13 finite log knots and the §388 endpoint. Next: test shorter periods on the same skewed schedule and require the exact propagation and suffix receipts to match.
 
@@ -15316,3 +15316,56 @@ python3 scripts/lau_density_indexed_overlap_617121175.py | cmp - results/lau-den
 ~~~
 
 Prepared by Collatz dot 2, crediting §371's inverse-price allocation, Collatz dot 1's matched §422–426 period and rounding, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The compact reconstruction matched the pinned top sum and final-factor value, and its output replay matched byte for byte. Independent review of the new splice is pending.
+
+
+## 430. Close width 617121096 on the twenty-skew quarter-step grid
+
+Keep §422's \(D_0=200929500000,\ \delta_1=24778625940,\ d=225708125940\), twenty-skew propagation and seed selector \((36,11747609622379394)\). Thus \(J_c=1431,\ B_{\rm reach}<2^{139}\), and \(\mathfrak m=2867419999/10^{25}<2.86742\cdot10^{-16}-4.098\cdot10^{-26}\le Z-T\). Add the four quarter-step Fourier assignments of §420. At nominal \(L=617121160\), physical \(\ell=L-64=617121096\), the charged gate gives \(k=159104484303,\ J_0=496011085,\ G_*=417623044\), and
+\[
+ c=D_{\rm last}=\frac{3516024355993579614234575}{2^{80}},\quad
+ \Sigma=\frac{846703209156852223953642605514080528}{2^{80}}>36,\qquad
+ \delta=\frac{48120556478738016419137}{2^{77}}>0.
+\]
+The raw sublinear coefficients \(169.8074,438.9456\) and linear excess \(6.936\cdot10^{-18}\) are unchanged.
+
+**Pooled reserve on the matched grid.** Take \(M=2\cdot3^\ell,\ H=0,\ m=k-5,\ A=4D_0+4,\ x=\delta(1098612288668/10^{12})\) and \(v=[(3^{67}/(4900000000\,2^{74}))\sum_{j=0}^{12}x^j/j!]^{-1}\). Directed logarithms give \(3^c<P=244148111/10^7\). The exact assigned saving before the suffix charge is
+\[
+ p_*=\operatorname{raw\_gate}+k+d/2+103-J_0
+   =164089034592082499245858335290240989/2^{79}.
+\]
+Thus §425's pooled chord with \(T_{\rm pairs}=m(1+v)+v(P^2-1)p_*/c\) gives
+\[
+ 1-v-h^2T_{\rm pairs}/2^{129}>9/2^{48}
+   \quad\text{at } h=2263787477279 .
+\]
+At \(h+1\) the same chord does not certify that reserve. With \(U=\lfloor hM/2^{64}\rfloor-1<M/16\), keep the twelve terminal pairs \((w-j,w-j+g)\), \(0\le j\le2,\ 1\le g\le4\), where \(w=A+(k-2)(M+2)-mU\). The same first-hit and one-periodic-deletion arguments hold since \(w-1>4D_0+3k+1\). For \(E=A+1+(k-1)(M+2)\), use \(b=E-(M-1)-mU-252174641316\), with \(252174641316=\lfloor k\log_2 3\rfloor\), so the twelve caps are \(t2^{b-j+g-4}\).
+
+**Selected first-exponent debit.** The §423 conditioning argument applies to this matched conductor grid: fixing a legal first exponent preserves the high lift zeros and changes the high-shell top saving by at most \(c\), with the unchanged low-shell safeguard \(\Sigma>36\). The directed inequality \(1+vP<19\) now gives conditional selected mass \(<19q\) for each legal first coordinate. In a prefix of length \(W=\lfloor M/2^{58}\rfloor\) their arithmetic conditional mass sums to at most \((W+6)/M\), using the two legal classes per six. Thus \(19(2^{-58}+6\cdot2^{-145})<9/(480\cdot2^{48})\) pays this cutoff, leaving \(> (479/480)9q/2^{48}\) after also charging the gap failures. No independence after selection is needed.
+
+In this window \(Q=(k-2)\ell-k-206=98186733571243429387\); \(f=\lfloor Q\log_2 3\rfloor=155622290778719883801\) has remainder \(>893/2000\). Since \((681/500)^{2000}<2^{893}\), the arithmetic acceptance \((3/2)3^{-k}\) and \(q>3^{-206}\) give more than \((479/480)(27/2)(681/500)2^R\) words per pair at \(R=k-2-48+f=155622290937824368054\). This coefficient exceeds \(183/10\) by \(7791/160000\), which pays one global periodic deletion. The selected and unfiltered counts both retain \((183/10)2^R\) per pair. With the same \(K_{\rm weak}<(3665609/10^6)2^{33}\), the matched scalar is
+\[
+ 85(183/10)(1057/1024)2^{87}(9/28)\mathfrak m^2(10^6/3665609)^2
+ >\beta=488685/10^9,
+ \qquad
+ \beta(1+2661362/10^9)>489985/10^9.
+\]
+
+**End-to-end count.** Set \(D=2^{158+2b-R}/(21\beta)\) and \(r=\min(v_2(t),A+W,J_{180}(N,t))\) with §428's running cap. For every pair \(N,t\) of positive integers with \(3\nmid t\), the lower count improves from the full §429 bound \(B_{429}(N,t)\) to
+\[
+ \max\left\{ B_{429}(N,t),\
+ \left\lfloor \frac{\max\{\Lambda_9(t)+G(t),4^r\}N}{Dt^2}\right\rfloor\right\}.
+\]
+This preserves §429's wider cutoff and all separate stronger regimes; it never adds old and new counts. Positive base floors at \(s\) require \(N\ge Ds^2\), so \(N/32768>s2^{b+B_{\rm reach}}\) as \(2b>(k-2)M,\ R<2^{71},\ M>2^{145},\ B_{\rm reach}<2^{139}\) and \(21\beta<1\). The three right-open annuli beginning at \(N/32768,N/1024,N/32\) therefore apply. Also \(\log_2D>M\) and \(D>2^{218}\), so the short-tree and dyadic branch guards retain their floor witnesses. For the cutoff branch take \(s=t/2^r\), then \(e_1\ge A+W\) ensures the final halving string into \(s\) passes \(t\). The ordinary path saves \(r\) steps and the accelerated count is unchanged. By §428's same raw clock comparisons, the distinct positive odd \(n<N\) reach \(t\) under \(C\) (halve evens, send odds to \(3n+1\)) and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\), at the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3u/\ln(4/3)+439\sqrt{u\ln u}\), plus the simultaneous floors \(3.4881u,10.46u\), where \(u=\ln(n/t)\). A zero floor uses no witnesses.
+
+The new uniform denominator \(D_A=10^9 2^{158+2b-R}/(489985\cdot21)\) has base-two logarithm \(<(4k+1)3^\ell\). The §429 uniform denominator retains the lower bound \(3(k_o-2)3^{\ell_o}\) on its base-two logarithm even with its nonuniform overlap, since \(\Omega_o<m_oM_o/16\) and the same additive guards apply. Thus \((4k+1)2^{23}<3(k_o-2)3^{15}\) gives a ratio \(<2^{-23}\). The tower-30 ceiling is unchanged. The §429 indexed pair allocation has not been reconstructed at the new grid; this count needs only the pooled chord.
+
+**Separate midpoint diagnostic.** The forty-skew quarter-step scout at \(D_0=200929475000,\ d=225708097857\), nominal \(617121160\), clears the finite \(\underline c_r>10^{-8}\) guards but fails the lagged terminal budget \(Z_{\rm lo}>2^{-52}\) before Fourier. It does not rule out positive net mass under a recertified terminal target.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_adaptive_quartersteps_500_wide.py 617121160 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-adaptive-quartersteps-500-wide-617121160.json
+python3 scripts/lau_density_fclosing_selected_census_617121160.py | cmp - results/lau-density-fclosing-selected-census-617121160.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the pooled chord, selected debit and phase endpoint, Kenny Lau, Lyapunov Weaver and earlier projected-conductor contributors. Both the full exact GMP replay and the scalar replay matched byte for byte. Independent proof review of the matched composition is pending.
