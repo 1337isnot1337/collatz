@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $30476376\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§450), physical width $617121056$ and $H=0$ | ten narrower width units, four matched annuli and eleven protected short levels |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $24165393675\cdot21/(10^{15}t^2 2^{158+2b-R})$ at `170 / 439` (§452), physical width $617121056$ | matched indexed overlap and 32 disjoint annuli |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -16355,3 +16355,45 @@ python3 scripts/lau_density_indexed_617121120.py | cmp - results/lau-density-ind
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched §450 propagation and quarter-step conductor row, and the protected tree; also Kenny Lau, Lyapunov Weaver, and the earlier conductor, selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+
+## 452. Use 32 disjoint census annuli on the indexed seed
+
+Keep §451's unfiltered seed at physical width \(617121056\): \(M=2\cdot3^{617121056}\), \(k=159134653799\), \(R=155651790049151177817\), \(H_\varnothing=2343576027060552479527\), and \(b=b_\varnothing^+\). Its exact indexed overlap supplies the same \(F_\varnothing=361/400\) per-pair coefficient of \(2^R\), with the same single deletion, reach guard \(B_{\rm reach}<2^{139}\), and net mass \(m=2867419999/10^{25}\). Neither the bilinear seed, the histogram coupling, nor the Fourier gate is changed.
+
+At a base target \(p\), take \(X=N/32^j\) for \(1\le j\le32\). The half-open intervals \([X,32X)\) are disjoint and lie below \(N\). By §223 and §442 the per-seed count **before flooring** is bounded below by a fixed coefficient times \(X\) whenever the reach guard holds. The first-hit disjointness used in §451 separates different seeds regardless of the annulus, so sum the real lower bounds and floor only after the sum. If \(a_J=\sum_{i=0}^{J-1}32^{-i}\), the exact annular multiplier is
+\[
+ \frac{a_{32}}{a_4}=\frac{1-2^{-160}}{1-2^{-20}}>1.
+\]
+Use the unrounded scalar before the §451 coefficient truncation:
+\[
+ \widehat\beta=
+ 85(361/400)\,a_{32}\,2^{87}(9/28)\,
+ (2867419999/10^{25})^2(10^6/3665609)^2.
+\]
+By integer cross multiplication, \(24101211018/10^{15}<\widehat\beta<24101211019/10^{15}\) and
+\[
+ 24165393675/10^{15}
+ <\widehat\beta(1+2663046990501/10^{15})
+ <24165393676/10^{15}.
+\]
+Thus the directed base coefficient improves from \(24101/10^9\) by more than \(8.75\) parts per million, including recovery of the old coefficient rounding. The improvement from adding annuli alone is \(a_{32}/a_4-1\).
+
+Put \(D_{32}=2^{158+2b-R}/(21\widehat\beta)\). Since \(21\widehat\beta<2\), \(2b>(k-2)M\), \(R<2^{71}\), \(M>2^{145}\), and \(k>6\), we have \(\log_2D_{32}>M>218\) and
+\[
+ \log_2D_{32}-b>157+(k-2)M/2-2^{71}>B_{\rm reach}+160.
+\]
+For a positive base floor at any positive integer \(p\) with \(3\nmid p\), \(N\ge D_{32}p^2\) implies \(N/2^{160}>p\,2^{b+B_{\rm reach}}\), also at \(p=1\). A zero floor requires no long source. At a retained §448 short-tree vertex \(p\ge2^{-11}t\), this yields \(u=\ln(n/t)\ge(\log_2 D_{32}-182)\ln2>2^{40}\), so the short-path clock debit is unchanged. For the extra §448 dyadic cohort \(j=v_3(a)\ge12\) at \(t=2^a\), use
+\[
+ u\ge (\log_2D_{32}+3^j-2j-160)\ln2.
+\]
+This exceeds \(2^{40}\) for \(12\le j\le31\). For \(j\ge32\), \(3^j>4j+320\) (true at 32 and preserved by tripling), so \(u>3^j/4>(10000j)^2\). These are the same clock inputs as §415. Auxiliary witness heights, floor padding, and the small-\(N\) zero-floor bounds of §448 are unchanged: they use \(D_{32}>2^{218}\) and \(\log_2D_{32}>M\), not the annular lower endpoint. In particular there is no assumption that all branch floors are positive.
+
+For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{451}(N,t),\
+ \left\lfloor\frac{(\Lambda_{11,24}(t)+G_{12}(t))N}{D_{32}t^2}\right\rfloor\right\}.
+\]
+The previous matching term has the same numerator and \(D_\varnothing^+=2^{158+2b-R}/(21(24101/10^9))\) in place of \(D_{32}\). Retain every filtered, faster, and local row by maximum; this proof does not use the old four-annulus cutoff clock on the new annuli. No witnesses are added across these alternative rows. For \(u=\ln(n/t)\), the ordinary map (halve evens; send odds to \(3n+1\)) reaches \(t\) within the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse (strip all factors of two from \(3n+1\) at each odd step) reaches the odd part of \(t\) within the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The integer tower ceiling stays \(2^{2^{2^{30}}}\).
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for the matched §451 indexed census, the §223 and §442 annular construction, and Kenny Lau, Lyapunov Weaver, and the prior clock and first-hit contributors. Exact scalar comparisons were recomputed with rational arithmetic. Independent review is pending.
