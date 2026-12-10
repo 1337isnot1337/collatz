@@ -812,7 +812,38 @@ python3 scripts/lau_density_grouped_gap_617121050.py | cmp - results/lau-density
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched Fourier row, propagation and uniform tree factor, and crediting Kenny Lau, Lyapunov Weaver and the earlier projected cell and overlap contributors. Exact compact replay matched byte for byte. Independent proof review is pending.
 
+## 480. Tighten the transported-tree divisor to 8259/50
+
+Keep §479's physical width \(617120986\), indexed \(D_{\rm un}\), heights and raw propagation. Let \(L_{\rm tree}=2^{50}\), and for all positive integers \(N,t\) with \(3\nmid t\) use §469's \(L_{\rm in}=\lfloor\log_2(N/(2^{160}t))\rfloor\) and mantissa integer \(K\). If \(L_{\rm in}<2^{41}\) take cap zero. Otherwise replace the cap \(\lfloor\sqrt{K/32}/166\rfloor\) by
+\[
+ J'=\operatorname{isqrt}\!\left(\left\lfloor\frac{2500K}{32\cdot8259^2}\right\rfloor\right).
+\]
+Set \(j=\min(J',\max(0,v_3(t+1)-1))\) and \(p_j=(2/3)^j(t+1)-1\) with \(p_0=t\). At \(j>0\) append the \(j\) exponent-one inverse edges to the §473 widened-tree census at \(p_j\), as in §§472–473. For any positive proposed floor, exactly the same height guard at \(p_j\) activates all the annuli, since \(\widetilde\Lambda(p_j)<2^{3L_{\rm tree}+1}\). For \(j=0\) the proposed term is already present as a lower bound on the direct row.
+
+**Sharper clock debit.** Write \(u=\ln(n/t)\), \(v=\ln(n/p_j)\), \(S(x)=\sqrt{x\ln x}\). As in §469 the mantissa gives \(u>2^{40}\), \(j\le S(u)/((8259/50)\ln2)<u/2^{16}\), and \(0\le v-u\le j\). The transported height guard gives \(u>2^{238}\) by §473's argument (\(u>v/2\)), independently of the exact cap divisor once \(j<u/2^{16}\). Thus \(S(u)>2^{119}\), and \(S'(x)\le\sqrt{\ln x/x}<2^{-110}\) for \(x\ge u\), using the decreasing ratio and \(238\ln2<2^{18}\).
+
+For \(j\ge32\) use \(p_j>2^j\) and \(v-u<j\ln(3/2)+1/p_j\). The directed bounds are \(\ln2>693147/10^6\), \(1/\ln(4/3)<347606/10^5=a'\), and \(\ln(3/2)+1/(32\cdot2^{32})<405466/10^6\). To obtain them use the first twelve atanh terms with \(z=1/3,1/7,1/5\), respectively, and tail upper bound \(2z^{25}/[25(1-z^2)]\). For \((q,C,C_0,\Delta)=(1,170,169.8074,1)\) and \((3,439,438.9456,2)\), the sufficient inequality is
+\[
+ \frac{8259}{50}\frac{693147}{10^6}\left(C-C_0-10^{-6}\right)
+ >
+ \frac{405466}{10^6}\left(qa'+C_0/2^{110}\right)+\Delta .
+\]
+The accelerated difference exceeds 19; the ordinary difference exceeds \(87/10^6\), by rational multiplication. For \(1\le j<32\) the chain uses less than 15000 against \((C-C_0-10^{-6})S(u)>15000\), as in §472. Therefore in both cases the chain leaves at least \(S(u)/10^6>2^{91}\) of sublinear slack, sufficient for the widened ordinary-tree charge \((A+13)L_{\rm tree}<2^{91}\) and for its smaller accelerated charge. The linear comparison is unchanged: total debit \(<15j+2^{91}<u/250\), and both linear slope margins exceed \(1/250\). This pays the actual path before floors, not two independent uses of the same raw slack.
+
+**Count and strict comparison.** With \(B_{479}\) the full preceding lower bound, the count of distinct positive odd \(n<N\) is at least
+\[
+ \max\left\{B_{479}(N,t),\
+       \left\lfloor\frac{\widetilde\Lambda(p_j)N}{D_{\rm un}p_j^2}\right\rfloor\right\}.
+\]
+This keeps the older divisor-166 floor in the maximum, since changing the tree root need not make the normalized tree weight monotone. No counts are added across roots. Zero floors assert no witnesses. To see strict gain over the old transported row, choose a power of two \(L_0\) large enough that \(j'=J'(L_0)\), \(j_o=\lfloor\sqrt{K(L_0)/32}/166\rfloor\) satisfy \(j'-j_o>3L_{\rm tree}+3\) and \(L_0>2(j'+1)+\log_2D_{\rm un}\). Such powers exist: \(J'-j_o\) tends to infinity and \(j'=O(\sqrt{L_0\log L_0})\). Set \(t=3^{j'+1}-1,\ N=2^{160+L_0}t\); the input is \(L_0\), both depths are admitted, and \(N>D_{\rm un}t^2\). The ratio \(p_{j_o}/p_{j'}>(3/2)^{j'-j_o}\) follows by the affine chain formula. Hence the new real term, with \(\widetilde\Lambda(p_{j'})\ge1\), exceeds twice the old one whose tree weight is \(<2^{3L_{\rm tree}+1}\); the old one is \(>1\). The floors strictly differ. This comparison only concerns the two transported rows.
+
+Ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) within both floors of \(3u/\ln(4/3)+439S(u)\) and \(10.46u\). The Syracuse map strips all twos from \(3n+1\); it reaches the odd part of \(t\) within both floors of \(u/\ln(4/3)+170S(u)\) and \(3.4881u\). Same uniform denominator, indexed width, tower ceiling and earlier regimes.
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §469's divisor-166 argument, §473's widened tree and §479's indexed overlap, and Kenny Lau, Lyapunov Weaver and the first-hit contributors. Written scalar comparison; independent proof review is pending.
+
 ## Open steps
+
+§480 improves the widened-tree transport cap to divisor 165.18 on §479's denominator; old cap rows are retained. This does not alter the pending Fourier scouts or the selected-intersection work.
 
 §479 recovers a positive selected gap intersection for coordinates \((3,4),(5,6)\), reversing §465's low-margin obstruction on the matched row. It lowers uniform \(\log_2D_A\) by more than \(47002427012757430424M/2^{120}\) with identical seed and lift parameters. Next aggregate nonoverlapping low-loss groups; narrower Fourier scouts remain separate.
 
