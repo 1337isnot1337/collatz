@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§421 keeps §420's denominator and both clocks with a running even-target cutoff, saturating at a first-window prefix of $\lfloor M/2^{388}\rfloor$. Next: replace the arithmetic-only debit by a sharper accepted-and-selected marginal or build a disjoint cohort beyond the cutoff.
+§423 prices the selected first exponent on §422's matched witness, increasing the saturated even-target cutoff to $\lfloor M/2^{57}\rfloor$ with the same denominator and clocks. Next: use the assigned saving of the actual first factor, not the last-factor cap, and test a larger debit with matched seed rounding.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -15053,3 +15053,43 @@ python3 scripts/lau_density_fclosing_skew_census_617121175.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau and Lyapunov Weaver for the explicit density construction, Collatz dot 2 for the matched phase and running first-window transfer, and earlier centered-propagation and fixed-suffix contributors. The exact GMP-bracket run produced the committed receipt and the scalar replay matched byte for byte. Independent review of the composition is pending.
+
+## 423. Price the selected first exponent before the cutoff
+
+Use the full §422 matched period \(D_0=200929500000,\ d=225708125940\), physical \(\ell=617121111\), projection \(J_0=496011097\), \(k=159095110455\), and \(H=0\). Keep \(A=803718000004\), \(M=2\cdot3^\ell\), \(b\), \(R=155613126030180293691\), selector mass \(q\), and denominator \(D=10^7\,2^{158+2b-R}/(3845\cdot21)\) from that section. The new cutoff is \(W=\lfloor M/2^{57}\rfloor\) instead of \(\lfloor M/2^{388}\rfloor\). No new propagation or Fourier-depth witness is assumed.
+
+**Exact fixed-first normalization.** Before gap rejection, take any terminal pair of §422 and write \(E_j=\{3^j\mid B\}\) for its numerator event, with \(B\) as in §419. For a fixed first exponent \(e\), the remaining windows kill all exact conductors \(3^h\), \(3\le h\le k+\ell-2\): use \(i=\min(h-1,k-2)\). The residues modulo nine are determined by \(s-2^{-e}-3\cdot2^{-e_2}\), up to the unit factor \(2^{e_k}\); the higher terms vanish. The second window has exact parity balance. Thus for every \(2\le j\le k\),
+\[
+ \Pr(E_j\mid e_1=e)=
+ \begin{cases}
+ 3^{2-j}/2,&2^es\bmod9\in\{4,7\},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Indeed the lower event modulo nine has probability \(1/2\) in the legal class, and the remaining conductors through \(j\) vanish, giving equal lifts. Since the unrestricted arithmetic probability is \(3^{1-k}/2\), a legal atom has exactly \(\Pr(e_1=e\mid E_k)=3/M\); both the unconditional modulo-three parity balance and a uniform first-window marginal would be wrong *after* fixing \(e\). In the legal class the normalization for the projected nonzero-frequency lift sum is \(\Pr(E_{J_0}\mid e_1=e)/[3^{k-J_0}\Pr(E_k\mid e_1=e)]=1\) exactly, so the sum has \(3^{k-J_0}\) lifts with no extra multiplicative loss. The original high-lift zeros are unchanged: every nonzero endpoint frequency gives lifts of conductor exponent at least \(k+1\), and those up through \(k+\ell-2\) are still killed.
+
+**Keep the projected bounds on the other factors.** Apply §63's decomposition of \(E_{J_0}\) into cells with fixed exponent residues, now only for the random coordinates \(i\ge2\) that enter that event. On each cell they are still independent and uniform in the same restricted full windows. Fixing \(e_1\) changes phases but not these cells' available split estimates. That factor's high-shell assigned saving is at most \(D_{\rm last}\) by §238's monotonicity argument (its conductor argument is at least \(d+2\) at the top). Thus the full high-shell bound, after freezing \(e_1\), loses at most \(D_{\rm last}\) beyond the already charged suffix. The low-shell argument uses only \(i>J_0\), so it loses no new ordinary summand and the same zero frontier; the old \(\Sigma>36\) surplus still pays the old charge. No positive saving is taken from the frozen coordinate. The §422 projected Parseval bound therefore becomes \(3^{-103-\delta+D_{\rm last}}\) for \(\|3^d p_e-1\|_2\), where \(p_e\) is the output law under \(E_k,e_1=e\) and the norm is relative to uniform measure. Applying Cauchy–Schwarz and the same directed estimates gives
+\[
+ \Pr(G_{\rm sel}\mid E_k,e_1=e)\le
+ q+\sqrt q\,3^{-103-\delta+D_{\rm last}}
+ <q(1+vP)<(27/2)q
+\]
+on legal atoms, because \(3^{D_{\rm last}}<P\) and the exact quartic computation on §422's \(\delta\) yields \(1+vP<27/2\). The gap failure probabilities are not conditioned on those atoms; the cutoff is an additional union debit.
+
+**Cutoff and exact rounding.** There are at most \(W/3+2\) legal values in any string of \(W\) consecutive exponents, because exactly two residues per six are legal. Their selected arithmetic-conditional probability is at most \((27/2)q(W+6)/M\). Hence, using the exact rational comparison \((27/2)(2^{-57}+6\cdot2^{-145})<9/(335\cdot2^{48})\) and \(M>2^{145}\), dropping the first \(W\) values costs less than \((9q/2^{48})/335\). The old arithmetic acceptance and log rounding give pre-deletion multiplicity greater than \((334/335)(27/2)(107/100)2^R\) per terminal pair. The gap above \((72/5)2^R\) already exceeds one at \(R=10\); keeping §422's twelve pairs and its one periodic deletion therefore retains the same base \(3845/10^7\). The affine heights and annuli are unchanged.
+
+**Counts and clocks.** Let \(J(N,t)\) denote §421's running clock cap (where the scale is \(L=\lfloor\log_2(N/(32768t))\rfloor\)); set \(r=\min\{v_2(t),A+W,J(N,t)\}\) and \(s=t/2^r\). For all positive integers \(N,t\), \(3\nmid t\), the count of distinct positive odd \(n<N\) changes from the full §422 guarantee \(B_{422}(N,t)\) to
+\[
+ \max\{B_{422}(N,t),\ \lfloor 4^rN/(Dt^2)\rfloor\}.
+\]
+The cutoff floor is the unchanged census at \(s\), with first exponent at least \(A+W\). If positive, \(N\ge Ds^2\) and the annuli apply; if \(r=0\) the old bound already covers it. Otherwise the §421 clock proof applies with \(r\le J(N,t)\): the ordinary segment to \(t\) stops \(r\) halvings earlier than the one to \(s\), and the accelerated step count to their common odd part is unchanged. In particular, on \(u=\ln(n/t)\) the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and separately \(3.4881u,10.46u\) remain valid. Here \(C\) sends odds to \(3n+1\) and halves evens, and \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. A zero floor requires no witnesses. Keeping the maximum preserves all earlier regimes.
+
+For example, take the power of two with even exponent \(2\lfloor M/2^{58}\rfloor\), and take \(N\) large enough for §421's saturation condition with the new \(W\). The exponent is larger than the §422 and §421 arithmetic-only caps, and than §419's wider square-root cap: the old width ratio in \(M\) is at most \(3^{25}<2^{40}\), the old running cap's ratio at most \(3^{15}<2^{24}\), and \(M>2^{1000}\). No dyadic \(G\) term applies and \(\Lambda_9<2^{30}\). Thus the new coefficient strictly improves the §422 maximum on this family (the current base denominator is also smaller), with strictly greater integer floors for sufficiently large \(N\). This is a pointwise improvement, not a smaller uniform denominator. The same directed cutoff debit with \(2^{-56}\) does not fit the \((9q/2^{48})/335\) budget; that is not an obstruction for a sharper high-shell price or a different rounding allocation.
+
+The exact replay checks the directed rational bounds and illustrates the fixed-first acceptance ratio on complete finite windows; the written Fourier argument supplies the general case.
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_selected_first_exponent.py | cmp - results/lau-density-selected-first-exponent.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §422 seed, Kenny Lau, Lyapunov Weaver, and the projected-conductor and short-tree contributors. The targeted replay matched byte for byte; independent review of the selected marginal and its splice is pending.
