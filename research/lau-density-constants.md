@@ -341,7 +341,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
-§383 closes nominal 617160000 by pairing the lower period with the weighted overshoot endpoint. Next: check which of the lower period scouts retains a positive histogram mass and a strict suffix gate at still smaller width.
+§383 closes nominal 617160000 with the weighted overshoot endpoint. The three checked periods at nominal 617150000 fail before the suffix debit. Next: bracket the strict-gate transition between those widths while keeping positive terminal mass.
 
 §381 closes nominal 617162000 with compatible mass and strict Fourier gate at $D_0=200949000000$. Next: shrink the selector period further and check the positive propagation mass at each new witness.
 
@@ -13151,6 +13151,16 @@ For every pair of positive integers \(N,t\) with \(3\nmid t\) the guaranteed cou
 where \(b_o,R_o\) are the §382 parameters. Both have \(H=0\) and \(V_H=21\). If \(N\ge tD_A\), \(D_A=10\,2^{158+2b-R}/(21137\cdot21)\), then \(N/32768>t2^{b+B_{\rm reach}}\) using \(b>(k-2)M/2,\ R<2^{71},\ M>2^{145}\), and \(21137/10<2^{12}\); the other disjoint right-open annuli start at \(N/1024,N/32\). Otherwise the quotient is \(<1/t\) and the new floor is zero. The counted starts reach \(t\) under \(C(n)=n/2\) for evens and \(3n+1\) for odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). At \(u=\log(n/t)\) retain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
 
 Each §382 overlap was \(<M_o/16\); expanding the old height and dropping the lower-order corrections as in §372 gives \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\). The new exponent is \(<(4k+1)3^\ell\), and \(4k+1<6(k_o-2)\), \(3^{2000}>2^{3169}\). Thus \(\log_2 D_A/\log_2 D_{A,o}<2\cdot3^{-2000}<2^{-3168}\), despite the smaller propagation mass. No change to the rounded tower-30 ceiling or stronger separate regimes.
+
+
+**Lower-period scouts (not used in the count).** At nominal width \(617150000\), keep the 31-depth table and replace \(D_0\) by \(200947500000,200946500000,200945500000\), each with \(d=D_0(1+12332/100000)\) and the same lower arithmetic floor. The respective checked raw maxima, before subtracting the suffix debit or flooring the credit, are
+\[
+ -12517399729365541435787902484825/2^{80},\quad
+ -9246598939040354047228018632665/2^{80},\quad
+ -5975798148715166658668134780505/2^{80}.
+\]
+Thus all three checked rows fail the raw necessary inequality at this width; the reports do not certify their terminal propagation masses or exclude other tables or widths.
+
 
 ~~~sh
 set -o pipefail
