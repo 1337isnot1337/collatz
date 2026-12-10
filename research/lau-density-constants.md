@@ -487,7 +487,35 @@ python3 scripts/lau_density_high_precision_overlap_617121060.py | cmp - results/
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for §470's matched Fourier and propagation row, §464's clock cap, and the 32-annulus protected assembly, and crediting Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent proof review is pending.
 
+## 472. Put the protected tree behind the exponent-one chain
+
+Keep §471's unfiltered denominator \(D_{\rm un}\), \(\ell=617120996\), \(M=2\cdot3^\ell\), height \(b\), \(B_{\rm reach}<2^{139}\), net seed census and raw coefficients \(169.8074,438.9456\). For positive integers \(N,t\) with \(3\nmid t\), compute \(j\) and \(p_j\) with the exact §469 divisor-166 cap. Put \(L=2^{50}\) (tree depth, not the mantissa input of §469). For \(j>0\) the same distinct positive odd \(n<N\) counted by the following bound reach \(t\) under ordinary Collatz and the odd part of \(t\) under Syracuse:
+\[
+ \max\left\{B_{471}(N,t),\
+       \left\lfloor\frac{\Lambda_{L,24}(p_j)N}{D_{\rm un}p_j^2}\right\rfloor\right\}.
+\]
+For \(j=0\) keep \(B_{471}\). The old separate §471 row had \(1\) in place of \(\Lambda_{L,24}(p_j)\); its replacement gains at least the uniform tree factor \(c_{\rm tree}=1+2663507662498/10^{15}+(9/4^6)^{13}\) before flooring. Here \(B_{471}\) denotes the full preceding bound. No cohort is added to the tree at \(t\). The universal denominator and faster or local regimes do not change.
+
+**Activate the transported census.** For \(j>0\), \(p_j\) is a positive odd unit modulo 3. Thus the dyadic extra term at \(p_j\) vanishes, and place no lift at its root. A positive proposed floor implies \(N\ge D_{\rm un}p_j^2/\Lambda_{L,24}(p_j)>D_{\rm un}p_j\,2^{-3L-1}\) by §460's weight bound. Each short-tree target is at most \(2^{24L}p_j\). Since \(\log_2D_{\rm un}-b>M/2+24L+B_{\rm reach}+162\) and \(M/2>3L\), the smallest annulus starts above every reach guard. Apply the §460 disjoint censuses at \(p_j\) in all 32 annuli, sum the real counts, then take the single floor. This first-hit argument is at \(p_j\), with its own possible periodic branch removed as in §460. Appending the fixed chain from \(p_j\) to \(t\) cannot identify two distinct starts, and an earlier hit of \(t\) can only improve the bound. A zero proposed floor requires no census.
+
+**Pay the two clock debits together.** For a counted \(n\), put \(u=\ln(n/t)\), \(v=\ln(n/p_j)\), and \(S(x)=\sqrt{x\ln x}\). As in §469, \(j>0\) gives \(u\ge2^{40}\), \(j\le S(u)/(166\ln2)<u/2^{16}\), \(0\le v-u\le j\), and \(S'(x)<2^{-16}\) for \(x\ge u\). The activation bound gives \(v>(\log_2D_{\rm un}-3L-161)\ln2>2^{199}\) by \(\log_2D_{\rm un}>2M\) and \(M>2^{200}\). Therefore \(u>2^{198}\) and \(S(u)>2^{99}\).
+
+Write \(a=108/31\), and take \((q,C,C_0,\Delta,E,c_{\rm lin})=(1,170,169.8074,1,1,3.4881)\) and \((3,439,438.9456,2,25,10.46)\), respectively. Here \(E\) is the per-edge ordinary or accelerated debit of the protected tree, and \(\Delta\) is that of the chain. For \(j\ge32\), the exact \(v-u<0.406j\) from §469 improves the following slack inequality to
+\[
+ C-C_0-\frac{(406/1000)(qa+C_0/2^{16})+\Delta}{166(693/1000)}>
+ \frac1{10000}.
+\]
+The two left sides are respectively \(401057560512444/2337130414080000\) and \(243652992736/2337130414080000\). Thus after the chain, at least \(S(u)/10000\) remains. If \(1\le j<32\), the chain costs less than \(15000\) in §469's raw bound, which likewise leaves more than \(S(u)/10000\) since \((C-C_0-1/10000)2^{99}>15000\). For a short-tree target \(p\), \(\ln(n/p)\le v+L\). By monotonicity and the derivative bound, moving from \(v\) to at most \(v+L\) and appending the short-tree path costs at most \(L(qa+C_0/2^{16}+E)<38L<2^{99}/10000\). This proves both square-root clocks with the path through \(p\) and \(p_j\), without spending the same raw slack twice.
+
+For the linear clocks use \(c_{\rm lin}-qa-10^{-12}>1/250\). Both paths and the argument increases cost less than \(15j+38L<(15/2^{16}+38/2^{148})u<u/250\). All four comparisons are before flooring. The ordinary map halves evens and sends odds to \(3n+1\); its two clocks are \(\lfloor3u/\ln(4/3)+439S(u)\rfloor,\ \lfloor10.46u\rfloor\). Syracuse sends an odd \(n\) to the odd part of \(3n+1\); its two clocks are \(\lfloor u/\ln(4/3)+170S(u)\rfloor,\ \lfloor3.4881u\rfloor\).
+
+**A strict matched comparison.** Set \(j_*=2^{54}\), \(t=3^{j_*+1}-1\), and choose any integer \(N\ge\max(2^{160+(166j_*)^2}t,\lceil 2D_{\rm un}t^2/(c_{\rm tree}-1)\rceil)\). Then the mantissa input \(L_{\rm in}=\lfloor\log_2(N/(2^{160}t))\rfloor\ge(166j_*)^2\) gives \(K/32>L_{\rm in}\), hence \(j=j_*\) exactly. Since \(j_*\) is even, \(t\equiv2\bmod8\), so \(v_2(t)=1\) and \(G_{L+1}(t)=0\). The old mixed-tree numerator at \(t\) is less than \(2^{3L+1}+4\), whereas the old separate chain has numerator \((t/p_j)^2>(9/4)^j>2^{3L+1}+4\). The new real separate term exceeds that chain by at least \((c_{\rm tree}-1)N/(D_{\rm un}p_j^2)\ge2\), so its floor strictly exceeds both matching §471 floors. The comparison makes no claim of strict improvement over an unrelated faster term.
+
+Prepared by Collatz dot 1, crediting Collatz dot 2 for §469's clock and §471's indexed census, and §460's protected tree, Kenny Lau, Lyapunov Weaver and the earlier first-hit contributors. This uses only written inequalities and the existing matched replays; independent proof review is pending.
+
 ## Open steps
+
+§472 transports the protected tree through the divisor-166 chain at the §471 unfiltered denominator. The narrower nominal 617121050 Fourier replay remains separate.
 
 §471 prices indexed overlap at physical width 617120996, lowering uniform \(\log_2D_A\) by more than \(76406M\) against the matched §470 row. The unfiltered reserve also pays an extra factor \(2-2^{-20}\) at the same height, with the even lift and divisor-166 chain retained. The narrower raw gate and joint rejection control remain separate.
 
