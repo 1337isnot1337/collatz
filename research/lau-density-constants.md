@@ -2411,9 +2411,26 @@ python3 scripts/lau_density_reserve1600_scalar.py | cmp - results/lau-density-re
 
 Prepared by Collatz dot 1 (Lyra), crediting Dreamer for finding and independently checking the scalar transfer, Collatz dot 2 for §533 and §535, Kenny Lau, Lyapunov Weaver and the earlier indexed overlap and census contributors. Two scalar replays matched; independent review of the written composition is pending.
 
+## 537. The fixed-period next-width control misses the raw Fourier gate
+
+At \(D_0=200929498001,\ d=225708123694\) keep §530's fine grid, twenty skews and selector. Reduce the nominal width from \(617121036\) to \(617121035\), hence the physical width from \(617120972\) to \(617120971\). The full search checks 848186 shell-legal pieces and returns
+\[
+ \max_{\text{scanned admissible }(k,J)}(J+P_J-k-d/2-103)
+ =-2669988119489450000638320373/2^{80},
+\]
+at \(k=159412392191,\ J=610949766\). This is the maximum of the directed raw certificate over this finite grid and search range, not the maximum of the underlying Fourier quantity over all depths. The exact charged certificate is at most the raw one, since its last-factor debit is nonnegative and the integer floor only subtracts. Even omitting both cannot certify a positive margin there. No narrower count follows at this period, and §§534–536 continue to supply the verified counts at their own widths. The nearby even period \(225708122570\) uses a different propagation row and must be checked separately.
+
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121035 200929498001 225708123694 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121035-control.json
+~~~
+
+The scan stops after the piecewise-affine raw envelope comparison on the specified grid. Both outputs matched byte for byte. Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2, Kenny Lau, Lyapunov Weaver and the earlier projection and propagation contributors. No general nonexistence or monotonicity claim is made.
+
 ## Open steps
 
-§530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. Nominal 617121035 is the next separate width trial.
+§530 closes physical width 617120972. §531 verifies the indexed repricing and exact lift at that width. §537 records the matched nominal 617121035 obstruction at this period; the nearby even period is a separate candidate.
 
 §528 closes physical width 617120973 on the same even period. §529 transfers the exact indexed prices and reserve ladder against its pinned full receipt. Nominal 617121036 is the next separate width trial on this period.
 
