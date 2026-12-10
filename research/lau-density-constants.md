@@ -2094,6 +2094,31 @@ No change to the uniform denominator or the tower ceiling. Distinct positive odd
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the exact indexed, lift and contracting rows, Dreamer for the growing-word route, Kenny Lau, Lyapunov Weaver and the earlier tree and first-hit contributors. The splice is a written argument; independent review is pending.
 
+## 526. Solve the indexed overlap quadratic without a tangent bound
+
+Use [§524's pinned indexed composition at 10e0609](https://github.com/1337isnot1337/collatz/commit/10e0609b7228c2f6336b5dfc6542f70c6c6f541b) at \(\ell=617120974\), \(M=2\cdot3^\ell\), \(k=159278832761\), \(A'=803717992008\), \(R=155792792770708277083\). Keep its exact \(v_*, C_i,z_i,T=\sum_i C_i z_i^2,B=\sum_i z_i\), equally spaced windows, twelve terminal pairs and 32 annuli. No change to the selector, the width, the clock or tree factor.
+
+Let \(S'=2^{480}\) and for each \(\rho=145,\ldots,200\) and \(\rho=400\) choose the greatest integer \(H_\rho'\) satisfying
+\[
+ (H_\rho')^2 < (1-v_*-2^{-\rho})\,2^{465}(S')^2/T .
+\]
+This is an integer square root of the floored rational right-hand side, lowered by one if equality holds. Then \(h_\rho'=H_\rho'/S'\) clears the strict reserve \(1-v_*-(h_\rho')^2T/2^{465}>2^{-\rho}\) with failure at the next grid point. In contrast, §524 first certified a single scale at reserve \(2^{-144}\), then spent its reserve using a common tangent majorant \(7/4096\). The replay shows \(h'_\rho>h_\rho\) at every matched \(\rho\). Set \(U_i'(\rho)=\lfloor h'_\rho z_i M/2^{232}\rfloor-1\). The replay verifies \(h'_\rho z_i<2^{228}\) and \(h'_\rho z_i\,2^{600}\ge2^{232}\) uniformly, so \(0\le U_i'<M/16\), since \(M>2^{600}\). Let \(b'_\rho=A'+1+(k-1)(M+2)-(M-1)-\sum_i U_i'(\rho)-252450977084\).
+
+**Seed and price.** With the same \(\xi,K_-\) of §524, the selector seed exceeds \(\xi2^{48-\rho}\) in \(2^R\) units. For every retained lift the same first price \(C_{\rm lift}=2044360084/10^9\) and exact §519 debit leave positive rational \(\nu_r\ge1/(10^9M)\), so \(R>2^{30}+414\) pays one deletion out of \(2^{-32}\nu_r2^{48-\rho}\) even at \(\rho=400\). If unlifted use \(\nu_0=1\). Thus \(\nu_r\beta_\rho\) is available with \(\beta_\rho=83\cdot2^{27-\rho}\) as before, and \(D_\rho'=2^{158+2b'_\rho-R}/(21\beta_\rho)\).
+
+**End-to-end comparisons.** At the same reserve \(200\) and same coefficient, put \(g=2(h'_{200}-h_{200})B/2^{232}\); the replay verifies \((g-2^{-129})2^{600}>4(k-5)\), which pays the integer overlap cutoffs. Thus \(\log_2(D_{200}^{\rm new}/D_{200}')>2^{-129}M\) relative to §524. Checking \(g_*=2(h'_{400}-h'_{200})B/2^{232}\), the replay gives \((g_*-2^{-179})2^{600}>4(k-5)+200\). The extra 200 bits are exactly the ratio \(\beta_{200}/\beta_{400}\), so \(\log_2(D_{200}'/D_{400}')>2^{-179}M\). These are strict bounds after seed and floor fees, at fixed width.
+
+For every positive integer \(N,t\) with \(3\nmid t\), the matched uniform count improves from \(\lfloor C_{518}N/(D_{200}^{\rm new}t^2)\rfloor\) to \(\lfloor C_{518}N/(D_{400}'t^2)\rfloor\). Keep \(C_{518}\) and the entire old maximum. In each matched row \(145\le\rho\le200\) the exact §519 first-price cutoff, all §525 mixed-trie weights, dyadic deduplication, and lifts are identical; only the denominator is improved or equal, by monotonicity of the integer cutoffs. The \(\rho=400\) row has a smaller lift cap and is an additional option only. The same bounds \(2b'_\rho>(k-2)M,\ R<2^{71},\ 21\beta_\rho<1\) give \(\log_2D_\rho'>2M\) and \(\log_2D_\rho'-b'_\rho>M/2+2A'L+B_{\rm reach}+162\), \(L=2^{50}\), so the §524/525 clocks apply to every positive floor. Small floors can coincide; zero floors need no witnesses.
+
+All counted starts are distinct positive odd \(n<N\). With \(u=\ln(n/t)\), ordinary Collatz (odds \(3n+1\), evens halve) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling \(2^{2^{2^{30}}}\) stays fixed.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_direct_reserve_617121038.py | cmp - results/lau-density-direct-reserve-617121038.json
+~~~
+
+The replay stops after reconstructing the §524 matched prices and checking all 57 exact roots and the two denominator comparisons. It matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched selector and §525 mixed-trie composition, Kenny Lau, Lyapunov Weaver, and the earlier Fourier and census contributors. Independent mathematical review is pending.
+
 ## Open steps
 
 The matched nominal 617121038 row now closes physical width 617120974. §524 transfers the indexed prices against the pinned full receipt; the next width trial is nominal 617121037 at the same period.
