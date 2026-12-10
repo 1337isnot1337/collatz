@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§457 sharpens the directed seed-power conversion at the same indexed height and splits the saved reserve between a smaller denominator and wider fixed-height prefixes. The conditional prefix law and certified depth remain unchanged.
+
 §455 matches exact indexed overlap to physical width 617121046: the uniform denominator log saves more than $129775M$ versus §454, and the fixed-height seed reserve pays two explicit prefixes without moving the overlap geometry. Next tighten the arithmetically conditioned price or transfer to the next passing width.
 
 §453 finds every reoptimized §451 cutoff dominated by §452's unfiltered row, but proves a cost-free fixed-height prefix whose lifted root combines with the protected tree. A separate wider prefix costs less than a factor two in the denominator. Next optimize fixed-height reserve before repricing the overlap.
@@ -16572,3 +16574,40 @@ python3 scripts/lau_density_short_tree_depth12.py | cmp - results/lau-density-sh
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's §455 indexed height and lift, §448's protected tree, §415's dyadic cohort, Kenny Lau, Lyapunov Weaver, and the earlier clock and first-hit contributors. The exact replay matched byte for byte. Independent proof review is pending.
+
+## 457. Recover directed seed rounding at the indexed height
+
+Keep §455's \(M=2\cdot3^{617121046},\ k=159142002014,\ H=2873144927500993326073,\ A=803718000004,\ b,\ R=155658974916804228673\), 32-annulus coefficient \(K_{32}\), and §456's twelve-level target factor. Keep \(s=2180081203/10^{10}\), the directed lower bound for the scaled indexed residual \(2^{48}(1-v-H^2\mathcal T/2^{257})\). We change neither the overlap nor the conditional prefix-price bound \(17q/8\).
+
+Let \(Q=98209878585037542332\) and \(f=155658974757662226709\) as in §454. For \(z=1/3,1/2\), the first 90 terms of \(2\sum_{i\ge0}z^{2i+1}/(2i+1)\), with tail at most \(2z^{181}/(181(1-z^2))\), enclose \(\ln2,\ln3\) respectively. Cross multiplication encloses \(Q\ln3-f\ln2\) between a positive \(Y=Q(\ln3)_{\rm lo}-f(\ln2)_{\rm hi}\) and \((\ln2)_{\rm lo}\). Truncate \(\exp(Y)\) through degree 32 and round down at denominator \(2^{60}\). This verifies the sharper directed power
+\[
+   3^Q/2^f > P=\frac{2012304538099951983}{1152921504606846976} >17447/10000 .
+\]
+Consequently the matched selector and arithmetic acceptance convert scaled reserve \(s\) to more than \(s\xi\,2^R\) seeds per pair before deletion, with \(\xi=(3/2)Pr_0^2\) and §454's \(r_0\).
+
+Set \(F_{\rm old}=5723/10000\), and split the available gain between the seed count and first prefix. With \(F'=\lfloor2^{50}(F_{\rm old}+s\xi)/2\rfloor/2^{50}=644538597024813/1125899906842624\), the exact replay verifies for each \((z,F_i)=(127174,F'),(220378351,F'/2)\)
+\[
+ \xi\big[s-2^{48}(17/8)(z/2^{80}+3\cdot2^{-145})\big] > F_i+2^{-100}.
+\]
+The next \(z\) fails this sufficient certificate for the corresponding \(F_i\); this is not an optimality claim about the true prefix law. Both fractions improve the old grid values \(78823/2^{80}\) and \(220354245/2^{80}\) on the same width. By §455's legal-atom count and \(R>100\), at least \(F_i2^R\) words per pair remain after the prefix and the possible single deletion. Use \(D'=2^{158+2b-R}/(21K_{32}F')\), so the same-height denominator ratio is exactly
+\[
+   D'/D=402720322928771072/402836623140508125<1 .
+\]
+The directed uniform numerator including the twelve-level minimum rises from \(15323945877/10^{15}\) to \(15328371227/10^{15}\) at the same remaining factor \(21/2^{158+2b-R}\).
+
+Put \(W_i=\lfloor z_i M/2^{80}\rfloor\) for these two \(z_i\), \(r=\min(v_2(t),A+W_0-25,J^{(32)}(N,t))\), and \(r_1=\min(v_2(t),A+W_1,J^{(32)}(N,t))\). For every positive integer pair \(N,t\) with \(3\nmid t\), the distinct positive odd starts \(n<N\) reaching \(t\) have lower count
+\[
+ \max\left\{B_{456}(N,t),\
+ \left\lfloor\frac{[\Lambda_{12,24}(t)+G_{13}(t)+4^r-1]N}{D't^2}\right\rfloor,\
+ \left\lfloor\frac{4^{r_1}N}{2D't^2}\right\rfloor\right\}.
+\]
+The previously matched terms used \(D,2D\) and the smaller prefixes. The lift separation remains 25, so the tree and separate dyadic cohort use the same first-hit labels as §456. Since \(21K_{32}F'<2\), \(2b>(k-2)M\), \(R<2^{71}\) and \(B_{\rm reach}<2^{139}\), we still have \(\log_2 D'>2M,\ \log_2D'-b>B_{\rm reach}+160\) and \(D'>2^{218}\). Positive long floors therefore start above the reach height, even at base target 1; zero floors need no witnesses. And \(2(A+W_1)<M/2\), so §456's small-\(N\) bounds and auxiliary padding continue to cover the entire combined floor. Earlier and alternative rows remain by maximum.
+
+For \(u=\ln(n/t)\), ordinary Collatz (halve even inputs, send odds to \(3n+1\)) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse (remove all powers of two from \(3n+1\)) reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The fixed-height improvement does not lower Fourier depth, and the integer tower ceiling is unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_seed_conversion_617121110.py | cmp - results/lau-density-exact-seed-conversion-617121110.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's matched §454 conductor, propagation, and 32-annulus inputs and §456's twelve-level factor, Kenny Lau, Lyapunov Weaver, and the earlier seed and first-hit contributors. Exact scalar replay matched byte for byte; independent review is pending.
