@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $26112919\cdot21/(10^9t^2 2^{158+2b-R})$ at `170 / 439` (§462), physical width $617121026$ | narrower charged gate, 32 annuli and deep tree with one floor |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1/(D_A t^2)$ at `170 / 439` (§463), physical width $617121026$ | high-precision indexed height and one-floor deep tree; sharper running lift in §464 |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -16882,7 +16882,37 @@ The prior matching unfiltered term uses §462's pooled denominator and has no li
 
 ~~~sh
 set -o pipefail
-python3 scripts/lau_density_high_precision_overlap_617121090.py | cmp - results/lau-density-high-precision-overlap-617121100.json
+python3 scripts/lau_density_high_precision_overlap_617121090.py | cmp - results/lau-density-high-precision-overlap-617121090.json
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1 for the verified §462 narrower width, matched propagation, the 32-annulus construction and the §460 single-floor protected census, and crediting Kenny Lau, Lyapunov Weaver and the earlier exact-pricing contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 464. Retain the dyadic mantissa in the running clock cap
+
+Keep §463's physical width \(617121026\), \(M=2\cdot3^{617121026}\), \(A=803718000004\), and its exact indexed \(D_*\), \(W=\lfloor30457077995616366749\,M/2^{150}\rfloor\), and seed and 32-annulus census. Keep §460's depth \(L_{\rm tree}=2^{50}\). Only the clock component of the matched root lift changes.
+
+Let \(L=\lfloor\log_2(N/(2^{160}t))\rfloor\); put \(J^+=0\) for \(L<2^{41}\). Otherwise let \(m=\lfloor\log_2 L\rfloor\), \(a=180\) if \(L<2^{200}\) and \(a=6607/40\) otherwise. Replace the old \(J^{(32)}=\lfloor\sqrt{L(m-1)}/a\rfloor\) by
+\[
+ K=(32m-17)L+32(L-2^m),\qquad
+ J^+=\left\lfloor\frac1a\sqrt{\frac K{32}}\right\rfloor.
+\]
+For \(a=P/Q\) with positive integers \(P,Q\), compute this by the integer square root of \(\lfloor Q^2K/(32P^2)\rfloor\). There is no floating-point evaluation. Since \(K-32L(m-1)=15L+32(L-2^m)>0\), the cap never decreases.
+
+**Exact clock input.** Put \(Y=L/2^m\in[1,2)\). Since \(2^{17}(693147180559)^{32}>10^{384}\) and \(693147180559/10^{12}<\ln2\) by §438, \(\log_2(\ln2)>-17/32\). Also \(\ln Y\ge(Y-1)/Y\) by integrating \(1/x\) from 1 to \(Y\), and \(\ln2<1\). For every active lifted start \(n\) the smallest annulus gives \(u=\ln(n/t)\ge L\ln2\), so
+\[
+ \log_2 u \ \ge\ \log_2(L\ln2)
+ >m-17/32+(L-2^m)/L,\qquad
+ \sqrt{u\ln u}>\ln2\sqrt{K/32}.
+\]
+Thus \(r^+\le J^+\) implies \(r^+\le\sqrt{u\ln u}/(a\ell_2)\) with the same directed \(\ell_2<\ln2\) used in §428 or §438. The proofs of \(r^+\le u/1000\), the derivative bounds, and subtraction of exactly \(r^+\) ordinary halvings use that inequality, not the old coarse logarithm. Both earlier clock comparisons therefore apply unchanged. The height and disjointness proofs of §§460 and 463 use \(r^+\le A+W-25\), still imposed, and activate all real censuses at a positive combined floor. Zero floors require no witnesses.
+
+For every positive integer pair \(N,t\) with \(3\nmid t\), set \(r^+=\min(v_2(t),A+W-25,J^+(N,t))\). The count of distinct positive odd \(n<N\) reaching \(t\) is at least
+\[
+ \max\left\{B_{463}(N,t),\
+ \left\lfloor\frac{[\Lambda_{L_{\rm tree},24}(t)+G_{L_{\rm tree}+1}(t)+4^{r^+}-1]N}{D_*t^2}\right\rfloor\right\}.
+\]
+The old matching term uses exactly the same \(D_*\) and first two terms in the numerator, with \(r_{\rm old}=\min(v_2(t),A+W-25,J^{(32)}(N,t))\). Thus this only strengthens a running target factor; it does not change the uniform denominator, Fourier width, or tower ceiling. The ordinary map halves evens and sends odds to \(3n+1\), reaching \(t\) within the floors of \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all powers of two from \(3n+1\), reaching the odd part within \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\), floored. All separate regimes remain by maximum.
+
+**A strict matching example.** Choose \(L_0=2^{44}M\), evaluate both uncapped integers at \(L=L_0\), and write \(j=J^+(L_0)\). Then \(m<2^{30}\) by \(3^5<2^8\), and both square roots after division by \(a\) are \(<2^{16}\sqrt{L_0}\). Their squared difference exceeds \(15L_0/(32\cdot40000)\) since \(a<200\), so the roots differ by more than one (divide by at most \(2^{17}\sqrt{L_0}\) and use \(M>2^{200}\)). Thus \(j>J^{(32)}(L_0)\). Also \(j<2^{38}\sqrt M<W-25\): the latter follows from \(W-25>M/2^{87}\) and \(M>2^{251}\), which holds at this width. Put \(t=2^j\), \(N=2^{160+L_0}t\). Both caps now use their respective uncapped integers. The difference between the two matching real counts is \(N(4^j-4^{r_{\rm old}})/(D_*t^2)>1\), since \(4^j-4^{r_{\rm old}}\ge 2^j\) and \(\log_2D_*<2^{40}M<L_0\). For the last upper bound use \(b_*<kM,\ k<2^{38},\ F_*>2^{-41}\), and \(K_{32}>2^{-25}\) directly from §463's scalar. The matching floors differ; no dominance is asserted against other previously retained regimes.
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's §463 indexed fixed prefix, the §428 and §438 clock transports, Kenny Lau and Lyapunov Weaver. This is a directed scalar inequality, not a trajectory enumeration. Independent review is pending.
