@@ -1196,7 +1196,38 @@ Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within 
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's indexed height and widened tree, Kenny Lau, Lyapunov Weaver and the prior first-hit contributors. The six-residue arithmetic is written directly above; independent proof review is pending.
 
+## 489. Spend only the prefix debit needed for the target
+
+Keep §487's indexed width \(\ell=617120979\), \(M=2\cdot3^\ell\), \(A=803718000004\), \(\widehat b\), \(R=155788008341191026195\), and §488's full unlifted tree and uniform factor. The reserve is \(>512q/2^{48}\) and the fixed-first price is bounded by \(Cq\), with \(C=2045454955/10^9\) from §487. Put
+\[
+ W_{\max}=\left\lfloor\frac{(512-1/16)M}{2^{48}C}\right\rfloor-6,\qquad
+ \nu(W)=512-2^{48}C(W+6)/M,\qquad
+ \xi=\tfrac32(15326/10000)r_0^2,\quad r_0=\frac{3^{67}}{4900000000\,2^{74}} .
+\]
+At every integer \(0\le W\le W_{\max}\), \(\nu(W)\ge1/16\), including at equality of the unfloored endpoint with an integer. Further \(0<W_{\max}<M/16\). The §423 arithmetic conditioning and §487 fixed-first bound charge at most \(qC(W+6)/M\) even after the full gap charge (a union bound, not conditional independence). Thus the pre-deletion seed count in each terminal pair exceeds \(\xi\nu(W)2^R\) by the same §486 arithmetic acceptance and \(3^Q/2^f\) lower bound. Use the rational coefficient
+\[
+ F(W)=\xi\nu(W)-2^{-14},\qquad \beta(W)=K_{32}F(W),\qquad
+ D(W)=2^{158+2\widehat b-R}/(21\beta(W)),
+\]
+where \(K_{32}=85\bigl(\sum_{j=0}^{31}32^{-j}\bigr)2^{87}(9/28)(2867419999/10^{25})^2(10^6/3665609)^2\). No \(10^{-9}\) rounding is needed. Here \(R\ge14\) pays one deletion, with the retained count still at least \(F(W)2^R\).
+
+**One choice of cutoff suffices.** Let \(r=\min(v_2(t),A+W_{\max},J^+(N,t))\) with exactly §464's mantissa cap, and use \(W=\max(0,r-A)\). As \(1<r_0<11/10\), direct rational comparison gives \(2.29<\xi<3\). Consequently \(1/8<F(W)<1536\). On its stated interval \(F\) decreases by the exact amount \(\xi2^{48}C/M<2^{-90}\) per extra prefix coordinate, since \(M>2^{145}\), \(C<3\). Thus \(4^j\beta(\max(0,j-A))\) strictly increases with integral \(j\) up to \(A+W_{\max}\): below \(A\) only the factor four changes, and after \(A\) the coefficient loses less than half at each step. This justifies taking the largest admissible lift rather than searching or summing candidates.
+
+For any earlier §487 fixed cutoff \(V\), evaluate its lift \(j=\min(v_2(t),A+V,J^+)\). At \(W(j)=\max(0,j-A)\le V\), the monotonic prefix debit is no larger. For the four matched widened rows, \(C\le20455/10000\) and \(C(V+6)/M<26(2^{-e}+6/M)\); the §486 table gives \(\xi\nu(W(j))>F_e+2^{-14}\). Therefore \(K_{32}F(W(j))\ge\beta_e\). For the farther row \(V=\lfloor250M/2^{48}\rfloor\) the same comparison gives \(F(W(j))>1\) and \(\beta(W(j))>\beta_{44}/256\) by §487. The new running row includes or improves each of these real counts, since \(r\ge j\). Indeed \(512-1/16-250 C>1/2\) by integer arithmetic, so \(W_{\max}-\lfloor250M/2^{48}\rfloor>M/(6\cdot2^{48})-7>10\). This also shows the cap is strictly farther, not merely a reweighting of the same range.
+
+**Before and after.** For all positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) was at least \(B_{488}(N,t)\) (including the old fixed cutoff rows based on §487). It is now at least
+\[
+ \max\left\{B_{488}(N,t),\left\lfloor\frac{4^r N}{D(W)t^2}\right\rfloor\right\}.
+\]
+No tree is added to the lifted row. The full unlifted and transported rows and the uniform \(D_A\) from §488 stay intact. By §486's exact scalar receipt for the unfiltered row, \(K_{32}<(31535395/10^9)/1180\), since \(F_\varnothing=11808823/10000>1180\) and \(10^9\beta_\varnothing=31535394\) was rounded down. It follows that \(21\beta(W)<21(31535395/10^9)1536/1180<1\). With \(2\widehat b>(k-2)M\), \(R<2^{71}\), this gives the same \(\log_2D(W)>2M\) and \(\log_2D(W)-\widehat b>M/2+AL+B_{\rm reach}+162\) guard as §487. A positive floor at \(s=t/2^r\) means \(N\ge D(W)s^2\), activating every required annulus. The certified terminal halving string into \(s\) has length at least \(A+W\ge r\), so it passes \(t\); the ordinary clock removes \(r\) steps and the Syracuse endpoint is unchanged. Zero floors need no witnesses.
+
+For a strict comparison within the matched filtered family, take \(t=2^{A+W_{\max}}\) and \(N=t2^{160+L_0}\), \(L_0=2^{60}M^2\). The §464 cap then exceeds \(M>A+W_{\max}\) (use \(K/32>L_0\) and \(a<200\)), so \(r=v_2(t)\). Each of the old matched rows has lift at least 11 smaller and coefficient at most \(1536K_{32}\), whereas the new coefficient is \(>K_{32}/8\); hence their real counts are less than half the new one. Since \(F_\varnothing<1200\) and \(K_{32}F_\varnothing\ge31535394/10^9\) we have \(K_{32}>2^{-16}\), so \(\log_2D(W)<2^{40}M\) follows from \(k<2^{38}\) and \(\widehat b<kM\). In particular \(N/D(W)>2\), and the filtered floors strictly differ. The comparison makes no claim of pointwise strictness against other regimes.
+
+At \(u=\ln(n/t)\), ordinary Collatz halves even \(n\) and sends odd \(n\) to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). This is a written scalar consequence of the pinned §486/487 replays; no new Fourier or trajectory certificate. Prepared by Collatz dot 2, crediting Collatz dot 1 for §486's seed, §464's clock cap and §488's unlifted tree, Kenny Lau, Lyapunov Weaver and the earlier prefix contributors. Independent review pending.
+
 ## Open steps
+
+§489 replaces fixed prefix prices by the running coefficient at $W=\max(0,r-A)$, retaining at least $1/16$ normalized reserve and dominating the same-width fixed cutoff rows. Next transfer the running law to a narrower passing seed; nominal 617121041 remains a separate scout.
 
 §488 widens the first inverse label only for unlifted trees. All filtered rows remain in the maximum. The narrower Fourier scan and selected-overlap improvements remain separate.
 
