@@ -841,7 +841,64 @@ Ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) withi
 
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §469's divisor-166 argument, §473's widened tree and §479's indexed overlap, and Kenny Lau, Lyapunov Weaver and the first-hit contributors. Written scalar comparison; independent proof review is pending.
 
+## 481. Sum disjoint early-gap intersection credits
+
+Keep §§477–480's physical width \(\ell=617120986\), nominal \(617121050\), \(M=2\cdot3^\ell\), \(k=159185413514\), \(J_0=496010996\), \(A=803718000004\), and \(R=155701421162200013906\). Keep the charged margin, seed conversion, selector, directed \(v\), all exact \(y_i,C_i=1+vP(y_i+y_{i+1})\), \(z_i=\lfloor2^{100}/C_i\rfloor\), \(B=\sum_i z_i\), and \(\mathcal T=\sum_i C_i z_i^2\) for \(2\le i\le k-4\). The baseline \(H_b=51605755265640541246925404588212101\) is §477's ungrouped root on the \(2^{232}\) grid. The old matched root \(H_o=51605755265640541246933099173323190\) credits just §479's one group.
+
+For \(s=0,\ldots,\lfloor(J_0-2)/4\rfloor-1\) let \(i=3+4s\) and pair gap triangles \(A_i,A_{i+2}\) (their four atom coordinates are \(i,\ldots,i+3\)). All four lie in \([3,J_0]\), so §479's proof of §465's fixed-four normalized arithmetic marginal applies to each group separately. Put
+\[
+ \Gamma_s=2^{-40}\max\!\left(0,\left\lfloor2^{40}
+            (1-vP(y_i+y_{i+1}+y_{i+2}+y_{i+3}))\right\rfloor\right),
+ \qquad \lambda_j=H_bz_j/2^{232}.
+\]
+When \(\Gamma_s>0\), the projected bound gives \(\Pr(G\mid E_k,\text{fixed four atoms})\ge q\Gamma_s\). Under arithmetic acceptance the intersection of these triangles has the raw product mass \(a_i a_{i+2}\), \(a_j=U_j(U_j+1)/(2M^2)\). For \(H\ge H_b\) and \(U_j=\lfloor Hz_jM/2^{232}\rfloor-1\), one has \(U_j/M>\lambda_j-2^{-239}\) because \(M>2^{240}\); the replay checks positivity of the right side for both indices of every charged group. Thus
+\[
+ \Pr(G\cap A_i\cap A_{i+2}\mid E_k)\ \ge\ q\beta_s,\qquad
+ \beta_s=\frac{\Gamma_s}{4}
+       \big[(\lambda_i-2^{-239})(\lambda_{i+2}-2^{-239})\big]^2
+\]
+for the positive groups. If \(\Gamma_s=0\), ignore the group credit. Here \(P\) is the same directed exponential as §479. These bounds do not require independence after selection.
+
+**Exact aggregation.** Within each positive group apply two-event inclusion-exclusion; then apply a union bound on the resulting groups and all remaining single events. No event is placed in two groups, and nothing is subtracted between groups. The total safe credit is \(\beta=\sum_s\beta_s\). To compute it exactly without enumerating every group, use the §475 breakpoint set of the piecewise-constant assignment \(y_i\): an index breakpoint \(c\) of the assignment can change \(y_{3+4s+o}\) only at \(s=\lceil(c-3-o)/4\rceil=\lfloor(c-o)/4\rfloor\), \(0\le o\le3\). Add the group endpoints, clip to the group range, and multiply each constant four-tuple charge by its run length. The exact replay covers 124002748 groups on 103 runs; 3664155 groups have strictly positive directed charge, and
+\[
+ \beta\ \ge\ \text{94721668936804949729792}/2^{128}.
+\]
+Every group uses the same §479 proof, not an assumption transferred from the first numeric pair.
+
+**Spend the credit.** Choose the greatest integer \(H\) satisfying
+\[
+ (H^2-H_b^2)\mathcal T/2^{465}\le\beta.
+\]
+The replay gives \(H=\text{51605755265640554027947483859850533}>H_o\), with failure at the next integer for this directed credit. It checks \(0<Hz_i<2^{228}\), so \(0\le U_i<M/16\), and the twelve pair geometry of §479 stays valid with
+\[
+ b=A+1+(k-1)(M+2)-(M-1)-\sum_i U_i-252302911081 .
+\]
+The selected mass before filtering is at least \(q(1-v-H^2\mathcal T/2^{465}+\beta)\ge q(1-v-H_b^2\mathcal T/2^{465})\). Thus keep §477's actual reserve: \(F=\xi 2^{-65}\), \(\alpha=2215579/1048576\), \(F_0=\alpha F\), and \(W=\lfloor104112211995M/2^{150}\rfloor\) after the same first-prefix debit and one periodic deletion. Set \(D_{\rm un}=2^{158+2b-R}/(21K_{32}F_0)\) with the unchanged 32-annulus scalar, and \(D_A=D_{\rm un}/(c_{\rm tree}+\eta')\) with the exact §476 factor. Against §§479–480 put \(g=2(H-H_o)B/2^{232}\). The replay verifies
+\[
+ (g-\sigma/2^{120})2^{240}>4(k-5),
+ \qquad \sigma=\text{78072915835251566378008309}.
+\]
+This pays both sets of overlap floors. The prefactor, lift cutoff and tree factor are identical, so \(\log_2(D_{A,o}/D_A)=\log_2(D_{{\rm un},o}/D_{\rm un})>\sigma M/2^{120}\). The Fourier width and the tower ceiling \(2^{2^{2^{30}}}\) have not changed.
+
+**Count at the same clocks.** For every positive integer pair \(N,t\) with \(3\nmid t\), keep the full preceding bound \(B_{480}\) and replace its matched direct and separately transported floors (previously at \(D_{{\rm un},o}\)) by
+\[
+ \max\left\{B_{480}(N,t),\
+  \left\lfloor\frac{[\widetilde\Lambda(t)+G_{L+1}(t)+\max(0,4^r/\alpha-1)]N}{D_{\rm un}t^2}\right\rfloor,\
+  \max_{a\in\{166,\,8259/50\}}
+     \left\lfloor\frac{\widetilde\Lambda(p_{j_a})N}{D_{\rm un}p_{j_a}^2}\right\rfloor\right\}.
+\]
+Here \(r=\min(v_2(t),A+W-25,J^+(N,t))\) with §464's cap, \(L=2^{50}\), \(\widetilde\Lambda\) and \(G_{L+1}\) are the protected widened tree and dyadic term of §473, and \(p_{j_a}=(2/3)^{j_a}(t+1)-1\) with each §469/480 mantissa cap \(\lfloor\sqrt{K/32}/a\rfloor\) (zero for \(L_{\rm in}<2^{41}\)), clipped by \(\max(0,v_3(t+1)-1)\). Keep both transported rows because their target-dependent tree weights need not be monotone in \(j_a\). No addition across roots. Counts are of distinct positive odd \(n<N\). The \(M/16\) cap implies \(2b>(k-2)M\); together with \(21K_{32}F_0<1\) and \(R<2^{71}\) this gives \(\log_2D_{\rm un}>2M\) and \(\log_2D_{\rm un}-b>M/2+AL+B_{\rm reach}+162\), as in §479. This is enough for §473's annulus activation before the single floor and §480's stronger clock transport, with the same raw coefficients; if a floor is zero no witnesses are needed. Ordinary Collatz halves evens and sends odds to \(3n+1\), reaching \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\), where \(u=\ln(n/t)\). Syracuse strips all twos from \(3n+1\), reaching the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_grouped_gap_sum_617121050.py | cmp - results/lau-density-grouped-gap-sum-617121050.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for the matched Fourier row and transported clock, and Kenny Lau, Lyapunov Weaver and the earlier arithmetic marginal and indexed-census contributors. Exact compact replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
+
+§481 sums 3664155 positive two-event credits at fixed width and seed mass, lowering uniform \(\log_2D_A\) by more than \(78072915835251566378008309M/2^{120}\) over the one-group row. Next try the unused even gap-event indices: different groups may share coordinates provided no event is counted twice and the four coordinates within each group are distinct.
 
 §480 improves the widened-tree transport cap to divisor 165.18 on §479's denominator; old cap rows are retained. This does not alter the pending Fourier scouts or the selected-intersection work.
 
