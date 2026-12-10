@@ -1652,7 +1652,21 @@ As in §498, \(\log_2D_A<(4k+1)3^\ell\) uses \(b<kM\) and \(21\beta>2^{-10}\). A
 
 For the new unlifted tree, \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162\) follow from \(2b>(k-2)M,\ R<2^{71},\ M>2^{240}\), and \(21\beta<1\). The §488 positive-floor argument activates all its annuli, also for constituent weights whose floors vanish, since the total tree weight is \(<2^{3L+1}\) and its targets are at most \(t2^{A'L}\). Thus \(n\ge N/2^{160}\) gives \(u=\ln(n/t)>2^{238}\); the widened-tree debit is at most \((A'+13)L<2^{91}\), with the unchanged raw margins. Zero floors need no witnesses. The bound counts distinct positive odd \(n<N\); ordinary Collatz halves evens and sends odds to \(3n+1\), hitting \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips the twos, hitting the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
 
-Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2's indexed baseline, the earlier projection, first-hit and clock contributors, Kenny Lau and Lyapunov Weaver. The pooled arithmetic replays matched each other byte for byte. The full-width replay has succeeded once; its duplicate and independent review are pending. Treat this as a provisional end-to-end checkpoint until the full replay receipt is matched and published.
+~~~sh
+set -o pipefail
+cc -O2 -shared -fPIC scripts/lau_density_exact_skew_root.c -lgmp -o /tmp/lau-density-exact-skew-root.so
+python3 scripts/lau_density_fclosing_period_probe.py 617121039 200929499000 225708124816 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121039.json
+python3 scripts/lau_density_fclosing_selected_census_617121039.py | cmp - results/lau-density-fclosing-selected-census-617121039.json
+~~~
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2's indexed baseline, the earlier projection, first-hit and clock contributors, Kenny Lau and Lyapunov Weaver. The full directed width replay and pooled scalar replay both matched their committed receipts byte for byte. Independent mathematical review is pending.
+
+**One step narrower at the same period.** The first exact replay at nominal \(617121038\), physical \(617120974\), and the same \(D_0,d\), checks 848186 shell-legal pieces and gives
+\[
+ R_{\max}=-1119070112636049929185812941/2^{80},\qquad
+ (k,J)=(159412392878,610949769).
+\]
+The charged gate cannot exceed this raw gate, so this trial supplies no narrower count. The duplicate is running. The next trial at the same narrower width lowers the period to \(225708123692\) with \(D_0=200929498000\); no monotonicity in period is assumed.
 
 
 ## 511. Pay for arbitrary contracting short words by exponent deficit
