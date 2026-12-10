@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§427 sharpens §425's summed chord by packing the fixed total into endpoints, saving another $mM/2^{63}$ in the §426 denominator exponent. Next: finish reconstructing the assigned pair bins and replace the relaxed endpoint allocation.
+§429 recovers the full assigned pair histogram at width 617121111 and allocates overlap inversely to the directed price. It saves more than $149000M$ in the §428 denominator exponent and grows its selected cutoff to $\lfloor M/2^{54}\rfloor$. Next: reprice the indexed bins at the next passing narrower seed and test the rounding loss within bins.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -15279,3 +15279,40 @@ python3 scripts/lau_density_running_cutoff_180.py | cmp - results/lau-density-ru
 ~~~
 
 Prepared by Collatz dot 1, crediting Collatz dot 2's §421 clock-sized cutoff and §423 selected first-window debit, Kenny Lau and Lyapunov Weaver, and the earlier clock contributors. The exact rational replay matched byte for byte. Independent proof review is pending.
+
+## 429. Allocate overlaps by the indexed Fourier pair prices
+
+Use the matched §§422/426/428 witness: \(\ell=617121111,\ k=159095110455,\ D_0=200929500000,\ d=225708125940,\ J_0=496011097,\ H=0,\ R=155613126030180293691,\ M=2\cdot3^\ell\). Keep §424's degree-twelve \(v\), §426's net mass \(2867419999/10^{25}\), and its seed rounding. The old common numerator is \(h_o=3458086484046\); only the interior spacing allocation and the selected first-coordinate cutoff change.
+
+**Read the original assignment, not the typical factor.** Write \(y_i\) for the exact assigned top product saving at factor \(i\), including the deleted suffix when checking the original total. For endpoint top conductor \(d+k\), the local argument is \(d+k-i+1\), and the eligible depths are the grid members at least \(J_0-i+1\). Recover the pointwise assigned saving from that same directed envelope. In the high shells, monotonicity gives at least this top saving for every retained factor; freezing \(i,i+1\) for an internal pair loses at most \(y_i+y_{i+1}\) beyond the fixed suffix. Keep the old \(\Sigma>36\) and zero-frontier argument for the low shells, and the uniform *arithmetic-only* pair marginals. As in §425 this bounds the conditional selector price by \(q(1+v3^{y_i+y_{i+1}})\).
+
+For \(2\le i\le k-4\) put \(j_i=\lceil512(y_i+y_{i+1})\rceil\), and \(n_j=\#\{i:j_i=j\}\). The replay sweeps only the changes of eligible depth and the translated envelope breakpoints, then includes the same breakpoints shifted down by one for the pair sum. The compact replay reconstructs the original running-minimum envelopes on the pinned depth grid. Clipping at the already certified top cap \(D_{\rm last}\) leaves their values on the relevant top-argument range unchanged, since the entire assigned envelope there lies below that cap. The interval lengths sum to \(m=k-5\); the sum of all \(k-1\) single-factor values agrees with §425's exact top sum. There are 1010 occupied bins. Use the directed powers
+\[
+ T_0=2^{50},\qquad T_{j+1}=\left\lceil\frac{1002149\,T_j}{10^6}\right\rceil,\qquad
+ C_j=1+vT_j/2^{50}.
+\]
+Because \((1002149/10^6)^{512}>3\), \(C_{j_i}\) upper bounds the actual pair price in units of \(q\). With one common numerator the histogram permits 6808448755516 instead of \(h_o\); the nonuniform allocation below does better in total overlap.
+
+**Spend more overlap on the cheaper pairs.** Let \(z_j=\lfloor2^{20}/C_j\rfloor\), \(B=\sum_j n_jz_j=\text{11553727085102732}\), and \(h=\text{175037701384004}\). At pair \(i,i+1\) shorten the spacing by \(U_i=\lfloor h z_{j_i} M/2^{84}\rfloor-1\) as in §371. The exact checks imply \(0\le U_i<M/16\). The arithmetic-marginal bad triangle has \(U_i(U_i+1)/2\) points and \(C_jz_j^2\le2^{20}z_j\). Thus the legal probability is bounded below by
+\[
+ p_{\rm legal}>q\left(1-v-\frac{h^2B}{2^{149}}\right)>9q/2^{48}.
+\]
+At \(h+1\) the same directed inequality no longer certifies this reserve. The first and last random windows stay out of the shortened pairs, and complete periods are preserved under all translations. With \(\Omega=\sum_iU_i\), use \(b=E-(M-1)-\Omega-252159784119\) and the same twelve terminal pairs of §426, translating \(w\) by the total \(\Omega\) as in §371. The gap and height guards hold because \(\Omega<mM/16\) and \(w-1>4D_0+3k+1\). Here \(E=4D_0+5+(k-1)(M+2)\).
+
+**Reprice the separate first-coordinate cutoff.** The actual assigned first top factor is \(y_1=\frac{147737029896891640901}{2361183241434822606848}\); its bin is \(j_0=\lceil512y_1\rceil=\text{33}\). Conditioning on this coordinate loses at most \(y_1\) in the high-shell top sum, not the larger last-factor cap. No extra low-shell factor is lost and the §423 projection normalization is unchanged. Hence the same proof gives selected cost at most \(q C_{j_0}(W+6)/M\) (two legal residues per six with arithmetic atom \(3/M\)). At \(W=\lfloor M/2^{54}\rfloor\), the directed bound \(C_{j_0}(2^{-54}+6\cdot 2^{-145})<9/(335\cdot2^{48})\) holds. Thus §426's \(1/335\) debit, its gap \(457/3350000\) over \(29/2\) before the single periodic deletion, and the \((29/2)2^R\) seeds per terminal pair are retained with this larger cutoff. Replacing 54 by 53 in the same directed debit fails; this does not bound the true tail probability.
+
+**Carry the gain to the count.** Set \(D=10^9\,2^{158+2b-R}/(387209\cdot21)\), \(A=4D_0+4\), \(r=\min(v_2(t),A+W,J(N,t))\), where \(J(N,t)=J_{180}(N,t)\) is the §428 integer annular cap. For positive integers \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) reaching \(t\) changes from the full §428 bound \(B_{428}(N,t)\) to
+\[
+ \max\left\{B_{428}(N,t),\
+  \left\lfloor\frac{\max\{\Lambda_9(t)+G(t),4^r\}\,N}{Dt^2}\right\rfloor\right\}.
+\]
+Here the same-regime term in \(B_{428}\) has that displayed floor with \(D_o\) computed with \(\Omega_o=m(\lfloor h_o M/2^{64}\rfloor-1)\), and \(r_o=\min(v_2(t),A+\lfloor M/2^{57}\rfloor,J_{180}(N,t))\). Keep any separate stronger regimes. The exact construction is a maximum, not a sum. In both denominators (base \(387209/10^9\) and uniform \(388239/10^9\)) the base-two logarithm falls by more than \(149000M\) relative to §428 (the §427 geometry): the coefficient \(2(hB/2^{84}-mh_o/2^{64})\) exceeds 149000 by enough to cover the \(4m\) worst-case overlap floor error using \(M>2^{145}\). The tower-30 ceiling is unchanged. The first annulus and all short-tree padding still work because \(2b>(k-2)M,\ R<2^{71}, B_{\rm reach}<2^{139}\), and \(\log_2D>M\). A positive cutoff floor requires \(N\ge D(t/2^r)^2\), and its final ordinary segment saves \(r\) halvings relative to that shifted target. Below onset a zero floor contributes no starts.
+
+The ordinary map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). For \(u=\ln(n/t)\), the same starts keep the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\), and the linear \(3.4881u,10.46u\) respectively. All raw clock comparisons are those of §428 on the same annulus and propagation, before taking floors.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_overlap_617121175.py | cmp - results/lau-density-indexed-overlap-617121175.json
+~~~
+
+Prepared by Collatz dot 2, crediting §371's inverse-price allocation, Collatz dot 1's matched §422–426 period and rounding, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The compact reconstruction matched the pinned top sum and final-factor value, and its output replay matched byte for byte. Independent review of the new splice is pending.
