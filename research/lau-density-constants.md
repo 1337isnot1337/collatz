@@ -1625,6 +1625,35 @@ The lift replaces just the root's long cohort, and still starts in reverse at \(
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's transported trees and uniform census supplement, Kenny Lau, Lyapunov Weaver and the prior first-hit and clock contributors. This is a written splice of the existing censuses; independent review is pending.
 
+
+## 510. One narrower window closes at the nearby selector period
+
+The first directed replay at \(D_0=200929499000,\ d=225708124816,\ \delta_1=24778625816\), selector \((36,11747609622379394)\), twenty skews and the corrected §504 fine grid passes both propagation and the strict Fourier gate. The nominal width is \(617121039\) and the physical width is \(\ell=617120975\). It selects
+\[
+ (k,J,G)=(159293438346,496059200,417763802),\quad
+ \delta=S-k-d/2-103+G=\frac{40693114797717903359}{2^{79}}>0 .
+\]
+Here \(G=\lfloor J+P_J-S-B\rfloor\), using the exact last-factor debit
+\(B=3516023649609682634919531/2^{80}\), not a uniform charge of nine. The low-shell surplus is \(847804350656405528340062734762686770/2^{80}>36\); the scan checks \(848062\) shell-legal pieces. The same propagation keeps \(J_c=1431\), \(B_{\rm reach}<2^{139}\), \(Z_{\rm lo}\ge2.73086\cdot10^{-16}\), \(T_{\rm hi}\le4.098\cdot10^{-26}\), and net mass \(>2730859999/10^{25}\). The raw clock coefficients \(169.8074,438.9456\) and linear excess \(<10^{-12}\) are unchanged. This changes the selector period; it does not repair the old fixed-period plateau.
+
+**Matched pooled seed.** Set \(M=2\cdot3^\ell,\ m=k-5,\ A'=4D_0+4=803717996004,\ r_0=3^{67}/(4900000000\,2^{74})\). Keep §498's \(P=244148111/10^7\), now with \(P>3^B\) by the same directed logarithms. Put \(x=\delta L_-\), \(v=[r_0\sum_{i=0}^{16}x^i/i!]^{-1}\) with §435's lower logarithm \(L_-\). The assigned top savings before the last debit are \(p_*=328406441759216829803812848111600425/2^{80}\). The same pooled price \(T=m(1+v)+v(P^2-1)p_*/B\) gives
+\[
+ 1-v-\frac{h^2T}{2^{129}}>512/2^{48},\qquad h=144131224830 ,
+\]
+and the inequality fails at \(h+1\). In particular \(U=\lfloor hM/2^{64}\rfloor-1\) lies in \([0,M/16)\). The twelve endpoint pairs and one possible periodic deletion use the same bounds as §498, with \(w=A'+(k-2)(M+2)-mU\), so \(w-1>4D_0+3k+1\). The signed height is
+\[
+ b=A'+1+(k-1)(M+2)-(M-1)-mU-252474126389
+\]
+with the last integer exactly \(\lfloor k\log_2 3\rfloor\); in particular \(2b>(k-2)M\) and \(b<kM\). The arithmetic acceptance remains \((3/2)3^{-k}\) in the same count, with \(q>r_0^2 3^{-206}\). For \(Q=(k-2)\ell-k-206=98303321822658226848\), the exact log floor is \(f=155807078785236988060\) and \(Q\log_2 3-f>419/1000\). Since \((13370/10000)^{1000}<2^{419}\), the unfiltered seed coefficient before deletion exceeds \(10301707/10000+2^{-14}\) in units of \(2^R\), where \(R=k-2-48+f=155807078944530426356\). As \(R\ge14\), deletion leaves at least \(10301707/10000\) in those units. Applying §498's 32-annulus formula with the new net mass and rounding downward gives \(\beta=24952674/10^9\). Set \(D=2^{158+2b-R}/(21\beta)\).
+
+**Uniform count and comparison.** Keep the full preceding maximum, including §507's even lift and §509's ordinary-nonperiodic unions at their old base. For all positive integers \(N,t\) with \(3\nmid t\) add the unlifted protected-tree row with labels \(1\le e<A'\) and depth \(L=2^{50}\), using §488's deletion convention, at the new \(D\). The finite paths certifying \(c_{\rm new}=c^++\epsilon\) in §§484, 488, 492 and 508 use only labels \(\le36<A'\), so all survive in the new tree with the same branch-deletion lower bound. The uniform floor therefore changes from \(\lfloor N/(D_{A,o}t^2)\rfloor\) to \(\lfloor N/(D_A t^2)\rfloor\), where \(D_{A,o}=D_f/c_{\rm new}\) and \(D_A=D/c_{\rm new}\). No old target-dependent row with larger label limit is removed or asserted unchanged at the new base.
+
+As in §498, \(\log_2D_A<(4k+1)3^\ell\) uses \(b<kM\) and \(21\beta>2^{-10}\). At \(\ell+1\), \(k_o=159293816134\) and the old indexed \(U_i<M_o/16\) give \(b_f>(7/8)(k_o-2)M_o\), \(M_o=2\cdot3^{\ell+1}\). Using \(R_o<2^{71}\) and \(21\beta_f c_{\rm new}<2\) gives \(\log_2D_{A,o}>3(k_o-2)3^{\ell+1}\). The exact integer check \(2(4k+1)<9(k_o-2)\) then proves \(\log_2D_A<\tfrac12\log_2D_{A,o}\). The floors can coincide at small \(N\); they strictly differ whenever the real arguments differ by at least one. The tower ceiling stays \(2^{2^{2^{30}}}\).
+
+For the new unlifted tree, \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162\) follow from \(2b>(k-2)M,\ R<2^{71},\ M>2^{240}\), and \(21\beta<1\). The §488 positive-floor argument activates all its annuli, also for constituent weights whose floors vanish, since the total tree weight is \(<2^{3L+1}\) and its targets are at most \(t2^{A'L}\). Thus \(n\ge N/2^{160}\) gives \(u=\ln(n/t)>2^{238}\); the widened-tree debit is at most \((A'+13)L<2^{91}\), with the unchanged raw margins. Zero floors need no witnesses. The bound counts distinct positive odd \(n<N\); ordinary Collatz halves evens and sends odds to \(3n+1\), hitting \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips the twos, hitting the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\).
+
+Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2's indexed baseline, the earlier projection, first-hit and clock contributors, Kenny Lau and Lyapunov Weaver. The pooled arithmetic replays matched each other byte for byte. The full-width replay has succeeded once; its duplicate and independent review are pending. Treat this as a provisional end-to-end checkpoint until the full replay receipt is matched and published.
+
 ## Open steps
 
 §509 extends the target union by using ordinary first-hit uniqueness and deduplicating the long dyadic cohort. The uniform denominator and clocks are unchanged.
