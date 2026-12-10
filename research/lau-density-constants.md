@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§419 retains §416's census after deleting a first-coordinate prefix of size $2^{18}\lfloor\sqrt M\rfloor$, improving the even-target transfer past §417's residue cap at the same clocks. The next restriction is the shift in the accelerated clock; check whether a running cutoff can exploit larger $u$ without lowering the coefficient.
+§421 keeps §420's denominator and both clocks with a running even-target cutoff, saturating at a first-window prefix of $\lfloor M/2^{388}\rfloor$. Next: replace the arithmetic-only debit by a sharper accepted-and-selected marginal or build a disjoint cohort beyond the cutoff.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -14961,3 +14961,51 @@ python3 scripts/lau_density_fclosing_skew_census_617121190.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau and Lyapunov Weaver for the explicit density construction, Collatz dot 2 for the matched phase and first-window transfer, and earlier centered-propagation and fixed-suffix contributors. The exact GMP-bracket run produced the committed receipt and the scalar replay matched byte for byte. Independent review of the composition is pending.
+
+## 421. A running even-target cutoff at the matched clocks
+
+Work on §420's passing \(\ell=617121126,\ k=159157580131,\ D_0=200929550000,\ H=0,\ R=155674232267410885443\), with its \(b\) and mass unchanged. Put \(A=4D_0+4\), \(M=2\cdot3^\ell\), \(D=10^7\,2^{158+2b-R}/(9791\cdot21)\), and \(W_*=\lfloor M/2^{388}\rfloor\). Let \(B_{420}(N,t)\) be §420's full pointwise count, including the maximum with its wider predecessor. Define
+\[
+ L=\left\lfloor\log_2\!\frac{N}{32768t}\right\rfloor,\qquad
+ J(N,t)=\begin{cases}
+ 0,&L<2^{41},\\
+ \bigl\lfloor\sqrt{L(\lfloor\log_2 L\rfloor-1)}/280\bigr\rfloor,&L\ge2^{41},
+ \end{cases}
+ \qquad r=\min\{v_2(t), A+W_*, J(N,t)\}.
+\]
+Each floor defining \(J\) can be taken by an integer comparison or square root. For every pair of positive integers \(N,t\) with \(3\nmid t\), the count of distinct positive odd \(n<N\) reaching \(t\) improves from
+\[
+ B_{420}(N,t)\quad\longrightarrow\quad
+ \max\left\{B_{420}(N,t),\,\left\lfloor\frac{4^rN}{Dt^2}\right\rfloor\right\}.
+\]
+The two bounds are applied separately and are not added. The map \(C\) halves evens and sends odds to \(3n+1\); \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). For \(u=\ln(n/t)\), the two sublinear clocks remain \(\lfloor u/\ln(4/3)+170\sqrt{u\ln u}\rfloor\) and \(\lfloor3u/\ln(4/3)+439\sqrt{u\ln u}\rfloor\) in accelerated and ordinary order, and the same starts also keep the separate linear floors \(\lfloor3.4881u\rfloor,\lfloor10.46u\rfloor\).
+
+**Full arithmetic cutoff.** In each of the twelve §420 terminal pairs, spend the §419 arithmetic-only bound \(6W_*/M\le6/2^{388}\). The exact comparison
+\[
+ 60000\cdot3^{206}\cdot2^{48}<9\cdot2^{388}
+\]
+makes this smaller than \((9q/2^{48})/10000\), since \(q>3^{-206}\). The same pre-deletion coefficient \( (9999/10000)(27/2)(5/3)\) has the same gap \(391/4000\) above \(112/5\). It pays for deleting the single periodic seed, so the new filtered seed counts still give the same §420 base floor and annuli. In particular this is not a uniformity claim about the selector under the cutoff. A dyadic debit budget with \(2^{387}\) fails the displayed arithmetic comparison; that failure does not exclude a sharper count.
+
+**Use the annular clock.** Apply this filtered base census at \(s=t/2^r\). If the floor is zero, there are no witnesses to check. When \(r=0\) the new floor is already covered by \(B_{420}\), since \(\Lambda_9(t)\ge1\). In the remaining case \(N\ge Ds^2\), so the census annuli apply and \(n\ge N/32768\). All these words have first exponent at least \(A+W_*\) into \(s\); their ordinary paths pass \(t\) exactly \(r\) halvings before the designated visit to \(s\). The number of accelerated steps to the odd part is unchanged. Write \(v=\ln(n/s)=u+r\ln2\), \(f(x)=\sqrt{x\ln x}\). Now \(L\ge2^{41}\) and \(u\ge L\ln2>L/2\ge2^{40}\). Also \(\ln u>(\lfloor\log_2 L\rfloor-1)/2\). Thus \(r\le f(u)/140\), and \(r\le u/1000\) as well, since \(\ln x\le\sqrt{x}\) for \(x\ge1\) gives \(f(u)/u\le u^{-1/4}\le2^{-10}\). For \(x\ge u\) it likewise gives \(f'(x)\le\sqrt{\ln x/x}\le2^{-10}<1/1000\).
+
+Use \(\eta=\ln(4/3)>31/108\), \(\ln2<7/10\), and \(\epsilon=10^{-12}\). Let \((q_c,C,C_0,c_{\rm lin},d_c)\) be \((1,170,169.81,3.4881,0)\) or \((3,439,438.95,10.46,1)\); \(d_c\) is the ordinary-step saving per halving, zero for the accelerated map. The §420 raw upper bound after moving its target to \(t\) is at most its \(u\)-version plus
+\[
+ [(108q_c/31+C_0/1000)7/10-d_c]r
+ \quad\text{or}\quad
+ [(108q_c/31+\epsilon)7/10-d_c]r
+\]
+in the sublinear and linear forms respectively. The exact rational comparisons
+\[
+ 140(C-C_0)>(108q_c/31+C_0/1000)7/10-d_c,\qquad
+ 1000(c_{\rm lin}-108q_c/31-\epsilon)>(108q_c/31+\epsilon)7/10-d_c
+\]
+therefore cover the extra terms before taking integer floors. Having a shorter final ordinary segment matters in the first inequality. For the constants, \(\ln2>1/2\) follows by integration of \(1/x\) on \([1,2]\), and \(\exp(7/10)>2\) from its first four Taylor terms. The inequality \(\ln x\le\sqrt x\) follows from maximizing \(\ln x/\sqrt x\) at \(x=e^2\).
+
+**An explicit onset for the saturated improvement.** With \(U_*=280^2(A+W_*)^2\), \(N\ge32768t\,2^{U_*}\) implies \(L\ge U_*\) and \(J(N,t)\ge A+W_*\). It is a sufficient onset, not an optimized one. The old wider seed's \(W_o=2^{18}\lfloor\sqrt{2\cdot3^{617121136}}\rfloor\) satisfies \(W_o\le 2^{26}\sqrt M\), whereas \(W_*\ge M/2^{389}>2^{26}\sqrt M\) since \(M>2^{1000}\). For example, take \(t=2^{A+W_o+2}\); the exponent is even so \(G(t)=0\), and the old nine-level factor is below \(2^{30}\). At the saturated onset the new coefficient is strictly greater than either previous coefficient because \(D<D_o\) by the §420 denominator comparison (rounding from uniform to base multiplies by a factor in \([1,2)\)). For sufficiently large \(N\) the floors strictly differ. The clock, not arithmetic mass, dictated §419's smaller cutoff; this argument does not extend past the first-window mass budget or improve the all-target denominator.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_running_even_cutoff.py | cmp - results/lau-density-running-even-cutoff.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1's §420 matched period and cutoff arithmetic, Kenny Lau, Lyapunov Weaver, and the finite-conductor, phase, and short-tree contributors. The focused directed arithmetic replay matched byte for byte; independent review of the transfer is pending.
