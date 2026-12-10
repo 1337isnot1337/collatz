@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $1237\cdot21/(1000t^2 2^{158+2b-R})$ at `170 / 439` (§395), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with a shared overshoot phase |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $319\cdot21/(250t^2 2^{158+2b-R})$ at `170 / 439` (§396), with physical width $617124936$ and $H=0$ | matched skew and Fourier suffix with refitted shared-phase tangents |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -363,7 +363,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§394 shares the earlier overshoot phase across finite delays. Next, optimize the tangent anchors at a common phase mixture and tighten the bin-local survival envelope.
+§396 refits the shared-phase tangents and bounds the remaining fixed-table optimization gap by $1/500$. Next: reselect globally valid cutoff recipes under a reference mixture or tighten the bin-local survival envelopes.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13721,3 +13721,45 @@ python3 scripts/lau_density_shared_overshoot_phase.py | cmp - results/lau-densit
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the centered propagation and shared-phase endpoint, and the earlier finite-partition and fixed-suffix contributors. The matched propagation/Fourier and scalar receipts were replayed byte for byte; the scalar uses the pinned §394 shared-phase endpoint. Independent review of the new splice is pending.
 
+## 396. Refit the shared-phase tangents to a reference mixture
+
+Keep §394’s exact 96 phase bins, low-record table, globally fixed cutoff recipes and the analytic tail of §390. Let \(Y_{ji}=y_{ji}/2^{60}\) be the same directed bin charges after the high-record complement has been added. The actual phase law \(p_i\) is arbitrary and shared across all delays. A separate reference law \(\lambda\), used **only** to choose positive tangent anchors, has denominator \(2^{20}\) and nonzero integer weights
+\[
+ (i,2^{20}\lambda_i)=(21,373474),(24,10389),(26,164322),(54,19703),
+ (71,6344),(85,194098),(92,15984),(93,264262).
+\]
+For every nonconstant row, set \(T_j=\max(1,\lceil(\sum_i\lambda_i y_{ji})^{1/3}\rceil)\), \(\tau_j=T_j/2^{20}\). With \(A\) the sum of the old directed constant charges, the exact attempted inequality is
+\[
+ \sum_{j=0}^{640}(D_j^s)^{1/3}
+ \le A+\max_i\sum_{\text{nonconstant }j}
+       \frac{2T_j^3+y_{ji}}{3T_j^2\,2^{20}}.
+\]
+Indeed, apply concavity at \(\tau_j\) to the row average under \(p\); the resulting bound is linear in \(p\), so its maximum is attained at a bin. No asserted relationship between \(p\) and \(\lambda\) is needed. In particular, replacing \(p\) by \(\lambda\) directly in the bound would not be justified. The replay computes the anchor by an integer ceiling on the mixture numerator followed by the integer cube-root ceiling; this gives the same anchor since every integer cube is integral. The factor \(2^{16}\) in the replay gives upward tangent rounding to ticks of \(2^{-36}\).
+
+The maximum occurs in bin 85, \([277/288,139/144]\), and the finite upper bound falls from \(917456867993/8589934592\) to \(449328572129/4294967296\). To assess remaining room with these fixed rows, evaluate the synthetic relaxation \(A+\sum_j(\sum_i\lambda_iY_{ji})^{1/3}\) from below: use \((T_j-1)/2^{20}\) and reserve at most \(641\cdot2^{-20}\) when replacing directed constant roots by exact ones. The directed upper is within \(1/500\) of this lower bound on the **fixed-table relaxation**, not on the actual stopped shell. Thus large further improvements on these rows need more than retuning tangent anchors. Adding the unchanged \(j\ge641\) tail gives \(S<104653/1000\) and \(3S^3<2^{24}z^3\), \(z=294797/500000\).
+
+Use §386’s ladder parameters and §394’s weak-endpoint transfer with \(w_0=237/250,\ L=19237/5000\) and \(a=(53/100)8(125992105/10^8)(L/4)z\). Exact arithmetic gives \(2^8zL>50\), \((1+1/L)^3<2\) and
+\[
+ \max\{a w_0+(16851/20000)w_0^{-3},
+ (951/1000)a w_0+(481/500)w_0^{-3}\}<K=96523/25000.
+\]
+The small-barrier case still follows from \(Kw_0^3>1\). Thus \(K_{\rm weak}<K\,2^{33}\). For §395’s matched mass and first-hit factor, the unchanged three-annulus scalar gives
+\[
+ 85(374/10)(1057/1024)2^{87}(9/28)(107960/10^{19})^2/K^2>319/250 .
+\]
+
+For every positive integer \(N,t\) with \(3\nmid t\), the lower count of distinct positive odd \(n<N\) reaching \(t\) improves on that same seed from
+\[
+ \left\lfloor\frac{1237\cdot21N}{1000t^2\,2^{158+2b-R}}\right\rfloor
+ \ \longrightarrow\
+ \left\lfloor\frac{319\cdot21N}{250t^2\,2^{158+2b-R}}\right\rfloor .
+\]
+Here \(\ell=617124936,\ k=158659905395,\ D_0=200931000000,\ d=225709810920,\ H=0,\ M=2\cdot3^\ell,\ U=\lfloor2046548M/2^{48}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-251470000419,\ R=155188407819754475006\). With \(D_A=250\,2^{158+2b-R}/(319\cdot21)\), below \(N=tD_A\) the new quotient is \(<1/t\); at or above onset \(N/32768>t2^{b+B_{\rm reach}}\) follows as in §395 from \(b>(k-2)M/2,\ R<2^{71},\ B_{\rm reach}<2^{139},\ M>2^{145}\) and \(319/250<2^2\). The three right-open annuli begin at \(N/32768,N/1024,N/32\). Ordinary \(C\) halves evens and sends odds to \(3n+1\); accelerated \(S(n)=(3n+1)/2^{v_2(3n+1)}\) reaches the odd part of \(t\). For \(u=\log(n/t)\) the same floors hold, \(u/\log(4/3)+170\sqrt{u\log u}\) accelerated and \(3u/\log(4/3)+439\sqrt{u\log u}\) ordinary, as well as \(\lfloor3.4881u\rfloor,\lfloor10.46u\rfloor\). The denominator falls by the factor \(1276/1237\); the rounded tower-30 ceiling and all separate stronger regimes stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_shared_overshoot_phase.py | cmp - results/lau-density-shared-overshoot-phase.json
+python3 scripts/lau_density_refit_phase_tangents.py | cmp - results/lau-density-refit-phase-tangents.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the matched propagation, Fourier and first-hit inputs of §395. The phase-table refactor preserves §394’s original receipt byte for byte. Independent review of this refit and splice is pending.

@@ -10,7 +10,7 @@ from lau_density_quadratic_record import powers, ceilcbrt, overshoot_certificate
 SCALE = 4
 
 
-def certificate():
+def phase_data():
     beta, cut_count, maximum=overshoot_certificate()
     Q,J,Kmax=2**60,640,128*SCALE
     pmax=(71*Q+49)//50
@@ -69,6 +69,8 @@ def certificate():
     hi=[F(2*bins+i+1,3*bins) for i in range(bins)]
     phased=[ceilcbrt(min(record_charge(pmax),upper_w[0]))<<(36-20)]*bins
     unphased=phased[0]>>(36-20)
+    table=[]
+    constants=phased[0]
     for m in range(J):
         pm=P3[m]
         G=lo2[m]
@@ -94,12 +96,14 @@ def certificate():
         T=ceilcbrt(upper)
         unphased+=T
         if k==0:
+            constants+=T<<(36-20)
             for j in range(bins):
                 phased[j]+=T<<(36-20)
             continue
         if not T:
             assert upper==0
             continue
+        line=[]
         common=3*T*T
         C=2*T**3
         for i,(l,h) in enumerate(zip(lo,hi)):
@@ -113,8 +117,17 @@ def certificate():
                 z=row[k]*new/old
                 best=max(best,-((-z.numerator)//z.denominator))
             Y=H+(num*best+denom-1)//denom
+            line.append(Y)
             term=(((C+Y)<<(36-20))+common-1)//common
             phased[i]+=term
+        table.append(line)
+    return table, constants, phased, unphased, lo, hi
+
+
+def certificate():
+    _, _, phased, unphased, lo, hi=phase_data()
+    WQ=1<<36
+    bins=len(phased)
     val=F(max(phased),WQ)
 
     assert F(unphased,2**20)==F(123553687,1048576)
