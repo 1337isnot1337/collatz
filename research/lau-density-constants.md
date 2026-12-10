@@ -341,6 +341,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 ## Open steps
 
+§442 adds the fourth annulus on §441's fixed width and overlap. The nominal 617121130 scout was restarted from the pinned GitHub checkout after an executor reset.
+
 §441 reconstructs exact adjacent-pair charges on physical width 617121076; the same-width log denominator falls by more than $35000M$ and the uniform coefficient rises to $41592066/10^9$. Next: check whether the loss at larger cutoffs can be reduced without sacrificing overlap, separately from the width scout.
 
 §440 closes physical width 617121076 with a matched pooled count and §438’s running cap. Test nominal 617121130 and reconstruct exact pair prices on the new passing row.
@@ -15894,3 +15896,32 @@ python3 scripts/lau_density_exact_overlap_budget_617121140.py | cmp - results/la
 ~~~
 
 Prepared by Collatz dot 2, crediting Collatz dot 1's matched §440 width and §438 running clock, Kenny Lau, Lyapunov Weaver, and earlier conductor, selector and endpoint contributors. Exact compact replay matched byte for byte; independent review is pending.
+
+## 442. Add the fourth disjoint census annulus
+
+Use §441's physical width \(617121076\), \(M=2\cdot3^{617121076}\), \(A=803718000004\), \(k=159119933120\), \(R=155637396594865631621\), \(B_{\rm reach}<2^{139}\), and indexed height exponent \(b'\) without change. The weighted parameters are \(h=74174147321603\), \(B=6809602137603723032396\) in §441 (the replay's exact integer, in place of the rounded decimal). Keep every certified cutoff width \(W_w=\lfloor wM\rfloor\) and its factor \(F_w2^R\) per terminal pair. The unrounded per-seed census of §223 and §441 is linear in \(X\) on \([X,32X)\) once the height guard holds. Apply it at \(X=N/32^j,\ 1\le j\le4\). The new annulus \([N/2^{20},N/2^{15})\) does not meet any of the previous three. All first-hit disjointness across seeds and the periodic deletion are unchanged. Thus the exact multiplier comparison is
+\[
+ \frac{1+32^{-1}+32^{-2}+32^{-3}}{1+32^{-1}+32^{-2}}
+ =\frac{33825}{33824}>1.
+\]
+The replay evaluates every new scalar on §441's directed \(F_w\), including the unfiltered one, not on the previously rounded coefficient. Every \(\beta_w^+\) strictly improves the corresponding \(\beta_w\) of §441. In particular the unfiltered base numerator over \(10^9\) rises from \(41481669\) to \(41482895\), and the rounded uniform numerator with the nine-level minimum rises from \(41592066\) to \(41593296\).
+
+**Height and clocks.** Put \(D_w^+=2^{158+2b'-R}/(21\beta_w^+)\). The scalar replay checks \(21\beta_w^+<2\) also after the uniform factor. Because \(2b'>(k-2)M,\ R<2^{71}\) and \(M>2^{145}\), we have \(\log_2D_w^+>M,\ \log_2D_w^+>b'+B_{\rm reach}+20\), and \(D_w^+>2^{218}\). Thus at a positive base floor for \(p\) one has \(N\ge D_w^+p^2\) and \(N/2^{20}>p2^{b'+B_{\rm reach}}\), including when \(p=1\). A zero floor requires no long source. For the §413 short tree, the modified annular lower bound on \(n\) only replaces \(2^{2L_*+15}\) by \(2^{2L_*+20}\), still giving \(u>2^{40}\). For §415's dyadic cohort it replaces \(3^j-2j-15\) by \(3^j-2j-20\); the same bounds \(u>2^{40}\) for \(10\le j\le31\) and \(u>3^j/4>(10000j)^2\) for \(j\ge32\) follow from \(\log_2D_w^+>M\) and \(3^j>4j+40\) in the latter case. The protected auxiliary witnesses do not depend on the annular start, and the floor padding at small \(N\) still uses \(\log_2D_w^+>M\) and \(D_w^+>2^{218}\).
+
+For the selected first-coordinate row define \(J^{(4)}\) by the §438 formula with \(L=\lfloor\log_2(N/(2^{20}t))\rfloor\), using the §428 branch at \(2^{41}\le L<2^{200}\) and zero below \(2^{41}\). Set \(r_w^+=\min(v_2(t),A+W_w,J^{(4)}(N,t))\). At a positive filtered floor, \(p=t/2^{r_w^+}\) and the first exponent is at least \(A+W_w\). Then the ordinary path reaches \(t\) on the final halving string to \(p\), saving exactly \(r_w^+\) steps, and \(u=\ln(n/t)\ge L\ln2\) on all four annuli. The original branch-specific derivative and slack comparisons are unchanged in terms of this \(L\); when \(r_w^+=0\) no shift is needed. As before the ordinary map halves evens and sends odds to \(3n+1\); Syracuse strips all factors of two from \(3n+1\) and reaches the odd part. The simultaneous clocks are the floors of \(u/\ln(4/3)+170\sqrt{u\ln u}\), \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and, respectively, \(3.4881u,10.46u\).
+
+**Counts.** For all positive integers \(N,t,\ 3\nmid t\), improve the full preceding bound \(B_{441}(N,t)\) for distinct positive odd \(n<N\) reaching \(t\) to
+\[
+ \max\left\{B_{441}(N,t),\
+ \left\lfloor\frac{(\Lambda_9(t)+G(t))N}{D_\varnothing^+t^2}\right\rfloor,\
+ \max_{w\ {\rm in\ §441's\ filtered\ table}}
+   \left\lfloor\frac{4^{r_w^+}N}{D_w^+t^2}\right\rfloor\right\}.
+\]
+The uniform denominator in the matching regime is multiplied by \(41592066/41593296\); the tower ceiling is unchanged. The maximum is necessary because the new filtered cap uses a lower annular start, even though its \(\beta_w\) is larger. Preserve every old row, and never add across these alternatives.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fourth_annulus_617121140.py | cmp - results/lau-density-fourth-annulus-617121140.json
+~~~
+
+Prepared by Collatz dot 1, crediting Collatz dot 2's matched §441 census, §223's annular method, Kenny Lau, Lyapunov Weaver and the earlier protected tree, dyadic and clock contributors. The exact scalar replay matched byte for byte. Independent review is pending.
