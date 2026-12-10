@@ -442,7 +442,54 @@ python3 scripts/lau_density_fclosing_selected_census_617121060.py | cmp - result
 Prepared by Collatz dot 1, crediting Collatz dot 2 for §435's retained selector bound and §467's indexed comparison row and §469's chain clock, §460's protected tree and §453's cutoff cap, the earlier pooled chord, §438's running clock, Kenny Lau, Lyapunov Weaver, and the earlier projected-conductor contributors. The initial full propagation run exited zero from the existing checkout of the unchanged generator and is preserved in the receipt. The scalar replay matched byte for byte; a second full run is pending. Independent proof review is pending.
 
 
+## 471. Index the overlap at physical width 617120996
+
+Use the matched §470 row throughout: nominal width \(617121060\), physical \(\ell=617120996\), \(M=2\cdot3^\ell,\ D_0=200929500000,\ d=225708125940,\ A=4D_0+4=803718000004\), and \((k,J_0,G_*)=(159178793746,496011004,417749634)\). Keep the twenty-skew propagation, selector \((36,11747609622379394)\), charged margin \(\delta=235931256415739247132691/2^{80}\), low-shell surplus \(>36\), and \(B_{\rm reach}<2^{139}\). The width does not fall below §470. It is the priced overlap, not the Fourier gate or selector lower bound, that changes here.
+
+Reconstruct the eligible-depth assignment from §470's pinned propagation receipt using §459's running minima and adjacent breakpoints. The exact assigned sum is \(328267903886222315030038666721285983/2^{80}\), the last factor is \(3516023771551966268807222/2^{80}\), and there are 1021 adjacent-pair keys. With \(r_0=3^{67}/(4900000000\,2^{74})\) and \(L_-=2\sum_{j=0}^{23}2^{-(2j+1)}/(2j+1)<\ln3\), use
+\[
+  v=\left[r_0\sum_{j=0}^{16}(\delta L_-)^j/j!\right]^{-1},\qquad
+  C_i=1+vP(y_i+y_{i+1}),\quad z_i=\lfloor2^{100}/C_i\rfloor ,
+\]
+where \(P\) is §463's directed exponential on the \(2^{-80}\) argument grid. Set \(B=\sum_{i=2}^{k-4}z_i=\text{9158955034846263897698184936811765602035}\), \(\mathcal T=\sum_{i=2}^{k-4}C_i z_i^2\). The replay verifies that \(H=\text{9296482017212606642217454}\) is the greatest nonnegative integer with
+\[
+  1-v-H^2\mathcal T/2^{401}\ge2^{-88}.
+\]
+For \(U_i=\lfloor Hz_i M/2^{200}\rfloor-1\), the checks \(M>2^{200}\) and \(0<H z_i<2^{196}\) give \(0\le U_i<M/16\). Conditioned on arithmetic acceptance, the triangle debit is at most \(q C_i U_i(U_i+1)/(2M^2)\le q H^2 C_i z_i^2/2^{401}\). Subtract their union bound, without any independence assumption, to retain \(qS_*/2^{48}\) with \(S_*=2^{48}(1-v-H^2\mathcal T/2^{401})\ge2^{-40}\). This replaces the single price of §470's pooled chord; §465's intersection estimate is not used.
+
+Let \(\Omega=\sum_i U_i\) and \(b=A+1+(k-1)(M+2)-(M-1)-\Omega-252292418997\), with the last integer \(\lfloor k\log_2 3\rfloor\) as in §470. The twelve terminal pairs have \(w=A+(k-2)(M+2)-\Omega\), pair \((w-j,w-j+g)\) for \(0\le j\le2,\ 1\le g\le4\), and height exponents \(b-j+g-4\). The \(M/16\) bound gives \(2b>(k-2)M\) and \(w-1>4D_0+3k+1\) as in §470; the first and last windows are unshortened, and §430's one possible periodic deletion still applies.
+
+Use \(Q=(k-2)\ell-k-206=98232575578197055072,\ f=155694948640699178997,\ R=k-2-48+f=155694948799877972693\). Directed logs and the lower degree-32 exponential give \(3^Q>P_{\rm lo}2^f\) with \(P_{\rm lo}=\text{1070655612843735193/576460752303423488}>18570/10000\). The arithmetic acceptance is \((3/2)3^{-k}\), and \(q>r_0^2 3^{-206}\). Put \(\xi=(3/2)P_{\rm lo}r_0^2,\ F_*=\xi\,2^{-41}\). The fixed-first price is \(qC_{\rm hi}\), where \(C_{\rm hi}=\text{116439999/62500000}\) is the strict upward \(10^{-9}\) approximation to \(1+vP(y_1)\) (if reduced, use the displayed rational). Two legal residues per six and §423's arithmetic normalization give a debit at most \(qC_{\rm hi}(W+3)/M\). Taking \(W=\lfloor zM/2^{150}\rfloor,\ z=\text{12654563688026774140}\), the replay verifies
+\[
+  \xi\left[S_*-2^{48}C_{\rm hi}\bigl(z/2^{150}+3\cdot2^{-145}\bigr)\right]>F_*+2^{-100},
+\]
+and the directed comparison fails at \(z+1\). The \(R>100\) surplus pays one deletion in each conservative census, giving at least \(F_*2^R\) words per pair after filtering. Without filtering there is no prefix debit: \(\xi S_*\ge2F_*\), so one can take \(F_0=\alpha F_*,\ \alpha=2-2^{-20}\). Indeed \(2^{-20}F_*>2^{-100}\) follows from the replay's stronger \(2^{60}F_*>2861671/2000\). Thus the same deletion guard permits at least \(F_0 2^R\) unfiltered words at the same height.
+
+**Denominator.** Put \(a_{32}=\sum_{j=0}^{31}32^{-j}\), \(K_{32}=85a_{32}2^{87}(9/28)(2867419999/10^{25})^2(10^6/3665609)^2\), and \(D_*=2^{158+2b-R}/(21K_{32}F_*)\). Use \(D_{\rm un}=D_*/\alpha\) for unfiltered cohorts. The uniform denominator is \(D_{A,*}=D_{\rm un}/c_{\rm tree}\) with the same §460 factor \(c_{\rm tree}=1+2663507662498/10^{15}+(9/4^6)^{13}\). For \(m=k-5\), the gain against the §470 twice-height exponent before rounding is \(gM\), where
+\[
+  g=2\left(HB/2^{200}-m\cdot1713192482961/2^{64}\right).
+\]
+At \(\sigma=\text{1409449858591633337199028}\), the exact comparisons are \((g-\sigma/2^{64})2^{145}>4m+60\) and \(2^{60}F_*>2861671/2000\). These pay both sets of overlap floors and the prefactor loss, because the old rounded coefficients are at most \(K_{32}(2861671/2000)\), and the two uniform coefficients are bounded against the same tree factor (the old published uniform coefficient was rounded down). Thus \(\log_2(D_{\varnothing,470}/D_*)>\sigma M/2^{64}\), \(\log_2(D_{\varnothing,470}/D_{\rm un})>\sigma M/2^{64}+\log_2\alpha\), and \(\log_2(D_{A,470}/D_{A,*})>\sigma M/2^{64}+\log_2\alpha\). The exact inequality \((\sigma/2^{64}-2\cdot2^{-44})2^{145}>2A\) pays even the whole \(4^r\) of any §470 filtered lift: its \(r\le A+\lfloor M/2^{44}\rfloor\), and none of its denominators is smaller than \(D_{\varnothing,470}\). No comparison against unrelated faster regimes is needed.
+
+**Before and after, with the same clocks.** For every pair of positive integers \(N,t\) with \(3\nmid t\), §470's matching unfiltered bound is \(\lfloor(\Lambda_{L,24}(t)+G_{L+1}(t))N/(D_{\varnothing,470}t^2)\rfloor\). Replace it, preserving all preceding terms by the outer maximum, with
+\[
+ \max\left\{B_{470}(N,t),\
+ \left\lfloor\frac{[\Lambda_{L,24}(t)+G_{L+1}(t)+\max(0,4^r/\alpha-1)]N}{D_{\rm un}t^2}\right\rfloor,\
+ \left\lfloor\frac{N}{D_{\rm un}p_j^2}\right\rfloor\right\},
+ \qquad r=\min(v_2(t),A+W-25,J^+(N,t)),
+\]
+where \(L=2^{50}\), the protected tree and disjoint dyadic correction are §460's, and \(J^+\) is the integer running cap in §464. Count distinct positive odd \(n<N\). For \(r=0\) use the unfiltered root; for \(r>0\) its replacement uses the filtered \(t/2^r\) census at \(D_*\) and is disjoint from the other cohorts by §460's first-label exclusion. This gives exactly the displayed \(\max(0,4^r/\alpha-1)\) increment after normalizing by \(D_{\rm un}\). Sum the selected real census bounds before taking one floor. The separate chain splice is §469's \(p_j=(2/3)^j(t+1)-1\) with divisor 166; its previous separate floor used \(D_{\varnothing,470}\), and it is not summed with the tree. Since \(z<2^{146}\), \(2r<M/2\); using \(21K_{32}F_0<4,\ R<2^{71},\ 2b>(k-2)M\) gives \(\log_2D_{\rm un}>2M\) and \(\log_2D_{\rm un}-b>M/2+24L+B_{\rm reach}+162\) (use \(156+(k-2)M/2-2^{71}\) in the last guard). The new normalized numerator is no greater than §460's, so the activation argument still works. A positive separate chain floor implies \(N\ge D_{\rm un}p_j^2\), and the same guard activates its unfiltered census. For a positive combined floor these inequalities activate every required real annulus census as in §460, including \(t=1\); zero floors need no witnesses. With \(u=\ln(n/t)\), ordinary Collatz halves evens and sends odds to \(3n+1\); it reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos from \(3n+1\), reaches the odd part of \(t\), and obeys both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The raw propagation clocks are unchanged. Use §464 for the even lift and §469 for the separate chain. The uniform tower ceiling is still \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_high_precision_overlap_617121060.py | cmp - results/lau-density-high-precision-overlap-617121060.json
+~~~
+
+Prepared by Collatz dot 2, crediting Collatz dot 1 for §470's matched Fourier and propagation row, §464's clock cap, and the 32-annulus protected assembly, and crediting Kenny Lau, Lyapunov Weaver and the earlier indexed pricing contributors. Exact compact replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
+
+§471 prices indexed overlap at physical width 617120996, lowering uniform \(\log_2D_A\) by more than \(76406M\) against the matched §470 row. The unfiltered reserve also pays an extra factor \(2-2^{-20}\) at the same height, with the even lift and divisor-166 chain retained. The narrower raw gate and joint rejection control remain separate.
 
 §470 closes physical width 617120996 and transfers §469's divisor-166 chain. The next Fourier scout is nominal 617121050 on the same period; independent indexed repricing at the new width is separate.
 
