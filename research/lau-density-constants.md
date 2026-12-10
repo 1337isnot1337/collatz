@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $2194\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§384), with physical width $617159936$ and $H=0$ | second retuned period, strict suffix and reverse-stratified shell and inverse-overshoot reserve |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $3\cdot21/(40t^2 2^{158+2b-R})$ at `170 / 439` (§385), with physical width $617154936$ and $H=0$ | near-boundary propagation, strict Fourier suffix and crossing-weighted shell census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§385 closes nominal 617155000 with small but positive propagation mass. Next: locate the exact recurrence bottleneck at still shorter periods, and retry the Fourier table only on compatible rows.
 
 §383 closes nominal 617160000 with the weighted overshoot endpoint. The three checked periods at nominal 617150000 fail before the suffix debit. Next: bracket the strict-gate transition between those widths while keeping positive terminal mass.
 
@@ -13219,4 +13221,42 @@ python3 scripts/lau_density_overshoot_reverse_charge.py | cmp - results/lau-dens
 ~~~
 
 Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the retuned-period/Fourier and first-hit splice. The new replay and the pinned §383 scalar replay matched byte for byte; full projection was not independently rerun here. Independent review of the new estimates is pending.
+
+## 385. Close width 617154936 near the positive mass boundary
+
+Retune the propagation and selector period together: \(D_0=200944500000,\ \delta_1=24780475740=12332D_0/100000,\ d=D_0+\delta_1=225724975740\). On this same \(d\), use §378's 27 Fourier depths and four extra insertions \(1283,1285,1287,1289\) over 1600. 
+At nominal \(617155000\) the common replay gives \(J_c=1431,\ B_{\rm reach}<2^{139}, Z\ge3.16735\cdot10^{-15}, T\le4.097\cdot10^{-26}\), and net mass \(\mathfrak m=316734/10^{20}<Z-T\). Both clocks, the original linear clocks, and the selector depth and residue are unchanged. At physical \(\ell=617154936\), the strict witness has \(k=157995836940,\ J=496038284,\ G_*=417237586\), with
+\[
+ D_{\rm last}=\frac{3516218234442610079536491}{2^{80}}<3,\quad
+ \Sigma=\frac{840172638669564587436391642075834358}{2^{80}}>36,\quad
+ \delta=\frac{6758708462488503688865}{2^{80}}>0.
+\]
+At \(D_0=200945500000\) the same table also passes at nominal \(617157000\) with \(Z\ge7.19271\cdot10^{-14}\). At \(D_0=200943500000\) and nominal \(617153000\) the replay instead stops at the Tier 1C ODE guard \(r=86\), before closing a compatible seed. This failure is for that recurrence and parameter choice, not a lower limit on \(D_0\).
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell\), \(U=\lfloor10M/2^{30}\rfloor-1\), \(H=0\). Let \(q>3^{-206}\) be the selector Haar mass, \(r=3^{67}/(4900000000\,2^{74})\), \(x=\delta(109861228/10^8)\), \(v=[r(1+x+x^2/2)]^{-1}\). The §368 pair price \(730q\) under the uniform accepted-only marginal follows from \(D_{\rm last}<3,\Sigma>36\) and the unchanged zero coverage on fixing an interior pair. No histogram is borrowed from a different witness. With \(H=0\) the three terminal values require no additional rejection. The pair triangle and the strict gate give
+\[
+ p_{\rm legal}>q(1-v-730m\cdot100/2^{61})>q/512.
+\]
+Put \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), and \(b=E-(M-1)-mU-250417476819\), using the exact \(\lfloor k\log_2 3\rfloor\). Keep endpoints \((w-j,w-j+g)\), \(0\le j\le2,\ 1\le g\le4\). Here \(U<M/16,\ w-1>4D_0+3k+1\); the §§232/372 first-hit proof gives heights at most \(t2^{b-j+g-4}\), and joint disjointness after at most one periodic deletion.
+
+Arithmetic acceptance \((3/2)3^{-k}\) therefore yields \(>(3/2)2^{a-9}3^Q\) words per endpoint pair, \(Q=a\ell-k-206=97507910475741988822\). Directed logs give \(f=\lfloor Q\log_2 3\rfloor=154546381627726644338\) and \(Q\log_2 3-f>1/2\). Since \((7071/5000)^2<2\), the pre-deletion factor exceeds \(24(7071/5000)\) at \(R=a-13+f=154546381785722481263\). The resulting surplus \(1/25\) times \(2^R\) exceeds one; the post-deletion first-hit factor is at least \(339/10\).
+
+Use §384's weighted overshoot endpoint \(K_{\rm weak}<(221897/50000)2^{33}\) with the new mass and first-hit factor. At addend 158, \(85(339/10)(1057/1024)2^{87}(9/28)(50000/221897)^2\mathfrak m^2>3/40\).
+For every pair of positive integers \(N,t\) with \(3\nmid t\) the guaranteed count of distinct positive odd \(n<N\) improves from
+\[
+ \left\lfloor\frac{2194\cdot21N}{t^2 2^{158+2b_o-R_o}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{3\cdot21N}{40t^2 2^{158+2b-R}}\right\rfloor ,
+\]
+where \(b_o,R_o\) are the §384 parameters. Both have \(H=0\) and \(V_H=21\). If \(N\ge tD_A\), \(D_A=40\,2^{158+2b-R}/(3\cdot21)\), then \(N/32768>t2^{b+B_{\rm reach}}\) using \(b>(k-2)M/2,\ R<2^{71},\ M>2^{145}\), and \(3/40<2^{12}\); the other disjoint right-open annuli start at \(N/1024,N/32\). Otherwise the quotient is \(<1/t\) and the new floor is zero. The counted starts reach \(t\) under \(C(n)=n/2\) for evens and \(3n+1\) for odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\). At \(u=\log(n/t)\) retain the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\), \(u/\log(4/3)+170\sqrt{u\log u}\), and the original linear floors.
+
+Each §384 overlap was \(<M_o/16\); expanding the old height and dropping the lower-order corrections as in §372 gives \(\log_2D_{A,o}>3(k_o-2)3^{\ell_o}\). The new exponent is \(<(4k+1)3^\ell\), and \(4k+1<6(k_o-2)\), \(3^{5000}>2^{7924}\). Thus \(\log_2 D_A/\log_2 D_{A,o}<2\cdot3^{-5000}<2^{-7923}\), despite the smaller propagation mass. No change to the rounded tower-30 ceiling or stronger separate regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_fclosing_mass_edge_period.py 617155000 | cmp - results/lau-density-fclosing-retuned-period-617155000.json
+python3 scripts/lau_density_fclosing_retuned_census_617155000.py | cmp - results/lau-density-fclosing-retuned-census-617155000.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for centered propagation and the weighted overshoot endpoint, and earlier fixed-suffix contributors. Both targeted replays matched byte for byte. Independent review of the splice remains pending.
 
