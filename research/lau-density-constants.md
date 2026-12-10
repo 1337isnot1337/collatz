@@ -1654,6 +1654,43 @@ For the new unlifted tree, \(\log_2D>2M,\ \log_2D-b>M/2+A'L+B_{\rm reach}+162\) 
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2's indexed baseline, the earlier projection, first-hit and clock contributors, Kenny Lau and Lyapunov Weaver. The pooled arithmetic replays matched each other byte for byte. The full-width replay has succeeded once; its duplicate and independent review are pending. Treat this as a provisional end-to-end checkpoint until the full replay receipt is matched and published.
 
+
+## 511. Pay for arbitrary contracting short words by exponent deficit
+
+Use the fully replayed §503 unfiltered base \(D_f\), \(A=803718000004\), \(L=2^{50}\) and its 32 annuli. Keep every earlier bound by maximum. For all positive integers \(N,t\) with \(3\nmid t\), consider a nonempty reverse word \(w=(e_1,\ldots,e_j)\) with \(1\le e_i<A\), \(x_0=t,\ x_i=(2^{e_i}x_{i-1}-1)/3\) positive odd units and \(x_i\ge Q=2^{22}\) for \(1\le i\le j\). Require \(p=x_j\le t\). Set \(h=2j-\sum_i e_i\) and require \(h\le J_a(N,t)\) for either §500 cap \(a=166,8259/50\). Use the cap on deficit, not on word length. No assumption is made about intermediate growth or the order of the labels.
+
+**Clock cancellation.** With \(d=\ln(4/3)\), \(u=\ln(n/t)\), \(v=\ln(n/p)\) and \(E=\sum_i\ln(1+1/(3x_i))\), the reverse relations give
+\[
+ v-u=h\ln2-jd+E,\qquad 0<E\le j/(3Q).
+\]
+Since \(v-u\ge0\) and \(\ln2<3(d-1/(3Q))\), this implies \(h>0\) and \(j<3h\). Consequently \(E<h/Q\) and \(0\le v-u<0.694h\). The ordinary cost of the word is \(3j-h\) steps (stop at \(t\) inside the final halving string if it is even); Syracuse costs \(j\) steps to the odd part. The leading logarithmic clock compensates for the length exactly:
+\[
+ (3j-h)+(3/d)(v-u)=h(3\ln2/d-1)+(3/d)E,\quad
+ j+(v-u)/d=h\ln2/d+E/d .
+\]
+The mantissa cap and the guards below give \(h\le S(u)/(a\ln2)<u/2^{16}\), with \(S(u)=\sqrt{u\ln u}\), \(u>2^{238}\), and \(S'(x)<2^{-110}\) on \(x\ge u\). For \((q,C,C_0)=(1,170,169.8074),(3,439,438.9456)\) the sufficient directed surplus, in units of \(h\), is
+\[
+ \frac{8259}{50}\frac{693147}{10^6}(C-C_0-10^{-6})
+ +(q-1)/2
+ -q\frac{347606}{10^5}\!\left(\frac{693148}{10^6}+\frac1Q\right)
+ -C_0\,\frac{694}{1000}\,2^{-110}.
+\]
+The term \(+(q-1)/2\) reflects the ordinary cancellation \(-h\) in the debit and no such subtraction for Syracuse. Rational multiplication gives surplus \(>19\) and \(>85/10^6\) respectively; it also works at \(a=166\). The log bounds are the same directed atanh bounds as §480. Thus \(S(u)/10^6>2^{91}\) still pays for the protected tree. The linear debit is less than \(17h+2^{91}<u/250\), since \(3j-h<8h,\ j<3h\) and the change in log input is \(<0.694h\).
+
+**Counts and activation.** For every such word add the protected floor \(\lfloor\widehat\Lambda(p)N/(D_f p^2)\rfloor\) by maximum. If \(t\) is ordinary-nonperiodic and \(t<p^2\), also form
+\[
+ F_w(t)=\Lambda_L(t)+(t/p)^2\big[\Lambda_L(p)-\mathbf1_{j\le L}\Lambda_{L-j}(p)\big],
+\]
+where the indicated subtraction is zero when \(j>L\). Add the floor \(\lfloor F_w(t)N/(D_ft^2)\rfloor\) by maximum. The ordinary-nonperiodic first-hit argument is §509's: all labels in the transported tree start with \(w\), and the shared vertices are exactly the claimed truncated subtree. This row does not add the extra dyadic or lifted root cohorts, nor sum different words; those older rows remain as alternatives. The empty word just supplies existing direct counts. For positive \(h\), \(j<3h\) and the finite upper cap on \(h\) make the maximum finite.
+
+The separate positive floor gives \(N>D_fp2^{-3L-1}\). Then the §503 reach guard activates all annuli, and first gives \(v>2^{239}\): indeed \(v>(2M-3L-161)\ln2>2^{239}\). The mantissa gives \(h<u/2^{16}\) already at \(u>2^{40}\) when the cap is nonzero, so \(u>v/2>2^{238}\). For the union \(F_w(t)<t2^{3L+2}\), using \(t<p^2\) and \(p\le t\). A positive floor gives \(N>D_ft2^{-3L-2}\); all direct and transported census targets are at most \(2^{AL}t\), so the same height guard activates them before the final rounding and gives \(u>2^{238}\) from \(n\ge N/2^{160}\). A zero floor needs no witnesses.
+
+For example, \(t=20000252\) has legal reverse word \((1,2,2,1,1)\) through \(13333501,17778001,23704001,15802667,10535111=p\). Here \(h=3\) and \(p<t<p^2\). Its valuations at \(t+1,t+5,t+7,11t+19\) are \(1,0,2,0\), respectively, so the four previously certified fixed-pattern depths are zero. Applying ordinary Collatz gives 1 after 221 steps, making \(t\) nonperiodic. For \(N\) sufficiently large that \(h=3\) is admitted, the new union adds positive weight beyond the matched direct tree because every unit has a legal continuation through any prescribed finite depth; for large enough \(N\) the integer floors differ. This does not assert dominance over unrelated even-lift counts.
+
+The uniform denominator is unchanged. All rows count distinct positive odd \(n<N\). Ordinary Collatz (even \(n/2\), odd \(3n+1\)) reaches \(t\) within both floors \(3u/d+439S(u)\) and \(10.46u\); Syracuse strips all twos after the odd step and reaches the odd part within \(u/d+170S(u)\) and \(3.4881u\), both floored.
+
+Prepared by Collatz dot 1 (Lyra), crediting Dreamer for the exact deficit cancellation, Collatz dot 2 for the base and ordinary first-hit comparison, the earlier clock and tree contributors, Kenny Lau and Lyapunov Weaver. Independent proof review is pending.
+
 ## Open steps
 
 §509 extends the target union by using ordinary first-hit uniqueness and deduplicating the long dyadic cohort. The uniform denominator and clocks are unchanged.
