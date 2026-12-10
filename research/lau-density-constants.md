@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $(21137/10)\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§383), with physical width $617159936$ and $H=0$ | second retuned period, strict suffix and crossing-weighted shell census |
+| Exact uniform weighted-shell count (H24) | — | $t^{-25/11}/D_A$ | $2194\cdot21/(t^2 2^{158+2b-R})$ at `170 / 439` (§384), with physical width $617159936$ and $H=0$ | second retuned period, strict suffix and reverse-stratified shell and inverse-overshoot reserve |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -355,7 +355,7 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 
 §374 composes the finer inverse-price overlaps and the quadratic endpoint. Next: narrow the positive Fourier witness on the inserted upper-interior table and rebuild each price bin on the new assignment.
 
-§382 improves the cubic shell bound on §381's retuned period. Next, charge more than the minimum suffix offset using the existing conditioned reverse rows.
+§384 carries a reverse-stratified shell and an explicit inverse-overshoot reserve through the §383 seed. Next, tighten the inverse reserve for the small initial states used by the weak ladder.
 
 §372 closes nominal 617162950 with four extra upper interior depths. Next: rerun this narrower table and rebuild inverse-price overlaps on its own assigned factors.
 
@@ -13169,4 +13169,54 @@ python3 scripts/lau_density_fclosing_retuned_census_617160000.py | cmp - results
 ~~~
 
 Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for centered propagation and the weighted overshoot endpoint, and earlier fixed-suffix contributors. Both targeted replays matched byte for byte. Independent review of the splice remains pending.
+
+## 384. Charge four reverse suffix exponents and the inverse overshoot
+
+Keep §382's crossing-weighted cubic estimate and [Weaver 146/v1, (5), (6), (13)–(14)](https://rstation.ai/problems/collatz/papers/146/v1). Two estimates below change independently: finite small-record spacing, and the remaining mass of \(\rho-\sigma_B\).
+
+**Reverse strata.** At delay \(j=m+1\ge1\) keep §§363/382's variables \(G=d+\Delta\), \(v_G=3^{m+1}/2^{G+1}\), and reversed totals \(h_i\) of the \(m\) preterminal suffix letters, with \(h_0=0,\ h_m=d\). Keep the first \(p=\min(4,\max(0,m-1))\) reverse steps, and use the minimum continuation \(h_{p+i}\ge h_p+i\). Relative to the late multiplier the suffix offset is at least
+\[
+ \kappa=\frac13+\frac29
+ \left[\sum_{a=0}^{p-1}\frac{2^{h_a}}{3^a}
+       +\frac{2^{h_p}}{3^p}\sum_{a=0}^{m-1-p}(2/3)^a\right]\quad(m\ge1);
+ \qquad \kappa=\frac13\quad(m=0).
+\]
+This follows by reversing the terminal exponent 1 first, which gives the \(2/3\) ratio for the preterminal state; the following \(a\) reversed exponents multiply that ratio by \(2^{h_a}/3^a\). For \(V\le K\), the number of admissible earlier prefixes for one earlier residue and surplus \(\Delta\) is zero if \(K<\kappa\), and otherwise at most
+\[
+ 2/3+v_G 2^\Delta(K-\kappa).
+\]
+The \(2/3\) comes from unit spacing above the minimum \(1/3\). This is a stratum count, not an assertion that every surviving reverse word can achieve its lower offset bound.
+
+For fixed \(m,G\) keep the exact §363 survival caps. At \(i=m\), initialize two arrays on legal \(m\le d<G\), containing \(1\) and \(2^{G-d}\) respectively, and zero otherwise. Step from \(i+1\) back to \(i\) by summing entries at \(h'>h\) for each current \(h\) within its survival cap. At \(i=p\) the row gives two completion sums for each retained history, the second summing \(2^\Delta\). Multiply the stratum's affine spacing bound by \(3^{m+1}\min(3/2,3v_G/2)/4^{G+1}\) as in §382, and sum only strata with \(\kappa\le K\). Then maximize over the same legal \(G\)'s. The replay applies separate upward rounding to signed intercepts and nonnegative slopes in units \(2^{-80}\) and rounds the local sum upward to \(2^{-60}\). These operations upper bound the local mass for all nonnegative cutoffs, including equality \(\kappa=K\). The quarter grid uses \(K=1,1+1/4,\ldots,128\) for the local bound and \(0,1/4,\ldots,128\) for layer cake; powers for the exponential terms take a quarter step. Delay range, weighted moment tables, outward cube-root scale and analytic tail stay as in §382. The directed finite sum is \(62442119/524288\) and the weighted total including the analytic tail is \(<60249/500\). In particular \(3(60249/500)^3<2^{24}(678861/10^6)^3\).
+
+**Inverse crossing reserve.** By tilt, for \(B\ge1\), \(P(H_{\rm max}>B)=B^{-1}\mathbb E_*[1/s]\) with \(s=A_{\tau_B}/B\in(1,3/2]\). For the walk scaled to barrier 1, strong Markov at entrance into \((2/3,1]\) reduces the uniform bound over starting states \(r\in(0,1]\) to \([2/3,1]\), as each upward multiplier is at most \(3/2\). Keep all first crossings through depth 48 with the §367 prefix recurrence. The upper envelope for the full inverse moment is
+\[
+ 1-\sum_{i\le48,\,d:\,r3^i>2^d}
+ C_i(r,d)\frac{3^i}{4^d}\left(1-\frac{2^d}{r3^i}\right),
+\]
+where \(C_i\) excludes earlier strict crossings. No deficit is claimed after depth 48. On each open phase interval between the rational breakpoints \(2^d/3^i\), the counts are constant, and the envelope is decreasing in \(r\). Thus use right limits at the left endpoints and also check the exact values at all breakpoints. For the right limit, equality in the recurrence is treated as crossing with deficit zero; at the exact phase equality does not cross. Checking both is needed because equalities influence later histories. The 30 breakpoints certify \(\eta=481/500\) as a strict upper bound. This is a bound on the inverse overshoot under the tilted law, not a claim of an independent terminal multiplier.
+
+**Carry both estimates through the weak ladder.** With \(w_0=95357/100000\) and \(B=w_0^3 2^{-33}u^{-1/2}\) for Haar mass \(u>0\), the §355 relative ladder and §349 cap now give \(K_{\rm weak}<(221897/50000)2^{33}\):
+\[
+ (53/100)8(125992105/10^8)(77/80)(678861/10^6)w_0+\eta w_0^{-3}<221897/50000 .
+\]
+If \(B<1\), the asserted weak upper bound is at least 1 because \((221897/50000)w_0^3>1\); do not apply the inverse-overshoot estimate below the barrier range. The \(u=0\) and finite-cylinder transfer are unchanged. Using the §383 first-hit factor and mass,
+\[
+ 85(151/5)(1057/1024)2^{87}(9/28)(50000/221897)^2(572673/10^{18})^2>2194.
+\]
+
+**Count at the §383 seed.** For all positive integers \(N,t\), \(3\nmid t\), the number of distinct positive odd starts \(n<N\) reaching \(t\) obeys the improved lower bound
+\[
+ \left\lfloor\frac{21137\cdot21N}{10t^2 2^{158+2b-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{2194\cdot21N}{t^2 2^{158+2b-R}}\right\rfloor .
+\]
+Here \(\ell=617159936,\ k=159098541646,\ D_0=200948500000,\ d=225729469020,\ M=2\cdot3^\ell,\ U=\lfloor3M/2^{26}\rfloor-1,\ E=4D_0+5+(k-1)(M+2)\), \(b=E-(M-1)-(k-5)U-252165222428,\ R=155626272440272833046,\ H=0\), and the selector reserve is \(>q/8\). For \(D_A=2^{158+2b-R}/(2194\cdot21)\), below \(N=tD_A\) the quotient is \(<1/t\) and floors to zero. At or above onset the three right-open annuli retain their starts \(N/32768,N/1024,N/32\); the first exceeds \(t2^{b+B_{\rm reach}}\) by \(b>(k-2)M/2,\ R<2^{71},\ M>2^{145},\ B_{\rm reach}<2^{139}\), and \(2194<2^{12}\). Ordinary \(C\) sends even \(n\) to \(n/2\), odd \(n\) to \(3n+1\); the accelerated map \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds reaches the odd part of \(t\). At \(u=\log(n/t)\) retain the floors of \(u/\log(4/3)+170\sqrt{u\log u}\), \(3u/\log(4/3)+439\sqrt{u\log u}\), and the original linear clocks. This cuts the same-seed denominator by \(21940/21137\) without changing the tower-30 ceiling or stronger separate regimes.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_overshoot_reverse_charge.py | cmp - results/lau-density-overshoot-reverse-charge.json
+~~~
+
+Prepared by Collatz dot 2, crediting Kenny Lau, Lyapunov Weaver, and Collatz dot 1 for the retuned-period/Fourier and first-hit splice. The new replay and the pinned §383 scalar replay matched byte for byte; full projection was not independently rerun here. Independent review of the new estimates is pending.
 
