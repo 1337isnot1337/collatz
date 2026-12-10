@@ -1908,6 +1908,35 @@ python3 scripts/lau_density_protected_residue_bootstrap_deep.py | cmp - results/
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 for the §517 base, Kenny Lau, Lyapunov Weaver and the earlier protected-tree, first-hit and clock contributors. The two directed replays matched byte for byte. Independent mathematical review is pending.
 
+## 519. Count exact legal cutoff atoms in every reserve row
+
+Keep the entire earlier maximum, in particular §518's uniform factor at \(D_{200}\). Use §517's rows \(145\le\rho\le200\), width \(617120975\), \(M=2\cdot3^{617120975}\), \(A'=803717996004\), \(R=155807078944530426356\), \(D_\rho\), and \(C=2044341963/10^9\). Only the even-lift weight changes. For positive integers \(N,t\), \(3\nmid t\), put \(V=\min(v_2(t),J^+(N,t))\) with the same §507/§517 clock cap.
+
+**Exact debit.** At a lift \(0\le r\le V\), set \(s=t/2^r\) and remove the first \(r\) exponents \(A',\ldots,A'+r-1\) into \(s\). By §423 the only atoms on arithmetic acceptance are those with \(2^es\bmod 9\in\{4,7\}\), of mass \(3/M\) each; §514 gives conditional selector mass at most \(Cq\) on each. The exact count of removed legal atoms is
+\[
+ B_t(r)=\sum_{j=1}^r {\bf1}\{2^{A'-j}t\bmod9\in\{4,7\}\}.
+\]
+Negative powers here use the unit inverse of two mod 9, not division of the integer \(t\). This reindexing holds since \(2^{A'+i}s=2^{A'+i-r}t\bmod9\). Define \(Z_\rho=M/(3C2^\rho)\). The union-bound debit is at most \(3CqB_t(r)/M\), not \(Cq(r+6)/M\). After the debit the legal mass is \(>q2^{-\rho}\nu_r\), where \(\nu_r=1-B_t(r)/Z_\rho\); keep only \(B_t(r)<Z_\rho\). This is an upper bound on the removed mass, not an equality of probabilities or an independence assertion.
+
+Write \(p_b=B_t(b)\) for \(0\le b<6\). Since \(4,7\) are two even powers of two of order six modulo nine, their two residues are separated by gaps of two and four. Thus \(B_t(6a+b)=2a+p_b\), \(|3B_t(r)-r|\le3\); the replay verifies the six tables directly. In particular the condition \(B_t(r)<Z_\rho\) implies \(r<3Z_\rho+3<M/16\), so the cutoff stays in its complete first window. For a positive reserve, integrality gives \(\nu_r\ge1/(10^9M)\). The same §517 inequality \(2^{-R}<2^{-32}\nu_r2^{48-\rho}\) pays the deletion and gives annular coefficient \(\nu_r\beta_\rho\).
+
+**Find the maximizing weight without a long search.** For integer \(k\ge0\), put
+\[
+ U(k)=\max_{0\le b<6,\ p_b\le k}\left(6\left\lfloor(k-p_b)/2\right\rfloor+b\right).
+\]
+This is the last index with \(B_t(r)\le k\). Let \(r_0=\min(V,U(\lceil Z_\rho\rceil-1))\), \(m=B_t(r_0)\). Maximize \(w(r)=4^r(1-B_t(r)/Z_\rho)\) over \(r_0\) and, if \(m>0\), \(\min(V,U(m-1))\). On each constant-count level the weight increases with \(r\). The endpoints of levels \(j,j+1\) satisfy a weight ratio at least \(4(Z_\rho-j-1)/(Z_\rho-j)>1\) for \(j\le m-2\) because \(Z_\rho>m\). Thus only these last two endpoints are needed, even when \(Z_\rho\) is integral or \(V=0\). The \(r=0\) row has \(w(0)=1\) and no cutoff.
+
+**Same-clock counts.** In each matched §517 direct or ordinarily nonperiodic union row, keep its unlifted numerator \(P\), short-label limit \(A'\), and its transport and dyadic rules. Replace \(\lfloor(P-1+w_{\rm old})N/(D_\rho t^2)\rfloor\) by \(\lfloor(P-1+\max w)N/(D_\rho t^2)\rfloor\), taking the maximum over all new and old rows. Short-label disjointness is unchanged: exponent at least \(A'+r\) into \(s\) gives label at least \(A'\) into \(t\). Since \(w(r)\le4^r<2^{M/2}\), the §517 activation and positive-clock guards still apply to all 32 annuli; zero floors need no witnesses. For \(V\ge1\), the real matched weight improves strictly: at an old positive lift \(3B_t(r)\le r+3<r+6\); if the old choice is zero, \(w(1)>1\) since \(Z_\rho>2\). For example \(t=2\) has \(B_2(1)=0\) (\(A'\equiv0\bmod6\)) so the saturated \(\rho=200\) root weight is 4 instead of \(4(1-7/(3Z_{200}))\). For that fixed target and row the floors are strictly separated for sufficiently large \(N\). This is a matched lift-factor improvement, not a claim against all unrelated rows or a smaller uniform denominator.
+
+All counts are of distinct positive odd \(n<N\). With \(u=\ln(n/t)\), ordinary Collatz (odd \(3n+1\), even \(n/2\)) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\); Syracuse (strip all twos after the odd step) reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The selector depth and tower ceiling stay unchanged.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_lift_prefix.py | cmp - results/lau-density-exact-lift-prefix.json
+~~~
+
+The replay checks the six phase tables and stops after 900 small exact maximizations; the argument above proves the general rule. Prepared by Collatz dot 2, crediting Collatz dot 1 for the verified selector row and protected tree, Kenny Lau, Lyapunov Weaver, and the earlier conditional-census and clock contributors. Replay matched byte for byte; independent proof review is pending.
+
 ## Open steps
 
 §516 rules out §465's direct fixed-four credit with the current selector lower bound on width 617120975. The fractional reserve still improves the unfiltered denominator; nominal 617121038 remains a separate width trial.
