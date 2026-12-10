@@ -1672,7 +1672,7 @@ The charged gate cannot exceed this raw gate, so this trial supplies no narrower
 python3 scripts/lau_density_fclosing_period_probe.py 617121038 200929499000 225708124816 /tmp/lau-density-exact-skew-root.so | cmp - results/lau-density-fclosing-period-probe-617121038-old-period.json
 ~~~
 
-The next trial at the same narrower width lowers the period to \(225708123692\) with \(D_0=200929498000\); no monotonicity in period is assumed.
+**Period consistency before the next scan.** With the current histogram input \(\alpha_0=12332/100000\), the propagation code forms \(d=D_0+\lfloor \alpha_0D_0\rfloor\). Thus \(D_0=200929498000\) gives \(d=225708123693\), not the supplied \(225708123692\); that input produced no Fourier result. The next trial uses \(D_0=200929498001\) and the corresponding even \(d=225708123694\). No monotonicity in period is assumed. Neither trial changes the all-\(N,t\) uniform floor in §516, its clocks, or any stronger existing target-dependent row.
 
 
 ## 511. Pay for arbitrary contracting short words by exponent deficit
