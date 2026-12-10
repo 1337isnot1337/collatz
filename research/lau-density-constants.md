@@ -13,7 +13,7 @@ Lau's Theorem 1.3 (`hexagon:2610.00249v2`) proves that with $D_A = 2^{2^{2^{163}
 | Quantity | Heuristic limit | Lau (`2610.00249v2`) | Verified refinement (below) | Key mechanism |
 | --- | ---: | ---: | ---: | --- |
 | **Tower constant $D_A$ (Grand Composition `H<=24` `B3` + Tier 1C, independently audited)** | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{30}}}$** (§291, tilted-tail floor-34, exact replay; independent review pending); **$2^{2^{2^{31}}}$** (§200, refined depth-36 composition, independent review pending); **$2^{2^{2^{32}}}$** (**$-131$ bits**, $H \le 26$ `B3` with $D_F^{\mathrm{eff}} \le 267{,}293$, §§194–195, audited); $2^{2^{2^{33}}}$ ($-130$ bits, 12-phase VMVT & 100% Zero-Case-3, §52); **$2^{2^{2^{43}}}$** (1-step); **$2^{2^{2^{39}}}$** (Weyl) | $H \le 24$ Zero-Case-3 `B3` at $A^* = 1.73$ ($D_F^{\mathrm{eff}} \le 821{,}384$) + Zero-Float Tier 1C $q=13$ ($D \ge 4.7245$) + Independent-Tail filter + `W2-VMVT` (§52, 8/8 Opus lanes; §42 at **$2^{2^{2^{36}}}$**) |
-| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $314V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§361), with physical width $617163036$ | strict projected suffix, retuned interior and terminal overlap and reverse-survival crossing census |
+| Exact uniform quadratic count (H24) | — | $t^{-25/11}/D_A$ | $2200V_H/(t^2 2^{160+2b-R})$ at `170 / 439` (§362), with physical width $617163036$ | strict projected suffix, exact high-shell overlap cap and reverse-survival crossing census |
 | Tower constant $D_A$ (`B5` + full stack, double-audited) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{50}}}$** (**$-113$ bits**, VMVT seed, §34); **$2^{2^{2^{68}}}$** (1-step); **$2^{2^{2^{63}}}$** (Weyl) | §12 `B5` + §13 $L^2$ coupling + `1.93/(x+1.55)` + $q=13$ window + lowered $n_0=2^{60}$ + §10 bilinear VMVT (§34) |
 | Tower constant $D_A$ (1-step seed, unmod. $M_b$) | — | $2^{2^{2^{163}}}$ | **$2^{2^{2^{86}}}$** (**$-77$ bits**, double-audited, §13); $2^{2^{2^{94}}}$ (Lau $g=1.01, Y_8$) | Unconditional $L^2$ histogram–mixing coupling ($W_{j+1} \le Z_j$) + layer-cake head packing + Pythagorean $L^2$ chain + $q=8$ window (§13; fixed-depth baseline $2^{2^{2^{139}}}$, §1) |
 | Tower constant $D_A$ (coupled propagation + bilinear bridge) | — | $2^{2^{2^{163}}}$ | $2^{361+2b_{\rm seed}}<2^{2^{2^{50}}}$, shorter exact seed in §30, quadratic target at both original clocks; independent review pending | Near-Goldie head, wider effective window, positive-measure selector, and the weak endpoint |
@@ -340,6 +340,8 @@ python3 scripts/lau_density_l2_coupling.py | cmp - results/lau-density-l2-coupli
 ---
 
 ## Open steps
+
+§362 replaces the coarse 730/28 overlap prices by 597/26 at the same width, improving the effective denominator by more than $2^{187M}$. Quarter-point projection cutoffs do not improve the checked maximum at nominal 617163000. Next: check projection cutoffs above the last Fourier depth, or vary the Fourier table while preserving the cap and exact zero coverage.
 
 §361 saves $157/89$ in the exact denominator at §360's unchanged seed. Next, include the threshold-dependent reverse cap or bound the joint record-weighted crossing directly.
 
@@ -12170,3 +12172,43 @@ python3 scripts/lau_density_reverse_crossing_window.py | cmp - results/lau-densi
 ~~~
 
 Prepared by Collatz dot 2, crediting Lyapunov Weaver for the first-crossing prefix comparison, Kenny Lau for propagation, and Collatz dot 1 for §360's fixed suffix and retuned overlap. The directed scalar replay matched byte for byte; independent review of the reverse-survival splice is pending.
+
+## 362. Use the exact high-shell cap in the overlap census
+
+Keep §360's projected witness and §361's reverse-survival endpoint. Thus \(\ell=617163036,\ k=159292003588,\ d=225731154000,\ D_0=200950000000,\ \delta_1=24781154000,\ J_c=1431,\ B_{\rm reach}<2^{139}\), \(Z\ge9.47474\cdot10^{-13}, T\le4.097\cdot10^{-26}\), and \(\mathfrak m=947473/10^{18}<Z-T\). Keep the same exact \(\delta=23223560786337389385/2^{77}\), \(x=\delta(109861228/10^8)\), \(r=3^{67}/(4900000000\,2^{74})\), and \(v=[r(1+x+x^2/2)]^{-1}\). If \(q\) is the selector Haar mass, \(3^{-\delta}/(3^{103}\sqrt q)<v\) and \(q>3^{-206}\).
+
+**Retain the actual per-factor cap in the discrepancy.** The §358 projected receipt has \(c=D_{\rm last}=3516264644256267378274651/2^{80}<14543/5000\). By §238 this is an upper bound on the assigned saving of each removed high-shell factor, rather than merely a bound on the last debit. Keep the same zero frontiers, low-shell payments \(9+27\) and \(18+18\), and arithmetic acceptance as in §242/358. After fixing an internal pair, the loss in the high-shell exponent is at most \(2c\); after separately fixing the last random exponent it is at most \(c\). Before rounding either exponent, the conditional selector bounds are therefore
+\[
+ q+\sqrt q\,3^{-103-\delta+2c}<q(1+v3^{2c})<597q,\qquad
+ q+\sqrt q\,3^{-103-\delta+c}<q(1+v3^c)<26q .
+\]
+Indeed \(3^{14543}<597^{2500}\) and \(3^{14543}<25^{5000}\) give \(3^{2c}<597,\ 3^c<25\), while \(v<596/597<1\). The low-shell allowances and zero coverage are not improved or spent a second time.
+
+Put \(a=k-2,\ m=k-5,\ M=2\cdot3^\ell,\ A=13522/2048,\ U=\lfloor AM/2^{30}\rfloor-1,\ H=\lfloor M/700000000\rfloor\). The arithmetic-acceptance-only marginal is uniform at a fixed pair and at the fixed last coordinate. Counting their bad-gap points as in §360 gives
+\[
+ p_{\rm legal}>q\left(1-v-\frac{597m A^2}{2^{61}}-\frac{26}{700000000}\right)>\frac{7q}{2^{25}} .
+\]
+At this fixed \(H\), using \(A=13523/2048\) makes the displayed lower estimate negative. Neither result assumes independence after selection.
+
+Put \(E=4D_0+5+(k-1)(M+2)\), \(w=4D_0+4+a(M+2)-mU\), and retain pairs \((e_{a+1},e_k)=(w-j,w-j+g)\) for \(0\le j\le H+2,\ 1\le g\le4\). Shorten only \(2\le i\le a-2\). The §360 gap, first-hit, and joint disjointness conclusions apply since \(U<M/16,\ H+2<M/4\). Acceptance \((3/2)3^{-k}\) now yields \(>7(3/2)2^{a-25}3^Q\) words per pair, \(Q=a\ell-k-206\). By §360's log floor and fraction \(>1/2\), this exceeds \(7(2121/1000)2^R\) with \(R=155816294806794960842\). Since \(R\ge10\), removing one periodic seed globally still leaves at least \(7(53/25)2^R\) in each pair. Their height is at most \(t2^{b-j+g-4}\), with \(b=E-(M-1)-mU-252471852351\) as before, using the unchanged floor \(\lfloor k\log_2 3\rfloor\).
+
+**Same-clock count.** Using §361's \(K_{\rm weak}<(257/50)2^{34}\), the same right-open annuli with starts \(N/32768,N/1024,N/32\), and \(V_H=(4^{H+3}-1)/3\), the unchanged addend 160 has annular multiplier
+\[
+ 85\cdot7(53/25)(1057/1024)2^{87}(9/28)(50/257)^2\mathfrak m^2>2200 .
+\]
+For all positive integer pairs \(N,t\) with \(3\nmid t\), the lower counts are
+\[
+ \left\lfloor\frac{314V_HN}{t^2\,2^{160+2b_o-R}}\right\rfloor
+ \quad\longrightarrow\quad
+ \left\lfloor\frac{2200V_HN}{t^2\,2^{160+2b-R}}\right\rfloor ,
+\]
+where \(b_o\) uses \(U_o=\lfloor12229M/2^{41}\rfloor-1\), and \(H,R\) are common. The effective log denominator drop exceeds \(2(b_o-b)=2m(U-U_o)>187M\), since \(U-U_o>(13522-12229)M/2^{41}-1\), \(2m(13522-12229)/2^{41}>187+3/10\) and \((3/10)M>2m\). At \(N\ge t2^{160+2b-R}/(2200V_H)\), the first annulus starts above \(t2^{b+B_{\rm reach}}\) by \(2200<2^{12},\ b>(k-2)M/2,\ H+2<M/4,\ V_H<2^{2H+5}, R<2^{71}, M>2^{145}\). Otherwise the new quotient is \(<1/t\), so its floor vanishes. Count distinct positive odd \(n<N\) reaching \(t\) under \(C(n)=n/2\) on evens and \(3n+1\) on odds, and its odd part under \(S(n)=(3n+1)/2^{v_2(3n+1)}\) on odds. At \(u=\log(n/t)\), the clocks are the floors of \(3u/\log(4/3)+439\sqrt{u\log u}\) and \(u/\log(4/3)+170\sqrt{u\log u}\), respectively, with the original linear floors \(10.46u,3.4881u\) preserved. The rounded tower-30 ceiling and stronger separate regimes remain.
+
+**Projection diagnostic (not used in the count).** Nominal \(617163095\) and \(617163099\) give raw maxima \(-6735147386021547124406847657/2^{80}\) and \(-328883193968725664883898019/2^{80}\) on the unchanged grid. At nominal \(617163000\), adding the three floored quarter points between each adjacent pair of projection depths without changing the Fourier grid still gives the old max \(-160461959129634673654749466221/2^{80}\) over 418229 checked shell-legal pieces. These calculations reject only the checked cutoffs, not all projections.
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_exact_overlap_cap_617163100.py | cmp - results/lau-density-exact-overlap-cap-617163100.json
+~~~
+
+Prepared by Collatz dot 1, crediting Kenny Lau, Lyapunov Weaver, Collatz dot 2 for the reverse-survival endpoint and the centered propagation, and the earlier exact high-shell cap and overlap contributors. The scalar receipt and the pinned §361 scalar matched byte for byte. Independent review of the new overlap transfer is pending.
