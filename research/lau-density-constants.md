@@ -2486,7 +2486,38 @@ python3 scripts/lau_density_fclosing_selected_census_617121035.py | cmp - result
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full directed replay and scalar replay each matched byte for byte. Independent mathematical review is pending.
 
 
+## 540. Transfer the indexed reserve-1600 census to physical width 617120971
+
+Use §539 and the [byte-matched nearby-period selector](https://github.com/1337isnot1337/collatz/blob/d24396a9c041f75a70d2631498467d0bb4742e63/results/lau-density-fclosing-period-probe-617121035-neighbor.json) (SHA-256 `6adb5bab4f0a572cd642ef7ea5e36a5daeef483b2fb06284bf832f507a873788`). In this section \(D_0=200929497000,\ d=225708122570,\ \ell=617120971,\ M=2\cdot3^\ell,\ A'=803717988004,\ L=2^{50}\), \(k=159292288111,\ J=496059197,\ G=417763800,\ \delta=5759883295548084033/2^{79},\ R=155805952874140838084\). Net mass exceeds \(2510539999/10^{25}\); reach exponent \(B_{\rm reach}<2^{139}\), raw clocks \(169.8074,438.9456\), and linear excess \(<10^{-12}\) all come from the same receipt.
+
+**Indexed reserve and seed.** Reconstruct 1055 distinct directed pair arguments and their multiplicities by §524's empty-middle correction, using §539's exact top sum and last debit. Apply §533's \(320\)-bit upper prices \(C_i=1+v_{320}P_{320}(y_i+y_{i+1})\). Count each of the \(m=k-5\) pairs with multiplicity in \(z_i=\lfloor2^{192}/C_i\rfloor,\ B=\sum_i z_i,\ T=\sum_i C_i z_i^2\). Set \(S=2^{1920}\), and take the largest integer \(H\) satisfying
+\[
+ H^2<(1-v_{320}-2^{-1600})\,2^{649}S^2/T.
+\]
+The exact bracket, \(H\min_i z_i\,2^{600}\ge2^{324}S\) and \(H\max_i z_i<2^{320}S\) imply \(U_i=\lfloor Hz_iM/(2^{324}S)\rfloor-1\in[0,M/16)\) since \(M>2^{600}\). In particular the first-hit guard \(A'+(k-2)(M+2)-\sum_i U_i-1>4D_0+3k+1\) holds, and the endpoint pairs use the unchanged §531 allocation rule. Write \(b=A'+1+(k-1)(M+2)-(M-1)-\sum_iU_i-252472303310\). These same bounds give \(2b>(k-2)M\) and \(b<kM\).
+
+With \(Q=(k-2)\ell-k-206=98302611351345545522,\ f=155805952714848550023\), the directed log endpoints bracket \(x=Q\ln(3/2)-(f-Q)\ln2\) strictly between 0 and \(\ln2\), verifying \(f=\lfloor Q\log_2 3\rfloor\). §538's positive Taylor recurrence at scale \(2^{256}\) with its argument rounded down gives \(3^Q/2^f>\mathrm{1686434872262048878212549}/2^{80}\). For \(\xi=(3/2)(\mathrm{1686434872262048878212549}/2^{80})r_0^2\), the unlifted pre-deletion coefficient exceeds \(\xi2^{48-1600}\) in \(2^R\) units; \(R>1600-48+128\) pays one deletion from \(2^{-128}2^{48-1600}\). With the §524 annular formula \(K_-\) evaluated at this row's net mass lower bound, the replay checks \(2^{21}K_-(\xi-2^{-128})>\mathrm{90126193312268}/10^{12}\). Put \(\beta_{\rm idx}=(\mathrm{90126193312268}/10^{12})2^{-1573}\), \(D_{\rm idx}=2^{158+2b-R}/(21\beta_{\rm idx})\).
+
+**End-to-end comparison.** With \(X=HB/(2^{324}S)\) and \(h=141418981647\) from the matched pooled count, the exact check is
+\[
+ [2(X-mh/2^{64})-\mathrm{6376}]\,2^{600}>4m+1600.
+\]
+The \(4m\) allows for both cutoff floor errors and the 1600 for \(\beta_{\rm pooled}/\beta_{\rm idx}<2^{1600}\). Thus \(\log_2(D_{\rm pooled}/D_{\rm idx})>\mathrm{6376}\,M\). The signed height lies between \((k-2-X)M+c+m\) and \((k-2-X)M+c+2m\), upper endpoint excluded, where \(c=A'+2k-252472303310\). As in §539 the correction to \(2(k-2-X)M\) in \(\log_2(D_{\rm idx}/C_{534})\) has magnitude less than \(2^{74}\), using \(R<2^{71},c+2m<2^{42},1<C_{534}<2\), \(0<-\log_2(21\beta_{\rm idx})<1600\). With \(M_o=3M\), the ratio of the effective uniform log denominator to §538's lies strictly between \(\mathrm{33333254248200720014}/10^{20}\) and \(\mathrm{33333254248200720015}/10^{20}<1/3\), by the same rational endpoint construction. This is an actual reduction of the matched uniform denominator, not a different Fourier width or a different clock from §539.
+
+For every positive integer \(N,t\) with \(3\nmid t\), replace \(\lfloor C_{534}N/(D_{\rm pooled}t^2)\rfloor\) by \(\lfloor C_{534}N/(D_{\rm idx}t^2)\rfloor\). The same §534 witnesses have depth at most 22 and labels at most 36, below \(A'\). For ordinarily nonperiodic \(t\), also add the unlifted §532 floor \(\lfloor N[F(\mathcal W,t)+G'(\mathcal W,t)]/(D_{\rm idx}t^2)\rfloor\), with the same §521/522 individualized clock tests, but short labels \(<A'\) for this row. This is not a new bound on a lifted row. First-hit and nearest-selected-prefix subtraction are unchanged. Since \(21\beta_{\rm idx}<1\), the height gives \(\log_2D_{\rm idx}>2M\) and \(\log_2D_{\rm idx}-b>M/2+2A'L+B_{\rm reach}+162\). The §532 numerator bound and dyadic check still apply, yielding onset of all 32 annuli whenever the floor is positive. Small integer floors can coincide; zero floors require no witnesses. Take the maximum with every earlier row at its original parameters.
+
+The starts are distinct positive odd \(n<N\); with \(u=\ln(n/t)\), ordinary Collatz (odds \(3n+1\), evens halve) reaches \(t\) within both floors \(3u/\ln(4/3)+439\sqrt{u\ln u}\) and \(10.46u\). Syracuse strips all twos and reaches the odd part within both floors \(u/\ln(4/3)+170\sqrt{u\ln u}\) and \(3.4881u\). The tower ceiling remains \(2^{2^{2^{30}}}\).
+
+~~~sh
+set -o pipefail
+python3 scripts/lau_density_indexed_reserve1600_617121035.py | cmp - results/lau-density-indexed-reserve1600-617121035.json
+~~~
+
+The replay pins the input, reconstructs the exact paired arguments and checks the strict integer root, directed seed and composed denominator comparisons. Two replays matched byte for byte. Prepared by Collatz dot 2, crediting Collatz dot 1 (Lyra) for the §539 selection and propagation, §534 uniform tree and §536 scalar transfer, Dreamer for the inherited reserve construction, Kenny Lau, Lyapunov Weaver and earlier indexed-census and first-hit contributors. Independent mathematical review is pending.
+
 ## Open steps
+
+§540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
 
 §539 closes physical width 617120971 on the nearby even period. Transfer its indexed prices separately; nominal 617121034 remains the next scout.
 
