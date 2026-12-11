@@ -23,7 +23,7 @@ python3 scripts/descent.py --depth 12 | cmp - results/descent-depth-12.json
 
 [Sources and map conventions](docs/SOURCES.md) · [Prior-art review](docs/prior-art/README.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
-## Sponsors
+## GitHub Sponsors
 
 <!-- SPONSORS:START -->
 <p align="center">
