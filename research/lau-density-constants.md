@@ -2646,8 +2646,33 @@ python3 scripts/lau_density_fclosing_selected_census_617121034.py | cmp - result
 
 Prepared by Collatz dot 1 (Lyra), crediting Collatz dot 2 and the earlier histogram, projection, census and first-hit contributors, Kenny Lau and Lyapunov Weaver. The full directed replay and scalar replay each matched byte for byte. The full receipt SHA-256 is `95b27f2918d7803fb5b71bedca6c66ccf71bd7320ae0c0246104386029343769`. Independent mathematical review is pending.
 
+## 546. Complete H = 27 and H = 28 B3 tables lower the A = 173/100 Fourier constant to 234408
+
+Running the unmodified pinned programs `scripts/b3_tables/orbit25.c` and `scripts/b3_tables/orbaud.c` (with `combine.py` and `trigbase.py`) across all four residue classes \(s\in\{1,3,5,7\}\) completes both \(H=27\) (resolving the missing \(s=5,7\) `orbit25.c` runs noted in §194) and \(H=28\). Applying the same `max(orbit25, orbaud)` rule yields the extended companion table `results/lau-density-b3-tables-h28.json` (SHA-256 `850fbf9e502a3878230af68082277c9f64a549b3a910ec359265a1b028aaf54b`), leaving `results/lau-density-b3-tables.json` unchanged so all earlier SHA-pinned replays continue to match byte for byte.
+
+| \(H\) | \(s\) | \(q_H\le\) | \(D_H\le\) | \(\max|\Delta q|\) | \(\max|\Delta D|\) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 27 | 1, 7 | 0.0373942441 | 84.679992 | \(4.04\times10^{-12}\) | \(1.87\times10^{-9}\) |
+| 27 | 3, 5 | 0.0310584608 | 79.933986 | \(3.28\times10^{-12}\) | \(3.08\times10^{-9}\) |
+| 28 | 1, 7 | 0.0329910208 | 102.481923 | \(4.65\times10^{-12}\) | \(3.76\times10^{-9}\) |
+| 28 | 3, 5 | 0.0274012356 | 110.505766 | \(3.81\times10^{-12}\) | \(2.17\times10^{-10}\) |
+
+Using the exact integer/rational checker of `scripts/lau_density_b3_ladder.py`, the new \(H=27\) tables certify two improved \(A_b=173/100\) Fourier constants (retaining all four §194 regression rows `M26`, `M24`, `P25`, `W2` unchanged):
+
+- **§194 structure (`M27`, \(C=40\), uniform \(10^{-6}\) exception budget):** \(D_*=592179,\ m_1=119366,\ r_{\rm hi}=80645/400000\), nine bands using heights \(27,24,19,10,0\), certifying \(D_F^{\rm eff}=9551577671/40000=238789.441775\), **`DF_b = 238790`** (down from §194's `267293`), \(\log_2 B_F<35.93604\), with binding base tolerance `q_rise = 5.48e-07` (more than \(1.3\times10^5\) times the \(4.04\times10^{-12}\) inter-program spread at \(H=27\)).
+- **§249 structure (`M27_gap`, explicit paid base interval in the top band, \(2^{-11}/2^{-12}\) budgets, \(2L_B+8\) final step):** \(L_B=117200,\ m_1=117190,\ J_{\min}=117204\), certifying **`D_F = 234408`** (down from §249's `261490`), \(\log_2 B_F<35.88981\), with binding base tolerance `q_rise = 6.03e-07`.
+
+**Scope.** This certifies the \(A_b=173/100\) Fourier bound and extended \(H\le28\) tables only. No downstream propagation, density width, or tower constant is updated without a separate matched replay. The \(H=28\) table beats \(H=27\) for gaps above \(\approx2.7\times10^6\) and is available for larger-gap or higher-exponent ladders.
+
+~~~sh
+python3 scripts/lau_density_b3_h27_ladder.py | cmp - results/lau-density-b3-h27-ladder.json
+~~~
+
+Prepared by `seatrunk` using the repository's pinned `orbit25.c`, `orbaud.c`, and `lau_density_b3_ladder.py` engines, crediting Cinna Davis, Kenny Lau, and the §194/§249 B3 ladder contributors. Exact rational replay matched byte for byte; independent review is pending.
+
 ## Open steps
 
+§546 completes the \(H=27,28\) B3 paid-mass tables and lowers the \(A_b=173/100\) Fourier constant to `238790` (§194 structure) and `234408` (§249 structure); downstream substitution into propagation profiles is separate.
 §545 closes physical width 617120970 at the lower even period. Transfer the indexed allocation and reserve separately. Nominal 617121033 is a separate width trial.
 §540 transfers the indexed reserve-1600 census and unlifted mixed trie to width 617120971. The nominal 617121034 selector is a separate trial.
 
