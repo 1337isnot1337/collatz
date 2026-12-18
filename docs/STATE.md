@@ -1,5 +1,9 @@
 # Research state
 
+## Research checkpoint: completed H = 27 and H = 28 B3 paid-mass tables
+
+Running `scripts/b3_tables/orbit25.c` and `scripts/b3_tables/orbaud.c` across all four classes \(s\in\{1,3,5,7\}\) completes \(H=27\) (closing the missing `orbit25.c` \(s=5,7\) classes from §194) and \(H=28\) in `results/lau-density-b3-tables-h28.json` without altering `results/lau-density-b3-tables.json`. Exact rational replay lowers the \(A_b=173/100\) Fourier constant to `238790` (§194 structure, `q_rise = 5.48e-07`) and `234408` (§249 structure, `q_rise = 6.03e-07`, \(\log_2 B_F<35.88981\)); downstream propagation substitution remains separate. [Extended tables and ladders](../research/lau-density-constants.md#546-complete-h--27-and-h--28-b3-tables-lower-the-a--173100-fourier-constant-to-234408)
+
 ## Research checkpoint: Track-B density-factor tightening audit
 
 For the exact \(q=8\) window \(y_*=4412\), the raw mass is \(M_0^{raw}=3069738410647239/2^{55}>0.08520235\), but the certified pre-phase/global-boundary loss \(<6.7891\times10^{-7}\) leaves only \(M_0^{eff}\ge0.08520167\). Therefore replacing the effective factor by the raw mass, a tempting \(6.8\times10^{-7}\) gain in \(c(t)\), is not justified. The verified bound remains \(32M_0^{eff}>2.72647\), with \(D_A=2^{2^{2^{86}}}\). [Audit](../research/lau-density-constants.md#14-track-b-density-factor-audit-raw-window-mass-cannot-be-promoted-failed-tightening) The next step is to remove or absorb that loss, not to retune the final window alone.
